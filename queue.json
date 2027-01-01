@@ -1124,13 +1124,7 @@
       "rva": "0x84EC3308",
       "reason": "Locked XDK 9328 /Od emits 156/156 bytes for the canonical static const initializer. Frozen oracle rejects REFHI/REFLO at +0x88/+0x8C to local BSS k_network_session_parameter_high_priority_mask. PE target 0x857E22F8 has only lbl_857E22F8 in symbols.txt and lies in online_lsp_xenon.cpp [0x857E2268,0x857E2344), 76 bytes before network_storage_cache.cpp [0x857E2344,0x857ECD68). All nine session mask initializers and k_player_grade_bits fail local BSS verification at addresses 0x857E22F8 through 0x857E2340."
     },
-    {
-      "tu_file": "src/source/omaha/networking/online/files/online_file_transfer_tasks.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??B?$c_network_http_request_handle@$01@@QBAPQ0@JXZ",
-      "rva": "0x82B0B038",
-      "reason": "Frozen resolve_reference_extent has no symbol or .pdata size. In the retail span bounded by 0x82B0B058, bounded_leaf_extent returns None because neg r3, r8 at 0x82B0B04C (+0x14, word 0x7C6800D0, opcode 31, XO 104) is outside its whitelist. The following blr at 0x82B0B050 cannot be reached by the checker."
-    },
+
     {
       "tu_file": "src/source/omaha/sound/sound_classes.cpp",
       "category": "compiler_version_codegen_mismatch",

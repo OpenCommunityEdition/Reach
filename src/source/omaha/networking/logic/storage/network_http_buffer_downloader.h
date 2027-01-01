@@ -106,6 +106,7 @@ class c_http_game_api_parser
 public:
     c_http_game_api_parser(char const * data, long data_count);
 
+    bool read_dword(char const * key, unsigned long * out_value);
     bool read_long(char const * key, long * out_value);
     bool read_qword(char const * key, unsigned __int64 * out_value);
     bool read_string(char const * key, char * out_value, long max_length);
@@ -138,7 +139,9 @@ public:
     }
 
 private:
-    unsigned char m_parser_data[0x10];
+    char const * m_data;
+    char const * m_current;
+    long m_data_count;
 };
 
 /* ---------- prototypes */

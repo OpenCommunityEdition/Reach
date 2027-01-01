@@ -262,6 +262,7 @@ public:
     operator long c_network_http_request_handle<k_queue_type>::*(void) const;
     bool is_busy(void) const;
     void cancel(void);
+    e_network_http_request_result read_bytes(void * buffer, long length, long * bytes_read, e_network_http_request_queue_failure_reason * failure, long * response_code);
     void swap(c_network_http_request_handle<k_queue_type> & other);
     e_network_http_request_result get_status(long * out_bytes_read, e_network_http_request_queue_failure_reason * out_failure_reason, long * out_http_response_code)
     {

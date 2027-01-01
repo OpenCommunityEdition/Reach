@@ -162,6 +162,21 @@ private:
     bool m_crash_mode;
 };
 
+class c_online_lsp_connection_handle
+{
+public:
+    c_online_lsp_connection_handle(void);
+    ~c_online_lsp_connection_handle(void);
+    bool is_valid(void) const;
+    operator long c_online_lsp_connection_handle::*(void) const;
+    e_online_lsp_server_acquire_result acquire(e_online_lsp_service_type type, long * address, unsigned short * port, char const * description);
+    void connected(void);
+    void disconnect(bool success);
+
+private:
+    long m_token;
+};
+
 /* ---------- prototypes */
 
 void online_lsp_display_services_and_servers(void);

@@ -5,10 +5,13 @@
 /* ---------- headers */
 
 #include "havok/hkbase/hkBaseTypes.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
+
+#include "havok/hkbase/hkBaseTypes.h"
 
 enum hkJobType
 {
@@ -25,6 +28,7 @@ enum hkJobSpuType
 
 struct hkJob
 {
+    inline hkJob() {}
     hkJob(hkJobType type, unsigned char subType, unsigned short size, hkJobSpuType spuType = HK_JOB_SPU_TYPE_DISABLED);
 
     unsigned char m_jobSubType;
@@ -39,9 +43,9 @@ class hkJobQueue
 public:
     struct DynamicData;
     struct JobQueueEntryInput;
-    __declspec(align(16)) struct JobQueueEntry
+    __declspec(align(16)) struct JobQueueEntry : public hkJob
     {
-        unsigned char m_data[128];
+        unsigned char m_data[128 - sizeof(hkJob)];
     };
 
     enum JobStatus;
@@ -59,7 +63,9 @@ public:
     };
 
     JobStatus processAllJobs();
+    void addJob(JobQueueEntry & job, JobPriority priority);
     void addJob(hkJob & job, JobPriority priority);
+    void addJobQueueLocked(DynamicData * data, JobQueueEntry const & job, JobPriority priority);
     JobStatus finishJobAndGetNextJob(const JobQueueEntry * oldJob, JobQueueEntry & nextJob, WaitStatus wait);
     enum JobPopFuncResult { POP_QUEUE_ENTRY, DO_NOT_POP_QUEUE_ENTRY };
     enum JobCreationStatus { JOB_CREATED, NO_JOB_CREATED };

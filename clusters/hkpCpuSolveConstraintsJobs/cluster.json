@@ -1,0 +1,96 @@
+{
+  "cluster": "hkpCpuSolveConstraintsJobs",
+  "description": "havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp (11 functions, 3444 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkJobQueue.h",
+    "src/havok/hkbase/hkString.h",
+    "src/havok/hkpconstraintsolver/hkpSolver.h",
+    "src/havok/hkpconstraintsolver/hkpSolverExport.h",
+    "src/havok/hkpdynamics/hkpConstraintSolverSetup.h",
+    "src/havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.h",
+    "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.h",
+    "src/havok/hkpdynamics/hkpDynamicsJobs.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkCpuSolveConstraintsJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuSolveConstraintsJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x846ba388",
+      "size_bytes": 1188,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp"
+    },
+    {
+      "name": "?hkCpuSolveApplyGravityJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuSolveApplyGravityJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x846ba830",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp"
+    },
+    {
+      "name": "?hkCpuSolveConstraintBatchJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuSolveConstraintBatchJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x846ba960",
+      "size_bytes": 644,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp"
+    },
+    {
+      "name": "?hkCpuSolveIntegrateVelocitiesJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuSolveIntegrateVelocitiesJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x846babe8",
+      "size_bytes": 340,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp"
+    },
+    {
+      "name": "?hkCpuSolveExportResultsJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuSolveExportResultsJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x846bad40",
+      "size_bytes": 312,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp"
+    },
+    {
+      "name": "?memSet16@hkString@@SAXPAXPBXH@Z",
+      "symbol": "?memSet16@hkString@@SAXPAXPBXH@Z",
+      "rva": "0x846bae78",
+      "size_bytes": 504,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp"
+    },
+    {
+      "name": "??0JobQueueEntry@hkJobQueue@@QAA@XZ",
+      "symbol": "??0JobQueueEntry@hkJobQueue@@QAA@XZ",
+      "rva": "0x846bb070",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp"
+    },
+    {
+      "name": "??0hkJob@@QAA@XZ",
+      "symbol": "??0hkJob@@QAA@XZ",
+      "rva": "0x846bb0a0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4hkJobType@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4hkJobType@@E@@QAA@XZ",
+      "rva": "0x846bb0e0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4hkJobSpuType@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4hkJobSpuType@@E@@QAA@XZ",
+      "rva": "0x846bb0f0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@UhkpSolverElemTemp@@@@YAPAUhkpSolverElemTemp@@PAU0@J@Z",
+      "symbol": "??$hkAddByteOffset@UhkpSolverElemTemp@@@@YAPAUhkpSolverElemTemp@@PAU0@J@Z",
+      "rva": "0x846bb100",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuSolveConstraintsJobs.cpp"
+    }
+  ]
+}

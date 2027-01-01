@@ -1,85 +1,149 @@
 /* ---------- headers */
 
-#include "havok\hkpdynamics\hkpCpuSolveConstraintsJobs.h"
+#include "havok/hkpdynamics/hkpCpuSolveConstraintsJobs.h"
 
-/* ---------- constants */
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkJobQueue.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkpconstraintsolver/hkpSolver.h"
+#include "havok/hkpconstraintsolver/hkpSolverExport.h"
+#include "havok/hkpdynamics/hkpConstraintSolverSetup.h"
+#include "havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.h"
+#include "havok/hkpdynamics/hkpDynamicsJobs.h"
+#include "havok/hkpdynamics/hkpWorld.h"
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\World\\Simulation\\Multithreaded\\Cpu\\hkpCpuSolveConstraintsJobs.cpp"
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkJobQueue::JobStatus hkCpuSolveConstraintsJob(
+    hkpMtThreadStructure & threadData,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut)
+{
+    HK_MONITOR_TIMER_LIST("LtIntegrate", "StSolve");
 
-/* ---------- reverse engineering */
+    hkpSolveConstraintsJob & job = reinterpret_cast<hkpSolveConstraintsJob &>(nextJobOut);
+    hkpVelocityAccumulator * accumulators = static_cast<hkpVelocityAccumulator *>(hkAddByteOffset<void>(job.m_buffer, job.m_accumulatorsOffset));
+    hkpJacobianSchema * schemas = static_cast<hkpJacobianSchema *>(hkAddByteOffset<void>(job.m_buffer, job.m_schemaOffset));
+    hkpSolverElemTemp * solverTemp = static_cast<hkpSolverElemTemp *>(hkAddByteOffset<void>(job.m_buffer, job.m_elemTempOffset));
+    {
+        int elemTempSize = (job.m_numMicroSteps * static_cast<int>(sizeof(hkpSolverElemTemp)) + 15) & ~15;
 
-// enum hkJobQueue::JobStatus hkCpuSolveConstraintsJob(struct hkpMtThreadStructure &, class hkJobQueue &, struct hkJobQueue::JobQueueEntry &);
-// enum hkJobQueue::JobStatus hkCpuSolveApplyGravityJob(struct hkpMtThreadStructure &, class hkJobQueue &, struct hkJobQueue::JobQueueEntry &);
-// enum hkJobQueue::JobStatus hkCpuSolveConstraintBatchJob(struct hkpMtThreadStructure &, class hkJobQueue &, struct hkJobQueue::JobQueueEntry &);
-// enum hkJobQueue::JobStatus hkCpuSolveIntegrateVelocitiesJob(struct hkpMtThreadStructure &, class hkJobQueue &, struct hkJobQueue::JobQueueEntry &);
-// enum hkJobQueue::JobStatus hkCpuSolveExportResultsJob(struct hkpMtThreadStructure &, class hkJobQueue &, struct hkJobQueue::JobQueueEntry &);
-// public: static void hkString::memSet16(void *, void const *, int);
-// public: hkJobQueue::JobQueueEntry::JobQueueEntry(void);
-// public: hkJob::hkJob(void);
-// public: hkEnum<enum hkJobType, unsigned char>::hkEnum<enum hkJobType, unsigned char>(void);
-// public: hkEnum<enum hkJobSpuType, unsigned char>::hkEnum<enum hkJobSpuType, unsigned char>(void);
-// struct hkpSolverElemTemp * hkAddByteOffset<struct hkpSolverElemTemp>(struct hkpSolverElemTemp *, long);
+#line 34
+        HK_ASSERT2(0xad7855dd, hkAddByteOffset(solverTemp, elemTempSize) <= hkAddByteOffset(job.m_buffer, job.m_bufferSize), "Internal Error: elemTemp doesn't fit into buffer.");
+#line 35
+        HK_ASSERT2(0xad8766dd, (hkUlong(solverTemp) & 0xf) == 0, "SolverElemTemp buffer not aligned !");
 
-//enum hkJobQueue::JobStatus hkCpuSolveConstraintsJob(struct hkpMtThreadStructure &, class hkJobQueue &, struct hkJobQueue::JobQueueEntry &)
-//{
-//    mangled_ppc("?hkCpuSolveConstraintsJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z");
-//};
+        __declspec(align(16)) hkUint32 zero[4] = { 0, 0, 0, 0 };
+        hkString::memSet16(solverTemp, zero, static_cast<unsigned int>(elemTempSize) >> 4);
+    }
 
-//enum hkJobQueue::JobStatus hkCpuSolveApplyGravityJob(struct hkpMtThreadStructure &, class hkJobQueue &, struct hkJobQueue::JobQueueEntry &)
-//{
-//    mangled_ppc("?hkCpuSolveApplyGravityJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z");
-//};
+    {
+        hkpWorldDynamicsStepInfo & stepInfo = threadData.m_world->m_dynamicsStepInfo;
+        hkSolveConstraints(stepInfo.m_solverInfo, schemas, accumulators, solverTemp);
+    }
 
-//enum hkJobQueue::JobStatus hkCpuSolveConstraintBatchJob(struct hkpMtThreadStructure &, class hkJobQueue &, struct hkJobQueue::JobQueueEntry &)
-//{
-//    mangled_ppc("?hkCpuSolveConstraintBatchJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z");
-//};
+    hkpBuildJacobianTaskHeader * taskHeader = job.m_taskHeader;
+    {
+        hkJobQueue::JobQueueEntry newEntry;
+        new (&newEntry) hkpIntegrateMotionJob(job, *taskHeader);
 
-//enum hkJobQueue::JobStatus hkCpuSolveIntegrateVelocitiesJob(struct hkpMtThreadStructure &, class hkJobQueue &, struct hkJobQueue::JobQueueEntry &)
-//{
-//    mangled_ppc("?hkCpuSolveIntegrateVelocitiesJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z");
-//};
+#line 53
+        HK_ASSERT2(0xad876555, taskHeader->m_solveTasks.m_firstSolveJacobiansTask == HK_NULL, "This must be zero to prevent this job from morphing into a SolverResultsExport job.");
 
-//enum hkJobQueue::JobStatus hkCpuSolveExportResultsJob(struct hkpMtThreadStructure &, class hkJobQueue &, struct hkJobQueue::JobQueueEntry &)
-//{
-//    mangled_ppc("?hkCpuSolveExportResultsJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z");
-//};
+        jobQueue.addJob(newEntry, hkJobQueue::PRIORITY_HIGH);
+    }
 
-//public: static void hkString::memSet16(void *, void const *, int)
-//{
-//    mangled_ppc("?memSet16@hkString@@SAXPAXPBXH@Z");
-//};
+    HK_MONITOR_TIMER("StSolverExport");
+    hkExportImpulsesAndRhs(threadData.m_world->m_dynamicsStepInfo.m_solverInfo, taskHeader->m_solverElemTempBase, taskHeader->m_jacobiansBase, taskHeader->m_accumulatorsBase);
+    HK_MONITOR_TIMER("lt");
 
-//public: hkJobQueue::JobQueueEntry::JobQueueEntry(void)
-//{
-//    mangled_ppc("??0JobQueueEntry@hkJobQueue@@QAA@XZ");
-//};
+    return jobQueue.finishJobAndGetNextJob(&nextJobOut, nextJobOut, hkJobQueue::WAIT_FOR_NEXT_JOB);
+}
 
-//public: hkJob::hkJob(void)
-//{
-//    mangled_ppc("??0hkJob@@QAA@XZ");
-//};
+hkJobQueue::JobStatus hkCpuSolveApplyGravityJob(
+    hkpMtThreadStructure & threadData,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut)
+{
+    HK_MONITOR_TIMER_LIST("LtIntegrate", "StAppGrav");
 
-//public: hkEnum<enum hkJobType, unsigned char>::hkEnum<enum hkJobType, unsigned char>(void)
-//{
-//    mangled_ppc("??0?$hkEnum@W4hkJobType@@E@@QAA@XZ");
-//};
+    hkpSolveApplyGravityJob & job = reinterpret_cast<hkpSolveApplyGravityJob &>(nextJobOut);
+    hkpWorldDynamicsStepInfo & stepInfo = threadData.m_world->m_dynamicsStepInfo;
+    hkSolveApplyGravityByTheSteps(stepInfo.m_solverInfo, job.m_accumulators, job.m_accumulatorsEnd);
 
-//public: hkEnum<enum hkJobSpuType, unsigned char>::hkEnum<enum hkJobSpuType, unsigned char>(void)
-//{
-//    mangled_ppc("??0?$hkEnum@W4hkJobSpuType@@E@@QAA@XZ");
-//};
+    HK_MONITOR_TIMER("lt");
+    return jobQueue.finishJobAndGetNextJob(&nextJobOut, nextJobOut, hkJobQueue::WAIT_FOR_NEXT_JOB);
+}
 
-//struct hkpSolverElemTemp * hkAddByteOffset<struct hkpSolverElemTemp>(struct hkpSolverElemTemp *, long)
-//{
-//    mangled_ppc("??$hkAddByteOffset@UhkpSolverElemTemp@@@@YAPAUhkpSolverElemTemp@@PAU0@J@Z");
-//};
+hkJobQueue::JobStatus hkCpuSolveConstraintBatchJob(
+    hkpMtThreadStructure & threadData,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut)
+{
+    HK_MONITOR_TIMER_LIST("LtIntegrate", "StSolve");
 
+    hkpSolveConstraintBatchJob & job = reinterpret_cast<hkpSolveConstraintBatchJob &>(nextJobOut);
+    hkpVelocityAccumulator * accumulators = job.m_solveConstraintBatchTask->m_accumulators;
+    hkpJacobianSchema const * schemas = job.m_solveConstraintBatchTask->m_schemas;
+    hkpSolverElemTemp * solverTemp = job.m_solveConstraintBatchTask->m_elemTemp;
+    job.m_numSolverSteps = threadData.m_world->m_dynamicsStepInfo.m_solverInfo.m_numMicroSteps;
+
+    if (job.m_currentSolverStep == 0)
+    {
+        int elemTempSize = (job.m_solveConstraintBatchTask->m_elemTempSize + 15) & ~15;
+#line 156
+        HK_ASSERT2(0xad8766de, (hkUlong(solverTemp) & 0xf) == 0, "SolverElemTemp buffer not aligned");
+        __declspec(align(16)) hkUint32 zero[4] = { 0, 0, 0, 0 };
+        hkString::memSet16(solverTemp, zero, static_cast<unsigned int>(elemTempSize) >> 4);
+    }
+
+    {
+        hkpWorldDynamicsStepInfo & stepInfo = threadData.m_world->m_dynamicsStepInfo;
+        hkSolveConstraintsByTheSteps(stepInfo.m_solverInfo, job.m_currentSolverStep, job.m_currentBatch, schemas, accumulators, solverTemp);
+    }
+
+    HK_MONITOR_TIMER("lt");
+    return jobQueue.finishJobAndGetNextJob(&nextJobOut, nextJobOut, hkJobQueue::WAIT_FOR_NEXT_JOB);
+}
+
+hkJobQueue::JobStatus hkCpuSolveIntegrateVelocitiesJob(
+    hkpMtThreadStructure & threadData,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut)
+{
+    HK_MONITOR_TIMER_LIST("LtIntegrate", "StIntVel");
+
+    hkpSolveIntegrateVelocitiesJob & job = reinterpret_cast<hkpSolveIntegrateVelocitiesJob &>(nextJobOut);
+    hkBool result(false);
+    hkpWorldDynamicsStepInfo & stepInfo = threadData.m_world->m_dynamicsStepInfo;
+    hkSolveIntegrateVelocitiesByTheSteps(stepInfo.m_solverInfo, job.m_currentSolverStep, job.m_accumulators, job.m_accumulatorsEnd, result);
+    job.m_isLastSolverStep = result;
+
+    HK_MONITOR_TIMER("lt");
+    return jobQueue.finishJobAndGetNextJob(&nextJobOut, nextJobOut, hkJobQueue::WAIT_FOR_NEXT_JOB);
+}
+
+hkJobQueue::JobStatus hkCpuSolveExportResultsJob(
+    hkpMtThreadStructure & threadData,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut)
+{
+    HK_MONITOR_TIMER_LIST("LtIntegrate", "StSolverExport");
+
+    hkpSolveExportResultsJob & job = reinterpret_cast<hkpSolveExportResultsJob &>(nextJobOut);
+    hkExportImpulsesAndRhs(
+        threadData.m_world->m_dynamicsStepInfo.m_solverInfo,
+        job.m_solveConstraintBatchTask->m_elemTemp,
+        job.m_solveConstraintBatchTask->m_schemas,
+        job.m_solveConstraintBatchTask->m_accumulators);
+
+    HK_MONITOR_TIMER("lt");
+    return jobQueue.finishJobAndGetNextJob(&nextJobOut, nextJobOut, hkJobQueue::WAIT_FOR_NEXT_JOB);
+}
+
+#pragma pop_macro("__FILE_HAVOK__")

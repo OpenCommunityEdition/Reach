@@ -61,6 +61,15 @@ public:
 
     T * val() const { return m_pntr; }
 
+    void setAndDontIncrementRefCount(T * ptr)
+    {
+        if (m_pntr && m_pntr != ptr)
+        {
+            m_pntr->removeReference();
+        }
+        m_pntr = ptr;
+    }
+
     ~hkRefPtr()
     {
         if (m_pntr)

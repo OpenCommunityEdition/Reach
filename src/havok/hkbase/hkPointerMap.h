@@ -79,6 +79,12 @@ inline Value hkPointerMap<Key, Value, Allocator>::getWithDefault(Key key, Value 
 }
 
 template<typename Key, typename Value, typename Allocator>
+inline typename hkPointerMap<Key, Value, Allocator>::Iterator hkPointerMap<Key, Value, Allocator>::findOrInsertKey(Key key, Value value)
+{
+    return m_map.findOrInsertKey((unsigned long)key, (unsigned long)value);
+}
+
+template<typename Key, typename Value, typename Allocator>
 inline typename hkPointerMap<Key, Value, Allocator>::Iterator hkPointerMap<Key, Value, Allocator>::findKey(Key key) const
 {
     return m_map.findKey((unsigned long)key);

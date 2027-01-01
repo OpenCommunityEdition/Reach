@@ -41,6 +41,8 @@ public:
     void setPackfileClassNameRegistry(hkClassNameRegistry const * registry);
     void addAllocation(void * p);
     void addChunk(void * p, int bytes, HK_MEMORY_CLASS memoryClass);
+    void trackObject(void * obj, char const * typeName);
+    void disableDestructors() { m_destructorsEnabled = 0; }
     virtual char const * getName() const;
     virtual void getImportsExports(hkArray<Import> & imports, hkArray<Export> & exports) const;
     virtual void * getContentsPointer(char const * typeName, hkTypeInfoRegistry const * registry) const;
@@ -49,6 +51,7 @@ public:
 
 private:
     friend class hkPackfileObjectUpdateTracker;
+    friend class Copier;
     typedef hkPointerMap<void *, char const *> ObjectMap;
 
     void * m_topLevelObject;

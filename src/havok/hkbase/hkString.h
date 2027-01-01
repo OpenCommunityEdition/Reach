@@ -65,6 +65,7 @@ public:
         }
     }
     static void memSet4(void * dst, int value, int numWords);
+    static void memSet16(void * dst, void const * value, int numQuads);
     static void memClear16(void * dst, int numQuads);
 #ifndef __HAVOK_BASE_H__
 
@@ -188,6 +189,24 @@ inline hkString::hkString(char const * s, int len)
     setLength(len);
     memCpy(m_string.begin(), s, len);
     m_string[len] = 0;
+}
+
+inline void hkString::memSet16(void * dst, void const * value, int numQuads)
+{
+#line 417
+    HK_ASSERT2(0xf021d445, (hkUlong(dst) & 0xf) == 0, "Unaligned address");
+#line 418
+    HK_ASSERT2(0xf021d446, (hkUlong(value) & 0xf) == 0, "Unaligned address");
+    unsigned int const * src = static_cast<unsigned int const *>(value);
+    unsigned int * ptr = static_cast<unsigned int *>(dst);
+    for (int i = 0; i < numQuads; ++i)
+    {
+        ptr[0] = src[0];
+        ptr[1] = src[1];
+        ptr[2] = src[2];
+        ptr[3] = src[3];
+        ptr += 4;
+    }
 }
 
 #pragma pop_macro("__FILE_HAVOK__")

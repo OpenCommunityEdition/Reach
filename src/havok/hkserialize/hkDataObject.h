@@ -16,6 +16,13 @@ class hkDataArray;
 class hkDataClassImpl;
 class hkDataObjectImpl;
 class hkDataArrayImpl;
+class hkVector4;
+class hkQuaternion;
+class hkMatrix3;
+class hkRotation;
+class hkQsTransform;
+class hkMatrix4;
+class hkTransform;
 
 class hkDataObject
 {
@@ -60,6 +67,13 @@ public:
         int asInt() const;
         hkDataArray asArray() const;
         float const * asVec(int size) const;
+        hkVector4 const & asVector4() const { return *reinterpret_cast<hkVector4 const *>(asVec(4)); }
+        hkQuaternion const & asQuaternion() const { return *reinterpret_cast<hkQuaternion const *>(asVec(4)); }
+        hkMatrix3 const & asMatrix3() const { return *reinterpret_cast<hkMatrix3 const *>(asVec(12)); }
+        hkRotation const & asRotation() const { return *reinterpret_cast<hkRotation const *>(asVec(12)); }
+        hkQsTransform const & asQsTransform() const { return *reinterpret_cast<hkQsTransform const *>(asVec(12)); }
+        hkMatrix4 const & asMatrix4() const { return *reinterpret_cast<hkMatrix4 const *>(asVec(16)); }
+        hkTransform const & asTransform() const { return *reinterpret_cast<hkTransform const *>(asVec(16)); }
         char const * asString() const;
         hkDataObject asObject() const;
         float asReal() const;
@@ -150,6 +164,13 @@ public:
     public:
         hkDataObject::Type getType() const;
         float const * asVec(int size) const;
+        hkVector4 const & asVector4() const { return *reinterpret_cast<hkVector4 const *>(asVec(4)); }
+        hkQuaternion const & asQuaternion() const { return *reinterpret_cast<hkQuaternion const *>(asVec(4)); }
+        hkMatrix3 const & asMatrix3() const { return *reinterpret_cast<hkMatrix3 const *>(asVec(12)); }
+        hkRotation const & asRotation() const { return *reinterpret_cast<hkRotation const *>(asVec(12)); }
+        hkQsTransform const & asQsTransform() const { return *reinterpret_cast<hkQsTransform const *>(asVec(12)); }
+        hkMatrix4 const & asMatrix4() const { return *reinterpret_cast<hkMatrix4 const *>(asVec(16)); }
+        hkTransform const & asTransform() const { return *reinterpret_cast<hkTransform const *>(asVec(16)); }
         char const * asString() const;
         float asReal() const;
         int asInt() const;

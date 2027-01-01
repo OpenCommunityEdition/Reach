@@ -24,15 +24,11 @@ struct hkpMtThreadStructure
 {
     hkpMtThreadStructure();
 
-    int m_reserved0;
+    hkpWorld * m_world;
     int m_reserved1;
     int m_reserved2;
     int m_reserved3;
     hkpConstraintQueryIn m_constraintQueryIn;
-};
-
-class hkpFireJacobianSetupCallback : public hkpDynamicsJob
-{
 };
 
 class hkpSingleThreadedJobsOnIsland
@@ -51,4 +47,3 @@ public:
 /* ---------- public code */
 
 #endif // __HKPCPUFIREJACOBIANSETUPCALLBACKJOB_H__
-

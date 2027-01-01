@@ -111,6 +111,10 @@ public:
     {
         return m_class != HK_NULL;
     }
+    hkBool hasEnumClass() const
+    {
+        return m_enum != HK_NULL;
+    }
 
     char const * m_name;
     hkClass const * m_class;

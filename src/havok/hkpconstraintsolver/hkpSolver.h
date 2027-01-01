@@ -13,6 +13,8 @@ struct hkpSolverElemTemp
     float m_impulseApplied;
 };
 
+struct hkpSolverInfo;
+class hkpJacobianSchema;
 class hkSimdReal;
 class hkpVelocityAccumulator;
 class hkp1Lin2AngJacobian;
@@ -30,6 +32,18 @@ namespace hkSolver
 }
 
 /* ---------- prototypes */
+
+extern "C"
+{
+    int hkSolveConstraints(hkpSolverInfo const & info, hkpJacobianSchema const * schemas,
+        hkpVelocityAccumulator * accumulators, hkpSolverElemTemp * elemTemp);
+    void hkSolveApplyGravityByTheSteps(hkpSolverInfo const & info,
+        hkpVelocityAccumulator * accumulators, hkpVelocityAccumulator * accumulatorsEnd);
+    int hkSolveConstraintsByTheSteps(hkpSolverInfo const & info, int stepIndex, int numSteps,
+        hkpJacobianSchema const * schemas, hkpVelocityAccumulator * accumulators, hkpSolverElemTemp * elemTemp);
+    int hkSolveIntegrateVelocitiesByTheSteps(hkpSolverInfo const & info, int stepIndex,
+        hkpVelocityAccumulator * accumulators, hkpVelocityAccumulator * accumulatorsEnd, class hkBool & isLastStep);
+}
 
 /* ---------- globals */
 

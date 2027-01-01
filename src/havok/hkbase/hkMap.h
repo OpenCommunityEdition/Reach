@@ -112,6 +112,7 @@ public:
     Iterator getIterator() const;
     Iterator getNext(Iterator iterator) const;
     Iterator findKey(Key key) const;
+    Iterator findOrInsertKey(Key key, Value value);
     hkBool isValid(Iterator it) const;
     Value getValue(Iterator it) const;
     void remove(Iterator it);

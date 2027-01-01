@@ -18,6 +18,8 @@ class hkpVelocityAccumulator;
 struct hkpBuildJacobianTask;
 struct hkpSolveConstraintBatchTask;
 struct hkpSolverElemTemp;
+struct hkpSolverResults;
+struct hkpImpulseLimitBreachedHeader;
 
 struct hkpBuildJacobianTaskCollection
 {
@@ -31,11 +33,27 @@ struct hkpBuildJacobianTaskCollection
     int m_numCallbackPairs;
 };
 
+struct __declspec(align(16)) hkpSolveConstraintBatchTask
+{
+    hkpSolveConstraintBatchTask();
+
+    hkpSolveConstraintBatchTask * m_nextTask;
+    int m_numSchemas;
+    hkpVelocityAccumulator * m_accumulators;
+    hkpJacobianSchema * m_schemas;
+    hkpSolverElemTemp * m_elemTemp;
+    int m_numElemTemp;
+    int m_elemTempSize;
+    hkBool m_isLastTaskInBatch;
+    hkUint16 m_numNextBatchTasks;
+    hkpSolveConstraintBatchTask * m_firstTaskOfNextBatch;
+};
+
 struct hkpSolveJacobiansTaskCollection
 {
     hkpSolveJacobiansTaskCollection();
 
-    hkpSolveConstraintBatchTask * m_firstTask;
+    hkpSolveConstraintBatchTask * m_firstSolveJacobiansTask;
     hkUint16 m_numTasks;
 };
 
@@ -52,9 +70,9 @@ struct __declspec(align(16)) hkpBuildJacobianTaskHeader
     char * m_buffer;
     int m_bufferSize;
     int m_solverTempBufferOffset;
-    hkBool m_needsBroadphase;
-    hkBool m_splitIsland;
-    int m_numTasks;
+    unsigned char m_needsBroadphase;
+    unsigned char m_splitIsland;
+    hkpImpulseLimitBreachedHeader * m_breachedHeader;
 
     __declspec(align(16)) hkpVelocityAccumulator * m_accumulatorsBase;
     hkpVelocityAccumulator * m_accumulatorsEnd;
@@ -64,12 +82,12 @@ struct __declspec(align(16)) hkpBuildJacobianTaskHeader
     hkpSolverElemTemp * m_solverElemTempBase;
     int m_numSolverResults;
     int m_numSolverElemTemps;
-    void * m_constraintQueryIn;
+    hkpSolverResults * m_solverResultsBase;
     hkpEntity ** m_entities;
-    hkUint16 m_numEntities;
+    hkUint16 m_numAllEntities;
     hkUint16 m_entitiesCapacity;
     hkBool m_solveInSingleThread;
-    hkBool m_hasExportResults;
+    hkBool m_solveInSingleThreadOnPpuOnly;
     hkArray<hkpSimulationIsland *> m_newSplitIslands;
     hkpBuildJacobianTaskCollection m_tasks;
     hkpSolveJacobiansTaskCollection m_solveTasks;
@@ -82,4 +100,3 @@ struct __declspec(align(16)) hkpBuildJacobianTaskHeader
 /* ---------- public code */
 
 #endif // __HKPCONSTRAINTSOLVERSETUP_H__
-

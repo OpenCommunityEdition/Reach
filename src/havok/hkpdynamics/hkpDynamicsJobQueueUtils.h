@@ -4,9 +4,26 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkJobQueue.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+struct hkpImpulseLimitBreachedHeader
+{
+    int m_numBreached;
+    hkpImpulseLimitBreachedHeader * m_next;
+};
+
+class hkpJobQueueUtils
+{
+public:
+    static hkJobQueue::JobPopFuncResult popDynamicsJob(hkJobQueue & jobQueue, hkJobQueue::DynamicData * jobQueueData,
+        hkJobQueue::JobQueueEntry & jobIn, hkJobQueue::JobQueueEntry & jobOut);
+    static hkJobQueue::JobCreationStatus finishDynamicsJob(hkJobQueue & jobQueue, hkJobQueue::DynamicData * jobQueueData,
+        hkJobQueue::JobQueueEntry const & jobIn, hkJobQueue::JobQueueEntryInput & newJobCreated);
+};
 
 /* ---------- prototypes */
 

@@ -8,7 +8,15 @@
 
 /* ---------- definitions */
 
+struct hkpSolverInfo;
+struct hkpSolverElemTemp;
+class hkpJacobianSchema;
+class hkpVelocityAccumulator;
+
 /* ---------- prototypes */
+
+extern "C" void hkExportImpulsesAndRhs(hkpSolverInfo const & info, hkpSolverElemTemp const * elemTemp,
+    hkpJacobianSchema const * schemas, hkpVelocityAccumulator const * accumulators);
 
 /* ---------- globals */
 

@@ -1,0 +1,90 @@
+{
+  "cluster": "hkpDefaultWorldMemoryWatchDogClass",
+  "description": "havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp (11 functions, 740 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDog.h",
+    "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpDefaultWorldMemoryWatchDog@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpDefaultWorldMemoryWatchDog@@SAABVhkClass@@XZ",
+      "rva": "0x84012238",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpDefaultWorldMemoryWatchDog@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpDefaultWorldMemoryWatchDog@@YAXPAXH@Z",
+      "rva": "0x84012248",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpDefaultWorldMemoryWatchDog@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpDefaultWorldMemoryWatchDog@@YAXPAX@Z",
+      "rva": "0x840122b8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpDefaultWorldMemoryWatchDog@@YAPBXXZ",
+      "symbol": "?getVtablehkpDefaultWorldMemoryWatchDog@@YAPBXXZ",
+      "rva": "0x840122f8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp"
+    },
+    {
+      "name": "??2hkWorldMemoryAvailableWatchDog@@SAPAXIPAX@Z",
+      "symbol": "??2hkWorldMemoryAvailableWatchDog@@SAPAXIPAX@Z",
+      "rva": "0x84012358",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp"
+    },
+    {
+      "name": "??0hkpDefaultWorldMemoryWatchDog@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpDefaultWorldMemoryWatchDog@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84012368",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp"
+    },
+    {
+      "name": "??0hkWorldMemoryAvailableWatchDog@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkWorldMemoryAvailableWatchDog@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x840123b0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp"
+    },
+    {
+      "name": "merged_840123F8",
+      "symbol": "merged_840123F8",
+      "rva": "0x840123f8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp"
+    },
+    {
+      "name": "??1hkpDefaultWorldMemoryWatchDog@@UAA@XZ",
+      "symbol": "??1hkpDefaultWorldMemoryWatchDog@@UAA@XZ",
+      "rva": "0x84012440",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp"
+    },
+    {
+      "name": "??__EhkpDefaultWorldMemoryWatchDogClass@@YAXXZ",
+      "symbol": "??__EhkpDefaultWorldMemoryWatchDogClass@@YAXXZ",
+      "rva": "0x85025178",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp"
+    },
+    {
+      "name": "??__EhkpDefaultWorldMemoryWatchDogTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpDefaultWorldMemoryWatchDogTypeInfo@@YAXXZ",
+      "rva": "0x850251f8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpDefaultWorldMemoryWatchDogClass.cpp"
+    }
+  ]
+}

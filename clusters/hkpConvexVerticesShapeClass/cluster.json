@@ -1,0 +1,85 @@
+{
+  "cluster": "hkpConvexVerticesShapeClass",
+  "description": "havok/hkpcollide/hkpConvexVerticesShapeClass.cpp (10 functions, 684 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpConvexVerticesShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCompressedMeshShape.h",
+    "src/havok/hkpcollide/hkpConvexShape.h",
+    "src/havok/hkpcollide/hkpConvexVerticesShapeClass.h",
+    "src/havok/hkpcollide/hkpShape.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@FourVectors@hkpConvexVerticesShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@FourVectors@hkpConvexVerticesShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f74348",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesShapeClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpConvexVerticesShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpConvexVerticesShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f74358",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpConvexVerticesShapeFourVectors@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpConvexVerticesShapeFourVectors@@YAXPAX@Z",
+      "rva": "0x83f74368",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpConvexVerticesShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpConvexVerticesShape@@YAXPAXH@Z",
+      "rva": "0x83f74370",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpConvexVerticesShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpConvexVerticesShape@@YAXPAX@Z",
+      "rva": "0x83f743e0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpConvexVerticesShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpConvexVerticesShape@@YAPBXXZ",
+      "rva": "0x83f74420",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpConvexVerticesShapeFourVectorsClass@@YAXXZ",
+      "symbol": "??__EhkpConvexVerticesShapeFourVectorsClass@@YAXXZ",
+      "rva": "0x8501a0a8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpConvexVerticesShapeFourVectorsTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpConvexVerticesShapeFourVectorsTypeInfo@@YAXXZ",
+      "rva": "0x8501a128",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpConvexVerticesShapeClass@@YAXXZ",
+      "symbol": "??__EhkpConvexVerticesShapeClass@@YAXXZ",
+      "rva": "0x8501a168",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpConvexVerticesShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpConvexVerticesShapeTypeInfo@@YAXXZ",
+      "rva": "0x8501a1e8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpConvexVerticesShapeClass.cpp"
+    }
+  ]
+}

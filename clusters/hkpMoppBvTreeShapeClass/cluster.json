@@ -1,0 +1,63 @@
+{
+  "cluster": "hkpMoppBvTreeShapeClass",
+  "description": "havok/hkpcollide/hkpMoppBvTreeShapeClass.cpp (7 functions, 604 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpMoppBvTreeShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBvTreeShape.h",
+    "src/havok/hkpcollide/hkpMoppBvTreeShapeClass.h",
+    "src/havok/hkpcollide/hkpShape.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpMoppBvTreeShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpMoppBvTreeShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f72288",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpMoppBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpMoppBvTreeShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpMoppBvTreeShape@@YAXPAXH@Z",
+      "rva": "0x83f72298",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpMoppBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpMoppBvTreeShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpMoppBvTreeShape@@YAXPAX@Z",
+      "rva": "0x83f72308",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpMoppBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpMoppBvTreeShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpMoppBvTreeShape@@YAPBXXZ",
+      "rva": "0x83f72348",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpMoppBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkMoppBvTreeShapeBaseClass@@YAXXZ",
+      "symbol": "??__EhkMoppBvTreeShapeBaseClass@@YAXXZ",
+      "rva": "0x85017d20",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpMoppBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpMoppBvTreeShapeClass@@YAXXZ",
+      "symbol": "??__EhkpMoppBvTreeShapeClass@@YAXXZ",
+      "rva": "0x85017da0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpMoppBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpMoppBvTreeShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpMoppBvTreeShapeTypeInfo@@YAXXZ",
+      "rva": "0x85017e20",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpMoppBvTreeShapeClass.cpp"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 #include "havok\hkpcollide\hkpBoxShapeClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,48 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkInternalClassMember const hkpBoxShape::Members[] =
+{
+    { "halfExtents", 0, 0, 12, 0, 0, 0, offsetof(hkpBoxShape, m_halfExtents), 0 },
+};
+
+hkClass const hkpBoxShapeClass(
+    "hkpBoxShape", &hkpConvexShapeClass, sizeof(hkpBoxShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpBoxShape::Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpBoxShape::staticClass()
+{
+    return hkpBoxShapeClass;
+}
+
+void finishLoadedObjecthkpBoxShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpBoxShape(flag);
+}
+
+void cleanupLoadedObjecthkpBoxShape(void * object)
+{
+    static_cast<hkpBoxShape *>(object)->~hkpBoxShape();
+}
+
+void const * getVtablehkpBoxShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpBoxShape)];
+    } storage;
+    new (storage.bytes) hkpBoxShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpBoxShapeTypeInfo(
+    "hkpBoxShape", finishLoadedObjecthkpBoxShape, cleanupLoadedObjecthkpBoxShape, getVtablehkpBoxShape());
 
 /* ---------- private code */
 

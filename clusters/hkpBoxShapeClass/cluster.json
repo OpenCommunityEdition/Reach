@@ -1,0 +1,56 @@
+{
+  "cluster": "hkpBoxShapeClass",
+  "description": "havok/hkpcollide/hkpBoxShapeClass.cpp (6 functions, 476 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpBoxShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBoxShapeClass.h",
+    "src/havok/hkpcollide/hkpConvexShape.h",
+    "src/havok/hkpcollide/hkpShape.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpBoxShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpBoxShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f79010",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpBoxShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpBoxShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpBoxShape@@YAXPAXH@Z",
+      "rva": "0x83f79020",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpBoxShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpBoxShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpBoxShape@@YAXPAX@Z",
+      "rva": "0x83f79090",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpBoxShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpBoxShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpBoxShape@@YAPBXXZ",
+      "rva": "0x83f790d0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpBoxShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpBoxShapeClass@@YAXXZ",
+      "symbol": "??__EhkpBoxShapeClass@@YAXXZ",
+      "rva": "0x8501ca40",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpBoxShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpBoxShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpBoxShapeTypeInfo@@YAXXZ",
+      "rva": "0x8501cac0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpBoxShapeClass.cpp"
+    }
+  ]
+}

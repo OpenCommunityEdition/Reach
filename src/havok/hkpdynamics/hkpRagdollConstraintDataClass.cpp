@@ -14,6 +14,114 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassEnumItem const AxisItems[] =
+{
+    { hkpRagdollConstraintData::Atoms::AXIS_TWIST, "AXIS_TWIST" },
+    { hkpRagdollConstraintData::Atoms::AXIS_PLANES, "AXIS_PLANES" },
+    { hkpRagdollConstraintData::Atoms::AXIS_CROSS_PRODUCT, "AXIS_CROSS_PRODUCT" }
+};
+
+static hkInternalClassEnum const hkpRagdollConstraintDataAtomsEnums[] =
+{
+    { "Axis", AxisItems, 3, 0, 0 }
+};
+
+hkClassEnum const * hkpRagdollConstraintDataAtomsAxisEnum = reinterpret_cast<hkClassEnum const *>(hkpRagdollConstraintDataAtomsEnums);
+
+static hkInternalClassMember const hkpRagdollConstraintDataAtomsClass_Members[] =
+{
+    { "transforms", &hkpSetLocalTransformsConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpRagdollConstraintData::Atoms, m_transforms), 0 },
+    { "ragdollMotors", &hkpRagdollMotorConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpRagdollConstraintData::Atoms, m_ragdollMotors), 0 },
+    { "angFriction", &hkpAngFrictionConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpRagdollConstraintData::Atoms, m_angFriction), 0 },
+    { "twistLimit", &hkpTwistLimitConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpRagdollConstraintData::Atoms, m_twistLimit), 0 },
+    { "coneLimit", &hkpConeLimitConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpRagdollConstraintData::Atoms, m_coneLimit), 0 },
+    { "planesLimit", &hkpConeLimitConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpRagdollConstraintData::Atoms, m_planesLimit), 0 },
+    { "ballSocket", &hkpBallSocketConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpRagdollConstraintData::Atoms, m_ballSocket), 0 }
+};
+
+hkClass const hkpRagdollConstraintDataAtomsClass(
+    "hkpRagdollConstraintDataAtoms", 0, sizeof(hkpRagdollConstraintData::Atoms), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkpRagdollConstraintDataAtomsEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkpRagdollConstraintDataAtomsClass_Members), 7,
+    0, 0, 0, 0);
+
+hkClass const & hkpRagdollConstraintData::Atoms::staticClass()
+{
+    return hkpRagdollConstraintDataAtomsClass;
+}
+
+void finishLoadedObjecthkpRagdollConstraintDataAtoms(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpRagdollConstraintData::Atoms(flag);
+}
+
+void cleanupLoadedObjecthkpRagdollConstraintDataAtoms(void * object)
+{
+    static_cast<hkpRagdollConstraintData::Atoms *>(object)->~Atoms();
+}
+
+hkTypeInfo const hkpRagdollConstraintDataAtomsTypeInfo("hkpRagdollConstraintDataAtoms", finishLoadedObjecthkpRagdollConstraintDataAtoms, cleanupLoadedObjecthkpRagdollConstraintDataAtoms, 0);
+
+static hkInternalClassEnumItem const MotorIndexItems[] =
+{
+    { hkpRagdollConstraintData::MOTOR_TWIST, "MOTOR_TWIST" },
+    { hkpRagdollConstraintData::MOTOR_PLANE, "MOTOR_PLANE" },
+    { hkpRagdollConstraintData::MOTOR_CONE, "MOTOR_CONE" }
+};
+
+static hkInternalClassEnum const hkpRagdollConstraintDataEnums[] =
+{
+    { "MotorIndex", MotorIndexItems, 3, 0, 0 }
+};
+
+hkClassEnum const * hkpRagdollConstraintDataMotorIndexEnum = reinterpret_cast<hkClassEnum const *>(hkpRagdollConstraintDataEnums);
+
+static hkInternalClassMember const hkpRagdollConstraintDataClass_Members[] =
+{
+    { "atoms", &hkpRagdollConstraintDataAtomsClass, 0, 25, 0, 0, 256, offsetof(hkpRagdollConstraintData, m_atoms), 0 }
+};
+
+hkClass const hkpRagdollConstraintDataClass(
+    "hkpRagdollConstraintData", &hkpConstraintDataClass, sizeof(hkpRagdollConstraintData), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkpRagdollConstraintDataEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkpRagdollConstraintDataClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpRagdollConstraintData::staticClass()
+{
+    return hkpRagdollConstraintDataClass;
+}
+
+void finishLoadedObjecthkpRagdollConstraintData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpRagdollConstraintData(flag);
+}
+
+void cleanupLoadedObjecthkpRagdollConstraintData(void * object)
+{
+    static_cast<hkpRagdollConstraintData *>(object)->~hkpRagdollConstraintData();
+}
+
+void const * getVtablehkpRagdollConstraintData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpRagdollConstraintData)];
+    } storage;
+    new (storage.bytes) hkpRagdollConstraintData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpRagdollConstraintDataTypeInfo("hkpRagdollConstraintData", finishLoadedObjecthkpRagdollConstraintData, cleanupLoadedObjecthkpRagdollConstraintData, getVtablehkpRagdollConstraintData());
+
 /* ---------- reverse engineering */
 
 // const hkpRagdollConstraintData::`RTTI Complete Object Locator'; // "??_R4hkpRagdollConstraintData@@6B@"

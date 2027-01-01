@@ -1,0 +1,62 @@
+{
+  "cluster": "hkpShapeContainerClass",
+  "description": "havok/hkpcollide/hkpShapeContainerClass.cpp (7 functions, 596 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpShapeContainerClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpShapeContainer.h",
+    "src/havok/hkpcollide/hkpShapeContainerClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpSingleShapeContainer@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpSingleShapeContainer@@SAABVhkClass@@XZ",
+      "rva": "0x83f72168",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpShapeContainerClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpSingleShapeContainer@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpSingleShapeContainer@@YAXPAXH@Z",
+      "rva": "0x83f72178",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpShapeContainerClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpSingleShapeContainer@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpSingleShapeContainer@@YAXPAX@Z",
+      "rva": "0x83f721e8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpShapeContainerClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpSingleShapeContainer@@YAPBXXZ",
+      "symbol": "?getVtablehkpSingleShapeContainer@@YAPBXXZ",
+      "rva": "0x83f72228",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpShapeContainerClass.cpp"
+    },
+    {
+      "name": "??__EhkpShapeContainerClass@@YAXXZ",
+      "symbol": "??__EhkpShapeContainerClass@@YAXXZ",
+      "rva": "0x85017010",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpcollide/hkpShapeContainerClass.cpp"
+    },
+    {
+      "name": "??__EhkpSingleShapeContainerClass@@YAXXZ",
+      "symbol": "??__EhkpSingleShapeContainerClass@@YAXXZ",
+      "rva": "0x85017088",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpShapeContainerClass.cpp"
+    },
+    {
+      "name": "??__EhkpSingleShapeContainerTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpSingleShapeContainerTypeInfo@@YAXXZ",
+      "rva": "0x85017108",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpShapeContainerClass.cpp"
+    }
+  ]
+}

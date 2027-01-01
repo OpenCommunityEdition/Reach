@@ -14,6 +14,49 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+hkInternalClassMember const hkpDefaultWorldMemoryWatchDog::Members[] =
+{
+    { "freeHeapMemoryRequested", 0, 0, 7, 0, 0, 0, offsetof(hkpDefaultWorldMemoryWatchDog, m_freeHeapMemoryRequested), 0 }
+};
+
+hkClass const hkpDefaultWorldMemoryWatchDogClass(
+    "hkpDefaultWorldMemoryWatchDog", &hkWorldMemoryAvailableWatchDogClass, sizeof(hkpDefaultWorldMemoryWatchDog), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpDefaultWorldMemoryWatchDog::Members), 1,
+    0, 0, 0, 1);
+
+hkClass const & hkpDefaultWorldMemoryWatchDog::staticClass()
+{
+    return hkpDefaultWorldMemoryWatchDogClass;
+}
+
+void finishLoadedObjecthkpDefaultWorldMemoryWatchDog(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpDefaultWorldMemoryWatchDog(flag);
+}
+
+void cleanupLoadedObjecthkpDefaultWorldMemoryWatchDog(void * object)
+{
+    static_cast<hkpDefaultWorldMemoryWatchDog *>(object)->~hkpDefaultWorldMemoryWatchDog();
+}
+
+void const * getVtablehkpDefaultWorldMemoryWatchDog()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpDefaultWorldMemoryWatchDog)];
+    } storage;
+    new (storage.bytes) hkpDefaultWorldMemoryWatchDog(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpDefaultWorldMemoryWatchDogTypeInfo("hkpDefaultWorldMemoryWatchDog", finishLoadedObjecthkpDefaultWorldMemoryWatchDog, cleanupLoadedObjecthkpDefaultWorldMemoryWatchDog, getVtablehkpDefaultWorldMemoryWatchDog());
+
 /* ---------- reverse engineering */
 
 // public: static struct hkInternalClassMember const *const const hkpDefaultWorldMemoryWatchDog::Members; // "?Members@hkpDefaultWorldMemoryWatchDog@@2QBUhkInternalClassMember@@B"

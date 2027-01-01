@@ -1,0 +1,76 @@
+{
+  "cluster": "hkpMaterialClass",
+  "description": "havok/hkpdynamics/hkpMaterialClass.cpp (9 functions, 928 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpMaterialClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpMaterial.h",
+    "src/havok/hkpdynamics/hkpMaterialClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpMaterial@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpMaterial@@SAABVhkClass@@XZ",
+      "rva": "0x8400e320",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpMaterialClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpMaterial@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpMaterial@@YAXPAXH@Z",
+      "rva": "0x8400e330",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpMaterialClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpMaterial@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpMaterial@@YAXPAX@Z",
+      "rva": "0x8400e3a0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpMaterialClass.cpp"
+    },
+    {
+      "name": "??2hkpMaterial@@SAPAXIPAX@Z",
+      "symbol": "??2hkpMaterial@@SAPAXIPAX@Z",
+      "rva": "0x8400e3a8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpMaterialClass.cpp"
+    },
+    {
+      "name": "??0hkpMaterial@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpMaterial@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8400e428",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpMaterialClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4ResponseType@hkpMaterial@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4ResponseType@hkpMaterial@@C@@QAA@XZ",
+      "rva": "0x8400e458",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpMaterialClass.cpp"
+    },
+    {
+      "name": "??__E?Members@hkpMaterial@@2QBUhkInternalClassMember@@B@@YAXXZ",
+      "symbol": "??__E?Members@hkpMaterial@@2QBUhkInternalClassMember@@B@@YAXXZ",
+      "rva": "0x85020dc0",
+      "size_bytes": 416,
+      "tu_file": "src/havok/hkpdynamics/hkpMaterialClass.cpp"
+    },
+    {
+      "name": "??__EhkpMaterialClass@@YAXXZ",
+      "symbol": "??__EhkpMaterialClass@@YAXXZ",
+      "rva": "0x85020f60",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpMaterialClass.cpp"
+    },
+    {
+      "name": "??__EhkpMaterialTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpMaterialTypeInfo@@YAXXZ",
+      "rva": "0x85020fe0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpMaterialClass.cpp"
+    }
+  ]
+}

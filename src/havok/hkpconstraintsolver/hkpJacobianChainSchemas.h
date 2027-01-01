@@ -12,6 +12,10 @@
 
 typedef unsigned long hkUlong;
 
+class hkpVelocityAccumulatorOffset;
+class hkVector4;
+struct hkpConstraintChainTriple;
+struct hkpConstraintChainMatrixTriple;
 class hkpJacobianSchema;
 class hkp1Lin2AngJacobian;
 class hkp2AngJacobian;
@@ -19,6 +23,11 @@ class hkp2AngJacobian;
 class hkpJacobianStiffSpringChainSchema
 {
 public:
+    void * getEnd();
+    void initStiffSpringChainSchema(int numConstraints, hkpVelocityAccumulatorOffset * offsets, float tau, float damping);
+    hkpVelocityAccumulatorOffset * getAccumulatorOffsetsBase();
+    hkpConstraintChainTriple * getMatrixBuffer();
+    float * getTempBuffer();
     static hkp1Lin2AngJacobian * getJacobians(hkpJacobianSchema * schema);
 
     hkUint16 m_numConstraints;
@@ -31,6 +40,11 @@ public:
 class hkpJacobianBallSocketChainSchema
 {
 public:
+    void * getEnd();
+    void initBallSocketChainSchema(int numConstraints, hkpVelocityAccumulatorOffset * offsets, float tau, float damping);
+    hkpVelocityAccumulatorOffset * getAccumulatorOffsetsBase();
+    hkpConstraintChainMatrixTriple * getMatrixBuffer();
+    hkVector4 * getTempBuffer();
     static hkp1Lin2AngJacobian * getJacobians(hkpJacobianSchema * schema);
 
     hkUint16 m_numConstraints;

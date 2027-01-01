@@ -15,6 +15,11 @@ class hkpMoppPrimitiveInfo;
 class hkpMoppVirtualMachine
 {
 protected:
+
+    static int read24(unsigned char const * code);
+    static int toIntMin(float value);
+    static int toIntMax(float value);
+    void initQuery(hkArray<hkpMoppPrimitiveInfo> * primitives);
     void addHit(unsigned int primitiveId, const unsigned int properties[]);
     hkArray<hkpMoppPrimitiveInfo> * m_primitives;
 };

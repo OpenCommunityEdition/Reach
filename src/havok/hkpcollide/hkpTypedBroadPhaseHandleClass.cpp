@@ -2,6 +2,8 @@
 
 #include "havok\hkpcollide\hkpTypedBroadPhaseHandleClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,43 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkpBroadPhaseHandle::hkpBroadPhaseHandle(hkFinishLoadedObjectFlag)
+{
+    // Preserve the serialized ID.
+}
+
+hkInternalClassMember const hkpTypedBroadPhaseHandle::Members[] =
+{
+    { "type", 0, 0, 3, 0, 0, 0, offsetof(hkpTypedBroadPhaseHandle, m_type), 0 },
+    { "ownerOffset", 0, 0, 3, 0, 0, 1024, offsetof(hkpTypedBroadPhaseHandle, m_ownerOffset), 0 },
+    { "objectQualityType", 0, 0, 3, 0, 0, 0, offsetof(hkpTypedBroadPhaseHandle, m_objectQualityType), 0 },
+    { "collisionFilterInfo", 0, 0, 8, 0, 0, 0, offsetof(hkpTypedBroadPhaseHandle, m_collisionFilterInfo), 0 }
+};
+
+hkClass const hkpTypedBroadPhaseHandleClass(
+    "hkpTypedBroadPhaseHandle", &hkpBroadPhaseHandleClass, sizeof(hkpTypedBroadPhaseHandle), 0, 0,
+    0, 0, reinterpret_cast<hkClassMember const *>(hkpTypedBroadPhaseHandle::Members), 4,
+    0, 0, 0, 0);
+
+hkClass const & hkpTypedBroadPhaseHandle::staticClass()
+{
+    return hkpTypedBroadPhaseHandleClass;
+}
+
+void finishLoadedObjecthkpTypedBroadPhaseHandle(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpTypedBroadPhaseHandle(flag);
+}
+
+void cleanupLoadedObjecthkpTypedBroadPhaseHandle(void * object)
+{
+    static_cast<hkpTypedBroadPhaseHandle *>(object)->~hkpTypedBroadPhaseHandle();
+}
+
+hkTypeInfo const hkpTypedBroadPhaseHandleTypeInfo("hkpTypedBroadPhaseHandle", finishLoadedObjecthkpTypedBroadPhaseHandle, cleanupLoadedObjecthkpTypedBroadPhaseHandle, 0);
 
 /* ---------- private code */
 

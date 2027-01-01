@@ -14,6 +14,9 @@ class hkMatrix3
 {
 public:
     hkMatrix3();
+    void operator=(hkMatrix3 const & other);
+    void setZero();
+    void _setTranspose(hkMatrix3 const & other);
     float & operator()(int row, int column);
     hkVector4 & getColumn(int index);
     hkVector4 const & getColumn(int index) const;
@@ -29,6 +32,9 @@ private:
 };
 
 /* ---------- prototypes */
+
+extern "C" void hkMatrix3_setMulMat3Mat3(hkMatrix3 * result, hkMatrix3 const * a, hkMatrix3 const * b);
+extern "C" void hkMatrix3_invertSymmetric(hkMatrix3 * matrix);
 
 /* ---------- globals */
 

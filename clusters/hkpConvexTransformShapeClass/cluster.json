@@ -1,0 +1,55 @@
+{
+  "cluster": "hkpConvexTransformShapeClass",
+  "description": "havok/hkpcollide/hkpConvexTransformShapeClass.cpp (6 functions, 476 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpConvexTransformShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpConvexShape.h",
+    "src/havok/hkpcollide/hkpConvexTransformShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpConvexTransformShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpConvexTransformShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f782c0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpConvexTransformShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpConvexTransformShape@@YAXPAXH@Z",
+      "rva": "0x83f782d0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpConvexTransformShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpConvexTransformShape@@YAXPAX@Z",
+      "rva": "0x83f78340",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpConvexTransformShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpConvexTransformShape@@YAPBXXZ",
+      "rva": "0x83f78380",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpConvexTransformShapeClass@@YAXXZ",
+      "symbol": "??__EhkpConvexTransformShapeClass@@YAXXZ",
+      "rva": "0x8501c4c0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpConvexTransformShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpConvexTransformShapeTypeInfo@@YAXXZ",
+      "rva": "0x8501c540",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShapeClass.cpp"
+    }
+  ]
+}

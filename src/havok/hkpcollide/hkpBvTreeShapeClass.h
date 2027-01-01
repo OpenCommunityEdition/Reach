@@ -4,13 +4,26 @@
 
 /* ---------- headers */
 
+#include "havok/hkpcollide/hkpBvTreeShape.h"
+#include "havok/hkbase/hkClassEnum.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
+struct hkpBvTreeShapeDefaults
+{
+    int offsets[1];
+    unsigned char bvTreeType;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+extern hkClassEnum const * hkpBvTreeShapeBvTreeTypeEnum;
+extern hkClass const hkpShapeClass;
+extern hkClass const hkpBvTreeShapeClass;
 
 /* ---------- public code */
 

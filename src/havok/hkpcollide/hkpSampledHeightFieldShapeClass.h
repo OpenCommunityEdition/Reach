@@ -4,13 +4,63 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+#include "havok/hkbase/hkClassEnum.h"
+#include "havok/hkbase/hkVector4.h"
+#include "havok/hkpcollide/hkpShape.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
+class hkpHeightFieldShape : public hkpShape
+{
+public:
+    explicit hkpHeightFieldShape(hkFinishLoadedObjectFlag flag);
+    virtual ~hkpHeightFieldShape();
+};
+
+class hkpSampledHeightFieldShape : public hkpHeightFieldShape
+{
+public:
+    enum HeightFieldType
+    {
+        HEIGHTFIELD_STORAGE,
+        HEIGHTFIELD_COMPRESSED,
+        HEIGHTFIELD_USER,
+        HEIGHTFIELD_MAX_ID
+    };
+
+    explicit hkpSampledHeightFieldShape(hkFinishLoadedObjectFlag flag);
+    virtual ~hkpSampledHeightFieldShape();
+    virtual float getHeightAtImpl(int x, int z) const = 0;
+    virtual hkBool getTriangleFlipImpl() const = 0;
+
+    int m_xRes;
+    int m_zRes;
+    float m_heightCenter;
+    hkBool m_useProjectionBasedHeight;
+    hkEnum<HeightFieldType, unsigned char> m_heightfieldType;
+    hkVector4 m_intToFloatScale;
+    hkVector4 m_floatToIntScale;
+    hkVector4 m_floatToIntOffsetFloorCorrected;
+    hkVector4 m_extents;
+};
+
+struct hkpSampledHeightFieldShapeDefaults
+{
+    int offsets[9];
+    unsigned char heightfieldType;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+extern hkClassEnum const * hkpSampledHeightFieldShapeHeightFieldTypeEnum;
+extern hkClass const hkpHeightFieldShapeClass;
+extern hkClass const hkpSampledHeightFieldShapeClass;
 
 /* ---------- public code */
 

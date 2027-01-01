@@ -1,0 +1,37 @@
+{
+  "cluster": "hkpMoppSphereVirtualMachine",
+  "description": "havok/hkpinternal/hkpMoppSphereVirtualMachine.cpp (3 functions, 5048 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpMoppSphereVirtualMachine.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkSphereClass.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpinternal/hkpMoppCode.h",
+    "src/havok/hkpinternal/hkpMoppMachine.h",
+    "src/havok/hkpinternal/hkpMoppSphereVirtualMachine.h"
+  ],
+  "functions": [
+    {
+      "name": "?querySphereOnTree@hkpMoppSphereVirtualMachine@@IAAXPBUhkpMoppSphereVirtualMachineQuery@1@PBE@Z",
+      "symbol": "?querySphereOnTree@hkpMoppSphereVirtualMachine@@IAAXPBUhkpMoppSphereVirtualMachineQuery@1@PBE@Z",
+      "rva": "0x847ffc90",
+      "size_bytes": 4448,
+      "tu_file": "src/havok/hkpinternal/hkpMoppSphereVirtualMachine.cpp"
+    },
+    {
+      "name": "?querySphere@hkpMoppSphereVirtualMachine@@QAAXPBVhkpMoppCode@@ABVhkSphere@@PAV?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?querySphere@hkpMoppSphereVirtualMachine@@QAAXPBVhkpMoppCode@@ABVhkSphere@@PAV?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84800df0",
+      "size_bytes": 556,
+      "tu_file": "src/havok/hkpinternal/hkpMoppSphereVirtualMachine.cpp"
+    },
+    {
+      "name": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "symbol": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "rva": "0x85026a40",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpMoppSphereVirtualMachine.cpp"
+    }
+  ]
+}

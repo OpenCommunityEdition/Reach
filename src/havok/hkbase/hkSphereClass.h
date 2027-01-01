@@ -16,6 +16,8 @@
 class hkSphere
 {
 public:
+
+    hkVector4 const & getPosition() const;
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 

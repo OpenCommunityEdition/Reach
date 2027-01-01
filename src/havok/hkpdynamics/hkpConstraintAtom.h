@@ -173,6 +173,52 @@ struct hkpStiffSpringConstraintAtom : public hkpConstraintAtom
     float m_length;
 };
 
+struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpTwistLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    unsigned char m_isEnabled;
+    unsigned char m_twistAxis;
+    unsigned char m_refAxis;
+    float m_minAngle;
+    float m_maxAngle;
+    float m_angularLimitsTauFactor;
+};
+
+struct hkpConeLimitConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpConeLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    unsigned char m_isEnabled;
+    unsigned char m_twistAxisInA;
+    unsigned char m_refAxisInB;
+    unsigned char m_angleMeasurementMode;
+    unsigned char m_memOffsetToAngleOffset;
+    float m_minAngle;
+    float m_maxAngle;
+    float m_angularLimitsTauFactor;
+};
+
+struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpRagdollMotorConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    hkBool m_isEnabled;
+    short m_initializedOffset;
+    short m_previousTargetAnglesOffset;
+    hkVector4 m_target_bRca[3];
+    hkpConstraintMotor * m_motors[3];
+};
+
+struct hkpLinSoftConstraintAtom : public hkpConstraintAtom
+{
+    explicit hkpLinSoftConstraintAtom(hkFinishLoadedObjectFlag flag);
+
+    unsigned char m_axisIndex;
+    float m_tau;
+    float m_damping;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

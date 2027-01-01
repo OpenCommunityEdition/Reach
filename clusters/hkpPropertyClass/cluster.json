@@ -1,0 +1,89 @@
+{
+  "cluster": "hkpPropertyClass",
+  "description": "havok/hkpdynamics/hkpPropertyClass.cpp (11 functions, 708 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPropertyClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpPropertyClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpPropertyValue@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpPropertyValue@@SAABVhkClass@@XZ",
+      "rva": "0x8400d9e8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPropertyClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpProperty@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpProperty@@SAABVhkClass@@XZ",
+      "rva": "0x8400d9f8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPropertyClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpPropertyValue@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpPropertyValue@@YAXPAX@Z",
+      "rva": "0x8400da08",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpPropertyClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpProperty@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpProperty@@YAXPAXH@Z",
+      "rva": "0x8400da10",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpPropertyClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpProperty@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpProperty@@YAXPAX@Z",
+      "rva": "0x8400da80",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpPropertyClass.cpp"
+    },
+    {
+      "name": "??2hkpProperty@@SAPAXIPAX@Z",
+      "symbol": "??2hkpProperty@@SAPAXIPAX@Z",
+      "rva": "0x8400da88",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpPropertyClass.cpp"
+    },
+    {
+      "name": "??0hkpProperty@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpProperty@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8400db08",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpPropertyClass.cpp"
+    },
+    {
+      "name": "??__EhkpPropertyValueClass@@YAXXZ",
+      "symbol": "??__EhkpPropertyValueClass@@YAXXZ",
+      "rva": "0x85020788",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpPropertyClass.cpp"
+    },
+    {
+      "name": "??__EhkpPropertyValueTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpPropertyValueTypeInfo@@YAXXZ",
+      "rva": "0x85020808",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpPropertyClass.cpp"
+    },
+    {
+      "name": "??__EhkpPropertyClass@@YAXXZ",
+      "symbol": "??__EhkpPropertyClass@@YAXXZ",
+      "rva": "0x85020848",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpPropertyClass.cpp"
+    },
+    {
+      "name": "??__EhkpPropertyTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpPropertyTypeInfo@@YAXXZ",
+      "rva": "0x850208c8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpPropertyClass.cpp"
+    }
+  ]
+}

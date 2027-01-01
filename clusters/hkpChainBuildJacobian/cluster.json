@@ -1,0 +1,99 @@
+{
+  "cluster": "hkpChainBuildJacobian",
+  "description": "havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp (12 functions, 5320 bytes of .text)",
+  "tus": [
+    "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpJacobianChainSchemas.h"
+  ],
+  "functions": [
+    {
+      "name": "hkBallSocketChainBuildJacobian",
+      "symbol": "hkBallSocketChainBuildJacobian",
+      "rva": "0x846db0b8",
+      "size_bytes": 1128,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+    },
+    {
+      "name": "?buildConstraintMatrixLuDecompositionForBallAndSocketChain@@YAXHMPAVhkp1Lin2AngJacobian@@PAVhkpVelocityAccumulatorOffset@@PBVhkpVelocityAccumulator@@PAUhkpConstraintChainMatrixTriple@@H@Z",
+      "symbol": "?buildConstraintMatrixLuDecompositionForBallAndSocketChain@@YAXHMPAVhkp1Lin2AngJacobian@@PAVhkpVelocityAccumulatorOffset@@PBVhkpVelocityAccumulator@@PAUhkpConstraintChainMatrixTriple@@H@Z",
+      "rva": "0x846db520",
+      "size_bytes": 1272,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+    },
+    {
+      "name": "hkStiffSpringChainBuildJacobian",
+      "symbol": "hkStiffSpringChainBuildJacobian",
+      "rva": "0x846dba18",
+      "size_bytes": 1116,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+    },
+    {
+      "name": "?buildConstraintMatrixLuDecompositionForStiffSpringChain@@YAXHMPAVhkp1Lin2AngJacobian@@PAVhkpVelocityAccumulatorOffset@@PBVhkpVelocityAccumulator@@PAUhkpConstraintChainTriple@@H@Z",
+      "symbol": "?buildConstraintMatrixLuDecompositionForStiffSpringChain@@YAXHMPAVhkp1Lin2AngJacobian@@PAVhkpVelocityAccumulatorOffset@@PBVhkpVelocityAccumulator@@PAUhkpConstraintChainTriple@@H@Z",
+      "rva": "0x846dbe78",
+      "size_bytes": 880,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+    },
+    {
+      "name": "?getEnd@hkpJacobianBallSocketChainSchema@@QAAPAXXZ",
+      "symbol": "?getEnd@hkpJacobianBallSocketChainSchema@@QAAPAXXZ",
+      "rva": "0x846dc1e8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+    },
+    {
+      "name": "?initBallSocketChainSchema@hkpJacobianBallSocketChainSchema@@QAAXHPAVhkpVelocityAccumulatorOffset@@MM@Z",
+      "symbol": "?initBallSocketChainSchema@hkpJacobianBallSocketChainSchema@@QAAXHPAVhkpVelocityAccumulatorOffset@@MM@Z",
+      "rva": "0x846dc230",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+    },
+    {
+      "name": "?_setMul@hkMatrix3@@QAAXABV1@0@Z",
+      "symbol": "?_setMul@hkMatrix3@@QAAXABV1@0@Z",
+      "rva": "0x846dc340",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+    },
+    {
+      "name": "?_sub@hkMatrix3@@QAAXABV1@@Z",
+      "symbol": "?_sub@hkMatrix3@@QAAXABV1@@Z",
+      "rva": "0x846dc378",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+    },
+    {
+      "name": "?getEnd@hkpJacobianStiffSpringChainSchema@@QAAPAXXZ",
+      "symbol": "?getEnd@hkpJacobianStiffSpringChainSchema@@QAAPAXXZ",
+      "rva": "0x846dc410",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+    },
+    {
+      "name": "?initStiffSpringChainSchema@hkpJacobianStiffSpringChainSchema@@QAAXHPAVhkpVelocityAccumulatorOffset@@MM@Z",
+      "symbol": "?initStiffSpringChainSchema@hkpJacobianStiffSpringChainSchema@@QAAXHPAVhkpVelocityAccumulatorOffset@@MM@Z",
+      "rva": "0x846dc450",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@VhkpVelocityAccumulatorOffset@@@@YAPAVhkpVelocityAccumulatorOffset@@PAV0@J@Z",
+      "symbol": "??$hkAddByteOffset@VhkpVelocityAccumulatorOffset@@@@YAPAVhkpVelocityAccumulatorOffset@@PAV0@J@Z",
+      "rva": "0x846dc560",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@UhkpConstraintChainTriple@@@@YAPAUhkpConstraintChainTriple@@PAU0@J@Z",
+      "symbol": "??$hkAddByteOffset@UhkpConstraintChainTriple@@@@YAPAUhkpConstraintChainTriple@@PAU0@J@Z",
+      "rva": "0x846dc578",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.cpp"
+    }
+  ]
+}

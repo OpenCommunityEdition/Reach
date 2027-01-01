@@ -2,6 +2,8 @@
 
 #include "havok\hkpcollide\hkpNamedMeshMaterialClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,35 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassMember const hkpNamedMeshMaterialClass_Members[] =
+{
+    { "name", 0, 0, 33, 0, 0, 0, offsetof(hkpNamedMeshMaterial, m_name), 0 }
+};
+
+hkClass const hkpNamedMeshMaterialClass(
+    "hkpNamedMeshMaterial", &hkpMeshMaterialClass, sizeof(hkpNamedMeshMaterial), 0, 0,
+    0, 0, reinterpret_cast<hkClassMember const *>(hkpNamedMeshMaterialClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpNamedMeshMaterial::staticClass()
+{
+    return hkpNamedMeshMaterialClass;
+}
+
+void finishLoadedObjecthkpNamedMeshMaterial(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpNamedMeshMaterial(flag);
+}
+
+void cleanupLoadedObjecthkpNamedMeshMaterial(void * object)
+{
+    static_cast<hkpNamedMeshMaterial *>(object)->~hkpNamedMeshMaterial();
+}
+
+hkTypeInfo const hkpNamedMeshMaterialTypeInfo("hkpNamedMeshMaterial", finishLoadedObjecthkpNamedMeshMaterial, cleanupLoadedObjecthkpNamedMeshMaterial, 0);
 
 /* ---------- private code */
 

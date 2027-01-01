@@ -1,0 +1,26 @@
+{
+  "cluster": "hkpSampledHeightFieldShapeClass",
+  "description": "havok/hkpcollide/hkpSampledHeightFieldShapeClass.cpp (2 functions, 848 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpSampledHeightFieldShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpSampledHeightFieldShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??__EhkpSampledHeightFieldShapeClass_Members@@YAXXZ",
+      "symbol": "??__EhkpSampledHeightFieldShapeClass_Members@@YAXXZ",
+      "rva": "0x85017348",
+      "size_bytes": 712,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpSampledHeightFieldShapeClass@@YAXXZ",
+      "symbol": "??__EhkpSampledHeightFieldShapeClass@@YAXXZ",
+      "rva": "0x85017610",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShapeClass.cpp"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 #include "havok\hkpcollide\hkpConvexTransformShapeClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,48 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkInternalClassMember const hkpConvexTransformShape::Members[] =
+{
+    { "transform", 0, 0, 18, 0, 0, 0, offsetof(hkpConvexTransformShape, m_transform), 0 },
+};
+
+hkClass const hkpConvexTransformShapeClass(
+    "hkpConvexTransformShape", &hkpConvexTransformShapeBaseClass, sizeof(hkpConvexTransformShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpConvexTransformShape::Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpConvexTransformShape::staticClass()
+{
+    return hkpConvexTransformShapeClass;
+}
+
+void finishLoadedObjecthkpConvexTransformShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpConvexTransformShape(flag);
+}
+
+void cleanupLoadedObjecthkpConvexTransformShape(void * object)
+{
+    static_cast<hkpConvexTransformShape *>(object)->~hkpConvexTransformShape();
+}
+
+void const * getVtablehkpConvexTransformShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpConvexTransformShape)];
+    } storage;
+    new (storage.bytes) hkpConvexTransformShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpConvexTransformShapeTypeInfo(
+    "hkpConvexTransformShape", finishLoadedObjecthkpConvexTransformShape, cleanupLoadedObjecthkpConvexTransformShape, getVtablehkpConvexTransformShape());
 
 /* ---------- private code */
 

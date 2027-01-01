@@ -25,6 +25,8 @@ public:
     struct CodeInfo
     {
         hkVector4 m_offset;
+
+        float getScale() const;
     };
 
     static inline void * operator new(unsigned int, void * p)

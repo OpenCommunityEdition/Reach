@@ -1,0 +1,56 @@
+{
+  "cluster": "hkpSphereShapeClass",
+  "description": "havok/hkpcollide/hkpSphereShapeClass.cpp (6 functions, 476 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpSphereShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpConvexShape.h",
+    "src/havok/hkpcollide/hkpShape.h",
+    "src/havok/hkpcollide/hkpSphereShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpSphereShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpSphereShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f75f10",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpSphereShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpSphereShape@@YAXPAXH@Z",
+      "rva": "0x83f75f20",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpSphereShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpSphereShape@@YAXPAX@Z",
+      "rva": "0x83f75f90",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpSphereShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpSphereShape@@YAPBXXZ",
+      "rva": "0x83f75fd0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpSphereShapeClass@@YAXXZ",
+      "symbol": "??__EhkpSphereShapeClass@@YAXXZ",
+      "rva": "0x8501bb58",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpSphereShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpSphereShapeTypeInfo@@YAXXZ",
+      "rva": "0x8501bbd8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShapeClass.cpp"
+    }
+  ]
+}

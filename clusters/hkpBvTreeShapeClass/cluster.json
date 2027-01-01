@@ -1,0 +1,27 @@
+{
+  "cluster": "hkpBvTreeShapeClass",
+  "description": "havok/hkpcollide/hkpBvTreeShapeClass.cpp (2 functions, 256 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpBvTreeShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBvTreeShape.h",
+    "src/havok/hkpcollide/hkpBvTreeShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??__EhkpBvTreeShapeClass_Members@@YAXXZ",
+      "symbol": "??__EhkpBvTreeShapeClass_Members@@YAXXZ",
+      "rva": "0x85017c20",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpBvTreeShapeClass@@YAXXZ",
+      "symbol": "??__EhkpBvTreeShapeClass@@YAXXZ",
+      "rva": "0x85017c98",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeShapeClass.cpp"
+    }
+  ]
+}

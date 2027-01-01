@@ -1,0 +1,83 @@
+{
+  "cluster": "hkpListShapeClass",
+  "description": "havok/hkpcollide/hkpListShapeClass.cpp (10 functions, 688 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpListShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpListShapeClass.h",
+    "src/havok/hkpcollide/hkpShape.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@ChildInfo@hkpListShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@ChildInfo@hkpListShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f737e8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpListShapeClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpListShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpListShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f737f8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpListShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpListShapeChildInfo@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpListShapeChildInfo@@YAXPAX@Z",
+      "rva": "0x83f73808",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpListShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpListShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpListShape@@YAXPAXH@Z",
+      "rva": "0x83f73810",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpListShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpListShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpListShape@@YAXPAX@Z",
+      "rva": "0x83f73880",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpListShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpListShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpListShape@@YAPBXXZ",
+      "rva": "0x83f738c0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpListShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpListShapeChildInfoClass@@YAXXZ",
+      "symbol": "??__EhkpListShapeChildInfoClass@@YAXXZ",
+      "rva": "0x85019198",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpListShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpListShapeChildInfoTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpListShapeChildInfoTypeInfo@@YAXXZ",
+      "rva": "0x85019218",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpListShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpListShapeClass@@YAXXZ",
+      "symbol": "??__EhkpListShapeClass@@YAXXZ",
+      "rva": "0x85019258",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpcollide/hkpListShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpListShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpListShapeTypeInfo@@YAXXZ",
+      "rva": "0x850192e0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpListShapeClass.cpp"
+    }
+  ]
+}

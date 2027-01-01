@@ -2,6 +2,8 @@
 
 #include "havok\hkpcollide\hkpBvShapeClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,49 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassMember const hkpBvShapeClass_Members[] =
+{
+    { "boundingVolumeShape", &hkpShapeClass, 0, 20, 25, 0, 0, offsetof(hkpBvShape, m_boundingVolumeShape), 0 },
+    { "childShape", &hkpSingleShapeContainerClass, 0, 25, 0, 0, 0, offsetof(hkpBvShape, m_childShape), 0 },
+};
+
+hkClass const hkpBvShapeClass(
+    "hkpBvShape", &hkpShapeClass, sizeof(hkpBvShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpBvShapeClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpBvShape::staticClass()
+{
+    return hkpBvShapeClass;
+}
+
+void finishLoadedObjecthkpBvShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpBvShape(flag);
+}
+
+void cleanupLoadedObjecthkpBvShape(void * object)
+{
+    static_cast<hkpBvShape *>(object)->~hkpBvShape();
+}
+
+void const * getVtablehkpBvShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpBvShape)];
+    } storage;
+    new (storage.bytes) hkpBvShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpBvShapeTypeInfo(
+    "hkpBvShape", finishLoadedObjecthkpBvShape, cleanupLoadedObjecthkpBvShape, getVtablehkpBvShape());
 
 /* ---------- private code */
 

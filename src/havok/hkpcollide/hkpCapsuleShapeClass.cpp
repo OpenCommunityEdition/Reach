@@ -2,6 +2,8 @@
 
 #include "havok\hkpcollide\hkpCapsuleShapeClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,63 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassEnumItem const RayHitTypeItems[] =
+{
+    { hkpCapsuleShape::HIT_CAP0, "HIT_CAP0" },
+    { hkpCapsuleShape::HIT_CAP1, "HIT_CAP1" },
+    { hkpCapsuleShape::HIT_BODY, "HIT_BODY" },
+};
+
+static hkInternalClassEnum const hkpCapsuleShapeEnums[] =
+{
+    { "RayHitType", RayHitTypeItems, 3, 0, 0 }
+};
+
+hkClassEnum const * hkpCapsuleShapeRayHitTypeEnum = reinterpret_cast<hkClassEnum const *>(hkpCapsuleShapeEnums);
+
+hkInternalClassMember const hkpCapsuleShape::Members[] =
+{
+    { "vertexA", 0, 0, 12, 0, 0, 0, offsetof(hkpCapsuleShape, m_vertexA), 0 },
+    { "vertexB", 0, 0, 12, 0, 0, 0, offsetof(hkpCapsuleShape, m_vertexB), 0 },
+};
+
+hkClass const hkpCapsuleShapeClass(
+    "hkpCapsuleShape", &hkpConvexShapeClass, sizeof(hkpCapsuleShape), 0, 0, reinterpret_cast<hkClassEnum const *>(hkpCapsuleShapeEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkpCapsuleShape::Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpCapsuleShape::staticClass()
+{
+    return hkpCapsuleShapeClass;
+}
+
+void finishLoadedObjecthkpCapsuleShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpCapsuleShape(flag);
+}
+
+void cleanupLoadedObjecthkpCapsuleShape(void * object)
+{
+    static_cast<hkpCapsuleShape *>(object)->~hkpCapsuleShape();
+}
+
+void const * getVtablehkpCapsuleShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpCapsuleShape)];
+    } storage;
+    new (storage.bytes) hkpCapsuleShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpCapsuleShapeTypeInfo(
+    "hkpCapsuleShape", finishLoadedObjecthkpCapsuleShape, cleanupLoadedObjecthkpCapsuleShape, getVtablehkpCapsuleShape());
 
 /* ---------- private code */
 

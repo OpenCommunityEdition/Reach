@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpDefaultWorldMemoryWatchDog.h"
+
+extern hkClass const hkWorldMemoryAvailableWatchDogClass;
+extern hkClass const hkpDefaultWorldMemoryWatchDogClass;
+extern hkTypeInfo const hkpDefaultWorldMemoryWatchDogTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

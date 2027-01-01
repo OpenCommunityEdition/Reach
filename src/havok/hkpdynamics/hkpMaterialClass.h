@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpMaterial.h"
+#include "havok/hkbase/hkClassEnum.h"
+
+extern hkClassEnum const * hkpMaterialResponseTypeEnum;
+
+extern hkClass const hkpMaterialClass;
+extern hkTypeInfo const hkpMaterialTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

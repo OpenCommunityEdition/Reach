@@ -1,0 +1,27 @@
+{
+  "cluster": "hkpConvexShapeClass",
+  "description": "havok/hkpcollide/hkpConvexShapeClass.cpp (2 functions, 260 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpConvexShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpConvexShape.h",
+    "src/havok/hkpcollide/hkpConvexShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??__EhkpConvexShapeClass@@YAXXZ",
+      "symbol": "??__EhkpConvexShapeClass@@YAXXZ",
+      "rva": "0x85017888",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpcollide/hkpConvexShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpConvexTransformShapeBaseClass@@YAXXZ",
+      "symbol": "??__EhkpConvexTransformShapeBaseClass@@YAXXZ",
+      "rva": "0x85017910",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpConvexShapeClass.cpp"
+    }
+  ]
+}

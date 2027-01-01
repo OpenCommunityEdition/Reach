@@ -1,0 +1,56 @@
+{
+  "cluster": "hkpCylinderShapeClass",
+  "description": "havok/hkpcollide/hkpCylinderShapeClass.cpp (6 functions, 484 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCylinderShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpConvexShape.h",
+    "src/havok/hkpcollide/hkpCylinderShapeClass.h",
+    "src/havok/hkpcollide/hkpShape.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpCylinderShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpCylinderShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f77e08",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpCylinderShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpCylinderShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpCylinderShape@@YAXPAXH@Z",
+      "rva": "0x83f77e18",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpCylinderShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpCylinderShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpCylinderShape@@YAXPAX@Z",
+      "rva": "0x83f77e88",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpCylinderShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpCylinderShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpCylinderShape@@YAPBXXZ",
+      "rva": "0x83f77ec8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpCylinderShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpCylinderShapeClass@@YAXXZ",
+      "symbol": "??__EhkpCylinderShapeClass@@YAXXZ",
+      "rva": "0x8501c260",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpcollide/hkpCylinderShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpCylinderShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpCylinderShapeTypeInfo@@YAXXZ",
+      "rva": "0x8501c2e8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpCylinderShapeClass.cpp"
+    }
+  ]
+}

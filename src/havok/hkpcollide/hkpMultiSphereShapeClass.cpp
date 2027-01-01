@@ -2,6 +2,8 @@
 
 #include "havok\hkpcollide\hkpMultiSphereShapeClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,49 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkInternalClassMember const hkpMultiSphereShape::Members[] =
+{
+    { "numSpheres", 0, 0, 7, 0, 0, 0, offsetof(hkpMultiSphereShape, m_numSpheres), 0 },
+    { "spheres", 0, 0, 12, 0, 8, 0, offsetof(hkpMultiSphereShape, m_spheres), 0 },
+};
+
+hkClass const hkpMultiSphereShapeClass(
+    "hkpMultiSphereShape", &hkpSphereRepShapeClass, sizeof(hkpMultiSphereShape), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpMultiSphereShape::Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpMultiSphereShape::staticClass()
+{
+    return hkpMultiSphereShapeClass;
+}
+
+void finishLoadedObjecthkpMultiSphereShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpMultiSphereShape(flag);
+}
+
+void cleanupLoadedObjecthkpMultiSphereShape(void * object)
+{
+    static_cast<hkpMultiSphereShape *>(object)->~hkpMultiSphereShape();
+}
+
+void const * getVtablehkpMultiSphereShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpMultiSphereShape)];
+    } storage;
+    new (storage.bytes) hkpMultiSphereShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpMultiSphereShapeTypeInfo(
+    "hkpMultiSphereShape", finishLoadedObjecthkpMultiSphereShape, cleanupLoadedObjecthkpMultiSphereShape, getVtablehkpMultiSphereShape());
 
 /* ---------- private code */
 

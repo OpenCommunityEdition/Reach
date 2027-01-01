@@ -12,6 +12,57 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassEnumItem const ResponseTypeItems[] =
+{
+    { hkpMaterial::RESPONSE_INVALID, "RESPONSE_INVALID" },
+    { hkpMaterial::RESPONSE_SIMPLE_CONTACT, "RESPONSE_SIMPLE_CONTACT" },
+    { hkpMaterial::RESPONSE_REPORTING, "RESPONSE_REPORTING" },
+    { hkpMaterial::RESPONSE_NONE, "RESPONSE_NONE" },
+    { hkpMaterial::RESPONSE_MAX_ID, "RESPONSE_MAX_ID" }
+};
+
+static hkInternalClassEnum const hkpMaterialEnums[] =
+{
+    { "ResponseType", ResponseTypeItems, 5, 0, 0 }
+};
+
+hkClassEnum const * hkpMaterialResponseTypeEnum = reinterpret_cast<hkClassEnum const *>(&hkpMaterialEnums[0]);
+
+hkInternalClassMember const hkpMaterial::Members[] =
+{
+    { "responseType", 0, hkpMaterialResponseTypeEnum, 24, 3, 0, 0, offsetof(hkpMaterial, m_responseType), 0 },
+    { "friction", 0, 0, 11, 0, 0, 0, offsetof(hkpMaterial, m_friction), 0 },
+    { "restitution", 0, 0, 11, 0, 0, 0, offsetof(hkpMaterial, m_restitution), 0 }
+};
+
+hkClass const hkpMaterialClass(
+    "hkpMaterial", 0, sizeof(hkpMaterial), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkpMaterialEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkpMaterial::Members), 3,
+    0, 0, 0, 0);
+
+hkClass const & hkpMaterial::staticClass()
+{
+    return hkpMaterialClass;
+}
+
+void finishLoadedObjecthkpMaterial(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpMaterial(flag);
+}
+
+void cleanupLoadedObjecthkpMaterial(void * object)
+{
+    static_cast<hkpMaterial *>(object)->~hkpMaterial();
+}
+
+hkTypeInfo const hkpMaterialTypeInfo("hkpMaterial", finishLoadedObjecthkpMaterial, cleanupLoadedObjecthkpMaterial, 0);
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

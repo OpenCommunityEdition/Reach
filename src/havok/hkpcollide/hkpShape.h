@@ -14,6 +14,8 @@ enum hkpShapeType;
 class hkpShape : public hkReferencedObject
 {
 public:
+    static void * operator new(unsigned int size, void * storage);
+
     unsigned long m_userData;
     hkpShapeType m_type;
 };

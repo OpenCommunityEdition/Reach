@@ -1,0 +1,51 @@
+{
+  "cluster": "hkpMoppRayVirtualMachine",
+  "description": "havok/hkpinternal/hkpMoppRayVirtualMachine.cpp (5 functions, 5908 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpMoppRayVirtualMachine.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpinternal/hkpMoppCode.h",
+    "src/havok/hkpinternal/hkpMoppMachine.h",
+    "src/havok/hkpinternal/hkpMoppRayVirtualMachine.h"
+  ],
+  "functions": [
+    {
+      "name": "?queryRayOnTree@hkpMoppRayVirtualMachine@@IAAXPBUhkpMoppRayVirtualMachineQuery@@PBE@Z",
+      "symbol": "?queryRayOnTree@hkpMoppRayVirtualMachine@@IAAXPBUhkpMoppRayVirtualMachineQuery@@PBE@Z",
+      "rva": "0x847e1cb8",
+      "size_bytes": 4916,
+      "tu_file": "src/havok/hkpinternal/hkpMoppRayVirtualMachine.cpp"
+    },
+    {
+      "name": "?queryRay@hkpMoppRayVirtualMachine@@QAAXPBVhkpMoppCode@@ABVhkVector4@@1MPAV?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?queryRay@hkpMoppRayVirtualMachine@@QAAXPBVhkpMoppCode@@ABVhkVector4@@1MPAV?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x847e2ff0",
+      "size_bytes": 860,
+      "tu_file": "src/havok/hkpinternal/hkpMoppRayVirtualMachine.cpp"
+    },
+    {
+      "name": "?toIntMin@hkpMoppVirtualMachine@@KAHM@Z",
+      "symbol": "?toIntMin@hkpMoppVirtualMachine@@KAHM@Z",
+      "rva": "0x847e3350",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpMoppRayVirtualMachine.cpp"
+    },
+    {
+      "name": "?toIntMax@hkpMoppVirtualMachine@@KAHM@Z",
+      "symbol": "?toIntMax@hkpMoppVirtualMachine@@KAHM@Z",
+      "rva": "0x847e3380",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpMoppRayVirtualMachine.cpp"
+    },
+    {
+      "name": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "symbol": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "rva": "0x850268a0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpMoppRayVirtualMachine.cpp"
+    }
+  ]
+}

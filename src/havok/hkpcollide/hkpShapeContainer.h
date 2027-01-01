@@ -8,6 +8,9 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+
 class hkpShape;
 typedef unsigned int hkpShapeKey;
 typedef char hkpShapeBuffer[512];
@@ -28,6 +31,11 @@ public:
 class hkpSingleShapeContainer : public hkpShapeContainer
 {
 public:
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+    static void * operator new(unsigned int size, void * storage);
+
+    explicit hkpSingleShapeContainer(hkFinishLoadedObjectFlag flag);
     virtual ~hkpSingleShapeContainer();
     virtual int getNumChildShapes() const;
     virtual hkpShapeKey getFirstKey() const;

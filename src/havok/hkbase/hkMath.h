@@ -11,6 +11,8 @@
 namespace hkMath
 {
     int hkFloatToInt(float x);
+
+    int hkToIntFast(float value);
     float floor(float x);
     void prefetch128(void const * address);
 

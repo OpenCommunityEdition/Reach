@@ -1,0 +1,153 @@
+{
+  "cluster": "hkpGenericConstraintSchemeClass",
+  "description": "havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp (20 functions, 1680 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpGenericConstraintScheme.h",
+    "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@ConstraintInfo@hkpGenericConstraintDataScheme@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@ConstraintInfo@hkpGenericConstraintDataScheme@@SAABVhkClass@@XZ",
+      "rva": "0x8400ee48",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpGenericConstraintDataScheme@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpGenericConstraintDataScheme@@SAABVhkClass@@XZ",
+      "rva": "0x8400ee58",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpGenericConstraintDataSchemeConstraintInfo@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpGenericConstraintDataSchemeConstraintInfo@@YAXPAX@Z",
+      "rva": "0x8400ee68",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpGenericConstraintDataScheme@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpGenericConstraintDataScheme@@YAXPAXH@Z",
+      "rva": "0x8400ee70",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpGenericConstraintDataScheme@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpGenericConstraintDataScheme@@YAXPAX@Z",
+      "rva": "0x8400eee0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "??2hkpGenericConstraintDataScheme@@SAPAXIPAX@Z",
+      "symbol": "??2hkpGenericConstraintDataScheme@@SAPAXIPAX@Z",
+      "rva": "0x8400ef10",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "??_GhkpGenericConstraintDataScheme@@QAAPAXI@Z",
+      "symbol": "??_GhkpGenericConstraintDataScheme@@QAAPAXI@Z",
+      "rva": "0x8400ef90",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "??3hkpGenericConstraintDataScheme@@SAXPAX@Z",
+      "symbol": "??3hkpGenericConstraintDataScheme@@SAXPAX@Z",
+      "rva": "0x8400efd8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "??1hkpGenericConstraintDataScheme@@QAA@XZ",
+      "symbol": "??1hkpGenericConstraintDataScheme@@QAA@XZ",
+      "rva": "0x8400f030",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpConstraintModifier@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpConstraintModifier@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8400f080",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpConstraintModifier@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpConstraintModifier@@@@QAA@XZ",
+      "rva": "0x8400f0b0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpConstraintModifier@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpConstraintModifier@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x8400f220",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpConstraintModifier@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpConstraintModifier@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x8400f270",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpConstraintModifier@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpConstraintModifier@@@@QBAHXZ",
+      "rva": "0x8400f2f8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpConstraintModifier@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpConstraintModifier@@@@QAAXXZ",
+      "rva": "0x8400f310",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpConstraintModifier@@@hkArrayUtil@@SAXPAPAVhkpConstraintModifier@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpConstraintModifier@@@hkArrayUtil@@SAXPAPAVhkpConstraintModifier@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x8400f368",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "??__EhkpGenericConstraintDataSchemeConstraintInfoClass@@YAXXZ",
+      "symbol": "??__EhkpGenericConstraintDataSchemeConstraintInfoClass@@YAXXZ",
+      "rva": "0x850214d8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "??__EhkpGenericConstraintDataSchemeConstraintInfoTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpGenericConstraintDataSchemeConstraintInfoTypeInfo@@YAXXZ",
+      "rva": "0x85021558",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "??__EhkpGenericConstraintDataSchemeClass@@YAXXZ",
+      "symbol": "??__EhkpGenericConstraintDataSchemeClass@@YAXXZ",
+      "rva": "0x85021598",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    },
+    {
+      "name": "??__EhkpGenericConstraintDataSchemeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpGenericConstraintDataSchemeTypeInfo@@YAXXZ",
+      "rva": "0x85021618",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpGenericConstraintSchemeClass.cpp"
+    }
+  ]
+}

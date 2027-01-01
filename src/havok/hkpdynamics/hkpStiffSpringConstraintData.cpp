@@ -12,6 +12,62 @@
 
 /* ---------- public code */
 
+hkpStiffSpringConstraintData::hkpStiffSpringConstraintData()
+{
+    m_atoms.m_pivots.m_translationA.setZero4();
+    m_atoms.m_pivots.m_translationB.setZero4();
+    m_atoms.m_spring.m_length = 0.0f;
+}
+
+hkpStiffSpringConstraintAtom::hkpStiffSpringConstraintAtom()
+    : hkpConstraintAtom(TYPE_STIFF_SPRING)
+{
+}
+
+void hkpStiffSpringConstraintData::getConstraintInfo(ConstraintInfo & info) const
+{
+    getConstraintInfoUtil(m_atoms.getAtoms(), m_atoms.getSizeOfAllAtoms(), info);
+}
+
+void hkpStiffSpringConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const
+{
+    if (wantRuntime)
+    {
+        info.m_numSolverResults = 1;
+        info.m_sizeOfExternalRuntime = 8;
+    }
+    else
+    {
+        info.m_numSolverResults = 0;
+        info.m_sizeOfExternalRuntime = 0;
+    }
+}
+
+hkBool hkpStiffSpringConstraintData::isValid() const
+{
+    return m_atoms.m_spring.m_length > 0.0f;
+}
+
+int hkpStiffSpringConstraintData::getType() const
+{
+    return 8;
+}
+
+hkpStiffSpringConstraintData::Atoms::Atoms()
+{
+}
+
+hkpConstraintAtom const * hkpStiffSpringConstraintData::Atoms::getAtoms() const
+{
+    return &m_pivots;
+}
+
+int hkpStiffSpringConstraintData::Atoms::getSizeOfAllAtoms() const
+{
+    return hkGetByteOffsetInt(this, &m_spring + 1);
+}
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

@@ -15,6 +15,10 @@
 class hkpPointToPlaneConstraintData : public hkpConstraintData
 {
 public:
+    hkpPointToPlaneConstraintData();
+    void setInWorldSpace(hkTransform const & transformA, hkTransform const & transformB, hkVector4 const & pivot, hkVector4 const & normal);
+    void setInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB, hkVector4 const & normalB);
+
     virtual hkBool isValid() const;
     virtual int getType() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;
@@ -22,6 +26,10 @@ public:
 
     struct Atoms
     {
+        Atoms();
+        hkpConstraintAtom const * getAtoms() const;
+        int getSizeOfAllAtoms() const;
+
         static hkClass const & staticClass();
 
         static void * operator new(unsigned int n, void * storage)

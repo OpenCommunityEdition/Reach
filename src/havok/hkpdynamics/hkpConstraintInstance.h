@@ -10,15 +10,116 @@
 
 #include "havok/hkpdynamics/hkpConstraintData.h"
 
+#include "havok/hkbase/hkArrayUtil.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkStringPtr.h"
+
+class hkpConstraintOwner;
+class hkpConstraintListener;
+struct hkpModifierConstraintAtom;
+struct hkConstraintInternal;
+
 class hkpEntity;
 class hkpWorld;
 
 class hkpConstraintInstance : public hkReferencedObject
 {
 public:
+    enum ConstraintPriority
+    {
+        PRIORITY_INVALID = 0,
+        PRIORITY_PSI = 1,
+        PRIORITY_SIMPLIFIED_TOI_UNUSED = 2,
+        PRIORITY_TOI = 3,
+        PRIORITY_TOI_HIGHER = 4,
+        PRIORITY_TOI_FORCED = 5
+    };
+
+    enum InstanceType
+    {
+        TYPE_NORMAL = 0,
+        TYPE_CHAIN = 1
+    };
+
+    enum AddReferences
+    {
+        DO_NOT_ADD_REFERENCES = 0,
+        DO_ADD_REFERENCES = 1
+    };
+
+    enum CloningMode
+    {
+        CLONE_INSTANCES_ONLY = 0,
+        CLONE_DATAS_WITH_MOTORS = 1,
+        CLONE_FORCE_SHALLOW = 2
+    };
+
+    enum OnDestructionRemapInfo
+    {
+        ON_DESTRUCTION_REMAP = 0,
+        ON_DESTRUCTION_REMOVE = 1,
+        ON_DESTRUCTION_RESET_REMOVE = 2
+    };
+
+    struct SmallArraySerializeOverrideType
+    {
+        static hkClass const & staticClass();
+
+        void * m_data;
+        unsigned short m_size;
+        unsigned short m_capacityAndFlags;
+    };
+
+    static hkClass const & staticClass();
+    static struct hkInternalClassMember const Members[];
+
+    static void * operator new(unsigned int, void * storage)
+    {
+        return storage;
+    }
+
+    static void operator delete(void * p)
+    {
+        hkpConstraintInstance * object = static_cast<hkpConstraintInstance *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
+    explicit hkpConstraintInstance(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_name(flag), m_uid(0xfffffff0)
+    {
+    }
+
+protected:
+    explicit hkpConstraintInstance(ConstraintPriority priority);
+
+public:
+    hkpConstraintOwner * getOwner() const;
+    virtual ~hkpConstraintInstance();
+    virtual void entityAddedCallback(hkpEntity * entity);
+    virtual void entityRemovedCallback(hkpEntity * entity);
+    virtual void entityDeletedCallback(hkpEntity * entity);
+
+    virtual InstanceType getType() const
+    {
+        return TYPE_NORMAL;
+    }
+
     hkpConstraintData const * getData() const;
     hkpEntity * getEntityA() const;
     hkpEntity * getEntityB() const;
+
+    hkpConstraintOwner * m_owner;
+    hkpConstraintData * m_data;
+    hkpModifierConstraintAtom * m_constraintModifiers;
+    hkpEntity * m_entities[2];
+    hkEnum<ConstraintPriority, unsigned char> m_priority;
+    hkBool m_wantRuntime;
+    hkEnum<OnDestructionRemapInfo, unsigned char> m_destructionRemapInfo;
+    hkSmallArray<hkpConstraintListener *> m_listeners;
+    hkStringPtr m_name;
+    unsigned long m_userData;
+    hkConstraintInternal * m_internal;
+    unsigned int m_uid;
 };
 
 struct hkpConstraintBrokenEvent

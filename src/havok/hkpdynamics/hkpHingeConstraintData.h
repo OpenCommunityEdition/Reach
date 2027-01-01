@@ -15,6 +15,10 @@
 class hkpHingeConstraintData : public hkpConstraintData
 {
 public:
+    hkpHingeConstraintData();
+    void setInWorldSpace(hkTransform const & transformA, hkTransform const & transformB, hkVector4 const & pivot, hkVector4 const & axis);
+    void setInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB, hkVector4 const & axisA, hkVector4 const & axisB);
+
     virtual hkBool isValid() const;
     virtual int getType() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;
@@ -22,6 +26,10 @@ public:
 
     struct Atoms
     {
+        Atoms();
+        hkpConstraintAtom const * getAtoms() const;
+        int getSizeOfAllAtoms() const;
+
         enum Axis
         {
             AXIS_AXLE

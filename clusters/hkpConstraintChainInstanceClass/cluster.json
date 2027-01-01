@@ -1,0 +1,91 @@
+{
+  "cluster": "hkpConstraintChainInstanceClass",
+  "description": "havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp (11 functions, 748 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintChainInstance.h",
+    "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.h",
+    "src/havok/hkpdynamics/hkpConstraintInstance.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpConstraintChainInstance@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpConstraintChainInstance@@SAABVhkClass@@XZ",
+      "rva": "0x84012650",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpConstraintChainInstance@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpConstraintChainInstance@@YAXPAXH@Z",
+      "rva": "0x84012660",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpConstraintChainInstance@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpConstraintChainInstance@@YAXPAX@Z",
+      "rva": "0x840126d0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpConstraintChainInstance@@YAPBXXZ",
+      "symbol": "?getVtablehkpConstraintChainInstance@@YAPBXXZ",
+      "rva": "0x84012710",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp"
+    },
+    {
+      "name": "??2hkpConstraintChainInstance@@SAPAXIPAX@Z",
+      "symbol": "??2hkpConstraintChainInstance@@SAPAXIPAX@Z",
+      "rva": "0x84012770",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp"
+    },
+    {
+      "name": "??0hkpConstraintChainInstance@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpConstraintChainInstance@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84012780",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp"
+    },
+    {
+      "name": "?getType@hkpConstraintChainInstance@@UBA?AW4InstanceType@hkpConstraintInstance@@XZ",
+      "symbol": "?getType@hkpConstraintChainInstance@@UBA?AW4InstanceType@hkpConstraintInstance@@XZ",
+      "rva": "0x840127d8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp"
+    },
+    {
+      "name": "merged_840127E8",
+      "symbol": "merged_840127E8",
+      "rva": "0x840127e8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp"
+    },
+    {
+      "name": "??3hkpConstraintChainInstance@@SAXPAX@Z",
+      "symbol": "??3hkpConstraintChainInstance@@SAXPAX@Z",
+      "rva": "0x84012830",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp"
+    },
+    {
+      "name": "??__EhkpConstraintChainInstanceClass@@YAXXZ",
+      "symbol": "??__EhkpConstraintChainInstanceClass@@YAXXZ",
+      "rva": "0x85025308",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp"
+    },
+    {
+      "name": "??__EhkpConstraintChainInstanceTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpConstraintChainInstanceTypeInfo@@YAXXZ",
+      "rva": "0x85025388",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceClass.cpp"
+    }
+  ]
+}

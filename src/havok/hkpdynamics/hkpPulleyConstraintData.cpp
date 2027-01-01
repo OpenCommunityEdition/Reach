@@ -1,3 +1,4 @@
+#define HK_DISABLE_MATH_CONSTRUCTORS
 /* ---------- headers */
 
 #include "havok\hkpdynamics\hkpPulleyConstraintData.h"
@@ -11,6 +12,65 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkpPulleyConstraintData::hkpPulleyConstraintData()
+{
+    m_atoms.m_translations.m_translationA.setZero4();
+    m_atoms.m_translations.m_translationB.setZero4();
+    m_atoms.m_pulley.m_fixedPivotAinWorld.setZero4();
+    m_atoms.m_pulley.m_fixedPivotBinWorld.setZero4();
+    m_atoms.m_pulley.m_ropeLength = 0.0f;
+    m_atoms.m_pulley.m_leverageOnBodyB = 1.0f;
+}
+
+hkpPulleyConstraintAtom::hkpPulleyConstraintAtom()
+    : hkpConstraintAtom(TYPE_PULLEY)
+{
+}
+
+void hkpPulleyConstraintData::getConstraintInfo(ConstraintInfo & info) const
+{
+    getConstraintInfoUtil(m_atoms.getAtoms(), m_atoms.getSizeOfAllAtoms(), info);
+}
+
+void hkpPulleyConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const
+{
+    if (wantRuntime)
+    {
+        info.m_numSolverResults = 1;
+        info.m_sizeOfExternalRuntime = 8;
+    }
+    else
+    {
+        info.m_numSolverResults = 0;
+        info.m_sizeOfExternalRuntime = 0;
+    }
+}
+
+hkBool hkpPulleyConstraintData::isValid() const
+{
+    return m_atoms.m_pulley.m_ropeLength > 0.0f && m_atoms.m_pulley.m_leverageOnBodyB > 0.0f;
+}
+
+int hkpPulleyConstraintData::getType() const
+{
+    return 15;
+}
+
+hkpPulleyConstraintData::Atoms::Atoms()
+{
+}
+
+hkpConstraintAtom const * hkpPulleyConstraintData::Atoms::getAtoms() const
+{
+    return &m_translations;
+}
+
+int hkpPulleyConstraintData::Atoms::getSizeOfAllAtoms() const
+{
+    return hkGetByteOffsetInt(this, &m_pulley + 1);
+}
+
 
 /* ---------- private code */
 

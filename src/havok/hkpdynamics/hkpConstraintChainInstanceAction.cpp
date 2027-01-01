@@ -2,7 +2,11 @@
 
 #include "havok\hkpdynamics\hkpConstraintChainInstanceAction.h"
 
+#include "havok/hkpdynamics/hkpConstraintChainInstance.h"
+
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Constraint\\Chain\\hkpConstraintChainInstanceAction.cpp"
 
 /* ---------- definitions */
 
@@ -11,6 +15,36 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+void hkpConstraintChainInstanceAction::applyAction(hkStepInfo const & step)
+{
+#line 18
+    HK_ASSERT2(0xad5677dd, getConstraintInstance()->getOwner() != HK_NULL, "Constraint was not added to the world.");
+}
+
+hkpAction * hkpConstraintChainInstanceAction::clone(hkArray<hkpEntity *> const & entities, hkArray<hkpPhantom *> const & phantoms) const
+{
+#line 23
+    HK_ASSERT2(0xad7765dd, false, "Cloning of hkpConstraintChainInstanceAction not supported.");
+    return HK_NULL;
+}
+
+void hkpConstraintChainInstanceAction::entityRemovedCallback(hkpEntity * entity)
+{
+#line 29
+    HK_ASSERT(0xad000227, getWorld());
+    getConstraintInstance()->entityRemovedCallback(entity);
+}
+
+void hkpConstraintChainInstanceAction::getEntities(hkArray<hkpEntity *> & entities)
+{
+    entities = getConstraintInstance()->m_chainedEntities;
+}
+
+hkpConstraintChainInstance * hkpConstraintChainInstanceAction::getConstraintInstance()
+{
+    return m_constraintInstance;
+}
 
 /* ---------- private code */
 

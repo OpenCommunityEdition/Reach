@@ -1,0 +1,78 @@
+{
+  "cluster": "hkpPulleyConstraintData",
+  "description": "havok/hkpdynamics/hkpPulleyConstraintData.cpp (9 functions, 656 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPulleyConstraintData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpPulleyConstraintData.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpPulleyConstraintData@@QAA@XZ",
+      "symbol": "??0hkpPulleyConstraintData@@QAA@XZ",
+      "rva": "0x8466dc88",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpPulleyConstraintData.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpPulleyConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "symbol": "?getConstraintInfo@hkpPulleyConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "rva": "0x8466dd20",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpPulleyConstraintData.cpp"
+    },
+    {
+      "name": "?getRuntimeInfo@hkpPulleyConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "symbol": "?getRuntimeInfo@hkpPulleyConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "rva": "0x8466dd80",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpPulleyConstraintData.cpp"
+    },
+    {
+      "name": "?isValid@hkpPulleyConstraintData@@UBA?AVhkBool@@XZ",
+      "symbol": "?isValid@hkpPulleyConstraintData@@UBA?AVhkBool@@XZ",
+      "rva": "0x8466ddf0",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpdynamics/hkpPulleyConstraintData.cpp"
+    },
+    {
+      "name": "?getType@hkpPulleyConstraintData@@UBAHXZ",
+      "symbol": "?getType@hkpPulleyConstraintData@@UBAHXZ",
+      "rva": "0x8466de68",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPulleyConstraintData.cpp"
+    },
+    {
+      "name": "??0Atoms@hkpPulleyConstraintData@@QAA@XZ",
+      "symbol": "??0Atoms@hkpPulleyConstraintData@@QAA@XZ",
+      "rva": "0x8466de78",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpPulleyConstraintData.cpp"
+    },
+    {
+      "name": "??0hkpPulleyConstraintAtom@@QAA@XZ",
+      "symbol": "??0hkpPulleyConstraintAtom@@QAA@XZ",
+      "rva": "0x8466deb0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpPulleyConstraintData.cpp"
+    },
+    {
+      "name": "?getAtoms@Atoms@hkpPulleyConstraintData@@QBAPBUhkpConstraintAtom@@XZ",
+      "symbol": "?getAtoms@Atoms@hkpPulleyConstraintData@@QBAPBUhkpConstraintAtom@@XZ",
+      "rva": "0x8466dee0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPulleyConstraintData.cpp"
+    },
+    {
+      "name": "?getSizeOfAllAtoms@Atoms@hkpPulleyConstraintData@@QBAHXZ",
+      "symbol": "?getSizeOfAllAtoms@Atoms@hkpPulleyConstraintData@@QBAHXZ",
+      "rva": "0x8466def0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpPulleyConstraintData.cpp"
+    }
+  ]
+}

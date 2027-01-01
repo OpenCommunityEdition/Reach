@@ -15,6 +15,8 @@
 class hkpPulleyConstraintData : public hkpConstraintData
 {
 public:
+    hkpPulleyConstraintData();
+
     virtual hkBool isValid() const;
     virtual int getType() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;
@@ -22,6 +24,10 @@ public:
 
     struct Atoms
     {
+        Atoms();
+        hkpConstraintAtom const * getAtoms() const;
+        int getSizeOfAllAtoms() const;
+
         static hkClass const & staticClass();
 
         static void * operator new(unsigned int n, void * storage)

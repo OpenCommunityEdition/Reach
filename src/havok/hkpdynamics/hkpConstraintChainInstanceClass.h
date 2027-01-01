@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpConstraintChainInstance.h"
+
+extern hkClass const hkpConstraintInstanceClass;
+extern hkClass const hkpEntityClass;
+extern hkClass const hkpConstraintChainInstanceActionClass;
+extern hkClass const hkpConstraintChainInstanceClass;
+extern hkTypeInfo const hkpConstraintChainInstanceTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -40,6 +40,12 @@ public:
         } \
     } while (0)
 
+class hkTimeFunctionHelper
+{
+public:
+    ~hkTimeFunctionHelper();
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

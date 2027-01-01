@@ -1,0 +1,73 @@
+{
+  "cluster": "hkpConstraintChainInstanceAction",
+  "description": "havok/hkpdynamics/hkpConstraintChainInstanceAction.cpp (8 functions, 1276 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpConstraintChainInstanceAction.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkpdynamics/hkpActionClass.h",
+    "src/havok/hkpdynamics/hkpConstraintChainInstance.h",
+    "src/havok/hkpdynamics/hkpConstraintChainInstanceAction.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpConstraintInstance.h"
+  ],
+  "functions": [
+    {
+      "name": "?applyAction@hkpConstraintChainInstanceAction@@UAAXABVhkStepInfo@@@Z",
+      "symbol": "?applyAction@hkpConstraintChainInstanceAction@@UAAXABVhkStepInfo@@@Z",
+      "rva": "0x84678020",
+      "size_bytes": 208,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceAction.cpp"
+    },
+    {
+      "name": "?clone@hkpConstraintChainInstanceAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?clone@hkpConstraintChainInstanceAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x846780f0",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceAction.cpp"
+    },
+    {
+      "name": "?entityRemovedCallback@hkpConstraintChainInstanceAction@@UAAXPAVhkpEntity@@@Z",
+      "symbol": "?entityRemovedCallback@hkpConstraintChainInstanceAction@@UAAXPAVhkpEntity@@@Z",
+      "rva": "0x846781b8",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceAction.cpp"
+    },
+    {
+      "name": "?getEntities@hkpConstraintChainInstanceAction@@UAAXAAV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getEntities@hkpConstraintChainInstanceAction@@UAAXAAV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84678260",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceAction.cpp"
+    },
+    {
+      "name": "?getConstraintInstance@hkpConstraintChainInstanceAction@@QAAPAVhkpConstraintChainInstance@@XZ",
+      "symbol": "?getConstraintInstance@hkpConstraintChainInstanceAction@@QAAPAVhkpConstraintChainInstance@@XZ",
+      "rva": "0x84678298",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceAction.cpp"
+    },
+    {
+      "name": "??4?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x846782a8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceAction.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@PAVhkpEntity@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@PAVhkpEntity@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84678330",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceAction.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@PAVhkpEntity@@@@SAXPAPAVhkpEntity@@PBQAV2@H@Z",
+      "symbol": "?copy@?$hkArrayBase@PAVhkpEntity@@@@SAXPAPAVhkpEntity@@PBQAV2@H@Z",
+      "rva": "0x84678438",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintChainInstanceAction.cpp"
+    }
+  ]
+}

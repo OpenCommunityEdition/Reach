@@ -15,6 +15,10 @@
 class hkpBallAndSocketConstraintData : public hkpConstraintData
 {
 public:
+    hkpBallAndSocketConstraintData();
+    void setInWorldSpace(hkTransform const & transformA, hkTransform const & transformB, hkVector4 const & pivot);
+    void setInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB);
+
     virtual hkBool isValid() const;
     virtual int getType() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;
@@ -22,6 +26,10 @@ public:
 
     struct Atoms
     {
+        Atoms();
+        hkpConstraintAtom const * getAtoms() const;
+        int getSizeOfAllAtoms() const;
+
         static hkClass const & staticClass();
 
         static void * operator new(unsigned int n, void * storage)

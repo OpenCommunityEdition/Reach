@@ -1,0 +1,89 @@
+{
+  "cluster": "hkpPointToPlaneConstraintData",
+  "description": "havok/hkpdynamics/hkpPointToPlaneConstraintData.cpp (10 functions, 1784 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPointToPlaneConstraintData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkRotation.h",
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkbase/hkVector4Util.h",
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpPointToPlaneConstraintData.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpPointToPlaneConstraintData@@QAA@XZ",
+      "symbol": "??0hkpPointToPlaneConstraintData@@QAA@XZ",
+      "rva": "0x8466df20",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPlaneConstraintData.cpp"
+    },
+    {
+      "name": "?setInWorldSpace@hkpPointToPlaneConstraintData@@QAAXABVhkTransform@@0ABVhkVector4@@1@Z",
+      "symbol": "?setInWorldSpace@hkpPointToPlaneConstraintData@@QAAXABVhkTransform@@0ABVhkVector4@@1@Z",
+      "rva": "0x8466df90",
+      "size_bytes": 592,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPlaneConstraintData.cpp"
+    },
+    {
+      "name": "?setInBodySpace@hkpPointToPlaneConstraintData@@QAAXABVhkVector4@@00@Z",
+      "symbol": "?setInBodySpace@hkpPointToPlaneConstraintData@@QAAXABVhkVector4@@00@Z",
+      "rva": "0x8466e1e0",
+      "size_bytes": 548,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPlaneConstraintData.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpPointToPlaneConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "symbol": "?getConstraintInfo@hkpPointToPlaneConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "rva": "0x8466e408",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPlaneConstraintData.cpp"
+    },
+    {
+      "name": "?getRuntimeInfo@hkpPointToPlaneConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "symbol": "?getRuntimeInfo@hkpPointToPlaneConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "rva": "0x8466e468",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPlaneConstraintData.cpp"
+    },
+    {
+      "name": "?isValid@hkpPointToPlaneConstraintData@@UBA?AVhkBool@@XZ",
+      "symbol": "?isValid@hkpPointToPlaneConstraintData@@UBA?AVhkBool@@XZ",
+      "rva": "0x8466e4d8",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPlaneConstraintData.cpp"
+    },
+    {
+      "name": "?getType@hkpPointToPlaneConstraintData@@UBAHXZ",
+      "symbol": "?getType@hkpPointToPlaneConstraintData@@UBAHXZ",
+      "rva": "0x8466e5a0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPlaneConstraintData.cpp"
+    },
+    {
+      "name": "??0Atoms@hkpPointToPlaneConstraintData@@QAA@XZ",
+      "symbol": "??0Atoms@hkpPointToPlaneConstraintData@@QAA@XZ",
+      "rva": "0x8466e5b0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPlaneConstraintData.cpp"
+    },
+    {
+      "name": "?getAtoms@Atoms@hkpPointToPlaneConstraintData@@QBAPBUhkpConstraintAtom@@XZ",
+      "symbol": "?getAtoms@Atoms@hkpPointToPlaneConstraintData@@QBAPBUhkpConstraintAtom@@XZ",
+      "rva": "0x8466e5e8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPlaneConstraintData.cpp"
+    },
+    {
+      "name": "?getSizeOfAllAtoms@Atoms@hkpPointToPlaneConstraintData@@QBAHXZ",
+      "symbol": "?getSizeOfAllAtoms@Atoms@hkpPointToPlaneConstraintData@@QBAHXZ",
+      "rva": "0x8466e5f8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpPointToPlaneConstraintData.cpp"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
 #include "havok\hkbase\hkMemoryAllocator.h"
 
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+#include "havok/hkbase/hkSmallArray.h"
 
 /* ---------- constants */
 
@@ -225,6 +226,41 @@ public:
         m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
     }
 
+    static void copy(T * dst, T const * src, int n)
+    {
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/Array/hkArray.inl"
+#line 96
+        HK_ASSERT(0x4543e433, (dst <= src) || (src+n <= dst));
+#pragma pop_macro("__FILE_HAVOK__")
+        for (int i = 0; i < n; ++i)
+        {
+            dst[i] = src[i];
+        }
+    }
+
+protected:
+    hkArrayBase<T> & copyFromArray(hkMemoryAllocator & alloc, hkArrayBase<T> const & other, hkTraitBool<false>);
+
+    hkArrayBase<T> & copyFromArray(hkMemoryAllocator & alloc, hkArrayBase<T> const & other, hkTraitBool<true>)
+    {
+        if (getCapacity() < other.getSize())
+        {
+            if (!(m_capacityAndFlags & DONT_DEALLOCATE_FLAG))
+            {
+                alloc.bufFree(m_data, getCapacity(), sizeof(T));
+            }
+            int capacity = other.getSize();
+            m_data = static_cast<T *>(alloc.bufAlloc(capacity, sizeof(T)));
+            m_capacityAndFlags = capacity;
+        }
+        m_size = other.getSize();
+        copy(m_data, other.m_data, m_size);
+        return *this;
+    }
+
+public:
     T * m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -238,6 +274,12 @@ class hkArray : public hkArrayBase<T>
 public:
     inline hkArray()
     {
+    }
+
+    hkArray & operator=(hkArray const & other)
+    {
+        this->copyFromArray(Allocator().get(this), other, typename hkIsPodType<T>::type());
+        return *this;
     }
 
     explicit hkArray(int size);

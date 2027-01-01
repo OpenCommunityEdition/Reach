@@ -1,0 +1,77 @@
+{
+  "cluster": "hkpStiffSpringConstraintData",
+  "description": "havok/hkpdynamics/hkpStiffSpringConstraintData.cpp (9 functions, 592 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpStiffSpringConstraintData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpStiffSpringConstraintData.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpStiffSpringConstraintData@@QAA@XZ",
+      "symbol": "??0hkpStiffSpringConstraintData@@QAA@XZ",
+      "rva": "0x84651ef8",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpStiffSpringConstraintData.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpStiffSpringConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "symbol": "?getConstraintInfo@hkpStiffSpringConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "rva": "0x84651f68",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpStiffSpringConstraintData.cpp"
+    },
+    {
+      "name": "?getRuntimeInfo@hkpStiffSpringConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "symbol": "?getRuntimeInfo@hkpStiffSpringConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "rva": "0x84651fc8",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpStiffSpringConstraintData.cpp"
+    },
+    {
+      "name": "?isValid@hkpStiffSpringConstraintData@@UBA?AVhkBool@@XZ",
+      "symbol": "?isValid@hkpStiffSpringConstraintData@@UBA?AVhkBool@@XZ",
+      "rva": "0x84652038",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpStiffSpringConstraintData.cpp"
+    },
+    {
+      "name": "?getType@hkpStiffSpringConstraintData@@UBAHXZ",
+      "symbol": "?getType@hkpStiffSpringConstraintData@@UBAHXZ",
+      "rva": "0x84652098",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpStiffSpringConstraintData.cpp"
+    },
+    {
+      "name": "??0Atoms@hkpStiffSpringConstraintData@@QAA@XZ",
+      "symbol": "??0Atoms@hkpStiffSpringConstraintData@@QAA@XZ",
+      "rva": "0x846520a8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpStiffSpringConstraintData.cpp"
+    },
+    {
+      "name": "??0hkpStiffSpringConstraintAtom@@QAA@XZ",
+      "symbol": "??0hkpStiffSpringConstraintAtom@@QAA@XZ",
+      "rva": "0x846520e0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpStiffSpringConstraintData.cpp"
+    },
+    {
+      "name": "?getAtoms@Atoms@hkpStiffSpringConstraintData@@QBAPBUhkpConstraintAtom@@XZ",
+      "symbol": "?getAtoms@Atoms@hkpStiffSpringConstraintData@@QBAPBUhkpConstraintAtom@@XZ",
+      "rva": "0x84652110",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpStiffSpringConstraintData.cpp"
+    },
+    {
+      "name": "?getSizeOfAllAtoms@Atoms@hkpStiffSpringConstraintData@@QBAHXZ",
+      "symbol": "?getSizeOfAllAtoms@Atoms@hkpStiffSpringConstraintData@@QBAHXZ",
+      "rva": "0x84652120",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpStiffSpringConstraintData.cpp"
+    }
+  ]
+}

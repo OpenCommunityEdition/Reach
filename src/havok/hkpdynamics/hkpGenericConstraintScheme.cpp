@@ -2,6 +2,8 @@
 
 #include "havok\hkpdynamics\hkpGenericConstraintScheme.h"
 
+#include "havok/hkbase/hkArrayInline.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,21 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkpGenericConstraintDataScheme::hkpGenericConstraintDataScheme(hkFinishLoadedObjectFlag flag)
+    : m_data(flag)
+    , m_commands(flag)
+    , m_modifiers(flag)
+    , m_motors(flag)
+{
+    if (flag.m_finishing)
+    {
+        m_solverInfo.clear();
+        m_solverInfo.addHeader();
+        hkpConstraintConstructionKit::computeConstraintInfo(m_commands, m_solverInfo);
+        m_solverInfo.m_maxSizeOfSchema = m_solverInfo.m_sizeOfSchemas;
+    }
+}
 
 /* ---------- private code */
 

@@ -43,6 +43,7 @@ public:
     static void * operator new(unsigned int size, void * storage);
     static void operator delete(void * p);
 
+    int getReferenceCount() const;
     void addReference() const;
     void removeReference() const;
     void addReferenceLockUnchecked() const;

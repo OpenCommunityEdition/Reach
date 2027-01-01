@@ -47,6 +47,7 @@ public:
     void unmarkForWrite();
     hkArray<hkpSimulationIsland *> const & getActiveSimulationIslands() const;
     hkArray<hkpSimulationIsland *> const & getInactiveSimulationIslands() const;
+    void removeActionImmediately(class hkpAction * action);
     void lockCriticalOperations();
     void unlockAndAttemptToExecutePendingOperations();
     int areCriticalOperationsLocked() const;

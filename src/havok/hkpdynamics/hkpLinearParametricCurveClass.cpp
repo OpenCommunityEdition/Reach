@@ -1,3 +1,4 @@
+#define HK_DISABLE_MATH_CONSTRUCTORS
 /* ---------- headers */
 
 #include "havok\hkpdynamics\hkpLinearParametricCurveClass.h"
@@ -11,6 +12,54 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember const hkpLinearParametricCurveClass_Members[] =
+{
+    { "smoothingFactor", 0, 0, 11, 0, 0, 0, offsetof(hkpLinearParametricCurve, m_smoothingFactor), 0 },
+    { "closedLoop", 0, 0, 1, 0, 0, 0, offsetof(hkpLinearParametricCurve, m_closedLoop), 0 },
+    { "dirNotParallelToTangentAlongWholePath", 0, 0, 12, 0, 0, 0, offsetof(hkpLinearParametricCurve, m_dirNotParallelToTangentAlongWholePath), 0 },
+    { "points", 0, 0, 22, 12, 0, 0, offsetof(hkpLinearParametricCurve, m_points), 0 },
+    { "distance", 0, 0, 22, 11, 0, 0, offsetof(hkpLinearParametricCurve, m_distance), 0 }
+};
+
+hkClass const hkpLinearParametricCurveClass(
+    "hkpLinearParametricCurve", &hkpParametricCurveClass, sizeof(hkpLinearParametricCurve), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpLinearParametricCurveClass_Members), 5,
+    0, 0, 0, 0);
+
+hkClass const & hkpLinearParametricCurve::staticClass()
+{
+    return hkpLinearParametricCurveClass;
+}
+
+void finishLoadedObjecthkpLinearParametricCurve(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpLinearParametricCurve(flag);
+}
+
+void cleanupLoadedObjecthkpLinearParametricCurve(void * object)
+{
+    static_cast<hkpLinearParametricCurve *>(object)->~hkpLinearParametricCurve();
+}
+
+void const * getVtablehkpLinearParametricCurve()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpLinearParametricCurve)];
+    } storage;
+    new (storage.bytes) hkpLinearParametricCurve(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpLinearParametricCurveTypeInfo("hkpLinearParametricCurve", finishLoadedObjecthkpLinearParametricCurve, cleanupLoadedObjecthkpLinearParametricCurve, getVtablehkpLinearParametricCurve());
+
 
 /* ---------- private code */
 

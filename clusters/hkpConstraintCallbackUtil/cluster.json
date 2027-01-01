@@ -1,0 +1,58 @@
+{
+  "cluster": "hkpConstraintCallbackUtil",
+  "description": "havok/hkpdynamics/hkpConstraintCallbackUtil.cpp (6 functions, 1504 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpConstraintCallbackUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMonitorStream.h",
+    "src/havok/hkbase/hkSmallArray.h",
+    "src/havok/hkpdynamics/hkpConstraintCallbackUtil.h",
+    "src/havok/hkpdynamics/hkpConstraintInstance.h"
+  ],
+  "functions": [
+    {
+      "name": "?fireConstraintAdded@hkpConstraintCallbackUtil@@SAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?fireConstraintAdded@hkpConstraintCallbackUtil@@SAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x846af4f8",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintCallbackUtil.cpp"
+    },
+    {
+      "name": "?cleanupNullPointers@@YAXAAV?$hkSmallArray@PAX@@@Z",
+      "symbol": "?cleanupNullPointers@@YAXAAV?$hkSmallArray@PAX@@@Z",
+      "rva": "0x846af610",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireConstraintRemoved@hkpConstraintCallbackUtil@@SAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?fireConstraintRemoved@hkpConstraintCallbackUtil@@SAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x846af688",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireConstraintDeleted@hkpConstraintCallbackUtil@@SAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "?fireConstraintDeleted@hkpConstraintCallbackUtil@@SAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x846af7a0",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireConstraintBroken@hkpConstraintCallbackUtil@@SAXABUhkpConstraintBrokenEvent@@@Z",
+      "symbol": "?fireConstraintBroken@hkpConstraintCallbackUtil@@SAXABUhkpConstraintBrokenEvent@@@Z",
+      "rva": "0x846af8b8",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintCallbackUtil.cpp"
+    },
+    {
+      "name": "?fireConstraintRepaired@hkpConstraintCallbackUtil@@SAXABUhkpConstraintRepairedEvent@@@Z",
+      "symbol": "?fireConstraintRepaired@hkpConstraintCallbackUtil@@SAXABUhkpConstraintRepairedEvent@@@Z",
+      "rva": "0x846af9d0",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintCallbackUtil.cpp"
+    }
+  ]
+}

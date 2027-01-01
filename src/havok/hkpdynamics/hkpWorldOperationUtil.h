@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+class hkpWorld;
+class hkpConstraintInstance;
+
+class hkpWorldOperationUtil
+{
+public:
+    static void removeConstraintFromCriticalLockedIsland(hkpWorld * world, hkpConstraintInstance * instance);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

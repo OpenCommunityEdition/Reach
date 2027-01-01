@@ -19,6 +19,15 @@ public:
         DONT_DEALLOCATE_FLAG = 0x8000
     };
 
+    int getSize() const;
+    T & operator[](int index);
+    void removeAtAndCopy(int index);
+
+    hkSmallArray()
+        : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG)
+    {
+    }
+
     int getCapacity() const
     {
         return m_capacityAndFlags & CAPACITY_MASK;

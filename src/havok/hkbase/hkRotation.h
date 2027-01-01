@@ -3,6 +3,8 @@
 #define __HKROTATION_H__
 
 /* ---------- headers */
+#include "havok/hkbase/hkBaseTypes.h"
+
 
 #include "havok/hkbase/hkMatrix3.h"
 
@@ -14,6 +16,8 @@ class hkRotation : public hkMatrix3
 {
 public:
     hkRotation();
+    hkBool isOrthonormal(float epsilon = 0.001f) const;
+
 };
 
 /* ---------- prototypes */

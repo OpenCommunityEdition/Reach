@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+class hkVector4;
+
+namespace hkVector4Util
+{
+    void calculatePerpendicularVector(hkVector4 const & direction, hkVector4 & perpendicular);
+}
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

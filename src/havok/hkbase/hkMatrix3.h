@@ -14,6 +14,8 @@ class hkMatrix3
 {
 public:
     hkMatrix3();
+    void setIdentity();
+
     hkMatrix3(hkMatrix3 const & other);
     static hkMatrix3 const & getIdentity();
     void operator=(hkMatrix3 const & other);

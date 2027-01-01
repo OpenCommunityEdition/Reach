@@ -1,3 +1,4 @@
+#define HK_DISABLE_MATH_CONSTRUCTORS
 /* ---------- headers */
 
 #include "havok\hkpdynamics\hkpBallAndSocketConstraintData.h"
@@ -11,6 +12,99 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#define __FILE_HAVOK__ ".\\Constraint\\Bilateral\\BallAndSocket\\hkpBallAndSocketConstraintData.cpp"
+
+hkpBallAndSocketConstraintData::hkpBallAndSocketConstraintData()
+{
+    m_atoms.m_pivots.m_translationA.setZero4();
+    m_atoms.m_pivots.m_translationB.setZero4();
+}
+
+hkpSetLocalTranslationsConstraintAtom::hkpSetLocalTranslationsConstraintAtom()
+    : hkpConstraintAtom(TYPE_SET_LOCAL_TRANSLATIONS)
+{
+}
+
+void hkpBallAndSocketConstraintData::setInWorldSpace(hkTransform const & transformA, hkTransform const & transformB, hkVector4 const & pivot)
+{
+    m_atoms.m_pivots.m_translationA.setTransformedInversePos(transformA, pivot);
+    m_atoms.m_pivots.m_translationB.setTransformedInversePos(transformB, pivot);
+}
+
+void hkpBallAndSocketConstraintData::setInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB)
+{
+    m_atoms.m_pivots.m_translationA = pivotA;
+    m_atoms.m_pivots.m_translationB = pivotB;
+}
+
+void hkpBallAndSocketConstraintData::setMaxLinearImpulse(float impulse)
+{
+    m_atoms.m_ballSocket.m_maxImpulse = impulse;
+}
+
+float hkpBallAndSocketConstraintData::getMaxLinearImpulse() const
+{
+    return m_atoms.m_ballSocket.m_maxImpulse;
+}
+
+void hkpBallAndSocketConstraintData::setBodyToNotify(int bodyIdx)
+{
+#line 51
+    HK_ASSERT2(0xad808071, bodyIdx >= 0 && bodyIdx <= 1, "Notify body index must be 0 or 1.");
+    m_atoms.m_ballSocket.m_bodiesToNotify = static_cast<unsigned char>(1 << bodyIdx);
+}
+
+unsigned char hkpBallAndSocketConstraintData::getNotifiedBodyIndex() const
+{
+#line 58
+    HK_ASSERT2(0xad809032, m_atoms.m_ballSocket.m_bodiesToNotify & 0x3, "Body to be notified not set.");
+    return static_cast<unsigned char>(m_atoms.m_ballSocket.m_bodiesToNotify >> 1);
+}
+
+void hkpBallAndSocketConstraintData::getConstraintInfo(ConstraintInfo & info) const
+{
+    getConstraintInfoUtil(m_atoms.getAtoms(), m_atoms.getSizeOfAllAtoms(), info);
+}
+
+void hkpBallAndSocketConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const
+{
+    if (wantRuntime || m_atoms.m_ballSocket.m_maxImpulse != 3.40282e38f)
+    {
+        info.m_numSolverResults = 3;
+        info.m_sizeOfExternalRuntime = 24;
+    }
+    else
+    {
+        info.m_numSolverResults = 0;
+        info.m_sizeOfExternalRuntime = 0;
+    }
+}
+
+hkBool hkpBallAndSocketConstraintData::isValid() const
+{
+    return true;
+}
+
+int hkpBallAndSocketConstraintData::getType() const
+{
+    return 0;
+}
+
+hkpBallAndSocketConstraintData::Atoms::Atoms()
+{
+}
+
+hkpConstraintAtom const * hkpBallAndSocketConstraintData::Atoms::getAtoms() const
+{
+    return &m_pivots;
+}
+
+int hkpBallAndSocketConstraintData::Atoms::getSizeOfAllAtoms() const
+{
+    return hkGetByteOffsetInt(this, &m_ballSocket + 1);
+}
+
 
 /* ---------- private code */
 

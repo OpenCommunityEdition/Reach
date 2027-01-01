@@ -34,6 +34,9 @@ public:
     virtual int getType() const = 0;
     struct ConstraintInfo;
     struct RuntimeInfo;
+    hkpConstraintData();
+    static void getConstraintInfoUtil(struct hkpConstraintAtom const * atoms, int size, ConstraintInfo & info);
+
 
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const = 0;
     virtual hkpSolverResults * getSolverResults(void * runtime);
@@ -45,8 +48,17 @@ public:
 
     enum ConstraintType { CONSTRAINT_TYPE_CONTACT = 11 };
 
+    static int const BEGIN_CONSTRAINT_CHAIN_TYPES = 100;
+
     unsigned long m_userData;
 };
+
+struct hkpConstraintData::RuntimeInfo
+{
+    int m_sizeOfExternalRuntime;
+    int m_numSolverResults;
+};
+
 
 /* ---------- prototypes */
 

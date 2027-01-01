@@ -24,6 +24,7 @@ public:
     static void * operator new(unsigned int size);
     hkpWorld * getWorld() { return m_world; }
 
+    explicit hkpAction(unsigned long userData);
     explicit hkpAction(hkFinishLoadedObjectFlag flag);
     virtual ~hkpAction();
 

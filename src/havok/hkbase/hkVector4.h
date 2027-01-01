@@ -34,6 +34,9 @@ public:
     hkVector4();
 #endif
     hkSimdReal length3() const;
+    void normalize3();
+    void setRotatedInverseDir(hkRotation const & rotation, hkVector4 const & direction);
+
     hkSimdReal distanceTo3(hkVector4 const & v) const;
     void setAddMul4(hkVector4 const & a, hkVector4 const & b, hkSimdReal const & scale);
     void setSub4(hkVector4 const & a, hkVector4 const & b);

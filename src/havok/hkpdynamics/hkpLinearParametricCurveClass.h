@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpLinearParametricCurve.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpParametricCurveClass;
+extern hkClass const hkpLinearParametricCurveClass;
+extern hkTypeInfo const hkpLinearParametricCurveTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

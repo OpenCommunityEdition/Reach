@@ -14,11 +14,25 @@
 
 struct hkpConstraintAtom
 {
+    enum AtomType
+    {
+        TYPE_SET_LOCAL_TRANSLATIONS = 3,
+        TYPE_STIFF_SPRING = 6,
+        TYPE_PULLEY = 20
+    };
+
+protected:
+    explicit hkpConstraintAtom(AtomType type);
+
+public:
+
     unsigned short m_type;
 };
 
 struct hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom
 {
+    hkpSetLocalTranslationsConstraintAtom();
+
     explicit hkpSetLocalTranslationsConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     hkVector4 m_translationA;
@@ -27,6 +41,8 @@ struct hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom
 
 struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
 {
+    hkpBallSocketConstraintAtom();
+
     explicit hkpBallSocketConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_bodiesToNotify;
@@ -36,6 +52,8 @@ struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
 
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
 {
+    hkpSetLocalTransformsConstraintAtom();
+
     explicit hkpSetLocalTransformsConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     hkTransform m_transformA;
@@ -44,6 +62,8 @@ struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
 
 struct hkpLinConstraintAtom : public hkpConstraintAtom
 {
+    hkpLinConstraintAtom();
+
     explicit hkpLinConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_axisIndex;
@@ -143,6 +163,8 @@ struct hkpAngLimitConstraintAtom : public hkpConstraintAtom
 
 struct hkp2dAngConstraintAtom : public hkpConstraintAtom
 {
+    hkp2dAngConstraintAtom();
+
     explicit hkp2dAngConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_freeRotationAxis;
@@ -158,6 +180,8 @@ struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom
 
 struct hkpPulleyConstraintAtom : public hkpConstraintAtom
 {
+    hkpPulleyConstraintAtom();
+
     explicit hkpPulleyConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     hkVector4 m_fixedPivotAinWorld;
@@ -168,6 +192,8 @@ struct hkpPulleyConstraintAtom : public hkpConstraintAtom
 
 struct hkpStiffSpringConstraintAtom : public hkpConstraintAtom
 {
+    hkpStiffSpringConstraintAtom();
+
     explicit hkpStiffSpringConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     float m_length;
@@ -220,6 +246,9 @@ struct hkpLinSoftConstraintAtom : public hkpConstraintAtom
 };
 
 /* ---------- prototypes */
+
+int hkGetByteOffsetInt(void const * base, void const * end);
+
 
 /* ---------- globals */
 

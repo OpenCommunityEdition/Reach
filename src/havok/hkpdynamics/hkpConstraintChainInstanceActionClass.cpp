@@ -12,6 +12,50 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpConstraintChainInstanceActionClass_Members[] =
+{
+    { "constraintInstance", &hkpConstraintChainInstanceClass, 0, 20, 25, 0, 0, offsetof(hkpConstraintChainInstanceAction, m_constraintInstance), 0 }
+};
+
+hkClass const hkpConstraintChainInstanceActionClass(
+    "hkpConstraintChainInstanceAction", &hkpActionClass, sizeof(hkpConstraintChainInstanceAction), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpConstraintChainInstanceActionClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpConstraintChainInstanceAction::staticClass()
+{
+    return hkpConstraintChainInstanceActionClass;
+}
+
+void finishLoadedObjecthkpConstraintChainInstanceAction(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpConstraintChainInstanceAction(flag);
+}
+
+void cleanupLoadedObjecthkpConstraintChainInstanceAction(void * object)
+{
+    static_cast<hkpConstraintChainInstanceAction *>(object)->~hkpConstraintChainInstanceAction();
+}
+
+void const * getVtablehkpConstraintChainInstanceAction()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpConstraintChainInstanceAction)];
+    } storage;
+    new (storage.bytes) hkpConstraintChainInstanceAction(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpConstraintChainInstanceActionTypeInfo("hkpConstraintChainInstanceAction", finishLoadedObjecthkpConstraintChainInstanceAction, cleanupLoadedObjecthkpConstraintChainInstanceAction, getVtablehkpConstraintChainInstanceAction());
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

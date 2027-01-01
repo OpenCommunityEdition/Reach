@@ -1,0 +1,142 @@
+{
+  "cluster": "hkStringPtr",
+  "description": "havok/hkbase/hkStringPtr.cpp (18 functions, 1940 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkStringPtr.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkString.h",
+    "src/havok/hkbase/hkStringPtr.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkStringPtr@@QAA@XZ",
+      "symbol": "??0hkStringPtr@@QAA@XZ",
+      "rva": "0x83eccce0",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "??0hkStringPtr@@QAA@PBD@Z",
+      "symbol": "??0hkStringPtr@@QAA@PBD@Z",
+      "rva": "0x83eccd00",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "?assign@@YAXPAPBDPBDH@Z",
+      "symbol": "?assign@@YAXPAPBDPBDH@Z",
+      "rva": "0x83eccd48",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "?strDup@@YAPADPBD@Z",
+      "symbol": "?strDup@@YAPADPBD@Z",
+      "rva": "0x83ecce70",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "?strNdup@@YAPADPBDH@Z",
+      "symbol": "?strNdup@@YAPADPBDH@Z",
+      "rva": "0x83eccf10",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "??0hkStringPtr@@QAA@PBDH@Z",
+      "symbol": "??0hkStringPtr@@QAA@PBDH@Z",
+      "rva": "0x83eccfe8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "??0hkStringPtr@@QAA@ABV0@@Z",
+      "symbol": "??0hkStringPtr@@QAA@ABV0@@Z",
+      "rva": "0x83ecd038",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "??0hkStringPtr@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkStringPtr@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83ecd088",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "??1hkStringPtr@@QAA@XZ",
+      "symbol": "??1hkStringPtr@@QAA@XZ",
+      "rva": "0x83ecd098",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "??4hkStringPtr@@QAAAAV0@PBD@Z",
+      "symbol": "??4hkStringPtr@@QAAAAV0@PBD@Z",
+      "rva": "0x83ecd0c8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "??4hkStringPtr@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4hkStringPtr@@QAAAAV0@ABV0@@Z",
+      "rva": "0x83ecd100",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "?getLength@hkStringPtr@@QBAHXZ",
+      "symbol": "?getLength@hkStringPtr@@QBAHXZ",
+      "rva": "0x83ecd140",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "?printf@hkStringPtr@@QAAXPBDZZ",
+      "symbol": "?printf@hkStringPtr@@QAAXPBDZZ",
+      "rva": "0x83ecd198",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "?set@hkStringPtr@@QAAXPBDH@Z",
+      "symbol": "?set@hkStringPtr@@QAAXPBDH@Z",
+      "rva": "0x83ecd2a8",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@D$0PP@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@D$0PP@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83ecd390",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "??$hkAllocate@D@@YAPADHH@Z",
+      "symbol": "??$hkAllocate@D@@YAPADHH@Z",
+      "rva": "0x83ecd3b8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "??$hkDeallocate@D@@YAXPAD@Z",
+      "symbol": "??$hkDeallocate@D@@YAXPAD@Z",
+      "rva": "0x83ecd400",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@D$0PP@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@D$0PP@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x83ecd448",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkStringPtr.cpp"
+    }
+  ]
+}

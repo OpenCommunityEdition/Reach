@@ -12,6 +12,47 @@
 
 /* ---------- public code */
 
+hkChainedClassNameRegistry::hkChainedClassNameRegistry(hkClassNameRegistry const * nextRegistry)
+    : m_nextRegistry(nextRegistry)
+{
+    if (m_nextRegistry)
+    {
+        m_nextRegistry->addReference();
+    }
+}
+
+hkChainedClassNameRegistry::~hkChainedClassNameRegistry()
+{
+    if (m_nextRegistry)
+    {
+        m_nextRegistry->removeReferenceLockUnchecked();
+    }
+}
+
+void hkChainedClassNameRegistry::setNextRegistry(hkClassNameRegistry const * nextRegistry)
+{
+    if (nextRegistry)
+    {
+        nextRegistry->addReference();
+    }
+    if (m_nextRegistry)
+    {
+        m_nextRegistry->removeReference();
+    }
+    m_nextRegistry = nextRegistry;
+}
+
+hkClass const * hkChainedClassNameRegistry::getClassByName(char const * name) const
+{
+    hkClass const * klass = hkDynamicClassNameRegistry::getClassByName(name);
+    if (klass)
+    {
+        return klass;
+    }
+    return m_nextRegistry ? m_nextRegistry->getClassByName(name) : HK_NULL;
+}
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

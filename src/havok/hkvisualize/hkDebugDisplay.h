@@ -29,6 +29,8 @@ private:
 };
 
 
+#include "havok/hkvisualize/hkDebugDisplayHandler.h"
+
 /* ---------- prototypes */
 
 /* ---------- globals */

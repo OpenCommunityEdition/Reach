@@ -1,0 +1,158 @@
+{
+  "cluster": "hkpRigidBodyCentreOfMassViewer",
+  "description": "havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp (19 functions, 3616 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkMonitorStream.h",
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkputilities/hkpContactPointViewer.h",
+    "src/havok/hkputilities/hkpPhysicsContext.h",
+    "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.h",
+    "src/havok/hkputilities/hkpWorldViewerBase.h",
+    "src/havok/hkvisualize/hkDebugDisplay.h",
+    "src/havok/hkvisualize/hkProcessFactory.h"
+  ],
+  "functions": [
+    {
+      "name": "?create@hkpRigidBodyCentreOfMassViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkpRigidBodyCentreOfMassViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f4ec28",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "?registerViewer@hkpRigidBodyCentreOfMassViewer@@SAXXZ",
+      "symbol": "?registerViewer@hkpRigidBodyCentreOfMassViewer@@SAXXZ",
+      "rva": "0x83f4eca8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "??0hkpRigidBodyCentreOfMassViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkpRigidBodyCentreOfMassViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f4ed00",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "?init@hkpRigidBodyCentreOfMassViewer@@UAAXXZ",
+      "symbol": "?init@hkpRigidBodyCentreOfMassViewer@@UAAXXZ",
+      "rva": "0x83f4eda8",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "??1hkpRigidBodyCentreOfMassViewer@@MAA@XZ",
+      "symbol": "??1hkpRigidBodyCentreOfMassViewer@@MAA@XZ",
+      "rva": "0x83f4ee30",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "?worldRemovedCallback@hkpRigidBodyCentreOfMassViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldRemovedCallback@hkpRigidBodyCentreOfMassViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f4ef30",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "?worldAddedCallback@hkpRigidBodyCentreOfMassViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldAddedCallback@hkpRigidBodyCentreOfMassViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f4ef68",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "?removeWorld@hkpRigidBodyCentreOfMassViewer@@IAAXPAVhkpWorld@@@Z",
+      "symbol": "?removeWorld@hkpRigidBodyCentreOfMassViewer@@IAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f4efa0",
+      "size_bytes": 628,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "?addWorld@hkpRigidBodyCentreOfMassViewer@@IAAXPAVhkpWorld@@@Z",
+      "symbol": "?addWorld@hkpRigidBodyCentreOfMassViewer@@IAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f4f218",
+      "size_bytes": 628,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "?entityAddedCallback@hkpRigidBodyCentreOfMassViewer@@MAAXPAVhkpEntity@@@Z",
+      "symbol": "?entityAddedCallback@hkpRigidBodyCentreOfMassViewer@@MAAXPAVhkpEntity@@@Z",
+      "rva": "0x83f4f490",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "?entityRemovedCallback@hkpRigidBodyCentreOfMassViewer@@MAAXPAVhkpEntity@@@Z",
+      "symbol": "?entityRemovedCallback@hkpRigidBodyCentreOfMassViewer@@MAAXPAVhkpEntity@@@Z",
+      "rva": "0x83f4f4d0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "?postSimulationCallback@hkpRigidBodyCentreOfMassViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?postSimulationCallback@hkpRigidBodyCentreOfMassViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f4f540",
+      "size_bytes": 1192,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "?getName@hkpRigidBodyCentreOfMassViewer@@SAPBDXZ",
+      "symbol": "?getName@hkpRigidBodyCentreOfMassViewer@@SAPBDXZ",
+      "rva": "0x83f4f9e8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkpRigidBodyCentreOfMassViewer@@UAAHXZ",
+      "symbol": "?getProcessTag@hkpRigidBodyCentreOfMassViewer@@UAAHXZ",
+      "rva": "0x83f4f9f8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "merged_83F4FA08",
+      "symbol": "merged_83F4FA08",
+      "rva": "0x83f4fa08",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "??_EhkpRigidBodyCentreOfMassViewer@@O7AAPAXI@Z",
+      "symbol": "??_EhkpRigidBodyCentreOfMassViewer@@O7AAPAXI@Z",
+      "rva": "0x83f4fa50",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "??_EhkpRigidBodyCentreOfMassViewer@@OCI@AAPAXI@Z",
+      "symbol": "??_EhkpRigidBodyCentreOfMassViewer@@OCI@AAPAXI@Z",
+      "rva": "0x83f4fa58",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "??_EhkpRigidBodyCentreOfMassViewer@@OCM@AAPAXI@Z",
+      "symbol": "??_EhkpRigidBodyCentreOfMassViewer@@OCM@AAPAXI@Z",
+      "rva": "0x83f4fa60",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    },
+    {
+      "name": "??_EhkpRigidBodyCentreOfMassViewer@@OCA@AAPAXI@Z",
+      "symbol": "??_EhkpRigidBodyCentreOfMassViewer@@OCA@AAPAXI@Z",
+      "rva": "0x83f4fa68",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpRigidBodyCentreOfMassViewer.cpp"
+    }
+  ]
+}

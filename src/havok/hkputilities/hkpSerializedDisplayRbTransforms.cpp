@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkputilities\hkpSerializedDisplayRbTransforms.h"
@@ -11,6 +12,17 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkpdynamics/hkpRigidBody.h"
+
+hkpSerializedDisplayRbTransforms::~hkpSerializedDisplayRbTransforms()
+{
+    int const count = m_transforms.getSize();
+    for (int i = 0; i < count; ++i)
+    {
+        m_transforms[i].m_rb->removeReference();
+    }
+}
 
 /* ---------- private code */
 

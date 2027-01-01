@@ -4,9 +4,39 @@
 
 /* ---------- headers */
 
+#include "havok/hkputilities/hkpWorldViewerBase.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkpEntity;
+class hkpSimulationIsland;
+
+class hkpWorldPostSimulationListener
+{
+public:
+    virtual ~hkpWorldPostSimulationListener();
+    virtual void postSimulationCallback(hkpWorld * world) = 0;
+    virtual void inactiveEntityMovedCallback(hkpEntity * entity);
+};
+
+class hkpContactPointViewer : public hkpWorldViewerBase, public hkpWorldPostSimulationListener
+{
+public:
+    virtual void init();
+    virtual void postSimulationCallback(hkpWorld * world);
+
+protected:
+    hkpContactPointViewer(hkArray<hkProcessContext *> const & contexts, int color);
+    virtual ~hkpContactPointViewer();
+    virtual void worldAddedCallback(hkpWorld * world);
+    virtual void worldRemovedCallback(hkpWorld * world);
+    virtual hkArray<hkpSimulationIsland *> const & getIslands(hkpWorld * world) const = 0;
+
+    float m_impulseScale;
+    int m_color;
+};
 
 /* ---------- prototypes */
 

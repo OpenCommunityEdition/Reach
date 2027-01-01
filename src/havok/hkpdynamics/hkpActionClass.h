@@ -21,6 +21,9 @@ class hkpWorld;
 class hkpAction : public hkReferencedObject
 {
 public:
+    static void * operator new(unsigned int size);
+    hkpWorld * getWorld() { return m_world; }
+
     explicit hkpAction(hkFinishLoadedObjectFlag flag);
     virtual ~hkpAction();
 

@@ -50,6 +50,7 @@ public:
 
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
+    char const * getName() const;
     int getObjectSize() const;
 
     hkClass(char const * name, hkClass const * parent, int size, hkClass const ** interfaces,

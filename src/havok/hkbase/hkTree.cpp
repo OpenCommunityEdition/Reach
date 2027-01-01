@@ -2,7 +2,15 @@
 
 #include "havok\hkbase\hkTree.h"
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok\hkbase\hkArrayInline.h"
+#undef HK_SOURCE_ROOT
+#include "havok\hkbase\hkString.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Container\\Tree\\hkTree.cpp"
 
 /* ---------- definitions */
 
@@ -11,6 +19,216 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkTreeBase::hkTreeBase(int valueSize)
+    : m_firstRoot(HK_NULL), m_lastRoot(HK_NULL), m_valueSize(valueSize)
+{
+}
+
+hkTreeBase::~hkTreeBase()
+{
+}
+
+hkTreeBase::Node * hkTreeBase::append(Node * iter, void const * value, int valueSize)
+{
+    Node * n = Node::create(valueSize);
+    hkString::memCpy(n + 1, value, valueSize);
+    if (iter)
+    {
+        if (iter->m_lastChild)
+        {
+#line 60
+            HK_ASSERT(0x58af31fb, iter->m_lastChild->m_next == HK_NULL);
+            iter->m_lastChild->m_next = n;
+            n->m_prev = iter->m_lastChild;
+            n->m_parent = iter;
+            iter->m_lastChild = n;
+        }
+        else
+        {
+            iter->m_firstChild = iter->m_lastChild = n;
+            n->m_parent = iter;
+        }
+    }
+    else if (m_lastRoot)
+    {
+#line 75
+        HK_ASSERT(0x598966ef, m_firstRoot != HK_NULL);
+        HK_ASSERT(0x158582d8, m_firstRoot->m_prev == HK_NULL);
+        HK_ASSERT(0x23fdee4c, m_lastRoot->m_next == HK_NULL);
+        n->m_prev = m_lastRoot;
+        m_lastRoot->m_next = n;
+        m_lastRoot = n;
+    }
+    else
+    {
+        m_firstRoot = n;
+        m_lastRoot = n;
+    }
+    return n;
+}
+
+hkTreeBase::Node * hkTreeBase::remove(Node * iter, void (*destroyValue)(void *))
+{
+#line 92
+    HK_ASSERT(0x21d5eb18, iter != HK_NULL);
+    Node * next = iter->m_next ? iter->m_next : iter->m_prev;
+    {
+        Node * n = iter;
+        if (n->m_prev)
+        {
+            n->m_prev->m_next = n->m_next;
+        }
+        else if (n->m_parent)
+        {
+#line 103
+            HK_ASSERT(0x72faeb46, n->m_parent->m_firstChild == n);
+            n->m_parent->m_firstChild = n->m_next;
+        }
+        else if (n == m_firstRoot)
+        {
+            m_firstRoot = n->m_next;
+        }
+
+        if (n->m_next)
+        {
+            n->m_next->m_prev = n->m_prev;
+        }
+        else if (n->m_parent)
+        {
+#line 117
+            HK_ASSERT(0x5a69caa8, n->m_parent->m_lastChild == n);
+            n->m_parent->m_lastChild = n->m_prev;
+        }
+        else if (n == m_lastRoot)
+        {
+            m_lastRoot = n->m_prev;
+        }
+        n->m_parent = HK_NULL;
+    }
+
+    {
+        hkArray<Node *> stack;
+        stack.pushBack(iter);
+        while (stack.getSize())
+        {
+            Node * current = stack.back();
+            Node * child = current->m_firstChild;
+            stack.popBack();
+            destroyValue(current + 1);
+            Node::destroy(current, m_valueSize);
+            while (child)
+            {
+                stack.pushBack(child);
+                child = child->m_next;
+            }
+        }
+    }
+    return next;
+}
+
+int hkTreeBase::getDepth(Node * iter) const
+{
+    int depth = -1;
+    Node * n = iter;
+    while (n)
+    {
+        n = n->m_parent;
+        ++depth;
+    }
+    return depth;
+}
+
+int hkTreeBase::getNumChildren(Node * iter) const
+{
+    int numChildren = 0;
+    Node * n = iter->m_firstChild;
+    while (n)
+    {
+        n = n->m_next;
+        ++numChildren;
+    }
+    return numChildren;
+}
+
+void const * hkTreeBase::getValue(Node * i) const
+{
+#line 173
+    HK_ASSERT(0x2bcb4e0c, i != HK_NULL);
+    return i + 1;
+}
+
+hkTreeBase::Node * hkTreeBase::iterGetRoot() const
+{
+    return m_firstRoot;
+}
+
+hkTreeBase::Node * hkTreeBase::iterNext(Node * i) const
+{
+#line 184
+    HK_ASSERT(0x7db36cf5, i != HK_NULL);
+    return i->m_next;
+}
+
+hkTreeBase::Node * hkTreeBase::iterNextPreOrder(Node * i) const
+{
+#line 190
+    HK_ASSERT(0x273481ab, i != HK_NULL);
+    if (i->m_firstChild)
+    {
+        return i->m_firstChild;
+    }
+    else
+    {
+        while (!i->m_next)
+        {
+            i = i->m_parent;
+            if (!i)
+            {
+                return HK_NULL;
+            }
+        }
+        return i->m_next;
+    }
+}
+
+hkTreeBase::Node * hkTreeBase::iterParent(Node * i) const
+{
+#line 211
+    HK_ASSERT(0x220a464f, i != HK_NULL);
+    return i->m_parent;
+}
+
+hkTreeBase::Node * hkTreeBase::iterChildren(Node * i) const
+{
+#line 217
+    HK_ASSERT(0x629c6cf1, i != HK_NULL);
+    return i->m_firstChild;
+}
+
+hkTreeBase::Node * hkTreeBase::Node::create(int valueSize)
+{
+    char * buffer = hkAllocateChunk<char>(sizeof(Node) + valueSize, 24);
+    return new (buffer) Node();
+}
+
+void * hkTreeBase::Node::operator new(unsigned int n, void * storage)
+{
+#line 13
+    HK_ASSERT(0x77bb90a1, n == sizeof(hkTreeBase::Node));
+    return storage;
+}
+
+hkTreeBase::Node::Node()
+    : m_firstChild(HK_NULL), m_lastChild(HK_NULL), m_next(HK_NULL), m_prev(HK_NULL), m_parent(HK_NULL)
+{
+}
+
+void hkTreeBase::Node::destroy(Node * node, int valueSize)
+{
+    hkDeallocateChunk(reinterpret_cast<char *>(node), sizeof(Node) + valueSize, 24);
+}
+
 
 /* ---------- private code */
 

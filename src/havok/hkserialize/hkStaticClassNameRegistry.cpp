@@ -1,6 +1,9 @@
 /* ---------- headers */
 
 #include "havok\hkserialize\hkStaticClassNameRegistry.h"
+#include "havok\hkbase\hkClass.h"
+#include "havok\hkbase\hkString.h"
+#include "havok\hkserialize\hkVersionUtil.h"
 
 /* ---------- constants */
 
@@ -11,6 +14,65 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkStaticClassNameRegistry::hkStaticClassNameRegistry(hkClass * const * classes, int classVersion, char const * name)
+{
+    m_classes = classes;
+    m_classVersion = classVersion;
+    m_ready = 0;
+    m_name = name;
+}
+
+hkStaticClassNameRegistry::hkStaticClassNameRegistry(hkClass const * const * classes, int classVersion, char const * name)
+{
+    m_classes = classes;
+    m_classVersion = classVersion;
+    m_ready = 1;
+    m_name = name;
+}
+
+char const * hkStaticClassNameRegistry::getName() const
+{
+    return m_name;
+}
+
+void hkStaticClassNameRegistry::getClasses(hkArray<hkClass const *> & classes) const
+{
+    checkIfReady();
+    int count = 0;
+    for (int i = 0; m_classes[i]; ++i)
+    {
+        ++count;
+    }
+    hkClass const ** dest = classes.expandBy(count);
+    for (int i = 0; m_classes[i]; ++i)
+    {
+        dest[i] = m_classes[i];
+    }
+}
+
+hkClass const * hkStaticClassNameRegistry::getClassByName(char const * name) const
+{
+    checkIfReady();
+    for (int i = 0; m_classes[i]; ++i)
+    {
+        if (hkString::strCmp(name, m_classes[i]->getName()) == 0)
+        {
+            return m_classes[i];
+        }
+    }
+    return HK_NULL;
+}
+
+void hkStaticClassNameRegistry::checkIfReady() const
+{
+    if (!m_ready)
+    {
+        hkVersionUtil::recomputeClassMemberOffsets(const_cast<hkClass * const *>(m_classes), m_classVersion);
+        m_ready = 1;
+    }
+}
+
 
 /* ---------- private code */
 

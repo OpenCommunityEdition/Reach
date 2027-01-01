@@ -16,9 +16,18 @@ class hkStringPtr
 {
 public:
     hkStringPtr();
+    hkStringPtr(char const * s);
+    hkStringPtr(char const * s, int length);
+    hkStringPtr(hkStringPtr const & other);
     explicit hkStringPtr(hkFinishLoadedObjectFlag flag);
     ~hkStringPtr();
     hkStringPtr & operator=(char const * string);
+
+    int operator==(char const * str) const;
+    hkStringPtr & operator=(hkStringPtr const & other);
+    int getLength() const;
+    void printf(char const * format, ...);
+    void set(char const * s, int length);
     char const * cString() const;
     operator char const *() const { return cString(); }
 

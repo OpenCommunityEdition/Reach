@@ -79,6 +79,22 @@ private:
     void * m_userData;
 };
 
+void HK_ASSERT_OBJECT_SIZE_OK_FUNC(unsigned int size);
+
+template<typename T>
+inline T * hkAllocate(int count, int memoryClass)
+{
+    hkMemoryRouter & router = hkMemoryRouter::getInstance();
+    return static_cast<T *>(hkMemoryRouter::easyAlloc(router.heap(), count * sizeof(T)));
+}
+
+template<typename T>
+inline void hkDeallocate(T * p)
+{
+    hkMemoryRouter & router = hkMemoryRouter::getInstance();
+    hkMemoryRouter::easyFree(router.heap(), p);
+}
+
 /* ---------- prototypes */
 
 /* ---------- globals */

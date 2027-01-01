@@ -23,6 +23,7 @@ public:
 #endif
     hkSimdReal length3() const;
     hkSimdReal distanceTo3(hkVector4 const & v) const;
+    void setAddMul4(hkVector4 const & a, hkVector4 const & b, hkSimdReal const & scale);
     void setSub4(hkVector4 const & a, hkVector4 const & b);
     void setTransformedPos(hkTransform const & transform, hkVector4 const & position);
     void setTransformedInversePos(hkTransform const & transform, hkVector4 const & position);

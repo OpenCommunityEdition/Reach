@@ -4,9 +4,16 @@
 
 /* ---------- headers */
 
+#include "havok\hkbase\hkBaseTypes.h"
+#include "havok\hkbase\hkError.h"
+#include "havok\hkbase\hkMemoryRouter.h"
+#include "havok\hkbase\hkString.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class Dummy;
 
 struct hkStringMapOperations
 {
@@ -23,6 +30,14 @@ public:
     void insert(unsigned long key, unsigned long value);
     unsigned long getWithDefault(unsigned long key, unsigned long fallback) const;
 
+    Dummy * findKey(unsigned long key) const;
+    unsigned long getKey(Dummy * iterator) const;
+    void setValue(Dummy * iterator, unsigned long value);
+    hkBool isValid(Dummy * iterator) const;
+    Dummy * getIterator() const;
+    Dummy * getNext(Dummy * iterator) const;
+    void clear();
+
 protected:
     unsigned long * m_elem;
     int m_numElems;
@@ -33,9 +48,13 @@ protected:
 template<typename T>
 class hkStringMap
 {
+    template<typename Value, typename Allocator> friend class hkStorageStringMap;
+
 public:
     hkStringMap();
     ~hkStringMap();
+
+    typedef Dummy * Iterator;
 
     void insert(char const * key, T value)
     {
@@ -47,6 +66,14 @@ public:
         return reinterpret_cast<T>(m_map.getWithDefault(reinterpret_cast<unsigned long>(key),
             reinterpret_cast<unsigned long>(fallback)));
     }
+
+    Iterator findKey(char const * key) const { return m_map.findKey(reinterpret_cast<unsigned long>(key)); }
+    char const * getKey(Iterator it) const { return reinterpret_cast<char const *>(m_map.getKey(it)); }
+    void setValue(Iterator it, T value) { m_map.setValue(it, (unsigned long)value); }
+    hkBool isValid(Iterator it) const { return m_map.isValid(it); }
+    Iterator getIterator() const { return m_map.getIterator(); }
+    Iterator getNext(Iterator it) const { return m_map.getNext(it); }
+    void clear() { m_map.clear(); }
 
 private:
     hkCachedHashMap<hkStringMapOperations> m_map;
@@ -62,6 +89,71 @@ template<typename T>
 inline hkStringMap<T>::~hkStringMap()
 {
 }
+
+template<>
+inline void hkStringMap<int>::insert(char const * key, int value)
+{
+    m_map.insert(reinterpret_cast<unsigned long>(key), static_cast<unsigned long>(value));
+}
+
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/StringMap/hkStorageStringMap.h"
+
+template<typename T, typename Allocator = hkContainerHeapAllocator>
+class hkStorageStringMap : public hkStringMap<T>
+{
+public:
+    static void * operator new(unsigned int nbytes)
+    {
+#line 22
+        HK_ASSERT(0x6c787b7f, nbytes == sizeof(hkStorageStringMap));
+        void * p = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return p;
+    }
+
+    static void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkStorageStringMap));
+        }
+    }
+
+    ~hkStorageStringMap()
+    {
+        clear();
+    }
+
+    char const * insert(char const * key, T value)
+    {
+        typename hkStringMap<T>::Iterator it = this->findKey(key);
+        char const * storedKey;
+        if (!this->isValid(it))
+        {
+            storedKey = hkString::strDup(key, Allocator().get(this));
+            hkStringMap<T>::insert(storedKey, value);
+        }
+        else
+        {
+            storedKey = this->getKey(it);
+            this->setValue(it, value);
+        }
+        return storedKey;
+    }
+
+    void clear()
+    {
+        for (typename hkStringMap<T>::Iterator it = this->getIterator(); this->isValid(it); it = this->getNext(it))
+        {
+            char * key = reinterpret_cast<char *>(this->m_map.getKey(it));
+            hkString::strFree(key, Allocator().get(this));
+        }
+        hkStringMap<T>::clear();
+    }
+};
+
+#pragma pop_macro("__FILE_HAVOK__")
 
 /* ---------- prototypes */
 

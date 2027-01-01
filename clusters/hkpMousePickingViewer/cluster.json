@@ -1,0 +1,150 @@
+{
+  "cluster": "hkpMousePickingViewer",
+  "description": "havok/hkputilities/hkpMousePickingViewer.cpp (18 functions, 1832 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkIArchive.h",
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkpdynamics/hkpActionClass.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkpdynamics/hkpUnaryAction.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkputilities/hkpMousePickingViewer.h",
+    "src/havok/hkputilities/hkpMouseSpringAction.h",
+    "src/havok/hkputilities/hkpPhysicsContext.h",
+    "src/havok/hkputilities/hkpWorldViewerBase.h",
+    "src/havok/hkvisualize/hkDisplaySerializeIStream.h",
+    "src/havok/hkvisualize/hkProcessFactory.h"
+  ],
+  "functions": [
+    {
+      "name": "?create@hkpMousePickingViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkpMousePickingViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f49158",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "?registerViewer@hkpMousePickingViewer@@SAXXZ",
+      "symbol": "?registerViewer@hkpMousePickingViewer@@SAXXZ",
+      "rva": "0x83f491d8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "??0hkpMousePickingViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkpMousePickingViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f49230",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "?worldRemovedCallback@hkpMousePickingViewer@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldRemovedCallback@hkpMousePickingViewer@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f492c0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "??1hkpMousePickingViewer@@MAA@XZ",
+      "symbol": "??1hkpMousePickingViewer@@MAA@XZ",
+      "rva": "0x83f49308",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "?getConsumableCommands@hkpMousePickingViewer@@UAAXAAPAEAAH@Z",
+      "symbol": "?getConsumableCommands@hkpMousePickingViewer@@UAAXAAPAEAAH@Z",
+      "rva": "0x83f49368",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "?consumeCommand@hkpMousePickingViewer@@UAAXE@Z",
+      "symbol": "?consumeCommand@hkpMousePickingViewer@@UAAXE@Z",
+      "rva": "0x83f49398",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "?pickObject@hkpMousePickingViewer@@QAA?AVhkBool@@_KABVhkVector4@@@Z",
+      "symbol": "?pickObject@hkpMousePickingViewer@@QAA?AVhkBool@@_KABVhkVector4@@@Z",
+      "rva": "0x83f494a8",
+      "size_bytes": 508,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "?dragObject@hkpMousePickingViewer@@QAAXABVhkVector4@@@Z",
+      "symbol": "?dragObject@hkpMousePickingViewer@@QAAXABVhkVector4@@@Z",
+      "rva": "0x83f496a8",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "?releaseObject@hkpMousePickingViewer@@QAAXXZ",
+      "symbol": "?releaseObject@hkpMousePickingViewer@@QAAXXZ",
+      "rva": "0x83f49718",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "?getName@hkpMousePickingViewer@@SAPBDXZ",
+      "symbol": "?getName@hkpMousePickingViewer@@SAPBDXZ",
+      "rva": "0x83f497d0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkpMousePickingViewer@@UAAHXZ",
+      "symbol": "?getProcessTag@hkpMousePickingViewer@@UAAHXZ",
+      "rva": "0x83f497e0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "merged_83F497F0",
+      "symbol": "merged_83F497F0",
+      "rva": "0x83f497f0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "?read64u@hkIArchive@@QAA_KXZ",
+      "symbol": "?read64u@hkIArchive@@QAA_KXZ",
+      "rva": "0x83f49838",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "?getWorld@hkpAction@@QAAPAVhkpWorld@@XZ",
+      "symbol": "?getWorld@hkpAction@@QAAPAVhkpWorld@@XZ",
+      "rva": "0x83f49870",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "?getEntity@hkpUnaryAction@@QAAPAVhkpEntity@@XZ",
+      "symbol": "?getEntity@hkpUnaryAction@@QAAPAVhkpEntity@@XZ",
+      "rva": "0x83f49880",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "??_EhkpMousePickingViewer@@OCA@AAPAXI@Z",
+      "symbol": "??_EhkpMousePickingViewer@@OCA@AAPAXI@Z",
+      "rva": "0x83f49890",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    },
+    {
+      "name": "??_EhkpMousePickingViewer@@O7AAPAXI@Z",
+      "symbol": "??_EhkpMousePickingViewer@@O7AAPAXI@Z",
+      "rva": "0x83f49898",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpMousePickingViewer.cpp"
+    }
+  ]
+}

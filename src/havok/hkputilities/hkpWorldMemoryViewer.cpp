@@ -12,6 +12,78 @@
 
 /* ---------- public code */
 
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkvisualize/hkDebugDisplay.h"
+
+int hkpWorldMemoryViewer::m_tag;
+
+void hkpWorldMemoryViewer::registerViewer()
+{
+    m_tag = hkSingleton<hkProcessFactory>::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpWorldMemoryViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpWorldMemoryViewer(0, contexts);
+}
+
+char const * hkpWorldMemoryViewer::getName()
+{
+    return "World Memory";
+}
+
+int hkpWorldMemoryViewer::getProcessTag()
+{
+    return m_tag;
+}
+
+hkpWorldMemoryViewer::hkpWorldMemoryViewer(hkVtableClassRegistry * registry, hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+    , m_collector(registry, 500000)
+{
+}
+
+void hkpWorldMemoryViewer::init()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            worldAddedCallback(m_context->getWorld(i));
+        }
+    }
+}
+
+hkpWorldMemoryViewer::~hkpWorldMemoryViewer()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            worldRemovedCallback(m_context->getWorld(i));
+        }
+    }
+}
+
+void hkpWorldMemoryViewer::step(float)
+{
+    m_collector.reset();
+    m_collector.beginSnapshot(0);
+    for (int i = 0; i < m_context->getNumWorlds(); ++i)
+    {
+        hkpWorld * world = m_context->getWorld(i);
+        world->markForWrite();
+        m_collector.addReferencedObject("World", world, 0);
+        world->unmarkForWrite();
+    }
+    m_collector.endSnapshot();
+
+    if (m_collector.getDataStream())
+    {
+        m_displayHandler->sendMemStatsDump(m_collector.getDataStream(), m_collector.getDataStreamSize());
+    }
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

@@ -4,9 +4,19 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkIArchive.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkVector4;
+
+class hkDisplaySerializeIStream : public hkIArchive
+{
+public:
+    void readQuadVector4(hkVector4 & value);
+};
 
 /* ---------- prototypes */
 

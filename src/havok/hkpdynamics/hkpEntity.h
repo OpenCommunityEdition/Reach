@@ -13,11 +13,17 @@
 class hkpEntity : public hkpWorldObject
 {
 public:
+    explicit hkpEntity(hkFinishLoadedObjectFlag flag);
     virtual ~hkpEntity();
+    hkBool isFixed() const;
+    void activate();
     int getNumConstraints() const;
     class hkpConstraintInstance * getConstraint(int index);
     virtual void deallocateInternalArrays();
     virtual hkMotionState * getMotionState();
+
+protected:
+    explicit hkpEntity(hkpShape const * shape);
 };
 
 class hkpEntityListener

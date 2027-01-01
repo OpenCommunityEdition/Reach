@@ -1,0 +1,231 @@
+{
+  "cluster": "hkTree",
+  "description": "havok/hkbase/hkTree.cpp (31 functions, 4592 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkTree.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkTree.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkTreeBase@@QAA@H@Z",
+      "symbol": "??0hkTreeBase@@QAA@H@Z",
+      "rva": "0x84c98700",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "??1hkTreeBase@@QAA@XZ",
+      "symbol": "??1hkTreeBase@@QAA@XZ",
+      "rva": "0x84c98738",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?append@hkTreeBase@@QAAPAUNode@1@PAU21@PBXH@Z",
+      "symbol": "?append@hkTreeBase@@QAAPAUNode@1@PAU21@PBXH@Z",
+      "rva": "0x84c98740",
+      "size_bytes": 676,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?remove@hkTreeBase@@QAAPAUNode@1@PAU21@P6AXPAX@Z@Z",
+      "symbol": "?remove@hkTreeBase@@QAAPAUNode@1@PAU21@P6AXPAX@Z@Z",
+      "rva": "0x84c989e8",
+      "size_bytes": 800,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?getDepth@hkTreeBase@@QBAHPAUNode@1@@Z",
+      "symbol": "?getDepth@hkTreeBase@@QBAHPAUNode@1@@Z",
+      "rva": "0x84c98d08",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?getNumChildren@hkTreeBase@@QBAHPAUNode@1@@Z",
+      "symbol": "?getNumChildren@hkTreeBase@@QBAHPAUNode@1@@Z",
+      "rva": "0x84c98d50",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?getValue@hkTreeBase@@QBAPBXPAUNode@1@@Z",
+      "symbol": "?getValue@hkTreeBase@@QBAPBXPAUNode@1@@Z",
+      "rva": "0x84c98da0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?iterGetRoot@hkTreeBase@@QBAPAUNode@1@XZ",
+      "symbol": "?iterGetRoot@hkTreeBase@@QBAPAUNode@1@XZ",
+      "rva": "0x84c98e28",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?iterNext@hkTreeBase@@QBAPAUNode@1@PAU21@@Z",
+      "symbol": "?iterNext@hkTreeBase@@QBAPAUNode@1@PAU21@@Z",
+      "rva": "0x84c98e38",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?iterNextPreOrder@hkTreeBase@@QBAPAUNode@1@PAU21@@Z",
+      "symbol": "?iterNextPreOrder@hkTreeBase@@QBAPAUNode@1@PAU21@@Z",
+      "rva": "0x84c98ec0",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?iterParent@hkTreeBase@@QBAPAUNode@1@PAU21@@Z",
+      "symbol": "?iterParent@hkTreeBase@@QBAPAUNode@1@PAU21@@Z",
+      "rva": "0x84c98f98",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?iterChildren@hkTreeBase@@QBAPAUNode@1@PAU21@@Z",
+      "symbol": "?iterChildren@hkTreeBase@@QBAPAUNode@1@PAU21@@Z",
+      "rva": "0x84c99020",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?create@Node@hkTreeBase@@SAPAU12@H@Z",
+      "symbol": "?create@Node@hkTreeBase@@SAPAU12@H@Z",
+      "rva": "0x84c990a8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "??2Node@hkTreeBase@@SAPAXIPAX@Z",
+      "symbol": "??2Node@hkTreeBase@@SAPAXIPAX@Z",
+      "rva": "0x84c99118",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "??0Node@hkTreeBase@@QAA@XZ",
+      "symbol": "??0Node@hkTreeBase@@QAA@XZ",
+      "rva": "0x84c99198",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?destroy@Node@hkTreeBase@@SAXPAU12@H@Z",
+      "symbol": "?destroy@Node@hkTreeBase@@SAXPAU12@H@Z",
+      "rva": "0x84c991e0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAUNode@hkTreeBase@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAUNode@hkTreeBase@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84c99218",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAUNode@hkTreeBase@@UhkContainerHeapAllocator@@@@QAAXABQAUNode@hkTreeBase@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAUNode@hkTreeBase@@UhkContainerHeapAllocator@@@@QAAXABQAUNode@hkTreeBase@@@Z",
+      "rva": "0x84c99248",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAUNode@hkTreeBase@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAUNode@hkTreeBase@@@@QAA@XZ",
+      "rva": "0x84c992a8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?back@?$hkArrayBase@PAUNode@hkTreeBase@@@@QAAAAPAUNode@hkTreeBase@@XZ",
+      "symbol": "?back@?$hkArrayBase@PAUNode@hkTreeBase@@@@QAAAAPAUNode@hkTreeBase@@XZ",
+      "rva": "0x84c992d8",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAUNode@hkTreeBase@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAUNode@hkTreeBase@@@@QBAHXZ",
+      "rva": "0x84c99370",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?popBack@?$hkArrayBase@PAUNode@hkTreeBase@@@@QAAXH@Z",
+      "symbol": "?popBack@?$hkArrayBase@PAUNode@hkTreeBase@@@@QAAXH@Z",
+      "rva": "0x84c99380",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAUNode@hkTreeBase@@@@QAAXAAVhkMemoryAllocator@@ABQAUNode@hkTreeBase@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAUNode@hkTreeBase@@@@QAAXAAVhkMemoryAllocator@@ABQAUNode@hkTreeBase@@@Z",
+      "rva": "0x84c99460",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAUNode@hkTreeBase@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAUNode@hkTreeBase@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84c995d0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAUNode@hkTreeBase@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAUNode@hkTreeBase@@@@QAA@XZ",
+      "rva": "0x84c99600",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAUNode@hkTreeBase@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAUNode@hkTreeBase@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84c99770",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAUNode@hkTreeBase@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAUNode@hkTreeBase@@@@QBAHXZ",
+      "rva": "0x84c997c0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAUNode@hkTreeBase@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAUNode@hkTreeBase@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84c997d8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "??$destruct@PAUNode@hkTreeBase@@@hkArrayUtil@@SAXPAPAUNode@hkTreeBase@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAUNode@hkTreeBase@@@hkArrayUtil@@SAXPAPAUNode@hkTreeBase@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84c99860",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAUNode@hkTreeBase@@@hkArrayUtil@@SAXPAPAUNode@hkTreeBase@@HABQAU12@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAUNode@hkTreeBase@@@hkArrayUtil@@SAXPAPAUNode@hkTreeBase@@HABQAU12@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84c99870",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAUNode@hkTreeBase@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAUNode@hkTreeBase@@@@QAAXXZ",
+      "rva": "0x84c998c8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkTree.cpp"
+    }
+  ]
+}

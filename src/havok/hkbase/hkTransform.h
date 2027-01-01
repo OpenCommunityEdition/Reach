@@ -13,6 +13,7 @@
 class hkTransform
 {
 public:
+    class hkRotation const & getRotation() const;
     hkTransform();
     hkTransform & operator=(hkTransform const & other);
     hkVector4 & getTranslation();

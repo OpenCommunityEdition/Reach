@@ -12,6 +12,34 @@
 
 /* ---------- public code */
 
+hkRelocationInfo::~hkRelocationInfo()
+{
+    delete m_pool;
+}
+
+void hkRelocationInfo::applyLocalAndGlobal(void * buffer)
+{
+    char * base = static_cast<char *>(buffer);
+    for (int i = 0; i < m_local.getSize(); ++i)
+    {
+        *reinterpret_cast<void **>(base + m_local[i].m_fromOffset) = base + m_local[i].m_toOffset;
+    }
+    for (int i = 0; i < m_global.getSize(); ++i)
+    {
+        *reinterpret_cast<void **>(base + m_global[i].m_fromOffset) = m_global[i].m_toAddress;
+    }
+}
+
+void hkRelocationInfo::addImport(int fromOffset, char const * identifier)
+{
+    if (!m_pool)
+    {
+        m_pool = new hkStorageStringMap<int>();
+    }
+    m_imports.pushBack(Import(fromOffset, m_pool->insert(identifier, 0)));
+}
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

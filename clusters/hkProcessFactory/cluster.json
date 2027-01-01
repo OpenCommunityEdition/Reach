@@ -1,0 +1,240 @@
+{
+  "cluster": "hkProcessFactory",
+  "description": "havok/hkvisualize/hkProcessFactory.cpp (32 functions, 3828 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkProcessFactory.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkSingletonInline.h",
+    "src/havok/hkbase/hkStringPtr.h",
+    "src/havok/hkvisualize/hkProcessFactory.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkProcessFactory@@QAA@XZ",
+      "symbol": "??0hkProcessFactory@@QAA@XZ",
+      "rva": "0x8481b998",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??1hkProcessFactory@@UAA@XZ",
+      "symbol": "??1hkProcessFactory@@UAA@XZ",
+      "rva": "0x8481ba38",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?registerProcess@hkProcessFactory@@QAAHPBDP6APAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z@Z",
+      "symbol": "?registerProcess@hkProcessFactory@@QAAHPBDP6APAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z@Z",
+      "rva": "0x8481bab8",
+      "size_bytes": 468,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?getProcessName@hkProcessFactory@@QAAPBDH@Z",
+      "symbol": "?getProcessName@hkProcessFactory@@QAAPBDH@Z",
+      "rva": "0x8481bc90",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?getProcessId@hkProcessFactory@@QAAHPBD@Z",
+      "symbol": "?getProcessId@hkProcessFactory@@QAAHPBD@Z",
+      "rva": "0x8481bce8",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?createProcess@hkProcessFactory@@QAAPAVhkProcess@@HAAV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?createProcess@hkProcessFactory@@QAAPAVhkProcess@@HAAV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8481bd98",
+      "size_bytes": 328,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?createProcess@hkProcessFactory@@QAAPAVhkProcess@@PBDAAV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?createProcess@hkProcessFactory@@QAAPAVhkProcess@@PBDAAV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8481bee0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?hkProcessFactorycreate@@YAPAVhkReferencedObject@@XZ",
+      "symbol": "?hkProcessFactorycreate@@YAPAVhkReferencedObject@@XZ",
+      "rva": "0x8481bf68",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "merged_8481BFB8",
+      "symbol": "merged_8481BFB8",
+      "rva": "0x8481bfb8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??3hkProcessFactory@@SAXPAX@Z",
+      "symbol": "??3hkProcessFactory@@SAXPAX@Z",
+      "rva": "0x8481c000",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??0?$hkSingleton@VhkProcessFactory@@@@IAA@XZ",
+      "symbol": "??0?$hkSingleton@VhkProcessFactory@@@@IAA@XZ",
+      "rva": "0x8481c058",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UProcessIdPair@hkProcessFactory@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UProcessIdPair@hkProcessFactory@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8481c068",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?expandBy@?$hkArray@UProcessIdPair@hkProcessFactory@@UhkContainerHeapAllocator@@@@QAAPAUProcessIdPair@hkProcessFactory@@H@Z",
+      "symbol": "?expandBy@?$hkArray@UProcessIdPair@hkProcessFactory@@UhkContainerHeapAllocator@@@@QAAPAUProcessIdPair@hkProcessFactory@@H@Z",
+      "rva": "0x8481c098",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAA@XZ",
+      "rva": "0x8481c0f8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAAAAUProcessIdPair@hkProcessFactory@@H@Z",
+      "symbol": "??A?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAAAAUProcessIdPair@hkProcessFactory@@H@Z",
+      "rva": "0x8481c128",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QBAHXZ",
+      "rva": "0x8481c1d0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?_expandBy@?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAAPAUProcessIdPair@hkProcessFactory@@AAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_expandBy@?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAAPAUProcessIdPair@hkProcessFactory@@AAVhkMemoryAllocator@@H@Z",
+      "rva": "0x8481c1e0",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UProcessIdPair@hkProcessFactory@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UProcessIdPair@hkProcessFactory@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8481c298",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAA@XZ",
+      "rva": "0x8481c2c8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UProcessIdPair@hkProcessFactory@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UProcessIdPair@hkProcessFactory@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x8481c438",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x8481c488",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x8481c510",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??$construct@UProcessIdPair@hkProcessFactory@@@hkArrayUtil@@SAXPAUProcessIdPair@hkProcessFactory@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UProcessIdPair@hkProcessFactory@@@hkArrayUtil@@SAXPAUProcessIdPair@hkProcessFactory@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x8481c5a0",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??0ProcessIdPair@hkProcessFactory@@QAA@XZ",
+      "symbol": "??0ProcessIdPair@hkProcessFactory@@QAA@XZ",
+      "rva": "0x8481c638",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QBAHXZ",
+      "rva": "0x8481c668",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QAAXXZ",
+      "rva": "0x8481c680",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??$destruct@UProcessIdPair@hkProcessFactory@@@hkArrayUtil@@SAXPAUProcessIdPair@hkProcessFactory@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UProcessIdPair@hkProcessFactory@@@hkArrayUtil@@SAXPAUProcessIdPair@hkProcessFactory@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x8481c6d8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??_GProcessIdPair@hkProcessFactory@@QAAPAXI@Z",
+      "symbol": "??_GProcessIdPair@hkProcessFactory@@QAAPAXI@Z",
+      "rva": "0x8481c748",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??3ProcessIdPair@hkProcessFactory@@SAXPAX@Z",
+      "symbol": "??3ProcessIdPair@hkProcessFactory@@SAXPAX@Z",
+      "rva": "0x8481c790",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??1ProcessIdPair@hkProcessFactory@@QAA@XZ",
+      "symbol": "??1ProcessIdPair@hkProcessFactory@@QAA@XZ",
+      "rva": "0x8481c7e8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??2hkProcessFactory@@SAPAXI@Z",
+      "symbol": "??2hkProcessFactory@@SAPAXI@Z",
+      "rva": "0x8481c810",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    },
+    {
+      "name": "??__EhkSingletonRegisterhkProcessFactory@@YAXXZ",
+      "symbol": "??__EhkSingletonRegisterhkProcessFactory@@YAXXZ",
+      "rva": "0x85026ae0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkvisualize/hkProcessFactory.cpp"
+    }
+  ]
+}

@@ -4,9 +4,23 @@
 
 /* ---------- headers */
 
+#include "havok\hkbase\hkDefaultClassNameRegistry.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkChainedClassNameRegistry : public hkDynamicClassNameRegistry
+{
+public:
+    explicit hkChainedClassNameRegistry(hkClassNameRegistry const * nextRegistry);
+    virtual ~hkChainedClassNameRegistry();
+    void setNextRegistry(hkClassNameRegistry const * nextRegistry);
+    virtual hkClass const * getClassByName(char const * name) const;
+
+private:
+    hkClassNameRegistry const * m_nextRegistry;
+};
 
 /* ---------- prototypes */
 

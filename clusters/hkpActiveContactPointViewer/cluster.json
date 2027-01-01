@@ -1,0 +1,109 @@
+{
+  "cluster": "hkpActiveContactPointViewer",
+  "description": "havok/hkputilities/hkpActiveContactPointViewer.cpp (13 functions, 732 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkputilities/hkpActiveContactPointViewer.h",
+    "src/havok/hkputilities/hkpContactPointViewer.h",
+    "src/havok/hkputilities/hkpPhysicsContext.h",
+    "src/havok/hkputilities/hkpWorldViewerBase.h",
+    "src/havok/hkvisualize/hkProcessFactory.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerViewer@hkpActiveContactPointViewer@@SAXXZ",
+      "symbol": "?registerViewer@hkpActiveContactPointViewer@@SAXXZ",
+      "rva": "0x83f4bbf8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    },
+    {
+      "name": "?create@hkpActiveContactPointViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkpActiveContactPointViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f4bc50",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    },
+    {
+      "name": "??0hkpActiveContactPointViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkpActiveContactPointViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f4bcd0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    },
+    {
+      "name": "?getIslands@hkpActiveContactPointViewer@@MBAABV?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@PAVhkpWorld@@@Z",
+      "symbol": "?getIslands@hkpActiveContactPointViewer@@MBAABV?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@PAVhkpWorld@@@Z",
+      "rva": "0x83f4bd50",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    },
+    {
+      "name": "?getName@hkpActiveContactPointViewer@@SAPBDXZ",
+      "symbol": "?getName@hkpActiveContactPointViewer@@SAPBDXZ",
+      "rva": "0x83f4bd80",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    },
+    {
+      "name": "??2hkpActiveContactPointViewer@@SAPAXI@Z",
+      "symbol": "??2hkpActiveContactPointViewer@@SAPAXI@Z",
+      "rva": "0x83f4bd90",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkpActiveContactPointViewer@@UAAHXZ",
+      "symbol": "?getProcessTag@hkpActiveContactPointViewer@@UAAHXZ",
+      "rva": "0x83f4bdf8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    },
+    {
+      "name": "merged_83F4BE08",
+      "symbol": "merged_83F4BE08",
+      "rva": "0x83f4be08",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    },
+    {
+      "name": "??3hkpActiveContactPointViewer@@SAXPAX@Z",
+      "symbol": "??3hkpActiveContactPointViewer@@SAXPAX@Z",
+      "rva": "0x83f4be50",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    },
+    {
+      "name": "??1hkpActiveContactPointViewer@@UAA@XZ",
+      "symbol": "??1hkpActiveContactPointViewer@@UAA@XZ",
+      "rva": "0x83f4bea8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    },
+    {
+      "name": "??_EhkpActiveContactPointViewer@@WCA@AAPAXI@Z",
+      "symbol": "??_EhkpActiveContactPointViewer@@WCA@AAPAXI@Z",
+      "rva": "0x83f4bed0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    },
+    {
+      "name": "??_EhkpActiveContactPointViewer@@W7AAPAXI@Z",
+      "symbol": "??_EhkpActiveContactPointViewer@@W7AAPAXI@Z",
+      "rva": "0x83f4bed8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    },
+    {
+      "name": "??_EhkpActiveContactPointViewer@@WCI@AAPAXI@Z",
+      "symbol": "??_EhkpActiveContactPointViewer@@WCI@AAPAXI@Z",
+      "rva": "0x83f4bee0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpActiveContactPointViewer.cpp"
+    }
+  ]
+}

@@ -12,6 +12,200 @@
 
 /* ---------- public code */
 
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkRotation.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkvisualize/hkDebugDisplay.h"
+
+float hkpRigidBodyCentreOfMassViewer::m_scale = 1.0f;
+int hkpRigidBodyCentreOfMassViewer::m_tag;
+
+void hkpRigidBodyCentreOfMassViewer::registerViewer()
+{
+    m_tag = hkSingleton<hkProcessFactory>::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpRigidBodyCentreOfMassViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpRigidBodyCentreOfMassViewer(contexts);
+}
+
+char const * hkpRigidBodyCentreOfMassViewer::getName()
+{
+    return "Center of Mass";
+}
+
+int hkpRigidBodyCentreOfMassViewer::getProcessTag()
+{
+    return m_tag;
+}
+
+hkpRigidBodyCentreOfMassViewer::hkpRigidBodyCentreOfMassViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+{
+}
+
+void hkpRigidBodyCentreOfMassViewer::init()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            addWorld(m_context->getWorld(i));
+        }
+    }
+}
+
+hkpRigidBodyCentreOfMassViewer::~hkpRigidBodyCentreOfMassViewer()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            removeWorld(m_context->getWorld(i));
+        }
+    }
+}
+
+void hkpRigidBodyCentreOfMassViewer::worldRemovedCallback(hkpWorld * world)
+{
+    removeWorld(world);
+}
+
+void hkpRigidBodyCentreOfMassViewer::removeWorld(hkpWorld * world)
+{
+    world->markForWrite();
+    world->removeEntityListener(this);
+    world->removeWorldPostSimulationListener(this);
+
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getActiveSimulationIslands();
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                entityRemovedCallback(entities[j]);
+            }
+        }
+    }
+
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getInactiveSimulationIslands();
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                entityRemovedCallback(entities[j]);
+            }
+        }
+    }
+
+    if (world->getFixedIsland())
+    {
+        hkArray<hkpEntity *> const & entities = world->getFixedIsland()->getEntities();
+        for (int i = 0; i < entities.getSize(); ++i)
+        {
+            entityRemovedCallback(entities[i]);
+        }
+    }
+    world->unmarkForWrite();
+}
+
+void hkpRigidBodyCentreOfMassViewer::worldAddedCallback(hkpWorld * world)
+{
+    addWorld(world);
+}
+
+void hkpRigidBodyCentreOfMassViewer::addWorld(hkpWorld * world)
+{
+    world->markForWrite();
+    world->addEntityListener(this);
+    world->addWorldPostSimulationListener(this);
+
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getActiveSimulationIslands();
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                entityAddedCallback(entities[j]);
+            }
+        }
+    }
+
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getInactiveSimulationIslands();
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                entityAddedCallback(entities[j]);
+            }
+        }
+    }
+
+    if (world->getFixedIsland())
+    {
+        hkArray<hkpEntity *> const & entities = world->getFixedIsland()->getEntities();
+        for (int i = 0; i < entities.getSize(); ++i)
+        {
+            entityAddedCallback(entities[i]);
+        }
+    }
+    world->unmarkForWrite();
+}
+
+void hkpRigidBodyCentreOfMassViewer::entityAddedCallback(hkpEntity * entity)
+{
+    hkpRigidBody * rigidBody = static_cast<hkpRigidBody *>(entity);
+    m_bodies.pushBack(rigidBody);
+}
+
+void hkpRigidBodyCentreOfMassViewer::entityRemovedCallback(hkpEntity * entity)
+{
+    hkpRigidBody * rigidBody = static_cast<hkpRigidBody *>(entity);
+    int index = m_bodies.indexOf(rigidBody);
+    if (index >= 0)
+    {
+        m_bodies.removeAt(index);
+    }
+}
+
+void hkpRigidBodyCentreOfMassViewer::postSimulationCallback(hkpWorld *)
+{
+    HK_MONITOR_TIMER("TthkpRigidBodyCentreOfMassViewer");
+    for (int i = 0; i < m_bodies.getSize(); ++i)
+    {
+        float mass = m_bodies[i]->getMass();
+        if (mass != 0.0f)
+        {
+            HK_MONITOR_TIMER("TtgetMassAndLines");
+            hkVector4 center = m_bodies[i]->getCenterOfMassInWorld();
+            hkVector4 x, y, z;
+            x.setAddMul4(center, m_bodies[i]->getTransform().getRotation().getColumn(0), m_scale);
+            y.setAddMul4(center, m_bodies[i]->getTransform().getRotation().getColumn(1), m_scale);
+            z.setAddMul4(center, m_bodies[i]->getTransform().getRotation().getColumn(2), m_scale);
+            HK_MONITOR_TIMER("Et");
+
+            HK_MONITOR_TIMER("Ttdisplay3lines");
+            int id = reinterpret_cast<int>(m_bodies[i]->getCollidable());
+            m_displayHandler->displayLine(center, x, 0xffff0000, id, m_tag);
+            m_displayHandler->displayLine(center, y, 0xff008000, id, m_tag);
+            m_displayHandler->displayLine(center, z, 0xff0000ff, id, m_tag);
+            HK_MONITOR_TIMER("Et");
+        }
+    }
+    HK_MONITOR_TIMER("Et");
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

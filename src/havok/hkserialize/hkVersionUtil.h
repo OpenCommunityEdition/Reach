@@ -10,6 +10,13 @@
 
 /* ---------- prototypes */
 
+class hkClass;
+
+namespace hkVersionUtil
+{
+    void recomputeClassMemberOffsets(hkClass * const * classes, int classVersion);
+}
+
 /* ---------- globals */
 
 /* ---------- public code */

@@ -12,6 +12,157 @@
 
 /* ---------- public code */
 
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkputilities/hkpMouseSpringAction.h"
+#include "havok/hkvisualize/hkDisplaySerializeIStream.h"
+
+int hkpMousePickingViewer::m_tag;
+
+void hkpMousePickingViewer::registerViewer()
+{
+    m_tag = hkSingleton<hkProcessFactory>::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpMousePickingViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpMousePickingViewer(contexts);
+}
+
+char const * hkpMousePickingViewer::getName()
+{
+    return "Mouse Picking";
+}
+
+int hkpMousePickingViewer::getProcessTag()
+{
+    return m_tag;
+}
+
+hkpMousePickingViewer::hkpMousePickingViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+    , m_world(0)
+    , m_mouseSpring(0)
+    , m_maxRelativeForce(1000.0f)
+{
+}
+
+void hkpMousePickingViewer::worldRemovedCallback(hkpWorld * world)
+{
+    if (world == m_world)
+    {
+        releaseObject();
+    }
+}
+
+hkpMousePickingViewer::~hkpMousePickingViewer()
+{
+    releaseObject();
+}
+
+void hkpMousePickingViewer::getConsumableCommands(unsigned char * & commands, int & count)
+{
+    static unsigned char available[] = { PICK_OBJECT, DRAG_OBJECT, RELEASE_OBJECT };
+    commands = available;
+    count = sizeof(available);
+}
+
+void hkpMousePickingViewer::consumeCommand(unsigned char command)
+{
+    switch (command)
+    {
+    case PICK_OBJECT:
+        {
+            hkVector4 position;
+            m_inStream->readQuadVector4(position);
+            unsigned __int64 id = m_inStream->read64u();
+            if (m_inStream->isOk())
+            {
+                pickObject(id, position);
+            }
+            break;
+        }
+    case DRAG_OBJECT:
+        {
+            hkVector4 position;
+            m_inStream->readQuadVector4(position);
+            if (m_inStream->isOk())
+            {
+                dragObject(position);
+            }
+            break;
+        }
+    case RELEASE_OBJECT:
+        releaseObject();
+    }
+}
+
+hkBool hkpMousePickingViewer::pickObject(unsigned __int64 id, hkVector4 const & position)
+{
+    if ((id & 3) == 3)
+    {
+        id &= ~3ui64;
+    }
+    else if (id % 4 != 0)
+    {
+        return false;
+    }
+
+    hkpCollidable const * collidable = reinterpret_cast<hkpCollidable const *>(static_cast<unsigned long>(id));
+    hkpRigidBody * body = hkGetRigidBody(collidable);
+    if (body)
+    {
+        m_world = body->getWorld();
+        if (body && !body->isFixed() && body->getWorld() == m_world)
+        {
+            hkVector4 localPos;
+            localPos.setTransformedInversePos(body->getTransform(), position);
+            float springDamping = 0.5f;
+            float springElasticity = 0.3f;
+            float objectDamping = 0.95f;
+
+            m_world->markForWrite();
+            m_mouseSpring = new hkpMouseSpringAction(localPos, position, springDamping, springElasticity, objectDamping, body);
+            m_mouseSpring->setMaxRelativeForce(m_maxRelativeForce);
+            m_world->addAction(m_mouseSpring);
+            m_world->unmarkForWrite();
+            return true;
+        }
+    }
+    return true;
+}
+
+void hkpMousePickingViewer::dragObject(hkVector4 const & position)
+{
+    if (m_mouseSpring && m_mouseSpring->getWorld())
+    {
+        m_world->markForWrite();
+        m_mouseSpring->setMousePosition(position);
+        m_world->unmarkForWrite();
+    }
+}
+
+void hkpMousePickingViewer::releaseObject()
+{
+    if (m_mouseSpring)
+    {
+        if (m_mouseSpring->getWorld())
+        {
+            m_world->markForWrite();
+            m_world->removeAction(m_mouseSpring);
+            m_mouseSpring->getEntity()->activate();
+            m_mouseSpring->removeReference();
+            m_world->unmarkForWrite();
+        }
+        else
+        {
+            m_mouseSpring->removeReference();
+        }
+        m_mouseSpring = 0;
+    }
+    m_world = 0;
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

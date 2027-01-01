@@ -8,12 +8,19 @@
 
 /* ---------- definitions */
 
+class hkMemoryAllocator;
+
 class hkString
 {
 public:
     static int strCmp(char const * left, char const * right);
     static void memCpy(void * destination, void const * source, int size);
     static void memMove(void * destination, void const * source, int size);
+    static char * strDup(char const * src, hkMemoryAllocator & allocator);
+    static void strFree(char * str, hkMemoryAllocator & allocator);
+    static void strCpy(char * dest, char const * src);
+    static void strNcpy(char * dest, char const * src, int count);
+    static int vsnprintf(char * buffer, int capacity, char const * format, void * args);
     static int strCasecmp(char const * a, char const * b);
     static int strLen(char const * str);
     static void memSet4(void * dst, int value, int numWords);

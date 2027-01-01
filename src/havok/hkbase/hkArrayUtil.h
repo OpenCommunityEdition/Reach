@@ -43,8 +43,32 @@ struct hkContainerTempAllocator
     hkMemoryAllocator & get(void * p);
 };
 
+struct hkPlacementNewArg;
+void * operator new(unsigned int size, hkPlacementNewArg * address);
+
 struct hkArrayUtil
 {
+    template<typename T>
+    static inline void constructWithCopy(T * p, int numElem, T const & value, hkTraitBool<true>)
+    {
+        for (int i = 0; i < numElem; ++i)
+        {
+            p[i] = value;
+        }
+    }
+
+    template<typename T>
+    static inline void construct(T * p, int numElem, hkTraitBool<false>)
+    {
+        for (int i = 0; i < numElem; ++i)
+        {
+            ::new (reinterpret_cast<hkPlacementNewArg *>(p + i)) T;
+        }
+    }
+
+    template<typename T>
+    static void construct(T * p, int numElem, hkTraitBool<true>);
+
     static void _reserve(hkMemoryAllocator & alloc, void * array, int numElem, int sizeElem);
     static void _reserveMore(hkMemoryAllocator & alloc, void * array, int sizeElem);
     static void _reduce(hkMemoryAllocator & alloc, void * array, int sizeElem, char * inplaceMem, int requestedCapacity);
@@ -112,6 +136,53 @@ public:
     T & operator[](int i);
     T const & operator[](int i) const;
 
+    inline void _reserve(hkMemoryAllocator & alloc, int numElements)
+    {
+        int capacity = getCapacity();
+        if (capacity < numElements)
+        {
+            int doubled = capacity * 2;
+            int newCapacity = numElements < doubled ? doubled : numElements;
+            hkArrayUtil::_reserve(alloc, this, newCapacity, sizeof(T));
+        }
+    }
+
+    inline T * _expandBy(hkMemoryAllocator & alloc, int numElements)
+    {
+        int oldSize = m_size;
+        _reserve(alloc, m_size + numElements);
+        hkArrayUtil::construct(m_data + m_size, numElements, typename hkIsPodType<T>::type());
+        m_size += numElements;
+        return m_data + oldSize;
+    }
+
+    inline T & back()
+    {
+#line 28
+        HK_ASSERT(0x52595f9b, m_size);
+        return m_data[m_size - 1];
+    }
+
+    inline void popBack(int numToRemove = 1)
+    {
+#line 283
+        HK_ASSERT(0x5b57310e, m_size >= numToRemove);
+        hkArrayUtil::destruct(m_data + m_size - numToRemove, numToRemove, typename hkIsPodType<T>::type());
+        m_size -= numToRemove;
+    }
+
+    inline void _pushBack(hkMemoryAllocator & alloc, T const & t)
+    {
+        if (m_size == getCapacity())
+        {
+#line 293
+            HK_ASSERT2(0x76e453e4, ! ( ( &t >= m_data ) && ( &t < (m_data + m_size) ) ), "hkArrayBase::pushBack can't push back element of same array during resize");
+            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
+        }
+        hkArrayUtil::constructWithCopy(m_data + m_size, 1, t, typename hkIsPodType<T>::type());
+        ++m_size;
+    }
+
     inline T * begin()
     {
         return m_data;
@@ -123,6 +194,9 @@ public:
     }
 
     inline hkBool isEmpty() const { return m_size == 0; }
+
+    int indexOf(T const & value, int start = 0, int end = -1) const;
+    void removeAt(int index);
 
     inline int getSize() const
     {
@@ -172,6 +246,13 @@ public:
     void setSize(int size);
     void setSize(int size, T const & fillValue);
     void pushBack(T const & value);
+
+    void reserve(int numElements);
+
+    inline T * expandBy(int numElements)
+    {
+        return hkArrayBase<T>::_expandBy(Allocator().get(this), numElements);
+    }
 
     inline hkArray(T * buffer, int size, int capacity)
         : hkArrayBase<T>(buffer, size, capacity)

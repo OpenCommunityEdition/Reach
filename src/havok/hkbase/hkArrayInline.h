@@ -49,4 +49,10 @@ inline hkArray<T, Allocator>::hkArray(hkFinishLoadedObjectFlag flag)
 {
 }
 
+template<typename T, typename Allocator>
+inline void hkArray<T, Allocator>::pushBack(T const & value)
+{
+    hkArrayBase<T>::_pushBack(Allocator().get(this), value);
+}
+
 #endif // __HKARRAYINLINE_H__

@@ -2,15 +2,111 @@
 
 #include "havok\hkvisualize\hkProcessFactory.h"
 
+#include "havok/hkbase/hkSingletonInline.h"
+
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\hkProcessFactory.cpp"
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+hkReferencedObject * hkProcessFactorycreate();
+
 /* ---------- globals */
 
+template<> hkProcessFactory * hkSingleton<hkProcessFactory>::s_instance = HK_NULL;
+
+static hkSingletonInitNode hkSingletonRegisterhkProcessFactory(
+    "hkProcessFactory", hkProcessFactorycreate, reinterpret_cast<void **>(&hkSingleton<hkProcessFactory>::s_instance));
+
 /* ---------- public code */
+
+hkProcessFactory::hkProcessFactory()
+    : m_freeTag(0)
+{
+    m_lock = new hkCriticalSection(2000);
+}
+
+hkProcessFactory::~hkProcessFactory()
+{
+    delete m_lock;
+}
+
+int hkProcessFactory::registerProcess(char const * name, CreateFunction create)
+{
+    ProcessIdPair * pair = HK_NULL;
+    m_lock->enter();
+    for (int i = 0; i < m_name2creationFunction.getSize(); ++i)
+    {
+        if (m_name2creationFunction[i].m_name == name)
+        {
+            pair = &m_name2creationFunction[i];
+            if (m_name2creationFunction[i].m_create != create)
+            {
+#line 42
+                HK_ASSERT2(0x7ce319a1, 0, "You are trying to register two different process with the same name - only the first instance will be used");
+            }
+            break;
+        }
+    }
+    if (!pair)
+    {
+        pair = m_name2creationFunction.expandBy(1);
+        pair->m_name = name;
+        pair->m_create = create;
+        pair->m_tag = m_freeTag++;
+    }
+    m_lock->leave();
+    return pair->m_tag;
+}
+
+char const * hkProcessFactory::getProcessName(int tag)
+{
+    m_lock->enter();
+    char const * name = m_name2creationFunction[tag].m_name.cString();
+    m_lock->leave();
+    return name;
+}
+
+int hkProcessFactory::getProcessId(char const * name)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_name2creationFunction.getSize(); ++i)
+    {
+        ProcessIdPair const & pair = m_name2creationFunction[i];
+        if (pair.m_name == name)
+        {
+            m_lock->leave();
+            return i;
+        }
+    }
+    m_lock->leave();
+    return -1;
+}
+
+hkProcess * hkProcessFactory::createProcess(int tag, hkArray<hkProcessContext *> & contexts)
+{
+    hkCriticalSectionLock processLock(m_lock);
+#line 90
+    HK_ASSERT2(0x7ce319a2, (tag >=0) && (tag < m_freeTag) && (tag < m_name2creationFunction.getSize()), "VDB: Process tag out of range");
+    hkProcess * p = m_name2creationFunction[tag].m_create(contexts);
+    return p;
+}
+
+hkProcess * hkProcessFactory::createProcess(char const * name, hkArray<hkProcessContext *> & contexts)
+{
+    hkCriticalSectionLock lock(m_lock);
+    int tag = getProcessId(name);
+    return tag < 0 ? HK_NULL : createProcess(tag, contexts);
+}
+
+hkReferencedObject * hkProcessFactorycreate()
+{
+    return new hkProcessFactory();
+}
+
 
 /* ---------- private code */
 

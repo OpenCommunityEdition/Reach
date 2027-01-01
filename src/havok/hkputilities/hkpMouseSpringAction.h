@@ -27,6 +27,12 @@ public:
 
     typedef void (*ApplyCallback)(hkpMouseSpringAction *, hkStepInfo const &, hkVector4 const &);
 
+    hkpMouseSpringAction(hkVector4 const & localPosition, hkVector4 const & mousePosition,
+        float springDamping, float springElasticity, float objectDamping, class hkpRigidBody * body,
+        hkArray<ApplyCallback> const * callbacks = 0);
+    void setMaxRelativeForce(float maxForce);
+    void setMousePosition(hkVector4 const & position);
+
     hkVector4 m_positionInRbLocal;
     hkVector4 m_mousePositionInWorld;
     float m_springDamping;

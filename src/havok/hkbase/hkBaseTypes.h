@@ -19,6 +19,7 @@ private:
     short m_value;
 };
 
+typedef unsigned long hkUlong;
 typedef unsigned char hkUint8;
 typedef signed char hkInt8;
 typedef unsigned short hkUint16;
@@ -51,6 +52,13 @@ template<typename T>
 struct hkIsPodType : public hkTraitBool<false>
 {
 };
+
+#ifndef __HAVOK_BASE_H__
+template<>
+struct hkIsPodType<char> : public hkTraitBool<true>
+{
+};
+#endif
 
 template<>
 struct hkIsPodType<unsigned char> : public hkTraitBool<true>

@@ -12,6 +12,40 @@
 
 /* ---------- public code */
 
+#include "havok/hkpdynamics/hkpWorld.h"
+
+int hkpActiveContactPointViewer::s_tag;
+
+void hkpActiveContactPointViewer::registerViewer()
+{
+    s_tag = hkSingleton<hkProcessFactory>::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpActiveContactPointViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpActiveContactPointViewer(contexts);
+}
+
+char const * hkpActiveContactPointViewer::getName()
+{
+    return "Contact Points (Active)";
+}
+
+int hkpActiveContactPointViewer::getProcessTag()
+{
+    return s_tag;
+}
+
+hkpActiveContactPointViewer::hkpActiveContactPointViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpContactPointViewer(contexts, 0xff0000ff)
+{
+}
+
+hkArray<hkpSimulationIsland *> const & hkpActiveContactPointViewer::getIslands(hkpWorld * world) const
+{
+    return world->getActiveSimulationIslands();
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

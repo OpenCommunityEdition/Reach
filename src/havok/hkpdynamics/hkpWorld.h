@@ -36,6 +36,15 @@ class hkpWorldOperationQueue;
 class hkpWorld : public hkReferencedObject
 {
 public:
+    class hkpAction * addAction(class hkpAction * action);
+    void removeAction(class hkpAction * action);
+    void addEntityListener(class hkpEntityListener * listener);
+    void removeEntityListener(class hkpEntityListener * listener);
+    void addWorldPostSimulationListener(class hkpWorldPostSimulationListener * listener);
+    void removeWorldPostSimulationListener(class hkpWorldPostSimulationListener * listener);
+    hkpSimulationIsland const * getFixedIsland() const;
+    void markForWrite();
+    void unmarkForWrite();
     hkArray<hkpSimulationIsland *> const & getActiveSimulationIslands() const;
     hkArray<hkpSimulationIsland *> const & getInactiveSimulationIslands() const;
     void lockCriticalOperations();

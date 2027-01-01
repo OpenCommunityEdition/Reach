@@ -41,6 +41,26 @@ public:
     int insert(Key key, Value value);
 };
 
+template<typename Key, typename Value, typename Allocator>
+class hkPointerMap
+{
+public:
+    hkPointerMap();
+    ~hkPointerMap();
+    void clear();
+
+private:
+    struct Pair
+    {
+        Key key;
+        Value value;
+    };
+
+    Pair * m_elem;
+    int m_numElems;
+    int m_hashMod;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

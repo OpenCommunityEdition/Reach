@@ -1,0 +1,84 @@
+{
+  "cluster": "hkpSerializedDisplayRbTransforms",
+  "description": "havok/hkputilities/hkpSerializedDisplayRbTransforms.cpp (10 functions, 1124 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpSerializedDisplayRbTransforms.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h"
+  ],
+  "functions": [
+    {
+      "name": "??1hkpSerializedDisplayRbTransforms@@UAA@XZ",
+      "symbol": "??1hkpSerializedDisplayRbTransforms@@UAA@XZ",
+      "rva": "0x83f2b108",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransforms.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QAAAAUDisplayTransformPair@hkpSerializedDisplayRbTransforms@@H@Z",
+      "symbol": "??A?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QAAAAUDisplayTransformPair@hkpSerializedDisplayRbTransforms@@H@Z",
+      "rva": "0x83f2b1a0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransforms.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QBAHXZ",
+      "rva": "0x83f2b248",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransforms.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2b258",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransforms.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QAA@XZ",
+      "rva": "0x83f2b288",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransforms.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f2b3f8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransforms.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f2b448",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransforms.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QBAHXZ",
+      "rva": "0x83f2b4d0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransforms.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QAAXXZ",
+      "rva": "0x83f2b4e8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransforms.cpp"
+    },
+    {
+      "name": "??$destruct@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@hkArrayUtil@@SAXPAUDisplayTransformPair@hkpSerializedDisplayRbTransforms@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@hkArrayUtil@@SAXPAUDisplayTransformPair@hkpSerializedDisplayRbTransforms@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f2b540",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransforms.cpp"
+    }
+  ]
+}

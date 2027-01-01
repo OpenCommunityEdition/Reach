@@ -20,6 +20,8 @@ struct hkpCollisionInput;
 class hkpCollisionDispatcher : public hkReferencedObject
 {
 public:
+    void setEnableChecks(hkBool enable);
+
     void registerAlternateShapeType(hkpShapeType type, hkpShapeType alternate);
     int hasAlternateType(hkpShapeType type, hkpShapeType alternateType);
 

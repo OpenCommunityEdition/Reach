@@ -1,5 +1,7 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 #include "havok\hkputilities\hkpSimulationIslandViewer.h"
 
 /* ---------- constants */
@@ -11,6 +13,167 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkVector4.h"
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkpcollide/hkpBroadPhase.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkvisualize/hkDebugDisplay.h"
+
+int hkpSimulationIslandViewer::m_tag;
+
+void hkpSimulationIslandViewer::registerViewer()
+{
+    m_tag = hkSingleton<hkProcessFactory>::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpSimulationIslandViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpSimulationIslandViewer(contexts);
+}
+
+char const * hkpSimulationIslandViewer::getName()
+{
+    return "Simulation Islands";
+}
+
+int hkpSimulationIslandViewer::getProcessTag()
+{
+    return m_tag;
+}
+
+hkpSimulationIslandViewer::hkpSimulationIslandViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+    , m_showActive(true)
+    , m_showInactive(true)
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            hkpWorld * world = m_context->getWorld(i);
+            world->markForWrite();
+            world->addWorldPostSimulationListener(this);
+            world->unmarkForWrite();
+        }
+    }
+}
+
+hkpSimulationIslandViewer::~hkpSimulationIslandViewer()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            hkpWorld * world = m_context->getWorld(i);
+            world->markForWrite();
+            world->removeWorldPostSimulationListener(this);
+            world->unmarkForWrite();
+        }
+    }
+}
+
+void hkpSimulationIslandViewer::worldAddedCallback(hkpWorld * world)
+{
+    world->markForWrite();
+    world->addWorldPostSimulationListener(this);
+    world->unmarkForWrite();
+}
+
+void hkpSimulationIslandViewer::worldRemovedCallback(hkpWorld * world)
+{
+    world->markForWrite();
+    world->removeWorldPostSimulationListener(this);
+    world->unmarkForWrite();
+}
+
+void hkpSimulationIslandViewer::postSimulationCallback(hkpWorld * world)
+{
+    HK_MONITOR_TIMER("TthkpSimulationIslandViewer");
+
+    if (m_showActive)
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getActiveSimulationIslands();
+        if (islands.getSize() > m_activeBoxes.getSize())
+        {
+            m_activeBoxes.setSize(islands.getSize());
+        }
+
+        hkArray<hkDisplayGeometry *, hkContainerTempAllocator> displayGeometries;
+        displayGeometries.setSize(islands.getSize());
+        hkArray<hkAabb, hkContainerTempAllocator> bounds;
+        bounds.setSize(islands.getSize());
+
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            bounds[i].m_max.setAll(-3.40282e38f);
+            bounds[i].m_min.setAll(3.40282e38f);
+            {
+                hkAabb entityAabb;
+                hkVector4 minimum, maximum;
+                maximum.setAll(-3.40282e38f);
+                minimum.setAll(3.40282e38f);
+
+                for (int j = 0; j < entities.getSize(); ++j)
+                {
+                    hkpCollidable const * collidable = entities[j]->getCollidable();
+                    if (collidable->getShape())
+                    {
+                        world->getBroadPhase()->getAabb(collidable->getBroadPhaseHandle(), entityAabb);
+                        maximum.setMax4(maximum, entityAabb.m_max);
+                        minimum.setMin4(minimum, entityAabb.m_min);
+                    }
+                }
+                m_activeBoxes[i].setExtents(minimum, maximum);
+            }
+            displayGeometries[i] = &m_activeBoxes[i];
+        }
+        m_displayHandler->displayGeometry(displayGeometries, 0xff0000ff, 0, m_tag);
+    }
+
+    if (m_showInactive)
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getInactiveSimulationIslands();
+        if (islands.getSize() > m_inactiveBoxes.getSize())
+        {
+            m_inactiveBoxes.setSize(islands.getSize());
+        }
+
+        hkArray<hkDisplayGeometry *> displayGeometries;
+        displayGeometries.setSize(islands.getSize());
+
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            {
+                hkAabb entityAabb;
+                hkVector4 minimum, maximum;
+                maximum.setAll(-3.40282e38f);
+                minimum.setAll(3.40282e38f);
+
+                for (int j = 0; j < entities.getSize(); ++j)
+                {
+                    hkpCollidable const * collidable = entities[j]->getCollidable();
+                    if (collidable->getShape())
+                    {
+                        world->getBroadPhase()->getAabb(collidable->getBroadPhaseHandle(), entityAabb);
+                        maximum.setMax4(maximum, entityAabb.m_max);
+                        minimum.setMin4(minimum, entityAabb.m_min);
+                    }
+                }
+                m_inactiveBoxes[i].setExtents(minimum, maximum);
+            }
+            displayGeometries[i] = &m_inactiveBoxes[i];
+        }
+        m_displayHandler->displayGeometry(displayGeometries, 0xff008000, 0, m_tag);
+    }
+
+    HK_MONITOR_TIMER("Et");
+}
 
 /* ---------- private code */
 

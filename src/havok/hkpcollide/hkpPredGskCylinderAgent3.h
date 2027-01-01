@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+class hkpCollisionDispatcher;
+
+namespace hkPredGskCylinderAgent3
+{
+    void registerAgent3(hkpCollisionDispatcher * dispatcher);
+}
+
 /* ---------- prototypes */
 
 /* ---------- globals */

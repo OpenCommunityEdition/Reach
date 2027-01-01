@@ -1,6 +1,9 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkputilities\hkpSerializedAgentNnEntry.h"
+
+#undef HK_SOURCE_ROOT
 
 /* ---------- constants */
 
@@ -13,6 +16,37 @@
 /* ---------- public code */
 
 /* ---------- private code */
+
+hkpSerializedAgentNnEntry::~hkpSerializedAgentNnEntry()
+{
+    if (m_bodyA)
+    {
+        m_bodyA->removeReference();
+    }
+    if (m_bodyB)
+    {
+        m_bodyB->removeReference();
+    }
+}
+
+hkpSerializedTrack1nInfo::~hkpSerializedTrack1nInfo()
+{
+    if ((m_sectors.getCapacityAndFlags() & hkArray<hkpAgent1nSector *>::DONT_DEALLOCATE_FLAG) == 0)
+    {
+        for (int i = 0; i < m_sectors.getSize(); ++i)
+        {
+            delete m_sectors[i];
+        }
+    }
+    if ((m_subTracks.getCapacityAndFlags() & hkArray<hkpSerializedSubTrack1nInfo *>::DONT_DEALLOCATE_FLAG) == 0)
+    {
+        for (int i = 0; i < m_subTracks.getSize(); ++i)
+        {
+            hkpSerializedSubTrack1nInfo * subTrack = m_subTracks[i];
+            delete subTrack;
+        }
+    }
+}
 
 /* ---------- reverse engineering */
 

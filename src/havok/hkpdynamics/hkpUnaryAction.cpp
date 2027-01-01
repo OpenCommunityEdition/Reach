@@ -2,6 +2,10 @@
 
 #include "havok\hkpdynamics\hkpUnaryAction.h"
 
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#define __FILE_HAVOK__ ".\\Action\\hkpUnaryAction.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +15,66 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkpUnaryAction::hkpUnaryAction(hkpEntity * entity, unsigned long userData)
+    : hkpAction(userData), m_entity(entity)
+{
+    if (m_entity)
+    {
+        m_entity->addReference();
+    }
+}
+
+void hkpUnaryAction::entityRemovedCallback(hkpEntity * entity)
+{
+    if (getWorld())
+    {
+        getWorld()->removeActionImmediately(this);
+    }
+}
+
+hkpUnaryAction::~hkpUnaryAction()
+{
+    if (m_entity)
+    {
+        m_entity->removeReference();
+        m_entity = HK_NULL;
+    }
+}
+
+void hkpUnaryAction::setEntity(hkpEntity * entity)
+{
+#line 50
+    HK_ASSERT2(0x5163bcc3, entity != HK_NULL, "entity is a NULL pointer. You can use hkpWorld::getFixedRigidBody().");
+    if (m_entity)
+    {
+        {
+            char buffer[512];
+            hkErrStream message(buffer, sizeof(buffer));
+            message << "m_entity is not NULL. This hkpUnaryAction already had an hkpEntity.";
+#line 53
+            hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0x17aaa816, buffer, __FILE_HAVOK__, __LINE__);
+        }
+        if (getWorld())
+        {
+            getWorld()->detachActionFromEntity(this, m_entity);
+        }
+        m_entity->removeReference();
+        m_entity = HK_NULL;
+    }
+
+    m_entity = entity;
+    m_entity->addReference();
+    if (getWorld())
+    {
+        getWorld()->attachActionToEntity(this, m_entity);
+    }
+}
+
+void hkpUnaryAction::getEntities(hkArray<hkpEntity *> & entities)
+{
+    entities.pushBack(m_entity);
+}
 
 /* ---------- private code */
 

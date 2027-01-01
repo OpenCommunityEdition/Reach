@@ -17,6 +17,7 @@ struct hkGeometry;
 
 enum hkDisplayGeometryType
 {
+    HK_DISPLAY_AABB = 3,
     HK_DISPLAY_CONVEX = 6,
     HK_DISPLAY_CAPSULE = 8
 };
@@ -31,6 +32,8 @@ public:
     }
 
     virtual ~hkDisplayGeometry();
+    hkDisplayGeometryType getType() const;
+    hkGeometry * getGeometry();
     virtual void getWireframeGeometry(hkArray<hkVector4> & lines) = 0;
     virtual void buildGeometry() = 0;
 
@@ -51,6 +54,11 @@ protected:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline hkDisplayGeometryType hkDisplayGeometry::getType() const
+{
+    return m_type;
+}
 
 #endif // __HKDISPLAYGEOMETRY_H__
 

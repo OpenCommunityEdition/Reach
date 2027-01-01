@@ -1,0 +1,35 @@
+{
+  "cluster": "hkpPhysicsCommandMachine",
+  "description": "havok/hkpdynamics/hkpPhysicsCommandMachine.cpp (3 functions, 496 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPhysicsCommandMachine.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintInstance.h",
+    "src/havok/hkpdynamics/hkpPhysicsCommandMachine.h",
+    "src/havok/hkpdynamics/hkpWorldOperationUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkPhysicsCommandMachineProcess@@YAXPAVhkpWorld@@PAUhkpPhysicsCommand@@H@Z",
+      "symbol": "?hkPhysicsCommandMachineProcess@@YAXPAVhkpWorld@@PAUhkpPhysicsCommand@@H@Z",
+      "rva": "0x846c4050",
+      "size_bytes": 392,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsCommandMachine.cpp"
+    },
+    {
+      "name": "?addConstraintToCriticalLockedIsland@@YAXPAVhkpWorld@@PAVhkpConstraintInstance@@H@Z",
+      "symbol": "?addConstraintToCriticalLockedIsland@@YAXPAVhkpWorld@@PAVhkpConstraintInstance@@H@Z",
+      "rva": "0x846c41d8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsCommandMachine.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4TYPE@hkpPhysicsCommand@@E@@QBA?AW4TYPE@hkpPhysicsCommand@@XZ",
+      "symbol": "??B?$hkEnum@W4TYPE@hkpPhysicsCommand@@E@@QBA?AW4TYPE@hkpPhysicsCommand@@XZ",
+      "rva": "0x846c4230",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsCommandMachine.cpp"
+    }
+  ]
+}

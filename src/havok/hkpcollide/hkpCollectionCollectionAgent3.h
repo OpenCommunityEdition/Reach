@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+class hkpCollisionDispatcher;
+
+namespace hkpCollectionCollectionAgent3
+{
+    void registerAgent3(hkpCollisionDispatcher * dispatcher);
+}
+
 /* ---------- prototypes */
 
 /* ---------- globals */

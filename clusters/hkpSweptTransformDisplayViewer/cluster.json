@@ -1,0 +1,512 @@
+{
+  "cluster": "hkpSweptTransformDisplayViewer",
+  "description": "havok/hkputilities/hkpSweptTransformDisplayViewer.cpp (70 functions, 9916 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMemUtil.h",
+    "src/havok/hkbase/hkSweptTransformUtil.h",
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkpdynamics/hkpMotion.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkputilities/hkpShapeDisplayBuilder.h",
+    "src/havok/hkputilities/hkpSweptTransformDisplayViewer.h",
+    "src/havok/hkputilities/hkpWorldViewerBase.h",
+    "src/havok/hkvisualize/hkDisplayGeometry.h"
+  ],
+  "functions": [
+    {
+      "name": "?create@hkpSweptTransformDisplayViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkpSweptTransformDisplayViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f40310",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?registerViewer@hkpSweptTransformDisplayViewer@@SAXXZ",
+      "symbol": "?registerViewer@hkpSweptTransformDisplayViewer@@SAXXZ",
+      "rva": "0x83f40390",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??0hkpSweptTransformDisplayViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkpSweptTransformDisplayViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f403e8",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?init@hkpSweptTransformDisplayViewer@@UAAXXZ",
+      "symbol": "?init@hkpSweptTransformDisplayViewer@@UAAXXZ",
+      "rva": "0x83f40490",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??1hkpSweptTransformDisplayViewer@@MAA@XZ",
+      "symbol": "??1hkpSweptTransformDisplayViewer@@MAA@XZ",
+      "rva": "0x83f40518",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?worldRemovedCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldRemovedCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f40600",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?worldAddedCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldAddedCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f40658",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?addWorld@hkpSweptTransformDisplayViewer@@IAAXPAVhkpWorld@@@Z",
+      "symbol": "?addWorld@hkpSweptTransformDisplayViewer@@IAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f40690",
+      "size_bytes": 692,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?entityAddedCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpEntity@@@Z",
+      "symbol": "?entityAddedCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpEntity@@@Z",
+      "rva": "0x83f40948",
+      "size_bytes": 968,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?entityRemovedCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpEntity@@@Z",
+      "symbol": "?entityRemovedCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpEntity@@@Z",
+      "rva": "0x83f40d10",
+      "size_bytes": 380,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?postSimulationCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?postSimulationCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f40e90",
+      "size_bytes": 572,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?removeAllGeometries@hkpSweptTransformDisplayViewer@@IAAXH@Z",
+      "symbol": "?removeAllGeometries@hkpSweptTransformDisplayViewer@@IAAXH@Z",
+      "rva": "0x83f410d0",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?findWorld@hkpSweptTransformDisplayViewer@@IAAHPAVhkpWorld@@@Z",
+      "symbol": "?findWorld@hkpSweptTransformDisplayViewer@@IAAHPAVhkpWorld@@@Z",
+      "rva": "0x83f411a0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?removeWorld@hkpSweptTransformDisplayViewer@@IAAXH@Z",
+      "symbol": "?removeWorld@hkpSweptTransformDisplayViewer@@IAAXH@Z",
+      "rva": "0x83f41230",
+      "size_bytes": 344,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?inactiveEntityMovedCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpEntity@@@Z",
+      "symbol": "?inactiveEntityMovedCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpEntity@@@Z",
+      "rva": "0x83f41388",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??2hkpWorldViewerBase@@SAPAXI@Z",
+      "symbol": "??2hkpWorldViewerBase@@SAPAXI@Z",
+      "rva": "0x83f41488",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?getName@hkpSweptTransformDisplayViewer@@SAPBDXZ",
+      "symbol": "?getName@hkpSweptTransformDisplayViewer@@SAPBDXZ",
+      "rva": "0x83f414f0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkpSweptTransformDisplayViewer@@UAAHXZ",
+      "symbol": "?getProcessTag@hkpSweptTransformDisplayViewer@@UAAHXZ",
+      "rva": "0x83f41500",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "merged_83F41510",
+      "symbol": "merged_83F41510",
+      "rva": "0x83f41510",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??3hkpWorldViewerBase@@SAXPAX@Z",
+      "symbol": "??3hkpWorldViewerBase@@SAXPAX@Z",
+      "rva": "0x83f41558",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??2WorldToEntityData@hkpSweptTransformDisplayViewer@@SAPAXI@Z",
+      "symbol": "??2WorldToEntityData@hkpSweptTransformDisplayViewer@@SAPAXI@Z",
+      "rva": "0x83f415b0",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??0WorldToEntityData@hkpSweptTransformDisplayViewer@@QAA@XZ",
+      "symbol": "??0WorldToEntityData@hkpSweptTransformDisplayViewer@@QAA@XZ",
+      "rva": "0x83f41658",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?calcTransAtT0@hkSweptTransformUtil@@YAXABVhkSweptTransform@@AAVhkTransform@@@Z",
+      "symbol": "?calcTransAtT0@hkSweptTransformUtil@@YAXABVhkSweptTransform@@AAVhkTransform@@@Z",
+      "rva": "0x83f41688",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?calcTransAtT1@hkSweptTransformUtil@@YAXABVhkSweptTransform@@AAVhkTransform@@@Z",
+      "symbol": "?calcTransAtT1@hkSweptTransformUtil@@YAXABVhkSweptTransform@@AAVhkTransform@@@Z",
+      "rva": "0x83f41718",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?getMotionState@hkpMotion@@QAAPAVhkMotionState@@XZ",
+      "symbol": "?getMotionState@hkpMotion@@QAAPAVhkMotionState@@XZ",
+      "rva": "0x83f417b0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?getType@hkDisplayGeometry@@QBA?AW4hkDisplayGeometryType@@XZ",
+      "symbol": "?getType@hkDisplayGeometry@@QBA?AW4hkDisplayGeometryType@@XZ",
+      "rva": "0x83f417c0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??_GWorldToEntityData@hkpSweptTransformDisplayViewer@@QAAPAXI@Z",
+      "symbol": "??_GWorldToEntityData@hkpSweptTransformDisplayViewer@@QAAPAXI@Z",
+      "rva": "0x83f417d0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??3WorldToEntityData@hkpSweptTransformDisplayViewer@@SAXPAX@Z",
+      "symbol": "??3WorldToEntityData@hkpSweptTransformDisplayViewer@@SAXPAX@Z",
+      "rva": "0x83f41818",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??1WorldToEntityData@hkpSweptTransformDisplayViewer@@QAA@XZ",
+      "symbol": "??1WorldToEntityData@hkpSweptTransformDisplayViewer@@QAA@XZ",
+      "rva": "0x83f41870",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@KUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@KUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f418a0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@KUhkContainerHeapAllocator@@@@QAAXABK@Z",
+      "symbol": "?pushBack@?$hkArray@KUhkContainerHeapAllocator@@@@QAAXABK@Z",
+      "rva": "0x83f418d0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@KUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@KUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f41930",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f41990",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@UhkContainerHeapAllocator@@@@QAAXABQAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@UhkContainerHeapAllocator@@@@QAAXABQAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@Z",
+      "rva": "0x83f419c0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@K@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@K@@QAA@XZ",
+      "rva": "0x83f41a20",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@K@@QAAAAKH@Z",
+      "symbol": "??A?$hkArrayBase@K@@QAAAAKH@Z",
+      "rva": "0x83f41a50",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@K@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@K@@QBAHXZ",
+      "rva": "0x83f41af8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkArrayBase@K@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkArrayBase@K@@QAAXH@Z",
+      "rva": "0x83f41b08",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@K@@QBAHABKHH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@K@@QBAHABKHH@Z",
+      "rva": "0x83f41c28",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@K@@QAAXAAVhkMemoryAllocator@@ABK@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@K@@QAAXAAVhkMemoryAllocator@@ABK@Z",
+      "rva": "0x83f41cb0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@K@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@K@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f41e20",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??1?$hkArray@KUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@KUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f41ee8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@K@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@K@@QAA@XZ",
+      "rva": "0x83f41f18",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAA@XZ",
+      "rva": "0x83f42088",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAAAAPAUWorldToEntityData@hkpSweptTransformDisplayViewer@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAAAAPAUWorldToEntityData@hkpSweptTransformDisplayViewer@@H@Z",
+      "rva": "0x83f420b8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QBAHXZ",
+      "rva": "0x83f42160",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAAXH@Z",
+      "rva": "0x83f42170",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAAXAAVhkMemoryAllocator@@ABQAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAAXAAVhkMemoryAllocator@@ABQAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@Z",
+      "rva": "0x83f42290",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f42400",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAA@XZ",
+      "rva": "0x83f42430",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@KUhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@KUhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f425a0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f425f0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@K@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@K@@QBAHXZ",
+      "rva": "0x83f42640",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@K@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@K@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f42658",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@K@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@K@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f426e0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??$destruct@K@hkArrayUtil@@SAXPAKHU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@K@hkArrayUtil@@SAXPAKHU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f42770",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@K@hkArrayUtil@@SAXPAKHABKU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@K@hkArrayUtil@@SAXPAKHABKU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f42780",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??$construct@K@hkArrayUtil@@SAXPAKHU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@K@hkArrayUtil@@SAXPAKHU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f427d8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QBAHXZ",
+      "rva": "0x83f427e8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f42800",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??$destruct@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@hkArrayUtil@@SAXPAPAUWorldToEntityData@hkpSweptTransformDisplayViewer@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@hkArrayUtil@@SAXPAPAUWorldToEntityData@hkpSweptTransformDisplayViewer@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f42888",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@hkArrayUtil@@SAXPAPAUWorldToEntityData@hkpSweptTransformDisplayViewer@@HABQAU12@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@hkArrayUtil@@SAXPAPAUWorldToEntityData@hkpSweptTransformDisplayViewer@@HABQAU12@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f42898",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@K@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@K@@QAAXXZ",
+      "rva": "0x83f428f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAAXXZ",
+      "rva": "0x83f42948",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??_EhkpSweptTransformDisplayViewer@@O7AAPAXI@Z",
+      "symbol": "??_EhkpSweptTransformDisplayViewer@@O7AAPAXI@Z",
+      "rva": "0x83f429a0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??_EhkpSweptTransformDisplayViewer@@OCI@AAPAXI@Z",
+      "symbol": "??_EhkpSweptTransformDisplayViewer@@OCI@AAPAXI@Z",
+      "rva": "0x83f429a8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??_EhkpSweptTransformDisplayViewer@@OCM@AAPAXI@Z",
+      "symbol": "??_EhkpSweptTransformDisplayViewer@@OCM@AAPAXI@Z",
+      "rva": "0x83f429b0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??_EhkpSweptTransformDisplayViewer@@OCA@AAPAXI@Z",
+      "symbol": "??_EhkpSweptTransformDisplayViewer@@OCA@AAPAXI@Z",
+      "rva": "0x83f429b8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??__EHK_DEFAULT_SWEPT_TRANSFORM_COLOR_T0@@YAXXZ",
+      "symbol": "??__EHK_DEFAULT_SWEPT_TRANSFORM_COLOR_T0@@YAXXZ",
+      "rva": "0x85016d88",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    },
+    {
+      "name": "??__EHK_DEFAULT_SWEPT_TRANSFORM_COLOR_T1@@YAXXZ",
+      "symbol": "??__EHK_DEFAULT_SWEPT_TRANSFORM_COLOR_T1@@YAXXZ",
+      "rva": "0x85016dc0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpSweptTransformDisplayViewer.cpp"
+    }
+  ]
+}

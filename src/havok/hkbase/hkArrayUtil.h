@@ -28,6 +28,11 @@ struct hkIsPodType<int> : public hkTraitBool<true>
 };
 
 template<>
+struct hkIsPodType<unsigned long> : public hkTraitBool<true>
+{
+};
+
+template<>
 struct hkIsPodType<signed char> : public hkTraitBool<true>
 {
 };
@@ -137,6 +142,14 @@ public:
     T & operator[](int i);
     T const & operator[](int i) const;
 
+    inline void _setSize(hkMemoryAllocator & alloc, int size)
+    {
+        _reserve(alloc, size);
+        hkArrayUtil::destruct(m_data + size, m_size - size, typename hkIsPodType<T>::type());
+        hkArrayUtil::construct(m_data + m_size, size - m_size, typename hkIsPodType<T>::type());
+        m_size = size;
+    }
+
     inline void _reserve(hkMemoryAllocator & alloc, int numElements)
     {
         int capacity = getCapacity();
@@ -204,9 +217,24 @@ public:
         return m_size;
     }
 
+    inline int getCapacityAndFlags() const
+    {
+        return m_capacityAndFlags;
+    }
+
     inline int getCapacity() const
     {
         return (m_capacityAndFlags & CAPACITY_MASK);
+    }
+
+    inline T & _expandOne(hkMemoryAllocator & alloc)
+    {
+        if (m_size == getCapacity())
+        {
+            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
+        }
+        hkArrayUtil::construct(m_data + m_size, 1, typename hkIsPodType<T>::type());
+        return m_data[m_size++];
     }
 
     inline void clear()
@@ -287,6 +315,11 @@ public:
     explicit hkArray(class hkFinishLoadedObjectFlag flag);
     void setSize(int size);
     void setSize(int size, T const & fillValue);
+    inline T & expandOne()
+    {
+        return hkArrayBase<T>::_expandOne(Allocator().get(this));
+    }
+
     void pushBack(T const & value);
 
     void reserve(int numElements);

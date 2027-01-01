@@ -1,0 +1,53 @@
+{
+  "cluster": "hkpDashpotAction",
+  "description": "havok/hkputilities/hkpDashpotAction.cpp (5 functions, 1680 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpDashpotAction.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMonitorStream.h",
+    "src/havok/hkbase/hkStepInfo.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpdynamics/hkpBinaryAction.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkpdynamics/hkpUnaryAction.h",
+    "src/havok/hkputilities/hkpDashpotAction.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpDashpotAction@@QAA@PAVhkpRigidBody@@0K@Z",
+      "symbol": "??0hkpDashpotAction@@QAA@PAVhkpRigidBody@@0K@Z",
+      "rva": "0x83f3ac90",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkputilities/hkpDashpotAction.cpp"
+    },
+    {
+      "name": "?applyAction@hkpDashpotAction@@UAAXABVhkStepInfo@@@Z",
+      "symbol": "?applyAction@hkpDashpotAction@@UAAXABVhkStepInfo@@@Z",
+      "rva": "0x83f3ad48",
+      "size_bytes": 800,
+      "tu_file": "src/havok/hkputilities/hkpDashpotAction.cpp"
+    },
+    {
+      "name": "?clone@hkpDashpotAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?clone@hkpDashpotAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f3b068",
+      "size_bytes": 624,
+      "tu_file": "src/havok/hkputilities/hkpDashpotAction.cpp"
+    },
+    {
+      "name": "?setEnd@hkMonitorStream@@QAAXPAD@Z",
+      "symbol": "?setEnd@hkMonitorStream@@QAAXPAD@Z",
+      "rva": "0x83f3b2d8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpDashpotAction.cpp"
+    },
+    {
+      "name": "?setTime@TimerCommand@hkMonitorStream@@QAAXXZ",
+      "symbol": "?setTime@TimerCommand@hkMonitorStream@@QAAXXZ",
+      "rva": "0x83f3b310",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpDashpotAction.cpp"
+    }
+  ]
+}

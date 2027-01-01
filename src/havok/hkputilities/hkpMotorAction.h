@@ -8,6 +8,29 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpUnaryAction.h"
+#include "havok/hkbase/hkVector4.h"
+
+class hkpMotorAction : public hkpUnaryAction
+{
+public:
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+
+    explicit hkpMotorAction(hkFinishLoadedObjectFlag flag)
+        : hkpUnaryAction(flag)
+    {
+    }
+
+    virtual void applyAction(hkStepInfo const & step);
+    virtual hkpAction * clone(hkArray<hkpEntity *> const & entities, hkArray<hkpPhantom *> const & phantoms) const;
+
+    hkVector4 m_axis;
+    float m_spinRate;
+    float m_gain;
+    hkBool m_active;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

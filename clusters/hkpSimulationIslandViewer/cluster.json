@@ -1,0 +1,373 @@
+{
+  "cluster": "hkpSimulationIslandViewer",
+  "description": "havok/hkputilities/hkpSimulationIslandViewer.cpp (50 functions, 6744 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkMemUtil.h",
+    "src/havok/hkbase/hkMonitorStream.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpcollide/hkpCollidable.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkputilities/hkpSimulationIslandViewer.h",
+    "src/havok/hkputilities/hkpWorldViewerBase.h",
+    "src/havok/hkvisualize/hkDisplayAABB.h",
+    "src/havok/hkvisualize/hkDisplayGeometry.h"
+  ],
+  "functions": [
+    {
+      "name": "?create@hkpSimulationIslandViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkpSimulationIslandViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f429c0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?registerViewer@hkpSimulationIslandViewer@@SAXXZ",
+      "symbol": "?registerViewer@hkpSimulationIslandViewer@@SAXXZ",
+      "rva": "0x83f42a40",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??0hkpSimulationIslandViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkpSimulationIslandViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f42a98",
+      "size_bytes": 336,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??1hkpSimulationIslandViewer@@MAA@XZ",
+      "symbol": "??1hkpSimulationIslandViewer@@MAA@XZ",
+      "rva": "0x83f42be8",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?worldAddedCallback@hkpSimulationIslandViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldAddedCallback@hkpSimulationIslandViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f42d10",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?worldRemovedCallback@hkpSimulationIslandViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldRemovedCallback@hkpSimulationIslandViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f42d78",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?postSimulationCallback@hkpSimulationIslandViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?postSimulationCallback@hkpSimulationIslandViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f42de0",
+      "size_bytes": 1492,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?getName@hkpSimulationIslandViewer@@SAPBDXZ",
+      "symbol": "?getName@hkpSimulationIslandViewer@@SAPBDXZ",
+      "rva": "0x83f433b8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkpSimulationIslandViewer@@UAAHXZ",
+      "symbol": "?getProcessTag@hkpSimulationIslandViewer@@UAAHXZ",
+      "rva": "0x83f433c8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "merged_83F433D8",
+      "symbol": "merged_83F433D8",
+      "rva": "0x83f433d8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@VhkDisplayAABB@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@VhkDisplayAABB@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f43420",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@VhkDisplayAABB@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@VhkDisplayAABB@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f43450",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f434b0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkDisplayGeometry@@UhkContainerTempAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkDisplayGeometry@@UhkContainerTempAllocator@@@@QAA@XZ",
+      "rva": "0x83f43510",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@PAVhkDisplayGeometry@@UhkContainerTempAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@PAVhkDisplayGeometry@@UhkContainerTempAllocator@@@@QAAXH@Z",
+      "rva": "0x83f43540",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@VhkAabb@@UhkContainerTempAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@VhkAabb@@UhkContainerTempAllocator@@@@QAA@XZ",
+      "rva": "0x83f435a0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@VhkAabb@@UhkContainerTempAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@VhkAabb@@UhkContainerTempAllocator@@@@QAAXH@Z",
+      "rva": "0x83f435d0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@VhkDisplayAABB@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@VhkDisplayAABB@@@@QAA@XZ",
+      "rva": "0x83f43630",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@VhkDisplayAABB@@@@QAAAAVhkDisplayAABB@@H@Z",
+      "symbol": "??A?$hkArrayBase@VhkDisplayAABB@@@@QAAAAVhkDisplayAABB@@H@Z",
+      "rva": "0x83f43660",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@VhkDisplayAABB@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@VhkDisplayAABB@@@@QBAHXZ",
+      "rva": "0x83f43708",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@VhkDisplayAABB@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@VhkDisplayAABB@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f43718",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??1?$hkArray@VhkDisplayAABB@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@VhkDisplayAABB@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f437e0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@VhkDisplayAABB@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@VhkDisplayAABB@@@@QAA@XZ",
+      "rva": "0x83f43810",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@VhkAabb@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@VhkAabb@@@@QAA@XZ",
+      "rva": "0x83f43980",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@VhkAabb@@@@QAAAAVhkAabb@@H@Z",
+      "symbol": "??A?$hkArrayBase@VhkAabb@@@@QAAAAVhkAabb@@H@Z",
+      "rva": "0x83f439b0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@VhkAabb@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@VhkAabb@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f43a58",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@PAVhkDisplayGeometry@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@PAVhkDisplayGeometry@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f43b20",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkDisplayGeometry@@UhkContainerTempAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkDisplayGeometry@@UhkContainerTempAllocator@@@@QAA@XZ",
+      "rva": "0x83f43be8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??1?$hkArray@VhkAabb@@UhkContainerTempAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@VhkAabb@@UhkContainerTempAllocator@@@@QAA@XZ",
+      "rva": "0x83f43c18",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@VhkAabb@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@VhkAabb@@@@QAA@XZ",
+      "rva": "0x83f43c48",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@VhkDisplayAABB@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@VhkDisplayAABB@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f43db8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkDisplayGeometry@@UhkContainerTempAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkDisplayGeometry@@UhkContainerTempAllocator@@@@QAAXXZ",
+      "rva": "0x83f43e08",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@VhkAabb@@UhkContainerTempAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@VhkAabb@@UhkContainerTempAllocator@@@@QAAXXZ",
+      "rva": "0x83f43e58",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@VhkDisplayAABB@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@VhkDisplayAABB@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f43ea8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@VhkDisplayAABB@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@VhkDisplayAABB@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f43f30",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??$destruct@VhkDisplayAABB@@@hkArrayUtil@@SAXPAVhkDisplayAABB@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@VhkDisplayAABB@@@hkArrayUtil@@SAXPAVhkDisplayAABB@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f43fc0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??$construct@VhkDisplayAABB@@@hkArrayUtil@@SAXPAVhkDisplayAABB@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@VhkDisplayAABB@@@hkArrayUtil@@SAXPAVhkDisplayAABB@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f44048",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@VhkAabb@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@VhkAabb@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f440e0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@VhkAabb@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@VhkAabb@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f44168",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??$destruct@VhkAabb@@@hkArrayUtil@@SAXPAVhkAabb@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@VhkAabb@@@hkArrayUtil@@SAXPAVhkAabb@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f441f8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??$construct@VhkAabb@@@hkArrayUtil@@SAXPAVhkAabb@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@VhkAabb@@@hkArrayUtil@@SAXPAVhkAabb@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f44238",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@PAVhkDisplayGeometry@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@PAVhkDisplayGeometry@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f442d0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??$construct@PAVhkDisplayGeometry@@@hkArrayUtil@@SAXPAPAVhkDisplayGeometry@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@PAVhkDisplayGeometry@@@hkArrayUtil@@SAXPAPAVhkDisplayGeometry@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f44360",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@VhkDisplayAABB@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@VhkDisplayAABB@@@@QBAHXZ",
+      "rva": "0x83f44370",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@VhkDisplayAABB@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@VhkDisplayAABB@@@@QAAXXZ",
+      "rva": "0x83f44388",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@VhkAabb@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@VhkAabb@@@@QBAHXZ",
+      "rva": "0x83f443e0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@VhkAabb@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@VhkAabb@@@@QAAXXZ",
+      "rva": "0x83f443f8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??_EhkpSimulationIslandViewer@@OCA@AAPAXI@Z",
+      "symbol": "??_EhkpSimulationIslandViewer@@OCA@AAPAXI@Z",
+      "rva": "0x83f44450",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??_EhkpSimulationIslandViewer@@O7AAPAXI@Z",
+      "symbol": "??_EhkpSimulationIslandViewer@@O7AAPAXI@Z",
+      "rva": "0x83f44458",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    },
+    {
+      "name": "??_EhkpSimulationIslandViewer@@OCI@AAPAXI@Z",
+      "symbol": "??_EhkpSimulationIslandViewer@@OCI@AAPAXI@Z",
+      "rva": "0x83f44460",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpSimulationIslandViewer.cpp"
+    }
+  ]
+}

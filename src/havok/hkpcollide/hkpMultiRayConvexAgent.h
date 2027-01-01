@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+class hkpCollisionDispatcher;
+
+class hkpMultiRayConvexAgent
+{
+public:
+    static void registerAgent(hkpCollisionDispatcher * dispatcher);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

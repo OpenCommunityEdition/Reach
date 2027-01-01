@@ -1,0 +1,76 @@
+{
+  "cluster": "hkpMotorActionClass",
+  "description": "havok/hkputilities/hkpMotorActionClass.cpp (9 functions, 680 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpMotorActionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkputilities/hkpMotorAction.h",
+    "src/havok/hkputilities/hkpMotorActionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpMotorAction@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpMotorAction@@SAABVhkClass@@XZ",
+      "rva": "0x83f16578",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpMotorActionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpMotorAction@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpMotorAction@@YAXPAXH@Z",
+      "rva": "0x83f16588",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpMotorActionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpMotorAction@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpMotorAction@@YAXPAX@Z",
+      "rva": "0x83f165f8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpMotorActionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpMotorAction@@YAPBXXZ",
+      "symbol": "?getVtablehkpMotorAction@@YAPBXXZ",
+      "rva": "0x83f16638",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpMotorActionClass.cpp"
+    },
+    {
+      "name": "??0hkpMotorAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpMotorAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f16698",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkputilities/hkpMotorActionClass.cpp"
+    },
+    {
+      "name": "merged_83F166F8",
+      "symbol": "merged_83F166F8",
+      "rva": "0x83f166f8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpMotorActionClass.cpp"
+    },
+    {
+      "name": "??1hkpMotorAction@@UAA@XZ",
+      "symbol": "??1hkpMotorAction@@UAA@XZ",
+      "rva": "0x83f16740",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpMotorActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpMotorActionClass@@YAXXZ",
+      "symbol": "??__EhkpMotorActionClass@@YAXXZ",
+      "rva": "0x85015380",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpMotorActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpMotorActionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpMotorActionTypeInfo@@YAXXZ",
+      "rva": "0x85015400",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpMotorActionClass.cpp"
+    }
+  ]
+}

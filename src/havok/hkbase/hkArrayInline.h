@@ -4,6 +4,25 @@
 
 #include "havok/hkbase/hkArrayUtil.h"
 
+#include "havok/hkbase/hkMemUtil.h"
+
+template<typename T>
+inline int hkArrayBase<T>::indexOf(T const & value, int start, int end) const
+{
+    if (end < 0)
+    {
+        end = m_size;
+    }
+    for (int i = start; i < end; ++i)
+    {
+        if (m_data[i] == value)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
 #pragma push_macro("__FILE_HAVOK__")
 #undef __FILE_HAVOK__
 #if defined(HK_SOURCE_ROOT)
@@ -21,6 +40,19 @@ inline T & hkArrayBase<T>::operator[](int i)
 }
 
 template<typename T>
+inline void hkArrayBase<T>::removeAt(int index)
+{
+#line 219
+    HK_ASSERT(0x63bab20a, index >= 0 && index < m_size);
+    hkArrayUtil::destruct(m_data + index, 1, typename hkIsPodType<T>::type());
+    --m_size;
+    if (m_size != index)
+    {
+        hkMemUtil::memCpyOneAligned<sizeof(T), __alignof(T)>(m_data + index, m_data + m_size);
+    }
+}
+
+template<typename T>
 inline T const & hkArrayBase<T>::operator[](int i) const
 {
 #line 21
@@ -29,6 +61,18 @@ inline T const & hkArrayBase<T>::operator[](int i) const
 }
 
 #pragma pop_macro("__FILE_HAVOK__")
+
+template<typename T>
+inline void hkArrayUtil::construct(T *, int, hkTraitBool<true>)
+{
+    // POD elements require no initialization when growing the array.
+}
+
+template<typename T, typename Allocator>
+inline void hkArray<T, Allocator>::setSize(int size)
+{
+    hkArrayBase<T>::_setSize(Allocator().get(this), size);
+}
 
 template<typename T, int N, typename Allocator = hkContainerHeapAllocator>
 class hkInplaceArray : public hkArray<T, Allocator>

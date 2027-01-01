@@ -35,6 +35,10 @@ public:
     {
     }
 
+    void copy(hkpPhysicsSystemWithContacts const & other);
+    void addContact(hkpSerializedAgentNnEntry * contact);
+    void removeContact(int index);
+
     virtual ~hkpPhysicsSystemWithContacts();
     virtual hkpPhysicsSystem * clone() const;
     virtual hkBool hasContacts() { return true; }

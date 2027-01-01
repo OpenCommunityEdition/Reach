@@ -17,6 +17,7 @@ public:
     hkTransform();
     void setIdentity();
     hkRotation & getRotation();
+    void setRotation(class hkQuaternion const & rotation);
     hkVector4 & getColumn(int index);
     hkVector4 const & getColumn(int column) const;
     hkTransform & operator=(hkTransform const & other);

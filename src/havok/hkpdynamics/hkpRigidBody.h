@@ -10,12 +10,17 @@
 
 #include "havok/hkpdynamics/hkpEntity.h"
 
+class hkTransform;
 class hkpCollidable;
 class hkpRigidBodyCinfo;
 
 class hkpRigidBody : public hkpEntity
 {
 public:
+    void approxTransformAt(float time, hkTransform & transform) const;
+    class hkpMotion * getRigidMotion() const;
+    class hkVector4 const & getLinearVelocity() const;
+    void applyPointImpulse(hkVector4 const & impulse, hkVector4 const & point);
     float getMass() const;
     class hkVector4 const & getCenterOfMassInWorld() const;
     class hkTransform const & getTransform() const;

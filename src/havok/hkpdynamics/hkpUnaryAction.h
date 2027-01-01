@@ -15,6 +15,8 @@ extern hkClass const hkpUnaryActionClass;
 class hkpUnaryAction : public hkpAction
 {
 public:
+    hkpUnaryAction(hkpEntity * entity, unsigned long userData);
+    void setEntity(hkpEntity * entity);
     hkpEntity * getEntity() { return m_entity; }
 
     explicit hkpUnaryAction(hkFinishLoadedObjectFlag flag)

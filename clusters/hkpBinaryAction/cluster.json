@@ -1,0 +1,62 @@
+{
+  "cluster": "hkpBinaryAction",
+  "description": "havok/hkpdynamics/hkpBinaryAction.cpp (7 functions, 1724 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpBinaryAction.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpBinaryAction.h",
+    "src/havok/hkpdynamics/hkpWorld.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpBinaryAction@@QAA@PAVhkpEntity@@0K@Z",
+      "symbol": "??0hkpBinaryAction@@QAA@PAVhkpEntity@@0K@Z",
+      "rva": "0x8465de38",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpdynamics/hkpBinaryAction.cpp"
+    },
+    {
+      "name": "?_referenceBodies@hkpBinaryAction@@IAAXXZ",
+      "symbol": "?_referenceBodies@hkpBinaryAction@@IAAXXZ",
+      "rva": "0x8465dec0",
+      "size_bytes": 464,
+      "tu_file": "src/havok/hkpdynamics/hkpBinaryAction.cpp"
+    },
+    {
+      "name": "?entityRemovedCallback@hkpBinaryAction@@UAAXPAVhkpEntity@@@Z",
+      "symbol": "?entityRemovedCallback@hkpBinaryAction@@UAAXPAVhkpEntity@@@Z",
+      "rva": "0x8465e090",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkpdynamics/hkpBinaryAction.cpp"
+    },
+    {
+      "name": "?getEntities@hkpBinaryAction@@UAAXAAV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getEntities@hkpBinaryAction@@UAAXAAV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8465e158",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpBinaryAction.cpp"
+    },
+    {
+      "name": "?setEntityA@hkpBinaryAction@@QAAXPAVhkpEntity@@@Z",
+      "symbol": "?setEntityA@hkpBinaryAction@@QAAXPAVhkpEntity@@@Z",
+      "rva": "0x8465e1a0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpBinaryAction.cpp"
+    },
+    {
+      "name": "?setEntityB@hkpBinaryAction@@QAAXPAVhkpEntity@@@Z",
+      "symbol": "?setEntityB@hkpBinaryAction@@QAAXPAVhkpEntity@@@Z",
+      "rva": "0x8465e310",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpBinaryAction.cpp"
+    },
+    {
+      "name": "??1hkpBinaryAction@@MAA@XZ",
+      "symbol": "??1hkpBinaryAction@@MAA@XZ",
+      "rva": "0x8465e480",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpBinaryAction.cpp"
+    }
+  ]
+}

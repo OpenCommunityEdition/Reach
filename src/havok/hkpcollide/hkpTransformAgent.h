@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+class hkpCollisionDispatcher;
+
+class hkpTransformAgent
+{
+public:
+    static void registerAgent(hkpCollisionDispatcher * dispatcher);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

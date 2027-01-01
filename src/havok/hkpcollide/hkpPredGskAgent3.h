@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpShapeType.h"
+
+namespace hkPredGskAgent3
+{
+    void registerAgent3(hkpCollisionDispatcher * dispatcher, hkpShapeType typeA, hkpShapeType typeB);
+}
+
 /* ---------- prototypes */
 
 /* ---------- globals */

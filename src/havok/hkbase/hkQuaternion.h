@@ -13,6 +13,7 @@
 class hkQuaternion
 {
 public:
+
     hkQuaternion();
     void operator=(hkQuaternion const & other);
     hkVector4 m_vec;

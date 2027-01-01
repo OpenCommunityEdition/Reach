@@ -16,6 +16,13 @@ namespace hkBvTreeAgent3
     hkpShapeContainer const * getShapeContainerFrom(hkpCdBody const * parent, hkpShapeBuffer & buffer);
 }
 
+class hkpCollisionDispatcher;
+
+namespace hkBvTreeAgent3
+{
+    void registerAgent3(hkpCollisionDispatcher * dispatcher);
+}
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -19,6 +19,8 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
+    float getDistance() const;
+
     hkVector4 m_position;
     hkVector4 m_separatingNormal;
 };

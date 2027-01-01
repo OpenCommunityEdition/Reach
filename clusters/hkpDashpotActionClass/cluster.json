@@ -1,0 +1,78 @@
+{
+  "cluster": "hkpDashpotActionClass",
+  "description": "havok/hkputilities/hkpDashpotActionClass.cpp (9 functions, 696 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpDashpotActionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpdynamics/hkpBinaryAction.h",
+    "src/havok/hkputilities/hkpDashpotAction.h",
+    "src/havok/hkputilities/hkpDashpotActionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpDashpotAction@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpDashpotAction@@SAABVhkClass@@XZ",
+      "rva": "0x83f18020",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpDashpotActionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpDashpotAction@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpDashpotAction@@YAXPAXH@Z",
+      "rva": "0x83f18030",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpDashpotActionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpDashpotAction@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpDashpotAction@@YAXPAX@Z",
+      "rva": "0x83f180a0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpDashpotActionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpDashpotAction@@YAPBXXZ",
+      "symbol": "?getVtablehkpDashpotAction@@YAPBXXZ",
+      "rva": "0x83f180e0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpDashpotActionClass.cpp"
+    },
+    {
+      "name": "??0hkpDashpotAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpDashpotAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f18140",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpDashpotActionClass.cpp"
+    },
+    {
+      "name": "merged_83F181B0",
+      "symbol": "merged_83F181B0",
+      "rva": "0x83f181b0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDashpotActionClass.cpp"
+    },
+    {
+      "name": "??1hkpDashpotAction@@UAA@XZ",
+      "symbol": "??1hkpDashpotAction@@UAA@XZ",
+      "rva": "0x83f181f8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpDashpotActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpDashpotActionClass@@YAXXZ",
+      "symbol": "??__EhkpDashpotActionClass@@YAXXZ",
+      "rva": "0x850163d0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpDashpotActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpDashpotActionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpDashpotActionTypeInfo@@YAXXZ",
+      "rva": "0x85016450",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDashpotActionClass.cpp"
+    }
+  ]
+}

@@ -13,6 +13,7 @@
 #include "havok/hkbase/hkRefPtr.h"
 #include "havok/hkbase/hkVector4.h"
 
+class hkpAction;
 class hkpEntity;
 namespace hkWorldOperation { struct BaseOperation; }
 class hkpSimulation;
@@ -36,6 +37,8 @@ class hkpWorldOperationQueue;
 class hkpWorld : public hkReferencedObject
 {
 public:
+    float getCurrentTime() const;
+    hkpBroadPhase * getBroadPhase();
     class hkpAction * addAction(class hkpAction * action);
     void removeAction(class hkpAction * action);
     void addEntityListener(class hkpEntityListener * listener);
@@ -53,6 +56,21 @@ public:
     int areCriticalOperationsLocked() const;
     void queueOperation(hkWorldOperation::BaseOperation const & operation);
     void reenableCollisionBetweenEntityPair(hkpEntity * a, hkpEntity * b);
+
+    void detachActionFromEntity(hkpAction * action, hkpEntity * entity);
+    void attachActionToEntity(hkpAction * action, hkpEntity * entity);
+
+    struct MemUsageInfo
+    {
+        int m_maxRuntimeBlockSize;
+        int m_sumRuntimeBlockSizes;
+        hkpSimulationIsland * m_largestIsland;
+    };
+
+    hkWorldMemoryAvailableWatchDog * getMemoryWatchDog() const;
+    void getMemUsageForIntegration(MemUsageInfo & memInfo);
+    void lock();
+    void unlock();
 
     hkpSimulation * m_simulation;
     hkVector4 m_gravity;
@@ -86,6 +104,8 @@ public:
     hkpWorldOperationQueue ** m_pendingOperationQueues;
     int m_pendingOperationQueueCount;
     hkMultiThreadCheck m_multiThreadCheck;
+    hkBool m_processActionsInSingleThread;
+    unsigned int m_minDesiredIslandSize;
 };
 
 /* ---------- prototypes */

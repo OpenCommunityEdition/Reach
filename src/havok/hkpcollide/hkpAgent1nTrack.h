@@ -3,6 +3,8 @@
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
 #include "havok/hkbase/hkError.h"
 
+#include "havok/hkbase/hkMemoryRouter.h"
+
 struct hkpAgent1nSector
 {
     static hkClass const & staticClass();
@@ -19,6 +21,14 @@ struct hkpAgent1nSector
             }
         }
         return storage;
+    }
+
+    static void operator delete(void * object)
+    {
+        if (object)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(object, sizeof(hkpAgent1nSector));
+        }
     }
 
     explicit hkpAgent1nSector(hkFinishLoadedObjectFlag flag)

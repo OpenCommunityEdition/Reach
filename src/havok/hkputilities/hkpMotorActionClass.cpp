@@ -14,6 +14,52 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+hkInternalClassMember const hkpMotorAction::Members[] =
+{
+    { "axis", 0, 0, 12, 0, 0, 0, offsetof(hkpMotorAction, m_axis), 0 },
+    { "spinRate", 0, 0, 11, 0, 0, 0, offsetof(hkpMotorAction, m_spinRate), 0 },
+    { "gain", 0, 0, 11, 0, 0, 0, offsetof(hkpMotorAction, m_gain), 0 },
+    { "active", 0, 0, 1, 0, 0, 0, offsetof(hkpMotorAction, m_active), 0 }
+};
+
+hkClass const hkpMotorActionClass(
+    "hkpMotorAction", &hkpUnaryActionClass, sizeof(hkpMotorAction), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpMotorAction::Members), 4,
+    0, 0, 0, 0);
+
+hkClass const & hkpMotorAction::staticClass()
+{
+    return hkpMotorActionClass;
+}
+
+void finishLoadedObjecthkpMotorAction(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpMotorAction(flag);
+}
+
+void cleanupLoadedObjecthkpMotorAction(void * object)
+{
+    static_cast<hkpMotorAction *>(object)->~hkpMotorAction();
+}
+
+void const * getVtablehkpMotorAction()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpMotorAction)];
+    } storage;
+    new (storage.bytes) hkpMotorAction(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpMotorActionTypeInfo("hkpMotorAction", finishLoadedObjecthkpMotorAction, cleanupLoadedObjecthkpMotorAction, getVtablehkpMotorAction());
+
 /* ---------- reverse engineering */
 
 // public: static struct hkInternalClassMember const *const const hkpMotorAction::Members; // "?Members@hkpMotorAction@@2QBUhkInternalClassMember@@B"

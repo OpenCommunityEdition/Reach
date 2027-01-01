@@ -2,6 +2,13 @@
 
 #include "havok\hkpcollide\hkpNullAgent.h"
 
+#include "havok/hkpcollide/hkpCdBodyClass.h"
+#include "havok/hkpcollide/hkpShape.h"
+#include "havok/hkpcollide/hkpShapeType.h"
+#include "havok/hkbase/hkError.h"
+
+#define __FILE_HAVOK__ ".\\Agent\\Util\\Null\\hkpNullAgent.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -10,7 +17,75 @@
 
 /* ---------- globals */
 
+static hkpNullAgent hkNullAgentInstance;
+
 /* ---------- public code */
+
+hkpNullAgent::hkpNullAgent()
+    : hkpCollisionAgent(HK_NULL)
+{
+}
+
+void hkpNullAgent::staticGetClosestPoints(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const &, hkpCdPointCollector &)
+{
+    char const * typeA = hkGetShapeTypeName(bodyA.getShape()->getType());
+    char const * typeB = hkGetShapeTypeName(bodyB.getShape()->getType());
+#line 29
+    HK_WARN_ONCE(0x3ad17e8b, "Have you called hkpAgentRegisterUtil::registerAllAgents?\nDo not know how to get closest points between " << typeA << " and " << typeB << " types.");
+}
+
+void hkpNullAgent::staticGetPenetrations(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const &, hkpCdBodyPairCollector &)
+{
+    char const * typeA = hkGetShapeTypeName(bodyA.getShape()->getType());
+    char const * typeB = hkGetShapeTypeName(bodyB.getShape()->getType());
+#line 37
+    HK_WARN_ONCE(0x3ad17e8c, "Have you called hkpAgentRegisterUtil::registerAllAgents?\nDo not know how to get penetrations for " << typeA << " and " << typeB << " types.");
+}
+
+void hkpNullAgent::staticLinearCast(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpLinearCastCollisionInput const &, hkpCdPointCollector &, hkpCdPointCollector *)
+{
+    char const * typeA = hkGetShapeTypeName(bodyA.getShape()->getType());
+    char const * typeB = hkGetShapeTypeName(bodyB.getShape()->getType());
+#line 45
+    HK_WARN_ONCE(0x3ad17e8d, "Have you called hkpAgentRegisterUtil::registerAllAgents?\nDo not know how to make linear casting between " << typeA << " and " << typeB << " types.");
+}
+
+hkpCollisionAgent * hkpNullAgent::createNullAgent(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const &, hkpContactMgr *)
+{
+    char const * typeA = hkGetShapeTypeName(bodyA.getShape()->getType());
+    char const * typeB = hkGetShapeTypeName(bodyB.getShape()->getType());
+#line 54
+    HK_WARN_ONCE(0x3ad17e8a, "Have you called hkpAgentRegisterUtil::registerAllAgents?\nDo not know how to dispatch types " << typeA << " vs " << typeB);
+    return &hkNullAgentInstance;
+}
+
+hkpNullAgent * hkpNullAgent::getNullAgent()
+{
+    return &hkNullAgentInstance;
+}
+
+// The shared fallback reports unsupported pairs at dispatch. It generates
+// no contacts or query hits and owns no per-pair state to release.
+void hkpNullAgent::getPenetrations(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdBodyPairCollector &)
+{
+}
+
+void hkpNullAgent::getClosestPoints(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdPointCollector &)
+{
+}
+
+void hkpNullAgent::linearCast(hkpCdBody const &, hkpCdBody const &, hkpLinearCastCollisionInput const &, hkpCdPointCollector &, hkpCdPointCollector *)
+{
+}
+
+void hkpNullAgent::processCollision(hkpCdBody const &, hkpCdBody const &, hkpProcessCollisionInput const &, hkpProcessCollisionOutput &)
+{
+}
+
+void hkpNullAgent::cleanup(hkpConstraintOwner &)
+{
+}
+
 
 /* ---------- private code */
 

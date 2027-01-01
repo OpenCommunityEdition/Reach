@@ -15,6 +15,7 @@ class hkPadSpu
 {
 public:
     hkPadSpu() {}
+    T val() const { return m_value; }
     void operator=(T value);
     operator T() const;
     T operator->() const;

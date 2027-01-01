@@ -1,5 +1,7 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#include "havok/hkbase/hkAlgorithm.h"
 #include "havok\hkpcollide\hkpAllCdPointCollector.h"
 
 /* ---------- constants */
@@ -11,6 +13,22 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+void hkpAllCdPointCollector::addCdPoint(hkpCdPoint const & point)
+{
+    hkpRootCdPoint & hit = m_hits.expandOne();
+    hit.m_contact = point.m_contact;
+    hit.m_rootCollidableA = point.m_cdBodyA.getRootCollidable();
+    hit.m_shapeKeyA = point.m_cdBodyA.getShapeKey();
+    hit.m_rootCollidableB = point.m_cdBodyB.getRootCollidable();
+    hit.m_shapeKeyB = point.m_cdBodyB.getShapeKey();
+}
+
+void hkpAllCdPointCollector::sortHits()
+{
+    hkAlgorithm::quickSort(m_hits.begin(), m_hits.getSize());
+}
+
 
 /* ---------- private code */
 

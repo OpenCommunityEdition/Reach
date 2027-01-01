@@ -12,6 +12,7 @@
 
 #include "havok/hkbase/hkArrayUtil.h"
 #include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkSmallArray.h"
 #include "havok/hkbase/hkStringPtr.h"
 
 class hkpConstraintOwner;
@@ -21,6 +22,19 @@ struct hkConstraintInternal;
 
 class hkpEntity;
 class hkpWorld;
+class hkpConstraintInstance;
+struct hkpConstraintAtom;
+
+// The solver keeps its callback requests alongside the atom stream.
+struct hkConstraintInternal
+{
+    hkpConstraintInstance * m_constraint;
+    hkpEntity * m_entities[2];
+    hkpConstraintAtom const * m_atoms;
+    hkUint16 m_atomsSize;
+    hkUint8 m_callbackRequest;
+    hkUint8 m_priority;
+};
 
 class hkpConstraintInstance : public hkReferencedObject
 {

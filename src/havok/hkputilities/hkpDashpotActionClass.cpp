@@ -2,6 +2,8 @@
 
 #include "havok\hkputilities\hkpDashpotActionClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,52 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkInternalClassMember const hkpDashpotAction::Members[] =
+{
+    { "point", 0, 0, 12, 0, 2, 0, offsetof(hkpDashpotAction, m_point), 0 },
+    { "strength", 0, 0, 11, 0, 0, 0, offsetof(hkpDashpotAction, m_strength), 0 },
+    { "damping", 0, 0, 11, 0, 0, 0, offsetof(hkpDashpotAction, m_damping), 0 },
+    { "impulse", 0, 0, 12, 0, 0, 0, offsetof(hkpDashpotAction, m_impulse), 0 },
+};
+
+hkClass const hkpDashpotActionClass(
+    "hkpDashpotAction", &hkpBinaryActionClass, sizeof(hkpDashpotAction), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpDashpotAction::Members), 4,
+    0, 0, 0, 0);
+
+hkClass const & hkpDashpotAction::staticClass()
+{
+    return hkpDashpotActionClass;
+}
+
+void finishLoadedObjecthkpDashpotAction(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpDashpotAction(flag);
+}
+
+void cleanupLoadedObjecthkpDashpotAction(void * object)
+{
+    static_cast<hkpDashpotAction *>(object)->~hkpDashpotAction();
+}
+
+void const * getVtablehkpDashpotAction()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpDashpotAction)];
+    } storage;
+    new (storage.bytes) hkpDashpotAction(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpDashpotActionTypeInfo(
+    "hkpDashpotAction", finishLoadedObjecthkpDashpotAction,
+    cleanupLoadedObjecthkpDashpotAction, getVtablehkpDashpotAction());
 
 /* ---------- private code */
 

@@ -18,6 +18,7 @@ class hkpMaxSizeMotion;
 class hkpMotion : public hkReferencedObject
 {
 public:
+    hkMotionState * getMotionState() { return &m_motionState; }
     enum MotionType
     {
         MOTION_INVALID,

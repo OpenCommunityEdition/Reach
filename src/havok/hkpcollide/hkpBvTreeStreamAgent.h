@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+class hkpCollisionDispatcher;
+
+class hkpBvTreeStreamAgent
+{
+public:
+    static void registerAgent(hkpCollisionDispatcher * dispatcher);
+    static void registerMultiRayAgent(hkpCollisionDispatcher * dispatcher);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

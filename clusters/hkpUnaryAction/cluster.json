@@ -1,0 +1,48 @@
+{
+  "cluster": "hkpUnaryAction",
+  "description": "havok/hkpdynamics/hkpUnaryAction.cpp (5 functions, 808 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpUnaryAction.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpUnaryAction.h",
+    "src/havok/hkpdynamics/hkpWorld.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpUnaryAction@@QAA@PAVhkpEntity@@K@Z",
+      "symbol": "??0hkpUnaryAction@@QAA@PAVhkpEntity@@K@Z",
+      "rva": "0x8465e508",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpUnaryAction.cpp"
+    },
+    {
+      "name": "?entityRemovedCallback@hkpUnaryAction@@UAAXPAVhkpEntity@@@Z",
+      "symbol": "?entityRemovedCallback@hkpUnaryAction@@UAAXPAVhkpEntity@@@Z",
+      "rva": "0x8465e578",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpUnaryAction.cpp"
+    },
+    {
+      "name": "??1hkpUnaryAction@@UAA@XZ",
+      "symbol": "??1hkpUnaryAction@@UAA@XZ",
+      "rva": "0x8465e5c8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpUnaryAction.cpp"
+    },
+    {
+      "name": "?setEntity@hkpUnaryAction@@QAAXPAVhkpEntity@@@Z",
+      "symbol": "?setEntity@hkpUnaryAction@@QAAXPAVhkpEntity@@@Z",
+      "rva": "0x8465e628",
+      "size_bytes": 468,
+      "tu_file": "src/havok/hkpdynamics/hkpUnaryAction.cpp"
+    },
+    {
+      "name": "?getEntities@hkpUnaryAction@@UAAXAAV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getEntities@hkpUnaryAction@@UAAXAAV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8465e800",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpUnaryAction.cpp"
+    }
+  ]
+}

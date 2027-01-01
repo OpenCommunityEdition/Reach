@@ -1,0 +1,58 @@
+{
+  "cluster": "hkpFixedBufferCdPointCollector",
+  "description": "havok/hkpcollide/hkpFixedBufferCdPointCollector.cpp (6 functions, 884 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpFixedBufferCdPointCollector.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkContactPointClass.h",
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkPadSpuInline.h",
+    "src/havok/hkpcollide/hkpCdPointCollector.h",
+    "src/havok/hkpcollide/hkpFixedBufferCdPointCollector.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerDefaultAddCdPointFunction@hkpFixedBufferCdPointCollector@@SAXXZ",
+      "symbol": "?registerDefaultAddCdPointFunction@hkpFixedBufferCdPointCollector@@SAXXZ",
+      "rva": "0x84cb0920",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferCdPointCollector.cpp"
+    },
+    {
+      "name": "?addCdPointImplementation@hkpFixedBufferCdPointCollector@@SAXABUhkpCdPoint@@PAV1@@Z",
+      "symbol": "?addCdPointImplementation@hkpFixedBufferCdPointCollector@@SAXABUhkpCdPoint@@PAV1@@Z",
+      "rva": "0x84cb0948",
+      "size_bytes": 744,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferCdPointCollector.cpp"
+    },
+    {
+      "name": "?registerFixedBufferCdPointCollectorAddCdPointCallbackFunction@@YAXP6AXABUhkpCdPoint@@PAVhkpFixedBufferCdPointCollector@@@Z@Z",
+      "symbol": "?registerFixedBufferCdPointCollectorAddCdPointCallbackFunction@@YAXP6AXABUhkpCdPoint@@PAVhkpFixedBufferCdPointCollector@@@Z@Z",
+      "rva": "0x84cb0c30",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferCdPointCollector.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAUhkpRootCdPoint@@@@QBAPAUhkpRootCdPoint@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAUhkpRootCdPoint@@@@QBAPAUhkpRootCdPoint@@XZ",
+      "rva": "0x84cb0c48",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferCdPointCollector.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAUhkpRootCdPoint@@@@QBAPAUhkpRootCdPoint@@XZ",
+      "symbol": "??B?$hkPadSpu@PAUhkpRootCdPoint@@@@QBAPAUhkpRootCdPoint@@XZ",
+      "rva": "0x84cb0c58",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferCdPointCollector.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@UhkpRootCdPoint@@@@YAPAUhkpRootCdPoint@@PAU0@J@Z",
+      "symbol": "??$hkAddByteOffset@UhkpRootCdPoint@@@@YAPAUhkpRootCdPoint@@PAU0@J@Z",
+      "rva": "0x84cb0c80",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferCdPointCollector.cpp"
+    }
+  ]
+}

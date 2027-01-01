@@ -1,3 +1,5 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 /* ---------- headers */
 
 #include "havok\hkpcollide\hkpCollisionFilterList.h"
@@ -13,6 +15,113 @@
 /* ---------- public code */
 
 /* ---------- private code */
+
+hkpCollisionFilterList::hkpCollisionFilterList()
+{
+}
+
+hkpCollisionFilterList::hkpCollisionFilterList(hkArray<hkpCollisionFilter const *> const & filters)
+{
+    m_type = HK_FILTER_LIST;
+    m_collisionFilters = filters;
+    for (int i = 0; i < m_collisionFilters.getSize(); ++i)
+    {
+        m_collisionFilters[i]->addReference();
+    }
+}
+
+hkpCollisionFilterList::~hkpCollisionFilterList()
+{
+    for (int i = 0; i < m_collisionFilters.getSize(); ++i)
+    {
+        m_collisionFilters[i]->removeReference();
+    }
+}
+
+hkBool hkpCollisionFilterList::isCollisionEnabled(hkpCollidable const & a, hkpCollidable const & b) const
+{
+    for (int i = m_collisionFilters.getSize() - 1; i >= 0; --i)
+    {
+        if (!m_collisionFilters[i]->isCollisionEnabled(a, b))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+hkBool hkpCollisionFilterList::isCollisionEnabled(hkpCollisionInput const & input, hkpCdBody const & a, hkpCdBody const & b,
+        hkpShapeContainer const & containerB, unsigned int keyB) const
+{
+    for (int i = m_collisionFilters.getSize() - 1; i >= 0; --i)
+    {
+        if (!m_collisionFilters[i]->isCollisionEnabled(input, a, b, containerB, keyB))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+hkBool hkpCollisionFilterList::isCollisionEnabled(hkpCollisionInput const & input, hkpCdBody const & a, hkpCdBody const & b,
+        hkpShapeContainer const & containerA, hkpShapeContainer const & containerB, unsigned int keyA, unsigned int keyB) const
+{
+    for (int i = m_collisionFilters.getSize() - 1; i >= 0; --i)
+    {
+        if (!m_collisionFilters[i]->isCollisionEnabled(input, a, b, containerA, containerB, keyA, keyB))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+hkBool hkpCollisionFilterList::isCollisionEnabled(hkpShapeRayCastInput const & input, hkpShape const & shape,
+        hkpShapeContainer const & container, unsigned int key) const
+{
+    for (int i = m_collisionFilters.getSize() - 1; i >= 0; --i)
+    {
+        if (!m_collisionFilters[i]->isCollisionEnabled(input, shape, container, key))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+hkBool hkpCollisionFilterList::isCollisionEnabled(hkpWorldRayCastInput const & input, hkpCollidable const & collidable) const
+{
+    for (int i = m_collisionFilters.getSize() - 1; i >= 0; --i)
+    {
+        if (!m_collisionFilters[i]->isCollisionEnabled(input, collidable))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+void hkpCollisionFilterList::addCollisionFilter(hkpCollisionFilter const * filter)
+{
+    filter->addReference();
+    m_collisionFilters.pushBack(filter);
+}
+
+void hkpCollisionFilterList::removeCollisionFilter(hkpCollisionFilter const * filter)
+{
+    int index = m_collisionFilters.indexOf(filter);
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Filter\\List\\hkpCollisionFilterList.cpp"
+#line 113
+    HK_ASSERT2(0x509f9d0d, index >= 0, "Collision filter was not found under existing filters");
+    m_collisionFilters.removeAt(index);
+    filter->removeReference();
+}
+
+hkArray<hkpCollisionFilter const *> const & hkpCollisionFilterList::getCollisionFilters() const
+{
+    return m_collisionFilters;
+}
 
 /* ---------- reverse engineering */
 

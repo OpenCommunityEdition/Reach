@@ -1,0 +1,100 @@
+{
+  "cluster": "hkpAllCdPointCollector",
+  "description": "havok/hkpcollide/hkpAllCdPointCollector.cpp (12 functions, 1484 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAlgorithm.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkContactPointClass.h",
+    "src/havok/hkpcollide/hkpAllCdPointCollector.h",
+    "src/havok/hkpcollide/hkpCdPointCollector.h"
+  ],
+  "functions": [
+    {
+      "name": "?addCdPoint@hkpAllCdPointCollector@@UAAXABUhkpCdPoint@@@Z",
+      "symbol": "?addCdPoint@hkpAllCdPointCollector@@UAAXABUhkpCdPoint@@@Z",
+      "rva": "0x83f98e28",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+    },
+    {
+      "name": "?sortHits@hkpAllCdPointCollector@@QAAXXZ",
+      "symbol": "?sortHits@hkpAllCdPointCollector@@QAAXXZ",
+      "rva": "0x83f98eb8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+    },
+    {
+      "name": "?expandOne@?$hkArray@UhkpRootCdPoint@@UhkContainerHeapAllocator@@@@QAAAAUhkpRootCdPoint@@XZ",
+      "symbol": "?expandOne@?$hkArray@UhkpRootCdPoint@@UhkContainerHeapAllocator@@@@QAAAAUhkpRootCdPoint@@XZ",
+      "rva": "0x83f98f08",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+    },
+    {
+      "name": "?_expandOne@?$hkArrayBase@UhkpRootCdPoint@@@@QAAAAUhkpRootCdPoint@@AAVhkMemoryAllocator@@@Z",
+      "symbol": "?_expandOne@?$hkArrayBase@UhkpRootCdPoint@@@@QAAAAUhkpRootCdPoint@@AAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f98f58",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@UhkpRootCdPoint@@@@QAAPAUhkpRootCdPoint@@XZ",
+      "symbol": "?begin@?$hkArrayBase@UhkpRootCdPoint@@@@QAAPAUhkpRootCdPoint@@XZ",
+      "rva": "0x83f99018",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+    },
+    {
+      "name": "??$quickSort@UhkpRootCdPoint@@@hkAlgorithm@@YAXPAUhkpRootCdPoint@@H@Z",
+      "symbol": "??$quickSort@UhkpRootCdPoint@@@hkAlgorithm@@YAXPAUhkpRootCdPoint@@H@Z",
+      "rva": "0x83f99028",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+    },
+    {
+      "name": "??$construct@UhkpRootCdPoint@@@hkArrayUtil@@SAXPAUhkpRootCdPoint@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UhkpRootCdPoint@@@hkArrayUtil@@SAXPAUhkpRootCdPoint@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f99070",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+    },
+    {
+      "name": "??$quickSort@UhkpRootCdPoint@@V?$less@UhkpRootCdPoint@@@hkAlgorithm@@@hkAlgorithm@@YAXPAUhkpRootCdPoint@@HV?$less@UhkpRootCdPoint@@@0@@Z",
+      "symbol": "??$quickSort@UhkpRootCdPoint@@V?$less@UhkpRootCdPoint@@@hkAlgorithm@@@hkAlgorithm@@YAXPAUhkpRootCdPoint@@HV?$less@UhkpRootCdPoint@@@0@@Z",
+      "rva": "0x83f990e0",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+    },
+    {
+      "name": "??$quickSortRecursive@UhkpRootCdPoint@@V?$less@UhkpRootCdPoint@@@hkAlgorithm@@@hkAlgorithm@@YAXPAUhkpRootCdPoint@@HHV?$less@UhkpRootCdPoint@@@0@@Z",
+      "symbol": "??$quickSortRecursive@UhkpRootCdPoint@@V?$less@UhkpRootCdPoint@@@hkAlgorithm@@@hkAlgorithm@@YAXPAUhkpRootCdPoint@@HHV?$less@UhkpRootCdPoint@@@0@@Z",
+      "rva": "0x83f99140",
+      "size_bytes": 412,
+      "tu_file": "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+    },
+    {
+      "name": "??4hkpRootCdPoint@@QAAAAU0@ABU0@@Z",
+      "symbol": "??4hkpRootCdPoint@@QAAAAU0@ABU0@@Z",
+      "rva": "0x83f992e0",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+    },
+    {
+      "name": "??R?$less@UhkpRootCdPoint@@@hkAlgorithm@@QAAHABUhkpRootCdPoint@@0@Z",
+      "symbol": "??R?$less@UhkpRootCdPoint@@@hkAlgorithm@@QAAHABUhkpRootCdPoint@@0@Z",
+      "rva": "0x83f99358",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+    },
+    {
+      "name": "??MhkpRootCdPoint@@QBA?AVhkBool@@ABU0@@Z",
+      "symbol": "??MhkpRootCdPoint@@QBA?AVhkBool@@ABU0@@Z",
+      "rva": "0x83f99398",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpcollide/hkpAllCdPointCollector.cpp"
+    }
+  ]
+}

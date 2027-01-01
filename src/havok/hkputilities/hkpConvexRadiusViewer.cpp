@@ -1,5 +1,7 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 #include "havok\hkputilities\hkpConvexRadiusViewer.h"
 
 /* ---------- constants */
@@ -11,6 +13,273 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkbase/hkColor.h"
+#include "havok/hkputilities/hkpConvexRadiusBuilder.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkRotation.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkvisualize/hkDebugDisplay.h"
+
+static int const HK_DEFAULT_OBJECT_COLOR = hkColor::rgbFromChars(140, 240, 140, 140);
+static int const HK_DEFAULT_FIXED_OBJECT_COLOR = hkColor::rgbFromChars(70, 200, 70, 140);
+
+int hkpConvexRadiusViewer::m_tag;
+
+void hkpConvexRadiusViewer::registerViewer()
+{
+    m_tag = hkSingleton<hkProcessFactory>::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpConvexRadiusViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpConvexRadiusViewer(contexts);
+}
+
+char const * hkpConvexRadiusViewer::getName()
+{
+    return "Convex Radius";
+}
+
+int hkpConvexRadiusViewer::getProcessTag()
+{
+    return m_tag;
+}
+
+hkpConvexRadiusViewer::hkpConvexRadiusViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+    , m_fixedObjectColor(HK_DEFAULT_FIXED_OBJECT_COLOR)
+    , m_objectColor(HK_DEFAULT_OBJECT_COLOR)
+{
+}
+
+void hkpConvexRadiusViewer::init()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            addWorld(m_context->getWorld(i));
+        }
+    }
+}
+
+hkpConvexRadiusViewer::~hkpConvexRadiusViewer()
+{
+    int numWorlds = m_data.getSize();
+    for (int i = numWorlds - 1; i >= 0; --i)
+    {
+        removeWorld(i);
+    }
+}
+
+void hkpConvexRadiusViewer::worldRemovedCallback(hkpWorld * world)
+{
+    int worldIndex = findWorld(world);
+    if (worldIndex >= 0)
+    {
+        removeWorld(worldIndex);
+    }
+}
+
+void hkpConvexRadiusViewer::worldAddedCallback(hkpWorld * world)
+{
+    addWorld(world);
+}
+
+void hkpConvexRadiusViewer::addWorld(hkpWorld * world)
+{
+    world->markForWrite();
+    world->addEntityListener(this);
+    world->addWorldPostSimulationListener(this);
+
+    WorldToEntityData * data = new WorldToEntityData;
+    data->m_world = world;
+    m_data.pushBack(data);
+
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getActiveSimulationIslands();
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                entityAddedCallback(entities[j]);
+            }
+        }
+    }
+
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getInactiveSimulationIslands();
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                entityAddedCallback(entities[j]);
+            }
+        }
+    }
+
+    if (world->getFixedIsland())
+    {
+        hkArray<hkpEntity *> const & entities = world->getFixedIsland()->getEntities();
+        for (int i = 0; i < entities.getSize(); ++i)
+        {
+            entityAddedCallback(entities[i]);
+        }
+    }
+    world->unmarkForWrite();
+}
+
+void hkpConvexRadiusViewer::entityAddedCallback(hkpEntity * entity)
+{
+    if (!entity->getCollidable()->getShape())
+    {
+        return;
+    }
+    hkpWorld * world = entity->getWorld();
+    int worldIndex = findWorld(world);
+    if (worldIndex >= 0)
+    {
+        WorldToEntityData * data = m_data[worldIndex];
+        hkpRigidBody * body = static_cast<hkpRigidBody *>(entity);
+        {
+            hkArray<hkDisplayGeometry *> geometries;
+            {
+                hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment env;
+                hkpConvexRadiusBuilder builder(env);
+                builder.buildDisplayGeometries(body->getCollidable()->getShape(), geometries);
+                for (int i = geometries.getSize() - 1; i >= 0; --i)
+                {
+                    if (geometries[i]->getType() == HK_DISPLAY_CONVEX && !geometries[i]->getGeometry())
+                    {
+                        {
+                            char buf[512];
+                            hkErrStream ostr(buf, sizeof(buf));
+                            ostr << "Unable to build display geometry from hkpShape geometry data";
+                            hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_REPORT, -1, buf,
+                                ".\\VisualDebugger\\Viewer\\Collide\\hkpConvexRadiusViewer.cpp", 167);
+                        }
+                        geometries.removeAt(i);
+                    }
+                }
+            }
+
+            if (geometries.getSize() > 0)
+            {
+                hkpCollidable const * collidable = body->getCollidable();
+                unsigned long displayId = reinterpret_cast<unsigned long>(collidable) + 3;
+                data->m_ids.pushBack(displayId);
+                m_displayHandler->addGeometry(geometries, body->getTransform(), displayId, m_tag, 0);
+                if (body->isFixed())
+                {
+                    m_displayHandler->setGeometryColor(m_fixedObjectColor, displayId, m_tag);
+                }
+                else
+                {
+                    m_displayHandler->setGeometryColor(m_objectColor, displayId, m_tag);
+                }
+            }
+            for (int i = 0; i < geometries.getSize(); ++i)
+            {
+                delete geometries[i];
+            }
+        }
+    }
+}
+
+void hkpConvexRadiusViewer::entityRemovedCallback(hkpEntity * entity)
+{
+    if (!entity->getCollidable()->getShape())
+    {
+        return;
+    }
+    hkpWorld * world = entity->getWorld();
+    int worldIndex = findWorld(world);
+    if (worldIndex >= 0)
+    {
+        WorldToEntityData * data = m_data[worldIndex];
+        hkpRigidBody * body = static_cast<hkpRigidBody *>(entity);
+        hkpCollidable const * collidable = body->getCollidable();
+        {
+            unsigned long displayId = reinterpret_cast<unsigned long>(collidable) + 3;
+            m_displayHandler->removeGeometry(displayId, m_tag, 0);
+            int index = data->m_ids.indexOf(displayId);
+            if (index >= 0)
+            {
+                data->m_ids.removeAt(index);
+            }
+        }
+    }
+}
+
+void hkpConvexRadiusViewer::postSimulationCallback(hkpWorld * world)
+{
+    HK_MONITOR_TIMER("TthkpConvexRadiusViewer");
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getActiveSimulationIslands();
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                hkpRigidBody * body = static_cast<hkpRigidBody *>(entities[j]);
+                hkpCollidable const * collidable = body->getCollidable();
+                unsigned long displayId = reinterpret_cast<unsigned long>(collidable) + 3;
+                hkTransform transform;
+                body->approxTransformAt(world->getCurrentTime(), transform);
+                m_displayHandler->updateGeometry(transform, displayId, m_tag);
+            }
+        }
+    }
+    HK_MONITOR_TIMER("Et");
+}
+
+void hkpConvexRadiusViewer::removeAllGeometries(int index)
+{
+    WorldToEntityData * data = m_data[index];
+    for (int i = 0; i < data->m_ids.getSize(); ++i)
+    {
+        m_displayHandler->removeGeometry(data->m_ids[i], m_tag, 0);
+    }
+    data->m_ids.setSize(0);
+}
+
+int hkpConvexRadiusViewer::findWorld(hkpWorld * world)
+{
+    int numWorlds = m_data.getSize();
+    for (int i = 0; i < numWorlds; ++i)
+    {
+        if (m_data[i]->m_world == world)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void hkpConvexRadiusViewer::removeWorld(int index)
+{
+    m_data[index]->m_world->markForWrite();
+    m_data[index]->m_world->removeEntityListener(this);
+    m_data[index]->m_world->removeWorldPostSimulationListener(this);
+    removeAllGeometries(index);
+    m_data[index]->m_world->unmarkForWrite();
+    delete m_data[index];
+    m_data.removeAt(index);
+}
+
+void hkpConvexRadiusViewer::inactiveEntityMovedCallback(hkpEntity * entity)
+{
+    hkpRigidBody * body = static_cast<hkpRigidBody *>(entity);
+    unsigned long id = reinterpret_cast<unsigned long>(body->getCollidable());
+    id += 3;
+    m_displayHandler->updateGeometry(body->getTransform(), id, m_tag);
+}
 
 /* ---------- private code */
 

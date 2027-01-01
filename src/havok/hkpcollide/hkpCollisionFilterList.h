@@ -27,6 +27,12 @@ public:
         }
     }
 
+    hkpCollisionFilterList();
+    explicit hkpCollisionFilterList(hkArray<hkpCollisionFilter const *> const & filters);
+    void addCollisionFilter(hkpCollisionFilter const * filter);
+    void removeCollisionFilter(hkpCollisionFilter const * filter);
+    hkArray<hkpCollisionFilter const *> const & getCollisionFilters() const;
+
     virtual ~hkpCollisionFilterList();
     virtual hkBool isCollisionEnabled(hkpCollidable const & a, hkpCollidable const & b) const;
     virtual hkBool isCollisionEnabled(hkpCollisionInput const & input, hkpCdBody const & a, hkpCdBody const & b,

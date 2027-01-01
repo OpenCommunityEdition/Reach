@@ -1,0 +1,63 @@
+{
+  "cluster": "hkpFixedBufferRayHitCollector",
+  "description": "havok/hkpcollide/hkpFixedBufferRayHitCollector.cpp (7 functions, 1032 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpFixedBufferRayHitCollector.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkPadSpuInline.h",
+    "src/havok/hkpcollide/hkpFixedBufferRayHitCollector.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerDefaultAddRayHitFunction@hkpFixedBufferRayHitCollector@@SAXXZ",
+      "symbol": "?registerDefaultAddRayHitFunction@hkpFixedBufferRayHitCollector@@SAXXZ",
+      "rva": "0x84caab10",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferRayHitCollector.cpp"
+    },
+    {
+      "name": "?addRayHitImplementation@hkpFixedBufferRayHitCollector@@SAXABVhkpCdBody@@ABUhkpShapeRayCastCollectorOutput@@PAV1@@Z",
+      "symbol": "?addRayHitImplementation@hkpFixedBufferRayHitCollector@@SAXABVhkpCdBody@@ABUhkpShapeRayCastCollectorOutput@@PAV1@@Z",
+      "rva": "0x84caab38",
+      "size_bytes": 856,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferRayHitCollector.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAUhkpWorldRayCastOutput@@@@QBAPAUhkpWorldRayCastOutput@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAUhkpWorldRayCastOutput@@@@QBAPAUhkpWorldRayCastOutput@@XZ",
+      "rva": "0x84caae90",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferRayHitCollector.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAUhkpWorldRayCastOutput@@@@QBAPAUhkpWorldRayCastOutput@@XZ",
+      "symbol": "??B?$hkPadSpu@PAUhkpWorldRayCastOutput@@@@QBAPAUhkpWorldRayCastOutput@@XZ",
+      "rva": "0x84caaea0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferRayHitCollector.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PBVhkpCollidable@@@@QBAPBVhkpCollidable@@XZ",
+      "symbol": "??B?$hkPadSpu@PBVhkpCollidable@@@@QBAPBVhkpCollidable@@XZ",
+      "rva": "0x84caaec8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferRayHitCollector.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PBVhkpCollidable@@@@QBAPBVhkpCollidable@@XZ",
+      "symbol": "?val@?$hkPadSpu@PBVhkpCollidable@@@@QBAPBVhkpCollidable@@XZ",
+      "rva": "0x84caaef0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferRayHitCollector.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@UhkpWorldRayCastOutput@@@@YAPAUhkpWorldRayCastOutput@@PAU0@J@Z",
+      "symbol": "??$hkAddByteOffset@UhkpWorldRayCastOutput@@@@YAPAUhkpWorldRayCastOutput@@PAU0@J@Z",
+      "rva": "0x84caaf00",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpFixedBufferRayHitCollector.cpp"
+    }
+  ]
+}

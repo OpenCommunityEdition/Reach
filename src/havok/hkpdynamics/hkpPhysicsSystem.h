@@ -41,6 +41,7 @@ public:
     {
     }
 
+    void copy(hkpPhysicsSystem const & other);
     virtual ~hkpPhysicsSystem();
     virtual hkpPhysicsSystem * clone() const;
     virtual hkBool hasContacts() { return false; }

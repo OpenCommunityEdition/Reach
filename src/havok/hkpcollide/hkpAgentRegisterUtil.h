@@ -8,6 +8,17 @@
 
 /* ---------- definitions */
 
+class hkpCollisionDispatcher;
+
+class hkpAgentRegisterUtil
+{
+public:
+    static void _registerBvTreeAgents(hkpCollisionDispatcher * dispatcher);
+    static void _registerListAgents(hkpCollisionDispatcher * dispatcher);
+    static void _registerTerminalAgents(hkpCollisionDispatcher * dispatcher);
+    static void registerAllAgents(hkpCollisionDispatcher * dispatcher);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

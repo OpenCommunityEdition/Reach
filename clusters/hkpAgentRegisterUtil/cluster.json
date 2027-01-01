@@ -1,0 +1,71 @@
+{
+  "cluster": "hkpAgentRegisterUtil",
+  "description": "havok/hkpcollide/hkpAgentRegisterUtil.cpp (4 functions, 608 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpAgentRegisterUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpAgentRegisterUtil.h",
+    "src/havok/hkpcollide/hkpBoxBoxAgent.h",
+    "src/havok/hkpcollide/hkpBoxBoxAgent3.h",
+    "src/havok/hkpcollide/hkpBvAgent.h",
+    "src/havok/hkpcollide/hkpBvTreeAgent.h",
+    "src/havok/hkpcollide/hkpBvTreeAgent3.h",
+    "src/havok/hkpcollide/hkpBvTreeStreamAgent.h",
+    "src/havok/hkpcollide/hkpCapsuleCapsuleAgent.h",
+    "src/havok/hkpcollide/hkpCapsuleTriangleAgent.h",
+    "src/havok/hkpcollide/hkpCapsuleTriangleAgent3.h",
+    "src/havok/hkpcollide/hkpCollectionAgent3.h",
+    "src/havok/hkpcollide/hkpCollectionCollectionAgent3.h",
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h",
+    "src/havok/hkpcollide/hkpConvexListAgent.h",
+    "src/havok/hkpcollide/hkpConvexListAgent3.h",
+    "src/havok/hkpcollide/hkpHeightFieldAgent.h",
+    "src/havok/hkpcollide/hkpListAgent.h",
+    "src/havok/hkpcollide/hkpMoppAgent.h",
+    "src/havok/hkpcollide/hkpMoppBvTreeStreamAgent.h",
+    "src/havok/hkpcollide/hkpMultiRayConvexAgent.h",
+    "src/havok/hkpcollide/hkpMultiSphereAgent.h",
+    "src/havok/hkpcollide/hkpMultiSphereTriangleAgent.h",
+    "src/havok/hkpcollide/hkpPhantomAgent.h",
+    "src/havok/hkpcollide/hkpPredGskAgent3.h",
+    "src/havok/hkpcollide/hkpPredGskCylinderAgent3.h",
+    "src/havok/hkpcollide/hkpPredGskfAgent.h",
+    "src/havok/hkpcollide/hkpShapeCollectionAgent.h",
+    "src/havok/hkpcollide/hkpSphereBoxAgent.h",
+    "src/havok/hkpcollide/hkpSphereCapsuleAgent.h",
+    "src/havok/hkpcollide/hkpSphereSphereAgent.h",
+    "src/havok/hkpcollide/hkpSphereTriangleAgent.h",
+    "src/havok/hkpcollide/hkpTransformAgent.h"
+  ],
+  "functions": [
+    {
+      "name": "?_registerBvTreeAgents@hkpAgentRegisterUtil@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?_registerBvTreeAgents@hkpAgentRegisterUtil@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83f97a88",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpcollide/hkpAgentRegisterUtil.cpp"
+    },
+    {
+      "name": "?_registerListAgents@hkpAgentRegisterUtil@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?_registerListAgents@hkpAgentRegisterUtil@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83f97b10",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpcollide/hkpAgentRegisterUtil.cpp"
+    },
+    {
+      "name": "?_registerTerminalAgents@hkpAgentRegisterUtil@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?_registerTerminalAgents@hkpAgentRegisterUtil@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83f97ba0",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpcollide/hkpAgentRegisterUtil.cpp"
+    },
+    {
+      "name": "?registerAllAgents@hkpAgentRegisterUtil@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?registerAllAgents@hkpAgentRegisterUtil@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83f97c40",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpcollide/hkpAgentRegisterUtil.cpp"
+    }
+  ]
+}

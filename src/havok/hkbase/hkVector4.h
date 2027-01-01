@@ -20,6 +20,7 @@ public:
     void set(float x, float y, float z, float w);
     void setAll(float value);
     void setMax4(hkVector4 const & a, hkVector4 const & b);
+    void setMin4(hkVector4 const & a, hkVector4 const & b);
     void setCross(hkVector4 const & a, hkVector4 const & b);
     void setBroadcast3clobberW(hkVector4 const & value, int component);
     void addMul4(hkVector4 const & a, hkVector4 const & b);

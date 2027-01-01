@@ -1,5 +1,7 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 #include "havok\hkputilities\hkpSweptTransformDisplayViewer.h"
 
 /* ---------- constants */
@@ -11,6 +13,304 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkbase/hkColor.h"
+#include "havok/hkpdynamics/hkpMotion.h"
+#include "havok/hkbase/hkSweptTransformUtil.h"
+#include "havok/hkputilities/hkpShapeDisplayBuilder.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkRotation.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkvisualize/hkDebugDisplay.h"
+
+static int const HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T0 = hkColor::rgbFromChars(200, 200, 255, 80);
+static int const HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T1 = hkColor::rgbFromChars(200, 255, 200, 150);
+
+int hkpSweptTransformDisplayViewer::m_tag;
+
+void hkpSweptTransformDisplayViewer::registerViewer()
+{
+    m_tag = hkSingleton<hkProcessFactory>::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpSweptTransformDisplayViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpSweptTransformDisplayViewer(contexts);
+}
+
+char const * hkpSweptTransformDisplayViewer::getName()
+{
+    return "Swept Transforms";
+}
+
+int hkpSweptTransformDisplayViewer::getProcessTag()
+{
+    return m_tag;
+}
+
+hkpSweptTransformDisplayViewer::hkpSweptTransformDisplayViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+{
+}
+
+void hkpSweptTransformDisplayViewer::init()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            addWorld(m_context->getWorld(i));
+        }
+    }
+}
+
+hkpSweptTransformDisplayViewer::~hkpSweptTransformDisplayViewer()
+{
+    int numWorlds = m_data.getSize();
+    for (int i = numWorlds - 1; i >= 0; --i)
+    {
+        removeWorld(i);
+    }
+}
+
+void hkpSweptTransformDisplayViewer::worldRemovedCallback(hkpWorld * world)
+{
+    int worldIndex = findWorld(world);
+    if (worldIndex >= 0)
+    {
+        removeWorld(worldIndex);
+    }
+}
+
+void hkpSweptTransformDisplayViewer::worldAddedCallback(hkpWorld * world)
+{
+    addWorld(world);
+}
+
+void hkpSweptTransformDisplayViewer::addWorld(hkpWorld * world)
+{
+    world->markForWrite();
+    world->addEntityListener(this);
+    world->addWorldPostSimulationListener(this);
+
+    WorldToEntityData * data = new WorldToEntityData;
+    data->m_world = world;
+    m_data.pushBack(data);
+
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getActiveSimulationIslands();
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                entityAddedCallback(entities[j]);
+            }
+        }
+    }
+
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getInactiveSimulationIslands();
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                entityAddedCallback(entities[j]);
+            }
+        }
+    }
+
+    {
+        hkArray<hkpEntity *> const & entities = world->getFixedIsland()->getEntities();
+        for (int i = 0; i < entities.getSize(); ++i)
+        {
+            entityAddedCallback(entities[i]);
+        }
+    }
+    world->unmarkForWrite();
+}
+
+void hkpSweptTransformDisplayViewer::entityAddedCallback(hkpEntity * entity)
+{
+    if (!entity->getCollidable()->getShape())
+    {
+        return;
+    }
+    hkpWorld * world = entity->getWorld();
+    int worldIndex = findWorld(world);
+    if (worldIndex >= 0)
+    {
+        WorldToEntityData * data = m_data[worldIndex];
+        hkpRigidBody * body = static_cast<hkpRigidBody *>(entity);
+        {
+            hkArray<hkDisplayGeometry *> geometries;
+            {
+                hkpShapeDisplayBuilder::hkpShapeDisplayBuilderEnvironment env;
+                hkpShapeDisplayBuilder builder(env);
+                builder.buildDisplayGeometries(body->getCollidable()->getShape(), geometries);
+                for (int i = geometries.getSize() - 1; i >= 0; --i)
+                {
+                    if (geometries[i]->getType() == HK_DISPLAY_CONVEX && !geometries[i]->getGeometry())
+                    {
+                        {
+                            char buf[512];
+                            hkErrStream ostr(buf, sizeof(buf));
+                            ostr << "Unable to build display geometry from hkpShape geometry data";
+                            hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_REPORT, -1, buf,
+                                ".\\VisualDebugger\\Viewer\\Dynamics\\hkpSweptTransformDisplayViewer.cpp", 168);
+                        }
+                        geometries.removeAt(i);
+                    }
+                }
+            }
+
+            if (geometries.getSize() > 0)
+            {
+                if (body->isFixed())
+                {
+                    // A fixed body has no swept motion to display.
+                }
+                else
+                {
+                    unsigned long id = reinterpret_cast<unsigned long>(body->getCollidable()) + 1;
+                    data->m_ids.pushBack(id);
+                    hkTransform transformAtT0;
+                    hkSweptTransformUtil::calcTransAtT0(body->getRigidMotion()->getMotionState()->getSweptTransform(), transformAtT0);
+                    hkTransform transformAtT1;
+                    hkSweptTransformUtil::calcTransAtT1(body->getRigidMotion()->getMotionState()->getSweptTransform(), transformAtT1);
+                    m_displayHandler->addGeometry(geometries, transformAtT0, id, m_tag, 0);
+                    m_displayHandler->setGeometryColor(HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T0, id, m_tag);
+
+                    id = reinterpret_cast<unsigned long>(body->getCollidable()) + 2;
+                    data->m_ids.pushBack(id);
+                    m_displayHandler->addGeometry(geometries, transformAtT1, id, m_tag, 0);
+                    m_displayHandler->setGeometryColor(HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T1, id, m_tag);
+                }
+            }
+            for (int i = 0; i < geometries.getSize(); ++i)
+            {
+                delete geometries[i];
+            }
+        }
+    }
+}
+
+void hkpSweptTransformDisplayViewer::entityRemovedCallback(hkpEntity * entity)
+{
+    if (!entity->getCollidable()->getShape())
+    {
+        return;
+    }
+    hkpWorld * world = entity->getWorld();
+    int worldIndex = findWorld(world);
+    if (worldIndex >= 0)
+    {
+        WorldToEntityData * data = m_data[worldIndex];
+        hkpRigidBody * body = static_cast<hkpRigidBody *>(entity);
+        unsigned long id = reinterpret_cast<unsigned long>(body->getCollidable()) + 1;
+        m_displayHandler->removeGeometry(id, m_tag, 0);
+        {
+            int index = data->m_ids.indexOf(id);
+            if (index >= 0)
+            {
+                data->m_ids.removeAt(index);
+            }
+        }
+        id = reinterpret_cast<unsigned long>(body->getCollidable()) + 2;
+        m_displayHandler->removeGeometry(id, m_tag, 0);
+        {
+            int index = data->m_ids.indexOf(id);
+            if (index >= 0)
+            {
+                data->m_ids.removeAt(index);
+            }
+        }
+    }
+}
+
+void hkpSweptTransformDisplayViewer::postSimulationCallback(hkpWorld * world)
+{
+    HK_MONITOR_TIMER("TthkpSweptTransformDisplayViewer");
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getActiveSimulationIslands();
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                hkpRigidBody * body = static_cast<hkpRigidBody *>(entities[j]);
+                {
+                    hkTransform transform;
+                    hkSweptTransformUtil::calcTransAtT0(body->getRigidMotion()->getMotionState()->getSweptTransform(), transform);
+                    unsigned long displayId = reinterpret_cast<unsigned long>(body->getCollidable()) + 1;
+                    m_displayHandler->updateGeometry(transform, displayId, m_tag);
+                }
+                {
+                    hkTransform transform;
+                    hkSweptTransformUtil::calcTransAtT1(body->getRigidMotion()->getMotionState()->getSweptTransform(), transform);
+                    unsigned long displayId = reinterpret_cast<unsigned long>(body->getCollidable()) + 2;
+                    m_displayHandler->updateGeometry(transform, displayId, m_tag);
+                }
+            }
+        }
+    }
+    HK_MONITOR_TIMER("Et");
+}
+
+void hkpSweptTransformDisplayViewer::removeAllGeometries(int index)
+{
+    WorldToEntityData * data = m_data[index];
+    for (int i = 0; i < data->m_ids.getSize(); ++i)
+    {
+        m_displayHandler->removeGeometry(data->m_ids[i], m_tag, 0);
+    }
+    data->m_ids.setSize(0);
+}
+
+int hkpSweptTransformDisplayViewer::findWorld(hkpWorld * world)
+{
+    int numWorlds = m_data.getSize();
+    for (int i = 0; i < numWorlds; ++i)
+    {
+        if (m_data[i]->m_world == world)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void hkpSweptTransformDisplayViewer::removeWorld(int index)
+{
+    m_data[index]->m_world->markForWrite();
+    m_data[index]->m_world->removeEntityListener(this);
+    m_data[index]->m_world->removeWorldPostSimulationListener(this);
+    removeAllGeometries(index);
+    m_data[index]->m_world->unmarkForWrite();
+    delete m_data[index];
+    m_data.removeAt(index);
+}
+
+void hkpSweptTransformDisplayViewer::inactiveEntityMovedCallback(hkpEntity * entity)
+{
+    hkpRigidBody * body = static_cast<hkpRigidBody *>(entity);
+    {
+        hkTransform transform;
+        hkSweptTransformUtil::calcTransAtT0(body->getRigidMotion()->getMotionState()->getSweptTransform(), transform);
+        unsigned long displayId = reinterpret_cast<unsigned long>(body->getCollidable()) + 1;
+        m_displayHandler->updateGeometry(transform, displayId, m_tag);
+    }
+    {
+        unsigned long displayId = reinterpret_cast<unsigned long>(body->getCollidable()) + 2;
+        hkTransform transform;
+        hkSweptTransformUtil::calcTransAtT1(body->getRigidMotion()->getMotionState()->getSweptTransform(), transform);
+        m_displayHandler->updateGeometry(transform, displayId, m_tag);
+    }
+}
 
 /* ---------- private code */
 
@@ -25,8 +325,6 @@
 // hkpSweptTransformDisplayViewer::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpSweptTransformDisplayViewer@@8"
 // hkpSweptTransformDisplayViewer::`RTTI Base Class Array'; // "??_R2hkpSweptTransformDisplayViewer@@8"
 // hkpSweptTransformDisplayViewer::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpSweptTransformDisplayViewer@@8"
-// hkpEntityListener::`RTTI Base Class Descriptor at (40, -1, 0, 77)'; // "??_R1CI@?0A@EN@hkpEntityListener@@8"
-// hkpWorldPostSimulationListener::`RTTI Base Class Descriptor at (44, -1, 0, 77)'; // "??_R1CM@?0A@EN@hkpWorldPostSimulationListener@@8"
 // const hkpSweptTransformDisplayViewer::`RTTI Complete Object Locator'{for `hkProcess'}; // "??_R4hkpSweptTransformDisplayViewer@@6BhkProcess@@@"
 // const hkpSweptTransformDisplayViewer::`RTTI Complete Object Locator'{for `hkpPhysicsContextWorldListener'}; // "??_R4hkpSweptTransformDisplayViewer@@6BhkpPhysicsContextWorldListener@@@"
 // const hkpSweptTransformDisplayViewer::`RTTI Complete Object Locator'{for `hkpEntityListener'}; // "??_R4hkpSweptTransformDisplayViewer@@6BhkpEntityListener@@@"
@@ -49,34 +347,17 @@
 // protected: int hkpSweptTransformDisplayViewer::findWorld(class hkpWorld *);
 // protected: void hkpSweptTransformDisplayViewer::removeWorld(int);
 // protected: virtual void hkpSweptTransformDisplayViewer::inactiveEntityMovedCallback(class hkpEntity *);
-// public: static void * hkpWorldViewerBase::operator new(unsigned int);
 // public: static char const * hkpSweptTransformDisplayViewer::getName(void);
 // public: virtual int hkpSweptTransformDisplayViewer::getProcessTag(void);
-// merged_83F41510;
-// public: static void hkpWorldViewerBase::operator delete(void *);
+// merged_83F4CF00;
 // public: static void * hkpSweptTransformDisplayViewer::WorldToEntityData::operator new(unsigned int);
 // public: hkpSweptTransformDisplayViewer::WorldToEntityData::WorldToEntityData(void);
-// void hkSweptTransformUtil::calcTransAtT0(class hkSweptTransform const &, class hkTransform &);
-// void hkSweptTransformUtil::calcTransAtT1(class hkSweptTransform const &, class hkTransform &);
-// public: class hkMotionState * hkpMotion::getMotionState(void);
-// public: enum hkDisplayGeometryType hkDisplayGeometry::getType(void) const;
+// public: virtual hkpShapeDisplayBuilder::~hkpShapeDisplayBuilder(void);
 // public: void * hkpSweptTransformDisplayViewer::WorldToEntityData::`scalar deleting destructor'(unsigned int);
 // public: static void hkpSweptTransformDisplayViewer::WorldToEntityData::operator delete(void *);
 // public: hkpSweptTransformDisplayViewer::WorldToEntityData::~WorldToEntityData(void);
-// public: hkArray<unsigned long, struct hkContainerHeapAllocator>::hkArray<unsigned long, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<unsigned long, struct hkContainerHeapAllocator>::pushBack(unsigned long const &);
-// public: void hkArray<unsigned long, struct hkContainerHeapAllocator>::setSize(int);
 // public: hkArray<struct hkpSweptTransformDisplayViewer::WorldToEntityData *, struct hkContainerHeapAllocator>::hkArray<struct hkpSweptTransformDisplayViewer::WorldToEntityData *, struct hkContainerHeapAllocator>(void);
 // public: void hkArray<struct hkpSweptTransformDisplayViewer::WorldToEntityData *, struct hkContainerHeapAllocator>::pushBack(struct hkpSweptTransformDisplayViewer::WorldToEntityData *const &);
-// public: hkArrayBase<unsigned long>::hkArrayBase<unsigned long>(void);
-// public: unsigned long & hkArrayBase<unsigned long>::operator[](int);
-// public: int hkArrayBase<unsigned long>::getSize(void) const;
-// public: void hkArrayBase<unsigned long>::removeAt(int);
-// public: int hkArrayBase<unsigned long>::indexOf(unsigned long const &, int, int) const;
-// public: void hkArrayBase<unsigned long>::_pushBack(class hkMemoryAllocator &, unsigned long const &);
-// public: void hkArrayBase<unsigned long>::_setSize(class hkMemoryAllocator &, int);
-// public: hkArray<unsigned long, struct hkContainerHeapAllocator>::~hkArray<unsigned long, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<unsigned long>::~hkArrayBase<unsigned long>(void);
 // public: hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>::hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>(void);
 // public: struct hkpSweptTransformDisplayViewer::WorldToEntityData *& hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>::operator[](int);
 // public: int hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>::getSize(void) const;
@@ -84,19 +365,11 @@
 // public: void hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>::_pushBack(class hkMemoryAllocator &, struct hkpSweptTransformDisplayViewer::WorldToEntityData *const &);
 // public: hkArray<struct hkpSweptTransformDisplayViewer::WorldToEntityData *, struct hkContainerHeapAllocator>::~hkArray<struct hkpSweptTransformDisplayViewer::WorldToEntityData *, struct hkContainerHeapAllocator>(void);
 // public: hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>::~hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>(void);
-// public: void hkArray<unsigned long, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
 // public: void hkArray<struct hkpSweptTransformDisplayViewer::WorldToEntityData *, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: int hkArrayBase<unsigned long>::getCapacity(void) const;
-// public: void hkArrayBase<unsigned long>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkArrayBase<unsigned long>::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::destruct<unsigned long>(unsigned long *, int, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::constructWithCopy<unsigned long>(unsigned long *, int, unsigned long const &, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::construct<unsigned long>(unsigned long *, int, struct hkTraitBool<1>);
 // public: int hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>::getCapacity(void) const;
 // public: void hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>::_clearAndDeallocate(class hkMemoryAllocator &);
 // public: static void hkArrayUtil::destruct<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>(struct hkpSweptTransformDisplayViewer::WorldToEntityData **, int, struct hkTraitBool<1>);
 // public: static void hkArrayUtil::constructWithCopy<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>(struct hkpSweptTransformDisplayViewer::WorldToEntityData **, int, struct hkpSweptTransformDisplayViewer::WorldToEntityData *const &, struct hkTraitBool<1>);
-// public: void hkArrayBase<unsigned long>::clear(void);
 // public: void hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>::clear(void);
 // [thunk]: protected: virtual void * hkpSweptTransformDisplayViewer::`vector deleting destructor'(unsigned int);
 // [thunk]: protected: virtual void * hkpSweptTransformDisplayViewer::`vector deleting destructor'(unsigned int);
@@ -178,11 +451,6 @@
 //    mangled_ppc("?inactiveEntityMovedCallback@hkpSweptTransformDisplayViewer@@MAAXPAVhkpEntity@@@Z");
 //};
 
-//public: static void * hkpWorldViewerBase::operator new(unsigned int)
-//{
-//    mangled_ppc("??2hkpWorldViewerBase@@SAPAXI@Z");
-//};
-
 //public: static char const * hkpSweptTransformDisplayViewer::getName(void)
 //{
 //    mangled_ppc("?getName@hkpSweptTransformDisplayViewer@@SAPBDXZ");
@@ -193,14 +461,9 @@
 //    mangled_ppc("?getProcessTag@hkpSweptTransformDisplayViewer@@UAAHXZ");
 //};
 
-//merged_83F41510
+//merged_83F4CF00
 //{
-//    mangled_ppc("merged_83F41510");
-//};
-
-//public: static void hkpWorldViewerBase::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpWorldViewerBase@@SAXPAX@Z");
+//    mangled_ppc("merged_83F4CF00");
 //};
 
 //public: static void * hkpSweptTransformDisplayViewer::WorldToEntityData::operator new(unsigned int)
@@ -213,24 +476,9 @@
 //    mangled_ppc("??0WorldToEntityData@hkpSweptTransformDisplayViewer@@QAA@XZ");
 //};
 
-//void hkSweptTransformUtil::calcTransAtT0(class hkSweptTransform const &, class hkTransform &)
+//public: virtual hkpShapeDisplayBuilder::~hkpShapeDisplayBuilder(void)
 //{
-//    mangled_ppc("?calcTransAtT0@hkSweptTransformUtil@@YAXABVhkSweptTransform@@AAVhkTransform@@@Z");
-//};
-
-//void hkSweptTransformUtil::calcTransAtT1(class hkSweptTransform const &, class hkTransform &)
-//{
-//    mangled_ppc("?calcTransAtT1@hkSweptTransformUtil@@YAXABVhkSweptTransform@@AAVhkTransform@@@Z");
-//};
-
-//public: class hkMotionState * hkpMotion::getMotionState(void)
-//{
-//    mangled_ppc("?getMotionState@hkpMotion@@QAAPAVhkMotionState@@XZ");
-//};
-
-//public: enum hkDisplayGeometryType hkDisplayGeometry::getType(void) const
-//{
-//    mangled_ppc("?getType@hkDisplayGeometry@@QBA?AW4hkDisplayGeometryType@@XZ");
+//    mangled_ppc("??1hkpShapeDisplayBuilder@@UAA@XZ");
 //};
 
 //public: void * hkpSweptTransformDisplayViewer::WorldToEntityData::`scalar deleting destructor'(unsigned int)
@@ -248,21 +496,6 @@
 //    mangled_ppc("??1WorldToEntityData@hkpSweptTransformDisplayViewer@@QAA@XZ");
 //};
 
-//public: hkArray<unsigned long, struct hkContainerHeapAllocator>::hkArray<unsigned long, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@KUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<unsigned long, struct hkContainerHeapAllocator>::pushBack(unsigned long const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@KUhkContainerHeapAllocator@@@@QAAXABK@Z");
-//};
-
-//public: void hkArray<unsigned long, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@KUhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
 //public: hkArray<struct hkpSweptTransformDisplayViewer::WorldToEntityData *, struct hkContainerHeapAllocator>::hkArray<struct hkpSweptTransformDisplayViewer::WorldToEntityData *, struct hkContainerHeapAllocator>(void)
 //{
 //    mangled_ppc("??0?$hkArray@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@UhkContainerHeapAllocator@@@@QAA@XZ");
@@ -271,51 +504,6 @@
 //public: void hkArray<struct hkpSweptTransformDisplayViewer::WorldToEntityData *, struct hkContainerHeapAllocator>::pushBack(struct hkpSweptTransformDisplayViewer::WorldToEntityData *const &)
 //{
 //    mangled_ppc("?pushBack@?$hkArray@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@UhkContainerHeapAllocator@@@@QAAXABQAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@Z");
-//};
-
-//public: hkArrayBase<unsigned long>::hkArrayBase<unsigned long>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@K@@QAA@XZ");
-//};
-
-//public: unsigned long & hkArrayBase<unsigned long>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@K@@QAAAAKH@Z");
-//};
-
-//public: int hkArrayBase<unsigned long>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@K@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<unsigned long>::removeAt(int)
-//{
-//    mangled_ppc("?removeAt@?$hkArrayBase@K@@QAAXH@Z");
-//};
-
-//public: int hkArrayBase<unsigned long>::indexOf(unsigned long const &, int, int) const
-//{
-//    mangled_ppc("?indexOf@?$hkArrayBase@K@@QBAHABKHH@Z");
-//};
-
-//public: void hkArrayBase<unsigned long>::_pushBack(class hkMemoryAllocator &, unsigned long const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@K@@QAAXAAVhkMemoryAllocator@@ABK@Z");
-//};
-
-//public: void hkArrayBase<unsigned long>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@K@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: hkArray<unsigned long, struct hkContainerHeapAllocator>::~hkArray<unsigned long, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@KUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<unsigned long>::~hkArrayBase<unsigned long>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@K@@QAA@XZ");
 //};
 
 //public: hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>::hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>(void)
@@ -353,44 +541,9 @@
 //    mangled_ppc("??1?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAA@XZ");
 //};
 
-//public: void hkArray<unsigned long, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@KUhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
 //public: void hkArray<struct hkpSweptTransformDisplayViewer::WorldToEntityData *, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
 //{
 //    mangled_ppc("?clearAndDeallocate@?$hkArray@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: int hkArrayBase<unsigned long>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@K@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<unsigned long>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@K@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkArrayBase<unsigned long>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@K@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<unsigned long>(unsigned long *, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@K@hkArrayUtil@@SAXPAKHU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<unsigned long>(unsigned long *, int, unsigned long const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@K@hkArrayUtil@@SAXPAKHABKU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<unsigned long>(unsigned long *, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$construct@K@hkArrayUtil@@SAXPAKHU?$hkTraitBool@$00@@@Z");
 //};
 
 //public: int hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>::getCapacity(void) const
@@ -413,14 +566,14 @@
 //    mangled_ppc("??$constructWithCopy@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@hkArrayUtil@@SAXPAPAUWorldToEntityData@hkpSweptTransformDisplayViewer@@HABQAU12@U?$hkTraitBool@$00@@@Z");
 //};
 
-//public: void hkArrayBase<unsigned long>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@K@@QAAXXZ");
-//};
-
 //public: void hkArrayBase<struct hkpSweptTransformDisplayViewer::WorldToEntityData *>::clear(void)
 //{
 //    mangled_ppc("?clear@?$hkArrayBase@PAUWorldToEntityData@hkpSweptTransformDisplayViewer@@@@QAAXXZ");
+//};
+
+//[thunk]: protected: virtual void * hkpSweptTransformDisplayViewer::`vector deleting destructor'(unsigned int)
+//{
+//    mangled_ppc("??_EhkpSweptTransformDisplayViewer@@OCA@AAPAXI@Z");
 //};
 
 //[thunk]: protected: virtual void * hkpSweptTransformDisplayViewer::`vector deleting destructor'(unsigned int)
@@ -436,10 +589,5 @@
 //[thunk]: protected: virtual void * hkpSweptTransformDisplayViewer::`vector deleting destructor'(unsigned int)
 //{
 //    mangled_ppc("??_EhkpSweptTransformDisplayViewer@@OCM@AAPAXI@Z");
-//};
-
-//[thunk]: protected: virtual void * hkpSweptTransformDisplayViewer::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpSweptTransformDisplayViewer@@OCA@AAPAXI@Z");
 //};
 

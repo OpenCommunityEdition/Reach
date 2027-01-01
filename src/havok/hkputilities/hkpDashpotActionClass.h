@@ -8,6 +8,10 @@
 
 /* ---------- definitions */
 
+#include "havok/hkputilities/hkpDashpotAction.h"
+
+extern hkTypeInfo const hkpDashpotActionTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

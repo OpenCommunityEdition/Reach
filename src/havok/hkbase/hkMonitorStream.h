@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "havok/hkbase/hkBaseTypes.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 
 /* ---------- constants */
 
@@ -26,6 +27,10 @@ public:
     hkBool memoryAvailable();
     char * getEnd();
     void setEnd(char * end);
+
+private:
+    hkPadSpu<char *> m_start;
+    hkPadSpu<char *> m_end;
 };
 
 #define HK_MONITOR_TIMER(label) \

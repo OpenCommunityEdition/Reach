@@ -8,6 +8,11 @@
 
 /* ---------- definitions */
 
+#include "havok/hkputilities/hkpMotorAction.h"
+
+extern hkClass const hkpMotorActionClass;
+extern hkTypeInfo const hkpMotorActionTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

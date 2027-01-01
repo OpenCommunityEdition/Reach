@@ -1,0 +1,45 @@
+{
+  "cluster": "hkpWorldMemoryUtil",
+  "description": "havok/hkpdynamics/hkpWorldMemoryUtil.cpp (4 functions, 1732 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpWorldMemoryUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkbase/hkMonitorStream.h",
+    "src/havok/hkpdynamics/hkpSimulationIsland.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkpdynamics/hkpWorldMemoryUtil.h",
+    "src/havok/hkpdynamics/hkpWorldOperationUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?watchHeapMemory@hkpWorldMemoryUtil@@SAXPAVhkpWorld@@@Z",
+      "symbol": "?watchHeapMemory@hkpWorldMemoryUtil@@SAXPAVhkpWorld@@@Z",
+      "rva": "0x84685d18",
+      "size_bytes": 376,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldMemoryUtil.cpp"
+    },
+    {
+      "name": "?checkMemoryForIntegration@hkpWorldMemoryUtil@@SAXPAVhkpWorld@@@Z",
+      "symbol": "?checkMemoryForIntegration@hkpWorldMemoryUtil@@SAXPAVhkpWorld@@@Z",
+      "rva": "0x84685e90",
+      "size_bytes": 848,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldMemoryUtil.cpp"
+    },
+    {
+      "name": "?tryToRecoverFromMemoryErrors@hkpWorldMemoryUtil@@SAXPAVhkpWorld@@@Z",
+      "symbol": "?tryToRecoverFromMemoryErrors@hkpWorldMemoryUtil@@SAXPAVhkpWorld@@@Z",
+      "rva": "0x846861e0",
+      "size_bytes": 332,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldMemoryUtil.cpp"
+    },
+    {
+      "name": "?repeatCollideAndToiHandling@hkpWorldMemoryUtil@@CAXPAVhkpWorld@@@Z",
+      "symbol": "?repeatCollideAndToiHandling@hkpWorldMemoryUtil@@CAXPAVhkpWorld@@@Z",
+      "rva": "0x84686330",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorldMemoryUtil.cpp"
+    }
+  ]
+}

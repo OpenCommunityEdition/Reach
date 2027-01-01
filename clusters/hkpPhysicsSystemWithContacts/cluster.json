@@ -1,0 +1,166 @@
+{
+  "cluster": "hkpPhysicsSystemWithContacts",
+  "description": "havok/hkputilities/hkpPhysicsSystemWithContacts.cpp (21 functions, 2952 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMemUtil.h",
+    "src/havok/hkpcollide/hkpAgent1nTrack.h",
+    "src/havok/hkpdynamics/hkpPhysicsSystem.h",
+    "src/havok/hkpdynamics/hkpSimpleContactConstraintData.h",
+    "src/havok/hkputilities/hkpPhysicsSystemWithContactsClass.h",
+    "src/havok/hkputilities/hkpSerializedAgentNnEntry.h"
+  ],
+  "functions": [
+    {
+      "name": "??1hkpPhysicsSystemWithContacts@@UAA@XZ",
+      "symbol": "??1hkpPhysicsSystemWithContacts@@UAA@XZ",
+      "rva": "0x83f31ec8",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?copy@hkpPhysicsSystemWithContacts@@QAAXABV1@@Z",
+      "symbol": "?copy@hkpPhysicsSystemWithContacts@@QAAXABV1@@Z",
+      "rva": "0x83f31f60",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?clone@hkpPhysicsSystemWithContacts@@UBAPAVhkpPhysicsSystem@@XZ",
+      "symbol": "?clone@hkpPhysicsSystemWithContacts@@UBAPAVhkpPhysicsSystem@@XZ",
+      "rva": "0x83f31fa8",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?addContact@hkpPhysicsSystemWithContacts@@QAAXPAUhkpSerializedAgentNnEntry@@@Z",
+      "symbol": "?addContact@hkpPhysicsSystemWithContacts@@QAAXPAUhkpSerializedAgentNnEntry@@@Z",
+      "rva": "0x83f32068",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?removeContact@hkpPhysicsSystemWithContacts@@QAAXH@Z",
+      "symbol": "?removeContact@hkpPhysicsSystemWithContacts@@QAAXH@Z",
+      "rva": "0x83f320b0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAUhkpSerializedAgentNnEntry@@UhkContainerHeapAllocator@@@@QAAXABQAUhkpSerializedAgentNnEntry@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAUhkpSerializedAgentNnEntry@@UhkContainerHeapAllocator@@@@QAAXABQAUhkpSerializedAgentNnEntry@@@Z",
+      "rva": "0x83f32100",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAAAAPAUhkpSerializedAgentNnEntry@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAAAAPAUhkpSerializedAgentNnEntry@@H@Z",
+      "rva": "0x83f32160",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QBAHXZ",
+      "rva": "0x83f32208",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAAXH@Z",
+      "rva": "0x83f32218",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAAXAAVhkMemoryAllocator@@ABQAUhkpSerializedAgentNnEntry@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAAXAAVhkMemoryAllocator@@ABQAUhkpSerializedAgentNnEntry@@@Z",
+      "rva": "0x83f32338",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAUhkpSerializedAgentNnEntry@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAUhkpSerializedAgentNnEntry@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f324a8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAA@XZ",
+      "rva": "0x83f324d8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "??4?$hkArray@PAUhkpSerializedAgentNnEntry@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@PAUhkpSerializedAgentNnEntry@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x83f32648",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAUhkpSerializedAgentNnEntry@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAUhkpSerializedAgentNnEntry@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f326d0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QBAHXZ",
+      "rva": "0x83f32720",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f32738",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f327c0",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "??$destruct@PAUhkpSerializedAgentNnEntry@@@hkArrayUtil@@SAXPAPAUhkpSerializedAgentNnEntry@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAUhkpSerializedAgentNnEntry@@@hkArrayUtil@@SAXPAPAUhkpSerializedAgentNnEntry@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f328c8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAUhkpSerializedAgentNnEntry@@@hkArrayUtil@@SAXPAPAUhkpSerializedAgentNnEntry@@HABQAU1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAUhkpSerializedAgentNnEntry@@@hkArrayUtil@@SAXPAPAUhkpSerializedAgentNnEntry@@HABQAU1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f328d8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@QAAXXZ",
+      "rva": "0x83f32930",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@SAXPAPAUhkpSerializedAgentNnEntry@@PBQAU2@H@Z",
+      "symbol": "?copy@?$hkArrayBase@PAUhkpSerializedAgentNnEntry@@@@SAXPAPAUhkpSerializedAgentNnEntry@@PBQAU2@H@Z",
+      "rva": "0x83f32988",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkputilities/hkpPhysicsSystemWithContacts.cpp"
+    }
+  ]
+}

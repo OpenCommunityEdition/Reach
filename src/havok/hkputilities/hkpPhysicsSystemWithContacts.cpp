@@ -1,6 +1,12 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkputilities/hkpPhysicsSystemWithContactsClass.h"
+#include "havok/hkputilities/hkpSerializedAgentNnEntry.h"
 #include "havok\hkputilities\hkpPhysicsSystemWithContacts.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Dynamics\\SaveContactPoints\\hkpPhysicsSystemWithContacts.cpp"
 
 /* ---------- constants */
 
@@ -11,6 +17,44 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkpPhysicsSystemWithContacts::~hkpPhysicsSystemWithContacts()
+{
+    int count = m_contacts.getSize();
+    for (int i = 0; i < count; ++i)
+    {
+        m_contacts[i]->removeReference();
+    }
+}
+
+void hkpPhysicsSystemWithContacts::copy(hkpPhysicsSystemWithContacts const & other)
+{
+    hkpPhysicsSystem::copy(other);
+    m_contacts = other.m_contacts;
+}
+
+hkpPhysicsSystem * hkpPhysicsSystemWithContacts::clone() const
+{
+#line 36
+    HK_ASSERT2(0xad7654dd, false, "Cloning of hkpPhysicsSystemWithContacts is not supported.");
+    return HK_NULL;
+}
+
+void hkpPhysicsSystemWithContacts::addContact(hkpSerializedAgentNnEntry * contact)
+{
+    if (contact)
+    {
+        contact->addReference();
+        m_contacts.pushBack(contact);
+    }
+}
+
+void hkpPhysicsSystemWithContacts::removeContact(int index)
+{
+    m_contacts[index]->removeReference();
+    m_contacts.removeAt(index);
+}
+
 
 /* ---------- private code */
 

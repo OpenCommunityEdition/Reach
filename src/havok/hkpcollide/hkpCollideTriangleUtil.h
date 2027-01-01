@@ -8,6 +8,39 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkVector4.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+
+struct hkpFeatureOutput;
+
+class hkpCollideTriangleUtil
+{
+public:
+    enum ClosestPointTriangleStatus
+    {
+        HIT_TRIANGLE_FACE,
+        HIT_TRIANGLE_EDGE
+    };
+
+    struct ClosestPointTriangleCache
+    {
+        float m_qqInvDet;
+        float m_rrInvDet;
+        float m_qrInvDet;
+        float m_invNormalLength;
+    };
+
+    struct ClosestPointTriangleResult
+    {
+        hkVector4 m_hitDirection;
+        hkPadSpu<float> m_distance;
+    };
+
+    static void setupClosestPointTriangleCache(hkVector4 const * vertices, ClosestPointTriangleCache & cache);
+    static ClosestPointTriangleStatus closestPointTriangle(hkVector4 const & point, hkVector4 const * vertices,
+        ClosestPointTriangleCache const & cache, ClosestPointTriangleResult & result, hkpFeatureOutput * feature);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

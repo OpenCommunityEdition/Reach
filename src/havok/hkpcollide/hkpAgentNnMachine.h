@@ -26,6 +26,7 @@ struct hkpAgentEntry
 };
 
 #include "havok/hkbase/hkArrayUtil.h"
+#include "havok/hkbase/hkArrayInline.h"
 #include "havok/hkbase/hkReferencedObject.h"
 
 class hkpLinkedCollidable;
@@ -40,7 +41,6 @@ public:
 
     enum ToiAccept { TOI_ACCEPT, TOI_REJECT };
     enum Type { TYPE_SIMPLE_CONSTRAINT_CONTACT_MGR, TYPE_REPORT_CONTACT_MGR, TYPE_NULL_CONTACT_MGR };
-    virtual Type getType() const = 0;
     virtual unsigned short addContactPointImpl(class hkpCdBody const &, hkpCdBody const &, hkpProcessCollisionInput const &,
                                                struct hkpProcessCollisionOutput &, class hkpGskCache const *, class hkContactPoint &) = 0;
     virtual hkResult reserveContactPointsImpl(int count) = 0;
@@ -53,6 +53,7 @@ public:
     virtual void cleanup();
     unsigned short addContactPoint(hkpCdBody const & a, hkpCdBody const & b, hkpProcessCollisionInput const & input,
                                    struct hkpProcessCollisionOutput & output, class hkpGskCache const * cache, class hkContactPoint & point);
+    void processContact(hkpCollidable const &, hkpCollidable const &, hkpProcessCollisionInput const &, hkpProcessCollisionData &);
     void removeContactPoint(unsigned short id, class hkpConstraintOwner & owner);
 };
 
@@ -63,6 +64,14 @@ struct __declspec(align(16)) hkpAgentNnEntry : hkpAgentEntry
     signed char m_collisionQualityIndex;
     unsigned char m_nnTrackType;
     hkpLinkedCollidable * m_collidable[2];
+    float m_timeOfSeparatingNormal;
+    hkpCollidable * getCollidableA();
+    hkpCollidable * getCollidableB();
+};
+
+struct hkpAgentNnTimEntry : hkpAgentNnEntry
+{
+    hkVector4 m_separatingNormal;
 };
 
 struct hkpAgentNnSector
@@ -77,8 +86,8 @@ struct hkpAgentNnTrack
 {
     int getSectorSize(int index) const;
 
-    int m_bytesUsedInLastSector;
-    hkArray<hkpAgentNnSector *> m_sectors;
+    unsigned int m_bytesUsedInLastSector;
+    hkInplaceArray<hkpAgentNnSector *, 1> m_sectors;
 };
 
 struct hkpAgent3Input
@@ -100,6 +109,17 @@ struct hkpAgent3ProcessInput : hkpAgent3Input
 
     hkPadSpu<float> m_distAtT1;
     hkVector4 m_linearTimInfo;
+};
+
+#include "havok/hkpcollide/hkpCdBodyClass.h"
+
+struct hkAgentNnMachineBodyTemp
+{
+    hkAgentNnMachineBodyTemp();
+    hkpCdBody m_bodyA;
+    hkpCdBody m_bodyB;
+    hkTransform m_transformA;
+    hkTransform m_transformB;
 };
 
 /* ---------- prototypes */

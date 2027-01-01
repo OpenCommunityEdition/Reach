@@ -491,6 +491,7 @@ public:
     }
 
     explicit hkArray(class hkFinishLoadedObjectFlag flag);
+    T * expandAt(int index, int count);
     void setSize(int size);
     void setSize(int size, T const & fillValue);
     inline T & expandOne()

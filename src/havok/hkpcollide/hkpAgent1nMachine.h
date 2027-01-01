@@ -10,9 +10,17 @@
 
 #include "havok/hkpcollide/hkpAgentNnMachine.h"
 
+class hkShapeKeyPair
+{
+public:
+    unsigned int m_keyA;
+    unsigned int m_keyB;
+};
+
 struct __declspec(align(16)) hkpAgent1nMachineEntry : hkpAgentEntry
 {
-    unsigned int m_shapeKey;
+    hkShapeKeyPair m_shapeKeyPair;
+    float m_timeOfSeparatingNormal;
 };
 
 #include "havok/hkpcollide/hkpCollisionDispatcher.h"

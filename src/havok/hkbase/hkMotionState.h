@@ -32,8 +32,8 @@ public:
     float m_objectRadius;
     float m_linearDamping;
     float m_angularDamping;
-    unsigned char m_maxLinearVelocity;
-    unsigned char m_maxAngularVelocity;
+    hkUFloat8 m_maxLinearVelocity;
+    hkUFloat8 m_maxAngularVelocity;
     unsigned char m_deactivationClass;
     hkSweptTransform const & getSweptTransform() const;
     hkSweptTransform & getSweptTransform();

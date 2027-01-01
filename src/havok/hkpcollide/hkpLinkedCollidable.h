@@ -50,11 +50,13 @@ public:
     {
     }
 
+    hkArray<CollisionEntry> & getCollisionEntriesNonDeterministic();
+    hkArray<CollisionEntry> const & getCollisionEntriesNonDeterministic() const;
     hkArray<CollisionEntry> m_collisionEntries;
 };
 
 template<>
-struct hkIsPodType<hkpLinkedCollidable::CollisionEntry> : public hkTraitBool<true>
+struct hkIsPodType<hkpLinkedCollidable::CollisionEntry> : public hkTraitBool<false>
 {
 };
 

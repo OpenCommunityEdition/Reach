@@ -10,6 +10,11 @@ struct hkpAgent1nSector
 {
     static hkClass const & staticClass();
 
+    enum { NET_SECTOR_SIZE = 496 };
+    static void * operator new(unsigned int size);
+    hkpAgent1nSector();
+    void * getEndOfCapacity();
+    int getCapacity();
     void * getBegin();
     void * getEnd();
 

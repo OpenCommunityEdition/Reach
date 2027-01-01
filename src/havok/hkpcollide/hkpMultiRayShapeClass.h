@@ -40,6 +40,7 @@ public:
     virtual hkBool castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const;
     virtual void castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
 
+    hkArray<Ray> const & getRays() const;
     hkArray<Ray> m_rays;
     float m_rayPenetrationDistance;
 };

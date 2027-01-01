@@ -18,6 +18,7 @@
 class hkpTransformShape : public hkpShape
 {
 public:
+    hkQuaternion const & getRotation() const;
     hkTransform const & getTransform() const;
     hkpShape const * getChildShape() const;
     static hkClass const & staticClass();

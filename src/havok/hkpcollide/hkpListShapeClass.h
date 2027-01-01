@@ -44,6 +44,7 @@ public:
     virtual unsigned int getCollisionFilterInfo(hkpShapeKey key) const;
     virtual hkpShape const * getChildShape(hkpShapeKey key, hkpShapeBuffer & buffer) const;
 
+    hkpShape const * getChildShapeInl(int index) const;
     int isChildEnabled(unsigned int key) const;
 
     hkArray<ChildInfo> m_childInfo;

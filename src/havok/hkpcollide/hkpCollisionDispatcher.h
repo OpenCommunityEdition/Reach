@@ -38,6 +38,8 @@ namespace hkAgent3
         IS_NOT_SYMMETRIC_AND_FLIPPED
     };
 
+    enum { MAX_SIZE = 128 };
+
     enum StreamCommand
     {
         STREAM_NULL = 0,
@@ -50,6 +52,30 @@ namespace hkAgent3
         STREAM_TRANSFORM_FLAG = 8
     };
 }
+
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkVector4.h"
+
+struct hkpCollisionQualityInfo
+{
+    float m_keepContact;
+    float m_create4dContact;
+    float m_createContact;
+    float m_manifoldTimDistance;
+    hkPadSpu<int> m_useContinuousPhysics;
+    hkBool m_useSimpleToiHandling;
+    float m_minSeparation;
+    float m_minExtraSeparation;
+    float m_minSafeDeltaTime;
+    float m_minAbsoluteSafeDeltaTime;
+    float m_toiSeparation;
+    float m_toiExtraSeparation;
+    float m_toiAccuracy;
+    float m_maxConstraintViolation;
+    float m_minToiDeltaTime;
+    unsigned short m_constraintPriority;
+    hkBool m_enableToiWeld;
+};
 
 class hkpCollisionDispatcher : public hkReferencedObject
 {
@@ -106,6 +132,20 @@ public:
         __declspec(align(16)) hkAgent3::Symmetric m_symmetric;
     };
 
+    hkBool getIsFlipped(hkpShapeType typeA, hkpShapeType typeB) const;
+    typedef void (*UpdateFilterFunc)(hkpAgentEntry *, void *, hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpContactMgr *, hkpConstraintOwner &);
+    typedef void (*InvalidateTimFunc)(hkpAgentEntry *, void *, hkpCollisionInput const &);
+    typedef void (*WarpTimeFunc)(hkpAgentEntry *, void *, float, float, hkpCollisionInput const &);
+    UpdateFilterFunc getAgent3UpdateFilterFunc(int type) const;
+    InvalidateTimFunc getAgent3InvalidateTimFunc(int type);
+    WarpTimeFunc getAgent3WarpTimeFunc(int type);
+    int getAgent3Type(hkpShapeType typeA, hkpShapeType typeB, int predictive) const;
+    hkAgent3::Symmetric getAgent3Symmetric(int type);
+    void * (*getAgent3CreateFunc(int type))(hkpAgent3Input const &, hkpAgentEntry *, void *);
+    void (*getAgent3DestroyFunc(int type))(hkpAgentEntry *, void *, hkpContactMgr *, hkpConstraintOwner &, hkpCollisionDispatcher *);
+    void * (*getAgent3ProcessFunc(int type))(hkpAgent3ProcessInput const &, hkpAgentEntry *, void *, hkVector4 *, hkpProcessCollisionOutput &);
+    void (*getAgent3SepNormalFunc(int type))(hkpAgent3Input const &, hkpAgentEntry *, void *, hkVector4 &);
+    void * (*getAgent3CleanupFunc(int type))(hkpAgentEntry *, void *, hkpContactMgr *, hkpConstraintOwner &);
     Agent3CalcStatisticsFunc getAgent3CalcStatisticsFunc(int type) const
     {
         return m_agent3Funcs[type].m_calcStatisticsFunc;
@@ -133,25 +173,8 @@ private:
     __declspec(align(16)) unsigned char m_agent3Types[32][32];
     unsigned char m_agent3TypesPredictive[32][32];
     Agent3FuncsIntern m_agent3Funcs[16];
-};
-
-#include "havok/hkbase/hkMemoryRouter.h"
-#include "havok/hkbase/hkVector4.h"
-
-struct hkpCollisionQualityInfo
-{
-    float m_keepContact;
-    float m_create4dContact;
-    float m_createContact;
-    float m_manifoldTimDistance;
-    hkPadSpu<int> m_useContinuousPhysics;
-    float m_useSimpleToiHandling;
-    float m_minSeparation;
-    float m_minExtraSeparation;
-    float m_minSafeDeltaTime;
-    float m_minAbsoluteSafeDeltaTime;
-    float m_toiSeparation;
-    float m_toiExtraSeparation;
+    signed char m_collisionQualityTable[10][10];
+    __declspec(align(16)) hkpCollisionQualityInfo m_collisionQualityInfo[8];
 };
 
 #include "havok/hkpcollide/hkpConvexListFilterClass.h"

@@ -153,6 +153,18 @@ public:
         return hkArray<T, Allocator>::operator=(other);
     }
 
+    void optimizeCapacity(int freeSlots, int exact)
+    {
+        if (!(this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG))
+        {
+            int capacity = exact ? this->m_size + freeSlots : hkNextPowerOf2(this->m_size + freeSlots);
+            if (capacity < N)
+                hkArrayUtil::_reduce(Allocator().get(this), this, sizeof(T), reinterpret_cast<char *>(m_storage), N);
+            else if (capacity < this->getCapacity())
+                hkArrayUtil::_reduce(Allocator().get(this), this, sizeof(T), HK_NULL, capacity);
+        }
+    }
+
     explicit hkInplaceArray(int size = 0)
         : hkArray<T, Allocator>(m_storage, size, N)
     {

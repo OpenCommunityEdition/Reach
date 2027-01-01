@@ -13,6 +13,7 @@
 struct hkStridedVertices
 {
     hkStridedVertices();
+    hkStridedVertices(hkArray<hkVector4> const & vertices);
     float const * m_vertices;
     int m_numVertices;
     int m_striding;

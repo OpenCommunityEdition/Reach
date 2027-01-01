@@ -23,6 +23,7 @@ class hkpTriangleShape : public hkpConvexShape
 public:
 #ifdef HK_LIBRARY_BUILD
     hkpTriangleShape(float radius, unsigned short weldingInfo, hkpWeldingUtility::WeldingType type);
+    hkVector4 const & getExtrusion() const;
     hkVector4 & getVertex(int i);
     void setVertex(int i, hkVector4 const & value);
     void setWeldingInfo(unsigned short weldingInfo);

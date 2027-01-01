@@ -3,6 +3,11 @@
 #include "havok/hkbase/hkMemoryRouter.h"
 
 template<typename T>
+inline hkPadSpu<T>::hkPadSpu(T value) : m_value(value)
+{
+}
+
+template<typename T>
 inline hkPadSpu<T>::operator T() const
 {
     return val();

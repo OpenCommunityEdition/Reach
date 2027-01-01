@@ -16,6 +16,12 @@
 class hkMonitorStream
 {
 public:
+    struct AddValueCommand
+    {
+        char const * m_commandAndMonitor;
+        float m_value;
+    };
+
     struct TimerCommand
     {
         char const * m_commandAndMonitor;

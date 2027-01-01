@@ -133,6 +133,7 @@ public:
 
     hkBool isFixed() const;
     void activate();
+    class hkpSimulationIsland * getSimulationIsland() const;
     int getNumConstraints() const;
     int getNumActions() const;
     void sortConstraintsSlavesDeterministically();

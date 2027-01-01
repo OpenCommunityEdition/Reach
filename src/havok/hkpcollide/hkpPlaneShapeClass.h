@@ -32,6 +32,7 @@ public:
     virtual void collideSpheres(CollideSpheresInput const & input, hkVector4 * output) const;
     virtual void castSphere(hkpSphereCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
 
+    hkVector4 const & getPlane() const;
     hkVector4 m_plane;
     hkVector4 m_aabbCenter;
     hkVector4 m_aabbHalfExtents;

@@ -77,6 +77,7 @@ public:
 
 struct hkpProcessCollisionData
 {
+    hkBool isEmpty() const;
     struct ToiInfo
     {
         void flip();
@@ -98,6 +99,8 @@ struct hkpProcessCollisionData
 
 struct hkpProcessCollisionOutput : public hkpProcessCollisionData
 {
+    explicit hkpProcessCollisionOutput(hkpConstraintOwner * owner);
+    void reset();
     struct PotentialInfo;
     hkPadSpu<PotentialInfo *> m_potentialContacts;
     hkpProcessCdPoint * reserveContactPoints(int count);
@@ -116,8 +119,9 @@ struct hkpProcessCollisionOutput::PotentialInfo
 
     ContactRef * m_firstFreePotentialContact;
     hkpProcessCdPoint ** m_firstFreeRepresentativeContact;
-    ContactRef m_potentialContacts[256];
     hkpProcessCdPoint * m_representativeContacts[256];
+    ContactRef m_potentialContacts[256];
+    void reset();
 };
 
 template<class Agent>

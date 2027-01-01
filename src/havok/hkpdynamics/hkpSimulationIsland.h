@@ -46,6 +46,7 @@ class hkpSimulationIsland
 public:
     hkArray<hkpEntity *> const & getEntities() const;
 
+    hkMultiThreadCheck & getMultiThreadCheck() const;
     hkpWorld * getWorld();
 
     hkpWorld * m_world;

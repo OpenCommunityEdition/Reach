@@ -1,0 +1,99 @@
+{
+  "cluster": "hkpProjectileGunClass",
+  "description": "havok/hkputilities/hkpProjectileGunClass.cpp (12 functions, 1628 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAttributes.h",
+    "src/havok/hkputilities/hkpFirstPersonGun.h",
+    "src/havok/hkputilities/hkpProjectileGun.h",
+    "src/havok/hkputilities/hkpProjectileGunClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpProjectileGun@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpProjectileGun@@SAABVhkClass@@XZ",
+      "rva": "0x83f15388",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpProjectileGun@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpProjectileGun@@YAXPAXH@Z",
+      "rva": "0x83f15398",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpProjectileGun@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpProjectileGun@@YAXPAX@Z",
+      "rva": "0x83f15408",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpProjectileGun@@YAPBXXZ",
+      "symbol": "?getVtablehkpProjectileGun@@YAPBXXZ",
+      "rva": "0x83f15448",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+    },
+    {
+      "name": "??0hkRangeInt32Attribute@@QAA@HHHH@Z",
+      "symbol": "??0hkRangeInt32Attribute@@QAA@HHHH@Z",
+      "rva": "0x83f154a8",
+      "size_bytes": 636,
+      "tu_file": "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+    },
+    {
+      "name": "??2hkpProjectileGun@@SAPAXIPAX@Z",
+      "symbol": "??2hkpProjectileGun@@SAPAXIPAX@Z",
+      "rva": "0x83f15728",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpProjectileGun_maxProjectiles_hkUi@@YAXXZ",
+      "symbol": "??__EhkpProjectileGun_maxProjectiles_hkUi@@YAXXZ",
+      "rva": "0x85014c68",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpProjectileGun_maxProjectiles_hkRangeInt32@@YAXXZ",
+      "symbol": "??__EhkpProjectileGun_maxProjectiles_hkRangeInt32@@YAXXZ",
+      "rva": "0x85014d20",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpProjectileGun_reloadTime_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpProjectileGun_reloadTime_hkRangeReal@@YAXXZ",
+      "rva": "0x85014d58",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpProjectileGun_reloadTime_hkUi@@YAXXZ",
+      "symbol": "??__EhkpProjectileGun_reloadTime_hkUi@@YAXXZ",
+      "rva": "0x85014da0",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpProjectileGunClass@@YAXXZ",
+      "symbol": "??__EhkpProjectileGunClass@@YAXXZ",
+      "rva": "0x85014e58",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpProjectileGunTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpProjectileGunTypeInfo@@YAXXZ",
+      "rva": "0x85014ee0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpProjectileGunClass.cpp"
+    }
+  ]
+}

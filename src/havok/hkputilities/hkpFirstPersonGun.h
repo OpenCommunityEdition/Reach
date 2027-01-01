@@ -8,6 +8,22 @@
 
 /* ---------- definitions */
 
+#include "omaha/physics/havok_base.h"
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+
+class hkpFirstPersonGunBulletListener;
+
+class hkpFirstPersonGun : public hkReferencedObject
+{
+public:
+    virtual ~hkpFirstPersonGun();
+
+    unsigned char m_type;
+    char const * m_name;
+    unsigned char m_keyboardKey;
+    hkArray<hkpFirstPersonGunBulletListener *> m_listeners;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

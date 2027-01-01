@@ -108,6 +108,8 @@ extern bool cookie_purchase_item_test_new_items(
     bool,
     c_big_flags<256> * out_new_flags);
 
+extern long cookie_purchase_item_get_voice_selection(s_cookie_purchase_definition const * definition);
+
 /* ---------- globals */
 
 /* ---------- public code */

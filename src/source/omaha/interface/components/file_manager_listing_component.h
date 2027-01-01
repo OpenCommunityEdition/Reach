@@ -68,6 +68,12 @@ public:
         _transfer_state_busy,
         k_transfer_state_count,
     };
+    struct s_file_share_transfer_status
+    {
+        s_online_file_transfer_types::e_type transfer_type;
+        s_online_file_transfer_types::e_status transfer_status;
+        float transfer_progress;
+    };
 
     typedef c_enum<e_enumeration_state, unsigned char, 0, k_enumeration_state_count> t_enumeration_state_enum;
     typedef c_enum<e_transfer_state, unsigned char, 0, k_transfer_state_count> t_transfer_state_enum;
@@ -105,6 +111,11 @@ public:
     c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count> get_category(void) const
     {
         return c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count>(static_cast<e_content_item_category>(m_page_index)); // +0x238 is m_category in retail
+    }
+
+    void set_category(c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count> category)
+    {
+        m_page_index = category;
     }
 
     long get_page_index(void) const

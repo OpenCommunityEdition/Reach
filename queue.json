@@ -2357,13 +2357,6 @@
       "reason": "compute_lod_and_alpha (1864 B), +0x418 (0x83071020). After fcmpu at +0x414 the PE loads double zero into f4 at +0x418/+0x41C before mfcr r8 at +0x420, then selects fsel f2,f3,f4,f8 at +0x43C. Locked XDK 9328 /Od __fsel(-fade, 0.0, model_alpha) gives mfcr r9 at +0x418, loads zero at +0x434/+0x438 and selects fsel f2,f4,f3,f8. Both direct and inverted double ternaries also load zero after mfcr. Frozen oracle reports REFHI/REFLO mismatches at +0x428/+0x42C and +0x434/+0x438 for the intrinsic. Other local slot and comparison differences remain in this partial probe."
     },
     {
-      "tu_file": "src/source/omaha/interface/components/recommendation_listing_component.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "??0c_recommendation_listing_component@@QAA@XZ",
-      "rva": "0x84B5A640",
-      "reason": "XDK 9328 /Od /Z7 produces a 252 B constructor, matching the retail size. Its sole oracle issue is REFHI/REFLO at +0x30 for ??_7c_recommendation_listing_component@@6B@ (0x824ED278). Slot 0 points to 0x84B5A7B8, anchored only as merged_84B5A7B8 (72 B). COFF slot 0 targets ??_Ec_recommendation_listing_component@@UAAPAXI@Z (weak external #33, fallback ??_G #32). Neither name has a retail anchor. The frozen oracle rejects that .rdata relocation and cannot extract the actual 72 B ??_G definition (#56) because .pdata references #32. The ordinary destructor at 0x84B5A800 matches all 60 B."
-    },
-    {
       "tu_file": "src/source/omaha/interface/components/start_menu_options_component.cpp",
       "category": "split_boundary",
       "blocked_function": "?update_items@c_start_menu_options_component@@AAAXXZ",
@@ -3342,13 +3335,6 @@
       "blocked_function": "merged_84AA30A8",
       "rva": "0x84AA30A8",
       "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84AA30A8 as ??_Gc_file_share_summary_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84AA30A8 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name. The full XDK 9328 /Od /Z7 probe had no COFF definition for merged_84AA30A8."
-    },
-    {
-      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp",
-      "category": "frozen_oracle_limitation",
-      "blocked_function": "merged_84B3CC90",
-      "rva": "0x84B3CC90",
-      "reason": "The retail MAP identifies the 72-byte deleting destructor at 0x84B3CC90 as ??_Gc_player_model_piece_list_data_component@@UAAPAXI@Z and its ??_E alias. Frozen symbols contain only merged_84B3CC90 there. Neither C++ destructor name is anchored, so the frozen oracle cannot verify this owned function by its COFF name."
     },
     {
       "tu_file": "src/source/interfacelib/file_manager_list_data_component.cpp",

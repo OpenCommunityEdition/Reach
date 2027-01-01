@@ -1,394 +1,780 @@
+#define __FILE_TAG_DEBUG_UNTRACKED_JUL_11_2011__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\engine\\source\\omaha\\interface\\components\\recommendation_listing_component.cpp"
+
 /* ---------- headers */
 
 #include "omaha\interface\components\recommendation_listing_component.h"
 
+#include "core\corelib\cseries\cseries_asserts.h"
+#include "core\corelib\cseries\cseries_events.h"
+#include "core\corelib\cseries\cseries_macros.h"
+#include "interfacelib\cui_global_enum_tables.h"
+#include "interfacelib\file_browser_new_item_data.h"
+#include "omaha\interface\c_controller.h"
+#include "omaha\interface\components\file_browser_details_cache.h"
+#include "omaha\interface\components\file_browser_pipe_component.h"
+#include "omaha\interface\components\file_browser_recommendation_data.h"
+#include "omaha\interface\components\screen_pipe_component.h"
+#include "omaha\interface\cui\cui_component_description.h"
+#include "omaha\interface\cui\properties\cui_bool_property.h"
+#include "omaha\interface\cui\properties\cui_component_ptr_property.h"
+#include "omaha\interface\cui\properties\cui_long_property.h"
+#include "omaha\interface\user_interface_error_manager.h"
+#include "omaha\math\integer_math.h"
+#include "omaha\networking\session\network_session_parameter_types.h"
+#include "omaha\shell\shell_xenon.h"
+
+#include <string.h>
+
 /* ---------- constants */
+
+enum
+{
+    k_recommendation_listing_component_type_name = 0x00100111,
+    k_recommendation_listing_component_category = 9,
+    k_error_recommendation_lsp_failure = 0x0004004D,
+
+    k_recommendation_listing_property_controller = 0x000E01F0,
+    k_recommendation_listing_property_category = 0x000E0212,
+    k_recommendation_listing_property_pipe_component = 0x000E0568,
+    k_recommendation_listing_property_always_refresh = 0x000E001D,
+};
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+extern bool online_xuid_is_guest_account(unsigned __int64 xuid);
+
 /* ---------- globals */
+
+static s_cui_object_property_table_entry g_recommendation_listing_component_properties[] =
+{
+    {
+        { k_recommendation_listing_property_controller, _cui_property_type_long, 1, &g_controller_index_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_recommendation_listing_component,
+            c_enum<e_controller_index, short, k_no_controller, k_any_controller>,
+            &c_recommendation_listing_component::get_driving_controller_index>,
+        cui_set_scalar_property_by_value<
+            c_recommendation_listing_component,
+            c_enum<e_controller_index, short, k_no_controller, k_any_controller>,
+            &c_recommendation_listing_component::set_driving_controller_index>,
+    },
+    {
+        { k_recommendation_listing_property_category, _cui_property_type_long, 1, &g_content_item_category_enum_table },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_file_manager_listing_component,
+            c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count>,
+            &c_file_manager_listing_component::get_category>,
+        cui_set_scalar_property_by_value<
+            c_file_manager_listing_component,
+            c_enum<e_content_item_category, char, k_content_item_category_none, k_content_item_category_count>,
+            &c_file_manager_listing_component::set_category>,
+    },
+    {
+        { k_recommendation_listing_property_pipe_component, _cui_property_type_component_ptr, 3, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_recommendation_listing_component,
+            c_screen_pipe_component *,
+            &c_recommendation_listing_component::get_pipe_component>,
+        cui_set_scalar_property_by_value<
+            c_recommendation_listing_component,
+            c_screen_pipe_component *,
+            &c_recommendation_listing_component::set_pipe_component>,
+    },
+    {
+        { k_recommendation_listing_property_always_refresh, _cui_property_type_bool, 1, NULL },
+        NULL,
+        cui_get_scalar_property_by_return_value<
+            c_recommendation_listing_component,
+            bool,
+            &c_recommendation_listing_component::get_always_refresh>,
+        cui_set_scalar_property_by_value<
+            c_recommendation_listing_component,
+            bool,
+            &c_recommendation_listing_component::set_always_refresh>,
+    },
+};
+
+template<>
+s_cui_component_description const c_cui_class_component_description<c_recommendation_listing_component>::g_instance =
+{
+    const_cast<s_cui_component_description *>(c_cui_class_component_description<c_file_manager_listing_component>::get()),
+    k_recommendation_listing_component_type_name,
+    k_recommendation_listing_component_category,
+    cui_component_create<c_recommendation_listing_component>,
+    cui_component_clone<c_recommendation_listing_component>,
+    cui_component_destroy,
+};
+
+template<>
+c_cui_object_property_table c_cui_class_property_table<c_recommendation_listing_component>::g_instance(
+    g_recommendation_listing_component_properties,
+    NUMBEROF(g_recommendation_listing_component_properties));
 
 /* ---------- public code */
 
+c_recommendation_listing_component::c_recommendation_listing_component(void) :
+    c_file_manager_listing_component(
+        c_cui_class_component_description<c_recommendation_listing_component>::get(),
+        c_cui_class_property_table<c_recommendation_listing_component>::get_instance()),
+    m_enumeration_state(_enumeration_state_none),
+    m_driving_controller_index(_controller_0),
+    m_user_xuid(0),
+    m_always_refresh(false),
+    m_refresh_requested(false),
+    m_recommendation_summary_listing_valid(false),
+    m_recommendation_summary_listing_complete(false),
+    m_recommendation_listing_valid(false),
+    m_recommendation_listing_complete(false),
+    m_pipe_component(NULL),
+    m_transfer_enumerator()
+{
+}
+
+c_recommendation_listing_component::c_recommendation_listing_component(
+    c_recommendation_listing_component const & other) :
+    c_file_manager_listing_component(other),
+    m_enumeration_state(other.m_enumeration_state),
+    m_driving_controller_index(other.m_driving_controller_index),
+    m_user_xuid(other.m_user_xuid),
+    m_always_refresh(other.m_always_refresh),
+    m_refresh_requested(other.m_refresh_requested),
+    m_recommendation_summary_listing_valid(other.m_recommendation_summary_listing_valid),
+    m_recommendation_summary_listing_complete(other.m_recommendation_summary_listing_complete),
+    m_recommendation_listing_valid(other.m_recommendation_listing_valid),
+    m_recommendation_listing_complete(other.m_recommendation_listing_complete),
+    m_pipe_component(other.m_pipe_component),
+    m_transfer_enumerator()
+{
+    memcpy(&m_recommendation_summary_listing, &other.m_recommendation_summary_listing, sizeof(m_recommendation_summary_listing));
+    memcpy(&m_transfer_statuses, &other.m_transfer_statuses, sizeof(m_transfer_statuses));
+    memcpy(&m_recommendation_listing, &other.m_recommendation_listing, sizeof(m_recommendation_listing));
+}
+
+unsigned __int64 c_recommendation_listing_component::get_owner_id(void) const
+{
+    return m_user_xuid;
+}
+
+unsigned __int64 c_recommendation_listing_component::get_share_id(void) const
+{
+    return get_owner_id();
+}
+
+bool c_recommendation_listing_component::file_share_is_owned_by_current_user(void) const
+{
+    return false;
+}
+
+long c_recommendation_listing_component::get_page_item_count(void) const
+{
+    return k_page_item_count;
+}
+
+long c_recommendation_listing_component::get_page_count(void) const
+{
+    return 1;
+}
+
+c_enum<c_file_manager_listing_component::e_enumeration_state, unsigned char, 0, c_file_manager_listing_component::k_enumeration_state_count>
+c_recommendation_listing_component::get_enumeration_state(void) const
+{
+    return c_enum<e_enumeration_state, unsigned char, 0, k_enumeration_state_count>(m_enumeration_state);
+}
+
+long c_recommendation_listing_component::get_item_count(void) const
+{
+    long result = 0;
+    if (s_online_file_recommendations_listing const * recommendation_listing = get_recommendation_listing())
+    {
+        if (recommendation_listing->entry_count < c_online_file_recommendations_fetch::k_max_entry_count)
+        {
+            result = int_min<long>(c_online_file_recommendations_fetch::k_max_entry_count, recommendation_listing->first_entry_index + recommendation_listing->entry_count);
+        }
+    }
+    if (m_enumeration_state == _enumeration_state_failed)
+    {
+        result = 0;
+    }
+    return result;
+}
+
+bool c_recommendation_listing_component::get_item_is_new(long item_index) const
+{
+    return false;
+}
+
+s_online_file_metadata const * c_recommendation_listing_component::get_item_metadata(long element_index) const
+{
+    s_online_file_metadata const * result = NULL;
+    if (s_online_file_recommendations_listing const * recommendation_listing = get_recommendation_listing(element_index))
+    {
+        vassert_tag_debug_untracked_jul_11_2011(
+            431,
+            ITERATOR_IN_RANGE(element_index, recommendation_listing->first_entry_index, recommendation_listing->first_entry_index + recommendation_listing->entry_count),
+            "IN_RANGE_ARRAY(element_index, recommendation_listing->entry_first_index, recommendation_listing->entry_first_index+recommendation_listing->entry_count)");
+        result = &recommendation_listing->entries[element_index - recommendation_listing->first_entry_index];
+    }
+    return result;
+}
+
+c_enum<c_file_manager_listing_component::e_transfer_state, unsigned char, 0, c_file_manager_listing_component::k_transfer_state_count>
+c_recommendation_listing_component::get_item_slot_type(long item_index) const
+{
+    return c_enum<e_transfer_state, unsigned char, 0, k_transfer_state_count>(_transfer_state_empty);
+}
+
+e_content_item_type c_recommendation_listing_component::get_item_type(long item_index) const
+{
+    s_online_file_metadata const * metadata = get_item_metadata(item_index);
+    e_content_item_type result = k_content_item_type_none;
+    if (metadata != NULL)
+    {
+        result = metadata->general.type;
+    }
+    return result;
+}
+
+e_content_item_category c_recommendation_listing_component::get_item_file_category(long item_index) const
+{
+    s_online_file_metadata const * metadata = get_item_metadata(item_index);
+    e_content_item_category result = k_content_item_category_none;
+    if (metadata != NULL)
+    {
+        result = content_item_metadata_get_category(metadata->general.type);
+    }
+    return result;
+}
+
+wchar_t const * c_recommendation_listing_component::get_item_name(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    wchar_t const * name = NULL;
+    if (item_metadata != NULL)
+    {
+        name = item_metadata->display.name;
+    }
+    return name;
+}
+
+wchar_t const * c_recommendation_listing_component::get_item_description(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    wchar_t const * item_description = NULL;
+    if (item_metadata != NULL)
+    {
+        item_description = item_metadata->display.description;
+    }
+    return item_description;
+}
+
+char const * c_recommendation_listing_component::get_item_authored_by(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    char const * author = NULL;
+    if (item_metadata != NULL)
+    {
+        author = item_metadata->creation_history.author_name;
+    }
+    return author;
+}
+
+char const * c_recommendation_listing_component::get_item_modified_by(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    char const * author = NULL;
+    if (item_metadata != NULL)
+    {
+        author = item_metadata->modification_history.author_name;
+    }
+    return author;
+}
+
+char const * c_recommendation_listing_component::get_item_recommended_by(long item_index) const
+{
+    return "Todo: Recommended by";
+}
+
+bool c_recommendation_listing_component::is_item_tag_busy(long item_index) const
+{
+    bool busy = false;
+    s_online_file_metadata const * metadata = get_item_metadata(item_index);
+    c_file_browser_pipe * file_browser_pipe = m_pipe_component != NULL
+        ? m_pipe_component->get_pipe()
+        : NULL;
+    c_file_browser_details_cache * details_cache = file_browser_pipe != NULL
+        ? file_browser_pipe->get_details_cache()
+        : NULL;
+    if (metadata != NULL && details_cache != NULL)
+    {
+        long tag_count;
+        e_file_browser_result result = details_cache->get_tag_count(
+            m_user_xuid,
+            m_user_xuid,
+            metadata->general.unique_id,
+            &tag_count);
+        switch (result)
+        {
+        case _file_browser_result_in_progress:
+        case _file_browser_result_success_cached:
+            busy = true;
+            break;
+        }
+    }
+    return busy;
+}
+
+long c_recommendation_listing_component::get_item_tag_count(long item_index) const
+{
+    long count = 0;
+    s_online_file_metadata const * metadata = get_item_metadata(item_index);
+    c_file_browser_pipe * file_browser_pipe = m_pipe_component != NULL
+        ? m_pipe_component->get_pipe()
+        : NULL;
+    c_file_browser_details_cache * details_cache = file_browser_pipe != NULL
+        ? file_browser_pipe->get_details_cache()
+        : NULL;
+    if (metadata != NULL && details_cache != NULL)
+    {
+        details_cache->get_tag_count(
+            m_user_xuid,
+            m_user_xuid,
+            metadata->general.unique_id,
+            &count);
+    }
+    return count;
+}
+
+s_online_file_tag const * c_recommendation_listing_component::get_item_tag(long item_index, long tag_index) const
+{
+    s_online_file_tag const * tag = NULL;
+    s_online_file_metadata const * metadata = get_item_metadata(item_index);
+    c_file_browser_pipe * file_browser_pipe = m_pipe_component != NULL
+        ? m_pipe_component->get_pipe()
+        : NULL;
+    c_file_browser_details_cache * details_cache = file_browser_pipe != NULL
+        ? file_browser_pipe->get_details_cache()
+        : NULL;
+    if (metadata != NULL && details_cache != NULL)
+    {
+        details_cache->get_tag(
+            m_user_xuid,
+            m_user_xuid,
+            metadata->general.unique_id,
+            tag_index,
+            &tag);
+    }
+    return tag;
+}
+
+c_enum<s_online_file_transfer_types::e_type, char, s_online_file_transfer_types::_type_none, s_online_file_transfer_types::k_type_count>
+c_recommendation_listing_component::get_item_transfer_type(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    c_enum<s_online_file_transfer_types::e_type, char, s_online_file_transfer_types::_type_none, s_online_file_transfer_types::k_type_count> transfer_status(s_online_file_transfer_types::_type_none);
+    if (item_metadata != NULL)
+    {
+        c_enum<s_online_file_transfer_types::e_type, char, s_online_file_transfer_types::_type_none, s_online_file_transfer_types::k_type_count> item_transfer_status(
+            m_transfer_statuses[item_index].transfer_type);
+        transfer_status = item_transfer_status;
+    }
+    return transfer_status;
+}
+
+c_enum<s_online_file_transfer_types::e_status, char, s_online_file_transfer_types::_status_none, s_online_file_transfer_types::k_status_count>
+c_recommendation_listing_component::get_item_transfer_status(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    c_enum<s_online_file_transfer_types::e_status, char, s_online_file_transfer_types::_status_none, s_online_file_transfer_types::k_status_count> transfer_status(s_online_file_transfer_types::_status_none);
+    if (item_metadata != NULL)
+    {
+        c_enum<s_online_file_transfer_types::e_status, char, s_online_file_transfer_types::_status_none, s_online_file_transfer_types::k_status_count> item_transfer_status(
+            m_transfer_statuses[item_index].transfer_status);
+        transfer_status = item_transfer_status;
+    }
+    return transfer_status;
+}
+
+float c_recommendation_listing_component::get_item_transfer_progress(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    float progress = 0.0f;
+    if (item_metadata != NULL)
+    {
+        progress = m_transfer_statuses[item_index].transfer_progress;
+    }
+    return progress;
+}
+
+long c_recommendation_listing_component::get_item_bungie_rating(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    long rating = 0;
+    if (item_metadata != NULL)
+    {
+        rating = item_metadata->general.m_pad_13[0];
+    }
+    return rating;
+}
+
+long c_recommendation_listing_component::get_item_downloads(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    long downloads = 0;
+    if (item_metadata != NULL)
+    {
+        downloads = *reinterpret_cast<long const *>(item_metadata->general.m_pad_13 + 5);
+    }
+    return downloads;
+}
+
+long c_recommendation_listing_component::get_item_size(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    long file_size = -1;
+    if (item_metadata != NULL)
+    {
+        file_size = item_metadata->general.file_size;
+    }
+    return file_size;
+}
+
+long c_recommendation_listing_component::get_item_date(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    long item_date = -1;
+    if (item_metadata != NULL)
+    {
+        item_date = static_cast<long>(item_metadata->modification_history.timestamp);
+    }
+    return item_date;
+}
+
+long c_recommendation_listing_component::get_item_length(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    long length = -1;
+    if (item_metadata != NULL)
+    {
+        length = item_metadata->film.length_seconds;
+    }
+    return length;
+}
+
+long c_recommendation_listing_component::get_item_map_id(long item_index) const
+{
+    s_online_file_metadata const * item_metadata = get_item_metadata(item_index);
+    long map_identifier = -1;
+    if (item_metadata != NULL)
+    {
+        map_identifier = item_metadata->general.map_id;
+    }
+    return map_identifier;
+}
+
+c_enum<e_controller_index, short, k_no_controller, k_any_controller>
+c_recommendation_listing_component::get_driving_controller_index(void) const
+{
+    return c_enum<e_controller_index, short, k_no_controller, k_any_controller>(m_driving_controller_index);
+}
+
+void c_recommendation_listing_component::set_driving_controller_index(
+    c_enum<e_controller_index, short, k_no_controller, k_any_controller> driving_controller_index)
+{
+    m_driving_controller_index = driving_controller_index;
+}
+
+c_screen_pipe_component * c_recommendation_listing_component::get_pipe_component(void) const
+{
+    return m_pipe_component;
+}
+
+void c_recommendation_listing_component::set_pipe_component(c_screen_pipe_component * pipe_component)
+{
+    m_pipe_component = cui_dynamic_cast<c_file_browser_pipe_component *>(pipe_component);
+}
+
+bool c_recommendation_listing_component::get_always_refresh(void) const
+{
+    return m_always_refresh;
+}
+
+void c_recommendation_listing_component::set_always_refresh(bool always_refresh)
+{
+    m_always_refresh = always_refresh;
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// private: static struct s_cui_component_description const c_cui_class_component_description<class c_recommendation_listing_component>::g_instance; // "?g_instance@?$c_cui_class_component_description@Vc_recommendation_listing_component@@@@0Us_cui_component_description@@B"
-// private: static class c_cui_object_property_table c_cui_class_property_table<class c_recommendation_listing_component>::g_instance; // "?g_instance@?$c_cui_class_property_table@Vc_recommendation_listing_component@@@@0Vc_cui_object_property_table@@A"
-
-// public: c_recommendation_listing_component::c_recommendation_listing_component(void);
-// public: virtual unsigned __int64 c_recommendation_listing_component::get_owner_id(void) const;
-// public: virtual unsigned __int64 c_recommendation_listing_component::get_share_id(void) const;
-// public: virtual bool c_recommendation_listing_component::file_share_is_owned_by_current_user(void) const;
-// public: virtual long c_recommendation_listing_component::get_page_item_count(void) const;
-// public: virtual long c_recommendation_listing_component::get_page_count(void) const;
-// merged_84B5A7B8;
-// public: virtual c_recommendation_listing_component::~c_recommendation_listing_component(void);
-// public: c_recommendation_listing_component::c_recommendation_listing_component(class c_recommendation_listing_component const &);
-// protected: virtual void c_recommendation_listing_component::do_update(class c_cui_update_context *);
-// protected: void c_recommendation_listing_component::initialize_internal(void);
-// protected: void c_recommendation_listing_component::update_internal(void);
-// protected: void c_recommendation_listing_component::update_user(void);
-// protected: void c_recommendation_listing_component::update_enumeration(void);
-// protected: void c_recommendation_listing_component::update_transfers(void);
-// public: virtual class c_enum<enum c_file_manager_listing_component::e_enumeration_state, unsigned char, 0, 4, struct s_default_enum_string_resolver> c_recommendation_listing_component::get_enumeration_state(void) const;
-// public: virtual long c_recommendation_listing_component::get_item_count(void) const;
-// public: virtual bool c_recommendation_listing_component::get_item_is_new(long) const;
-// public: virtual struct s_online_file_metadata const * c_recommendation_listing_component::get_item_metadata(long) const;
-// public: virtual class c_enum<enum c_file_manager_listing_component::e_transfer_state, unsigned char, 0, 3, struct s_default_enum_string_resolver> c_recommendation_listing_component::get_item_slot_type(long) const;
-// public: virtual enum e_content_item_type c_recommendation_listing_component::get_item_type(long) const;
-// public: virtual enum e_content_item_category c_recommendation_listing_component::get_item_file_category(long) const;
-// public: virtual wchar_t const * c_recommendation_listing_component::get_item_name(long) const;
-// public: virtual wchar_t const * c_recommendation_listing_component::get_item_description(long) const;
-// public: virtual char const * c_recommendation_listing_component::get_item_authored_by(long) const;
-// public: virtual char const * c_recommendation_listing_component::get_item_modified_by(long) const;
-// public: virtual char const * c_recommendation_listing_component::get_item_recommended_by(long) const;
-// public: virtual bool c_recommendation_listing_component::is_item_tag_busy(long) const;
-// public: virtual long c_recommendation_listing_component::get_item_tag_count(long) const;
-// public: virtual struct s_online_file_tag const * c_recommendation_listing_component::get_item_tag(long, long) const;
-// public: virtual class c_enum<enum s_online_file_transfer_types::e_type, char, -1, 2, struct s_default_enum_string_resolver> c_recommendation_listing_component::get_item_transfer_type(long) const;
-// public: virtual class c_enum<enum s_online_file_transfer_types::e_status, char, -1, 7, struct s_default_enum_string_resolver> c_recommendation_listing_component::get_item_transfer_status(long) const;
-// public: virtual float c_recommendation_listing_component::get_item_transfer_progress(long) const;
-// public: virtual long c_recommendation_listing_component::get_item_bungie_rating(long) const;
-// public: virtual long c_recommendation_listing_component::get_item_downloads(long) const;
-// public: virtual long c_recommendation_listing_component::get_item_size(long) const;
-// public: virtual long c_recommendation_listing_component::get_item_date(long) const;
-// public: virtual long c_recommendation_listing_component::get_item_length(long) const;
-// public: virtual long c_recommendation_listing_component::get_item_map_id(long) const;
-// protected: struct s_online_file_summary_listing_entry const * c_recommendation_listing_component::get_recommendation_summary_listing(void) const;
-// protected: struct s_online_file_recommendations_listing const * c_recommendation_listing_component::get_recommendation_listing(void) const;
-// protected: struct s_online_file_recommendations_listing const * c_recommendation_listing_component::get_recommendation_listing(long) const;
-// protected: enum e_file_browser_result c_recommendation_listing_component::fetch_recommendation_summary_listing(unsigned __int64, struct s_online_file_summary_listing_entry const **);
-// protected: enum e_file_browser_result c_recommendation_listing_component::fetch_recommendation_listing(unsigned __int64, struct s_online_file_recommendations_listing const **);
-// public: static class c_cui_object_property_table * c_cui_class_property_table<class c_recommendation_listing_component>::get_instance(void);
-// ??$cui_get_scalar_property_by_return_value@Vc_recommendation_listing_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z;
-// public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_recommendation_listing_component::get_driving_controller_index(void) const;
-// bool cui_set_scalar_property_by_value<class c_recommendation_listing_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_recommendation_listing_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *);
-// public: void c_recommendation_listing_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>);
-// bool cui_get_scalar_property_by_return_value<class c_recommendation_listing_component, class c_screen_pipe_component *, class c_screen_pipe_component *& (c_recommendation_listing_component::get_pipe_component::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: class c_screen_pipe_component * c_recommendation_listing_component::get_pipe_component(void) const;
-// bool cui_set_scalar_property_by_value<class c_recommendation_listing_component, class c_screen_pipe_component *, void & (c_recommendation_listing_component::set_pipe_component::*)(class c_screen_pipe_component *)>(void *, long, struct s_cui_property_value const *);
-// public: void c_recommendation_listing_component::set_pipe_component(class c_screen_pipe_component *);
-// bool cui_get_scalar_property_by_return_value<class c_recommendation_listing_component, bool, bool & (c_recommendation_listing_component::get_always_refresh::*)(void)>(void const *, long, struct s_cui_property_value *);
-// public: bool c_recommendation_listing_component::get_always_refresh(void) const;
-// bool cui_set_scalar_property_by_value<class c_recommendation_listing_component, bool, void & (c_recommendation_listing_component::set_always_refresh::*)(bool)>(void *, long, struct s_cui_property_value const *);
-// public: void c_recommendation_listing_component::set_always_refresh(bool);
-// public: struct c_file_manager_listing_component::s_file_share_transfer_status & s_static_array<struct c_file_manager_listing_component::s_file_share_transfer_status, 100>::operator[]<long>(long);
-// public: struct c_file_manager_listing_component::s_file_share_transfer_status const & s_static_array<struct c_file_manager_listing_component::s_file_share_transfer_status, 100>::operator[]<long>(long) const;
-// public: static bool s_static_array<struct c_file_manager_listing_component::s_file_share_transfer_status, 100>::valid<long>(long);
-// class c_cui_component * cui_component_create<class c_recommendation_listing_component>(void);
-// class c_cui_component * cui_component_clone<class c_recommendation_listing_component>(class c_cui_component const *);
-
-//public: c_recommendation_listing_component::c_recommendation_listing_component(void)
-//{
-//    mangled_ppc("??0c_recommendation_listing_component@@QAA@XZ");
-//};
-
-//public: virtual unsigned __int64 c_recommendation_listing_component::get_owner_id(void) const
-//{
-//    mangled_ppc("?get_owner_id@c_recommendation_listing_component@@UBA_KXZ");
-//};
-
-//public: virtual unsigned __int64 c_recommendation_listing_component::get_share_id(void) const
-//{
-//    mangled_ppc("?get_share_id@c_recommendation_listing_component@@UBA_KXZ");
-//};
-
-//public: virtual bool c_recommendation_listing_component::file_share_is_owned_by_current_user(void) const
-//{
-//    mangled_ppc("?file_share_is_owned_by_current_user@c_recommendation_listing_component@@UBA_NXZ");
-//};
-
-//public: virtual long c_recommendation_listing_component::get_page_item_count(void) const
-//{
-//    mangled_ppc("?get_page_item_count@c_recommendation_listing_component@@UBAJXZ");
-//};
-
-//public: virtual long c_recommendation_listing_component::get_page_count(void) const
-//{
-//    mangled_ppc("?get_page_count@c_recommendation_listing_component@@UBAJXZ");
-//};
-
-//merged_84B5A7B8
-//{
-//    mangled_ppc("merged_84B5A7B8");
-//};
-
-//public: virtual c_recommendation_listing_component::~c_recommendation_listing_component(void)
-//{
-//    mangled_ppc("??1c_recommendation_listing_component@@UAA@XZ");
-//};
-
-//public: c_recommendation_listing_component::c_recommendation_listing_component(class c_recommendation_listing_component const &)
-//{
-//    mangled_ppc("??0c_recommendation_listing_component@@QAA@ABV0@@Z");
-//};
-
-//protected: virtual void c_recommendation_listing_component::do_update(class c_cui_update_context *)
-//{
-//    mangled_ppc("?do_update@c_recommendation_listing_component@@MAAXPAVc_cui_update_context@@@Z");
-//};
-
-//protected: void c_recommendation_listing_component::initialize_internal(void)
-//{
-//    mangled_ppc("?initialize_internal@c_recommendation_listing_component@@IAAXXZ");
-//};
-
-//protected: void c_recommendation_listing_component::update_internal(void)
-//{
-//    mangled_ppc("?update_internal@c_recommendation_listing_component@@IAAXXZ");
-//};
-
-//protected: void c_recommendation_listing_component::update_user(void)
-//{
-//    mangled_ppc("?update_user@c_recommendation_listing_component@@IAAXXZ");
-//};
-
-//protected: void c_recommendation_listing_component::update_enumeration(void)
-//{
-//    mangled_ppc("?update_enumeration@c_recommendation_listing_component@@IAAXXZ");
-//};
-
-//protected: void c_recommendation_listing_component::update_transfers(void)
-//{
-//    mangled_ppc("?update_transfers@c_recommendation_listing_component@@IAAXXZ");
-//};
-
-//public: virtual class c_enum<enum c_file_manager_listing_component::e_enumeration_state, unsigned char, 0, 4, struct s_default_enum_string_resolver> c_recommendation_listing_component::get_enumeration_state(void) const
-//{
-//    mangled_ppc("?get_enumeration_state@c_recommendation_listing_component@@UBA?AV?$c_enum@W4e_enumeration_state@c_file_manager_listing_component@@E$0A@$03Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//public: virtual long c_recommendation_listing_component::get_item_count(void) const
-//{
-//    mangled_ppc("?get_item_count@c_recommendation_listing_component@@UBAJXZ");
-//};
-
-//public: virtual bool c_recommendation_listing_component::get_item_is_new(long) const
-//{
-//    mangled_ppc("?get_item_is_new@c_recommendation_listing_component@@UBA_NJ@Z");
-//};
-
-//public: virtual struct s_online_file_metadata const * c_recommendation_listing_component::get_item_metadata(long) const
-//{
-//    mangled_ppc("?get_item_metadata@c_recommendation_listing_component@@UBAPBUs_online_file_metadata@@J@Z");
-//};
-
-//public: virtual class c_enum<enum c_file_manager_listing_component::e_transfer_state, unsigned char, 0, 3, struct s_default_enum_string_resolver> c_recommendation_listing_component::get_item_slot_type(long) const
-//{
-//    mangled_ppc("?get_item_slot_type@c_recommendation_listing_component@@UBA?AV?$c_enum@W4e_transfer_state@c_file_manager_listing_component@@E$0A@$02Us_default_enum_string_resolver@@@@J@Z");
-//};
-
-//public: virtual enum e_content_item_type c_recommendation_listing_component::get_item_type(long) const
-//{
-//    mangled_ppc("?get_item_type@c_recommendation_listing_component@@UBA?AW4e_content_item_type@@J@Z");
-//};
-
-//public: virtual enum e_content_item_category c_recommendation_listing_component::get_item_file_category(long) const
-//{
-//    mangled_ppc("?get_item_file_category@c_recommendation_listing_component@@UBA?AW4e_content_item_category@@J@Z");
-//};
-
-//public: virtual wchar_t const * c_recommendation_listing_component::get_item_name(long) const
-//{
-//    mangled_ppc("?get_item_name@c_recommendation_listing_component@@UBAPB_WJ@Z");
-//};
-
-//public: virtual wchar_t const * c_recommendation_listing_component::get_item_description(long) const
-//{
-//    mangled_ppc("?get_item_description@c_recommendation_listing_component@@UBAPB_WJ@Z");
-//};
-
-//public: virtual char const * c_recommendation_listing_component::get_item_authored_by(long) const
-//{
-//    mangled_ppc("?get_item_authored_by@c_recommendation_listing_component@@UBAPBDJ@Z");
-//};
-
-//public: virtual char const * c_recommendation_listing_component::get_item_modified_by(long) const
-//{
-//    mangled_ppc("?get_item_modified_by@c_recommendation_listing_component@@UBAPBDJ@Z");
-//};
-
-//public: virtual char const * c_recommendation_listing_component::get_item_recommended_by(long) const
-//{
-//    mangled_ppc("?get_item_recommended_by@c_recommendation_listing_component@@UBAPBDJ@Z");
-//};
-
-//public: virtual bool c_recommendation_listing_component::is_item_tag_busy(long) const
-//{
-//    mangled_ppc("?is_item_tag_busy@c_recommendation_listing_component@@UBA_NJ@Z");
-//};
-
-//public: virtual long c_recommendation_listing_component::get_item_tag_count(long) const
-//{
-//    mangled_ppc("?get_item_tag_count@c_recommendation_listing_component@@UBAJJ@Z");
-//};
-
-//public: virtual struct s_online_file_tag const * c_recommendation_listing_component::get_item_tag(long, long) const
-//{
-//    mangled_ppc("?get_item_tag@c_recommendation_listing_component@@UBAPBUs_online_file_tag@@JJ@Z");
-//};
-
-//public: virtual class c_enum<enum s_online_file_transfer_types::e_type, char, -1, 2, struct s_default_enum_string_resolver> c_recommendation_listing_component::get_item_transfer_type(long) const
-//{
-//    mangled_ppc("?get_item_transfer_type@c_recommendation_listing_component@@UBA?AV?$c_enum@W4e_type@s_online_file_transfer_types@@D$0?0$01Us_default_enum_string_resolver@@@@J@Z");
-//};
-
-//public: virtual class c_enum<enum s_online_file_transfer_types::e_status, char, -1, 7, struct s_default_enum_string_resolver> c_recommendation_listing_component::get_item_transfer_status(long) const
-//{
-//    mangled_ppc("?get_item_transfer_status@c_recommendation_listing_component@@UBA?AV?$c_enum@W4e_status@s_online_file_transfer_types@@D$0?0$06Us_default_enum_string_resolver@@@@J@Z");
-//};
-
-//public: virtual float c_recommendation_listing_component::get_item_transfer_progress(long) const
-//{
-//    mangled_ppc("?get_item_transfer_progress@c_recommendation_listing_component@@UBAMJ@Z");
-//};
-
-//public: virtual long c_recommendation_listing_component::get_item_bungie_rating(long) const
-//{
-//    mangled_ppc("?get_item_bungie_rating@c_recommendation_listing_component@@UBAJJ@Z");
-//};
-
-//public: virtual long c_recommendation_listing_component::get_item_downloads(long) const
-//{
-//    mangled_ppc("?get_item_downloads@c_recommendation_listing_component@@UBAJJ@Z");
-//};
-
-//public: virtual long c_recommendation_listing_component::get_item_size(long) const
-//{
-//    mangled_ppc("?get_item_size@c_recommendation_listing_component@@UBAJJ@Z");
-//};
-
-//public: virtual long c_recommendation_listing_component::get_item_date(long) const
-//{
-//    mangled_ppc("?get_item_date@c_recommendation_listing_component@@UBAJJ@Z");
-//};
-
-//public: virtual long c_recommendation_listing_component::get_item_length(long) const
-//{
-//    mangled_ppc("?get_item_length@c_recommendation_listing_component@@UBAJJ@Z");
-//};
-
-//public: virtual long c_recommendation_listing_component::get_item_map_id(long) const
-//{
-//    mangled_ppc("?get_item_map_id@c_recommendation_listing_component@@UBAJJ@Z");
-//};
-
-//protected: struct s_online_file_summary_listing_entry const * c_recommendation_listing_component::get_recommendation_summary_listing(void) const
-//{
-//    mangled_ppc("?get_recommendation_summary_listing@c_recommendation_listing_component@@IBAPBUs_online_file_summary_listing_entry@@XZ");
-//};
-
-//protected: struct s_online_file_recommendations_listing const * c_recommendation_listing_component::get_recommendation_listing(void) const
-//{
-//    mangled_ppc("?get_recommendation_listing@c_recommendation_listing_component@@IBAPBUs_online_file_recommendations_listing@@XZ");
-//};
-
-//protected: struct s_online_file_recommendations_listing const * c_recommendation_listing_component::get_recommendation_listing(long) const
-//{
-//    mangled_ppc("?get_recommendation_listing@c_recommendation_listing_component@@IBAPBUs_online_file_recommendations_listing@@J@Z");
-//};
-
-//protected: enum e_file_browser_result c_recommendation_listing_component::fetch_recommendation_summary_listing(unsigned __int64, struct s_online_file_summary_listing_entry const **)
-//{
-//    mangled_ppc("?fetch_recommendation_summary_listing@c_recommendation_listing_component@@IAA?AW4e_file_browser_result@@_KPAPBUs_online_file_summary_listing_entry@@@Z");
-//};
-
-//protected: enum e_file_browser_result c_recommendation_listing_component::fetch_recommendation_listing(unsigned __int64, struct s_online_file_recommendations_listing const **)
-//{
-//    mangled_ppc("?fetch_recommendation_listing@c_recommendation_listing_component@@IAA?AW4e_file_browser_result@@_KPAPBUs_online_file_recommendations_listing@@@Z");
-//};
-
-//public: static class c_cui_object_property_table * c_cui_class_property_table<class c_recommendation_listing_component>::get_instance(void)
-//{
-//    mangled_ppc("?get_instance@?$c_cui_class_property_table@Vc_recommendation_listing_component@@@@SAPAVc_cui_object_property_table@@XZ");
-//};
-
-//??$cui_get_scalar_property_by_return_value@Vc_recommendation_listing_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_recommendation_listing_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver> c_recommendation_listing_component::get_driving_controller_index(void) const
-//{
-//    mangled_ppc("?get_driving_controller_index@c_recommendation_listing_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_recommendation_listing_component, class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>, void & (c_recommendation_listing_component::set_driving_controller_index::*)(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_recommendation_listing_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_recommendation_listing_component::set_driving_controller_index(class c_enum<enum e_controller_index, short, -1, 255, struct s_default_enum_string_resolver>)
-//{
-//    mangled_ppc("?set_driving_controller_index@c_recommendation_listing_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_recommendation_listing_component, class c_screen_pipe_component *, class c_screen_pipe_component *& (c_recommendation_listing_component::get_pipe_component::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_recommendation_listing_component@@PAVc_screen_pipe_component@@$1?get_pipe_component@1@QBAPAV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: class c_screen_pipe_component * c_recommendation_listing_component::get_pipe_component(void) const
-//{
-//    mangled_ppc("?get_pipe_component@c_recommendation_listing_component@@QBAPAVc_screen_pipe_component@@XZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_recommendation_listing_component, class c_screen_pipe_component *, void & (c_recommendation_listing_component::set_pipe_component::*)(class c_screen_pipe_component *)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_recommendation_listing_component@@PAVc_screen_pipe_component@@$1?set_pipe_component@1@QAAXPAV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_recommendation_listing_component::set_pipe_component(class c_screen_pipe_component *)
-//{
-//    mangled_ppc("?set_pipe_component@c_recommendation_listing_component@@QAAXPAVc_screen_pipe_component@@@Z");
-//};
-
-//bool cui_get_scalar_property_by_return_value<class c_recommendation_listing_component, bool, bool & (c_recommendation_listing_component::get_always_refresh::*)(void)>(void const *, long, struct s_cui_property_value *)
-//{
-//    mangled_ppc("??$cui_get_scalar_property_by_return_value@Vc_recommendation_listing_component@@_N$1?get_always_refresh@1@QBA_NXZ@@YA_NPBXJPAUs_cui_property_value@@@Z");
-//};
-
-//public: bool c_recommendation_listing_component::get_always_refresh(void) const
-//{
-//    mangled_ppc("?get_always_refresh@c_recommendation_listing_component@@QBA_NXZ");
-//};
-
-//bool cui_set_scalar_property_by_value<class c_recommendation_listing_component, bool, void & (c_recommendation_listing_component::set_always_refresh::*)(bool)>(void *, long, struct s_cui_property_value const *)
-//{
-//    mangled_ppc("??$cui_set_scalar_property_by_value@Vc_recommendation_listing_component@@_N$1?set_always_refresh@1@QAAX_N@Z@@YA_NPAXJPBUs_cui_property_value@@@Z");
-//};
-
-//public: void c_recommendation_listing_component::set_always_refresh(bool)
-//{
-//    mangled_ppc("?set_always_refresh@c_recommendation_listing_component@@QAAX_N@Z");
-//};
-
-//public: struct c_file_manager_listing_component::s_file_share_transfer_status & s_static_array<struct c_file_manager_listing_component::s_file_share_transfer_status, 100>::operator[]<long>(long)
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_file_share_transfer_status@c_file_manager_listing_component@@$0GE@@@QAAAAUs_file_share_transfer_status@c_file_manager_listing_component@@J@Z");
-//};
-
-//public: struct c_file_manager_listing_component::s_file_share_transfer_status const & s_static_array<struct c_file_manager_listing_component::s_file_share_transfer_status, 100>::operator[]<long>(long) const
-//{
-//    mangled_ppc("??$?AJ@?$s_static_array@Us_file_share_transfer_status@c_file_manager_listing_component@@$0GE@@@QBAABUs_file_share_transfer_status@c_file_manager_listing_component@@J@Z");
-//};
-
-//public: static bool s_static_array<struct c_file_manager_listing_component::s_file_share_transfer_status, 100>::valid<long>(long)
-//{
-//    mangled_ppc("??$valid@J@?$s_static_array@Us_file_share_transfer_status@c_file_manager_listing_component@@$0GE@@@SA_NJ@Z");
-//};
-
-//class c_cui_component * cui_component_create<class c_recommendation_listing_component>(void)
-//{
-//    mangled_ppc("??$cui_component_create@Vc_recommendation_listing_component@@@@YAPAVc_cui_component@@XZ");
-//};
-
-//class c_cui_component * cui_component_clone<class c_recommendation_listing_component>(class c_cui_component const *)
-//{
-//    mangled_ppc("??$cui_component_clone@Vc_recommendation_listing_component@@@@YAPAVc_cui_component@@PBV0@@Z");
-//};
-
+void c_recommendation_listing_component::do_update(c_cui_update_context * update_context)
+{
+    c_cui_component::do_update(update_context);
+    if (get_mode() == _cui_component_mode_running)
+    {
+        update_internal();
+    }
+}
+
+void c_recommendation_listing_component::initialize_internal(void)
+{
+    bool valid_user = false;
+    c_file_browser_pipe * pipe = m_pipe_component != NULL ? m_pipe_component->get_pipe() : NULL;
+    c_file_browser_recommendation_data * recommendation_data = pipe != NULL ? pipe->get_recommendation_data() : NULL;
+
+    m_user_xuid = 0;
+    if (VALID_CONTROLLER(m_driving_controller_index))
+    {
+        c_controller_interface * controller = controller_get(m_driving_controller_index);
+        m_user_xuid = controller->get_player_xuid();
+        valid_user = controller->is_silver_or_gold_live()
+            && !online_xuid_is_guest_account(controller->get_player_xuid())
+            && shell_has_utility_drive();
+    }
+
+    if (m_user_xuid != 0 && recommendation_data != NULL && valid_user)
+    {
+        m_enumeration_state = _enumeration_state_in_progress;
+        recommendation_data->clear_failures();
+        m_recommendation_summary_listing_valid = false;
+        m_recommendation_summary_listing_complete = false;
+        m_recommendation_listing_valid = false;
+        m_recommendation_listing_complete = false;
+    }
+}
+
+void c_recommendation_listing_component::update_internal(void)
+{
+    if (!VALID_CONTROLLER(m_driving_controller_index))
+    {
+        static long s_no_controller_warning_count = 0;
+        if (s_no_controller_warning_count++ < 1)
+        {
+            generate_event(_event_warning, "UI:File Share Enumerator: no driving controller bound, I will not work properly");
+        }
+    }
+
+    if (VALID_CONTROLLER(m_driving_controller_index))
+    {
+        if (m_enumeration_state == _enumeration_state_none)
+        {
+            initialize_internal();
+        }
+        if (m_enumeration_state != _enumeration_state_none)
+        {
+            update_user();
+            update_enumeration();
+        }
+        update_transfers();
+    }
+}
+
+void c_recommendation_listing_component::update_user(void)
+{
+}
+
+void c_recommendation_listing_component::update_enumeration(void)
+{
+    if (m_enumeration_state == _enumeration_state_in_progress)
+    {
+        if (!m_recommendation_summary_listing_complete)
+        {
+            s_online_file_summary_listing_entry const * summary_listing;
+            e_file_browser_result result = fetch_recommendation_summary_listing(m_user_xuid, &summary_listing);
+            switch (result)
+            {
+            case _file_browser_result_success:
+            case _file_browser_result_success_cached:
+                memcpy(&m_recommendation_summary_listing, summary_listing, sizeof(m_recommendation_summary_listing));
+                m_recommendation_summary_listing_valid = true;
+                m_recommendation_summary_listing_complete = (result == _file_browser_result_success);
+                break;
+
+            case _file_browser_result_unavailable:
+                m_enumeration_state = _enumeration_state_failed;
+                if (VALID_CONTROLLER(m_driving_controller_index) && m_always_refresh)
+                {
+                    user_interface_error_manager_get()->post_error(
+                        k_error_recommendation_lsp_failure,
+                        m_driving_controller_index,
+                        false);
+                    generate_event(_event_warning, "cui:recommendation_listing_downloader: failed to contact LSP");
+                }
+                break;
+            }
+        }
+        if (!m_recommendation_listing_complete)
+        {
+            s_online_file_recommendations_listing const * recommendation_listing;
+            e_file_browser_result result = fetch_recommendation_listing(m_user_xuid, &recommendation_listing);
+            switch (result)
+            {
+            case _file_browser_result_success:
+            case _file_browser_result_success_cached:
+                assert_tag_debug_untracked_jul_11_2011(277, recommendation_listing);
+                m_recommendation_listing.first_entry_index = 0;
+                m_recommendation_listing.entry_count = 0;
+                if (recommendation_listing != NULL)
+                {
+                    for (long entry_index = 0; entry_index < recommendation_listing->entry_count; ++entry_index)
+                    {
+                        if (m_page_index == k_content_item_category_none
+                            || content_item_metadata_get_category(recommendation_listing->entries[entry_index].general.type) == m_page_index)
+                        {
+                            m_recommendation_listing.entries[m_recommendation_listing.entry_count] = recommendation_listing->entries[entry_index];
+                            ++m_recommendation_listing.entry_count;
+                        }
+                    }
+                }
+                m_recommendation_listing_valid = true;
+                m_recommendation_listing_complete = (result == _file_browser_result_success);
+                if (VALID_CONTROLLER(m_driving_controller_index) && m_always_refresh)
+                {
+                    c_file_browser_pipe * pipe = m_pipe_component != NULL ? m_pipe_component->get_pipe() : NULL;
+                    c_file_browser_new_item_data * new_item_data = pipe != NULL ? pipe->get_new_item_data() : NULL;
+                    if (new_item_data != NULL)
+                    {
+                        new_item_data->viewed_recommended(m_driving_controller_index);
+                    }
+                }
+                break;
+
+            case _file_browser_result_unavailable:
+                m_enumeration_state = _enumeration_state_failed;
+                if (VALID_CONTROLLER(m_driving_controller_index) && m_always_refresh)
+                {
+                    user_interface_error_manager_get()->post_error(
+                        k_error_recommendation_lsp_failure,
+                        m_driving_controller_index,
+                        false);
+                    generate_event(_event_warning, "cui:recommendation_listing_downloader: failed to contact LSP");
+                }
+                break;
+            }
+        }
+        if (m_recommendation_summary_listing_complete && m_recommendation_listing_complete)
+        {
+            m_enumeration_state = _enumeration_state_succeeded;
+        }
+    }
+}
+
+void c_recommendation_listing_component::update_transfers(void)
+{
+    long entry_count = 0;
+    s_online_file_recommendations_listing const * recommendation_listing = get_recommendation_listing();
+    if (recommendation_listing != NULL)
+    {
+        m_transfer_enumerator.set_controller_index(m_driving_controller_index);
+        m_transfer_enumerator.update();
+        entry_count = recommendation_listing->entry_count;
+        s_online_file_metadata const * metadata;
+        c_online_file_transfer const * transfer;
+        for (long entry_index = 0; entry_index < recommendation_listing->entry_count; ++entry_index)
+        {
+            metadata = &recommendation_listing->entries[entry_index];
+            transfer = metadata != NULL
+                ? m_transfer_enumerator.get_by_online_file_metadata(metadata)
+                : NULL;
+            if (transfer != NULL)
+            {
+                m_transfer_statuses[entry_index].transfer_type = transfer->get_type();
+                m_transfer_statuses[entry_index].transfer_status = transfer->get_status();
+                m_transfer_statuses[entry_index].transfer_progress = transfer->get_progress();
+            }
+            else
+            {
+                m_transfer_statuses[entry_index].transfer_type = s_online_file_transfer_types::_type_none;
+                m_transfer_statuses[entry_index].transfer_status = s_online_file_transfer_types::_status_none;
+                m_transfer_statuses[entry_index].transfer_progress = 0.0f;
+            }
+        }
+    }
+    for (long entry_index = entry_count; entry_index < c_online_file_recommendations_fetch::k_max_entry_count; ++entry_index)
+    {
+        m_transfer_statuses[entry_index].transfer_type = s_online_file_transfer_types::_type_none;
+        m_transfer_statuses[entry_index].transfer_status = s_online_file_transfer_types::_status_none;
+        m_transfer_statuses[entry_index].transfer_progress = 0.0f;
+    }
+}
+
+s_online_file_summary_listing_entry const * c_recommendation_listing_component::get_recommendation_summary_listing(void) const
+{
+    s_online_file_summary_listing_entry const * result = NULL;
+    if (m_recommendation_summary_listing_valid)
+    {
+        result = &m_recommendation_summary_listing;
+    }
+    return result;
+}
+
+s_online_file_recommendations_listing const * c_recommendation_listing_component::get_recommendation_listing(void) const
+{
+    s_online_file_recommendations_listing const * result = NULL;
+    if (m_recommendation_listing_valid)
+    {
+        result = &m_recommendation_listing;
+    }
+    return result;
+}
+
+s_online_file_recommendations_listing const * c_recommendation_listing_component::get_recommendation_listing(long element_index) const
+{
+    s_online_file_recommendations_listing const * result = NULL;
+    s_online_file_recommendations_listing const * recommendation_listing = get_recommendation_listing();
+    if (recommendation_listing != NULL
+        && element_index >= recommendation_listing->first_entry_index
+        && element_index < recommendation_listing->first_entry_index + recommendation_listing->entry_count)
+    {
+        result = recommendation_listing;
+    }
+    return result;
+}
+
+e_file_browser_result c_recommendation_listing_component::fetch_recommendation_summary_listing(
+    unsigned __int64 user_xuid,
+    s_online_file_summary_listing_entry const ** out_summary_listing)
+{
+    e_file_browser_result result = _file_browser_result_failed;
+    c_file_browser_pipe * pipe = m_pipe_component != NULL ? m_pipe_component->get_pipe() : NULL;
+    c_file_browser_recommendation_data * recommendation_data = pipe != NULL ? pipe->get_recommendation_data() : NULL;
+    *out_summary_listing = NULL;
+
+    if (recommendation_data != NULL)
+    {
+        result = recommendation_data->get_recommendation_summary_listing_entry(user_xuid, user_xuid, out_summary_listing);
+        if (result == _file_browser_result_failed)
+        {
+            recommendation_data->request_recommendation_listing_entry(m_driving_controller_index, user_xuid, user_xuid);
+        }
+    }
+    return result;
+}
+
+e_file_browser_result c_recommendation_listing_component::fetch_recommendation_listing(
+    unsigned __int64 user_xuid,
+    s_online_file_recommendations_listing const ** out_listing)
+{
+    e_file_browser_result result = _file_browser_result_failed;
+    c_file_browser_pipe * pipe = m_pipe_component != NULL ? m_pipe_component->get_pipe() : NULL;
+    c_file_browser_recommendation_data * recommendation_data = pipe != NULL ? pipe->get_recommendation_data() : NULL;
+    *out_listing = NULL;
+
+    if (recommendation_data != NULL)
+    {
+        result = recommendation_data->get_recommendation_listing_entry(user_xuid, user_xuid, out_listing);
+        if (result == _file_browser_result_failed
+            || (result == _file_browser_result_success && m_always_refresh && !m_refresh_requested))
+        {
+            m_refresh_requested = recommendation_data->request_recommendation_listing_entry(m_driving_controller_index, user_xuid, user_xuid);
+            if (result == _file_browser_result_success)
+            {
+                result = _file_browser_result_success_cached;
+            }
+        }
+    }
+    return result;
+}

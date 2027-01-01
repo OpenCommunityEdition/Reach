@@ -13608,7 +13608,7 @@ havok/hkputilities/hkpReorientActionClass.cpp:
 	.text       start:0x83F150F8 end:0x83F15388
 	.text       start:0x85014BA0 end:0x85014C68 rename:.text$yc
 	.data       start:0x85354728 end:0x85354770
-	.data       start:0x86C4B420 end:0x86C4B488 rename:.bss
+	.data       start:0x86C4B420 end:0x86C4B460 rename:.bss
 
 havok/hkputilities/hkpProjectileGunClass.cpp:
 	.rdata      start:0x8242C8DC end:0x8242CA80
@@ -13616,7 +13616,7 @@ havok/hkputilities/hkpProjectileGunClass.cpp:
 	.pdata      start:0x82622368 end:0x82622398
 	.text       start:0x83F15388 end:0x83F15738
 	.text       start:0x85014C68 end:0x85014F28 rename:.text$yc
-	.data       start:0x86C4B488 end:0x86C4B4E8 rename:.bss
+	.data       start:0x86C4B460 end:0x86C4B4E8 rename:.bss
 
 havok/hkputilities/hkpPhysicsSystemWithContactsClass.cpp:
 	.rdata      start:0x8242CA80 end:0x8242CB18
@@ -20840,7 +20840,7 @@ source/interfacelib/player_model_list_data_component.cpp:
 	.pdata      start:0x82628A68 end:0x82628AB0
 	.text       start:0x84B3C030 end:0x84B3CBC8
 	.text       start:0x850BF4C0 end:0x850BFEA0 rename:.text$yc
-	.data       start:0x86D15E8C end:0x86D15EF8 rename:.bss
+	.data       start:0x86D15E8C end:0x86D15EF4 rename:.bss
 
 source/interfacelib/player_model_piece_list_data_component.cpp:
 	.rdata      start:0x824EBAD8 end:0x824EBC30
@@ -20848,7 +20848,7 @@ source/interfacelib/player_model_piece_list_data_component.cpp:
 	.pdata      start:0x82628AB0 end:0x82628B40
 	.text       start:0x84B3CBC8 end:0x84B3E560
 	.text       start:0x850BFEA0 end:0x850C0B68 rename:.text$yc
-	.data       start:0x86D15EF8 end:0x86D15F8C rename:.bss
+	.data       start:0x86D15EF4 end:0x86D15F8C rename:.bss
 
 source/omaha/interface/components/player_model_purchase_event_handler_component.cpp:
 	.rdata      start:0x824EBC30 end:0x824EBE00
@@ -21022,7 +21022,7 @@ source/interfacelib/queue_join_component.cpp:
 	.text       start:0x84B5A1C0 end:0x84B5A640
 	.text       start:0x850CB308 end:0x850CBD80 rename:.text$yc
 	.data       start:0x8538FBA4 end:0x8538FC84
-	.data       start:0x86D16674 end:0x86D166E0 rename:.bss
+	.data       start:0x86D16674 end:0x86D166DC rename:.bss
 
 source/omaha/interface/components/recommendation_listing_component.cpp:
 	.rdata      start:0x824ED278 end:0x824ED490
@@ -21031,7 +21031,7 @@ source/omaha/interface/components/recommendation_listing_component.cpp:
 	.text       start:0x84B5A640 end:0x84B5C938
 	.text       start:0x850CBD80 end:0x850CC7E8 rename:.text$yc
 	.data       start:0x8538FC84 end:0x8538FD44
-	.data       start:0x86D166E0 end:0x86D16744 rename:.bss
+	.data       start:0x86D166DC end:0x86D16744 rename:.bss
 
 source/interfacelib/recommendation_summary_component.cpp:
 	.rdata      start:0x824ED490 end:0x824ED4E8

@@ -1,0 +1,517 @@
+{
+  "cluster": "player_model_piece_list_data_component",
+  "description": "source/interfacelib/player_model_piece_list_data_component.cpp (72 functions, 9668 bytes of .text)",
+  "tus": [
+    "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+  ],
+  "headers": [
+    "src/source/interfacelib/player_model_piece_list_data_component.h",
+    "src/source/omaha/game/player_rewards/player_cookie_purchases.h"
+  ],
+  "functions": [
+    {
+      "name": "??0c_player_model_piece_list_data_component@@QAA@XZ",
+      "symbol": "??0c_player_model_piece_list_data_component@@QAA@XZ",
+      "rva": "0x84b3cbc8",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "merged_84B3CC90",
+      "symbol": "merged_84B3CC90",
+      "rva": "0x84b3cc90",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??0c_player_model_piece_list_data_component@@QAA@ABV0@@Z",
+      "symbol": "??0c_player_model_piece_list_data_component@@QAA@ABV0@@Z",
+      "rva": "0x84b3ccd8",
+      "size_bytes": 208,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??1c_player_model_piece_list_data_component@@UAA@XZ",
+      "symbol": "??1c_player_model_piece_list_data_component@@UAA@XZ",
+      "rva": "0x84b3cda8",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?do_update@c_player_model_piece_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "symbol": "?do_update@c_player_model_piece_list_data_component@@MAAXPAVc_cui_update_context@@@Z",
+      "rva": "0x84b3cde0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?update_items@c_player_model_piece_list_data_component@@AAAXXZ",
+      "symbol": "?update_items@c_player_model_piece_list_data_component@@AAAXXZ",
+      "rva": "0x84b3ce28",
+      "size_bytes": 1596,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?clear_items@c_player_model_piece_list_data_component@@AAAXXZ",
+      "symbol": "?clear_items@c_player_model_piece_list_data_component@@AAAXXZ",
+      "rva": "0x84b3d468",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?add_item@c_player_model_piece_list_data_component@@AAAXJJJPBUs_tag_reference@@JJ_N1110@Z",
+      "symbol": "?add_item@c_player_model_piece_list_data_component@@AAAXJJJPBUs_tag_reference@@JJ_N1110@Z",
+      "rva": "0x84b3d480",
+      "size_bytes": 564,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_instance@?$c_cui_class_property_table@Vc_player_model_piece_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "symbol": "?get_instance@?$c_cui_class_property_table@Vc_player_model_piece_list_data_component@@@@SAPAVc_cui_object_property_table@@XZ",
+      "rva": "0x84b3d6b8",
+      "size_bytes": 12,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_component_create@Vc_player_model_piece_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "symbol": "??$cui_component_create@Vc_player_model_piece_list_data_component@@@@YAPAVc_cui_component@@XZ",
+      "rva": "0x84b3d6c8",
+      "size_bytes": 96,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_component_clone@Vc_player_model_piece_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "symbol": "??$cui_component_clone@Vc_player_model_piece_list_data_component@@@@YAPAVc_cui_component@@PBV0@@Z",
+      "rva": "0x84b3d728",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_scalar_property_by_return_value@Vc_player_model_piece_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_piece_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?get_driving_controller_index@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3d790",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_driving_controller_index@c_player_model_piece_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "symbol": "?get_driving_controller_index@c_player_model_piece_list_data_component@@QBA?AV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84b3d7e0",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_set_scalar_property_by_value@Vc_player_model_piece_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_player_model_piece_list_data_component@@V?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@$1?set_driving_controller_index@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84b3d818",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?set_driving_controller_index@c_player_model_piece_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "symbol": "?set_driving_controller_index@c_player_model_piece_list_data_component@@QAAXV?$c_enum@W4e_controller_index@@F$0?0$0PP@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84b3d888",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_scalar_property_by_return_value@Vc_player_model_piece_list_data_component@@V?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@$1?get_current_purchase_category@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_piece_list_data_component@@V?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@$1?get_current_purchase_category@1@QBA?AV2@XZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3d8c0",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_current_purchase_category@c_player_model_piece_list_data_component@@QBA?AV?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@XZ",
+      "symbol": "?get_current_purchase_category@c_player_model_piece_list_data_component@@QBA?AV?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@XZ",
+      "rva": "0x84b3d910",
+      "size_bytes": 56,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_set_scalar_property_by_value@Vc_player_model_piece_list_data_component@@V?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@$1?set_current_purchase_category@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_player_model_piece_list_data_component@@V?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@$1?set_current_purchase_category@1@QAAXV2@@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84b3d948",
+      "size_bytes": 112,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?set_current_purchase_category@c_player_model_piece_list_data_component@@QAAXV?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@@Z",
+      "symbol": "?set_current_purchase_category@c_player_model_piece_list_data_component@@QAAXV?$c_enum@W4e_purchase_category@@D$0?0$0N@Us_default_enum_string_resolver@@@@@Z",
+      "rva": "0x84b3d9b8",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_scalar_property_by_return_value@Vc_player_model_piece_list_data_component@@J$1?get_current_base@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_piece_list_data_component@@J$1?get_current_base@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3d9f0",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_current_base@c_player_model_piece_list_data_component@@QBAJXZ",
+      "symbol": "?get_current_base@c_player_model_piece_list_data_component@@QBAJXZ",
+      "rva": "0x84b3da38",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_set_scalar_property_by_value@Vc_player_model_piece_list_data_component@@J$1?set_current_base@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "symbol": "??$cui_set_scalar_property_by_value@Vc_player_model_piece_list_data_component@@J$1?set_current_base@1@QAAXJ@Z@@YA_NPAXJPBUs_cui_property_value@@@Z",
+      "rva": "0x84b3da48",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?set_current_base@c_player_model_piece_list_data_component@@QAAXJ@Z",
+      "symbol": "?set_current_base@c_player_model_piece_list_data_component@@QAAXJ@Z",
+      "rva": "0x84b3dab0",
+      "size_bytes": 24,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_scalar_property_by_return_value@Vc_player_model_piece_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_scalar_property_by_return_value@Vc_player_model_piece_list_data_component@@J$1?get_item_count@1@QBAJXZ@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3dac8",
+      "size_bytes": 72,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_count@c_player_model_piece_list_data_component@@QBAJXZ",
+      "symbol": "?get_item_count@c_player_model_piece_list_data_component@@QBAJXZ",
+      "rva": "0x84b3db10",
+      "size_bytes": 16,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_object_component_get_property_element_count@Vc_player_model_piece_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "symbol": "??$cui_object_component_get_property_element_count@Vc_player_model_piece_list_data_component@@$1?get_item_count@1@QBAJXZ@@YAJPBX@Z",
+      "rva": "0x84b3db20",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_family_item_index@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_family_item_index@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3db50",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_family_item_index@c_player_model_piece_list_data_component@@QBAJJ@Z",
+      "symbol": "?get_item_family_item_index@c_player_model_piece_list_data_component@@QBAJJ@Z",
+      "rva": "0x84b3dbd8",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_family_display_item_index@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_family_display_item_index@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3dbf8",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_family_display_item_index@c_player_model_piece_list_data_component@@QBAJJ@Z",
+      "symbol": "?get_item_family_display_item_index@c_player_model_piece_list_data_component@@QBAJJ@Z",
+      "rva": "0x84b3dc80",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_name@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3dca8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_name@c_player_model_piece_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "symbol": "?get_item_name@c_player_model_piece_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84b3dd30",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_description@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@Vc_cui_string_id@@$1?get_item_count@1@QBAJXZ$1?get_item_description@1@QBA?AV2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3dd80",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_description@c_player_model_piece_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "symbol": "?get_item_description@c_player_model_piece_list_data_component@@QBA?AVc_cui_string_id@@J@Z",
+      "rva": "0x84b3de08",
+      "size_bytes": 76,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_array_property_element_by_out_pointer@Vc_player_model_piece_list_data_component@@Us_tag_reference@@$1?get_item_count@1@QBAJXZ$1?get_item_bitmap_reference@1@QBAXJPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_array_property_element_by_out_pointer@Vc_player_model_piece_list_data_component@@Us_tag_reference@@$1?get_item_count@1@QBAJXZ$1?get_item_bitmap_reference@1@QBAXJPAU2@@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3de58",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_bitmap_reference@c_player_model_piece_list_data_component@@QBAXJPAUs_tag_reference@@@Z",
+      "symbol": "?get_item_bitmap_reference@c_player_model_piece_list_data_component@@QBAXJPAUs_tag_reference@@@Z",
+      "rva": "0x84b3dee0",
+      "size_bytes": 216,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_bitmap_frame@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_bitmap_frame@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3dfb8",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_bitmap_frame@c_player_model_piece_list_data_component@@QBAJJ@Z",
+      "symbol": "?get_item_bitmap_frame@c_player_model_piece_list_data_component@@QBAJJ@Z",
+      "rva": "0x84b3e040",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_cost@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@J$1?get_item_count@1@QBAJXZ$1?get_item_cost@1@QBAJJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3e068",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_cost@c_player_model_piece_list_data_component@@QBAJJ@Z",
+      "symbol": "?get_item_cost@c_player_model_piece_list_data_component@@QBAJJ@Z",
+      "rva": "0x84b3e0f0",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_locked@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_locked@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3e118",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_locked@c_player_model_piece_list_data_component@@QBA_NJ@Z",
+      "symbol": "?get_item_locked@c_player_model_piece_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84b3e1a0",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_purchased@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_purchased@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3e1c8",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_purchased@c_player_model_piece_list_data_component@@QBA_NJ@Z",
+      "symbol": "?get_item_purchased@c_player_model_piece_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84b3e250",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_new@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_new@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3e278",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_new@c_player_model_piece_list_data_component@@QBA_NJ@Z",
+      "symbol": "?get_item_new@c_player_model_piece_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84b3e300",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_worn@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@_N$1?get_item_count@1@QBAJXZ$1?get_item_worn@1@QBA_NJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3e328",
+      "size_bytes": 132,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_worn@c_player_model_piece_list_data_component@@QBA_NJ@Z",
+      "symbol": "?get_item_worn@c_player_model_piece_list_data_component@@QBA_NJ@Z",
+      "rva": "0x84b3e3b0",
+      "size_bytes": 36,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@Us_tag_reference@@$1?get_item_count@1@QBAJXZ$1?get_item_sound_reference@1@QBA?AU2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_get_array_property_element_by_return_value@Vc_player_model_piece_list_data_component@@Us_tag_reference@@$1?get_item_count@1@QBAJXZ$1?get_item_sound_reference@1@QBA?AU2@J@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3e3d8",
+      "size_bytes": 136,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_item_sound_reference@c_player_model_piece_list_data_component@@QBA?AUs_tag_reference@@J@Z",
+      "symbol": "?get_item_sound_reference@c_player_model_piece_list_data_component@@QBA?AUs_tag_reference@@J@Z",
+      "rva": "0x84b3e460",
+      "size_bytes": 120,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??$cui_try_get_scalar_property_by_out_reference@Vc_player_model_piece_list_data_component@@J$1?get_initial_item_index@1@QBA_NAAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "symbol": "??$cui_try_get_scalar_property_by_out_reference@Vc_player_model_piece_list_data_component@@J$1?get_initial_item_index@1@QBA_NAAJ@Z@@YA_NPBXJPAUs_cui_property_value@@@Z",
+      "rva": "0x84b3e4d8",
+      "size_bytes": 104,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "?get_initial_item_index@c_player_model_piece_list_data_component@@QBA_NAAJ@Z",
+      "symbol": "?get_initial_item_index@c_player_model_piece_list_data_component@@QBA_NAAJ@Z",
+      "rva": "0x84b3e540",
+      "size_bytes": 32,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameter_high_priority_mask@@YAXXZ",
+      "rva": "0x850bfea0",
+      "size_bytes": 156,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_activities_mask@@YAXXZ",
+      "rva": "0x850bff40",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_campaign_mask@@YAXXZ",
+      "rva": "0x850bff70",
+      "size_bytes": 476,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_survival_mask@@YAXXZ",
+      "rva": "0x850c0150",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_matchmaking_mask@@YAXXZ",
+      "rva": "0x850c0168",
+      "size_bytes": 892,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_multiplayer_mask@@YAXXZ",
+      "rva": "0x850c04e8",
+      "size_bytes": 300,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_map_editor_mask@@YAXXZ",
+      "rva": "0x850c0618",
+      "size_bytes": 20,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_theatre_mask@@YAXXZ",
+      "rva": "0x850c0630",
+      "size_bytes": 108,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "symbol": "??__Ek_network_session_parameters_game_settings_mask@@YAXXZ",
+      "rva": "0x850c06a0",
+      "size_bytes": 200,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "symbol": "??__Ek_unit_control_motion_mask@@YAXXZ",
+      "rva": "0x850c0768",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "symbol": "??__Ek_unit_control_weapon_mask@@YAXXZ",
+      "rva": "0x850c0798",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "symbol": "??__Ek_unit_control_latch_mask@@YAXXZ",
+      "rva": "0x850c07c8",
+      "size_bytes": 360,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "symbol": "??__Ek_player_action_primary_mask@@YAXXZ",
+      "rva": "0x850c0930",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "symbol": "??__Ek_player_action_secondary_mask@@YAXXZ",
+      "rva": "0x850c0960",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "symbol": "??__Ek_player_action_tertiary_mask@@YAXXZ",
+      "rva": "0x850c0990",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "symbol": "??__Ek_player_action_quaternary_mask@@YAXXZ",
+      "rva": "0x850c09c0",
+      "size_bytes": 48,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "symbol": "??__Ek_player_action_meta_mask@@YAXXZ",
+      "rva": "0x850c09f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "symbol": "??__Ek_player_action_latch_mask@@YAXXZ",
+      "rva": "0x850c0a20",
+      "size_bytes": 44,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "symbol": "??__Ek_remappable_action_defaults@@YAXXZ",
+      "rva": "0x850c0a50",
+      "size_bytes": 224,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    },
+    {
+      "name": "??__E?g_instance@?$c_cui_class_property_table@Vc_player_model_piece_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "symbol": "??__E?g_instance@?$c_cui_class_property_table@Vc_player_model_piece_list_data_component@@@@0Vc_cui_object_property_table@@A@@YAXXZ",
+      "rva": "0x850c0b30",
+      "size_bytes": 52,
+      "tu_file": "src/source/interfacelib/player_model_piece_list_data_component.cpp"
+    }
+  ]
+}

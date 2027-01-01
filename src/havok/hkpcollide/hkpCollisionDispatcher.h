@@ -72,6 +72,9 @@ public:
     typedef void (*LinearCastFunc)(hkpCdBody const &, hkpCdBody const &, hkpLinearCastCollisionInput const &,
         hkpCdPointCollector &, hkpCdPointCollector *);
 
+    typedef void (*GetPenetrationsFunc)(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdBodyPairCollector &);
+    GetPenetrationsFunc getGetPenetrationsFunc(hkpShapeType typeA, hkpShapeType typeB) const;
+
     LinearCastFunc getLinearCastFunc(hkpShapeType a, hkpShapeType b) const;
 
     typedef void (*Agent3CalcStatisticsFunc)(hkpAgentEntry *, void *, hkpCollisionInput const &, hkStatisticsCollector *);
@@ -106,6 +109,7 @@ public:
         return m_agent3Funcs[type].m_calcStatisticsFunc;
     }
     int registerAgent3(Agent3Funcs & funcs, hkpShapeType typeA, hkpShapeType typeB);
+    struct hkpCollisionQualityInfo * getCollisionQualityInfo(signed char index);
     hkpCollisionAgent * getNewCollisionAgent(hkpCdBody const & a, hkpCdBody const & b,
         hkpCollisionInput const & input, hkpContactMgr * manager) const;
 
@@ -164,6 +168,7 @@ __declspec(align(16)) struct hkpCollisionAgentConfig
 struct hkpLinearCastCollisionInput : public hkpCollisionInput
 {
     hkpLinearCastCollisionInput();
+    void set(struct hkpProcessCollisionInput const & input);
     void setPathAndTolerance(hkVector4 const & path, float tolerance);
 
     hkVector4 m_path;
@@ -178,8 +183,19 @@ struct hkpCollisionQualityInfo;
 
 struct hkpProcessCollisionInput : public hkpCollisionInput
 {
+    hkpProcessCollisionInput();
+    hkpProcessCollisionInput(hkpProcessCollisionInput const & other);
+    hkpProcessCollisionInput & operator=(hkpProcessCollisionInput const & other);
+    ~hkpProcessCollisionInput();
+
     hkStepInfo m_stepInfo;
     hkPadSpu<hkpCollisionQualityInfo *> m_collisionQualityInfo;
+    mutable struct hkpAgent1nSector * m_spareAgentSector;
+    // Names for the copied word and two flags are unconfirmed.
+    unsigned int m_processingData;
+    hkBool m_processingFlagA;
+    hkBool m_processingFlagB;
+    hkpCollisionAgentConfig * m_config;
 };
 
 /* ---------- prototypes */

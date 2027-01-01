@@ -24,6 +24,12 @@ struct hkIsPodType<T *> : public hkTraitBool<true>
 {
 };
 
+#define HK_UINT_IS_POD
+template<>
+struct hkIsPodType<unsigned int> : public hkTraitBool<true>
+{
+};
+
 template<>
 struct hkIsPodType<int> : public hkTraitBool<true>
 {
@@ -194,6 +200,14 @@ public:
         HK_ASSERT(0x5b57310e, m_size >= numToRemove);
         hkArrayUtil::destruct(m_data + m_size - numToRemove, numToRemove, typename hkIsPodType<T>::type());
         m_size -= numToRemove;
+    }
+
+    inline void pushBackUnchecked(T const & value)
+    {
+#line 303
+        HK_ASSERT(0x3a2b4abb, m_size < getCapacity());
+        hkArrayUtil::constructWithCopy(m_data + m_size, 1, value, typename hkIsPodType<T>::type());
+        ++m_size;
     }
 
     inline void _pushBack(hkMemoryAllocator & alloc, T const & t)

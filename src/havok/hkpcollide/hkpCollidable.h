@@ -124,6 +124,8 @@ public:
     unsigned int getCollisionFilterInfo() const;
     hkpShape const * getShape() const;
     hkpTypedBroadPhaseHandle const * getBroadPhaseHandle() const;
+    void setCollisionFilterInfo(unsigned int filterInfo);
+    hkpTypedBroadPhaseHandle * getBroadPhaseHandle();
     void setShape(hkpShape const * shape);
     void setOwner(void * owner);
     void * getOwner() const;

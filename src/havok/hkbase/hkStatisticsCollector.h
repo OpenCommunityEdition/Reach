@@ -70,6 +70,8 @@ protected:
     void addReferencedObjectMemory(hkReferencedObject const * object, int flags);
     void addObjectMemory(hkClass const & cls, void const * object, int flags);
 
+    friend class hkpBvTreeStreamAgent;
+
     friend class hkpListAgent;
     friend void hkAgent3Bridge::calcStatistics(hkpAgentEntry *, void *, hkpCollisionInput const &, hkStatisticsCollector *);
 

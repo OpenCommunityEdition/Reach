@@ -147,4 +147,10 @@ private:
     T * m_localMemory;
 };
 
+template<typename T, typename Allocator>
+inline void hkArray<T, Allocator>::reserve(int numElements)
+{
+    hkArrayBase<T>::_reserve(Allocator().get(this), numElements);
+}
+
 #endif // __HKARRAYINLINE_H__

@@ -19,8 +19,11 @@ public:
     hkTransform();
     void setMulInverseMul(hkTransform const & a, hkTransform const & b);
     void set(class hkQuaternion const & rotation, hkVector4 const & translation);
+    void setInverse(hkTransform const & other);
+
     void setIdentity();
     hkRotation & getRotation();
+    void setRotation(hkRotation const & rotation);
     void setRotation(class hkQuaternion const & rotation);
     hkVector4 & getColumn(int index);
     hkVector4 const & getColumn(int column) const;

@@ -13,6 +13,8 @@
 #include "havok/hkbase/hkArrayInline.h"
 #include "havok/hkbase/hkMultiThreadCheck.h"
 
+#include "havok/hkbase/hkMemoryRouter.h"
+
 class hkpAction;
 class hkpEntity;
 
@@ -30,6 +32,18 @@ public:
 class hkpConstraintOwner : public hkReferencedObject
 {
 public:
+    static void operator delete(void * p)
+    {
+        hkpConstraintOwner * owner = static_cast<hkpConstraintOwner *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, owner->m_memSizeAndFlags);
+    }
+
+    // Query-only collision agents have no island or constraint callbacks.
+    virtual void addConstraintToCriticalLockedIsland(class hkpConstraintInstance *) {}
+    virtual void removeConstraintFromCriticalLockedIsland(hkpConstraintInstance *) {}
+    virtual void addCallbackRequest(hkpConstraintInstance *, int) {}
+    virtual void checkAccessRw() {}
+
     hkpConstraintInfo m_constraintInfo;
 };
 

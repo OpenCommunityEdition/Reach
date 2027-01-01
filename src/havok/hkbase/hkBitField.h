@@ -49,6 +49,8 @@ public:
     int m_numBits;
 
     int getSize() const;
+    int get(int index) const;
+
     void setSize(int numBits, int fillValue);
     static int countBits(unsigned int const * words, int numWords);
 

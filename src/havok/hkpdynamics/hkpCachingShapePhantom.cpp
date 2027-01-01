@@ -1,3 +1,6 @@
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 /* ---------- headers */
 
 #include "havok\hkpdynamics\hkpCachingShapePhantom.h"
@@ -13,6 +16,259 @@
 /* ---------- public code */
 
 /* ---------- private code */
+
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkAlgorithm.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkpcollide/hkpCollisionAgent.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpcollide/hkpKdTreeWorldLinearCaster.h"
+#include "havok/hkpcollide/hkpShape.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Phantom\\hkpCachingShapePhantom.cpp"
+
+hkpCachingShapePhantom::hkpCachingShapePhantom(hkpShape const * shape, hkTransform const & transform, unsigned int filterInfo)
+    : hkpShapePhantom(shape, transform), m_orderDirty(false)
+{
+    m_collidable.setCollisionFilterInfo(filterInfo);
+}
+
+hkpCachingShapePhantom::~hkpCachingShapePhantom()
+{
+    hkpConstraintOwner owner;
+    for (int i = m_collisionDetails.getSize() - 1; i >= 0; --i)
+    {
+        hkpCollisionDetail & detail = m_collisionDetails[i];
+        detail.m_agent->cleanup(owner);
+    }
+    m_collisionDetails.clear();
+}
+
+hkpPhantom * hkpCachingShapePhantom::clone() const
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+    hkpCollidable const * sourceCollidable = getCollidable();
+    hkpCachingShapePhantom * newPhantom = new hkpCachingShapePhantom(sourceCollidable->getShape(),
+        m_motionState.getTransform(), sourceCollidable->getCollisionFilterInfo());
+    newPhantom->m_overlapListeners = m_overlapListeners;
+    newPhantom->m_phantomListeners = m_phantomListeners;
+    newPhantom->copyProperties(this);
+    return newPhantom;
+}
+
+hkpPhantomType hkpCachingShapePhantom::getType() const
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+    return HK_PHANTOM_CACHING_SHAPE;
+}
+
+void hkpCachingShapePhantom::setPositionAndLinearCast(hkVector4 const & position, hkpLinearCastInput const & input,
+    hkpCdPointCollector & collector, hkpCdPointCollector * startCollector)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RW, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+#line 119
+    HK_ASSERT2(0x14a410e1, m_world != HK_NULL, "hkpCachingShapePhantom has not been added to an hkpWorld.");
+    m_motionState.getTransform().setTranslation(position);
+    hkAabb aabb;
+    hkVector4 path;
+    {
+        float halfTolerance = 0.5f * m_world->getCollisionInput()->getTolerance();
+        m_collidable.getShape()->getAabb(m_motionState.getTransform(), halfTolerance + input.m_startPointTolerance, aabb);
+        path.setSub4(input.m_to, position);
+        hkVector4 zero, pathMin, pathMax;
+        zero.setZero4();
+        pathMin.setMin4(zero, path);
+        pathMax.setMax4(zero, path);
+        aabb.m_min.add4(pathMin);
+        aabb.m_max.add4(pathMax);
+    }
+    updateBroadPhase(aabb);
+
+    hkpLinearCastCollisionInput castInput;
+    castInput.set(*m_world->getCollisionInput());
+    castInput.setPathAndTolerance(path, input.m_startPointTolerance);
+    castInput.m_maxExtraPenetration = input.m_maxExtraPenetration;
+    for (int i = m_collisionDetails.getSize() - 1; i >= 0; --i)
+    {
+        hkpCollisionDetail & detail = m_collisionDetails[i];
+        detail.m_agent->linearCast(m_collidable, *detail.m_collidable, castInput, collector, startCollector);
+    }
+}
+
+void hkpCachingShapePhantom::setTransformAndLinearCast(hkTransform const & transform, hkpLinearCastInput const & input,
+    hkpCdPointCollector & collector, hkpCdPointCollector * startCollector)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RW, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+#line 170
+    HK_ASSERT2(0x14a410e1, m_world != HK_NULL, "hkpCachingShapePhantom has not been added to an hkpWorld.");
+    m_motionState.getTransform().setRotation(transform.getRotation());
+    hkpCachingShapePhantom::setPositionAndLinearCast(transform.getTranslation(), input, collector, startCollector);
+}
+
+void hkpCachingShapePhantom::getClosestPoints(hkpCdPointCollector & collector, hkpCollisionInput const * input)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+#line 180
+    HK_ASSERT2(0x14a410e1, m_world != HK_NULL, "hkpCachingShapePhantom has not been added to an hkpWorld.");
+    if (!input)
+    {
+        input = m_world->getCollisionInput();
+    }
+    for (int i = m_collisionDetails.getSize() - 1; i >= 0; --i)
+    {
+        hkpCollisionDetail & detail = m_collisionDetails[i];
+        detail.m_agent->getClosestPoints(m_collidable, *detail.m_collidable, *input, collector);
+    }
+}
+
+void hkpCachingShapePhantom::getPenetrations(hkpCdBodyPairCollector & collector, hkpCollisionInput const * input)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+#line 196
+    HK_ASSERT2(0x14a410e1, m_world != HK_NULL, "hkpCachingShapePhantom has not been added to an hkpWorld.");
+    if (m_orderDirty)
+    {
+#line 198
+        HK_WARN_ONCE(0x5fe59c18, "Phantom queried for collidables without call to ensureDeterministicOrder(). The result is potentially nondeterministic.");
+    }
+    if (!input)
+    {
+        input = m_world->getCollisionInput();
+    }
+    for (int i = m_collisionDetails.getSize() - 1; i >= 0; --i)
+    {
+        hkpCollisionDetail & detail = m_collisionDetails[i];
+        detail.m_agent->getPenetrations(m_collidable, *detail.m_collidable, *input, collector);
+        if (collector.getEarlyOut())
+        {
+            break;
+        }
+    }
+}
+
+hkBool hkpCachingShapePhantom::isOverlappingCollidableAdded(hkpCollidable const * collidable)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+    for (int i = 0; i < m_collisionDetails.getSize(); ++i)
+    {
+        if (m_collisionDetails[i].m_collidable == collidable)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+void hkpCachingShapePhantom::addOverlappingCollidable(hkpCollidable * collidable)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    if (collidable->getShape())
+    {
+        hkpCollidableAccept accept = fireCollidableAdded(collidable);
+        if (accept == HK_COLLIDABLE_ACCEPT)
+        {
+            hkpCollisionDetail & detail = m_collisionDetails.expandOne();
+            hkpProcessCollisionInput input(*getWorld()->getCollisionInput());
+            input.m_collisionQualityInfo = input.m_dispatcher->getCollisionQualityInfo(1);
+            input.m_createPredictiveAgents = 0;
+            detail.m_agent = input.m_dispatcher->getNewCollisionAgent(m_collidable, *collidable, input, HK_NULL);
+            detail.m_collidable = collidable;
+            m_orderDirty = true;
+        }
+    }
+}
+
+void hkpCachingShapePhantom::removeOverlappingCollidable(hkpCollidable * collidable)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    hkpConstraintOwner owner;
+    if (collidable->getShape())
+    {
+        for (int i = m_collisionDetails.getSize() - 1; i >= 0; --i)
+        {
+            if (m_collisionDetails[i].m_collidable == collidable)
+            {
+                fireCollidableRemoved(collidable, true);
+                hkpCollisionAgent * agent = m_collisionDetails[i].m_agent;
+                if (agent)
+                {
+                    agent->cleanup(owner);
+                }
+                m_collisionDetails.removeAt(i);
+                m_orderDirty = true;
+                return;
+            }
+        }
+        fireCollidableRemoved(collidable, false);
+    }
+}
+
+void hkpCachingShapePhantom::updateShapeCollectionFilter()
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+#line 289
+    HK_ASSERT2(0x14a410e1, m_world != HK_NULL, "hkpCachingShapePhantom has not been added to an hkpWorld.");
+    hkpCollisionInput collisionInput = *getWorld()->getCollisionInput();
+    hkpConstraintOwner constraintOwner;
+    for (int i = 0; i < m_collisionDetails.getSize(); ++i)
+    {
+        m_collisionDetails[i].m_agent->updateShapeCollectionFilter(m_collidable,
+            *m_collisionDetails[i].m_collidable, collisionInput, constraintOwner);
+    }
+}
+
+void hkpCachingShapePhantom::calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+    hkpPhantom::calcContentStatistics(collector, &hkpPhantomClass);
+    collector->addArray("AgentPtr", m_collisionDetails);
+    collector->pushDir("agents");
+    for (int i = 0; i < m_collisionDetails.getSize(); ++i)
+    {
+        collector->addReferencedObject(HK_NULL, m_collisionDetails[i].m_agent, 0);
+    }
+    collector->popDir();
+}
+
+void hkpCachingShapePhantom::deallocateInternalArrays()
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    if (!m_collisionDetails.getSize())
+    {
+        m_collisionDetails.clearAndDeallocate();
+    }
+    else
+    {
+#line 328
+        HK_WARN(0x234f224e, "Phantom at address " << this << " has non-zero m_collisionDetails array.\nPlease call in-place destructor to deallocate.\n");
+    }
+    hkpShapePhantom::deallocateInternalArrays();
+}
+
+void hkpCachingShapePhantom::ensureDeterministicOrder()
+{
+    if (m_orderDirty)
+    {
+        hkAlgorithm::quickSort(m_collisionDetails.begin(), m_collisionDetails.getSize(), OrderByUid());
+        m_orderDirty = false;
+    }
+}
 
 /* ---------- reverse engineering */
 

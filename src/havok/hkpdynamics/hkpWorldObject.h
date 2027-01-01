@@ -50,6 +50,8 @@ public:
 
     virtual hkWorldOperation::Result setShape(hkpShape const * shape);
 
+    hkMultiThreadCheck const & getMultiThreadCheck() const;
+    void copyProperties(hkpWorldObject const * other);
     hkpCollidable * getCollidableRw();
     hkMultiThreadCheck & getMultiThreadCheck();
 

@@ -8,6 +8,11 @@
 
 /* ---------- definitions */
 
+class hkAabb;
+class hkBitField;
+class hkpMoppCode;
+class hkpShapeContainer;
+
 #include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkbase/hkArrayInline.h"
 
@@ -26,6 +31,12 @@ protected:
 class hkpRemoveTerminalsMoppModifier : public hkReferencedObject, public hkpMoppModifier
 {
 public:
+    hkpRemoveTerminalsMoppModifier(const hkpMoppCode * code, const hkpShapeContainer * container, const hkArray<unsigned int> & shapes);
+    hkpRemoveTerminalsMoppModifier(const hkpMoppCode * code, const hkAabb & bounds, const hkArray<unsigned int> & shapes);
+    void applyRemoveTerminals(hkpMoppCode * code);
+    void undoRemoveTerminals(hkpMoppCode * code);
+
+
     static hkClass const & staticClass();
     static struct hkInternalClassMember const Members[];
 
@@ -51,9 +62,22 @@ public:
     hkArray<unsigned int> const * m_tempShapesToRemove;
 
 protected:
+    hkpRemoveTerminalsMoppModifier();
+
     virtual hkBool shouldTerminalBeRemoved(unsigned int terminal, unsigned int const * properties);
     virtual void addTerminalRemoveInfo(int offset);
 };
+
+class hkpRemoveTerminalsMoppModifier2 : public hkpRemoveTerminalsMoppModifier
+{
+public:
+    hkpRemoveTerminalsMoppModifier2(const hkpMoppCode * code, const hkBitField & enabled);
+
+protected:
+    virtual hkBool shouldTerminalBeRemoved(unsigned int terminal, unsigned int const * properties);
+    const hkBitField * m_tempEnabled;
+};
+
 
 
 /* ---------- prototypes */

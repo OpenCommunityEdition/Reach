@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkBaseTypes.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,18 @@
 struct hkSubString
 {
     hkSubString(char const * str);
+
+    hkSubString() : m_start(HK_NULL), m_end(HK_NULL) {}
+    hkSubString(char const * start, char const * end) : m_start(start), m_end(end) {}
+    void operator=(hkSubString const & other)
+    {
+        m_start = other.m_start;
+        m_end = other.m_end;
+    }
+
+    hkBool operator==(char const * text) const;
+    int length() const;
+    int getInt() const;
 
     void empty()
     {

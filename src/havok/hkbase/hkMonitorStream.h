@@ -25,6 +25,11 @@ public:
         void setTime();
     };
 
+    struct TimerBeginListCommand : public TimerCommand
+    {
+        char const * m_firstSplit;
+    };
+
     static hkMonitorStream & getInstance();
     hkBool memoryAvailable();
     char * getEnd();
@@ -82,6 +87,19 @@ class hkTimeFunctionHelper
 public:
     ~hkTimeFunctionHelper();
 };
+
+#define HK_MONITOR_TIMER_LIST(label, split) \
+    do { \
+        hkMonitorStream & stream = hkMonitorStream::getInstance(); \
+        if (stream.memoryAvailable()) \
+        { \
+            hkMonitorStream::TimerBeginListCommand * command = reinterpret_cast<hkMonitorStream::TimerBeginListCommand *>(stream.getEnd()); \
+            command->m_commandAndMonitor = label; \
+            command->m_firstSplit = split; \
+            command->setTime(); \
+            stream.setEnd(reinterpret_cast<char *>(command + 1)); \
+        } \
+    } while (0)
 
 /* ---------- prototypes */
 

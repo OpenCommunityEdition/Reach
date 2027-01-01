@@ -19,10 +19,12 @@ struct hkIsPodType<unsigned short> : public hkTraitBool<true>
 {
 };
 
+#ifndef HK_UINT_IS_POD
 template<>
 struct hkIsPodType<unsigned int> : public hkTraitBool<true>
 {
 };
+#endif
 
 class hkxIndexBuffer : public hkReferencedObject
 {

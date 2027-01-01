@@ -26,6 +26,8 @@ protected:
 
 /* ---------- prototypes */
 
+extern "C" void hkMoppModifyVirtualMachine_queryAabb(const class hkpMoppCode * code, const class hkAabb & bounds, class hkpMoppModifier * modifier);
+
 /* ---------- globals */
 
 /* ---------- public code */

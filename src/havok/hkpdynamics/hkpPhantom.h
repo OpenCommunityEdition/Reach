@@ -16,11 +16,15 @@ class hkpPhantomListener;
 class hkpPhantomOverlapListener;
 class hkpCollidable;
 class hkAabb;
+extern hkClass const hkpPhantomClass;
+enum hkpCollidableAccept { HK_COLLIDABLE_ACCEPT, HK_COLLIDABLE_REJECT };
+enum hkpPhantomType { HK_PHANTOM_AABB, HK_PHANTOM_SIMPLE_SHAPE, HK_PHANTOM_CACHING_SHAPE };
 enum hkpPhantomType;
 
 class hkpPhantom : public hkpWorldObject
 {
 public:
+    static void * operator new(unsigned int size);
     static void * operator new(unsigned int, void * storage)
     {
         return storage;
@@ -55,6 +59,9 @@ public:
     void firePhantomShapeSet();
 
 protected:
+    hkpCollidableAccept fireCollidableAdded(hkpCollidable const * collidable);
+    void fireCollidableRemoved(hkpCollidable const * collidable, hkBool wasAdded);
+
     explicit hkpPhantom(hkpShape const * shape)
         : hkpWorldObject(shape, BROAD_PHASE_PHANTOM)
     {

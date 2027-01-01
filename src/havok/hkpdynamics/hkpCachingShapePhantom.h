@@ -21,6 +21,17 @@ public:
         hkpCollidable * m_collidable;
     };
 
+    class OrderByUid
+    {
+    public:
+        hkBool operator()(hkpCollisionDetail const & a, hkpCollisionDetail const & b)
+        {
+            return a.m_collidable->getBroadPhaseHandle()->m_id < b.m_collidable->getBroadPhaseHandle()->m_id;
+        }
+    };
+
+    hkpCachingShapePhantom(hkpShape const * shape, hkTransform const & transform, unsigned int filterInfo);
+
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 

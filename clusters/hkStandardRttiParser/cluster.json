@@ -1,0 +1,104 @@
+{
+  "cluster": "hkStandardRttiParser",
+  "description": "havok/hkbase/hkStandardRttiParser.cpp (13 functions, 4532 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkStandardRttiParser.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkStandardRttiParser.h",
+    "src/havok/hkbase/hkSubString.h"
+  ],
+  "functions": [
+    {
+      "name": "?parseTokens@hkStandardRttiParser@@KA?AVhkBool@@ABUhkSubString@@AAUTokenContainer@1@@Z",
+      "symbol": "?parseTokens@hkStandardRttiParser@@KA?AVhkBool@@ABUhkSubString@@AAUTokenContainer@1@@Z",
+      "rva": "0x83f11f80",
+      "size_bytes": 1244,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    },
+    {
+      "name": "?_parseTerminalType@hkStandardRttiParser@@KAPAUNode@hkRttiParser@@AAUTokenRange@1@AAUAllocator@3@@Z",
+      "symbol": "?_parseTerminalType@hkStandardRttiParser@@KAPAUNode@hkRttiParser@@AAUTokenRange@1@AAUAllocator@3@@Z",
+      "rva": "0x83f12460",
+      "size_bytes": 956,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    },
+    {
+      "name": "?_parseType@hkStandardRttiParser@@KAPAUNode@hkRttiParser@@AAUTokenRange@1@AAUAllocator@3@@Z",
+      "symbol": "?_parseType@hkStandardRttiParser@@KAPAUNode@hkRttiParser@@AAUTokenRange@1@AAUAllocator@3@@Z",
+      "rva": "0x83f12820",
+      "size_bytes": 512,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    },
+    {
+      "name": "?calcBuiltInType@hkStandardRttiParser@@KA?AW4Type@hkRttiParser@@ABUhkSubString@@@Z",
+      "symbol": "?calcBuiltInType@hkStandardRttiParser@@KA?AW4Type@hkRttiParser@@ABUhkSubString@@@Z",
+      "rva": "0x83f12a20",
+      "size_bytes": 972,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    },
+    {
+      "name": "?parseType@hkStandardRttiParser@@SAPAUNode@hkRttiParser@@ABUhkSubString@@AAUAllocator@3@@Z",
+      "symbol": "?parseType@hkStandardRttiParser@@SAPAUNode@hkRttiParser@@ABUhkSubString@@AAUAllocator@3@@Z",
+      "rva": "0x83f12df0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    },
+    {
+      "name": "??0hkSubString@@QAA@PBD0@Z",
+      "symbol": "??0hkSubString@@QAA@PBD0@Z",
+      "rva": "0x83f12e78",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    },
+    {
+      "name": "??0hkSubString@@QAA@XZ",
+      "symbol": "??0hkSubString@@QAA@XZ",
+      "rva": "0x83f12ea8",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    },
+    {
+      "name": "?addToken@TokenContainer@hkStandardRttiParser@@QAAXW4TokenType@2@ABUhkSubString@@W4Type@hkRttiParser@@@Z",
+      "symbol": "?addToken@TokenContainer@hkStandardRttiParser@@QAAXW4TokenType@2@ABUhkSubString@@W4Type@hkRttiParser@@@Z",
+      "rva": "0x83f12ed0",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    },
+    {
+      "name": "??4hkSubString@@QAAXABU0@@Z",
+      "symbol": "??4hkSubString@@QAAXABU0@@Z",
+      "rva": "0x83f12fb0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    },
+    {
+      "name": "?isLetter@hkStandardRttiParser@@KA?AVhkBool@@D@Z",
+      "symbol": "?isLetter@hkStandardRttiParser@@KA?AVhkBool@@D@Z",
+      "rva": "0x83f12fe0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    },
+    {
+      "name": "?isDigit@hkStandardRttiParser@@KA?AVhkBool@@D@Z",
+      "symbol": "?isDigit@hkStandardRttiParser@@KA?AVhkBool@@D@Z",
+      "rva": "0x83f13068",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    },
+    {
+      "name": "??0TokenContainer@hkStandardRttiParser@@QAA@XZ",
+      "symbol": "??0TokenContainer@hkStandardRttiParser@@QAA@XZ",
+      "rva": "0x83f130d0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    },
+    {
+      "name": "??0Token@hkStandardRttiParser@@QAA@XZ",
+      "symbol": "??0Token@hkStandardRttiParser@@QAA@XZ",
+      "rva": "0x83f13120",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkStandardRttiParser.cpp"
+    }
+  ]
+}

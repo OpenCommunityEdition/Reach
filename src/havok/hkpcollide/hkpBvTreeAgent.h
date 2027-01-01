@@ -10,6 +10,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkResult.h"
+#include "havok/hkbase/hkArrayUtil.h"
+
+class hkTransform;
+class hkVector4;
+class hkAabb;
+
 class hkpCollisionDispatcher;
 
 class hkpBvTreeAgent
@@ -23,6 +30,10 @@ public:
 
     static void staticGetPenetrations(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpCdBodyPairCollector &);
     static void staticGetClosestPoints(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpCdPointCollector &);
+    static void staticLinearCast(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpLinearCastCollisionInput const & input, hkpCdPointCollector & collector, hkpCdPointCollector * startCollector);
+    static hkResult calcAabbAndQueryTree(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkTransform const & bTa,
+        hkVector4 const & tim, hkpProcessCollisionInput const & input, hkAabb * cachedAabb, hkArray<unsigned int> & hits);
+
     static void registerAgent(hkpCollisionDispatcher * dispatcher);
 };
 

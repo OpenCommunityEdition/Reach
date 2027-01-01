@@ -19,6 +19,10 @@ class hkpCdBodyPairCollector;
 class hkpShapePhantom : public hkpPhantom
 {
 public:
+    hkpShapePhantom(hkpShape const * shape, hkTransform const & transform);
+    void setPosition(hkVector4 const & position, float extraTolerance);
+    void setTransform(hkTransform const & transform);
+
     explicit hkpShapePhantom(hkFinishLoadedObjectFlag flag)
         : hkpPhantom(flag)
     {

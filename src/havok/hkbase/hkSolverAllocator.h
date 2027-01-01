@@ -18,8 +18,11 @@ public:
     {
         char * m_start;
         int m_size;
+
+        char * getEnd() { return m_start + m_size; }
     };
 
+    static void operator delete(void * p);
     hkSolverAllocator();
     virtual ~hkSolverAllocator();
     void setBuffer(void * p, int size);

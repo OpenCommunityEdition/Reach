@@ -14,6 +14,8 @@
 class hkpNullCollisionFilter : public hkpCollisionFilter
 {
 public:
+    hkpNullCollisionFilter();
+
     static hkClass const & staticClass();
 
     explicit hkpNullCollisionFilter(hkFinishLoadedObjectFlag flag)

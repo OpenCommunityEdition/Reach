@@ -59,6 +59,26 @@ struct hkpAgentNnTrack
     hkArray<hkpAgentNnSector *> m_sectors;
 };
 
+struct hkpAgent3Input
+{
+    hkpAgent3Input();
+
+    hkPadSpu<hkpCdBody const *> m_bodyA;
+    hkPadSpu<hkpCdBody const *> m_bodyB;
+    hkPadSpu<hkpCdBody const *> m_bodyBInWorld;
+    hkPadSpu<hkpProcessCollisionInput const *> m_input;
+    hkPadSpu<hkpContactMgr *> m_contactMgr;
+    hkTransform m_aTb;
+};
+
+struct hkpAgent3ProcessInput : hkpAgent3Input
+{
+    hkpAgent3ProcessInput();
+
+    hkPadSpu<float> m_distAtT1;
+    hkVector4 m_linearTimInfo;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

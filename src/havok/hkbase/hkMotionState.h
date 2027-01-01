@@ -13,11 +13,13 @@
 #include "havok/hkbase/hkSweptTransform.h"
 #include "havok/hkbase/hkVector4.h"
 
+class hkQuaternion;
 extern hkClass const hkSweptTransformClass;
 
 class hkMotionState
 {
 public:
+    void initMotionState(hkVector4 const & position, hkQuaternion const & rotation);
     hkMotionState();
     hkTransform & getTransform();
     static hkClass const & staticClass();

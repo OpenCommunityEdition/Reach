@@ -1,0 +1,79 @@
+{
+  "cluster": "hkpShapePhantom",
+  "description": "havok/hkpdynamics/hkpShapePhantom.cpp (8 functions, 2512 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpShapePhantom.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMotionState.h",
+    "src/havok/hkbase/hkQuaternion.h",
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkpcollide/hkpCdBodyClass.h",
+    "src/havok/hkpcollide/hkpCollidable.h",
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h",
+    "src/havok/hkpdynamics/hkpPhantom.h",
+    "src/havok/hkpdynamics/hkpShapePhantom.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkpdynamics/hkpWorldObject.h",
+    "src/havok/hkpdynamics/hkpWorldOperationQueue.h",
+    "src/havok/hkpdynamics/hkpWorldOperationUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpShapePhantom@@QAA@PBVhkpShape@@ABVhkTransform@@@Z",
+      "symbol": "??0hkpShapePhantom@@QAA@PBVhkpShape@@ABVhkTransform@@@Z",
+      "rva": "0x84649f90",
+      "size_bytes": 336,
+      "tu_file": "src/havok/hkpdynamics/hkpShapePhantom.cpp"
+    },
+    {
+      "name": "?getMotionState@hkpShapePhantom@@UAAPAVhkMotionState@@XZ",
+      "symbol": "?getMotionState@hkpShapePhantom@@UAAPAVhkMotionState@@XZ",
+      "rva": "0x8464a0e0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpShapePhantom.cpp"
+    },
+    {
+      "name": "?setTransform@hkpShapePhantom@@QAAXABVhkTransform@@@Z",
+      "symbol": "?setTransform@hkpShapePhantom@@QAAXABVhkTransform@@@Z",
+      "rva": "0x8464a150",
+      "size_bytes": 460,
+      "tu_file": "src/havok/hkpdynamics/hkpShapePhantom.cpp"
+    },
+    {
+      "name": "?setPosition@hkpShapePhantom@@QAAXABVhkVector4@@M@Z",
+      "symbol": "?setPosition@hkpShapePhantom@@QAAXABVhkVector4@@M@Z",
+      "rva": "0x8464a320",
+      "size_bytes": 288,
+      "tu_file": "src/havok/hkpdynamics/hkpShapePhantom.cpp"
+    },
+    {
+      "name": "?calcAabb@hkpShapePhantom@@UAAXAAVhkAabb@@@Z",
+      "symbol": "?calcAabb@hkpShapePhantom@@UAAXAAVhkAabb@@@Z",
+      "rva": "0x8464a440",
+      "size_bytes": 540,
+      "tu_file": "src/havok/hkpdynamics/hkpShapePhantom.cpp"
+    },
+    {
+      "name": "?deallocateInternalArrays@hkpShapePhantom@@UAAXXZ",
+      "symbol": "?deallocateInternalArrays@hkpShapePhantom@@UAAXXZ",
+      "rva": "0x8464a660",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpShapePhantom.cpp"
+    },
+    {
+      "name": "?setShape@hkpShapePhantom@@UAA?AW4Result@hkWorldOperation@@PBVhkpShape@@@Z",
+      "symbol": "?setShape@hkpShapePhantom@@UAA?AW4Result@hkWorldOperation@@PBVhkpShape@@@Z",
+      "rva": "0x8464a6d0",
+      "size_bytes": 552,
+      "tu_file": "src/havok/hkpdynamics/hkpShapePhantom.cpp"
+    },
+    {
+      "name": "??0hkpPhantom@@IAA@PBVhkpShape@@@Z",
+      "symbol": "??0hkpPhantom@@IAA@PBVhkpShape@@@Z",
+      "rva": "0x8464a8f8",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpShapePhantom.cpp"
+    }
+  ]
+}

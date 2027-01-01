@@ -54,6 +54,10 @@ class hkpContactImpulseLimitBreachedListener;
 class hkpWorld : public hkReferencedObject
 {
 public:
+    hkpCollisionDispatcher * getCollisionDispatcher() const;
+    hkpProcessCollisionInput const * getCollisionInput() const;
+    hkMultiThreadCheck & getMultiThreadCheck() const;
+
     hkBool removeEntity(hkpEntity * entity);
     float getCurrentTime() const;
     hkpBroadPhase * getBroadPhase();

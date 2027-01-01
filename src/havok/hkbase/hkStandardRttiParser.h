@@ -4,9 +4,17 @@
 
 /* ---------- headers */
 
+#include "havok\hkbase\hkRttiParser.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkStandardRttiParser
+{
+public:
+    static hkRttiParser::Node * parseType(hkSubString const & name, hkRttiParser::Allocator & allocator);
+};
 
 /* ---------- prototypes */
 

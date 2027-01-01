@@ -16,6 +16,8 @@ class hkMotionState;
 
 namespace hkSweptTransformUtil
 {
+    void calcTimInfo(hkMotionState const & a, hkMotionState const & b, float deltaTime, hkVector4 & tim);
+
     void lerp2(hkSweptTransform const & st, float time, hkTransform & result);
     void lerp2Ha(hkSweptTransform const & st, float time, float offset, hkTransform & result);
     void lerp2Rel(hkSweptTransform const & st, float t, hkTransform & result);

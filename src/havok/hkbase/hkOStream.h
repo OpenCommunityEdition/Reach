@@ -34,6 +34,7 @@ public:
 
     void printf(char const * format, ...);
     hkOstream & operator<<(char const * s);
+    hkOstream & operator<<(char c);
     hkOstream & operator<<(int value);
     hkOstream & operator<<(void const * p);
 

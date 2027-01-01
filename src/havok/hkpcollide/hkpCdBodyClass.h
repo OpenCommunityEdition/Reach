@@ -17,10 +17,14 @@ class hkpShape;
 class hkpCdBody
 {
 public:
+    void setMotionState(class hkMotionState const * state);
+    hkpCdBody(hkpShape const * shape, class hkTransform const * transform);
 
     class hkTransform const & getTransform() const;
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
+
+    class hkMotionState const * getMotionState() const;
 
     hkpCdBody() {}
     explicit hkpCdBody(hkpCdBody const * parent);

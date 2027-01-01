@@ -23,6 +23,8 @@ struct hkpProcessCollisionOutput;
 class hkpCollisionAgent : public hkReferencedObject
 {
 public:
+    static void * operator new(unsigned int size);
+
     static void operator delete(void * p);
 
     virtual void getPenetrations(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdBodyPairCollector &) = 0;

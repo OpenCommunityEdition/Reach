@@ -1,0 +1,237 @@
+{
+  "cluster": "hkSolverAllocator",
+  "description": "havok/hkbase/hkSolverAllocator.cpp (32 functions, 7488 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkSolverAllocator.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkSolverAllocator.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkSolverAllocator@@QAA@XZ",
+      "symbol": "??0hkSolverAllocator@@QAA@XZ",
+      "rva": "0x83ec3b18",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "??1hkSolverAllocator@@UAA@XZ",
+      "symbol": "??1hkSolverAllocator@@UAA@XZ",
+      "rva": "0x83ec3bc0",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?setBuffer@hkSolverAllocator@@QAAXPAXH@Z",
+      "symbol": "?setBuffer@hkSolverAllocator@@QAAXPAXH@Z",
+      "rva": "0x83ec3c10",
+      "size_bytes": 496,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?blockAlloc@hkSolverAllocator@@UAAPAXH@Z",
+      "symbol": "?blockAlloc@hkSolverAllocator@@UAAPAXH@Z",
+      "rva": "0x83ec3e00",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?blockFree@hkSolverAllocator@@UAAXPAXH@Z",
+      "symbol": "?blockFree@hkSolverAllocator@@UAAXPAXH@Z",
+      "rva": "0x83ec3ec0",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?bufAlloc@hkSolverAllocator@@UAAPAXAAHH@Z",
+      "symbol": "?bufAlloc@hkSolverAllocator@@UAAPAXAAHH@Z",
+      "rva": "0x83ec3f80",
+      "size_bytes": 1388,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?bufFree@hkSolverAllocator@@UAAXPAXHH@Z",
+      "symbol": "?bufFree@hkSolverAllocator@@UAAXPAXHH@Z",
+      "rva": "0x83ec44f0",
+      "size_bytes": 1104,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?canAllocSingleBlock@hkSolverAllocator@@UAA_NH@Z",
+      "symbol": "?canAllocSingleBlock@hkSolverAllocator@@UAA_NH@Z",
+      "rva": "0x83ec4940",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?getMemoryStatistics@hkSolverAllocator@@UAAXAAUMemoryStatistics@hkMemoryAllocator@@@Z",
+      "symbol": "?getMemoryStatistics@hkSolverAllocator@@UAAXAAUMemoryStatistics@hkMemoryAllocator@@@Z",
+      "rva": "0x83ec4988",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?resetPeakMemoryStatistics@hkSolverAllocator@@UAAXXZ",
+      "symbol": "?resetPeakMemoryStatistics@hkSolverAllocator@@UAAXXZ",
+      "rva": "0x83ec4a10",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?getAllocatedSize@hkSolverAllocator@@UAAHPBXH@Z",
+      "symbol": "?getAllocatedSize@hkSolverAllocator@@UAAHPBXH@Z",
+      "rva": "0x83ec4a38",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "merged_83EC4A50",
+      "symbol": "merged_83EC4A50",
+      "rva": "0x83ec4a50",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "??3hkSolverAllocator@@SAXPAX@Z",
+      "symbol": "??3hkSolverAllocator@@SAXPAX@Z",
+      "rva": "0x83ec4a98",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?getEnd@Element@hkSolverAllocator@@QAAPADXZ",
+      "symbol": "?getEnd@Element@hkSolverAllocator@@QAAPADXZ",
+      "rva": "0x83ec4aa0",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UElement@hkSolverAllocator@@@@QAA@PAUElement@hkSolverAllocator@@HH@Z",
+      "symbol": "??0?$hkArrayBase@UElement@hkSolverAllocator@@@@QAA@PAUElement@hkSolverAllocator@@HH@Z",
+      "rva": "0x83ec4ac0",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?_useExternalArray@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXPAUElement@hkSolverAllocator@@H@Z",
+      "symbol": "?_useExternalArray@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXPAUElement@hkSolverAllocator@@H@Z",
+      "rva": "0x83ec4c68",
+      "size_bytes": 344,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UElement@hkSolverAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UElement@hkSolverAllocator@@@@QAA@XZ",
+      "rva": "0x83ec4dc0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAAAUElement@hkSolverAllocator@@H@Z",
+      "symbol": "??A?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAAAUElement@hkSolverAllocator@@H@Z",
+      "rva": "0x83ec4f30",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?back@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAAAUElement@hkSolverAllocator@@XZ",
+      "symbol": "?back@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAAAUElement@hkSolverAllocator@@XZ",
+      "rva": "0x83ec4fd8",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UElement@hkSolverAllocator@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UElement@hkSolverAllocator@@@@QBAHXZ",
+      "rva": "0x83ec5070",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UElement@hkSolverAllocator@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UElement@hkSolverAllocator@@@@QBAHXZ",
+      "rva": "0x83ec5080",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?isEmpty@?$hkArrayBase@UElement@hkSolverAllocator@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?isEmpty@?$hkArrayBase@UElement@hkSolverAllocator@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x83ec5098",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?removeAtAndCopy@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXH@Z",
+      "symbol": "?removeAtAndCopy@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXH@Z",
+      "rva": "0x83ec50d8",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?popBack@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXH@Z",
+      "symbol": "?popBack@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXH@Z",
+      "rva": "0x83ec51f8",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?expandByUnchecked@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAPAUElement@hkSolverAllocator@@H@Z",
+      "symbol": "?expandByUnchecked@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAPAUElement@hkSolverAllocator@@H@Z",
+      "rva": "0x83ec52d8",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?_insertAt@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXAAVhkMemoryAllocator@@HABUElement@hkSolverAllocator@@@Z",
+      "symbol": "?_insertAt@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXAAVhkMemoryAllocator@@HABUElement@hkSolverAllocator@@@Z",
+      "rva": "0x83ec53c8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?_insertAt@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXAAVhkMemoryAllocator@@HPBUElement@hkSolverAllocator@@H@Z",
+      "symbol": "?_insertAt@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXAAVhkMemoryAllocator@@HPBUElement@hkSolverAllocator@@H@Z",
+      "rva": "0x83ec5410",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "??$destruct@UElement@hkSolverAllocator@@@hkArrayUtil@@SAXPAUElement@hkSolverAllocator@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UElement@hkSolverAllocator@@@hkArrayUtil@@SAXPAUElement@hkSolverAllocator@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83ec5460",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "??$construct@UElement@hkSolverAllocator@@@hkArrayUtil@@SAXPAUElement@hkSolverAllocator@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UElement@hkSolverAllocator@@@hkArrayUtil@@SAXPAUElement@hkSolverAllocator@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83ec54a0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?_spliceInto@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXAAVhkMemoryAllocator@@HHPBUElement@hkSolverAllocator@@H@Z",
+      "symbol": "?_spliceInto@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXAAVhkMemoryAllocator@@HHPBUElement@hkSolverAllocator@@H@Z",
+      "rva": "0x83ec5510",
+      "size_bytes": 572,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@UElement@hkSolverAllocator@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83ec5750",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    },
+    {
+      "name": "??$constructWithArray@UElement@hkSolverAllocator@@@hkArrayUtil@@SAXPAUElement@hkSolverAllocator@@HPBU12@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithArray@UElement@hkSolverAllocator@@@hkArrayUtil@@SAXPAUElement@hkSolverAllocator@@HPBU12@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83ec57e0",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkbase/hkSolverAllocator.cpp"
+    }
+  ]
+}

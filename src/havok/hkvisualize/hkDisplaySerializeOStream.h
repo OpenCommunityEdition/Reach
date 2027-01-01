@@ -4,9 +4,36 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkMemoryRouter.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+#include "havok/hkbase/hkOArchive.h"
+
+class hkVector4;
+class hkTransform;
+class hkDisplayGeometry;
+
+class hkDisplaySerializeOStream : public hkOArchive
+{
+public:
+    explicit hkDisplaySerializeOStream(hkStreamWriter * stream);
+    static void * operator new(unsigned int size)
+    {
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+        hkReferencedObject * object = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+        object->m_memSizeAndFlags = static_cast<hkUint16>(size);
+        return object;
+    }
+
+
+    static unsigned int computeBytesRequired(hkDisplayGeometry * geometry);
+    void writeDisplayGeometry(hkDisplayGeometry * geometry);
+    void writeQuadVector4(hkVector4 const & vector);
+    void writeTransform(hkTransform const & transform);
+};
 
 /* ---------- prototypes */
 

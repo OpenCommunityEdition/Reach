@@ -30,6 +30,15 @@ public:
     virtual void castSphere(hkpSphereCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const = 0;
 };
 
+struct hkpHeightFieldShape::CollideSpheresInput
+{
+    class hkSphere const * m_spheres;
+    int m_numSpheres;
+    float m_tolerance;
+};
+
+class hkpSampledHeightFieldBaseCinfo;
+
 class hkpSampledHeightFieldShape : public hkpHeightFieldShape
 {
 public:
@@ -40,6 +49,11 @@ public:
         HEIGHTFIELD_USER,
         HEIGHTFIELD_MAX_ID
     };
+
+    hkpSampledHeightFieldShape();
+    hkpSampledHeightFieldShape(hkpSampledHeightFieldBaseCinfo const & info, HeightFieldType type);
+    float getHeightAt(int x, int z) const;
+    hkBool getTriangleFlip() const;
 
     explicit hkpSampledHeightFieldShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpSampledHeightFieldShape();

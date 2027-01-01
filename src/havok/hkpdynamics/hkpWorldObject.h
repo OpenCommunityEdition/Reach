@@ -50,7 +50,12 @@ public:
 
     virtual hkWorldOperation::Result setShape(hkpShape const * shape);
 
+    hkpCollidable * getCollidableRw();
+    hkMultiThreadCheck & getMultiThreadCheck();
+
+
 protected:
+    hkpWorldObject(hkpShape const * shape, BroadPhaseType type);
     virtual hkMotionState * getMotionState() = 0;
 
     hkpWorld * m_world;

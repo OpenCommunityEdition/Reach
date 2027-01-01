@@ -16,6 +16,10 @@ class hkpCompressedSampledHeightFieldShape : public hkpSampledHeightFieldShape
 public:
     static hkClass const & staticClass();
 
+    hkpCompressedSampledHeightFieldShape(hkpSampledHeightFieldBaseCinfo const & info,
+        hkArray<unsigned short> & samples, float offset, float scale);
+    explicit hkpCompressedSampledHeightFieldShape(hkpSampledHeightFieldShape const * source);
+
     explicit hkpCompressedSampledHeightFieldShape(hkFinishLoadedObjectFlag flag)
         : hkpSampledHeightFieldShape(flag), m_storage(flag)
     {
@@ -47,6 +51,8 @@ public:
     float m_scale;
 
 protected:
+    unsigned short _compress(float value) const;
+
     float _decompress(unsigned short value) const
     {
         return float(value) * m_scale + m_offset;

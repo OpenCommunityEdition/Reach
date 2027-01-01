@@ -32,9 +32,9 @@ hkRttiParser::Node * hkRttiParserAllocator::newNode(hkRttiParser::Type type)
     hkRttiParser::Node * node = static_cast<hkRttiParser::Node *>(m_nodes.alloc());
     node->m_type = type;
     node->m_name.empty();
+    node->m_dimension = 0;
     node->m_contains = 0;
     node->m_next = 0;
-    node->m_dimension = 0;
     return node;
 }
 

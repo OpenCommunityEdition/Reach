@@ -1,0 +1,29 @@
+{
+  "cluster": "hkRttiParser",
+  "description": "havok/hkbase/hkRttiParser.cpp (2 functions, 836 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkRttiParser.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkOStream.h",
+    "src/havok/hkbase/hkRttiParser.h",
+    "src/havok/hkbase/hkStandardRttiParser.h",
+    "src/havok/hkbase/hkSubString.h"
+  ],
+  "functions": [
+    {
+      "name": "?dumpType@hkRttiParser@@SAXPAUNode@1@AAVhkOstream@@@Z",
+      "symbol": "?dumpType@hkRttiParser@@SAXPAUNode@1@AAVhkOstream@@@Z",
+      "rva": "0x83f0f2b8",
+      "size_bytes": 760,
+      "tu_file": "src/havok/hkbase/hkRttiParser.cpp"
+    },
+    {
+      "name": "?parseType@hkRttiParser@@SAPAUNode@1@ABVtype_info@@AAUAllocator@1@@Z",
+      "symbol": "?parseType@hkRttiParser@@SAPAUNode@1@ABVtype_info@@AAUAllocator@1@@Z",
+      "rva": "0x83f0f5b0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkRttiParser.cpp"
+    }
+  ]
+}

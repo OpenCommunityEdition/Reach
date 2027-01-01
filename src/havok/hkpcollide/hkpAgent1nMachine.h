@@ -15,6 +15,31 @@ struct __declspec(align(16)) hkpAgent1nMachineEntry : hkpAgentEntry
     unsigned int m_shapeKey;
 };
 
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpcollide/hkpAgent1nTrack.h"
+#include "havok/hkpcollide/hkpShapeContainer.h"
+
+struct __declspec(align(16)) hkpAgent1nMachine_VisitorInput
+{
+    hkpCdBody const * m_bodyA;
+    hkpCdBody const * m_bodyB;
+    hkpShapeContainer const * m_containerA;
+    hkpShapeContainer const * m_containerB;
+    hkpCollisionInput const * m_input;
+    hkpContactMgr * m_contactMgr;
+    hkpConstraintOwner * m_constraintOwner;
+};
+
+extern "C"
+{
+    void hkAgent1nMachine_Create(hkpAgent1nTrack * track);
+    void hkAgent1nMachine_Destroy(hkpAgent1nTrack * track, hkpCollisionDispatcher * dispatcher, hkpContactMgr * mgr, hkpConstraintOwner & owner);
+    void hkAgent1nMachine_Process(hkpAgent1nTrack * track, hkpAgent3ProcessInput const & input, hkpShapeContainer const * container, hkpShapeKey const * keys, hkpProcessCollisionOutput & output);
+    void hkAgent1nMachine_UpdateShapeCollectionFilter(hkpAgent1nTrack * track, hkpAgent1nMachine_VisitorInput & input);
+    void hkAgent1nMachine_InvalidateTim(hkpAgent1nTrack * track, hkpCollisionInput const & input);
+    void hkAgent1nMachine_WarpTime(hkpAgent1nTrack * track, float oldTime, float newTime, hkpCollisionInput const & input);
+}
+
 /* ---------- prototypes */
 
 /* ---------- globals */

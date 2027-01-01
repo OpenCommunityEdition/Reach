@@ -14,6 +14,9 @@
 class hkpMalleableConstraintData : public hkpConstraintData
 {
 public:
+    hkpConstraintData * getWrappedConstraintData();
+    hkpConstraintData const * getWrappedConstraintData() const;
+
     virtual hkBool isValid() const;
     virtual int getType() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;

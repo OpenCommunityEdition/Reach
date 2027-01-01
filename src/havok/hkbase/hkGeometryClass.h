@@ -19,6 +19,8 @@ struct hkGeometry
     {
         static hkClass const & staticClass();
 
+        void set(int a, int b, int c, int material = -1);
+
         int m_a;
         int m_b;
         int m_c;
@@ -45,6 +47,9 @@ struct hkGeometry
             hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkGeometry));
         }
     }
+
+    hkGeometry();
+    static void * operator new(unsigned int size);
 
     explicit hkGeometry(hkFinishLoadedObjectFlag flag)
         : m_vertices(flag), m_triangles(flag)

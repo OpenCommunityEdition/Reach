@@ -17,6 +17,8 @@ public:
     static hkTransform const & getIdentity();
     void setTranslation(hkVector4 const & v);
     hkTransform();
+    void setMulInverseMul(hkTransform const & a, hkTransform const & b);
+    void set(class hkQuaternion const & rotation, hkVector4 const & translation);
     void setIdentity();
     hkRotation & getRotation();
     void setRotation(class hkQuaternion const & rotation);

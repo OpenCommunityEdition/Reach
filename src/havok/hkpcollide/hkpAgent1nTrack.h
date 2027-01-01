@@ -48,5 +48,8 @@ struct hkpAgent1nSector
 
 struct hkpAgent1nTrack
 {
+    hkpAgent1nTrack();
+    ~hkpAgent1nTrack();
+
     hkArray<hkpAgent1nSector *> m_sectors;
 };

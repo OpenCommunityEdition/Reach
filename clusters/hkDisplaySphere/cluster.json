@@ -1,0 +1,76 @@
+{
+  "cluster": "hkDisplaySphere",
+  "description": "havok/hkvisualize/hkDisplaySphere.cpp (8 functions, 3784 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkDisplaySphere.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkGeometryClass.h",
+    "src/havok/hkbase/hkQuaternion.h",
+    "src/havok/hkbase/hkSphereClass.h",
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkvisualize/hkDisplayGeometry.h",
+    "src/havok/hkvisualize/hkDisplaySphere.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkDisplaySphere@@QAA@ABVhkSphere@@HH@Z",
+      "symbol": "??0hkDisplaySphere@@QAA@ABVhkSphere@@HH@Z",
+      "rva": "0x8481aac0",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySphere.cpp"
+    },
+    {
+      "name": "?buildGeometry@hkDisplaySphere@@UAAXXZ",
+      "symbol": "?buildGeometry@hkDisplaySphere@@UAAXXZ",
+      "rva": "0x8481aba8",
+      "size_bytes": 2348,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySphere.cpp"
+    },
+    {
+      "name": "?_subdivideRecursive@@YAXAAUhkGeometry@@HMM@Z",
+      "symbol": "?_subdivideRecursive@@YAXAAUhkGeometry@@HMM@Z",
+      "rva": "0x8481b4d8",
+      "size_bytes": 788,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySphere.cpp"
+    },
+    {
+      "name": "?getWireframeGeometry@hkDisplaySphere@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getWireframeGeometry@hkDisplaySphere@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8481b7f0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySphere.cpp"
+    },
+    {
+      "name": "merged_8481B800",
+      "symbol": "merged_8481B800",
+      "rva": "0x8481b800",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySphere.cpp"
+    },
+    {
+      "name": "??1hkDisplaySphere@@UAA@XZ",
+      "symbol": "??1hkDisplaySphere@@UAA@XZ",
+      "rva": "0x8481b848",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySphere.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@UTriangle@hkGeometry@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@UTriangle@hkGeometry@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x8481b870",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySphere.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@UTriangle@hkGeometry@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@UTriangle@hkGeometry@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x8481b8d0",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkvisualize/hkDisplaySphere.cpp"
+    }
+  ]
+}

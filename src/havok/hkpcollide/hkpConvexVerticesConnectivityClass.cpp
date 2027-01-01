@@ -12,6 +12,49 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpConvexVerticesConnectivityClass_Members[] =
+{
+    { "vertexIndices", 0, 0, 22, 6, 0, 0, offsetof(hkpConvexVerticesConnectivity, m_vertexIndices), 0 },
+    { "numVerticesPerFace", 0, 0, 22, 4, 0, 0, offsetof(hkpConvexVerticesConnectivity, m_numVerticesPerFace), 0 }
+};
+
+hkClass const hkpConvexVerticesConnectivityClass(
+    "hkpConvexVerticesConnectivity", &hkReferencedObjectClass, sizeof(hkpConvexVerticesConnectivity), 0, 0,
+    0, 0, reinterpret_cast<hkClassMember const *>(hkpConvexVerticesConnectivityClass_Members), 2, 0, 0, 0, 0);
+
+hkClass const & hkpConvexVerticesConnectivity::staticClass()
+{
+    return hkpConvexVerticesConnectivityClass;
+}
+
+void finishLoadedObjecthkpConvexVerticesConnectivity(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpConvexVerticesConnectivity(flag);
+}
+
+void cleanupLoadedObjecthkpConvexVerticesConnectivity(void * object)
+{
+    static_cast<hkpConvexVerticesConnectivity *>(object)->~hkpConvexVerticesConnectivity();
+}
+
+void const * getVtablehkpConvexVerticesConnectivity()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        __declspec(align(16)) char bytes[sizeof(hkpConvexVerticesConnectivity)];
+    } storage;
+    new (storage.bytes) hkpConvexVerticesConnectivity(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpConvexVerticesConnectivityTypeInfo("hkpConvexVerticesConnectivity", finishLoadedObjecthkpConvexVerticesConnectivity, cleanupLoadedObjecthkpConvexVerticesConnectivity, getVtablehkpConvexVerticesConnectivity());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

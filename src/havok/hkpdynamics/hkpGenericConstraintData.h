@@ -27,6 +27,8 @@ public:
     explicit hkpGenericConstraintData(hkFinishLoadedObjectFlag flag);
     virtual ~hkpGenericConstraintData();
 
+    hkpGenericConstraintDataScheme * getScheme();
+
     hkpBridgeAtoms m_atoms;
     hkpGenericConstraintDataScheme m_scheme;
 };

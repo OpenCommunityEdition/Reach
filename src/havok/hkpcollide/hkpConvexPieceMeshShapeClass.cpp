@@ -12,6 +12,50 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+hkInternalClassMember const hkpConvexPieceMeshShape::Members[] =
+{
+    { "convexPieceStream", &hkpConvexPieceStreamDataClass, 0, 20, 25, 0, 0, offsetof(hkpConvexPieceMeshShape, m_convexPieceStream), 0 },
+    { "displayMesh", &hkpShapeCollectionClass, 0, 20, 25, 0, 0, offsetof(hkpConvexPieceMeshShape, m_displayMesh), 0 },
+    { "radius", 0, 0, 11, 0, 0, 0, offsetof(hkpConvexPieceMeshShape, m_radius), 0 }
+};
+
+hkClass const hkpConvexPieceMeshShapeClass(
+    "hkpConvexPieceMeshShape", &hkpShapeCollectionClass, sizeof(hkpConvexPieceMeshShape), 0, 0,
+    0, 0, reinterpret_cast<hkClassMember const *>(hkpConvexPieceMeshShape::Members), 3, 0, 0, 0, 0);
+
+hkClass const & hkpConvexPieceMeshShape::staticClass()
+{
+    return hkpConvexPieceMeshShapeClass;
+}
+
+void finishLoadedObjecthkpConvexPieceMeshShape(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpConvexPieceMeshShape(flag);
+}
+
+void cleanupLoadedObjecthkpConvexPieceMeshShape(void * object)
+{
+    static_cast<hkpConvexPieceMeshShape *>(object)->~hkpConvexPieceMeshShape();
+}
+
+void const * getVtablehkpConvexPieceMeshShape()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        __declspec(align(16)) char bytes[sizeof(hkpConvexPieceMeshShape)];
+    } storage;
+    new (storage.bytes) hkpConvexPieceMeshShape(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpConvexPieceMeshShapeTypeInfo("hkpConvexPieceMeshShape", finishLoadedObjecthkpConvexPieceMeshShape, cleanupLoadedObjecthkpConvexPieceMeshShape, getVtablehkpConvexPieceMeshShape());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

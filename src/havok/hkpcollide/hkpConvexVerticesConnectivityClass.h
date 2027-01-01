@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpConvexVerticesConnectivity.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkpConvexVerticesConnectivityClass;
+extern hkTypeInfo const hkpConvexVerticesConnectivityTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

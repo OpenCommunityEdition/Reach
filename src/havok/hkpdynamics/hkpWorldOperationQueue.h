@@ -12,6 +12,8 @@
 
 class hkpConstraintCollisionFilter;
 class hkpConstraintInstance;
+class hkpWorldObject;
+class hkpShape;
 
 namespace hkWorldOperation
 {
@@ -21,6 +23,15 @@ namespace hkWorldOperation
     {
         explicit BaseOperation(Type type);
         Type m_type;
+    };
+
+    enum Result { POSTPONED, DONE };
+
+    struct SetWorldObjectShape : public BaseOperation
+    {
+        SetWorldObjectShape();
+        hkpWorldObject * m_worldObject;
+        hkpShape const * m_shape;
     };
 
     struct ConstraintCollisionFilterConstraintBroken : public BaseOperation

@@ -28,6 +28,14 @@ private:
     int m_size;
 };
 
+template<typename T>
+class hkLocalBuffer : public hkFixedArray<T>
+{
+public:
+    hkLocalBuffer(int size, char const * name);
+    ~hkLocalBuffer();
+};
+
 class hkUnionFind
 {
 public:

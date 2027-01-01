@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpConvexPieceMeshShape.h"
+
+extern hkClass const hkpConvexPieceStreamDataClass;
+
+extern hkClass const hkpShapeCollectionClass;
+extern hkClass const hkpConvexPieceMeshShapeClass;
+extern hkTypeInfo const hkpConvexPieceMeshShapeTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

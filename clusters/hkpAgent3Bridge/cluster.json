@@ -1,0 +1,100 @@
+{
+  "cluster": "hkpAgent3Bridge",
+  "description": "havok/hkpcollide/hkpAgent3Bridge.cpp (12 functions, 1752 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkStatisticsCollector.h",
+    "src/havok/hkpcollide/hkpAgent3Bridge.h",
+    "src/havok/hkpcollide/hkpAgentNnMachine.h",
+    "src/havok/hkpcollide/hkpCollisionAgent.h",
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerAgent3@hkAgent3Bridge@@YAHPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?registerAgent3@hkAgent3Bridge@@YAHPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fd9e20",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+    },
+    {
+      "name": "?create@hkAgent3Bridge@@YAPAXABUhkpAgent3Input@@PAUhkpAgentEntry@@PAX@Z",
+      "symbol": "?create@hkAgent3Bridge@@YAPAXABUhkpAgent3Input@@PAUhkpAgentEntry@@PAX@Z",
+      "rva": "0x83fd9ef8",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+    },
+    {
+      "name": "?process@hkAgent3Bridge@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?process@hkAgent3Bridge@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x83fd9fc8",
+      "size_bytes": 376,
+      "tu_file": "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+    },
+    {
+      "name": "?destroy@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXPAVhkpContactMgr@@AAVhkpConstraintOwner@@PAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?destroy@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXPAVhkpContactMgr@@AAVhkpConstraintOwner@@PAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fda140",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+    },
+    {
+      "name": "?updateFilter@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXABVhkpCdBody@@2ABUhkpCollisionInput@@PAVhkpContactMgr@@AAVhkpConstraintOwner@@@Z",
+      "symbol": "?updateFilter@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXABVhkpCdBody@@2ABUhkpCollisionInput@@PAVhkpContactMgr@@AAVhkpConstraintOwner@@@Z",
+      "rva": "0x83fda1a0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+    },
+    {
+      "name": "?calcStatistics@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXABUhkpCollisionInput@@PAVhkStatisticsCollector@@@Z",
+      "symbol": "?calcStatistics@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXABUhkpCollisionInput@@PAVhkStatisticsCollector@@@Z",
+      "rva": "0x83fda210",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+    },
+    {
+      "name": "?invalidateTim@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXABUhkpCollisionInput@@@Z",
+      "symbol": "?invalidateTim@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXABUhkpCollisionInput@@@Z",
+      "rva": "0x83fda320",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+    },
+    {
+      "name": "?warpTime@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXMMABUhkpCollisionInput@@@Z",
+      "symbol": "?warpTime@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXMMABUhkpCollisionInput@@@Z",
+      "rva": "0x83fda378",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+    },
+    {
+      "name": "?removePoint@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXG@Z",
+      "symbol": "?removePoint@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXG@Z",
+      "rva": "0x83fda3e0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+    },
+    {
+      "name": "?commitPotential@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXG@Z",
+      "symbol": "?commitPotential@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXG@Z",
+      "rva": "0x83fda438",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+    },
+    {
+      "name": "?createZombie@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXG@Z",
+      "symbol": "?createZombie@hkAgent3Bridge@@YAXPAUhkpAgentEntry@@PAXG@Z",
+      "rva": "0x83fda490",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+    },
+    {
+      "name": "?getAgentDataEnd@hkAgent3Bridge@@YAPAXPAX@Z",
+      "symbol": "?getAgentDataEnd@hkAgent3Bridge@@YAPAXPAX@Z",
+      "rva": "0x83fda4e8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpAgent3Bridge.cpp"
+    }
+  ]
+}

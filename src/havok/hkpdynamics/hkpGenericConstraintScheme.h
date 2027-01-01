@@ -19,6 +19,36 @@ class hkpConstraintMotor;
 class hkpGenericConstraintDataScheme
 {
 public:
+    enum Command
+    {
+        e_end,
+        e_setPivotA,
+        e_setPivotB,
+        e_setLinearDofA,
+        e_setLinearDofB,
+        e_setLinearDofWorld,
+        e_constrainLinearDof,
+        e_constrainAllLinearDof,
+        e_setAngularBasisA,
+        e_setAngularBasisB,
+        e_setAngularBasisABodyFrame,
+        e_setAngularBasisBBodyFrame,
+        e_constrainToAngularDof,
+        e_constrainAllAngularDof,
+        e_setAngularMotor,
+        e_setLinearMotor,
+        e_setLinearLimit,
+        e_setAngularLimit,
+        e_setConeLimit,
+        e_setTwistLimit,
+        e_setAngularFriction,
+        e_setLinearFriction,
+        e_setStrength,
+        e_restoreStrength,
+        e_addConstraintModifierCallback,
+        e_numCommands
+    };
+
     struct ConstraintInfo
     {
         static hkClass const & staticClass();

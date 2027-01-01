@@ -14,6 +14,8 @@ class hkpConstraintInstance;
 class hkpWorldOperationUtil
 {
 public:
+    static void addPhantomBP(hkpWorld * world, class hkpPhantom * phantom);
+    static void removePhantomBP(hkpWorld * world, hkpPhantom * phantom);
     static void splitSimulationIsland(hkpWorld * world, class hkpSimulationIsland * island);
     static void addConstraintToCriticalLockedIsland(hkpWorld * world, hkpConstraintInstance * constraint);
     static void removeConstraintFromCriticalLockedIsland(hkpWorld * world, hkpConstraintInstance * instance);

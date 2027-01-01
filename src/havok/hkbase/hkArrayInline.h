@@ -81,7 +81,7 @@ inline void hkArrayBase<T>::removeAtAndCopy(int index)
     HK_ASSERT(0x453a6437, index >= 0 && index < m_size);
     hkArrayUtil::destruct(&m_data[index], 1, typename hkIsPodType<T>::type());
     --m_size;
-    hkMemUtil::memCpy<sizeof(T)>(&m_data[index], &m_data[index] + 1, (m_size - index) * sizeof(T));
+    hkMemUtil::memCpy<__alignof(T)>(&m_data[index], &m_data[index] + 1, (m_size - index) * sizeof(T));
 }
 
 #pragma pop_macro("__FILE_HAVOK__")

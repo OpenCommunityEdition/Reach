@@ -8,6 +8,22 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpCdPointCollector.h"
+
+class hkpClosestCdPointCollector : public hkpCdPointCollector
+{
+public:
+    hkpClosestCdPointCollector();
+    virtual ~hkpClosestCdPointCollector();
+    hkBool hasHit() const;
+    hkpRootCdPoint const & getHit() const;
+
+protected:
+    virtual void addCdPoint(hkpCdPoint const & point);
+    hkpRootCdPoint m_hit;
+};
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

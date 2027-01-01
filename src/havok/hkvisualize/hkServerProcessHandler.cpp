@@ -2,6 +2,12 @@
 
 #include "havok\hkvisualize\hkServerProcessHandler.h"
 
+#include "havok/hkvisualize/hkDisplaySerializeIStream.h"
+
+#include "havok/hkvisualize/hkDisplaySerializeOStream.h"
+#include "havok/hkvisualize/hkServerDebugDisplayHandler.h"
+#include "havok/hkbase/hkString.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +17,168 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkServerProcessHandler::hkServerProcessHandler(hkArray<hkProcessContext *> & contexts, hkStreamReader * reader, hkStreamWriter * writer)
+    : hkProcess(false)
+{
+    m_router.registerProcess(this);
+    m_contexts = contexts;
+    m_inStream = reader ? new hkDisplaySerializeIStream(reader) : HK_NULL;
+    m_outStream = writer ? new hkDisplaySerializeOStream(writer) : HK_NULL;
+    m_displayHandler = new hkServerDebugDisplayHandler(m_outStream);
+    m_processHandler = this;
+}
+
+hkServerProcessHandler::~hkServerProcessHandler()
+{
+    for (int i = 0; i < m_processes.getSize(); ++i)
+        delete m_processes[i];
+    if (m_inStream)
+        delete m_inStream;
+    if (m_outStream)
+        delete m_outStream;
+    if (m_displayHandler)
+        delete m_displayHandler;
+}
+
+void hkServerProcessHandler::getConsumableCommands(unsigned char *& commands, int & count)
+{
+    static unsigned char processCommands[] = { CREATE_PROCESS, DELETE_PROCESS };
+    commands = processCommands;
+    count = sizeof(processCommands);
+}
+
+void hkServerProcessHandler::consumeCommand(unsigned char command)
+{
+    switch (command)
+    {
+    case CREATE_PROCESS:
+    {
+        int id = m_inStream->read32();
+        if (m_inStream->isOk())
+            createProcess(id);
+        break;
+    }
+    case DELETE_PROCESS:
+    {
+        int id = m_inStream->read32();
+        if (m_inStream->isOk())
+            deleteProcess(id);
+        break;
+    }
+    }
+}
+
+int hkServerProcessHandler::getProcessId(char const * name)
+{
+    return hkProcessFactory::getInstance().getProcessId(name);
+}
+
+char const * hkServerProcessHandler::getProcessName(int id)
+{
+    return hkProcessFactory::getInstance().getProcessName(id);
+}
+
+int hkServerProcessHandler::getProcessTag()
+{
+    return m_tag;
+}
+
+hkResult hkServerProcessHandler::createProcess(int id)
+{
+    int processIndex = findProcessByTag(id);
+    if (processIndex >= 0)
+        return HK_SUCCESS;
+
+    hkProcess * p = hkProcessFactory::getInstance().createProcess(id, m_contexts);
+    if (p)
+    {
+        p->m_inStream = m_inStream;
+        p->m_outStream = m_outStream;
+        p->m_processHandler = this;
+        p->m_displayHandler = m_displayHandler;
+        p->init();
+        m_processes.pushBack(p);
+        m_router.registerProcess(p);
+        return HK_SUCCESS;
+    }
+    else
+    {
+        return HK_FAILURE;
+    }
+}
+
+int hkServerProcessHandler::findProcessByTag(int id)
+{
+    int count = m_processes.getSize();
+    for (int i = 0; i < count; ++i)
+    {
+        hkProcess * process = m_processes[i];
+        if (process->getProcessTag() == id)
+            return i;
+    }
+    return -1;
+}
+
+hkResult hkServerProcessHandler::deleteProcess(int id)
+{
+    int index = findProcessByTag(id);
+    if (index >= 0)
+    {
+        hkProcess * process = m_processes[index];
+        m_processes.removeAt(index);
+        m_router.unregisterProcess(process);
+        delete process;
+    }
+    else
+    {
+        char buffer[512];
+        hkErrStream report(buffer, sizeof(buffer));
+        report << "VDB: Process scheduler could not find process to delete.";
+        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, 0xfe452761, buffer, ".\\hkServerProcessHandler.cpp", 125);
+    }
+    return HK_SUCCESS;
+}
+
+hkResult hkServerProcessHandler::registerProcess(char const * name, int id)
+{
+    int length = hkString::strLen(name);
+    if (length > 0xffff)
+        length = 0xffff;
+    m_outStream->write32(length + 7);
+    m_outStream->write8u(0xc0);
+    m_outStream->write32(id);
+    m_outStream->write16u(length);
+    m_outStream->writeRaw(name, length);
+    return HK_SUCCESS;
+}
+
+hkResult hkServerProcessHandler::registerAllAvailableProcesss()
+{
+    hkArray<hkProcessFactory::ProcessIdPair> const & available = hkProcessFactory::getInstance().m_name2creationFunction;
+    for (int i = 0; i < available.getSize(); ++i)
+        registerProcess(available[i].m_name.cString(), i);
+    return HK_SUCCESS;
+}
+
+hkResult hkServerProcessHandler::selectProcess(int id)
+{
+    m_outStream->write32(5);
+    m_outStream->write8u(0xc1);
+    m_outStream->write32(id);
+    return HK_SUCCESS;
+}
+
+void hkServerProcessHandler::step(float frameTime)
+{
+    int count = m_processes.getSize();
+    for (int i = count - 1; i >= 0; --i)
+    {
+        m_processes[i]->step(frameTime);
+    }
+    if (m_inStream)
+        m_router.consumeCommands(m_inStream);
+}
 
 /* ---------- private code */
 

@@ -1,0 +1,325 @@
+{
+  "cluster": "hkServerProcessHandler",
+  "description": "havok/hkvisualize/hkServerProcessHandler.cpp (43 functions, 5972 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkIArchive.h",
+    "src/havok/hkbase/hkOArchive.h",
+    "src/havok/hkbase/hkOStream.h",
+    "src/havok/hkbase/hkStatisticsCollector.h",
+    "src/havok/hkvisualize/hkCommandRouter.h",
+    "src/havok/hkvisualize/hkDisplaySerializeIStream.h",
+    "src/havok/hkvisualize/hkDisplaySerializeOStream.h",
+    "src/havok/hkvisualize/hkProcessFactory.h",
+    "src/havok/hkvisualize/hkProcessHandler.h",
+    "src/havok/hkvisualize/hkServerDebugDisplayHandler.h",
+    "src/havok/hkvisualize/hkServerProcessHandler.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkServerProcessHandler@@QAA@AAV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@PAVhkStreamReader@@PAVhkStreamWriter@@@Z",
+      "symbol": "??0hkServerProcessHandler@@QAA@AAV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@PAVhkStreamReader@@PAVhkStreamWriter@@@Z",
+      "rva": "0x8481f168",
+      "size_bytes": 600,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??1hkServerProcessHandler@@UAA@XZ",
+      "symbol": "??1hkServerProcessHandler@@UAA@XZ",
+      "rva": "0x8481f3c0",
+      "size_bytes": 564,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?getConsumableCommands@hkServerProcessHandler@@UAAXAAPAEAAH@Z",
+      "symbol": "?getConsumableCommands@hkServerProcessHandler@@UAAXAAPAEAAH@Z",
+      "rva": "0x8481f5f8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?consumeCommand@hkServerProcessHandler@@UAAXE@Z",
+      "symbol": "?consumeCommand@hkServerProcessHandler@@UAAXE@Z",
+      "rva": "0x8481f628",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?createProcess@hkServerProcessHandler@@UAA?AW4hkResult@@H@Z",
+      "symbol": "?createProcess@hkServerProcessHandler@@UAA?AW4hkResult@@H@Z",
+      "rva": "0x8481f720",
+      "size_bytes": 320,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?findProcessByTag@hkServerProcessHandler@@IAAHH@Z",
+      "symbol": "?findProcessByTag@hkServerProcessHandler@@IAAHH@Z",
+      "rva": "0x8481f860",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?deleteProcess@hkServerProcessHandler@@UAA?AW4hkResult@@H@Z",
+      "symbol": "?deleteProcess@hkServerProcessHandler@@UAA?AW4hkResult@@H@Z",
+      "rva": "0x8481f908",
+      "size_bytes": 316,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?registerProcess@hkServerProcessHandler@@UAA?AW4hkResult@@PBDH@Z",
+      "symbol": "?registerProcess@hkServerProcessHandler@@UAA?AW4hkResult@@PBDH@Z",
+      "rva": "0x8481fa48",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?registerAllAvailableProcesss@hkServerProcessHandler@@QAA?AW4hkResult@@XZ",
+      "symbol": "?registerAllAvailableProcesss@hkServerProcessHandler@@QAA?AW4hkResult@@XZ",
+      "rva": "0x8481fb00",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?selectProcess@hkServerProcessHandler@@UAA?AW4hkResult@@H@Z",
+      "symbol": "?selectProcess@hkServerProcessHandler@@UAA?AW4hkResult@@H@Z",
+      "rva": "0x8481fba0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?step@hkServerProcessHandler@@UAAXM@Z",
+      "symbol": "?step@hkServerProcessHandler@@UAAXM@Z",
+      "rva": "0x8481fbf8",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??2hkDisplaySerializeOStream@@SAPAXI@Z",
+      "symbol": "??2hkDisplaySerializeOStream@@SAPAXI@Z",
+      "rva": "0x8481fcc0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??2hkServerDebugDisplayHandler@@SAPAXI@Z",
+      "symbol": "??2hkServerDebugDisplayHandler@@SAPAXI@Z",
+      "rva": "0x8481fd28",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?getProcessId@hkServerProcessHandler@@UAAHPBD@Z",
+      "symbol": "?getProcessId@hkServerProcessHandler@@UAAHPBD@Z",
+      "rva": "0x8481fd90",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?getProcessName@hkServerProcessHandler@@UAAPBDH@Z",
+      "symbol": "?getProcessName@hkServerProcessHandler@@UAAPBDH@Z",
+      "rva": "0x8481fdd0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkServerProcessHandler@@UAAHXZ",
+      "symbol": "?getProcessTag@hkServerProcessHandler@@UAAHXZ",
+      "rva": "0x8481fe10",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??2hkDisplaySerializeIStream@@SAPAXI@Z",
+      "symbol": "??2hkDisplaySerializeIStream@@SAPAXI@Z",
+      "rva": "0x8481fe20",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "merged_8481FE88",
+      "symbol": "merged_8481FE88",
+      "rva": "0x8481fe88",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??3hkServerProcessHandler@@SAXPAX@Z",
+      "symbol": "??3hkServerProcessHandler@@SAXPAX@Z",
+      "rva": "0x8481fed0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??0hkProcessHandler@@QAA@XZ",
+      "symbol": "??0hkProcessHandler@@QAA@XZ",
+      "rva": "0x8481ff28",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "merged_8481FF48",
+      "symbol": "merged_8481FF48",
+      "rva": "0x8481ff48",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??1hkProcessHandler@@UAA@XZ",
+      "symbol": "??1hkProcessHandler@@UAA@XZ",
+      "rva": "0x8481ff90",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??0hkCommandRouter@@QAA@XZ",
+      "symbol": "??0hkCommandRouter@@QAA@XZ",
+      "rva": "0x8481ffa8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "merged_8481FFF0",
+      "symbol": "merged_8481FFF0",
+      "rva": "0x8481fff0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??3hkCommandRouter@@SAXPAX@Z",
+      "symbol": "??3hkCommandRouter@@SAXPAX@Z",
+      "rva": "0x84820038",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??1hkCommandRouter@@UAA@XZ",
+      "symbol": "??1hkCommandRouter@@UAA@XZ",
+      "rva": "0x84820090",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??1?$hkPointerMap@EPAVhkProcess@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkPointerMap@EPAVhkProcess@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x848200c8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??0?$hkPointerMap@EPAVhkProcess@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkPointerMap@EPAVhkProcess@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x848200f0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkProcess@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkProcess@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84820120",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkProcess@@UhkContainerHeapAllocator@@@@QAAXABQAVhkProcess@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkProcess@@UhkContainerHeapAllocator@@@@QAAXABQAVhkProcess@@@Z",
+      "rva": "0x84820150",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QBAABUProcessIdPair@hkProcessFactory@@H@Z",
+      "symbol": "??A?$hkArrayBase@UProcessIdPair@hkProcessFactory@@@@QBAABUProcessIdPair@hkProcessFactory@@H@Z",
+      "rva": "0x848201b0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkProcess@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkProcess@@@@QAA@XZ",
+      "rva": "0x84820258",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkProcess@@@@QAAAAPAVhkProcess@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkProcess@@@@QAAAAPAVhkProcess@@H@Z",
+      "rva": "0x84820288",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkArrayBase@PAVhkProcess@@@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkArrayBase@PAVhkProcess@@@@QAAXH@Z",
+      "rva": "0x84820330",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkProcess@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkProcess@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkProcess@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkProcess@@@Z",
+      "rva": "0x84820450",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkProcess@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkProcess@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x848205c0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkProcess@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkProcess@@@@QAA@XZ",
+      "rva": "0x848205f0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkProcess@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkProcess@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84820760",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkProcess@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkProcess@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x848207b0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkProcess@@@hkArrayUtil@@SAXPAPAVhkProcess@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkProcess@@@hkArrayUtil@@SAXPAPAVhkProcess@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84820838",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkProcess@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkProcess@@@@QAAXXZ",
+      "rva": "0x84820890",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??_EhkServerProcessHandler@@WM@AAPAXI@Z",
+      "symbol": "??_EhkServerProcessHandler@@WM@AAPAXI@Z",
+      "rva": "0x848208e8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    },
+    {
+      "name": "??_EhkServerProcessHandler@@W7AAPAXI@Z",
+      "symbol": "??_EhkServerProcessHandler@@W7AAPAXI@Z",
+      "rva": "0x848208f0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkvisualize/hkServerProcessHandler.cpp"
+    }
+  ]
+}

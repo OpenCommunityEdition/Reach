@@ -51,6 +51,17 @@ public:
     virtual void updateShapeCollectionFilter() {}
     virtual void deallocateInternalArrays();
 
+    void updateBroadPhase(hkAabb const & aabb);
+    void firePhantomShapeSet();
+
+protected:
+    explicit hkpPhantom(hkpShape const * shape)
+        : hkpWorldObject(shape, BROAD_PHASE_PHANTOM)
+    {
+        m_collidable.setOwner(this);
+    }
+
+public:
     hkArray<hkpPhantomOverlapListener *> m_overlapListeners;
     hkArray<hkpPhantomListener *> m_phantomListeners;
 };

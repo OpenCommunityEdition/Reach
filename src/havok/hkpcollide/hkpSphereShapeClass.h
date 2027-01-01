@@ -15,6 +15,8 @@
 class hkpSphereShape : public hkpConvexShape
 {
 public:
+    explicit hkpSphereShape(float radius);
+
     static hkClass const & staticClass();
 
     explicit hkpSphereShape(hkFinishLoadedObjectFlag flag);

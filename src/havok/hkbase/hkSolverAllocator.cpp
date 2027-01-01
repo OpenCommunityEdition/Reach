@@ -1,6 +1,13 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 #include "havok\hkbase\hkSolverAllocator.h"
+
+#include "havok/hkbase/hkArrayInline.h"
+#undef HK_SOURCE_ROOT
+
+#define __FILE_HAVOK__ ".\\Memory\\Allocator\\Solver\\hkSolverAllocator.cpp"
 
 /* ---------- constants */
 
@@ -11,6 +18,243 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkSolverAllocator::hkSolverAllocator()
+    : m_buffer(HK_NULL), m_bufferEnd(HK_NULL), m_top(HK_NULL),
+      m_numAllocations(0), m_peakInUse(0), m_freeList(m_elements, 0, 32)
+{
+}
+
+hkSolverAllocator::~hkSolverAllocator()
+{
+}
+
+void hkSolverAllocator::operator delete(void *)
+{
+    // The memory system owns the storage for this allocator.
+}
+
+void hkSolverAllocator::setBuffer(void * vbuffer, int size)
+{
+    hkCriticalSectionLock lock(&m_lock);
+    m_freeList._useExternalArray(m_elements, 32);
+    if (!m_freeList.isEmpty())
+    {
+        char buf[512];
+        hkErrStream ostr(buf, sizeof(buf));
+        ostr << "m_freeElems.isEmpty()" << "\n";
+        ostr << "hkSolverAllocator still has memory allocated";
+        if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0xf0321255, buf, __FILE_HAVOK__, 32))
+        {
+            __debugbreak();
+        }
+    }
+#line 33
+    HK_ASSERT2(0xf0321254, 0 == int (hkUlong(vbuffer) & 0x0f), "Your input buffer must be 16 byte aligned");
+    char * buffer = static_cast<char *>(vbuffer);
+    m_buffer = buffer;
+    m_top = buffer;
+    m_bufferEnd = buffer + size;
+    m_numAllocations = 0;
+}
+
+void * hkSolverAllocator::blockAlloc(int)
+{
+#line 44
+    HK_ASSERT2(0xf034dfe4, false, "Can only use hkSolverAllocator for solver memory");
+    return HK_NULL;
+}
+
+void hkSolverAllocator::blockFree(void *, int)
+{
+#line 50
+    HK_ASSERT2(0xf034dfe5, false, "Can only use hkSolverAllocator for solver memory");
+}
+
+void * hkSolverAllocator::bufAlloc(int & reqNumInOut, int sizeElem)
+{
+#line 55
+    HK_ASSERT2(0xf034dfe6, sizeElem == 1, "Can only use hkSolverAllocator for solver memory");
+    HK_ASSERT2(0xf034dff6, (reqNumInOut&0xf) == 0, "Your size must be 16 byte aligned");
+
+    hkCriticalSectionLock lock(&m_lock);
+    int size = reqNumInOut;
+    int bestSize = 0x07ffffff;
+    int bestIndex = -1;
+    if (m_numAllocations + 1 >= 2 * m_freeList.getCapacity() - m_freeList.getSize())
+    {
+        return HK_NULL;
+    }
+
+    for (int i = m_freeList.getSize() - 1; i >= 0; --i)
+    {
+        int freeSize = m_freeList[i].m_size;
+        if (freeSize < size)
+        {
+            continue;
+        }
+        if (freeSize >= bestSize)
+        {
+            continue;
+        }
+        bestSize = freeSize;
+        bestIndex = i;
+    }
+
+    if (bestIndex < 0)
+    {
+        if (m_bufferEnd - m_buffer < size)
+        {
+            char buf[512];
+            hkErrStream ostr(buf, sizeof(buf));
+            ostr << "m_bufferEnd - m_bufferStart >= size" << "\n";
+            ostr << "You requested a solver buffer allocation, which is bigger than the solver buffer size, please run Havok with Memory Limiting enabled or increase your solver buffer size (see hkSolverAllocator)";
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0xf032de54, buf, __FILE_HAVOK__, 93))
+            {
+                __debugbreak();
+            }
+        }
+        int available = m_bufferEnd - m_top;
+        if (available >= size)
+        {
+            char * p = m_top;
+            m_top += size;
+            reqNumInOut = size;
+            ++m_numAllocations;
+            unsigned int inUse = m_top - m_buffer;
+            if (inUse > m_peakInUse)
+            {
+                m_peakInUse = inUse;
+            }
+            return p;
+        }
+        return HK_NULL;
+    }
+
+    Element & e = m_freeList[bestIndex];
+#line 112
+    HK_ASSERT(0xf0325dfe, e.m_size >= size);
+    char * ptr = e.m_start;
+    if (bestSize * 2 > size * 3 && size > 1024)
+    {
+        reqNumInOut = size;
+        e.m_size -= size;
+        e.m_start += size;
+    }
+    else
+    {
+        reqNumInOut = e.m_size;
+        m_freeList.removeAtAndCopy(bestIndex);
+    }
+    ++m_numAllocations;
+    {
+        unsigned int inUse = m_top - m_buffer;
+        if (inUse > m_peakInUse)
+        {
+            m_peakInUse = inUse;
+        }
+    }
+    return ptr;
+}
+
+void hkSolverAllocator::bufFree(void * p, int size, int sizeElem)
+{
+#line 137
+    HK_ASSERT2(0xf034dfe7, sizeElem == 1, "Can only use hkSolverAllocator for solver memory");
+    hkCriticalSectionLock lock(&m_lock);
+    --m_numAllocations;
+    char * start = static_cast<char *>(p);
+    char * end = start + size;
+    if (!(end <= m_bufferEnd && start >= m_buffer && size > 0) &&
+        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0xf0dfed34,
+            "end <= m_bufferEnd && start >= m_bufferStart && size > 0", __FILE_HAVOK__, 143))
+    {
+        __debugbreak();
+    }
+
+    if (end == m_top)
+    {
+        m_top -= size;
+        while (m_freeList.getSize() && m_freeList.back().getEnd() == start)
+        {
+            m_top = m_freeList.back().m_start;
+            m_freeList.popBack();
+        }
+        return;
+    }
+    if (!m_freeList.getSize())
+    {
+        Element * e = m_freeList.expandByUnchecked(1);
+        e->m_start = start;
+        e->m_size = size;
+        return;
+    }
+
+    int i;
+    for (i = m_freeList.getSize() - 1; i >= 0; --i)
+    {
+        Element & e = m_freeList[i];
+        if (e.m_start < start)
+        {
+            break;
+        }
+    }
+    if (i >= 0)
+    {
+        Element & prev = m_freeList[i];
+        if (prev.getEnd() == start)
+        {
+            prev.m_size += size;
+            if (i < m_freeList.getSize() - 1 && end == m_freeList[i + 1].m_start)
+            {
+                prev.m_size += m_freeList[i + 1].m_size;
+                m_freeList.removeAtAndCopy(i + 1);
+            }
+            return;
+        }
+    }
+    if (i < m_freeList.getSize() - 1)
+    {
+        Element & next = m_freeList[i + 1];
+        if (next.m_start == end)
+        {
+            next.m_size += size;
+            next.m_start = start;
+            return;
+        }
+    }
+    {
+        Element e;
+        e.m_start = start;
+        e.m_size = size;
+        // The fixed free list never grows. The original XDK call passes no allocator.
+        // Binding a null reference here is undefined in standard C++ and specific to this target.
+        m_freeList._insertAt(*static_cast<hkMemoryAllocator *>(HK_NULL), i + 1, e);
+    }
+}
+
+bool hkSolverAllocator::canAllocSingleBlock(int numBytes)
+{
+    return numBytes <= m_bufferEnd - m_buffer;
+}
+
+void hkSolverAllocator::getMemoryStatistics(MemoryStatistics & stats)
+{
+    stats.m_allocated = hkGetByteOffset(m_buffer, m_bufferEnd);
+    stats.m_available = m_bufferEnd - m_top;
+    stats.m_inUse = m_top - m_buffer;
+    stats.m_peakInUse = m_peakInUse;
+}
+
+void hkSolverAllocator::resetPeakMemoryStatistics()
+{
+    m_peakInUse = m_top - m_buffer;
+}
+
+int hkSolverAllocator::getAllocatedSize(void const *, int numBytes)
+{
+    return numBytes;
+}
 
 /* ---------- private code */
 

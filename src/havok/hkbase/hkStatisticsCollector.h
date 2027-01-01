@@ -15,6 +15,13 @@ class hkStringBuf;
 class hkStringPtr;
 class hkVtableClassRegistry;
 
+struct hkpAgentEntry;
+struct hkpCollisionInput;
+namespace hkAgent3Bridge
+{
+    void calcStatistics(hkpAgentEntry *, void *, hkpCollisionInput const &, hkStatisticsCollector *);
+}
+
 class hkStatisticsCollector : public hkReferencedObject
 {
 public:
@@ -62,6 +69,9 @@ public:
 protected:
     void addReferencedObjectMemory(hkReferencedObject const * object, int flags);
     void addObjectMemory(hkClass const & cls, void const * object, int flags);
+
+    friend class hkpListAgent;
+    friend void hkAgent3Bridge::calcStatistics(hkpAgentEntry *, void *, hkpCollisionInput const &, hkStatisticsCollector *);
 
     void const * m_currentObject;
     hkVtableClassRegistry * m_registry;

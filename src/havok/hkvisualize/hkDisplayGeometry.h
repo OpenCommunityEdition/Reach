@@ -17,6 +17,7 @@ struct hkGeometry;
 
 enum hkDisplayGeometryType
 {
+    HK_DISPLAY_SPHERE = 1,
     HK_DISPLAY_AABB = 3,
     HK_DISPLAY_CONVEX = 6,
     HK_DISPLAY_CAPSULE = 8

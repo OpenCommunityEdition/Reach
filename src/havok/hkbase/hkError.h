@@ -9,6 +9,15 @@
 
 /* ---------- constants */
 
+#define HK_WARN(id, msg) \
+    do { \
+        char buf[512]; \
+        hkErrStream ostr(buf, sizeof(buf)); \
+        ostr << msg; \
+        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_WARNING, id, buf, __FILE_HAVOK__, __LINE__); \
+    } while (0)
+
+
 #define HK_ASSERT(id, cond) \
     do { \
         if (!(cond) && hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, id, #cond, __FILE_HAVOK__, __LINE__)) \

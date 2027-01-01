@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkMemoryRouter.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -17,6 +19,13 @@ class hkDisplaySerializeIStream;
 class hkCommandRouter : public hkReferencedObject
 {
 public:
+    static void operator delete(void * p)
+    {
+        hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
+
     void registerProcess(hkProcess * process);
     void unregisterProcess(hkProcess * process);
     hkBool consumeCommands(hkDisplaySerializeIStream * stream);

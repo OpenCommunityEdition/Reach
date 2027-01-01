@@ -18,6 +18,7 @@ class hkSphere
 public:
 
     hkVector4 const & getPosition() const;
+    float getRadius() const;
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 

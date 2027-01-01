@@ -62,6 +62,8 @@ public:
     void operator=(hkVector4 const & other);
 
     void add4(hkVector4 const & other);
+    static hkVector4 const & getZero();
+    void mul4(hkVector4 const & value);
     void mul4(class hkSimdReal const & scale);
     void addMul4(hkSimdReal const & scale, hkVector4 const & value);
 

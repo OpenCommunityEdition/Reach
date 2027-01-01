@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkMemUtil.h"
+
 #include "havok\hkbase\hkBaseTypes.h"
 #include "havok\hkbase\hkError.h"
 #include "havok\hkbase\hkMemoryAllocator.h"
@@ -211,6 +213,11 @@ public:
         return m_data;
     }
 
+    inline T const * end() const
+    {
+        return m_data + m_size;
+    }
+
     inline T const * begin() const
     {
         return m_data;
@@ -221,6 +228,55 @@ public:
     int indexOf(T const & value, int start = 0, int end = -1) const;
     void removeAt(int index);
     void removeAtAndCopy(int index);
+
+    inline void _useExternalArray(T * buffer, int capacity)
+    {
+#line 116
+        HK_ASSERT(0x32f5348d, (m_data==HK_NULL) || (m_capacityAndFlags&DONT_DEALLOCATE_FLAG));
+        HK_ASSERT2(0x23483be5, capacity >= 0, "Array capacity must be non-negative.");
+        m_data = buffer;
+        m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
+    }
+
+    inline T * expandByUnchecked(int n)
+    {
+#line 359
+        HK_ASSERT(0x5b7a4705, n >= 0);
+        int oldSize = m_size;
+        m_size = oldSize + n;
+        hkArrayUtil::construct(m_data + oldSize, m_size - oldSize, typename hkIsPodType<T>::type());
+        return m_data + oldSize;
+    }
+
+    inline void _insertAt(hkMemoryAllocator & alloc, int index, T const & value)
+    {
+        _insertAt(alloc, index, &value, 1);
+    }
+
+    inline void _insertAt(hkMemoryAllocator & alloc, int index, T const * values, int count)
+    {
+        _spliceInto(alloc, index, 0, values, count);
+    }
+
+    inline void _spliceInto(hkMemoryAllocator & alloc, int index, int numdel, T const * values, int count)
+    {
+#line 369
+        HK_ASSERT(0x4cbc67c6, index >= 0 && index <= getSize());
+        HK_ASSERT(0x4cbc67c7, numdel >= 0 && (index+numdel) <= getSize());
+        int numToMove;
+        {
+            int newArraySize = count + m_size - numdel;
+            numToMove = m_size - index - numdel;
+            if (newArraySize > getCapacity())
+            {
+                _reserve(alloc, newArraySize);
+            }
+            hkArrayUtil::destruct(m_data + index, numdel, typename hkIsPodType<T>::type());
+            hkMemUtil::memMove(m_data + index + count, m_data + index + numdel, numToMove * sizeof(T));
+            hkArrayUtil::constructWithArray(m_data + index, count, values, typename hkIsPodType<T>::type());
+            m_size = newArraySize;
+        }
+    }
 
 
     inline int getSize() const

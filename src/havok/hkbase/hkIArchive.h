@@ -13,6 +13,7 @@
 class hkIArchive : public hkReferencedObject
 {
 public:
+    int read32();
     unsigned char read8u();
     hkBool isOk() const;
     void readArrayGeneric(void * buffer, int elementSize, int count);
@@ -23,6 +24,10 @@ public:
         readArrayGeneric(&value, sizeof(value), 1);
         return value;
     }
+
+protected:
+    class hkStreamReader * m_stream;
+    hkBool m_byteSwap;
 };
 
 /* ---------- prototypes */

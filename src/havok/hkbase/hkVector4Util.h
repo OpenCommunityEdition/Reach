@@ -11,8 +11,15 @@
 class hkTransform;
 class hkVector4;
 
+__declspec(align(16)) union hkIntUnion64
+{
+    unsigned __int64 m_uint64;
+    unsigned short m_uint16[4];
+};
+
 namespace hkVector4Util
 {
+    void convertToUint16(hkVector4 const & position, hkVector4 const & offset, hkVector4 const & scale, hkIntUnion64 & result);
     void transformPoints(hkTransform const & transform, hkVector4 const * points, int count, hkVector4 * result);
     void calculatePerpendicularVector(hkVector4 const & direction, hkVector4 & perpendicular);
 }

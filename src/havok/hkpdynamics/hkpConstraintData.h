@@ -48,6 +48,19 @@ public:
 
     enum ConstraintType { CONSTRAINT_TYPE_CONTACT = 11 };
 
+    static int const CONSTRAINT_TYPE_BALL_AND_SOCKET = 0;
+    static int const CONSTRAINT_TYPE_HINGE = 1;
+    static int const CONSTRAINT_TYPE_LIMITED_HINGE = 2;
+    static int const CONSTRAINT_TYPE_PRISMATIC = 6;
+    static int const CONSTRAINT_TYPE_RAGDOLL = 7;
+    static int const CONSTRAINT_TYPE_STIFF_SPRING = 8;
+    static int const CONSTRAINT_TYPE_WHEEL = 9;
+    static int const CONSTRAINT_TYPE_POINT_TO_PLANE = 14;
+    static int const CONSTRAINT_TYPE_PULLEY = 15;
+    static int const CONSTRAINT_TYPE_BREAKABLE = 12;
+    static int const CONSTRAINT_TYPE_MALLEABLE = 13;
+
+
     static int const BEGIN_CONSTRAINT_CHAIN_TYPES = 100;
 
     unsigned long m_userData;

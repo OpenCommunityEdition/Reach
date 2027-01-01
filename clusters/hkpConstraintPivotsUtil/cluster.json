@@ -1,0 +1,72 @@
+{
+  "cluster": "hkpConstraintPivotsUtil",
+  "description": "havok/hkpdynamics/hkpConstraintPivotsUtil.cpp (7 functions, 3700 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpConstraintPivotsUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkError.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpcollide/hkpCdBodyClass.h",
+    "src/havok/hkpcollide/hkpClosestCdPointCollector.h",
+    "src/havok/hkpcollide/hkpCollisionAgent.h",
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h",
+    "src/havok/hkpcollide/hkpNullCollisionFilter.h",
+    "src/havok/hkpcollide/hkpSphereShapeClass.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpConstraintPivotsUtil.h",
+    "src/havok/hkpdynamics/hkpMalleableConstraintData.h",
+    "src/havok/hkpdynamics/hkpWorld.h"
+  ],
+  "functions": [
+    {
+      "name": "?constraintSupportsPivotGetSet@hkpConstraintPivotsUtil@@SA?AVhkBool@@PBVhkpConstraintData@@@Z",
+      "symbol": "?constraintSupportsPivotGetSet@hkpConstraintPivotsUtil@@SA?AVhkBool@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846afae8",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintPivotsUtil.cpp"
+    },
+    {
+      "name": "?getPivotA@hkpConstraintPivotsUtil@@SAABVhkVector4@@PBVhkpConstraintData@@@Z",
+      "symbol": "?getPivotA@hkpConstraintPivotsUtil@@SAABVhkVector4@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846afbb8",
+      "size_bytes": 432,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintPivotsUtil.cpp"
+    },
+    {
+      "name": "?getPivotB@hkpConstraintPivotsUtil@@SAABVhkVector4@@PBVhkpConstraintData@@@Z",
+      "symbol": "?getPivotB@hkpConstraintPivotsUtil@@SAABVhkVector4@@PBVhkpConstraintData@@@Z",
+      "rva": "0x846afd68",
+      "size_bytes": 432,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintPivotsUtil.cpp"
+    },
+    {
+      "name": "?setPivot@hkpConstraintPivotsUtil@@SAXPAVhkpConstraintData@@ABVhkVector4@@H@Z",
+      "symbol": "?setPivot@hkpConstraintPivotsUtil@@SAXPAVhkpConstraintData@@ABVhkVector4@@H@Z",
+      "rva": "0x846aff18",
+      "size_bytes": 704,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintPivotsUtil.cpp"
+    },
+    {
+      "name": "?setPivotTransform@hkpConstraintPivotsUtil@@SAXPAVhkpConstraintData@@ABVhkTransform@@H@Z",
+      "symbol": "?setPivotTransform@hkpConstraintPivotsUtil@@SAXPAVhkpConstraintData@@ABVhkTransform@@H@Z",
+      "rva": "0x846b01d8",
+      "size_bytes": 728,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintPivotsUtil.cpp"
+    },
+    {
+      "name": "?getPivotTransform@hkpConstraintPivotsUtil@@SAXPBVhkpConstraintData@@HAAVhkTransform@@@Z",
+      "symbol": "?getPivotTransform@hkpConstraintPivotsUtil@@SAXPBVhkpConstraintData@@HAAVhkTransform@@@Z",
+      "rva": "0x846b04b0",
+      "size_bytes": 712,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintPivotsUtil.cpp"
+    },
+    {
+      "name": "?findClosestShapeKey@hkpConstraintPivotsUtil@@SAIPBVhkpWorld@@PBVhkpShape@@ABVhkVector4@@@Z",
+      "symbol": "?findClosestShapeKey@hkpConstraintPivotsUtil@@SAIPBVhkpWorld@@PBVhkpShape@@ABVhkVector4@@@Z",
+      "rva": "0x846b0778",
+      "size_bytes": 488,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintPivotsUtil.cpp"
+    }
+  ]
+}

@@ -24,6 +24,9 @@ struct hkSubString
 
 /* ---------- prototypes */
 
+class hkOstream;
+hkOstream & operator<<(hkOstream & stream, hkSubString const & str);
+
 /* ---------- globals */
 
 /* ---------- public code */

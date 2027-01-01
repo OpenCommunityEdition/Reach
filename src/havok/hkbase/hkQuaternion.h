@@ -21,6 +21,8 @@ public:
     hkBool hasValidAxis() const;
     void getAxis(hkVector4 & axis) const;
     hkQuaternion();
+    explicit hkQuaternion(class hkRotation const & rotation);
+    static hkQuaternion const & getIdentity();
     void operator=(hkQuaternion const & other);
     hkVector4 m_vec;
 };

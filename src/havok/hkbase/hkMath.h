@@ -14,6 +14,8 @@
 
 namespace hkMath
 {
+    float sin(float angle);
+    float cos(float angle);
     float max2(float a, float b);
     float min2(float a, float b);
 #ifndef __HAVOK_BASE_H__

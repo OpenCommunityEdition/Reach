@@ -49,6 +49,7 @@ public:
     }
 
 private:
+    friend class hkServerProcessHandler;
     struct ProcessIdPair
     {
         hkStringPtr m_name;

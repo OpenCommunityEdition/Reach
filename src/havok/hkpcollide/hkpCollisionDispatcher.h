@@ -53,6 +53,8 @@ namespace hkAgent3
 class hkpCollisionDispatcher : public hkReferencedObject
 {
 public:
+    typedef void (*GetClosestPointsFunc)(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdPointCollector &);
+    GetClosestPointsFunc getGetClosestPointsFunc(hkpShapeType typeA, hkpShapeType typeB) const;
     struct AgentFuncs
     {
         AgentFuncs();
@@ -103,6 +105,10 @@ public:
     {
         return m_agent3Funcs[type].m_calcStatisticsFunc;
     }
+    int registerAgent3(Agent3Funcs & funcs, hkpShapeType typeA, hkpShapeType typeB);
+    hkpCollisionAgent * getNewCollisionAgent(hkpCdBody const & a, hkpCdBody const & b,
+        hkpCollisionInput const & input, hkpContactMgr * manager) const;
+
     void setEnableChecks(hkBool enable);
 
     void registerAlternateShapeType(hkpShapeType type, hkpShapeType alternate);
@@ -136,6 +142,7 @@ struct hkpCollisionInput
     };
 
     hkpCollisionInput & operator=(hkpCollisionInput const & target);
+    float getTolerance() const;
     hkPadSpu<hkpCollisionDispatcher *> m_dispatcher;
 
     hkPadSpu<hkBool> m_weldClosestPoints;
@@ -163,6 +170,16 @@ struct hkpLinearCastCollisionInput : public hkpCollisionInput
     float m_maxExtraPenetration;
     float m_cachedPathLength;
     hkpCollisionAgentConfig * m_config;
+};
+
+#include "havok/hkbase/hkStepInfo.h"
+
+struct hkpCollisionQualityInfo;
+
+struct hkpProcessCollisionInput : public hkpCollisionInput
+{
+    hkStepInfo m_stepInfo;
+    hkPadSpu<hkpCollisionQualityInfo *> m_collisionQualityInfo;
 };
 
 /* ---------- prototypes */

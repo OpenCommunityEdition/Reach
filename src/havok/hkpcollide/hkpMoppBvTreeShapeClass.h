@@ -38,6 +38,7 @@ public:
     explicit hkpMoppBvTreeShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpMoppBvTreeShape();
 
+    class hkpShapeCollection const * getShapeCollection() const;
     hkpSingleShapeContainer m_child;
     int m_childSize;
 };

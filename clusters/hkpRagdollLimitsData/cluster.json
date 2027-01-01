@@ -1,0 +1,105 @@
+{
+  "cluster": "hkpRagdollLimitsData",
+  "description": "havok/hkpdynamics/hkpRagdollLimitsData.cpp (13 functions, 2724 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpRagdollLimitsData.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpRagdollLimitsData@@QAA@XZ",
+      "symbol": "??0hkpRagdollLimitsData@@QAA@XZ",
+      "rva": "0x84662708",
+      "size_bytes": 376,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    },
+    {
+      "name": "?setInWorldSpace@hkpRagdollLimitsData@@QAAXABVhkTransform@@0ABVhkVector4@@1@Z",
+      "symbol": "?setInWorldSpace@hkpRagdollLimitsData@@QAAXABVhkTransform@@0ABVhkVector4@@1@Z",
+      "rva": "0x84662880",
+      "size_bytes": 644,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    },
+    {
+      "name": "?setInBodySpace@hkpRagdollLimitsData@@QAAXABVhkVector4@@000@Z",
+      "symbol": "?setInBodySpace@hkpRagdollLimitsData@@QAAXABVhkVector4@@000@Z",
+      "rva": "0x84662b08",
+      "size_bytes": 428,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpRagdollLimitsData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "symbol": "?getConstraintInfo@hkpRagdollLimitsData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "rva": "0x84662cb8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    },
+    {
+      "name": "?getRuntimeInfo@hkpRagdollLimitsData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "symbol": "?getRuntimeInfo@hkpRagdollLimitsData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "rva": "0x84662d18",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    },
+    {
+      "name": "?isValid@hkpRagdollLimitsData@@UBA?AVhkBool@@XZ",
+      "symbol": "?isValid@hkpRagdollLimitsData@@UBA?AVhkBool@@XZ",
+      "rva": "0x84662d40",
+      "size_bytes": 628,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    },
+    {
+      "name": "?setConeLimitStabilization@hkpRagdollLimitsData@@QAAXVhkBool@@@Z",
+      "symbol": "?setConeLimitStabilization@hkpRagdollLimitsData@@QAAXVhkBool@@@Z",
+      "rva": "0x84662fb8",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    },
+    {
+      "name": "?getConstraintFrameA@hkpRagdollLimitsData@@QBAXAAVhkMatrix3@@@Z",
+      "symbol": "?getConstraintFrameA@hkpRagdollLimitsData@@QBAXAAVhkMatrix3@@@Z",
+      "rva": "0x846630b8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    },
+    {
+      "name": "?getConstraintFrameB@hkpRagdollLimitsData@@QBAXAAVhkMatrix3@@@Z",
+      "symbol": "?getConstraintFrameB@hkpRagdollLimitsData@@QBAXAAVhkMatrix3@@@Z",
+      "rva": "0x846630f0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    },
+    {
+      "name": "?getType@hkpRagdollLimitsData@@UBAHXZ",
+      "symbol": "?getType@hkpRagdollLimitsData@@UBAHXZ",
+      "rva": "0x84663128",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    },
+    {
+      "name": "??0Atoms@hkpRagdollLimitsData@@QAA@XZ",
+      "symbol": "??0Atoms@hkpRagdollLimitsData@@QAA@XZ",
+      "rva": "0x84663138",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    },
+    {
+      "name": "?getAtoms@Atoms@hkpRagdollLimitsData@@QBAPBUhkpConstraintAtom@@XZ",
+      "symbol": "?getAtoms@Atoms@hkpRagdollLimitsData@@QBAPBUhkpConstraintAtom@@XZ",
+      "rva": "0x84663188",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    },
+    {
+      "name": "?getSizeOfAllAtoms@Atoms@hkpRagdollLimitsData@@QBAHXZ",
+      "symbol": "?getSizeOfAllAtoms@Atoms@hkpRagdollLimitsData@@QBAHXZ",
+      "rva": "0x84663198",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpRagdollLimitsData.cpp"
+    }
+  ]
+}

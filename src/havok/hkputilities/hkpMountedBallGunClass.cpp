@@ -1,52 +1,65 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
+#define __FILE_HAVOK__ HK_FILE
+#include "havok/hkputilities/hkpMountedBallGunClass.h"
+#include <stddef.h>
 
-#include "havok\hkputilities\hkpMountedBallGunClass.h"
+static hkRangeRealAttribute const hkpMountedBallGun_position_hkRangeReal(-10000.0f, 100000.0f, -10000.0f, 100000.0f);
+static hkUiAttribute const hkpMountedBallGun_position_hkUi = { true, hkUiAttribute::SHOW, "World Position", "", "", false, false, false };
+static hkSemanticsAttribute const hkpMountedBallGun_position_hkSemantics = { hkSemanticsAttribute::POSITION };
 
-/* ---------- constants */
+static hkCustomAttributes::Attribute const positionAttributes[] =
+{
+    { "hk.RangeReal", &hkpMountedBallGun_position_hkRangeReal, &hkRangeRealAttributeClass },
+    { "hk.Ui", &hkpMountedBallGun_position_hkUi, &hkUiAttributeClass },
+    { "hk.Semantics", &hkpMountedBallGun_position_hkSemantics, &hkSemanticsAttributeClass },
+};
 
-/* ---------- definitions */
+static hkCustomAttributes const position = { positionAttributes, 3 };
 
-/* ---------- prototypes */
+static hkInternalClassMember const hkpMountedBallGunClass_Members[] =
+{
+    { "position", 0, 0, 12, 0, 0, 0, offsetof(hkpMountedBallGun, m_position), &position },
+};
 
-/* ---------- globals */
+static hkpMountedBallGunDefaults const defaults =
+{
+    {
+        offsetof(hkpMountedBallGunDefaults, position)
+    },
+    { 0.0f, 100.0f, 0.0f, 0.0f }
+};
 
-/* ---------- public code */
+hkClass const hkpMountedBallGunClass(
+    "hkpMountedBallGun", &hkpBallGunClass, sizeof(hkpMountedBallGun), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpMountedBallGunClass_Members), 1, &defaults, 0, 0, 0);
 
-/* ---------- private code */
+hkClass const & hkpMountedBallGun::staticClass()
+{
+    return hkpMountedBallGunClass;
+}
 
-/* ---------- reverse engineering */
+void finishLoadedObjecthkpMountedBallGun(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpMountedBallGun(flag);
+}
 
-// class hkClass const hkpMountedBallGunClass; // "?hkpMountedBallGunClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpMountedBallGunTypeInfo; // "?hkpMountedBallGunTypeInfo@@3VhkTypeInfo@@B"
+void cleanupLoadedObjecthkpMountedBallGun(void * object)
+{
+    static_cast<hkpMountedBallGun *>(object)->~hkpMountedBallGun();
+}
 
-// public: static class hkClass const & hkpMountedBallGun::staticClass(void);
-// void finishLoadedObjecthkpMountedBallGun(void *, int);
-// void cleanupLoadedObjecthkpMountedBallGun(void *);
-// void const * getVtablehkpMountedBallGun(void);
-// public: static void * hkpMountedBallGun::operator new(unsigned int, void *);
+void const * getVtablehkpMountedBallGun()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpMountedBallGun)];
+    } storage;
+    new (storage.bytes) hkpMountedBallGun(flag);
+    return storage.vtable;
+}
 
-//public: static class hkClass const & hkpMountedBallGun::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkpMountedBallGun@@SAABVhkClass@@XZ");
-//};
-
-//void finishLoadedObjecthkpMountedBallGun(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkpMountedBallGun@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkpMountedBallGun(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpMountedBallGun@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkpMountedBallGun(void)
-//{
-//    mangled_ppc("?getVtablehkpMountedBallGun@@YAPBXXZ");
-//};
-
-//public: static void * hkpMountedBallGun::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkpMountedBallGun@@SAPAXIPAX@Z");
-//};
-
+hkTypeInfo const hkpMountedBallGunTypeInfo("hkpMountedBallGun", finishLoadedObjecthkpMountedBallGun, cleanupLoadedObjecthkpMountedBallGun, getVtablehkpMountedBallGun());

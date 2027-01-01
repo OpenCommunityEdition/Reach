@@ -9,21 +9,21 @@
 #endif
 #include "havok/hkbase/hkClass.h"
 /* ---------- definitions */
-class hkCustomAttributes
-{
+class hkCustomAttributes {
 public:
-    struct Attribute
-    {
+    struct Attribute {
+        static hkClass const & staticClass();
         char const * name;
         void const * object;
         hkClass const * klass;
     };
     hkVariant const * getAttribute(char const * name) const;
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
     Attribute const * m_attributes;
     int m_numAttributes;
 };
-class hkUiAttribute
-{
+class hkUiAttribute {
 public:
     static hkClass const & staticClass();
     enum HideInModeler

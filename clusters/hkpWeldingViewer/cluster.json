@@ -1,0 +1,240 @@
+{
+  "cluster": "hkpWeldingViewer",
+  "description": "havok/hkputilities/hkpWeldingViewer.cpp (32 functions, 3924 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpWeldingViewer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpMeshWeldingUtility.h",
+    "src/havok/hkpcollide/hkpMoppBvTreeShapeClass.h",
+    "src/havok/hkpcollide/hkpTriangleShape.h",
+    "src/havok/hkpcollide/hkpWeldingUtility.h",
+    "src/havok/hkputilities/hkpContactPointViewer.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerViewer@hkpWeldingViewer@@SAXXZ",
+      "symbol": "?registerViewer@hkpWeldingViewer@@SAXXZ",
+      "rva": "0x83f3cbd8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?create@hkpWeldingViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkpWeldingViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f3cc30",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "??0hkpWeldingViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkpWeldingViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f3ccb0",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "??1hkpWeldingViewer@@MAA@XZ",
+      "symbol": "??1hkpWeldingViewer@@MAA@XZ",
+      "rva": "0x83f3cdc8",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?worldAddedCallback@hkpWeldingViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldAddedCallback@hkpWeldingViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f3ced8",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?worldRemovedCallback@hkpWeldingViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldRemovedCallback@hkpWeldingViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f3cf40",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?postSimulationCallback@hkpWeldingViewer@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?postSimulationCallback@hkpWeldingViewer@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f3cfa8",
+      "size_bytes": 1740,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?getName@hkpWeldingViewer@@SAPBDXZ",
+      "symbol": "?getName@hkpWeldingViewer@@SAPBDXZ",
+      "rva": "0x83f3d678",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "??2hkpWeldingViewer@@SAPAXI@Z",
+      "symbol": "??2hkpWeldingViewer@@SAPAXI@Z",
+      "rva": "0x83f3d688",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?getNumWorlds@hkpPhysicsContext@@QAAHXZ",
+      "symbol": "?getNumWorlds@hkpPhysicsContext@@QAAHXZ",
+      "rva": "0x83f3d6f0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?getWorld@hkpPhysicsContext@@QAAPAVhkpWorld@@H@Z",
+      "symbol": "?getWorld@hkpPhysicsContext@@QAAPAVhkpWorld@@H@Z",
+      "rva": "0x83f3d720",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?isOk@hkProcess@@UAA_NXZ",
+      "symbol": "?isOk@hkProcess@@UAA_NXZ",
+      "rva": "0x83f3d758",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?init@hkProcess@@UAAXXZ",
+      "symbol": "?init@hkProcess@@UAAXXZ",
+      "rva": "0x83f3d7c8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?getConsumableCommands@hkpWorldViewerBase@@UAAXAAPAEAAH@Z",
+      "symbol": "?getConsumableCommands@hkpWorldViewerBase@@UAAXAAPAEAAH@Z",
+      "rva": "0x83f3d7d0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?consumeCommand@hkpWorldViewerBase@@UAAXE@Z",
+      "symbol": "?consumeCommand@hkpWorldViewerBase@@UAAXE@Z",
+      "rva": "0x83f3d7f8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?step@hkpWorldViewerBase@@UAAXM@Z",
+      "symbol": "?step@hkpWorldViewerBase@@UAAXM@Z",
+      "rva": "0x83f3d808",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkpWeldingViewer@@UAAHXZ",
+      "symbol": "?getProcessTag@hkpWeldingViewer@@UAAHXZ",
+      "rva": "0x83f3d818",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "merged_83F3D828",
+      "symbol": "merged_83F3D828",
+      "rva": "0x83f3d828",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "??3hkpWeldingViewer@@SAXPAX@Z",
+      "symbol": "??3hkpWeldingViewer@@SAXPAX@Z",
+      "rva": "0x83f3d870",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "??0hkpWorldPostSimulationListener@@QAA@XZ",
+      "symbol": "??0hkpWorldPostSimulationListener@@QAA@XZ",
+      "rva": "0x83f3d8c8",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "merged_83F3D8E8",
+      "symbol": "merged_83F3D8E8",
+      "rva": "0x83f3d8e8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "??1hkpWorldPostSimulationListener@@UAA@XZ",
+      "symbol": "??1hkpWorldPostSimulationListener@@UAA@XZ",
+      "rva": "0x83f3d930",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "??1hkTimeFunctionHelper@@QAA@XZ",
+      "symbol": "??1hkTimeFunctionHelper@@QAA@XZ",
+      "rva": "0x83f3d948",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?calcSnapVectorOneSided@hkpWeldingUtility@@SAXABVhkVector4@@0HW4WeldingType@1@AAV2@@Z",
+      "symbol": "?calcSnapVectorOneSided@hkpWeldingUtility@@SAXABVhkVector4@@0HW4WeldingType@1@AAV2@@Z",
+      "rva": "0x83f3d9c0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?calcSnapVector@hkpWeldingUtility@@SAXABVhkVector4@@0HW4SectorType@1@AAV2@@Z",
+      "symbol": "?calcSnapVector@hkpWeldingUtility@@SAXABVhkVector4@@0HW4SectorType@1@AAV2@@Z",
+      "rva": "0x83f3da08",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?getWeldingInfo@hkpTriangleShape@@QBAGXZ",
+      "symbol": "?getWeldingInfo@hkpTriangleShape@@QBAGXZ",
+      "rva": "0x83f3dae8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?getWeldingType@hkpTriangleShape@@QBA?AW4WeldingType@hkpWeldingUtility@@XZ",
+      "symbol": "?getWeldingType@hkpTriangleShape@@QBA?AW4WeldingType@hkpWeldingUtility@@XZ",
+      "rva": "0x83f3daf8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4WeldingType@hkpWeldingUtility@@E@@QBA?AW4WeldingType@hkpWeldingUtility@@XZ",
+      "symbol": "??B?$hkEnum@W4WeldingType@hkpWeldingUtility@@E@@QBA?AW4WeldingType@hkpWeldingUtility@@XZ",
+      "rva": "0x83f3db28",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "?getInstance@?$hkSingleton@VhkProcessFactory@@@@SAAAVhkProcessFactory@@XZ",
+      "symbol": "?getInstance@?$hkSingleton@VhkProcessFactory@@@@SAAAVhkProcessFactory@@XZ",
+      "rva": "0x83f3db38",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "??_EhkpWeldingViewer@@OCA@AAPAXI@Z",
+      "symbol": "??_EhkpWeldingViewer@@OCA@AAPAXI@Z",
+      "rva": "0x83f3db48",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "??_EhkpWeldingViewer@@O7AAPAXI@Z",
+      "symbol": "??_EhkpWeldingViewer@@O7AAPAXI@Z",
+      "rva": "0x83f3db50",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    },
+    {
+      "name": "??_EhkpWeldingViewer@@OCI@AAPAXI@Z",
+      "symbol": "??_EhkpWeldingViewer@@OCI@AAPAXI@Z",
+      "rva": "0x83f3db58",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpWeldingViewer.cpp"
+    }
+  ]
+}

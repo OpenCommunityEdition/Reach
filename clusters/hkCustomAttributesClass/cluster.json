@@ -1,0 +1,69 @@
+{
+  "cluster": "hkCustomAttributesClass",
+  "description": "havok/hkbase/hkCustomAttributesClass.cpp (8 functions, 416 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkCustomAttributesClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAttributes.h",
+    "src/havok/hkbase/hkCustomAttributesClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@Attribute@hkCustomAttributes@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@Attribute@hkCustomAttributes@@SAABVhkClass@@XZ",
+      "rva": "0x83eb6168",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkCustomAttributesClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkCustomAttributes@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkCustomAttributes@@SAABVhkClass@@XZ",
+      "rva": "0x83eb6178",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkCustomAttributesClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkCustomAttributesAttribute@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkCustomAttributesAttribute@@YAXPAX@Z",
+      "rva": "0x83eb6188",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkCustomAttributesClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkCustomAttributes@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkCustomAttributes@@YAXPAX@Z",
+      "rva": "0x83eb6190",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkCustomAttributesClass.cpp"
+    },
+    {
+      "name": "??__EhkCustomAttributesAttributeClass@@YAXXZ",
+      "symbol": "??__EhkCustomAttributesAttributeClass@@YAXXZ",
+      "rva": "0x850110e0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkCustomAttributesClass.cpp"
+    },
+    {
+      "name": "??__EhkCustomAttributesAttributeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkCustomAttributesAttributeTypeInfo@@YAXXZ",
+      "rva": "0x85011160",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkCustomAttributesClass.cpp"
+    },
+    {
+      "name": "??__EhkCustomAttributesClass@@YAXXZ",
+      "symbol": "??__EhkCustomAttributesClass@@YAXXZ",
+      "rva": "0x850111a0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkCustomAttributesClass.cpp"
+    },
+    {
+      "name": "??__EhkCustomAttributesTypeInfo@@YAXXZ",
+      "symbol": "??__EhkCustomAttributesTypeInfo@@YAXXZ",
+      "rva": "0x85011220",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkCustomAttributesClass.cpp"
+    }
+  ]
+}

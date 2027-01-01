@@ -24,6 +24,8 @@ public:
 #ifdef HK_LIBRARY_BUILD
     hkpTriangleShape(float radius, unsigned short weldingInfo, hkpWeldingUtility::WeldingType type);
     hkVector4 const & getExtrusion() const;
+    unsigned short getWeldingInfo() const;
+    hkpWeldingUtility::WeldingType getWeldingType() const;
     hkVector4 & getVertex(int i);
     void setVertex(int i, hkVector4 const & value);
     void setWeldingInfo(unsigned short weldingInfo);

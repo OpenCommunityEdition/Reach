@@ -1,49 +1,47 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
+#define __FILE_HAVOK__ HK_FILE
+#include "havok/hkbase/hkCustomAttributesClass.h"
+#include <stddef.h>
 
-#include "havok\hkbase\hkCustomAttributesClass.h"
+static hkInternalClassMember const hkCustomAttributesAttributeClass_Members[] =
+{
+    { "name", 0, 0, 29, 0, 0, 0, offsetof(hkCustomAttributes::Attribute, name), 0 },
+    { "value", 0, 0, 28, 0, 0, 0, offsetof(hkCustomAttributes::Attribute, object), 0 }
+};
 
-/* ---------- constants */
+hkClass const hkCustomAttributesAttributeClass(
+    "hkCustomAttributesAttribute", 0, sizeof(hkCustomAttributes::Attribute), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkCustomAttributesAttributeClass_Members), 2, 0, 0, 0, 0);
 
-/* ---------- definitions */
+hkClass const & hkCustomAttributes::Attribute::staticClass()
+{
+    return hkCustomAttributesAttributeClass;
+}
 
-/* ---------- prototypes */
+void cleanupLoadedObjecthkCustomAttributesAttribute(void * object)
+{
+    static_cast<hkCustomAttributes::Attribute *>(object)->~Attribute();
+}
 
-/* ---------- globals */
+hkTypeInfo const hkCustomAttributesAttributeTypeInfo("hkCustomAttributesAttribute", 0, cleanupLoadedObjecthkCustomAttributesAttribute, 0);
 
-/* ---------- public code */
+hkInternalClassMember const hkCustomAttributes::Members[] =
+{
+    { "attributes", &hkCustomAttributesAttributeClass, 0, 26, 25, 0, 0, offsetof(hkCustomAttributes, m_attributes), 0 }
+};
 
-/* ---------- private code */
+hkClass const hkCustomAttributesClass(
+    "hkCustomAttributes", 0, sizeof(hkCustomAttributes), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkCustomAttributes::Members), 1, 0, 0, 0, 0);
 
-/* ---------- reverse engineering */
+hkClass const & hkCustomAttributes::staticClass()
+{
+    return hkCustomAttributesClass;
+}
 
-// public: static struct hkInternalClassMember const *const const hkCustomAttributes::Members; // "?Members@hkCustomAttributes@@2QBUhkInternalClassMember@@B"
-// class hkClass const hkCustomAttributesAttributeClass; // "?hkCustomAttributesAttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkCustomAttributesAttributeTypeInfo; // "?hkCustomAttributesAttributeTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkCustomAttributesClass; // "?hkCustomAttributesClass@@3VhkClass@@B"
-// class hkTypeInfo const hkCustomAttributesTypeInfo; // "?hkCustomAttributesTypeInfo@@3VhkTypeInfo@@B"
+void cleanupLoadedObjecthkCustomAttributes(void * object)
+{
+    static_cast<hkCustomAttributes *>(object)->~hkCustomAttributes();
+}
 
-// public: static class hkClass const & hkCustomAttributes::Attribute::staticClass(void);
-// public: static class hkClass const & hkCustomAttributes::staticClass(void);
-// void cleanupLoadedObjecthkCustomAttributesAttribute(void *);
-// void cleanupLoadedObjecthkCustomAttributes(void *);
-
-//public: static class hkClass const & hkCustomAttributes::Attribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@Attribute@hkCustomAttributes@@SAABVhkClass@@XZ");
-//};
-
-//public: static class hkClass const & hkCustomAttributes::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkCustomAttributes@@SAABVhkClass@@XZ");
-//};
-
-//void cleanupLoadedObjecthkCustomAttributesAttribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkCustomAttributesAttribute@@YAXPAX@Z");
-//};
-
-//void cleanupLoadedObjecthkCustomAttributes(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkCustomAttributes@@YAXPAX@Z");
-//};
-
+hkTypeInfo const hkCustomAttributesTypeInfo("hkCustomAttributes", 0, cleanupLoadedObjecthkCustomAttributes, 0);

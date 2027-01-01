@@ -24,6 +24,7 @@ public:
     enum AccessType { HK_ACCESS_IGNORE, HK_ACCESS_RO, HK_ACCESS_RW };
 
     hkMultiThreadCheck();
+    bool isMarkedForReadRecursive();
     void markForWrite();
     void unmarkForWrite();
 

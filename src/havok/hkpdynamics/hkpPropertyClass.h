@@ -40,6 +40,7 @@ public:
         return storage;
     }
 
+    hkpProperty();
     explicit hkpProperty(hkFinishLoadedObjectFlag)
     {
     }

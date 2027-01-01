@@ -12,6 +12,56 @@
 
 /* ---------- public code */
 
+hkpRotationalConstraintData::hkpRotationalConstraintData()
+{
+    m_atoms.m_rotations.m_rotationA.setIdentity();
+    m_atoms.m_rotations.m_rotationB.setIdentity();
+    m_atoms.m_ang.m_firstConstrainedAxis = 0;
+    m_atoms.m_ang.m_numConstrainedAxes = 3;
+}
+
+void hkpRotationalConstraintData::setInWorldSpace(hkQuaternion const & rotationA, hkQuaternion const & rotationB)
+{
+    m_atoms.m_rotations.m_rotationA.set(rotationA);
+    m_atoms.m_rotations.m_rotationB.set(rotationB);
+}
+
+void hkpRotationalConstraintData::setInBodySpace(hkQuaternion const & rotationB)
+{
+    m_atoms.m_rotations.m_rotationA.setIdentity();
+    m_atoms.m_rotations.m_rotationB.set(rotationB);
+}
+
+void hkpRotationalConstraintData::getConstraintInfo(ConstraintInfo & info) const
+{
+    getConstraintInfoUtil(m_atoms.getAtoms(), m_atoms.getSizeOfAllAtoms(), info);
+}
+
+void hkpRotationalConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const
+{
+    if (wantRuntime)
+    {
+        info.m_numSolverResults = 3;
+        info.m_sizeOfExternalRuntime = sizeof(Runtime);
+    }
+    else
+    {
+        info.m_numSolverResults = 0;
+        info.m_sizeOfExternalRuntime = 0;
+    }
+}
+
+hkBool hkpRotationalConstraintData::isValid() const
+{
+    return m_atoms.m_rotations.m_rotationA.isOrthonormal() &&
+        m_atoms.m_rotations.m_rotationB.isOrthonormal();
+}
+
+int hkpRotationalConstraintData::getType() const
+{
+    return CONSTRAINT_TYPE_ROTATIONAL;
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

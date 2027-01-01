@@ -16,6 +16,7 @@ class hkpSimulationIsland;
 class hkpWorldPostSimulationListener
 {
 public:
+    hkpWorldPostSimulationListener();
     virtual ~hkpWorldPostSimulationListener();
     virtual void postSimulationCallback(hkpWorld * world) = 0;
     virtual void inactiveEntityMovedCallback(hkpEntity * entity);

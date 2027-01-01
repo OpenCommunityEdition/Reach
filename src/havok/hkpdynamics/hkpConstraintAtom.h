@@ -14,6 +14,7 @@
 #include "havok/hkbase/hkVector4.h"
 #include "havok/hkbase/hkTransform.h"
 #include "havok/hkbase/hkMatrix3.h"
+#include "havok/hkbase/hkRotation.h"
 
 struct hkpConstraintInfo;
 
@@ -225,6 +226,7 @@ struct hkpAngLimitConstraintAtom : public hkpConstraintAtom
     hkpConstraintAtom * next() const { return const_cast<hkpAngLimitConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
+    hkpAngLimitConstraintAtom();
     explicit hkpAngLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     unsigned char m_isEnabled;
@@ -250,10 +252,11 @@ struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom
 {
     hkpConstraintAtom * next() const { return const_cast<hkpSetLocalRotationsConstraintAtom *>(this + 1); }
 
+    hkpSetLocalRotationsConstraintAtom();
     explicit hkpSetLocalRotationsConstraintAtom(hkFinishLoadedObjectFlag flag);
 
-    hkVector4 m_rotationA[3];
-    hkVector4 m_rotationB[3];
+    hkRotation m_rotationA;
+    hkRotation m_rotationB;
 };
 
 struct hkpPulleyConstraintAtom : public hkpConstraintAtom

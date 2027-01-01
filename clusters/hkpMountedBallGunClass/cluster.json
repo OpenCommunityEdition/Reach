@@ -1,0 +1,85 @@
+{
+  "cluster": "hkpMountedBallGunClass",
+  "description": "havok/hkputilities/hkpMountedBallGunClass.cpp (10 functions, 796 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpMountedBallGunClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkputilities/hkpBallGun.h",
+    "src/havok/hkputilities/hkpFirstPersonGun.h",
+    "src/havok/hkputilities/hkpMountedBallGun.h",
+    "src/havok/hkputilities/hkpMountedBallGunClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpMountedBallGun@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpMountedBallGun@@SAABVhkClass@@XZ",
+      "rva": "0x83f16448",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpMountedBallGunClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpMountedBallGun@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpMountedBallGun@@YAXPAXH@Z",
+      "rva": "0x83f16458",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpMountedBallGunClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpMountedBallGun@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpMountedBallGun@@YAXPAX@Z",
+      "rva": "0x83f164c8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpMountedBallGunClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpMountedBallGun@@YAPBXXZ",
+      "symbol": "?getVtablehkpMountedBallGun@@YAPBXXZ",
+      "rva": "0x83f16508",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpMountedBallGunClass.cpp"
+    },
+    {
+      "name": "??2hkpMountedBallGun@@SAPAXIPAX@Z",
+      "symbol": "??2hkpMountedBallGun@@SAPAXIPAX@Z",
+      "rva": "0x83f16568",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpMountedBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpMountedBallGun_position_hkRangeReal@@YAXXZ",
+      "symbol": "??__EhkpMountedBallGun_position_hkRangeReal@@YAXXZ",
+      "rva": "0x85015180",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpMountedBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpMountedBallGun_position_hkUi@@YAXXZ",
+      "symbol": "??__EhkpMountedBallGun_position_hkUi@@YAXXZ",
+      "rva": "0x850151c8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpMountedBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpMountedBallGun_position_hkSemantics@@YAXXZ",
+      "symbol": "??__EhkpMountedBallGun_position_hkSemantics@@YAXXZ",
+      "rva": "0x85015280",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpMountedBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpMountedBallGunClass@@YAXXZ",
+      "symbol": "??__EhkpMountedBallGunClass@@YAXXZ",
+      "rva": "0x850152b0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkputilities/hkpMountedBallGunClass.cpp"
+    },
+    {
+      "name": "??__EhkpMountedBallGunTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpMountedBallGunTypeInfo@@YAXXZ",
+      "rva": "0x85015338",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpMountedBallGunClass.cpp"
+    }
+  ]
+}

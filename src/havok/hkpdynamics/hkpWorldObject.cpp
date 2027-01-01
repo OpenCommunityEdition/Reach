@@ -1,217 +1,197 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkpdynamics/hkpWorldObject.h"
+#include "havok/hkpdynamics/hkpPropertyClass.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpdynamics/hkpWorldOperationQueue.h"
+#include "havok/hkpcollide/hkpShape.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkWin32CriticalSection.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
 
-#include "havok\hkpdynamics\hkpWorldObject.h"
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\World\\hkpWorldObject.cpp"
 
-/* ---------- constants */
+hkpWorldObject::hkpWorldObject(hkFinishLoadedObjectFlag flag)
+    : hkReferencedObject(flag), m_collidable(flag), m_name(flag), m_properties(flag)
+{
+    if (flag.m_finishing)
+    {
+        m_collidable.setOwner(this);
+    }
+}
 
-/* ---------- definitions */
+hkpWorldObject::hkpWorldObject(hkpShape const * shape, BroadPhaseType type)
+    : m_world(HK_NULL), m_userData(0), m_collidable(shape, HK_NULL, type),
+      m_aiData(HK_NULL), m_treeData(reinterpret_cast<void *>(-1))
+{
+    m_collidable.setOwner(this);
+    if (shape)
+    {
+        shape->addReference();
+    }
+}
 
-/* ---------- prototypes */
+hkWorldOperation::Result hkpWorldObject::setShape(hkpShape const * shape)
+{
+#line 51
+    HK_ASSERT2(0xad45fe22, false, "This function must be overridden in derived classes, if it's to be used.");
+    return hkWorldOperation::DONE;
+}
 
-/* ---------- globals */
+void hkpWorldObject::addProperty(unsigned int key, hkpPropertyValue value)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    for (int i = 0; i < m_properties.getSize(); ++i)
+    {
+        if (m_properties[i].m_key == key)
+        {
+#line 83
+            HK_ASSERT2(0x26ca3b52, 0, "You are trying to add a property to a world object, where a property of that type already exists");
+            return;
+        }
+    }
+    hkpProperty & property = m_properties.expandOne();
+    property.m_value = value;
+    property.m_key = key;
+}
 
-/* ---------- public code */
+hkpPropertyValue hkpWorldObject::removeProperty(unsigned int key)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    for (int i = 0; i < m_properties.getSize(); ++i)
+    {
+        if (m_properties[i].m_key == key)
+        {
+            hkpProperty property = m_properties[i];
+            m_properties.removeAtAndCopy(i);
+            return property.m_value;
+        }
+    }
+#line 106
+    HK_ASSERT2(0x62ee448b, 0, "You are trying to remove a property from a world object, where a property of that type does not exist");
+    hkpPropertyValue value;
+    value.m_data = 0;
+    return value;
+}
 
-/* ---------- private code */
+void hkpWorldObject::editProperty(unsigned int key, hkpPropertyValue value, MtChecks checks)
+{
+    if (checks == MT_CHECKS_ENABLED && m_world && m_world->m_propertyMasterLock)
+    {
+        hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+            hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+    }
+    for (int i = 0; i < m_properties.getSize(); ++i)
+    {
+        if (m_properties[i].m_key == key)
+        {
+            m_properties[i].m_value = value;
+            return;
+        }
+    }
+#line 132
+    HK_ASSERT2(0x6c6f226b, 0, "You are trying to update a property of a world object, where a property of that type does not exist");
+}
 
-/* ---------- reverse engineering */
+void hkpWorldObject::lockProperty(unsigned int key)
+{
+    if (!m_world || !m_world->m_propertyMasterLock)
+    {
+        return;
+    }
+    m_world->m_propertyMasterLock->enter();
+}
 
-// public: hkpWorldObject::hkpWorldObject(class hkFinishLoadedObjectFlag);
-// protected: hkpWorldObject::hkpWorldObject(class hkpShape const *, enum hkpWorldObject::BroadPhaseType);
-// public: virtual enum hkWorldOperation::Result hkpWorldObject::setShape(class hkpShape const *);
-// public: void hkpWorldObject::addProperty(unsigned int, struct hkpPropertyValue);
-// public: struct hkpPropertyValue hkpWorldObject::removeProperty(unsigned int);
-// public: void hkpWorldObject::editProperty(unsigned int, struct hkpPropertyValue, enum hkpWorldObject::MtChecks);
-// public: void hkpWorldObject::lockProperty(unsigned int);
-// public: void hkpWorldObject::unlockProperty(unsigned int);
-// public: virtual void hkpWorldObject::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const;
-// public: void hkpWorldObject::markForWriteImpl(void);
-// public: void hkpWorldObject::checkReadWrite(void);
-// public: void hkpWorldObject::checkReadOnly(void) const;
-// public: class hkaiObjectData * hkpWorldObject::getAiObjectData(void) const;
-// public: void hkpWorldObject::setAiObjectData(class hkaiObjectData *);
-// public: void hkpWorldObject::setTreeData(void *);
-// public: void * hkpWorldObject::getTreeData(void) const;
-// public: void hkpCollidable::setOwner(void *);
-// public: hkpLinkedCollidable::hkpLinkedCollidable(class hkpShape const *, class hkMotionState const *, int);
-// public: hkArray<class hkpProperty, struct hkContainerHeapAllocator>::hkArray<class hkpProperty, struct hkContainerHeapAllocator>(void);
-// public: hkArray<class hkpProperty, struct hkContainerHeapAllocator>::hkArray<class hkpProperty, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: class hkpProperty & hkArray<class hkpProperty, struct hkContainerHeapAllocator>::expandOne(void);
-// public: hkArrayBase<class hkpProperty>::hkArrayBase<class hkpProperty>(class hkFinishLoadedObjectFlag);
-// public: hkArrayBase<class hkpProperty>::hkArrayBase<class hkpProperty>(void);
-// public: class hkpProperty & hkArrayBase<class hkpProperty>::operator[](int);
-// public: void hkArrayBase<class hkpProperty>::removeAtAndCopy(int);
-// public: class hkpProperty & hkArrayBase<class hkpProperty>::_expandOne(class hkMemoryAllocator &);
-// public: void hkStatisticsCollector::addArray<struct hkpLinkedCollidable::CollisionEntry>(char const *, class hkArray<struct hkpLinkedCollidable::CollisionEntry, struct hkContainerHeapAllocator> const &);
-// public: void hkStatisticsCollector::addArray<class hkpProperty>(char const *, class hkArray<class hkpProperty, struct hkContainerHeapAllocator> const &);
-// public: class hkpProperty const * hkArrayBase<class hkpProperty>::begin(void) const;
-// void hkMemUtil::memCpy<8>(void *, void const *, int);
-// public: static void hkArrayUtil::construct<class hkpProperty>(class hkpProperty *, int, struct hkTraitBool<0>);
-// public: hkpProperty::hkpProperty(void);
-// public: struct hkpLinkedCollidable::CollisionEntry const * hkArrayBase<struct hkpLinkedCollidable::CollisionEntry>::begin(void) const;
+void hkpWorldObject::unlockProperty(unsigned int key)
+{
+    if (!m_world || !m_world->m_propertyMasterLock)
+    {
+        return;
+    }
+    m_world->m_propertyMasterLock->leave();
+}
 
-//public: hkpWorldObject::hkpWorldObject(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpWorldObject@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+void hkpWorldObject::calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const
+{
+    collector->addReferencedObject("Shape", m_collidable.getShape(), 0);
+    collector->addArray("CollAgtPtr", m_collidable.getCollisionEntriesNonDeterministic());
+    collector->addArray("Properties", m_properties);
+    if (m_collidable.m_boundingVolumeData.hasAllocations())
+    {
+        collector->addNormalChunk("ChildShapeAabbs", m_collidable.m_boundingVolumeData.m_childShapeAabbs,
+            m_collidable.m_boundingVolumeData.m_capacityChildShapeAabbs * sizeof(hkAabbUint32), 0);
+        collector->addNormalChunk("ChildShapeAabbs", m_collidable.m_boundingVolumeData.m_childShapeKeys,
+            m_collidable.m_boundingVolumeData.m_capacityChildShapeAabbs * sizeof(unsigned int), 0);
+    }
+}
 
-//protected: hkpWorldObject::hkpWorldObject(class hkpShape const *, enum hkpWorldObject::BroadPhaseType)
-//{
-//    mangled_ppc("??0hkpWorldObject@@IAA@PBVhkpShape@@W4BroadPhaseType@0@@Z");
-//};
+void hkpWorldObject::markForWriteImpl()
+{
+    if (m_world)
+    {
+#line 172
+        HK_ASSERT2(0x0f0213de, !m_world->m_multiThreadCheck.isMarkedForReadRecursive(), "You cannot mark an entity read write, if it is already marked as read only by the hkpWorld::markForRead(RECURSIVE)");
+    }
+    getMultiThreadCheck().markForWrite();
+}
 
-//public: virtual enum hkWorldOperation::Result hkpWorldObject::setShape(class hkpShape const *)
-//{
-//    mangled_ppc("?setShape@hkpWorldObject@@UAA?AW4Result@hkWorldOperation@@PBVhkpShape@@@Z");
-//};
+void hkpWorldObject::checkReadWrite()
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+}
 
-//public: void hkpWorldObject::addProperty(unsigned int, struct hkpPropertyValue)
-//{
-//    mangled_ppc("?addProperty@hkpWorldObject@@QAAXIUhkpPropertyValue@@@Z");
-//};
+void hkpWorldObject::checkReadOnly() const
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+}
 
-//public: struct hkpPropertyValue hkpWorldObject::removeProperty(unsigned int)
-//{
-//    mangled_ppc("?removeProperty@hkpWorldObject@@QAA?AUhkpPropertyValue@@I@Z");
-//};
+hkaiObjectData * hkpWorldObject::getAiObjectData() const
+{
+    return m_aiData;
+}
 
-//public: void hkpWorldObject::editProperty(unsigned int, struct hkpPropertyValue, enum hkpWorldObject::MtChecks)
-//{
-//    mangled_ppc("?editProperty@hkpWorldObject@@QAAXIUhkpPropertyValue@@W4MtChecks@1@@Z");
-//};
+void hkpWorldObject::setAiObjectData(hkaiObjectData * data)
+{
+    hkReferencedObject * object = reinterpret_cast<hkReferencedObject *>(data);
+    object->addReference();
+    if (m_aiData)
+    {
+        reinterpret_cast<hkReferencedObject *>(m_aiData)->removeReference();
+    }
+    m_aiData = reinterpret_cast<hkaiObjectData *>(object);
+}
 
-//public: void hkpWorldObject::lockProperty(unsigned int)
-//{
-//    mangled_ppc("?lockProperty@hkpWorldObject@@QAAXI@Z");
-//};
+void hkpWorldObject::setTreeData(void * data)
+{
+    m_treeData = data;
+}
 
-//public: void hkpWorldObject::unlockProperty(unsigned int)
-//{
-//    mangled_ppc("?unlockProperty@hkpWorldObject@@QAAXI@Z");
-//};
+void * hkpWorldObject::getTreeData() const
+{
+    return m_treeData;
+}
 
-//public: virtual void hkpWorldObject::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const
-//{
-//    mangled_ppc("?calcContentStatistics@hkpWorldObject@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z");
-//};
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Physics/Collide/Agent/Collidable/hkpCollidable.inl"
 
-//public: void hkpWorldObject::markForWriteImpl(void)
-//{
-//    mangled_ppc("?markForWriteImpl@hkpWorldObject@@QAAXXZ");
-//};
+void hkpCollidable::setOwner(void * owner)
+{
+    int ownerOffset = hkGetByteOffsetInt(this, owner);
+#line 97
+    HK_ASSERT(0xf0232323, ownerOffset > -128 && ownerOffset<127);
+    m_ownerOffset = static_cast<signed char>(ownerOffset);
+}
 
-//public: void hkpWorldObject::checkReadWrite(void)
-//{
-//    mangled_ppc("?checkReadWrite@hkpWorldObject@@QAAXXZ");
-//};
+hkpLinkedCollidable::hkpLinkedCollidable(hkpShape const * shape, hkMotionState const * motion, int type)
+    : hkpCollidable(shape, motion, type)
+{
+}
 
-//public: void hkpWorldObject::checkReadOnly(void) const
-//{
-//    mangled_ppc("?checkReadOnly@hkpWorldObject@@QBAXXZ");
-//};
-
-//public: class hkaiObjectData * hkpWorldObject::getAiObjectData(void) const
-//{
-//    mangled_ppc("?getAiObjectData@hkpWorldObject@@QBAPAVhkaiObjectData@@XZ");
-//};
-
-//public: void hkpWorldObject::setAiObjectData(class hkaiObjectData *)
-//{
-//    mangled_ppc("?setAiObjectData@hkpWorldObject@@QAAXPAVhkaiObjectData@@@Z");
-//};
-
-//public: void hkpWorldObject::setTreeData(void *)
-//{
-//    mangled_ppc("?setTreeData@hkpWorldObject@@QAAXPAX@Z");
-//};
-
-//public: void * hkpWorldObject::getTreeData(void) const
-//{
-//    mangled_ppc("?getTreeData@hkpWorldObject@@QBAPAXXZ");
-//};
-
-//public: void hkpCollidable::setOwner(void *)
-//{
-//    mangled_ppc("?setOwner@hkpCollidable@@QAAXPAX@Z");
-//};
-
-//public: hkpLinkedCollidable::hkpLinkedCollidable(class hkpShape const *, class hkMotionState const *, int)
-//{
-//    mangled_ppc("??0hkpLinkedCollidable@@QAA@PBVhkpShape@@PBVhkMotionState@@H@Z");
-//};
-
-//public: hkArray<class hkpProperty, struct hkContainerHeapAllocator>::hkArray<class hkpProperty, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@VhkpProperty@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArray<class hkpProperty, struct hkContainerHeapAllocator>::hkArray<class hkpProperty, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@VhkpProperty@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: class hkpProperty & hkArray<class hkpProperty, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@VhkpProperty@@UhkContainerHeapAllocator@@@@QAAAAVhkpProperty@@XZ");
-//};
-
-//public: hkArrayBase<class hkpProperty>::hkArrayBase<class hkpProperty>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@VhkpProperty@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkArrayBase<class hkpProperty>::hkArrayBase<class hkpProperty>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@VhkpProperty@@@@QAA@XZ");
-//};
-
-//public: class hkpProperty & hkArrayBase<class hkpProperty>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@VhkpProperty@@@@QAAAAVhkpProperty@@H@Z");
-//};
-
-//public: void hkArrayBase<class hkpProperty>::removeAtAndCopy(int)
-//{
-//    mangled_ppc("?removeAtAndCopy@?$hkArrayBase@VhkpProperty@@@@QAAXH@Z");
-//};
-
-//public: class hkpProperty & hkArrayBase<class hkpProperty>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@VhkpProperty@@@@QAAAAVhkpProperty@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkStatisticsCollector::addArray<struct hkpLinkedCollidable::CollisionEntry>(char const *, class hkArray<struct hkpLinkedCollidable::CollisionEntry, struct hkContainerHeapAllocator> const &)
-//{
-//    mangled_ppc("??$addArray@UCollisionEntry@hkpLinkedCollidable@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//public: void hkStatisticsCollector::addArray<class hkpProperty>(char const *, class hkArray<class hkpProperty, struct hkContainerHeapAllocator> const &)
-//{
-//    mangled_ppc("??$addArray@VhkpProperty@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@VhkpProperty@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//public: class hkpProperty const * hkArrayBase<class hkpProperty>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@VhkpProperty@@@@QBAPBVhkpProperty@@XZ");
-//};
-
-//void hkMemUtil::memCpy<8>(void *, void const *, int)
-//{
-//    mangled_ppc("??$memCpy@$07@hkMemUtil@@YAXPAXPBXH@Z");
-//};
-
-//public: static void hkArrayUtil::construct<class hkpProperty>(class hkpProperty *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@VhkpProperty@@@hkArrayUtil@@SAXPAVhkpProperty@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: hkpProperty::hkpProperty(void)
-//{
-//    mangled_ppc("??0hkpProperty@@QAA@XZ");
-//};
-
-//public: struct hkpLinkedCollidable::CollisionEntry const * hkArrayBase<struct hkpLinkedCollidable::CollisionEntry>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QBAPBUCollisionEntry@hkpLinkedCollidable@@XZ");
-//};
-
+hkpProperty::hkpProperty()
+{
+}

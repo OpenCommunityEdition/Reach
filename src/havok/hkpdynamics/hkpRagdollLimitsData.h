@@ -11,10 +11,23 @@
 #include "havok/hkpdynamics/hkpConstraintData.h"
 #include "havok/hkpdynamics/hkpConstraintAtom.h"
 #include "havok/hkbase/hkError.h"
+#include "havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h"
 
 class hkpRagdollLimitsData : public hkpConstraintData
 {
 public:
+    hkpRagdollLimitsData();
+    void setInWorldSpace(hkTransform const & bodyA, hkTransform const & bodyB, hkVector4 const & twistAxisW, hkVector4 const & planeAxisW);
+    void setInBodySpace(hkVector4 const & planeAxisA, hkVector4 const & planeAxisB, hkVector4 const & twistAxisA, hkVector4 const & twistAxisB);
+    void getConstraintFrameA(hkMatrix3 & frame) const;
+    void getConstraintFrameB(hkMatrix3 & frame) const;
+
+    struct Runtime
+    {
+        hkpSolverResults m_solverResults[3];
+        float m_coneAngleOffset;
+    };
+
     struct Atoms
     {
         enum Axis
@@ -39,6 +52,10 @@ public:
             }
             return storage;
         }
+
+        Atoms() {}
+        hkpConstraintAtom const * getAtoms() const { return &m_rotations; }
+        int getSizeOfAllAtoms() const { return hkGetByteOffsetInt(this, &m_planesLimit + 1); }
 
         explicit Atoms(hkFinishLoadedObjectFlag flag)
             : m_rotations(flag),

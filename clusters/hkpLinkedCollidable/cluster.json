@@ -1,0 +1,103 @@
+{
+  "cluster": "hkpLinkedCollidable",
+  "description": "havok/hkpcollide/hkpLinkedCollidable.cpp (13 functions, 2184 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpLinkedCollidable.h"
+  ],
+  "functions": [
+    {
+      "name": "?getCollisionEntriesSorted@hkpLinkedCollidable@@QBAXAAV?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getCollisionEntriesSorted@hkpLinkedCollidable@@QBAXAAV?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83fad598",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    },
+    {
+      "name": "?cmpLessCollisionEntries@@YA_NABUCollisionEntry@hkpLinkedCollidable@@0@Z",
+      "symbol": "?cmpLessCollisionEntries@@YA_NABUCollisionEntry@hkpLinkedCollidable@@0@Z",
+      "rva": "0x83fad630",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    },
+    {
+      "name": "?getCollisionEntriesDeterministicUnchecked@hkpLinkedCollidable@@QBAABV?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@XZ",
+      "symbol": "?getCollisionEntriesDeterministicUnchecked@hkpLinkedCollidable@@QBAABV?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@XZ",
+      "rva": "0x83fad690",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    },
+    {
+      "name": "?getCollisionEntriesDeterministicUnchecked@hkpLinkedCollidable@@QAAAAV?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@XZ",
+      "symbol": "?getCollisionEntriesDeterministicUnchecked@hkpLinkedCollidable@@QAAAAV?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@XZ",
+      "rva": "0x83fad6a0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    },
+    {
+      "name": "?sortEntries@hkpLinkedCollidable@@QAAXXZ",
+      "symbol": "?sortEntries@hkpLinkedCollidable@@QAAXXZ",
+      "rva": "0x83fad6b0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QAAPAUCollisionEntry@hkpLinkedCollidable@@XZ",
+      "symbol": "?begin@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QAAPAUCollisionEntry@hkpLinkedCollidable@@XZ",
+      "rva": "0x83fad820",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    },
+    {
+      "name": "??4?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x83fad830",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    },
+    {
+      "name": "??$quickSort@UCollisionEntry@hkpLinkedCollidable@@P6A_NABU12@0@Z@hkAlgorithm@@YAXPAUCollisionEntry@hkpLinkedCollidable@@HP6A_NABU12@1@Z@Z",
+      "symbol": "??$quickSort@UCollisionEntry@hkpLinkedCollidable@@P6A_NABU12@0@Z@hkAlgorithm@@YAXPAUCollisionEntry@hkpLinkedCollidable@@HP6A_NABU12@1@Z@Z",
+      "rva": "0x83fad8b8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83fad918",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    },
+    {
+      "name": "??$quickSortRecursive@UCollisionEntry@hkpLinkedCollidable@@P6A_NABU12@0@Z@hkAlgorithm@@YAXPAUCollisionEntry@hkpLinkedCollidable@@HHP6A_NABU12@1@Z@Z",
+      "symbol": "??$quickSortRecursive@UCollisionEntry@hkpLinkedCollidable@@P6A_NABU12@0@Z@hkAlgorithm@@YAXPAUCollisionEntry@hkpLinkedCollidable@@HHP6A_NABU12@1@Z@Z",
+      "rva": "0x83fada50",
+      "size_bytes": 436,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83fadc08",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@SAXPAUCollisionEntry@hkpLinkedCollidable@@PBU23@H@Z",
+      "symbol": "?copy@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@SAXPAUCollisionEntry@hkpLinkedCollidable@@PBU23@H@Z",
+      "rva": "0x83fadc98",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    },
+    {
+      "name": "??$constructWithArray@UCollisionEntry@hkpLinkedCollidable@@@hkArrayUtil@@SAXPAUCollisionEntry@hkpLinkedCollidable@@HPBU12@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithArray@UCollisionEntry@hkpLinkedCollidable@@@hkArrayUtil@@SAXPAUCollisionEntry@hkpLinkedCollidable@@HPBU12@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83fadd88",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkpcollide/hkpLinkedCollidable.cpp"
+    }
+  ]
+}

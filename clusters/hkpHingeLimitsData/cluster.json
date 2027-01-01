@@ -1,0 +1,91 @@
+{
+  "cluster": "hkpHingeLimitsData",
+  "description": "havok/hkpdynamics/hkpHingeLimitsData.cpp (11 functions, 1732 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpHingeLimitsData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpHingeLimitsData.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpHingeLimitsData@@QAA@XZ",
+      "symbol": "??0hkpHingeLimitsData@@QAA@XZ",
+      "rva": "0x84662030",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeLimitsData.cpp"
+    },
+    {
+      "name": "?setInWorldSpace@hkpHingeLimitsData@@QAAXABVhkTransform@@0ABVhkVector4@@@Z",
+      "symbol": "?setInWorldSpace@hkpHingeLimitsData@@QAAXABVhkTransform@@0ABVhkVector4@@@Z",
+      "rva": "0x846620d8",
+      "size_bytes": 548,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeLimitsData.cpp"
+    },
+    {
+      "name": "?setInBodySpace@hkpHingeLimitsData@@QAAXABVhkVector4@@000@Z",
+      "symbol": "?setInBodySpace@hkpHingeLimitsData@@QAAXABVhkVector4@@000@Z",
+      "rva": "0x84662300",
+      "size_bytes": 516,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeLimitsData.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpHingeLimitsData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "symbol": "?getConstraintInfo@hkpHingeLimitsData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "rva": "0x84662508",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeLimitsData.cpp"
+    },
+    {
+      "name": "?getRuntimeInfo@hkpHingeLimitsData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "symbol": "?getRuntimeInfo@hkpHingeLimitsData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "rva": "0x84662568",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeLimitsData.cpp"
+    },
+    {
+      "name": "?isValid@hkpHingeLimitsData@@UBA?AVhkBool@@XZ",
+      "symbol": "?isValid@hkpHingeLimitsData@@UBA?AVhkBool@@XZ",
+      "rva": "0x84662590",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeLimitsData.cpp"
+    },
+    {
+      "name": "?getType@hkpHingeLimitsData@@UBAHXZ",
+      "symbol": "?getType@hkpHingeLimitsData@@UBAHXZ",
+      "rva": "0x84662628",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeLimitsData.cpp"
+    },
+    {
+      "name": "??0Atoms@hkpHingeLimitsData@@QAA@XZ",
+      "symbol": "??0Atoms@hkpHingeLimitsData@@QAA@XZ",
+      "rva": "0x84662638",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeLimitsData.cpp"
+    },
+    {
+      "name": "??0hkpSetLocalRotationsConstraintAtom@@QAA@XZ",
+      "symbol": "??0hkpSetLocalRotationsConstraintAtom@@QAA@XZ",
+      "rva": "0x84662680",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeLimitsData.cpp"
+    },
+    {
+      "name": "?getAtoms@Atoms@hkpHingeLimitsData@@QBAPBUhkpConstraintAtom@@XZ",
+      "symbol": "?getAtoms@Atoms@hkpHingeLimitsData@@QBAPBUhkpConstraintAtom@@XZ",
+      "rva": "0x846626c8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeLimitsData.cpp"
+    },
+    {
+      "name": "?getSizeOfAllAtoms@Atoms@hkpHingeLimitsData@@QBAHXZ",
+      "symbol": "?getSizeOfAllAtoms@Atoms@hkpHingeLimitsData@@QBAHXZ",
+      "rva": "0x846626d8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpHingeLimitsData.cpp"
+    }
+  ]
+}

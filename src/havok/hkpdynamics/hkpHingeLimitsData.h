@@ -11,10 +11,21 @@
 #include "havok/hkpdynamics/hkpConstraintData.h"
 #include "havok/hkpdynamics/hkpConstraintAtom.h"
 #include "havok/hkbase/hkError.h"
+#include "havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h"
 
 class hkpHingeLimitsData : public hkpConstraintData
 {
 public:
+    hkpHingeLimitsData();
+    void setInWorldSpace(hkTransform const & bodyA, hkTransform const & bodyB, hkVector4 const & axis);
+    void setInBodySpace(hkVector4 const & axisA, hkVector4 const & axisB, hkVector4 const & perpA, hkVector4 const & perpB);
+
+    struct Runtime
+    {
+        hkpSolverResults m_solverResults[3];
+        float m_lastAngle;
+    };
+
     float getMaxAngularLimit() const;
     float getMinAngularLimit() const;
     virtual hkBool isValid() const;
@@ -46,6 +57,10 @@ public:
             }
             return storage;
         }
+
+        Atoms() {}
+        hkpConstraintAtom const * getAtoms() const { return &m_rotations; }
+        int getSizeOfAllAtoms() const { return hkGetByteOffsetInt(this, &m_2dAng + 1); }
 
         explicit Atoms(hkFinishLoadedObjectFlag flag)
             : m_rotations(flag),

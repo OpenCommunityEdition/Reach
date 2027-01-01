@@ -42,6 +42,17 @@ public:
     enum MtChecks { MT_CHECKS_ENABLED, MT_CHECKS_DISABLED };
     bool hasProperty(unsigned int key, MtChecks checks = MT_CHECKS_ENABLED) const;
     hkpPropertyValue getProperty(unsigned int key, MtChecks checks = MT_CHECKS_ENABLED) const;
+    void addProperty(unsigned int key, hkpPropertyValue value);
+    void editProperty(unsigned int key, hkpPropertyValue value, MtChecks checks = MT_CHECKS_ENABLED);
+    void lockProperty(unsigned int key);
+    void unlockProperty(unsigned int key);
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+    void markForWriteImpl();
+    void checkReadWrite();
+    hkaiObjectData * getAiObjectData() const;
+    void setAiObjectData(hkaiObjectData * data);
+    void * getTreeData() const;
+    void setTreeData(void * data);
     hkpPropertyValue removeProperty(unsigned int key);
 
     hkBool isAddedToWorld() const;

@@ -8,6 +8,7 @@
 
 /* ---------- definitions */
 
+class hkVector4;
 class hkClass;
 
 class hkpWeldingUtility
@@ -34,6 +35,14 @@ public:
     {
         NUM_ANGLES = 31
     };
+
+    struct SinCosTableEntry
+    {
+        float m_values[6];
+    };
+    static SinCosTableEntry m_sinCosTable[];
+    static void calcSnapVectorOneSided(hkVector4 const & normal, hkVector4 const & edge, int code, WeldingType type, hkVector4 & result);
+    static void calcSnapVector(hkVector4 const & normal, hkVector4 const & edge, int code, SectorType sector, hkVector4 & result);
 
     static hkClass const & staticClass();
 };

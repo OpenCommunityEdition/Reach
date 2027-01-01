@@ -63,6 +63,9 @@ public:
     static int const CONSTRAINT_TYPE_MALLEABLE = 13;
 
 
+    static int const CONSTRAINT_TYPE_HINGE_LIMITS = 18;
+    static int const CONSTRAINT_TYPE_RAGDOLL_LIMITS = 19;
+    static int const CONSTRAINT_TYPE_ROTATIONAL = 16;
     static int const BEGIN_CONSTRAINT_CHAIN_TYPES = 100;
 
     unsigned long m_userData;

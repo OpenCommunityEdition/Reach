@@ -1,3 +1,4 @@
+#define HK_LIBRARY_BUILD
 /* ---------- headers */
 
 #include "havok\hkputilities\hkpWeldingViewer.h"
@@ -11,6 +12,255 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkpcollide/hkpMoppBvTreeShapeClass.h"
+#include "havok/hkpcollide/hkpMeshWeldingUtility.h"
+#include "havok/hkpcollide/hkpShapeCollection.h"
+#include "havok/hkpcollide/hkpTriangleShape.h"
+#include "havok/hkpdynamics/hkpPhysicsSystem.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkvisualize/hkDebugDisplayHandler.h"
+#include "havok/hkvisualize/hkDisplaySerializeOStream.h"
+
+int hkpWeldingViewer::m_tag;
+
+template<>
+inline hkProcessFactory & hkSingleton<hkProcessFactory>::getInstance()
+{
+    return *s_instance;
+}
+
+void hkpWeldingViewer::registerViewer()
+{
+    m_tag = hkProcessFactory::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpWeldingViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpWeldingViewer(contexts);
+}
+
+char const * hkpWeldingViewer::getName()
+{
+    return "WeldingViewer";
+}
+
+int hkpWeldingViewer::getProcessTag()
+{
+    return m_tag;
+}
+
+hkpWeldingViewer::hkpWeldingViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            hkpWorld * world = m_context->getWorld(i);
+            world->markForWrite();
+            world->addWorldPostSimulationListener(this);
+            world->unmarkForWrite();
+        }
+    }
+}
+
+void hkpWeldingViewer::worldAddedCallback(hkpWorld * world)
+{
+    world->markForWrite();
+    world->addWorldPostSimulationListener(this);
+    world->unmarkForWrite();
+}
+
+hkpWeldingViewer::~hkpWeldingViewer()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            hkpWorld * world = m_context->getWorld(i);
+            world->markForWrite();
+            world->removeWorldPostSimulationListener(this);
+            world->unmarkForWrite();
+        }
+    }
+}
+
+void hkpWeldingViewer::worldRemovedCallback(hkpWorld * world)
+{
+    world->markForWrite();
+    world->removeWorldPostSimulationListener(this);
+    world->unmarkForWrite();
+}
+
+void hkpWeldingViewer::postSimulationCallback(hkpWorld * world)
+{
+    hkTimeFunctionHelper timer;
+    HK_MONITOR_TIMER("TthkpActiveContactPointViewer::postSimulationCallback");
+    world->lock();
+    hkpPhysicsSystem * system = world->getWorldAsOneSystem();
+    hkArray<hkpRigidBody *> const & bodies = system->getRigidBodies();
+    for (int i = 0; i < bodies.getSize(); ++i)
+    {
+        hkpRigidBody const * rb = bodies[i];
+        int objectId = reinterpret_cast<int>(rb->getCollidable());
+        hkTransform const & transformWS = rb->getTransform();
+        hkpShape const * collisionShape = rb->getCollidable()->getShape();
+        if (collisionShape->getType() == HK_SHAPE_MOPP)
+        {
+            hkpMoppBvTreeShape const * mopp = static_cast<hkpMoppBvTreeShape const *>(collisionShape);
+            hkpShapeCollection const * collection = mopp->getShapeCollection();
+            for (hkpShapeKey key = collection->getFirstKey(); key != HK_INVALID_SHAPE_KEY; key = collection->getNextKey(key))
+            {
+                hkpShapeBuffer buffer;
+                hkpShape const * child = collection->getChildShape(key, buffer);
+                if (child->getType() == HK_SHAPE_TRIANGLE)
+                {
+                    hkpTriangleShape const * triangle = static_cast<hkpTriangleShape const *>(child);
+                    if (triangle->getWeldingType() != hkpWeldingUtility::WELDING_TYPE_TWO_SIDED &&
+                        triangle->getWeldingType() != hkpWeldingUtility::WELDING_TYPE_NONE)
+                    {
+                        unsigned short welding = triangle->getWeldingInfo();
+                        hkVector4 vertices[3];
+                        vertices[0]._setTransformedPos(transformWS, triangle->getVertex(0));
+                        vertices[1]._setTransformedPos(transformWS, triangle->getVertex(1));
+                        vertices[2]._setTransformedPos(transformWS, triangle->getVertex(2));
+                        m_displayHandler->displayLine(vertices[0], vertices[1], 0xffff0000, objectId, m_tag);
+                        m_displayHandler->displayLine(vertices[1], vertices[2], 0xffff0000, objectId, m_tag);
+                        m_displayHandler->displayLine(vertices[2], vertices[0], 0xffff0000, objectId, m_tag);
+
+                        {
+                            hkVector4 triangleCenter;
+                            triangleCenter.setAdd4(vertices[0], vertices[1]);
+                            triangleCenter.add4(vertices[2]);
+                            triangleCenter.mul4(1.0f / 3.0f);
+                            hkVector4 normal;
+                            hkpMeshWeldingUtility::calcAntiClockwiseTriangleNormal(vertices[0], vertices[1], vertices[2], normal);
+                            for (int j = 0; j < 3; ++j)
+                            {
+                                int indexA = j;
+                                int edgeEndIndex = (j + 1) % 3;
+                                hkVector4 edge;
+                                edge.setSub4(vertices[edgeEndIndex], vertices[indexA]);
+                                edge.normalize3();
+                                int code = hkpMeshWeldingUtility::calcSingleEdgeBitcode(welding, j);
+                                hkVector4 centerPoint;
+                                centerPoint.setInterpolate4(vertices[indexA], vertices[edgeEndIndex], 0.48f);
+                                hkVector4 snapVector;
+                                hkpWeldingUtility::calcSnapVectorOneSided(normal, edge, code, triangle->getWeldingType(), snapVector);
+                                if (snapVector.dot3(normal) < -0.98f)
+                                {
+                                    continue;
+                                }
+                                hkVector4 snapEnd, point1;
+                                snapEnd.setAdd4(centerPoint, snapVector);
+                                point1.setAdd4(centerPoint, normal);
+                                m_displayHandler->displayLine(centerPoint, snapEnd, 0xffffa500, objectId, m_tag);
+                                m_displayHandler->displayLine(centerPoint, point1, 0xffffa500, objectId, m_tag);
+                                m_displayHandler->displayLine(centerPoint, triangleCenter, 0xff008000, objectId, m_tag);
+
+                                hkVector4 lastVector(snapVector);
+                                int const steps = 10;
+                                for (int k = 0; k < steps; ++k)
+                                {
+                                    hkVector4 arcDir;
+                                    arcDir.setInterpolate4(snapVector, normal, float(k + 1) / steps);
+                                    arcDir.normalize3();
+                                    hkVector4 from, to;
+                                    from.setAdd4(centerPoint, lastVector);
+                                    to.setAdd4(centerPoint, arcDir);
+                                    m_displayHandler->displayLine(from, to, 0xffffa500, objectId, m_tag);
+                                    lastVector = arcDir;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    system->removeReference();
+    world->unlock();
+}
+
+int hkpPhysicsContext::getNumWorlds()
+{
+    return m_worlds.getSize();
+}
+
+hkpWorld * hkpPhysicsContext::getWorld(int index)
+{
+    return m_worlds[index];
+}
+
+bool hkProcess::isOk()
+{
+    return m_outStream && m_outStream->isOk();
+}
+
+// The default viewer has no startup work, commands or per-frame updates.
+void hkProcess::init()
+{
+}
+
+void hkpWorldViewerBase::getConsumableCommands(unsigned char * & commands, int & count)
+{
+    commands = HK_NULL;
+    count = 0;
+}
+
+void hkpWorldViewerBase::consumeCommand(unsigned char)
+{
+}
+
+void hkpWorldViewerBase::step(float)
+{
+}
+
+// The retail listener constructor and destructor only update the vtable.
+hkpWorldPostSimulationListener::hkpWorldPostSimulationListener()
+{
+}
+
+hkpWorldPostSimulationListener::~hkpWorldPostSimulationListener()
+{
+}
+
+hkTimeFunctionHelper::~hkTimeFunctionHelper()
+{
+    HK_MONITOR_TIMER("Et");
+}
+
+void hkpWeldingUtility::calcSnapVectorOneSided(hkVector4 const & normal, hkVector4 const & edge, int code, WeldingType type, hkVector4 & result)
+{
+    calcSnapVector(normal, edge, code, static_cast<SectorType>(type), result);
+}
+
+void hkpWeldingUtility::calcSnapVector(hkVector4 const & normal, hkVector4 const & edge, int code, SectorType sector, hkVector4 & result)
+{
+    hkVector4 perpendicular;
+    perpendicular.setCross(edge, normal);
+    SinCosTableEntry const & coefficients = m_sinCosTable[code];
+    hkVector4 alongNormal;
+    alongNormal.setMul4(coefficients.m_values[sector], normal);
+    hkVector4 alongEdge;
+    alongEdge.setMul4(coefficients.m_values[sector + 1], perpendicular);
+    result.setAdd4(alongNormal, alongEdge);
+    result.normalize3();
+}
+
+unsigned short hkpTriangleShape::getWeldingInfo() const
+{
+    return m_weldingInfo;
+}
+
+hkpWeldingUtility::WeldingType hkpTriangleShape::getWeldingType() const
+{
+    return m_weldingType;
+}
+
 
 /* ---------- private code */
 

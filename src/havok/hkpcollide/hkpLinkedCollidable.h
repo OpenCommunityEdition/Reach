@@ -45,6 +45,7 @@ public:
         }
     }
 
+    hkpLinkedCollidable(hkpShape const * shape, hkMotionState const * motion, int type);
     explicit hkpLinkedCollidable(hkFinishLoadedObjectFlag flag)
         : hkpCollidable(flag)
     {
@@ -52,6 +53,11 @@ public:
 
     hkArray<CollisionEntry> & getCollisionEntriesNonDeterministic();
     hkArray<CollisionEntry> const & getCollisionEntriesNonDeterministic() const;
+    void getCollisionEntriesSorted(hkArray<CollisionEntry> & entries) const;
+    hkArray<CollisionEntry> const & getCollisionEntriesDeterministicUnchecked() const;
+    hkArray<CollisionEntry> & getCollisionEntriesDeterministicUnchecked();
+    void sortEntries();
+
     hkArray<CollisionEntry> m_collisionEntries;
 };
 

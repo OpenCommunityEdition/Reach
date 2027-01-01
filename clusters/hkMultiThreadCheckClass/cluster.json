@@ -1,0 +1,41 @@
+{
+  "cluster": "hkMultiThreadCheckClass",
+  "description": "havok/hkbase/hkMultiThreadCheckClass.cpp (4 functions, 212 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMultiThreadCheckClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMultiThreadCheck.h",
+    "src/havok/hkbase/hkMultiThreadCheckClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkMultiThreadCheck@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkMultiThreadCheck@@SAABVhkClass@@XZ",
+      "rva": "0x83eb48d0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheckClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkMultiThreadCheck@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkMultiThreadCheck@@YAXPAX@Z",
+      "rva": "0x83eb48e0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheckClass.cpp"
+    },
+    {
+      "name": "??__EhkMultiThreadCheckClass@@YAXXZ",
+      "symbol": "??__EhkMultiThreadCheckClass@@YAXXZ",
+      "rva": "0x85010620",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheckClass.cpp"
+    },
+    {
+      "name": "??__EhkMultiThreadCheckTypeInfo@@YAXXZ",
+      "symbol": "??__EhkMultiThreadCheckTypeInfo@@YAXXZ",
+      "rva": "0x850106a0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkMultiThreadCheckClass.cpp"
+    }
+  ]
+}

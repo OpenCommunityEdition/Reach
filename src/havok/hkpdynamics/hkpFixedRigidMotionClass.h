@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpFixedRigidMotion.h"
+
+extern hkClass const hkpKeyframedRigidMotionClass;
+extern hkClass const hkpFixedRigidMotionClass;
+extern hkTypeInfo const hkpFixedRigidMotionTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

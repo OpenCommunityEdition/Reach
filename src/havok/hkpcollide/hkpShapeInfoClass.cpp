@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkpcollide\hkpShapeInfoClass.h"
+
+#undef HK_SOURCE_ROOT
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +15,53 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassMember const hkpShapeInfoClass_Members[] =
+{
+    { "shape", &hkpShapeClass, 0, 20, 25, 0, 0, offsetof(hkpShapeInfo, m_shape), 0 },
+    { "isHierarchicalCompound", 0, 0, 1, 0, 0, 0, offsetof(hkpShapeInfo, m_isHierarchicalCompound), 0 },
+    { "hkdShapesCollected", 0, 0, 1, 0, 0, 0, offsetof(hkpShapeInfo, m_hkdShapesCollected), 0 },
+    { "childShapeNames", 0, 0, 22, 33, 0, 0, offsetof(hkpShapeInfo, m_childShapeNames), 0 },
+    { "childTransforms", 0, 0, 22, 18, 0, 0, offsetof(hkpShapeInfo, m_childTransforms), 0 },
+    { "transform", 0, 0, 18, 0, 0, 0, offsetof(hkpShapeInfo, m_transform), 0 },
+};
+
+hkClass const hkpShapeInfoClass(
+    "hkpShapeInfo", &hkReferencedObjectClass, sizeof(hkpShapeInfo), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpShapeInfoClass_Members), 6,
+    0, 0, 0, 0);
+
+hkClass const & hkpShapeInfo::staticClass()
+{
+    return hkpShapeInfoClass;
+}
+
+void finishLoadedObjecthkpShapeInfo(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpShapeInfo(flag);
+}
+
+void cleanupLoadedObjecthkpShapeInfo(void * object)
+{
+    static_cast<hkpShapeInfo *>(object)->~hkpShapeInfo();
+}
+
+void const * getVtablehkpShapeInfo()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpShapeInfo)];
+    } storage;
+    new (storage.bytes) hkpShapeInfo(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpShapeInfoTypeInfo(
+    "hkpShapeInfo", finishLoadedObjecthkpShapeInfo, cleanupLoadedObjecthkpShapeInfo, getVtablehkpShapeInfo());
 
 /* ---------- private code */
 

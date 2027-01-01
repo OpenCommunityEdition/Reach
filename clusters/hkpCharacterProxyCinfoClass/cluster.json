@@ -1,0 +1,40 @@
+{
+  "cluster": "hkpCharacterProxyCinfoClass",
+  "description": "havok/hkputilities/hkpCharacterProxyCinfoClass.cpp (4 functions, 212 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpCharacterProxyCinfoClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkputilities/hkpCharacterProxyCinfoClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpCharacterProxyCinfo@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpCharacterProxyCinfo@@SAABVhkClass@@XZ",
+      "rva": "0x83f14118",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpCharacterProxyCinfoClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpCharacterProxyCinfo@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpCharacterProxyCinfo@@YAXPAX@Z",
+      "rva": "0x83f14128",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpCharacterProxyCinfoClass.cpp"
+    },
+    {
+      "name": "??__EhkpCharacterProxyCinfoClass@@YAXXZ",
+      "symbol": "??__EhkpCharacterProxyCinfoClass@@YAXXZ",
+      "rva": "0x85014180",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpCharacterProxyCinfoClass.cpp"
+    },
+    {
+      "name": "??__EhkpCharacterProxyCinfoTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpCharacterProxyCinfoTypeInfo@@YAXXZ",
+      "rva": "0x85014200",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpCharacterProxyCinfoClass.cpp"
+    }
+  ]
+}

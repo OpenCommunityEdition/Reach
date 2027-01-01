@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkSceneData/hkxAttribute.h"
+#include "havok/hkbase/hkClassEnum.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkxAttributeClass;
+extern hkTypeInfo const hkxAttributeTypeInfo;
+extern hkClassEnum const * hkxAttributeHintEnum;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

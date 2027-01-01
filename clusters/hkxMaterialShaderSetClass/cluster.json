@@ -1,0 +1,62 @@
+{
+  "cluster": "hkxMaterialShaderSetClass",
+  "description": "havok/hkSceneData/hkxMaterialShaderSetClass.cpp (7 functions, 492 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxMaterialShaderSetClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkxMaterialShaderSet.h",
+    "src/havok/hkSceneData/hkxMaterialShaderSetClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxMaterialShaderSet@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxMaterialShaderSet@@SAABVhkClass@@XZ",
+      "rva": "0x8484a430",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderSetClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxMaterialShaderSet@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxMaterialShaderSet@@YAXPAXH@Z",
+      "rva": "0x8484a440",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderSetClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxMaterialShaderSet@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxMaterialShaderSet@@YAXPAX@Z",
+      "rva": "0x8484a4b0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderSetClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxMaterialShaderSet@@YAPBXXZ",
+      "symbol": "?getVtablehkxMaterialShaderSet@@YAPBXXZ",
+      "rva": "0x8484a4f0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderSetClass.cpp"
+    },
+    {
+      "name": "??2hkxMaterialShaderSet@@SAPAXIPAX@Z",
+      "symbol": "??2hkxMaterialShaderSet@@SAPAXIPAX@Z",
+      "rva": "0x8484a550",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderSetClass.cpp"
+    },
+    {
+      "name": "??__EhkxMaterialShaderSetClass@@YAXXZ",
+      "symbol": "??__EhkxMaterialShaderSetClass@@YAXXZ",
+      "rva": "0x8502b030",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderSetClass.cpp"
+    },
+    {
+      "name": "??__EhkxMaterialShaderSetTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxMaterialShaderSetTypeInfo@@YAXXZ",
+      "rva": "0x8502b0b0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxMaterialShaderSetClass.cpp"
+    }
+  ]
+}

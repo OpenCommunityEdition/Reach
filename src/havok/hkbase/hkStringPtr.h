@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkMemoryRouter.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -18,6 +20,14 @@ public:
     ~hkStringPtr();
     char const * cString() const;
     operator char const *() const { return cString(); }
+
+    static void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkStringPtr));
+        }
+    }
 
 private:
     char const * m_stringAndFlag;

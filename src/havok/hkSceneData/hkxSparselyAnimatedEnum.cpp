@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkSceneData\hkxSparselyAnimatedEnum.h"
+
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkArrayInline.h"
 
 /* ---------- constants */
 
@@ -11,6 +15,33 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkResult hkxEnum::getNameOfValue(int value, char const ** name) const
+{
+    for (int i = 0; i < m_items.getSize(); ++i)
+    {
+        if (m_items[i].m_value == value)
+        {
+            *name = m_items[i].m_name;
+            return HK_SUCCESS;
+        }
+    }
+    return HK_FAILURE;
+}
+
+hkResult hkxEnum::getValueOfName(char const * name, int * value) const
+{
+    for (int i = 0; i < m_items.getSize(); ++i)
+    {
+        if (hkString::strCasecmp(name, m_items[i].m_name) == 0)
+        {
+            *value = m_items[i].m_value;
+            return HK_SUCCESS;
+        }
+    }
+    return HK_FAILURE;
+}
+
 
 /* ---------- private code */
 

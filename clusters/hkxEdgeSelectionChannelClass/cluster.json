@@ -1,0 +1,90 @@
+{
+  "cluster": "hkxEdgeSelectionChannelClass",
+  "description": "havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp (11 functions, 788 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkxEdgeSelectionChannel.h",
+    "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxEdgeSelectionChannel@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxEdgeSelectionChannel@@SAABVhkClass@@XZ",
+      "rva": "0x8484afc0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxEdgeSelectionChannel@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxEdgeSelectionChannel@@YAXPAXH@Z",
+      "rva": "0x8484afd0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxEdgeSelectionChannel@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxEdgeSelectionChannel@@YAXPAX@Z",
+      "rva": "0x8484b040",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxEdgeSelectionChannel@@YAPBXXZ",
+      "symbol": "?getVtablehkxEdgeSelectionChannel@@YAPBXXZ",
+      "rva": "0x8484b080",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp"
+    },
+    {
+      "name": "??2hkxEdgeSelectionChannel@@SAPAXIPAX@Z",
+      "symbol": "??2hkxEdgeSelectionChannel@@SAPAXIPAX@Z",
+      "rva": "0x8484b0e0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp"
+    },
+    {
+      "name": "??0hkxEdgeSelectionChannel@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxEdgeSelectionChannel@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8484b0f0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp"
+    },
+    {
+      "name": "merged_8484B148",
+      "symbol": "merged_8484B148",
+      "rva": "0x8484b148",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp"
+    },
+    {
+      "name": "??3hkxEdgeSelectionChannel@@SAXPAX@Z",
+      "symbol": "??3hkxEdgeSelectionChannel@@SAXPAX@Z",
+      "rva": "0x8484b190",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp"
+    },
+    {
+      "name": "??1hkxEdgeSelectionChannel@@UAA@XZ",
+      "symbol": "??1hkxEdgeSelectionChannel@@UAA@XZ",
+      "rva": "0x8484b1e8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp"
+    },
+    {
+      "name": "??__EhkxEdgeSelectionChannelClass@@YAXXZ",
+      "symbol": "??__EhkxEdgeSelectionChannelClass@@YAXXZ",
+      "rva": "0x8502bda0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp"
+    },
+    {
+      "name": "??__EhkxEdgeSelectionChannelTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxEdgeSelectionChannelTypeInfo@@YAXXZ",
+      "rva": "0x8502be20",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxEdgeSelectionChannelClass.cpp"
+    }
+  ]
+}

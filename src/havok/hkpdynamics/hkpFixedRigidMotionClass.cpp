@@ -12,6 +12,43 @@
 
 /* ---------- public code */
 
+hkClass const hkpFixedRigidMotionClass(
+    "hkpFixedRigidMotion", &hkpKeyframedRigidMotionClass, sizeof(hkpFixedRigidMotion), 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0);
+
+hkClass const & hkpFixedRigidMotion::staticClass()
+{
+    return hkpFixedRigidMotionClass;
+}
+
+void finishLoadedObjecthkpFixedRigidMotion(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpFixedRigidMotion(flag);
+}
+
+void cleanupLoadedObjecthkpFixedRigidMotion(void * object)
+{
+    static_cast<hkpFixedRigidMotion *>(object)->~hkpFixedRigidMotion();
+}
+
+void const * getVtablehkpFixedRigidMotion()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpFixedRigidMotion)];
+    } storage;
+    new (storage.bytes) hkpFixedRigidMotion(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpFixedRigidMotionTypeInfo(
+    "hkpFixedRigidMotion", finishLoadedObjecthkpFixedRigidMotion,
+    cleanupLoadedObjecthkpFixedRigidMotion, getVtablehkpFixedRigidMotion());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

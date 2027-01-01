@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpSphereMotion.h"
+
+extern hkClass const hkpMotionClass;
+extern hkClass const hkpSphereMotionClass;
+extern hkTypeInfo const hkpSphereMotionTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

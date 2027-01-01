@@ -36,6 +36,9 @@ public:
         INDEX_TYPE_MAX_ID
     };
 
+    int getNumTriangles() const;
+    bool getTriangleIndices(unsigned int triangle, unsigned int & a, unsigned int & b, unsigned int & c);
+
     static hkClass const & staticClass();
 
     static void * operator new(unsigned int, void * storage)

@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkSceneData/hkxSparselyAnimatedBool.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkxSparselyAnimatedBoolClass;
+extern hkTypeInfo const hkxSparselyAnimatedBoolTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

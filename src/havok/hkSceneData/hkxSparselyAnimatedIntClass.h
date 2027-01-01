@@ -40,6 +40,9 @@ public:
 
 extern hkClass const hkxSparselyAnimatedIntClass;
 
+extern hkClass const hkReferencedObjectClass;
+extern hkTypeInfo const hkxSparselyAnimatedIntTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

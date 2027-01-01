@@ -13,6 +13,8 @@
 class hkpFixedRigidMotion : public hkpKeyframedRigidMotion
 {
 public:
+    static hkClass const & staticClass();
+    explicit hkpFixedRigidMotion(hkFinishLoadedObjectFlag flag) : hkpKeyframedRigidMotion(flag) {}
     hkpFixedRigidMotion(hkVector4 const & position, hkQuaternion const & rotation);
     virtual void setStepPosition(float position, float deltaTime);
     virtual void getPositionAndVelocities(hkpMotion * motion);

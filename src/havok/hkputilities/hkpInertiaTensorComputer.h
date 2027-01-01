@@ -8,6 +8,40 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMatrix3.h"
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+
+class hkpMassProperties
+{
+public:
+    static hkClass const & staticClass();
+
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpMassProperties))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x77bb90a1,
+                "n == sizeof(hkpMassProperties)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Utilities/Dynamics/Inertia/hkpInertiaTensorComputer.h", 27))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+
+    explicit hkpMassProperties(hkFinishLoadedObjectFlag)
+    {
+        // The serialized values already occupy this storage.
+    }
+
+    float m_volume;
+    float m_mass;
+    hkVector4 m_centerOfMass;
+    hkMatrix3 m_inertiaTensor;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

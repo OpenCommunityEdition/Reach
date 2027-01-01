@@ -1,0 +1,27 @@
+{
+  "cluster": "hkxIndexBuffer",
+  "description": "havok/hkSceneData/hkxIndexBuffer.cpp (2 functions, 924 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxIndexBuffer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkSceneData/hkxIndexBuffer.h"
+  ],
+  "functions": [
+    {
+      "name": "?getNumTriangles@hkxIndexBuffer@@QBAHXZ",
+      "symbol": "?getNumTriangles@hkxIndexBuffer@@QBAHXZ",
+      "rva": "0x84858d38",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBuffer.cpp"
+    },
+    {
+      "name": "?getTriangleIndices@hkxIndexBuffer@@QAA_NIAAI00@Z",
+      "symbol": "?getTriangleIndices@hkxIndexBuffer@@QAA_NIAAI00@Z",
+      "rva": "0x84858dd0",
+      "size_bytes": 776,
+      "tu_file": "src/havok/hkSceneData/hkxIndexBuffer.cpp"
+    }
+  ]
+}

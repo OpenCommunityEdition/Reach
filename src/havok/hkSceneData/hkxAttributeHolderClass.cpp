@@ -1,46 +1,44 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkSceneData/hkxAttributeHolderClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxAttributeHolderClass.h"
+static hkInternalClassMember const hkxAttributeHolderClass_Members[] =
+{
+    { "attributeGroups", &hkxAttributeGroupClass, 0, 22, 25, 0, 0, offsetof(hkxAttributeHolder, m_attributeGroups), 0 }
+};
 
-/* ---------- constants */
+hkClass const hkxAttributeHolderClass(
+    "hkxAttributeHolder", &hkReferencedObjectClass, sizeof(hkxAttributeHolder), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxAttributeHolderClass_Members), 1,
+    0, 0, 0, 1);
 
-/* ---------- definitions */
+hkClass const & hkxAttributeHolder::staticClass()
+{
+    return hkxAttributeHolderClass;
+}
 
-/* ---------- prototypes */
+void finishLoadedObjecthkxAttributeHolder(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxAttributeHolder(flag);
+}
 
-/* ---------- globals */
+void cleanupLoadedObjecthkxAttributeHolder(void * object)
+{
+    static_cast<hkxAttributeHolder *>(object)->~hkxAttributeHolder();
+}
 
-/* ---------- public code */
+void const * getVtablehkxAttributeHolder()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxAttributeHolder)];
+    } storage;
+    new (storage.bytes) hkxAttributeHolder(flag);
+    return storage.vtable;
+}
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// class hkClass const hkxAttributeHolderClass; // "?hkxAttributeHolderClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxAttributeHolderTypeInfo; // "?hkxAttributeHolderTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkxAttributeHolder::staticClass(void);
-// void finishLoadedObjecthkxAttributeHolder(void *, int);
-// void cleanupLoadedObjecthkxAttributeHolder(void *);
-// void const * getVtablehkxAttributeHolder(void);
-
-//public: static class hkClass const & hkxAttributeHolder::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxAttributeHolder@@SAABVhkClass@@XZ");
-//};
-
-//void finishLoadedObjecthkxAttributeHolder(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxAttributeHolder@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxAttributeHolder(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxAttributeHolder@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkxAttributeHolder(void)
-//{
-//    mangled_ppc("?getVtablehkxAttributeHolder@@YAPBXXZ");
-//};
-
+hkTypeInfo const hkxAttributeHolderTypeInfo("hkxAttributeHolder", finishLoadedObjecthkxAttributeHolder, cleanupLoadedObjecthkxAttributeHolder, getVtablehkxAttributeHolder());

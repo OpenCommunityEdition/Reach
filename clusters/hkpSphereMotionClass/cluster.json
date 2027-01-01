@@ -1,0 +1,77 @@
+{
+  "cluster": "hkpSphereMotionClass",
+  "description": "havok/hkpdynamics/hkpSphereMotionClass.cpp (9 functions, 652 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpSphereMotionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpMotion.h",
+    "src/havok/hkpdynamics/hkpSphereMotion.h",
+    "src/havok/hkpdynamics/hkpSphereMotionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpSphereMotion@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpSphereMotion@@SAABVhkClass@@XZ",
+      "rva": "0x84010c70",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpSphereMotion@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpSphereMotion@@YAXPAXH@Z",
+      "rva": "0x84010c80",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpSphereMotion@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpSphereMotion@@YAXPAX@Z",
+      "rva": "0x84010cf0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpSphereMotion@@YAPBXXZ",
+      "symbol": "?getVtablehkpSphereMotion@@YAPBXXZ",
+      "rva": "0x84010d30",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotionClass.cpp"
+    },
+    {
+      "name": "??0hkpSphereMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpSphereMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84010d90",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotionClass.cpp"
+    },
+    {
+      "name": "merged_84010DD8",
+      "symbol": "merged_84010DD8",
+      "rva": "0x84010dd8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotionClass.cpp"
+    },
+    {
+      "name": "??1hkpSphereMotion@@UAA@XZ",
+      "symbol": "??1hkpSphereMotion@@UAA@XZ",
+      "rva": "0x84010e20",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSphereMotionClass@@YAXXZ",
+      "symbol": "??__EhkpSphereMotionClass@@YAXXZ",
+      "rva": "0x85024300",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpSphereMotionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpSphereMotionTypeInfo@@YAXXZ",
+      "rva": "0x85024380",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpSphereMotionClass.cpp"
+    }
+  ]
+}

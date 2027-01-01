@@ -12,6 +12,43 @@
 
 /* ---------- public code */
 
+hkClass const hkpCharacterMotionClass(
+    "hkpCharacterMotion", &hkpMotionClass, sizeof(hkpCharacterMotion), 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0);
+
+hkClass const & hkpCharacterMotion::staticClass()
+{
+    return hkpCharacterMotionClass;
+}
+
+void finishLoadedObjecthkpCharacterMotion(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpCharacterMotion(flag);
+}
+
+void cleanupLoadedObjecthkpCharacterMotion(void * object)
+{
+    static_cast<hkpCharacterMotion *>(object)->~hkpCharacterMotion();
+}
+
+void const * getVtablehkpCharacterMotion()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpCharacterMotion)];
+    } storage;
+    new (storage.bytes) hkpCharacterMotion(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpCharacterMotionTypeInfo(
+    "hkpCharacterMotion", finishLoadedObjecthkpCharacterMotion,
+    cleanupLoadedObjecthkpCharacterMotion, getVtablehkpCharacterMotion());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

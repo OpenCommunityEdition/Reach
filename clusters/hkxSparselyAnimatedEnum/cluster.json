@@ -1,0 +1,43 @@
+{
+  "cluster": "hkxSparselyAnimatedEnum",
+  "description": "havok/hkSceneData/hkxSparselyAnimatedEnum.cpp (4 functions, 524 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxSparselyAnimatedEnum.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkResult.h",
+    "src/havok/hkbase/hkString.h",
+    "src/havok/hkbase/hkStringPtr.h",
+    "src/havok/hkSceneData/hkxSparselyAnimatedEnum.h"
+  ],
+  "functions": [
+    {
+      "name": "?getNameOfValue@hkxEnum@@QBA?AW4hkResult@@HPAPBD@Z",
+      "symbol": "?getNameOfValue@hkxEnum@@QBA?AW4hkResult@@HPAPBD@Z",
+      "rva": "0x84858b28",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnum.cpp"
+    },
+    {
+      "name": "?getValueOfName@hkxEnum@@QBA?AW4hkResult@@PBDPAH@Z",
+      "symbol": "?getValueOfName@hkxEnum@@QBA?AW4hkResult@@PBDPAH@Z",
+      "rva": "0x84858bd0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnum.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UItem@hkxEnum@@@@QBAABUItem@hkxEnum@@H@Z",
+      "symbol": "??A?$hkArrayBase@UItem@hkxEnum@@@@QBAABUItem@hkxEnum@@H@Z",
+      "rva": "0x84858c80",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnum.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UItem@hkxEnum@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UItem@hkxEnum@@@@QBAHXZ",
+      "rva": "0x84858d28",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnum.cpp"
+    }
+  ]
+}

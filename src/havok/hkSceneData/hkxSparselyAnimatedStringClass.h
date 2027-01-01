@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkSceneData/hkxSparselyAnimatedString.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkxSparselyAnimatedStringClass;
+extern hkTypeInfo const hkxSparselyAnimatedStringTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

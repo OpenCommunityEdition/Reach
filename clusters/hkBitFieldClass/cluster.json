@@ -1,0 +1,97 @@
+{
+  "cluster": "hkBitFieldClass",
+  "description": "havok/hkbase/hkBitFieldClass.cpp (12 functions, 804 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkBitFieldClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBitField.h",
+    "src/havok/hkbase/hkBitFieldClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkBitField@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkBitField@@SAABVhkClass@@XZ",
+      "rva": "0x83eb6240",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkBitFieldClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkBitField@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkBitField@@YAXPAXH@Z",
+      "rva": "0x83eb6250",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkBitFieldClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkBitField@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkBitField@@YAXPAX@Z",
+      "rva": "0x83eb62c0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkBitFieldClass.cpp"
+    },
+    {
+      "name": "??2hkBitField@@SAPAXIPAX@Z",
+      "symbol": "??2hkBitField@@SAPAXIPAX@Z",
+      "rva": "0x83eb62f0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkBitFieldClass.cpp"
+    },
+    {
+      "name": "??0hkBitField@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkBitField@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb6370",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkBitFieldClass.cpp"
+    },
+    {
+      "name": "??_GhkBitField@@QAAPAXI@Z",
+      "symbol": "??_GhkBitField@@QAAPAXI@Z",
+      "rva": "0x83eb63a8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkBitFieldClass.cpp"
+    },
+    {
+      "name": "??3hkBitField@@SAXPAX@Z",
+      "symbol": "??3hkBitField@@SAXPAX@Z",
+      "rva": "0x83eb63f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkBitFieldClass.cpp"
+    },
+    {
+      "name": "??1hkBitField@@QAA@XZ",
+      "symbol": "??1hkBitField@@QAA@XZ",
+      "rva": "0x83eb6448",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkBitFieldClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@IUhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@IUhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb6470",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkBitFieldClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@I@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@I@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb64a8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkBitFieldClass.cpp"
+    },
+    {
+      "name": "??__EhkBitFieldClass@@YAXXZ",
+      "symbol": "??__EhkBitFieldClass@@YAXXZ",
+      "rva": "0x85011c90",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkBitFieldClass.cpp"
+    },
+    {
+      "name": "??__EhkBitFieldTypeInfo@@YAXXZ",
+      "symbol": "??__EhkBitFieldTypeInfo@@YAXXZ",
+      "rva": "0x85011d10",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkBitFieldClass.cpp"
+    }
+  ]
+}

@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkBitField.h"
+
+extern hkClass const hkBitFieldClass;
+extern hkTypeInfo const hkBitFieldTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

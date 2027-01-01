@@ -1,0 +1,64 @@
+{
+  "cluster": "hkpInertiaTensorComputerClass",
+  "description": "havok/hkputilities/hkpInertiaTensorComputerClass.cpp (7 functions, 512 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpInertiaTensorComputerClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkputilities/hkpInertiaTensorComputer.h",
+    "src/havok/hkputilities/hkpInertiaTensorComputerClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpMassProperties@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpMassProperties@@SAABVhkClass@@XZ",
+      "rva": "0x83f13fd0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputerClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpMassProperties@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpMassProperties@@YAXPAXH@Z",
+      "rva": "0x83f13fe0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputerClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpMassProperties@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpMassProperties@@YAXPAX@Z",
+      "rva": "0x83f14050",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputerClass.cpp"
+    },
+    {
+      "name": "??2hkpMassProperties@@SAPAXIPAX@Z",
+      "symbol": "??2hkpMassProperties@@SAPAXIPAX@Z",
+      "rva": "0x83f14058",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputerClass.cpp"
+    },
+    {
+      "name": "??0hkpMassProperties@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpMassProperties@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f140d8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputerClass.cpp"
+    },
+    {
+      "name": "??__EhkpMassPropertiesClass@@YAXXZ",
+      "symbol": "??__EhkpMassPropertiesClass@@YAXXZ",
+      "rva": "0x850140b8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputerClass.cpp"
+    },
+    {
+      "name": "??__EhkpMassPropertiesTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpMassPropertiesTypeInfo@@YAXXZ",
+      "rva": "0x85014138",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputerClass.cpp"
+    }
+  ]
+}

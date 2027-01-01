@@ -1,0 +1,56 @@
+{
+  "cluster": "hkxAttributeHolderClass",
+  "description": "havok/hkSceneData/hkxAttributeHolderClass.cpp (6 functions, 476 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxAttributeHolderClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkxAttributeGroup.h",
+    "src/havok/hkSceneData/hkxAttributeHolder.h",
+    "src/havok/hkSceneData/hkxAttributeHolderClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxAttributeHolder@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxAttributeHolder@@SAABVhkClass@@XZ",
+      "rva": "0x8484b468",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeHolderClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxAttributeHolder@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxAttributeHolder@@YAXPAXH@Z",
+      "rva": "0x8484b478",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeHolderClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxAttributeHolder@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxAttributeHolder@@YAXPAX@Z",
+      "rva": "0x8484b4e8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeHolderClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxAttributeHolder@@YAPBXXZ",
+      "symbol": "?getVtablehkxAttributeHolder@@YAPBXXZ",
+      "rva": "0x8484b528",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeHolderClass.cpp"
+    },
+    {
+      "name": "??__EhkxAttributeHolderClass@@YAXXZ",
+      "symbol": "??__EhkxAttributeHolderClass@@YAXXZ",
+      "rva": "0x8502bf30",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeHolderClass.cpp"
+    },
+    {
+      "name": "??__EhkxAttributeHolderTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxAttributeHolderTypeInfo@@YAXXZ",
+      "rva": "0x8502bfb0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxAttributeHolderClass.cpp"
+    }
+  ]
+}

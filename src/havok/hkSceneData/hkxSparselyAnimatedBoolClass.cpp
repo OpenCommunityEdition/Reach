@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkSceneData\hkxSparselyAnimatedBoolClass.h"
@@ -11,6 +12,51 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember const hkxSparselyAnimatedBoolClass_Members[] =
+{
+    { "bools", 0, 0, 22, 1, 0, 0, offsetof(hkxSparselyAnimatedBool, m_bools), 0 },
+    { "times", 0, 0, 22, 11, 0, 0, offsetof(hkxSparselyAnimatedBool, m_times), 0 }
+};
+
+hkClass const hkxSparselyAnimatedBoolClass(
+    "hkxSparselyAnimatedBool", &hkReferencedObjectClass, sizeof(hkxSparselyAnimatedBool), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxSparselyAnimatedBoolClass_Members), 2,
+    0, 0, 0, 1);
+
+hkClass const & hkxSparselyAnimatedBool::staticClass()
+{
+    return hkxSparselyAnimatedBoolClass;
+}
+
+void finishLoadedObjecthkxSparselyAnimatedBool(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxSparselyAnimatedBool(flag);
+}
+
+void cleanupLoadedObjecthkxSparselyAnimatedBool(void * object)
+{
+    static_cast<hkxSparselyAnimatedBool *>(object)->~hkxSparselyAnimatedBool();
+}
+
+void const * getVtablehkxSparselyAnimatedBool()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxSparselyAnimatedBool)];
+    } storage;
+    new (storage.bytes) hkxSparselyAnimatedBool(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkxSparselyAnimatedBoolTypeInfo("hkxSparselyAnimatedBool", finishLoadedObjecthkxSparselyAnimatedBool, cleanupLoadedObjecthkxSparselyAnimatedBool, getVtablehkxSparselyAnimatedBool());
+
 
 /* ---------- private code */
 

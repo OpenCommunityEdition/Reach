@@ -10,6 +10,15 @@
 
 /* ---------- definitions */
 
+class hkHalf
+{
+public:
+    hkHalf();
+
+private:
+    short m_value;
+};
+
 typedef unsigned char hkUint8;
 typedef signed char hkInt8;
 typedef unsigned short hkUint16;
@@ -58,6 +67,11 @@ public:
 
     inline hkEnum(ENUM value) : m_storage(static_cast<STORAGE>(value))
     {
+    }
+
+    inline operator ENUM() const
+    {
+        return static_cast<ENUM>(m_storage);
     }
 
     inline void operator=(ENUM value)

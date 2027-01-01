@@ -2,6 +2,8 @@
 
 #include "havok\hkputilities\hkpPhysicsSystemWithContactsClass.h"
 
+#include <stddef.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +13,48 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkInternalClassMember const hkpPhysicsSystemWithContacts::Members[] =
+{
+    { "contacts", &hkpSerializedAgentNnEntryClass, 0, 22, 20, 0, 0, offsetof(hkpPhysicsSystemWithContacts, m_contacts), 0 },
+};
+
+hkClass const hkpPhysicsSystemWithContactsClass(
+    "hkpPhysicsSystemWithContacts", &hkpPhysicsSystemClass, sizeof(hkpPhysicsSystemWithContacts), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpPhysicsSystemWithContacts::Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpPhysicsSystemWithContacts::staticClass()
+{
+    return hkpPhysicsSystemWithContactsClass;
+}
+
+void finishLoadedObjecthkpPhysicsSystemWithContacts(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpPhysicsSystemWithContacts(flag);
+}
+
+void cleanupLoadedObjecthkpPhysicsSystemWithContacts(void * object)
+{
+    static_cast<hkpPhysicsSystemWithContacts *>(object)->~hkpPhysicsSystemWithContacts();
+}
+
+void const * getVtablehkpPhysicsSystemWithContacts()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpPhysicsSystemWithContacts)];
+    } storage;
+    new (storage.bytes) hkpPhysicsSystemWithContacts(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpPhysicsSystemWithContactsTypeInfo(
+    "hkpPhysicsSystemWithContacts", finishLoadedObjecthkpPhysicsSystemWithContacts, cleanupLoadedObjecthkpPhysicsSystemWithContacts, getVtablehkpPhysicsSystemWithContacts());
 
 /* ---------- private code */
 

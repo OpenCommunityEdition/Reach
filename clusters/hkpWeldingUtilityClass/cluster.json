@@ -1,0 +1,41 @@
+{
+  "cluster": "hkpWeldingUtilityClass",
+  "description": "havok/hkpcollide/hkpWeldingUtilityClass.cpp (4 functions, 208 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpWeldingUtilityClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpWeldingUtility.h",
+    "src/havok/hkpcollide/hkpWeldingUtilityClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpWeldingUtility@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpWeldingUtility@@SAABVhkClass@@XZ",
+      "rva": "0x83f723a8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpWeldingUtilityClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpWeldingUtility@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpWeldingUtility@@YAXPAX@Z",
+      "rva": "0x83f723b8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpWeldingUtilityClass.cpp"
+    },
+    {
+      "name": "??__EhkpWeldingUtilityClass@@YAXXZ",
+      "symbol": "??__EhkpWeldingUtilityClass@@YAXXZ",
+      "rva": "0x85017e68",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpWeldingUtilityClass.cpp"
+    },
+    {
+      "name": "??__EhkpWeldingUtilityTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpWeldingUtilityTypeInfo@@YAXXZ",
+      "rva": "0x85017ee8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpWeldingUtilityClass.cpp"
+    }
+  ]
+}

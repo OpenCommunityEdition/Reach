@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkputilities/hkpInertiaTensorComputer.h"
+
+extern hkClass const hkpMassPropertiesClass;
+extern hkTypeInfo const hkpMassPropertiesTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

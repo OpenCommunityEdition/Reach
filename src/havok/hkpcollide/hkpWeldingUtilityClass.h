@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkClassEnum.h"
+#include "havok/hkpcollide/hkpWeldingUtility.h"
+
+extern hkClass const hkpWeldingUtilityClass;
+extern hkTypeInfo const hkpWeldingUtilityTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -4,9 +4,55 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkStringPtr.h"
+
+#include "havok/hkbase/hkClass.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkpRigidBody;
+class hkpConstraintInstance;
+class hkpAction;
+class hkpPhantom;
+
+class hkpPhysicsSystem : public hkReferencedObject
+{
+public:
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
+    static void * operator new(unsigned int size, void * storage)
+    {
+        return storage;
+    }
+
+    static void operator delete(void * p)
+    {
+        hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
+    explicit hkpPhysicsSystem(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_rigidBodies(flag), m_constraints(flag),
+          m_actions(flag), m_phantoms(flag), m_name(flag)
+    {
+    }
+
+    virtual ~hkpPhysicsSystem();
+    virtual hkpPhysicsSystem * clone() const;
+    virtual hkBool hasContacts() { return false; }
+
+    hkArray<hkpRigidBody *> m_rigidBodies;
+    hkArray<hkpConstraintInstance *> m_constraints;
+    hkArray<hkpAction *> m_actions;
+    hkArray<hkpPhantom *> m_phantoms;
+    hkStringPtr m_name;
+    unsigned long m_userData;
+    hkBool m_active;
+};
 
 /* ---------- prototypes */
 

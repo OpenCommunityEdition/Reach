@@ -1,0 +1,77 @@
+{
+  "cluster": "hkpCharacterMotionClass",
+  "description": "havok/hkpdynamics/hkpCharacterMotionClass.cpp (9 functions, 652 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpCharacterMotionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpCharacterMotion.h",
+    "src/havok/hkpdynamics/hkpCharacterMotionClass.h",
+    "src/havok/hkpdynamics/hkpMotion.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpCharacterMotion@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpCharacterMotion@@SAABVhkClass@@XZ",
+      "rva": "0x84012888",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpCharacterMotionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpCharacterMotion@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpCharacterMotion@@YAXPAXH@Z",
+      "rva": "0x84012898",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpCharacterMotionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpCharacterMotion@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpCharacterMotion@@YAXPAX@Z",
+      "rva": "0x84012908",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpCharacterMotionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpCharacterMotion@@YAPBXXZ",
+      "symbol": "?getVtablehkpCharacterMotion@@YAPBXXZ",
+      "rva": "0x84012948",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpCharacterMotionClass.cpp"
+    },
+    {
+      "name": "??0hkpCharacterMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpCharacterMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x840129a8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpCharacterMotionClass.cpp"
+    },
+    {
+      "name": "merged_840129F0",
+      "symbol": "merged_840129F0",
+      "rva": "0x840129f0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpCharacterMotionClass.cpp"
+    },
+    {
+      "name": "??1hkpCharacterMotion@@UAA@XZ",
+      "symbol": "??1hkpCharacterMotion@@UAA@XZ",
+      "rva": "0x84012a38",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpCharacterMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpCharacterMotionClass@@YAXXZ",
+      "symbol": "??__EhkpCharacterMotionClass@@YAXXZ",
+      "rva": "0x850253d0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpCharacterMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpCharacterMotionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpCharacterMotionTypeInfo@@YAXXZ",
+      "rva": "0x85025450",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpCharacterMotionClass.cpp"
+    }
+  ]
+}

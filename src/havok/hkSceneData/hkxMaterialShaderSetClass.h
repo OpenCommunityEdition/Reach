@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkSceneData/hkxMaterialShaderSet.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkxMaterialShaderClass;
+extern hkClass const hkxMaterialShaderSetClass;
+extern hkTypeInfo const hkxMaterialShaderSetTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

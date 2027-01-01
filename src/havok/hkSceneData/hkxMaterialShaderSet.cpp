@@ -1,5 +1,6 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkSceneData\hkxMaterialShaderSet.h"
 
 /* ---------- constants */
@@ -11,6 +12,16 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkxMaterialShaderSet::hkxMaterialShaderSet()
+{
+}
+
+hkxMaterialShaderSet::hkxMaterialShaderSet(hkFinishLoadedObjectFlag flag)
+    : hkReferencedObject(flag), m_shaders(flag)
+{
+}
+
 
 /* ---------- private code */
 

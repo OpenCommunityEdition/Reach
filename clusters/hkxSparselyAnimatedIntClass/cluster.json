@@ -1,0 +1,61 @@
+{
+  "cluster": "hkxSparselyAnimatedIntClass",
+  "description": "havok/hkSceneData/hkxSparselyAnimatedIntClass.cpp (7 functions, 492 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxSparselyAnimatedIntClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkxSparselyAnimatedIntClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxSparselyAnimatedInt@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxSparselyAnimatedInt@@SAABVhkClass@@XZ",
+      "rva": "0x84847ca8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedIntClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxSparselyAnimatedInt@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxSparselyAnimatedInt@@YAXPAXH@Z",
+      "rva": "0x84847cb8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedIntClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxSparselyAnimatedInt@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxSparselyAnimatedInt@@YAXPAX@Z",
+      "rva": "0x84847d28",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedIntClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxSparselyAnimatedInt@@YAPBXXZ",
+      "symbol": "?getVtablehkxSparselyAnimatedInt@@YAPBXXZ",
+      "rva": "0x84847d68",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedIntClass.cpp"
+    },
+    {
+      "name": "??2hkxSparselyAnimatedInt@@SAPAXIPAX@Z",
+      "symbol": "??2hkxSparselyAnimatedInt@@SAPAXIPAX@Z",
+      "rva": "0x84847dc8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedIntClass.cpp"
+    },
+    {
+      "name": "??__EhkxSparselyAnimatedIntClass@@YAXXZ",
+      "symbol": "??__EhkxSparselyAnimatedIntClass@@YAXXZ",
+      "rva": "0x8502a9e8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedIntClass.cpp"
+    },
+    {
+      "name": "??__EhkxSparselyAnimatedIntTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxSparselyAnimatedIntTypeInfo@@YAXXZ",
+      "rva": "0x8502aa68",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedIntClass.cpp"
+    }
+  ]
+}

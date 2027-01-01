@@ -1,0 +1,78 @@
+{
+  "cluster": "hkpFixedRigidMotionClass",
+  "description": "havok/hkpdynamics/hkpFixedRigidMotionClass.cpp (9 functions, 652 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpFixedRigidMotionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpFixedRigidMotion.h",
+    "src/havok/hkpdynamics/hkpFixedRigidMotionClass.h",
+    "src/havok/hkpdynamics/hkpKeyframedRigidMotion.h",
+    "src/havok/hkpdynamics/hkpMotion.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpFixedRigidMotion@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpFixedRigidMotion@@SAABVhkClass@@XZ",
+      "rva": "0x84012060",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpFixedRigidMotion@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpFixedRigidMotion@@YAXPAXH@Z",
+      "rva": "0x84012070",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpFixedRigidMotion@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpFixedRigidMotion@@YAXPAX@Z",
+      "rva": "0x840120e0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpFixedRigidMotion@@YAPBXXZ",
+      "symbol": "?getVtablehkpFixedRigidMotion@@YAPBXXZ",
+      "rva": "0x84012120",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotionClass.cpp"
+    },
+    {
+      "name": "??0hkpFixedRigidMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpFixedRigidMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84012180",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotionClass.cpp"
+    },
+    {
+      "name": "merged_840121C8",
+      "symbol": "merged_840121C8",
+      "rva": "0x840121c8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotionClass.cpp"
+    },
+    {
+      "name": "??1hkpFixedRigidMotion@@UAA@XZ",
+      "symbol": "??1hkpFixedRigidMotion@@UAA@XZ",
+      "rva": "0x84012210",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpFixedRigidMotionClass@@YAXXZ",
+      "symbol": "??__EhkpFixedRigidMotionClass@@YAXXZ",
+      "rva": "0x850250b0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpFixedRigidMotionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpFixedRigidMotionTypeInfo@@YAXXZ",
+      "rva": "0x85025130",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotionClass.cpp"
+    }
+  ]
+}

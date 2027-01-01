@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkbase\hkBitFieldClass.h"
@@ -11,6 +12,39 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+hkInternalClassMember const hkBitField::Members[] =
+{
+    { "words", 0, 0, 22, 8, 0, 0, offsetof(hkBitField, m_words), 0 },
+    { "numBits", 0, 0, 7, 0, 0, 0, offsetof(hkBitField, m_numBits), 0 }
+};
+
+hkClass const hkBitFieldClass(
+    "hkBitField", 0, sizeof(hkBitField), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkBitField::Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkBitField::staticClass()
+{
+    return hkBitFieldClass;
+}
+
+void finishLoadedObjecthkBitField(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkBitField(flag);
+}
+
+void cleanupLoadedObjecthkBitField(void * object)
+{
+    static_cast<hkBitField *>(object)->~hkBitField();
+}
+
+hkTypeInfo const hkBitFieldTypeInfo("hkBitField", finishLoadedObjecthkBitField, cleanupLoadedObjecthkBitField, 0);
+
 
 /* ---------- private code */
 

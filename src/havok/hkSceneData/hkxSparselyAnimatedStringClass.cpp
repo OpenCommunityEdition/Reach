@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkSceneData\hkxSparselyAnimatedStringClass.h"
@@ -11,6 +12,51 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember const hkxSparselyAnimatedStringClass_Members[] =
+{
+    { "strings", 0, 0, 22, 33, 0, 0, offsetof(hkxSparselyAnimatedString, m_strings), 0 },
+    { "times", 0, 0, 22, 11, 0, 0, offsetof(hkxSparselyAnimatedString, m_times), 0 }
+};
+
+hkClass const hkxSparselyAnimatedStringClass(
+    "hkxSparselyAnimatedString", &hkReferencedObjectClass, sizeof(hkxSparselyAnimatedString), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxSparselyAnimatedStringClass_Members), 2,
+    0, 0, 0, 2);
+
+hkClass const & hkxSparselyAnimatedString::staticClass()
+{
+    return hkxSparselyAnimatedStringClass;
+}
+
+void finishLoadedObjecthkxSparselyAnimatedString(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxSparselyAnimatedString(flag);
+}
+
+void cleanupLoadedObjecthkxSparselyAnimatedString(void * object)
+{
+    static_cast<hkxSparselyAnimatedString *>(object)->~hkxSparselyAnimatedString();
+}
+
+void const * getVtablehkxSparselyAnimatedString()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxSparselyAnimatedString)];
+    } storage;
+    new (storage.bytes) hkxSparselyAnimatedString(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkxSparselyAnimatedStringTypeInfo("hkxSparselyAnimatedString", finishLoadedObjecthkxSparselyAnimatedString, cleanupLoadedObjecthkxSparselyAnimatedString, getVtablehkxSparselyAnimatedString());
+
 
 /* ---------- private code */
 

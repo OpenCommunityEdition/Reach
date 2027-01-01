@@ -1,47 +1,50 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkSceneData/hkxAttributeClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxAttributeClass.h"
+static hkInternalClassEnumItem const HintItems[] =
+{
+    { hkxAttribute::HINT_NONE, "HINT_NONE" },
+    { hkxAttribute::HINT_IGNORE, "HINT_IGNORE" },
+    { hkxAttribute::HINT_TRANSFORM, "HINT_TRANSFORM" },
+    { hkxAttribute::HINT_SCALE, "HINT_SCALE" },
+    { hkxAttribute::HINT_TRANSFORM_AND_SCALE, "HINT_TRANSFORM_AND_SCALE" },
+    { hkxAttribute::HINT_FLIP, "HINT_FLIP" }
+};
 
-/* ---------- constants */
+static hkInternalClassEnum const hkxAttributeEnums[] =
+{
+    { "Hint", HintItems, 6, 0, 0 }
+};
 
-/* ---------- definitions */
+hkClassEnum const * hkxAttributeHintEnum = reinterpret_cast<hkClassEnum const *>(hkxAttributeEnums);
 
-/* ---------- prototypes */
+static hkInternalClassMember const hkxAttributeClass_Members[] =
+{
+    { "name", 0, 0, 33, 0, 0, 0, offsetof(hkxAttribute, m_name), 0 },
+    { "value", &hkReferencedObjectClass, 0, 20, 25, 0, 0, offsetof(hkxAttribute, m_value), 0 }
+};
 
-/* ---------- globals */
+hkClass const hkxAttributeClass(
+    "hkxAttribute", 0, sizeof(hkxAttribute), 0, 0, reinterpret_cast<hkClassEnum const *>(hkxAttributeEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkxAttributeClass_Members), 2,
+    0, 0, 0, 0);
 
-/* ---------- public code */
+hkClass const & hkxAttribute::staticClass()
+{
+    return hkxAttributeClass;
+}
 
-/* ---------- private code */
+void finishLoadedObjecthkxAttribute(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxAttribute(flag);
+}
 
-/* ---------- reverse engineering */
+void cleanupLoadedObjecthkxAttribute(void * object)
+{
+    static_cast<hkxAttribute *>(object)->~hkxAttribute();
+}
 
-// class hkClassEnum const *const hkxAttributeHintEnum; // "?hkxAttributeHintEnum@@3PBVhkClassEnum@@B"
-// class hkClass const hkxAttributeClass; // "?hkxAttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxAttributeTypeInfo; // "?hkxAttributeTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkxAttribute::staticClass(void);
-// void finishLoadedObjecthkxAttribute(void *, int);
-// void cleanupLoadedObjecthkxAttribute(void *);
-// public: static void * hkxAttribute::operator new(unsigned int, void *);
-
-//public: static class hkClass const & hkxAttribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxAttribute@@SAABVhkClass@@XZ");
-//};
-
-//void finishLoadedObjecthkxAttribute(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxAttribute@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxAttribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxAttribute@@YAXPAX@Z");
-//};
-
-//public: static void * hkxAttribute::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxAttribute@@SAPAXIPAX@Z");
-//};
-
+hkTypeInfo const hkxAttributeTypeInfo("hkxAttribute", finishLoadedObjecthkxAttribute, cleanupLoadedObjecthkxAttribute, 0);

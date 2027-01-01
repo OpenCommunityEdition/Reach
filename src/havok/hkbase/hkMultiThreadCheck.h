@@ -8,12 +8,17 @@
 
 /* ---------- definitions */
 
+class hkClass;
+struct hkInternalClassMember;
 class hkCriticalSection;
 
 class hkMultiThreadCheck
 {
 public:
     typedef unsigned int hkUint32;
+
+    static hkClass const & staticClass();
+    static hkInternalClassMember const Members[];
 
     enum ReadMode { NON_RECURSIVE, RECURSIVE };
     enum AccessType { HK_ACCESS_IGNORE, HK_ACCESS_RO, HK_ACCESS_RW };

@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkClassEnum.h"
+#include "havok/hkbase/hkMultiThreadCheck.h"
+
+extern hkClass const hkMultiThreadCheckClass;
+extern hkTypeInfo const hkMultiThreadCheckTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -14,6 +14,98 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpPoweredChainMapperTargetClass_Members[] =
+{
+    { "chain", &hkpPoweredChainDataClass, 0, 20, 25, 0, 0, offsetof(hkpPoweredChainMapper::Target, m_chain), 0 },
+    { "infoIndex", 0, 0, 7, 0, 0, 0, offsetof(hkpPoweredChainMapper::Target, m_infoIndex), 0 }
+};
+
+hkClass const hkpPoweredChainMapperTargetClass(
+    "hkpPoweredChainMapperTarget", 0, sizeof(hkpPoweredChainMapper::Target), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpPoweredChainMapperTargetClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpPoweredChainMapper::Target::staticClass()
+{
+    return hkpPoweredChainMapperTargetClass;
+}
+
+void cleanupLoadedObjecthkpPoweredChainMapperTarget(void * object)
+{
+    static_cast<hkpPoweredChainMapper::Target *>(object)->~Target();
+}
+
+hkTypeInfo const hkpPoweredChainMapperTargetTypeInfo("hkpPoweredChainMapperTarget", 0, cleanupLoadedObjecthkpPoweredChainMapperTarget, 0);
+
+static hkInternalClassMember const hkpPoweredChainMapperLinkInfoClass_Members[] =
+{
+    { "firstTargetIdx", 0, 0, 7, 0, 0, 0, offsetof(hkpPoweredChainMapper::LinkInfo, m_firstTargetIdx), 0 },
+    { "numTargets", 0, 0, 7, 0, 0, 0, offsetof(hkpPoweredChainMapper::LinkInfo, m_numTargets), 0 },
+    { "limitConstraint", &hkpConstraintInstanceClass, 0, 20, 25, 0, 0, offsetof(hkpPoweredChainMapper::LinkInfo, m_limitConstraint), 0 }
+};
+
+hkClass const hkpPoweredChainMapperLinkInfoClass(
+    "hkpPoweredChainMapperLinkInfo", 0, sizeof(hkpPoweredChainMapper::LinkInfo), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpPoweredChainMapperLinkInfoClass_Members), 3,
+    0, 0, 0, 0);
+
+hkClass const & hkpPoweredChainMapper::LinkInfo::staticClass()
+{
+    return hkpPoweredChainMapperLinkInfoClass;
+}
+
+void cleanupLoadedObjecthkpPoweredChainMapperLinkInfo(void * object)
+{
+    static_cast<hkpPoweredChainMapper::LinkInfo *>(object)->~LinkInfo();
+}
+
+hkTypeInfo const hkpPoweredChainMapperLinkInfoTypeInfo("hkpPoweredChainMapperLinkInfo", 0, cleanupLoadedObjecthkpPoweredChainMapperLinkInfo, 0);
+
+static hkInternalClassMember const hkpPoweredChainMapperClass_Members[] =
+{
+    { "links", &hkpPoweredChainMapperLinkInfoClass, 0, 22, 25, 0, 0, offsetof(hkpPoweredChainMapper, m_links), 0 },
+    { "targets", &hkpPoweredChainMapperTargetClass, 0, 22, 25, 0, 0, offsetof(hkpPoweredChainMapper, m_targets), 0 },
+    { "chains", &hkpConstraintChainInstanceClass, 0, 22, 20, 0, 0, offsetof(hkpPoweredChainMapper, m_chains), 0 }
+};
+
+hkClass const hkpPoweredChainMapperClass(
+    "hkpPoweredChainMapper", &hkReferencedObjectClass, sizeof(hkpPoweredChainMapper), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpPoweredChainMapperClass_Members), 3,
+    0, 0, 0, 0);
+
+hkClass const & hkpPoweredChainMapper::staticClass()
+{
+    return hkpPoweredChainMapperClass;
+}
+
+void finishLoadedObjecthkpPoweredChainMapper(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpPoweredChainMapper(flag);
+}
+
+void cleanupLoadedObjecthkpPoweredChainMapper(void * object)
+{
+    static_cast<hkpPoweredChainMapper *>(object)->~hkpPoweredChainMapper();
+}
+
+void const * getVtablehkpPoweredChainMapper()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpPoweredChainMapper)];
+    } storage;
+    new (storage.bytes) hkpPoweredChainMapper(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpPoweredChainMapperTypeInfo("hkpPoweredChainMapper", finishLoadedObjecthkpPoweredChainMapper, cleanupLoadedObjecthkpPoweredChainMapper, getVtablehkpPoweredChainMapper());
+
 /* ---------- reverse engineering */
 
 // const hkpPoweredChainMapper::`RTTI Complete Object Locator'; // "??_R4hkpPoweredChainMapper@@6B@"

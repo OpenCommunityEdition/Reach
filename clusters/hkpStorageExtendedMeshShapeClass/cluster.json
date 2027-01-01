@@ -1,0 +1,190 @@
+{
+  "cluster": "hkpStorageExtendedMeshShapeClass",
+  "description": "havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp (25 functions, 1688 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkpcollide/hkpExtendedMeshShape.h",
+    "src/havok/hkpcollide/hkpStorageExtendedMeshShape.h",
+    "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@Material@hkpStorageExtendedMeshShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@Material@hkpStorageExtendedMeshShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f72510",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?staticClass@MeshSubpartStorage@hkpStorageExtendedMeshShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@MeshSubpartStorage@hkpStorageExtendedMeshShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f72520",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?staticClass@ShapeSubpartStorage@hkpStorageExtendedMeshShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@ShapeSubpartStorage@hkpStorageExtendedMeshShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f72530",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpStorageExtendedMeshShape@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpStorageExtendedMeshShape@@SAABVhkClass@@XZ",
+      "rva": "0x83f72540",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpStorageExtendedMeshShapeMaterial@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpStorageExtendedMeshShapeMaterial@@YAXPAX@Z",
+      "rva": "0x83f72550",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpStorageExtendedMeshShapeMeshSubpartStorage@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpStorageExtendedMeshShapeMeshSubpartStorage@@YAXPAXH@Z",
+      "rva": "0x83f72558",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpStorageExtendedMeshShapeMeshSubpartStorage@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpStorageExtendedMeshShapeMeshSubpartStorage@@YAXPAX@Z",
+      "rva": "0x83f725c8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpStorageExtendedMeshShapeMeshSubpartStorage@@YAPBXXZ",
+      "symbol": "?getVtablehkpStorageExtendedMeshShapeMeshSubpartStorage@@YAPBXXZ",
+      "rva": "0x83f72608",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpStorageExtendedMeshShapeShapeSubpartStorage@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpStorageExtendedMeshShapeShapeSubpartStorage@@YAXPAXH@Z",
+      "rva": "0x83f72668",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpStorageExtendedMeshShapeShapeSubpartStorage@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpStorageExtendedMeshShapeShapeSubpartStorage@@YAXPAX@Z",
+      "rva": "0x83f726d8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpStorageExtendedMeshShapeShapeSubpartStorage@@YAPBXXZ",
+      "symbol": "?getVtablehkpStorageExtendedMeshShapeShapeSubpartStorage@@YAPBXXZ",
+      "rva": "0x83f72718",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpStorageExtendedMeshShape@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpStorageExtendedMeshShape@@YAXPAXH@Z",
+      "rva": "0x83f72778",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpStorageExtendedMeshShape@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpStorageExtendedMeshShape@@YAXPAX@Z",
+      "rva": "0x83f727e8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpStorageExtendedMeshShape@@YAPBXXZ",
+      "symbol": "?getVtablehkpStorageExtendedMeshShape@@YAPBXXZ",
+      "rva": "0x83f72828",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??2MeshSubpartStorage@hkpStorageExtendedMeshShape@@SAPAXIPAX@Z",
+      "symbol": "??2MeshSubpartStorage@hkpStorageExtendedMeshShape@@SAPAXIPAX@Z",
+      "rva": "0x83f72888",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??2ShapeSubpartStorage@hkpStorageExtendedMeshShape@@SAPAXIPAX@Z",
+      "symbol": "??2ShapeSubpartStorage@hkpStorageExtendedMeshShape@@SAPAXIPAX@Z",
+      "rva": "0x83f72898",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??2hkpExtendedMeshShape@@SAPAXIPAX@Z",
+      "symbol": "??2hkpExtendedMeshShape@@SAPAXIPAX@Z",
+      "rva": "0x83f728a8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpStorageExtendedMeshShapeMaterialClass@@YAXXZ",
+      "symbol": "??__EhkpStorageExtendedMeshShapeMaterialClass@@YAXXZ",
+      "rva": "0x85017ff0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpStorageExtendedMeshShapeMaterialTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpStorageExtendedMeshShapeMaterialTypeInfo@@YAXXZ",
+      "rva": "0x85018070",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpStorageExtendedMeshShapeMeshSubpartStorageClass@@YAXXZ",
+      "symbol": "??__EhkpStorageExtendedMeshShapeMeshSubpartStorageClass@@YAXXZ",
+      "rva": "0x850180b0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpStorageExtendedMeshShapeMeshSubpartStorageTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpStorageExtendedMeshShapeMeshSubpartStorageTypeInfo@@YAXXZ",
+      "rva": "0x85018130",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpStorageExtendedMeshShapeShapeSubpartStorageClass@@YAXXZ",
+      "symbol": "??__EhkpStorageExtendedMeshShapeShapeSubpartStorageClass@@YAXXZ",
+      "rva": "0x85018178",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpStorageExtendedMeshShapeShapeSubpartStorageTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpStorageExtendedMeshShapeShapeSubpartStorageTypeInfo@@YAXXZ",
+      "rva": "0x850181f8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpStorageExtendedMeshShapeClass@@YAXXZ",
+      "symbol": "??__EhkpStorageExtendedMeshShapeClass@@YAXXZ",
+      "rva": "0x85018240",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    },
+    {
+      "name": "??__EhkpStorageExtendedMeshShapeTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpStorageExtendedMeshShapeTypeInfo@@YAXXZ",
+      "rva": "0x850182c0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpStorageExtendedMeshShapeClass.cpp"
+    }
+  ]
+}

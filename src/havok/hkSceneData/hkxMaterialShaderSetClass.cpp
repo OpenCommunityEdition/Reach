@@ -1,52 +1,44 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkSceneData/hkxMaterialShaderSetClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxMaterialShaderSetClass.h"
+static hkInternalClassMember const hkxMaterialShaderSetClass_Members[] =
+{
+    { "shaders", &hkxMaterialShaderClass, 0, 22, 20, 0, 0, offsetof(hkxMaterialShaderSet, m_shaders), 0 }
+};
 
-/* ---------- constants */
+hkClass const hkxMaterialShaderSetClass(
+    "hkxMaterialShaderSet", &hkReferencedObjectClass, sizeof(hkxMaterialShaderSet), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxMaterialShaderSetClass_Members), 1,
+    0, 0, 0, 1);
 
-/* ---------- definitions */
+hkClass const & hkxMaterialShaderSet::staticClass()
+{
+    return hkxMaterialShaderSetClass;
+}
 
-/* ---------- prototypes */
+void finishLoadedObjecthkxMaterialShaderSet(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxMaterialShaderSet(flag);
+}
 
-/* ---------- globals */
+void cleanupLoadedObjecthkxMaterialShaderSet(void * object)
+{
+    static_cast<hkxMaterialShaderSet *>(object)->~hkxMaterialShaderSet();
+}
 
-/* ---------- public code */
+void const * getVtablehkxMaterialShaderSet()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxMaterialShaderSet)];
+    } storage;
+    new (storage.bytes) hkxMaterialShaderSet(flag);
+    return storage.vtable;
+}
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// class hkClass const hkxMaterialShaderSetClass; // "?hkxMaterialShaderSetClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxMaterialShaderSetTypeInfo; // "?hkxMaterialShaderSetTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkxMaterialShaderSet::staticClass(void);
-// void finishLoadedObjecthkxMaterialShaderSet(void *, int);
-// void cleanupLoadedObjecthkxMaterialShaderSet(void *);
-// void const * getVtablehkxMaterialShaderSet(void);
-// public: static void * hkxMaterialShaderSet::operator new(unsigned int, void *);
-
-//public: static class hkClass const & hkxMaterialShaderSet::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxMaterialShaderSet@@SAABVhkClass@@XZ");
-//};
-
-//void finishLoadedObjecthkxMaterialShaderSet(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxMaterialShaderSet@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxMaterialShaderSet(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxMaterialShaderSet@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkxMaterialShaderSet(void)
-//{
-//    mangled_ppc("?getVtablehkxMaterialShaderSet@@YAPBXXZ");
-//};
-
-//public: static void * hkxMaterialShaderSet::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxMaterialShaderSet@@SAPAXIPAX@Z");
-//};
-
+hkTypeInfo const hkxMaterialShaderSetTypeInfo("hkxMaterialShaderSet", finishLoadedObjecthkxMaterialShaderSet, cleanupLoadedObjecthkxMaterialShaderSet, getVtablehkxMaterialShaderSet());

@@ -1,107 +1,87 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkSceneData/hkxMeshClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxMeshClass.h"
+static hkInternalClassMember const hkxMeshUserChannelInfoClass_Members[] =
+{
+    { "name", 0, 0, 33, 0, 0, 0, offsetof(hkxMesh::UserChannelInfo, m_name), 0 },
+    { "className", 0, 0, 33, 0, 0, 0, offsetof(hkxMesh::UserChannelInfo, m_className), 0 }
+};
 
-/* ---------- constants */
+hkClass const hkxMeshUserChannelInfoClass(
+    "hkxMeshUserChannelInfo", &hkxAttributeHolderClass, sizeof(hkxMesh::UserChannelInfo), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxMeshUserChannelInfoClass_Members), 2,
+    0, 0, 0, 0);
 
-/* ---------- definitions */
+hkClass const & hkxMesh::UserChannelInfo::staticClass()
+{
+    return hkxMeshUserChannelInfoClass;
+}
 
-/* ---------- prototypes */
+void finishLoadedObjecthkxMeshUserChannelInfo(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxMesh::UserChannelInfo(flag);
+}
 
-/* ---------- globals */
+void cleanupLoadedObjecthkxMeshUserChannelInfo(void * object)
+{
+    static_cast<hkxMesh::UserChannelInfo *>(object)->~UserChannelInfo();
+}
 
-/* ---------- public code */
+void const * getVtablehkxMeshUserChannelInfo()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxMesh::UserChannelInfo)];
+    } storage;
+    new (storage.bytes) hkxMesh::UserChannelInfo(flag);
+    return storage.vtable;
+}
 
-/* ---------- private code */
+hkTypeInfo const hkxMeshUserChannelInfoTypeInfo("hkxMeshUserChannelInfo", finishLoadedObjecthkxMeshUserChannelInfo, cleanupLoadedObjecthkxMeshUserChannelInfo, getVtablehkxMeshUserChannelInfo());
 
-/* ---------- reverse engineering */
+static hkInternalClassMember const hkxMeshClass_Members[] =
+{
+    { "sections", &hkxMeshSectionClass, 0, 22, 20, 0, 0, offsetof(hkxMesh, m_sections), 0 },
+    { "userChannelInfos", &hkxMeshUserChannelInfoClass, 0, 22, 20, 0, 0, offsetof(hkxMesh, m_userChannelInfos), 0 }
+};
 
-// const hkxMesh::UserChannelInfo::`RTTI Complete Object Locator'; // "??_R4UserChannelInfo@hkxMesh@@6B@"
-// hkxMesh::UserChannelInfo::`RTTI Class Hierarchy Descriptor'; // "??_R3UserChannelInfo@hkxMesh@@8"
-// hkxMesh::UserChannelInfo::`RTTI Base Class Array'; // "??_R2UserChannelInfo@hkxMesh@@8"
-// hkxMesh::UserChannelInfo::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@UserChannelInfo@hkxMesh@@8"
-// class hkxMesh::UserChannelInfo::`RTTI Type Descriptor'; // "??_R0?AVUserChannelInfo@hkxMesh@@@8"
-// class hkClass const hkxMeshUserChannelInfoClass; // "?hkxMeshUserChannelInfoClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxMeshUserChannelInfoTypeInfo; // "?hkxMeshUserChannelInfoTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkxMeshClass; // "?hkxMeshClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxMeshTypeInfo; // "?hkxMeshTypeInfo@@3VhkTypeInfo@@B"
+hkClass const hkxMeshClass(
+    "hkxMesh", &hkReferencedObjectClass, sizeof(hkxMesh), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxMeshClass_Members), 2,
+    0, 0, 0, 1);
 
-// public: static class hkClass const & hkxMesh::UserChannelInfo::staticClass(void);
-// public: static class hkClass const & hkxMesh::staticClass(void);
-// void finishLoadedObjecthkxMeshUserChannelInfo(void *, int);
-// void cleanupLoadedObjecthkxMeshUserChannelInfo(void *);
-// void const * getVtablehkxMeshUserChannelInfo(void);
-// void finishLoadedObjecthkxMesh(void *, int);
-// void cleanupLoadedObjecthkxMesh(void *);
-// void const * getVtablehkxMesh(void);
-// public: static void * hkxAttributeHolder::operator new(unsigned int, void *);
-// public: hkxMesh::UserChannelInfo::UserChannelInfo(class hkFinishLoadedObjectFlag);
-// merged_84849770;
-// public: virtual hkxMesh::UserChannelInfo::~UserChannelInfo(void);
-// public: static void * hkxMesh::operator new(unsigned int, void *);
+hkClass const & hkxMesh::staticClass()
+{
+    return hkxMeshClass;
+}
 
-//public: static class hkClass const & hkxMesh::UserChannelInfo::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@UserChannelInfo@hkxMesh@@SAABVhkClass@@XZ");
-//};
+void finishLoadedObjecthkxMesh(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxMesh(flag);
+}
 
-//public: static class hkClass const & hkxMesh::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxMesh@@SAABVhkClass@@XZ");
-//};
+void cleanupLoadedObjecthkxMesh(void * object)
+{
+    static_cast<hkxMesh *>(object)->~hkxMesh();
+}
 
-//void finishLoadedObjecthkxMeshUserChannelInfo(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxMeshUserChannelInfo@@YAXPAXH@Z");
-//};
+void const * getVtablehkxMesh()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxMesh)];
+    } storage;
+    new (storage.bytes) hkxMesh(flag);
+    return storage.vtable;
+}
 
-//void cleanupLoadedObjecthkxMeshUserChannelInfo(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxMeshUserChannelInfo@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkxMeshUserChannelInfo(void)
-//{
-//    mangled_ppc("?getVtablehkxMeshUserChannelInfo@@YAPBXXZ");
-//};
-
-//void finishLoadedObjecthkxMesh(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxMesh@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxMesh(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxMesh@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkxMesh(void)
-//{
-//    mangled_ppc("?getVtablehkxMesh@@YAPBXXZ");
-//};
-
-//public: static void * hkxAttributeHolder::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxAttributeHolder@@SAPAXIPAX@Z");
-//};
-
-//public: hkxMesh::UserChannelInfo::UserChannelInfo(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0UserChannelInfo@hkxMesh@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//merged_84849770
-//{
-//    mangled_ppc("merged_84849770");
-//};
-
-//public: virtual hkxMesh::UserChannelInfo::~UserChannelInfo(void)
-//{
-//    mangled_ppc("??1UserChannelInfo@hkxMesh@@UAA@XZ");
-//};
-
-//public: static void * hkxMesh::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxMesh@@SAPAXIPAX@Z");
-//};
-
+hkTypeInfo const hkxMeshTypeInfo("hkxMesh", finishLoadedObjecthkxMesh, cleanupLoadedObjecthkxMesh, getVtablehkxMesh());

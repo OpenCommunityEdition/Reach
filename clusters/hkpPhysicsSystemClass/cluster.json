@@ -1,0 +1,62 @@
+{
+  "cluster": "hkpPhysicsSystemClass",
+  "description": "havok/hkpdynamics/hkpPhysicsSystemClass.cpp (7 functions, 496 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPhysicsSystemClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpPhysicsSystem.h",
+    "src/havok/hkpdynamics/hkpPhysicsSystemClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpPhysicsSystem@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpPhysicsSystem@@SAABVhkClass@@XZ",
+      "rva": "0x84011630",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystemClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpPhysicsSystem@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpPhysicsSystem@@YAXPAXH@Z",
+      "rva": "0x84011640",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystemClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpPhysicsSystem@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpPhysicsSystem@@YAXPAX@Z",
+      "rva": "0x840116b0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystemClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpPhysicsSystem@@YAPBXXZ",
+      "symbol": "?getVtablehkpPhysicsSystem@@YAPBXXZ",
+      "rva": "0x840116f0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystemClass.cpp"
+    },
+    {
+      "name": "??2hkpPhysicsSystem@@SAPAXIPAX@Z",
+      "symbol": "??2hkpPhysicsSystem@@SAPAXIPAX@Z",
+      "rva": "0x84011750",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystemClass.cpp"
+    },
+    {
+      "name": "??__EhkpPhysicsSystemClass@@YAXXZ",
+      "symbol": "??__EhkpPhysicsSystemClass@@YAXXZ",
+      "rva": "0x85024bf8",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystemClass.cpp"
+    },
+    {
+      "name": "??__EhkpPhysicsSystemTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpPhysicsSystemTypeInfo@@YAXXZ",
+      "rva": "0x85024c80",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPhysicsSystemClass.cpp"
+    }
+  ]
+}

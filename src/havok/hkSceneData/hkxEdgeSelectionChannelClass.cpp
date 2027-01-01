@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkSceneData\hkxEdgeSelectionChannelClass.h"
@@ -11,6 +12,50 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember const hkxEdgeSelectionChannelClass_Members[] =
+{
+    { "selectedEdges", 0, 0, 22, 7, 0, 0, offsetof(hkxEdgeSelectionChannel, m_selectedEdges), 0 }
+};
+
+hkClass const hkxEdgeSelectionChannelClass(
+    "hkxEdgeSelectionChannel", &hkReferencedObjectClass, sizeof(hkxEdgeSelectionChannel), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxEdgeSelectionChannelClass_Members), 1,
+    0, 0, 0, 1);
+
+hkClass const & hkxEdgeSelectionChannel::staticClass()
+{
+    return hkxEdgeSelectionChannelClass;
+}
+
+void finishLoadedObjecthkxEdgeSelectionChannel(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxEdgeSelectionChannel(flag);
+}
+
+void cleanupLoadedObjecthkxEdgeSelectionChannel(void * object)
+{
+    static_cast<hkxEdgeSelectionChannel *>(object)->~hkxEdgeSelectionChannel();
+}
+
+void const * getVtablehkxEdgeSelectionChannel()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxEdgeSelectionChannel)];
+    } storage;
+    new (storage.bytes) hkxEdgeSelectionChannel(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkxEdgeSelectionChannelTypeInfo("hkxEdgeSelectionChannel", finishLoadedObjecthkxEdgeSelectionChannel, cleanupLoadedObjecthkxEdgeSelectionChannel, getVtablehkxEdgeSelectionChannel());
+
 
 /* ---------- private code */
 

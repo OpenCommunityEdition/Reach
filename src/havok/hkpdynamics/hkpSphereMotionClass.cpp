@@ -12,6 +12,43 @@
 
 /* ---------- public code */
 
+hkClass const hkpSphereMotionClass(
+    "hkpSphereMotion", &hkpMotionClass, sizeof(hkpSphereMotion), 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0);
+
+hkClass const & hkpSphereMotion::staticClass()
+{
+    return hkpSphereMotionClass;
+}
+
+void finishLoadedObjecthkpSphereMotion(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpSphereMotion(flag);
+}
+
+void cleanupLoadedObjecthkpSphereMotion(void * object)
+{
+    static_cast<hkpSphereMotion *>(object)->~hkpSphereMotion();
+}
+
+void const * getVtablehkpSphereMotion()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpSphereMotion)];
+    } storage;
+    new (storage.bytes) hkpSphereMotion(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpSphereMotionTypeInfo(
+    "hkpSphereMotion", finishLoadedObjecthkpSphereMotion,
+    cleanupLoadedObjecthkpSphereMotion, getVtablehkpSphereMotion());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

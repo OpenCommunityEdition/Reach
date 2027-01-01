@@ -1,88 +1,64 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkSceneData/hkxMaterialEffectClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxMaterialEffectClass.h"
+static hkInternalClassEnumItem const EffectTypeItems[] =
+{
+    { hkxMaterialEffect::EFFECT_TYPE_INVALID, "EFFECT_TYPE_INVALID" },
+    { hkxMaterialEffect::EFFECT_TYPE_UNKNOWN, "EFFECT_TYPE_UNKNOWN" },
+    { hkxMaterialEffect::EFFECT_TYPE_HLSL_FX_INLINE, "EFFECT_TYPE_HLSL_FX_INLINE" },
+    { hkxMaterialEffect::EFFECT_TYPE_CG_FX_INLINE, "EFFECT_TYPE_CG_FX_INLINE" },
+    { hkxMaterialEffect::EFFECT_TYPE_HLSL_FX_FILENAME, "EFFECT_TYPE_HLSL_FX_FILENAME" },
+    { hkxMaterialEffect::EFFECT_TYPE_CG_FX_FILENAME, "EFFECT_TYPE_CG_FX_FILENAME" },
+    { hkxMaterialEffect::EFFECT_TYPE_MAX_ID, "EFFECT_TYPE_MAX_ID" }
+};
 
-/* ---------- constants */
+static hkInternalClassEnum const hkxMaterialEffectEnums[] =
+{
+    { "EffectType", EffectTypeItems, 7, 0, 0 }
+};
 
-/* ---------- definitions */
+hkClassEnum const * hkxMaterialEffectEffectTypeEnum = reinterpret_cast<hkClassEnum const *>(hkxMaterialEffectEnums);
 
-/* ---------- prototypes */
+static hkInternalClassMember hkxMaterialEffectClass_Members[] =
+{
+    { "name", 0, 0, 33, 0, 0, 0, offsetof(hkxMaterialEffect, m_name), 0 },
+    { "type", 0, hkxMaterialEffectEffectTypeEnum, 24, 4, 0, 0, offsetof(hkxMaterialEffect, m_type), 0 },
+    { "data", 0, 0, 22, 4, 0, 0, offsetof(hkxMaterialEffect, m_data), 0 }
+};
 
-/* ---------- globals */
+hkClass const hkxMaterialEffectClass(
+    "hkxMaterialEffect", &hkReferencedObjectClass, sizeof(hkxMaterialEffect), 0, 0, reinterpret_cast<hkClassEnum const *>(hkxMaterialEffectEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkxMaterialEffectClass_Members), 3,
+    0, 0, 0, 1);
 
-/* ---------- public code */
+hkClass const & hkxMaterialEffect::staticClass()
+{
+    return hkxMaterialEffectClass;
+}
 
-/* ---------- private code */
+void finishLoadedObjecthkxMaterialEffect(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxMaterialEffect(flag);
+}
 
-/* ---------- reverse engineering */
+void cleanupLoadedObjecthkxMaterialEffect(void * object)
+{
+    static_cast<hkxMaterialEffect *>(object)->~hkxMaterialEffect();
+}
 
-// const hkxMaterialEffect::`RTTI Complete Object Locator'; // "??_R4hkxMaterialEffect@@6B@"
-// hkxMaterialEffect::`RTTI Class Hierarchy Descriptor'; // "??_R3hkxMaterialEffect@@8"
-// hkxMaterialEffect::`RTTI Base Class Array'; // "??_R2hkxMaterialEffect@@8"
-// hkxMaterialEffect::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkxMaterialEffect@@8"
-// class hkClassEnum const *const hkxMaterialEffectEffectTypeEnum; // "?hkxMaterialEffectEffectTypeEnum@@3PBVhkClassEnum@@B"
-// class hkxMaterialEffect::`RTTI Type Descriptor'; // "??_R0?AVhkxMaterialEffect@@@8"
-// class hkClass const hkxMaterialEffectClass; // "?hkxMaterialEffectClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxMaterialEffectTypeInfo; // "?hkxMaterialEffectTypeInfo@@3VhkTypeInfo@@B"
+void const * getVtablehkxMaterialEffect()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxMaterialEffect)];
+    } storage;
+    new (storage.bytes) hkxMaterialEffect(flag);
+    return storage.vtable;
+}
 
-// public: static class hkClass const & hkxMaterialEffect::staticClass(void);
-// void finishLoadedObjecthkxMaterialEffect(void *, int);
-// void cleanupLoadedObjecthkxMaterialEffect(void *);
-// void const * getVtablehkxMaterialEffect(void);
-// public: static void * hkxMaterialEffect::operator new(unsigned int, void *);
-// public: hkxMaterialEffect::hkxMaterialEffect(class hkFinishLoadedObjectFlag);
-// merged_8484A9E8;
-// public: static void hkxMaterialEffect::operator delete(void *);
-// public: virtual hkxMaterialEffect::~hkxMaterialEffect(void);
-// public: hkEnum<enum hkxMaterialEffect::EffectType, unsigned char>::hkEnum<enum hkxMaterialEffect::EffectType, unsigned char>(void);
-
-//public: static class hkClass const & hkxMaterialEffect::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxMaterialEffect@@SAABVhkClass@@XZ");
-//};
-
-//void finishLoadedObjecthkxMaterialEffect(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxMaterialEffect@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxMaterialEffect(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxMaterialEffect@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkxMaterialEffect(void)
-//{
-//    mangled_ppc("?getVtablehkxMaterialEffect@@YAPBXXZ");
-//};
-
-//public: static void * hkxMaterialEffect::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxMaterialEffect@@SAPAXIPAX@Z");
-//};
-
-//public: hkxMaterialEffect::hkxMaterialEffect(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkxMaterialEffect@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//merged_8484A9E8
-//{
-//    mangled_ppc("merged_8484A9E8");
-//};
-
-//public: static void hkxMaterialEffect::operator delete(void *)
-//{
-//    mangled_ppc("??3hkxMaterialEffect@@SAXPAX@Z");
-//};
-
-//public: virtual hkxMaterialEffect::~hkxMaterialEffect(void)
-//{
-//    mangled_ppc("??1hkxMaterialEffect@@UAA@XZ");
-//};
-
-//public: hkEnum<enum hkxMaterialEffect::EffectType, unsigned char>::hkEnum<enum hkxMaterialEffect::EffectType, unsigned char>(void)
-//{
-//    mangled_ppc("??0?$hkEnum@W4EffectType@hkxMaterialEffect@@E@@QAA@XZ");
-//};
-
+hkTypeInfo const hkxMaterialEffectTypeInfo("hkxMaterialEffect", finishLoadedObjecthkxMaterialEffect, cleanupLoadedObjecthkxMaterialEffect, getVtablehkxMaterialEffect());

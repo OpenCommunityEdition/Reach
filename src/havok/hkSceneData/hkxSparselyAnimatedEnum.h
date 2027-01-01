@@ -12,6 +12,8 @@
 #include "havok/hkbase/hkRefPtr.h"
 #include "havok/hkbase/hkStringPtr.h"
 
+#include "havok/hkbase/hkResult.h"
+
 class hkxEnum : public hkReferencedObject
 {
 public:
@@ -66,6 +68,9 @@ public:
         : hkReferencedObject(flag), m_items(flag)
     {
     }
+
+    hkResult getNameOfValue(int value, char const ** name) const;
+    hkResult getValueOfName(char const * name, int * value) const;
 
     hkArray<Item> m_items;
 };

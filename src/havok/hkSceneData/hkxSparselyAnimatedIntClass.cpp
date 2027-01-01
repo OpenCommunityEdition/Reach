@@ -1,52 +1,45 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkSceneData/hkxSparselyAnimatedIntClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxSparselyAnimatedIntClass.h"
+static hkInternalClassMember const hkxSparselyAnimatedIntClass_Members[] =
+{
+    { "ints", 0, 0, 22, 7, 0, 0, offsetof(hkxSparselyAnimatedInt, m_ints), 0 },
+    { "times", 0, 0, 22, 11, 0, 0, offsetof(hkxSparselyAnimatedInt, m_times), 0 }
+};
 
-/* ---------- constants */
+hkClass const hkxSparselyAnimatedIntClass(
+    "hkxSparselyAnimatedInt", &hkReferencedObjectClass, sizeof(hkxSparselyAnimatedInt), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxSparselyAnimatedIntClass_Members), 2,
+    0, 0, 0, 1);
 
-/* ---------- definitions */
+hkClass const & hkxSparselyAnimatedInt::staticClass()
+{
+    return hkxSparselyAnimatedIntClass;
+}
 
-/* ---------- prototypes */
+void finishLoadedObjecthkxSparselyAnimatedInt(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxSparselyAnimatedInt(flag);
+}
 
-/* ---------- globals */
+void cleanupLoadedObjecthkxSparselyAnimatedInt(void * object)
+{
+    static_cast<hkxSparselyAnimatedInt *>(object)->~hkxSparselyAnimatedInt();
+}
 
-/* ---------- public code */
+void const * getVtablehkxSparselyAnimatedInt()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxSparselyAnimatedInt)];
+    } storage;
+    new (storage.bytes) hkxSparselyAnimatedInt(flag);
+    return storage.vtable;
+}
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// class hkClass const hkxSparselyAnimatedIntClass; // "?hkxSparselyAnimatedIntClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxSparselyAnimatedIntTypeInfo; // "?hkxSparselyAnimatedIntTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkxSparselyAnimatedInt::staticClass(void);
-// void finishLoadedObjecthkxSparselyAnimatedInt(void *, int);
-// void cleanupLoadedObjecthkxSparselyAnimatedInt(void *);
-// void const * getVtablehkxSparselyAnimatedInt(void);
-// public: static void * hkxSparselyAnimatedInt::operator new(unsigned int, void *);
-
-//public: static class hkClass const & hkxSparselyAnimatedInt::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxSparselyAnimatedInt@@SAABVhkClass@@XZ");
-//};
-
-//void finishLoadedObjecthkxSparselyAnimatedInt(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxSparselyAnimatedInt@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxSparselyAnimatedInt(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxSparselyAnimatedInt@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkxSparselyAnimatedInt(void)
-//{
-//    mangled_ppc("?getVtablehkxSparselyAnimatedInt@@YAPBXXZ");
-//};
-
-//public: static void * hkxSparselyAnimatedInt::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxSparselyAnimatedInt@@SAPAXIPAX@Z");
-//};
-
+hkTypeInfo const hkxSparselyAnimatedIntTypeInfo("hkxSparselyAnimatedInt", finishLoadedObjecthkxSparselyAnimatedInt, cleanupLoadedObjecthkxSparselyAnimatedInt, getVtablehkxSparselyAnimatedInt());

@@ -8,6 +8,48 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkArrayUtil.h"
+#include "havok/hkbase/hkVector4.h"
+#include "havok/hkbase/hkReferencedObject.h"
+
+class hkgpConvexHullImpl;
+
+class hkgpConvexHull : public hkReferencedObject
+{
+public:
+    struct BuildConfig
+    {
+        BuildConfig();
+
+        hkBool m_allowLowerDimensions;
+        float m_minCosFaceAngle;
+        hkBool m_buildIndices;
+        hkBool m_buildMassProperties;
+        hkBool m_setSourceIndices;
+        hkBool m_ensurePlaneEnclosing;
+        hkBool m_sortInputs;
+        hkBool m_simplify;
+    };
+
+    enum Inputs
+    {
+        INTERNAL,
+        SOURCE
+    };
+
+    struct IUserObject;
+
+    hkgpConvexHull();
+    virtual ~hkgpConvexHull();
+    int buildFromPlanes(hkVector4 const * planes, int count, BuildConfig const & config);
+    void fetchPositions(Inputs inputs, hkArray<hkVector4> & positions) const;
+
+private:
+    hkgpConvexHullImpl * m_impl;
+    void * m_userData;
+    IUserObject * m_userObject;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

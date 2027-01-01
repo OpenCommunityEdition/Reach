@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkbase\hkDefaultError.h"
+
+#include "havok/hkbase/hkStackTracer.h"
+#include "havok/hkbase/hkString.h"
 
 /* ---------- constants */
 
@@ -11,6 +15,98 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkDefaultError::hkDefaultError(ReportFunction report, void * context)
+    : m_report(report), m_context(context)
+{
+}
+
+void hkDefaultError::setEnabled(int id, hkBool enabled)
+{
+    if (enabled)
+        m_disabled.remove(id);
+    else
+        m_disabled.insert(id, 1);
+}
+
+hkBool hkDefaultError::isEnabled(int id)
+{
+    return !m_disabled.getWithDefault(id, 0);
+}
+
+void hkDefaultError::enableAll()
+{
+    m_disabled.clear();
+}
+
+void hkDefaultError::showMessage(char const * type, int id, char const * description, char const * file, int line, hkBool trace)
+{
+    int const bufferSize = 2048;
+    char buffer[bufferSize];
+    hkString::snprintf(buffer, bufferSize, "%s(%d): [0x%08X] %s : %s\n", file, line, id, type, description);
+    buffer[bufferSize - 1] = 0;
+    m_report(buffer, m_context);
+
+    if (trace)
+    {
+        if (!&hkStackTracer::getInstance())
+            hkStackTracer::replaceInstance(hkStackTracer::create());
+
+        unsigned long stack[20];
+        {
+            int count = hkStackTracer::getInstance().getStackTrace(stack, 20);
+            if (count > 2)
+            {
+                m_report("Stack trace is:\n", m_context);
+                hkStackTracer::getInstance().dumpStackTrace(stack + 2, count - 2, m_report, m_context);
+            }
+        }
+    }
+}
+
+int hkDefaultError::message(Message m, int id, char const * description, char const * file, int line)
+{
+    if (id == -1 && m_sectionIds.getSize())
+        id = m_sectionIds.back();
+
+    {
+        if (!isEnabled(id))
+            return 0;
+    }
+
+    char const * type = "";
+    hkBool printStackTrace(false);
+    switch (m)
+    {
+    case MESSAGE_REPORT:
+        type = "Report";
+        break;
+    case MESSAGE_WARNING:
+        type = "Warning";
+        break;
+    case MESSAGE_ASSERT:
+        type = "Assert";
+        printStackTrace = true;
+        break;
+    case MESSAGE_ERROR:
+        type = "Error";
+        printStackTrace = true;
+        break;
+    }
+
+    showMessage(type, id, description, file, line, printStackTrace);
+    return m == MESSAGE_ASSERT || m == MESSAGE_ERROR;
+}
+
+void hkDefaultError::sectionBegin(int id, char const *)
+{
+    m_sectionIds.pushBack(id);
+}
+
+void hkDefaultError::sectionEnd()
+{
+    m_sectionIds.popBack();
+}
 
 /* ---------- private code */
 

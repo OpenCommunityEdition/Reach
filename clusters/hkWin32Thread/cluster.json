@@ -1,0 +1,68 @@
+{
+  "cluster": "hkWin32Thread",
+  "description": "havok/hkbase/hkWin32Thread.cpp (8 functions, 516 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkWin32Thread.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkWin32Thread.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkThread@@QAA@XZ",
+      "symbol": "??0hkThread@@QAA@XZ",
+      "rva": "0x83ee2040",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkWin32Thread.cpp"
+    },
+    {
+      "name": "??1hkThread@@QAA@XZ",
+      "symbol": "??1hkThread@@QAA@XZ",
+      "rva": "0x83ee2058",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkWin32Thread.cpp"
+    },
+    {
+      "name": "?stopThread@hkThread@@QAAXXZ",
+      "symbol": "?stopThread@hkThread@@QAAXXZ",
+      "rva": "0x83ee2080",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkWin32Thread.cpp"
+    },
+    {
+      "name": "?startThread@hkThread@@QAA?AW4hkResult@@P6APAXPAX@Z0PBDH@Z",
+      "symbol": "?startThread@hkThread@@QAA?AW4hkResult@@P6APAXPAX@Z0PBDH@Z",
+      "rva": "0x83ee20d0",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkWin32Thread.cpp"
+    },
+    {
+      "name": "?getStatus@hkThread@@QAA?AW4Status@1@XZ",
+      "symbol": "?getStatus@hkThread@@QAA?AW4Status@1@XZ",
+      "rva": "0x83ee21f8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkWin32Thread.cpp"
+    },
+    {
+      "name": "?getMyThreadId@hkThread@@SA_KXZ",
+      "symbol": "?getMyThreadId@hkThread@@SA_KXZ",
+      "rva": "0x83ee2258",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkbase/hkWin32Thread.cpp"
+    },
+    {
+      "name": "?getChildThreadId@hkThread@@QAA_KXZ",
+      "symbol": "?getChildThreadId@hkThread@@QAA_KXZ",
+      "rva": "0x83ee2280",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkWin32Thread.cpp"
+    },
+    {
+      "name": "?getHandle@hkThread@@QAAPAXXZ",
+      "symbol": "?getHandle@hkThread@@QAAPAXXZ",
+      "rva": "0x83ee2290",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkWin32Thread.cpp"
+    }
+  ]
+}

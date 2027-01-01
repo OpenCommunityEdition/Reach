@@ -14,6 +14,7 @@
 
 namespace hkMath
 {
+    float fabs(float value);
     float sin(float angle);
     float cos(float angle);
     float max2(float a, float b);

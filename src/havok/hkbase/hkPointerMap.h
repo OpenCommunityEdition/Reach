@@ -3,6 +3,42 @@
 #include "havok/hkbase/hkMap.h"
 
 template<typename Key, typename Value, typename Allocator>
+inline typename hkPointerMap<Key, Value, Allocator>::Iterator hkPointerMap<Key, Value, Allocator>::getIterator() const
+{
+    return m_map.getIterator();
+}
+
+template<typename Key, typename Value, typename Allocator>
+inline typename hkPointerMap<Key, Value, Allocator>::Iterator hkPointerMap<Key, Value, Allocator>::getNext(Iterator it) const
+{
+    return m_map.getNext(it);
+}
+
+template<typename Key, typename Value, typename Allocator>
+inline hkBool hkPointerMap<Key, Value, Allocator>::isValid(Iterator it) const
+{
+    return m_map.isValid(it);
+}
+
+template<typename Key, typename Value, typename Allocator>
+inline Value hkPointerMap<Key, Value, Allocator>::getValue(Iterator it) const
+{
+    return (Value)m_map.getValue(it);
+}
+
+template<typename Key, typename Value, typename Allocator>
+inline void hkPointerMap<Key, Value, Allocator>::remove(Iterator it)
+{
+    m_map.remove(it);
+}
+
+template<typename Key, typename Value, typename Allocator>
+inline int hkPointerMap<Key, Value, Allocator>::getSize() const
+{
+    return m_map.getSize();
+}
+
+template<typename Key, typename Value, typename Allocator>
 inline hkPointerMap<Key, Value, Allocator>::hkPointerMap()
 {
 }
@@ -34,4 +70,10 @@ inline hkResult hkPointerMap<Key, Value, Allocator>::get(Key key, Value * value)
         return HK_SUCCESS;
     }
     return HK_FAILURE;
+}
+
+template<typename Key, typename Value, typename Allocator>
+inline Value hkPointerMap<Key, Value, Allocator>::getWithDefault(Key key, Value fallback) const
+{
+    return (Value)m_map.getWithDefault((unsigned long)key, (unsigned long)fallback);
 }

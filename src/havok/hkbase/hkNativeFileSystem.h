@@ -12,6 +12,8 @@ class hkStringBuf;
 class hkNativeFileSystem
 {
 public:
+    static char const * havokToPlatformConvertPath(char const * path, hkStringBuf & result);
+
     static char const * nativeHavokToPlatformConvertPath(char const * path, hkStringBuf & result);
     static char const * nativePlatformToHavokConvertPath(char const * path, hkStringBuf & result);
 };

@@ -1,223 +1,338 @@
-/* ---------- headers */
+#include "havok/hkbase/hkStringMap.h"
 
-#include "havok\hkbase\hkStringMap.h"
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/StringMap/hkCachedHashMap.cxx"
+#define HK_NEXT_MULTIPLE_OF(n,x) (((x) + ((n) - 1)) & ~((n) - 1))
+#define ELEM_HASH(i) m_elem[(i)]
+#define ELEM_KEY(i) m_elem[(i) + m_hashMod + 1]
+#define ELEM_VALUE(i) m_elem[(i) + m_hashMod + m_hashMod + 2]
 
-/* ---------- constants */
+static const hkUlong HASH_EMPTY = ~0UL;
+static const int HK_MEMORY_CLASS_MAP = 24;
 
-/* ---------- definitions */
+template<typename Operations>
+hkBool hkCachedHashMap<Operations>::hasKey(hkUlong key) const
+{
+    return isValid(findKey(key));
+}
 
-/* ---------- prototypes */
+template<typename Operations>
+hkCachedHashMap<Operations>::hkCachedHashMap(Operations operations)
+    : m_operations(operations)
+{
+    const int capacity = 16;
+    m_elem = hkAllocateChunk<hkUlong>(3 * capacity, HK_MEMORY_CLASS_MAP);
+    hkString::memSet(m_elem, 255, capacity * sizeof(hkUlong));
+    m_numElems = 0;
+    m_hashMod = capacity - 1;
+}
 
-/* ---------- globals */
+template<typename Operations>
+hkCachedHashMap<Operations>::~hkCachedHashMap()
+{
+    hkDeallocateChunk(m_elem, 3 * (m_hashMod + 1), HK_MEMORY_CLASS_MAP);
+}
 
-/* ---------- public code */
+template<typename Operations>
+Dummy * hkCachedHashMap<Operations>::getIterator() const
+{
+    int i;
+    for (i = 0; i <= m_hashMod; ++i)
+    {
+        if (ELEM_HASH(i) != HASH_EMPTY)
+            break;
+    }
+    return reinterpret_cast<Iterator>(i);
+}
 
-/* ---------- private code */
+template<typename Operations>
+hkUlong hkCachedHashMap<Operations>::getKey(Iterator iterator) const
+{
+    int i = reinterpret_cast<int>(iterator);
+#line 83
+    HK_ASSERT(0x7f305156, i>=0 && i<=m_hashMod);
+    return ELEM_KEY(i);
+}
 
-/* ---------- reverse engineering */
+template<typename Operations>
+hkUlong hkCachedHashMap<Operations>::getValue(Iterator iterator) const
+{
+    int i = reinterpret_cast<int>(iterator);
+#line 91
+    HK_ASSERT(0x7f305156, i>=0 && i<=m_hashMod);
+    return ELEM_VALUE(i);
+}
 
-// public: void hkCachedHashMap<struct hkStringMapOperations>::iShouldNotHaveVtable(void) const;
-// public: static void * hkCachedHashMap<struct hkStringMapOperations>::operator new(unsigned int);
-// public: static void hkCachedHashMap<struct hkStringMapOperations>::operator delete(void *);
-// public: static void * hkCachedHashMap<struct hkStringMapOperations>::operator new(unsigned int, void *);
-// public: static void * hkCachedHashMap<struct hkStringMapOperations>::operator new[](unsigned int, void *);
-// public: static void hkCachedHashMap<struct hkStringMapOperations>::operator delete(void *, void *);
-// public: static void hkCachedHashMap<struct hkStringMapOperations>::operator delete[](void *, void *);
-// public: class hkBool hkCachedHashMap<struct hkStringMapOperations>::hasKey(unsigned long) const;
-// public: hkCachedHashMap<struct hkStringMapOperations>::hkCachedHashMap<struct hkStringMapOperations>(struct hkStringMapOperations);
-// public: hkCachedHashMap<struct hkStringMapOperations>::~hkCachedHashMap<struct hkStringMapOperations>(void);
-// public: class Dummy * hkCachedHashMap<struct hkStringMapOperations>::getIterator(void) const;
-// public: unsigned long hkCachedHashMap<struct hkStringMapOperations>::getKey(class Dummy *) const;
-// public: unsigned long hkCachedHashMap<struct hkStringMapOperations>::getValue(class Dummy *) const;
-// public: void hkCachedHashMap<struct hkStringMapOperations>::setValue(class Dummy *, unsigned long);
-// public: class Dummy * hkCachedHashMap<struct hkStringMapOperations>::getNext(class Dummy *) const;
-// public: class hkBool hkCachedHashMap<struct hkStringMapOperations>::isValid(class Dummy *) const;
-// public: void hkCachedHashMap<struct hkStringMapOperations>::insert(unsigned long, unsigned long);
-// public: int hkStringMapOperations::equal(unsigned long, unsigned long) const;
-// public: unsigned long hkStringMapOperations::hash(unsigned long) const;
-// public: class Dummy * hkCachedHashMap<struct hkStringMapOperations>::findKey(unsigned long) const;
-// public: unsigned long hkCachedHashMap<struct hkStringMapOperations>::getOrInsert(unsigned long, unsigned long);
-// public: unsigned long hkCachedHashMap<struct hkStringMapOperations>::getWithDefault(unsigned long, unsigned long) const;
-// public: enum hkResult hkCachedHashMap<struct hkStringMapOperations>::get(unsigned long, unsigned long *) const;
-// public: enum hkResult hkCachedHashMap<struct hkStringMapOperations>::remove(unsigned long);
-// public: void hkCachedHashMap<struct hkStringMapOperations>::remove(class Dummy *);
-// public: class hkBool hkCachedHashMap<struct hkStringMapOperations>::isOk(void) const;
-// public: class hkCachedHashMap<struct hkStringMapOperations> * hkCachedHashMap<struct hkStringMapOperations>::operator=(class hkCachedHashMap<struct hkStringMapOperations> const *);
-// public: void hkCachedHashMap<struct hkStringMapOperations>::clear(void);
-// public: void hkCachedHashMap<struct hkStringMapOperations>::swap(class hkCachedHashMap<struct hkStringMapOperations> &);
-// public: void hkCachedHashMap<struct hkStringMapOperations>::merge(class hkCachedHashMap<struct hkStringMapOperations> const &);
-// public: int hkCachedHashMap<struct hkStringMapOperations>::getCapacity(void) const;
-// protected: void hkCachedHashMap<struct hkStringMapOperations>::resizeTable(int);
-// unsigned long * hkAllocateChunk<unsigned long>(int, int);
-// void hkDeallocateChunk<unsigned long>(unsigned long *, int, int);
+template<typename Operations>
+void hkCachedHashMap<Operations>::setValue(Iterator iterator, hkUlong value)
+{
+    int i = reinterpret_cast<int>(iterator);
+#line 99
+    HK_ASSERT(0x7f305156, i>=0 && i<=m_hashMod);
+    ELEM_VALUE(i) = value;
+}
 
-//public: void hkCachedHashMap<struct hkStringMapOperations>::iShouldNotHaveVtable(void) const
-//{
-//    mangled_ppc("?iShouldNotHaveVtable@?$hkCachedHashMap@UhkStringMapOperations@@@@QBAXXZ");
-//};
+template<typename Operations>
+Dummy * hkCachedHashMap<Operations>::getNext(Iterator iterator) const
+{
+    int i = reinterpret_cast<int>(iterator);
+#line 107
+    HK_ASSERT(0x7f305156, i>=0 && i<=m_hashMod);
+    for (++i; i <= m_hashMod; ++i)
+    {
+        if (ELEM_HASH(i) != HASH_EMPTY)
+            break;
+    }
+    return reinterpret_cast<Iterator>(i);
+}
 
-//public: static void * hkCachedHashMap<struct hkStringMapOperations>::operator new(unsigned int)
-//{
-//    mangled_ppc("??2?$hkCachedHashMap@UhkStringMapOperations@@@@SAPAXI@Z");
-//};
+template<typename Operations>
+hkBool hkCachedHashMap<Operations>::isValid(Iterator iterator) const
+{
+    int i = reinterpret_cast<int>(iterator);
+#line 123
+    HK_ASSERT(0x7f305156, i>=0 && i<=m_hashMod+1);
+    return i <= m_hashMod;
+}
 
-//public: static void hkCachedHashMap<struct hkStringMapOperations>::operator delete(void *)
-//{
-//    mangled_ppc("??3?$hkCachedHashMap@UhkStringMapOperations@@@@SAXPAX@Z");
-//};
+template<typename Operations>
+void hkCachedHashMap<Operations>::insert(hkUlong key, hkUlong value)
+{
+    hkUlong hash = m_operations.hash(key);
+#line 131
+    HK_ASSERT(0x3665dd06, hash != HASH_EMPTY);
+    if (m_numElems + m_numElems > m_hashMod)
+        resizeTable(m_hashMod + m_hashMod + 2);
+    int i = hash & m_hashMod;
+    for (;;)
+    {
+        if (ELEM_HASH(i) == HASH_EMPTY)
+        {
+            ++m_numElems;
+            break;
+        }
+        else if (ELEM_HASH(i) != hash || !m_operations.equal(key, ELEM_KEY(i)))
+        {
+            i = (i + 1) & m_hashMod;
+        }
+        else
+        {
+            break;
+        }
+    }
+    ELEM_HASH(i) = hash;
+    ELEM_KEY(i) = key;
+    ELEM_VALUE(i) = value;
+}
 
-//public: static void * hkCachedHashMap<struct hkStringMapOperations>::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2?$hkCachedHashMap@UhkStringMapOperations@@@@SAPAXIPAX@Z");
-//};
+int hkStringMapOperations::equal(hkUlong a, hkUlong b) const
+{
+    return hkString::strCmp(reinterpret_cast<char const *>(a), reinterpret_cast<char const *>(b)) == 0;
+}
 
-//public: static void * hkCachedHashMap<struct hkStringMapOperations>::operator new[](unsigned int, void *)
-//{
-//    mangled_ppc("??_U?$hkCachedHashMap@UhkStringMapOperations@@@@SAPAXIPAX@Z");
-//};
+hkUlong hkStringMapOperations::hash(hkUlong key) const
+{
+    char const * s = reinterpret_cast<char const *>(key);
+    hkUlong hash = 0;
+    for (int i = 0; s[i]; ++i)
+        hash = hash * 31 + s[i];
+    return hash & 0x7fffffff;
+}
 
-//public: static void hkCachedHashMap<struct hkStringMapOperations>::operator delete(void *, void *)
-//{
-//    mangled_ppc("??3?$hkCachedHashMap@UhkStringMapOperations@@@@SAXPAX0@Z");
-//};
+template<typename Operations>
+Dummy * hkCachedHashMap<Operations>::findKey(hkUlong key) const
+{
+    hkUlong hash = m_operations.hash(key);
+    for (int i = hash & m_hashMod; ELEM_HASH(i) != HASH_EMPTY; i = (i + 1) & m_hashMod)
+    {
+        if (ELEM_HASH(i) == hash && m_operations.equal(key, ELEM_KEY(i)))
+            return reinterpret_cast<Iterator>(i);
+    }
+    return reinterpret_cast<Iterator>(m_hashMod + 1);
+}
 
-//public: static void hkCachedHashMap<struct hkStringMapOperations>::operator delete[](void *, void *)
-//{
-//    mangled_ppc("??_V?$hkCachedHashMap@UhkStringMapOperations@@@@SAXPAX0@Z");
-//};
+template<typename Operations>
+hkUlong hkCachedHashMap<Operations>::getOrInsert(hkUlong key, hkUlong fallback)
+{
+    Iterator it = findKey(key);
+    if (isValid(it))
+        return getValue(it);
+    insert(key, fallback);
+    return fallback;
+}
 
-//public: class hkBool hkCachedHashMap<struct hkStringMapOperations>::hasKey(unsigned long) const
-//{
-//    mangled_ppc("?hasKey@?$hkCachedHashMap@UhkStringMapOperations@@@@QBA?AVhkBool@@K@Z");
-//};
+template<typename Operations>
+hkUlong hkCachedHashMap<Operations>::getWithDefault(hkUlong key, hkUlong fallback) const
+{
+    hkUlong value = fallback;
+    get(key, &value);
+    return value;
+}
 
-//public: hkCachedHashMap<struct hkStringMapOperations>::hkCachedHashMap<struct hkStringMapOperations>(struct hkStringMapOperations)
-//{
-//    mangled_ppc("??0?$hkCachedHashMap@UhkStringMapOperations@@@@QAA@UhkStringMapOperations@@@Z");
-//};
+template<typename Operations>
+hkResult hkCachedHashMap<Operations>::get(hkUlong key, hkUlong * value) const
+{
+    Iterator it = findKey(key);
+    if (isValid(it))
+    {
+        *value = getValue(it);
+        return HK_SUCCESS;
+    }
+    return HK_FAILURE;
+}
 
-//public: hkCachedHashMap<struct hkStringMapOperations>::~hkCachedHashMap<struct hkStringMapOperations>(void)
-//{
-//    mangled_ppc("??1?$hkCachedHashMap@UhkStringMapOperations@@@@QAA@XZ");
-//};
+template<typename Operations>
+hkResult hkCachedHashMap<Operations>::remove(hkUlong key)
+{
+    Iterator it = findKey(key);
+    if (isValid(it))
+    {
+        remove(it);
+        return HK_SUCCESS;
+    }
+    return HK_FAILURE;
+}
 
-//public: class Dummy * hkCachedHashMap<struct hkStringMapOperations>::getIterator(void) const
-//{
-//    mangled_ppc("?getIterator@?$hkCachedHashMap@UhkStringMapOperations@@@@QBAPAVDummy@@XZ");
-//};
+template<typename Operations>
+void hkCachedHashMap<Operations>::remove(Iterator iterator)
+{
+    hkUlong i = reinterpret_cast<hkUlong>(iterator);
+    --m_numElems;
+    ELEM_HASH(i) = HASH_EMPTY;
+    hkUlong lo = (i + m_hashMod) & m_hashMod;
+    while (ELEM_HASH(lo) != HASH_EMPTY)
+        lo = (lo + m_hashMod) & m_hashMod;
+    lo = (lo + 1) & m_hashMod;
 
-//public: unsigned long hkCachedHashMap<struct hkStringMapOperations>::getKey(class Dummy *) const
-//{
-//    mangled_ppc("?getKey@?$hkCachedHashMap@UhkStringMapOperations@@@@QBAKPAVDummy@@@Z");
-//};
+    hkUlong empty = i;
+    for (i = (i + 1) & m_hashMod; ELEM_HASH(i) != HASH_EMPTY; i = (i + 1) & m_hashMod)
+    {
+        hkUlong hash = ELEM_HASH(i) & m_hashMod;
+        if (i >= lo && hash > empty)
+            continue;
+        else if (i < empty && (hash > empty || hash <= i))
+            continue;
+        else if (hash > empty && hash < lo)
+            continue;
+#line 264
+        HK_ASSERT(0x3278358f, i != empty);
+        HK_ASSERT(0x7e3aeff8, i != lo);
+        ELEM_HASH(empty) = ELEM_HASH(i);
+        ELEM_KEY(empty) = ELEM_KEY(i);
+        ELEM_VALUE(empty) = ELEM_VALUE(i);
+        ELEM_HASH(i) = HASH_EMPTY;
+        empty = i;
+    }
+}
 
-//public: unsigned long hkCachedHashMap<struct hkStringMapOperations>::getValue(class Dummy *) const
-//{
-//    mangled_ppc("?getValue@?$hkCachedHashMap@UhkStringMapOperations@@@@QBAKPAVDummy@@@Z");
-//};
+template<typename Operations>
+hkBool hkCachedHashMap<Operations>::isOk() const
+{
+    int count = 0;
+    int i;
+    for (i = 0; i <= m_hashMod; ++i)
+        count += ELEM_HASH(i) != HASH_EMPTY;
+#line 323
+    HK_ASSERT(0x11c13481, count == m_numElems);
+    for (i = 0; i <= m_hashMod; ++i)
+    {
+        if (ELEM_HASH(i) != HASH_EMPTY)
+        {
+            hkUlong hash = ELEM_HASH(i);
+            hkUlong key = ELEM_KEY(i);
+            int j = hash & m_hashMod;
+            while (ELEM_HASH(j) != hash || !m_operations.equal(key, ELEM_KEY(j)))
+            {
+                j = (j + 1) & m_hashMod;
+#line 336
+                HK_ASSERT(0x5ec0df1b, ELEM_HASH(j) != HASH_EMPTY);
+            }
+        }
+    }
+    return true;
+}
 
-//public: void hkCachedHashMap<struct hkStringMapOperations>::setValue(class Dummy *, unsigned long)
-//{
-//    mangled_ppc("?setValue@?$hkCachedHashMap@UhkStringMapOperations@@@@QAAXPAVDummy@@K@Z");
-//};
+template<typename Operations>
+hkCachedHashMap<Operations> * hkCachedHashMap<Operations>::operator=(hkCachedHashMap const * other)
+{
+    hkDeallocateChunk(m_elem, 3 * (m_hashMod + 1), HK_MEMORY_CLASS_MAP);
+    m_hashMod = other->m_hashMod;
+    m_numElems = other->m_numElems;
+    m_elem = hkAllocateChunk<hkUlong>(3 * (m_hashMod + 1), HK_MEMORY_CLASS_MAP);
+    hkString::memCpy(m_elem, other->m_elem, 3 * (m_hashMod + 1));
+#line 61
+    HK_ASSERT(0x74305156, this->isOk());
+    return this;
+}
 
-//public: class Dummy * hkCachedHashMap<struct hkStringMapOperations>::getNext(class Dummy *) const
-//{
-//    mangled_ppc("?getNext@?$hkCachedHashMap@UhkStringMapOperations@@@@QBAPAVDummy@@PAV2@@Z");
-//};
+template<typename Operations>
+void hkCachedHashMap<Operations>::clear()
+{
+    for (int i = 0; i < m_hashMod + 1; ++i)
+        ELEM_HASH(i) = HASH_EMPTY;
+    m_numElems = 0;
+}
 
-//public: class hkBool hkCachedHashMap<struct hkStringMapOperations>::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkCachedHashMap@UhkStringMapOperations@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
+template<typename Operations>
+void hkCachedHashMap<Operations>::swap(hkCachedHashMap & other)
+{
+    hkUlong * elem = m_elem;
+    int count = m_numElems;
+    int mask = m_hashMod;
+    m_elem = other.m_elem;
+    m_numElems = other.m_numElems;
+    m_hashMod = other.m_hashMod;
+    other.m_elem = elem;
+    other.m_numElems = count;
+    other.m_hashMod = mask;
+}
 
-//public: void hkCachedHashMap<struct hkStringMapOperations>::insert(unsigned long, unsigned long)
-//{
-//    mangled_ppc("?insert@?$hkCachedHashMap@UhkStringMapOperations@@@@QAAXKK@Z");
-//};
+template<typename Operations>
+void hkCachedHashMap<Operations>::merge(hkCachedHashMap const & other)
+{
+    int hashMod = other.m_hashMod;
+    for (int i = 0; i <= hashMod; ++i)
+    {
+        if (other.m_elem[i] != HASH_EMPTY)
+        {
+            hkUlong srcKey = other.m_elem[i + hashMod + 1];
+            hkUlong v = other.m_elem[i + hashMod + hashMod + 2];
+            insert(srcKey, v);
+        }
+    }
+}
 
-//public: int hkStringMapOperations::equal(unsigned long, unsigned long) const
-//{
-//    mangled_ppc("?equal@hkStringMapOperations@@QBAHKK@Z");
-//};
+template<typename Operations>
+int hkCachedHashMap<Operations>::getCapacity() const
+{
+    return m_hashMod + 1;
+}
 
-//public: unsigned long hkStringMapOperations::hash(unsigned long) const
-//{
-//    mangled_ppc("?hash@hkStringMapOperations@@QBAKK@Z");
-//};
+template<typename Operations>
+void hkCachedHashMap<Operations>::resizeTable(int newcap)
+{
+#line 292
+    HK_ASSERT2(0x1fdccddd, m_numElems < newcap, "table size is not big enough");
+    HK_ASSERT2(0x18d91741, HK_NEXT_MULTIPLE_OF(2, newcap) == newcap, "table size should be a power of 2");
 
-//public: class Dummy * hkCachedHashMap<struct hkStringMapOperations>::findKey(unsigned long) const
-//{
-//    mangled_ppc("?findKey@?$hkCachedHashMap@UhkStringMapOperations@@@@QBAPAVDummy@@K@Z");
-//};
+    int oldcap = m_hashMod + 1;
+    hkUlong * oldElem = m_elem;
+    m_elem = hkAllocateChunk<hkUlong>(3 * newcap, HK_MEMORY_CLASS_MAP);
+    hkString::memSet(m_elem, 255, newcap * sizeof(hkUlong));
+    m_numElems = 0;
+    m_hashMod = newcap - 1;
+    for (int i = 0; i < oldcap; ++i)
+    {
+        if (oldElem[i] != HASH_EMPTY)
+            insert(oldElem[i + oldcap], oldElem[i + oldcap + oldcap]);
+    }
+    hkDeallocateChunk(oldElem, 3 * oldcap, HK_MEMORY_CLASS_MAP);
+}
 
-//public: unsigned long hkCachedHashMap<struct hkStringMapOperations>::getOrInsert(unsigned long, unsigned long)
-//{
-//    mangled_ppc("?getOrInsert@?$hkCachedHashMap@UhkStringMapOperations@@@@QAAKKK@Z");
-//};
+template<typename Operations>
+int hkCachedHashMap<Operations>::getSize() const
+{
+    return m_numElems;
+}
 
-//public: unsigned long hkCachedHashMap<struct hkStringMapOperations>::getWithDefault(unsigned long, unsigned long) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkCachedHashMap@UhkStringMapOperations@@@@QBAKKK@Z");
-//};
-
-//public: enum hkResult hkCachedHashMap<struct hkStringMapOperations>::get(unsigned long, unsigned long *) const
-//{
-//    mangled_ppc("?get@?$hkCachedHashMap@UhkStringMapOperations@@@@QBA?AW4hkResult@@KPAK@Z");
-//};
-
-//public: enum hkResult hkCachedHashMap<struct hkStringMapOperations>::remove(unsigned long)
-//{
-//    mangled_ppc("?remove@?$hkCachedHashMap@UhkStringMapOperations@@@@QAA?AW4hkResult@@K@Z");
-//};
-
-//public: void hkCachedHashMap<struct hkStringMapOperations>::remove(class Dummy *)
-//{
-//    mangled_ppc("?remove@?$hkCachedHashMap@UhkStringMapOperations@@@@QAAXPAVDummy@@@Z");
-//};
-
-//public: class hkBool hkCachedHashMap<struct hkStringMapOperations>::isOk(void) const
-//{
-//    mangled_ppc("?isOk@?$hkCachedHashMap@UhkStringMapOperations@@@@QBA?AVhkBool@@XZ");
-//};
-
-//public: class hkCachedHashMap<struct hkStringMapOperations> * hkCachedHashMap<struct hkStringMapOperations>::operator=(class hkCachedHashMap<struct hkStringMapOperations> const *)
-//{
-//    mangled_ppc("??4?$hkCachedHashMap@UhkStringMapOperations@@@@QAAPAV0@PBV0@@Z");
-//};
-
-//public: void hkCachedHashMap<struct hkStringMapOperations>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkCachedHashMap@UhkStringMapOperations@@@@QAAXXZ");
-//};
-
-//public: void hkCachedHashMap<struct hkStringMapOperations>::swap(class hkCachedHashMap<struct hkStringMapOperations> &)
-//{
-//    mangled_ppc("?swap@?$hkCachedHashMap@UhkStringMapOperations@@@@QAAXAAV1@@Z");
-//};
-
-//public: void hkCachedHashMap<struct hkStringMapOperations>::merge(class hkCachedHashMap<struct hkStringMapOperations> const &)
-//{
-//    mangled_ppc("?merge@?$hkCachedHashMap@UhkStringMapOperations@@@@QAAXABV1@@Z");
-//};
-
-//public: int hkCachedHashMap<struct hkStringMapOperations>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkCachedHashMap@UhkStringMapOperations@@@@QBAHXZ");
-//};
-
-//protected: void hkCachedHashMap<struct hkStringMapOperations>::resizeTable(int)
-//{
-//    mangled_ppc("?resizeTable@?$hkCachedHashMap@UhkStringMapOperations@@@@IAAXH@Z");
-//};
-
-//unsigned long * hkAllocateChunk<unsigned long>(int, int)
-//{
-//    mangled_ppc("??$hkAllocateChunk@K@@YAPAKHH@Z");
-//};
-
-//void hkDeallocateChunk<unsigned long>(unsigned long *, int, int)
-//{
-//    mangled_ppc("??$hkDeallocateChunk@K@@YAXPAKHH@Z");
-//};
-
+template class hkCachedHashMap<hkStringMapOperations>;

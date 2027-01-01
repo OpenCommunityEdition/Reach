@@ -1,0 +1,51 @@
+{
+  "cluster": "hkpHingeLimitsDrawer",
+  "description": "havok/hkputilities/hkpHingeLimitsDrawer.cpp (5 functions, 1180 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpHingeLimitsDrawer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpHingeLimitsData.h",
+    "src/havok/hkputilities/hkpConstraintDrawer.h",
+    "src/havok/hkputilities/hkpHingeLimitsDrawer.h",
+    "src/havok/hkputilities/hkpPrimitiveDrawer.h",
+    "src/havok/hkvisualize/hkDisplaySemiCircle.h"
+  ],
+  "functions": [
+    {
+      "name": "?drawConstraint@hkpHingeLimitsDrawer@@QAAXPAVhkpConstraintInstance@@PAVhkDebugDisplayHandler@@HH@Z",
+      "symbol": "?drawConstraint@hkpHingeLimitsDrawer@@QAAXPAVhkpConstraintInstance@@PAVhkDebugDisplayHandler@@HH@Z",
+      "rva": "0x83f63390",
+      "size_bytes": 1092,
+      "tu_file": "src/havok/hkputilities/hkpHingeLimitsDrawer.cpp"
+    },
+    {
+      "name": "?getLineLengthForDraw@hkpConstraintDrawer@@IAAMXZ",
+      "symbol": "?getLineLengthForDraw@hkpConstraintDrawer@@IAAMXZ",
+      "rva": "0x83f637d8",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpHingeLimitsDrawer.cpp"
+    },
+    {
+      "name": "?getArcRadiusForDraw@hkpConstraintDrawer@@IAAMXZ",
+      "symbol": "?getArcRadiusForDraw@hkpConstraintDrawer@@IAAMXZ",
+      "rva": "0x83f637f8",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpHingeLimitsDrawer.cpp"
+    },
+    {
+      "name": "?getMaxAngularLimit@hkpHingeLimitsData@@QBAMXZ",
+      "symbol": "?getMaxAngularLimit@hkpHingeLimitsData@@QBAMXZ",
+      "rva": "0x83f63818",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpHingeLimitsDrawer.cpp"
+    },
+    {
+      "name": "?getMinAngularLimit@hkpHingeLimitsData@@QBAMXZ",
+      "symbol": "?getMinAngularLimit@hkpHingeLimitsData@@QBAMXZ",
+      "rva": "0x83f63828",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpHingeLimitsDrawer.cpp"
+    }
+  ]
+}

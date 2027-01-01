@@ -1,8 +1,19 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkbase/hkArrayInline.h"
+#undef HK_SOURCE_ROOT
+#include "havok/hkbase/hkMemoryRouter.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+
 #include "havok\hkbase\hkString.h"
 
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Container\\String\\hkString.cpp"
 
 /* ---------- definitions */
 
@@ -11,6 +22,603 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+char hkString::toUpper(char c)
+{
+    return c >= 'a' && c <= 'z' ? static_cast<char>(c - 32) : c;
+}
+
+char hkString::toLower(char c)
+{
+    return c >= 'A' && c <= 'Z' ? static_cast<char>(c + 32) : c;
+}
+
+int hkString::vsnprintf(char * buffer, int capacity, char const * format, void * args)
+{
+    va_list list = static_cast<va_list>(args);
+    int result = _vsnprintf(buffer, capacity, format, list);
+    return result;
+}
+
+int hkString::snprintf(char * buffer, int capacity, char const * format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    int result = _vsnprintf(buffer, capacity, format, args);
+    va_end(args);
+    return result;
+}
+
+int hkString::sprintf(char * buffer, char const * format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    int result = ::vsprintf(buffer, format, args);
+    va_end(args);
+    return result;
+}
+
+int hkString::strCmp(char const * a, char const * b)
+{
+#line 93
+    HK_ASSERT(0x2540a587, a != HK_NULL);
+    HK_ASSERT(0x571b5b6a, b != HK_NULL);
+    return strcmp(a, b);
+}
+
+int hkString::strNcmp(char const * a, char const * b, int n)
+{
+#line 100
+    HK_ASSERT(0x37ef1ca6, a != HK_NULL);
+    HK_ASSERT(0x68ef40e3, b != HK_NULL);
+    return strncmp(a, b, n);
+}
+
+int hkString::strCasecmp(char const * a, char const * b)
+{
+#line 107
+    HK_ASSERT(0x5cf1cfe9, a != HK_NULL);
+    HK_ASSERT(0x49243d55, b != HK_NULL);
+    int i = 0;
+    while (a[i] || b[i])
+    {
+        if (toLower(a[i]) < toLower(b[i]))
+        {
+            return -1;
+        }
+        else if (toLower(a[i]) > toLower(b[i]))
+        {
+            return 1;
+        }
+        ++i;
+    }
+    return 0;
+}
+
+int hkString::strNcasecmp(char const * a, char const * b, int n)
+{
+#line 128
+    HK_ASSERT(0x7a31572d, a != HK_NULL);
+    HK_ASSERT(0x54725cb9, b != HK_NULL);
+    HK_ASSERT(0x7403b0c0, n >= 0);
+    int i = 0;
+    while ((a[i] || b[i]) && i < n)
+    {
+        if (toLower(a[i]) < toLower(b[i]))
+        {
+            return -1;
+        }
+        else if (toLower(a[i]) > toLower(b[i]))
+        {
+            return 1;
+        }
+        ++i;
+    }
+    return 0;
+}
+
+void hkString::strCpy(char * dst, char const * src)
+{
+#line 151
+    HK_ASSERT(0x49fa77f1, src != HK_NULL);
+    HK_ASSERT(0x7d3f002c, dst != HK_NULL);
+    strcpy(dst, src);
+}
+
+void hkString::strNcpy(char * dst, char const * src, int n)
+{
+#line 158
+    HK_ASSERT(0x6e527462, src != HK_NULL || n == 0);
+    HK_ASSERT(0x67d37b1f, dst != HK_NULL || n == 0);
+    if (n)
+    {
+        strncpy(dst, src, n);
+    }
+}
+
+int hkString::strLen(char const * src)
+{
+#line 168
+    HK_ASSERT(0x18be8938, src != HK_NULL);
+    return strlen(src);
+}
+
+int hkString::atoi(char const * s, int base)
+{
+    return strtoul(s, HK_NULL, base);
+}
+
+float hkString::atof(char const * s)
+{
+    return static_cast<float>(strtod(s, HK_NULL));
+}
+
+char const * hkString::strStr(char const * s, char const * needle)
+{
+    return strstr(s, needle);
+}
+
+char const * hkString::strChr(char const * s, int c)
+{
+    return strchr(s, c);
+}
+
+char const * hkString::strRchr(char const * s, int c)
+{
+    return strrchr(s, c);
+}
+
+char * hkString::strDup(char const * src, hkMemoryAllocator & allocator)
+{
+#line 200
+    HK_ASSERT(0x13e1d159, src != HK_NULL);
+    char * dst = static_cast<char *>(hkMemoryRouter::easyAlloc(allocator, strLen(src) + 1));
+    strCpy(dst, src);
+    return dst;
+}
+
+void hkString::strFree(char * str, hkMemoryAllocator & allocator)
+{
+    hkMemoryRouter::easyFree(allocator, str);
+}
+
+void hkString::strFree(char * str)
+{
+    strFree(str, hkMemoryRouter::getInstance().heap());
+}
+
+char * hkString::strNdup(char const * src, int maxLength, hkMemoryAllocator & allocator)
+{
+#line 217
+    HK_ASSERT(0x2e27506f, src != HK_NULL);
+    int length = strLen(src);
+    if (length > maxLength)
+    {
+        length = maxLength;
+    }
+    char * dest = static_cast<char *>(hkMemoryRouter::easyAlloc(allocator, length + 1));
+    strNcpy(dest, src, length);
+    dest[length] = 0;
+    return dest;
+}
+
+char * hkString::strDup(char const * src)
+{
+    return strDup(src, hkMemoryRouter().getInstance().heap());
+}
+
+char * hkString::strNdup(char const * src, int maxLength)
+{
+    return strNdup(src, maxLength, hkMemoryRouter().getInstance().heap());
+}
+
+char * hkString::strLwr(char * s)
+{
+#line 243
+    HK_ASSERT(0x3779fe34, s != HK_NULL);
+    int i = 0;
+    while (s[i])
+    {
+        s[i] = toLower(s[i]);
+        ++i;
+    }
+    return s;
+}
+
+char * hkString::strUpr(char * s)
+{
+#line 255
+    HK_ASSERT(0x128f807f, s != HK_NULL);
+    int i = 0;
+    while (s[i])
+    {
+        s[i] = toUpper(s[i]);
+        ++i;
+    }
+    return s;
+}
+
+void hkString::memCpy(void * dst, void const * src, int size)
+{
+    memcpy(dst, src, size);
+}
+
+void hkString::memMove(void * dst, void const * src, int size)
+{
+    memmove(dst, src, size);
+}
+
+void hkString::memSet(void * dst, int c, int size)
+{
+    memset(dst, c, size);
+}
+
+int hkString::memCmp(void const * a, void const * b, int size)
+{
+    return memcmp(a, b, size);
+}
+
+void hkString::printf(char const * format, ...)
+{
+    if (getCapacity() < 63)
+    {
+        setCapacity(255);
+    }
+    va_list args;
+    va_start(args, format);
+    for (;;)
+    {
+        int capacity = m_string.getCapacity();
+        int result = vsnprintf(m_string.begin(), capacity, format, args);
+        if (result >= 0 && result < capacity)
+        {
+            m_string.setSizeUnchecked(result + 1);
+            break;
+        }
+        else if (result < 0)
+        {
+            setLength(capacity * 2 > 255 ? capacity * 2 : 255);
+        }
+        else
+        {
+            setLength(result);
+        }
+    }
+    va_end(args);
+    m_string.optimizeCapacity(0, 1);
+}
+
+int hkString::indexOf(char c, int start, int end) const
+{
+    for (int i = start; i < getLength() && i < end; ++i)
+    {
+        if (m_string[i] == c)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int hkString::lastIndexOf(char c, int start, int end) const
+{
+    if (end > getLength())
+    {
+        end = getLength();
+    }
+    for (int i = end - 1; i >= start; --i)
+    {
+        if (m_string[i] == c)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+hkString hkString::operator+(hkString const & other) const
+{
+    int length = getLength();
+    int otherLength = other.getLength();
+    int len = length + otherLength;
+    char * dst = hkAllocateChunk<char>(len + 1, 23);
+    memCpy(dst, m_string.begin(), length);
+    memCpy(dst + length, other.m_string.begin(), otherLength + 1);
+    return hkString(dst, len + 1, len + 1);
+}
+
+hkString hkString::operator+(char const * other) const
+{
+    int length = getLength();
+    int otherLength = strLen(other);
+    int len = length + otherLength;
+    char * dst = hkAllocateChunk<char>(len + 1, 23);
+    memCpy(dst, m_string.begin(), length);
+    memCpy(dst + length, other, otherLength + 1);
+    return hkString(dst, len + 1, len + 1);
+}
+
+hkString & hkString::operator+=(hkString const & other)
+{
+    int lenA = getLength();
+    int lenB = other.getLength();
+    setLength(lenA + lenB);
+    memCpy(m_string.begin() + lenA, other.cString(), lenB + 1);
+    return *this;
+}
+
+hkString & hkString::operator+=(char const * other)
+{
+    int lenA = getLength();
+    int lenB = strLen(other);
+    setLength(lenA + lenB);
+    memCpy(m_string.begin() + lenA, other, lenB + 1);
+    return *this;
+}
+
+hkString hkString::asUpperCase() const
+{
+    char * dst = hkAllocateChunk<char>(m_string.getSize(), 23);
+    for (int i = 0; i < getLength(); ++i)
+    {
+        dst[i] = toUpper(m_string[i]);
+    }
+    dst[getLength()] = 0;
+    return hkString(dst, m_string.getSize(), m_string.getSize());
+}
+
+void hkString::makeUpperCase()
+{
+    for (int i = 0; i < getLength(); ++i)
+    {
+        m_string[i] = toUpper(m_string[i]);
+    }
+}
+
+hkString hkString::asLowerCase() const
+{
+    char * dst = hkAllocateChunk<char>(m_string.getSize(), 23);
+    for (int i = 0; i < getLength(); ++i)
+    {
+        dst[i] = toLower(m_string[i]);
+    }
+    dst[getLength()] = 0;
+    return hkString(dst, m_string.getSize(), m_string.getSize());
+}
+
+void hkString::makeLowerCase()
+{
+    for (int i = 0; i < getLength(); ++i)
+    {
+        m_string[i] = toLower(m_string[i]);
+    }
+}
+
+hkBool hkString::beginsWith(char const * prefix) const
+{
+    for (int i = 0; prefix[i]; ++i)
+    {
+        if (i >= getLength() || m_string[i] != prefix[i])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+hkBool hkString::endsWith(hkString const & suffix) const
+{
+    if (getLength() < suffix.getLength())
+    {
+        return false;
+    }
+    int start = getLength() - suffix.getLength();
+    for (int i = 0; i < suffix.getLength(); ++i)
+    {
+        if (m_string[i + start] != suffix[i])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+hkBool hkString::endsWith(char const * suffix) const
+{
+    int start = getLength() - strLen(suffix);
+    if (start < 0)
+    {
+        return false;
+    }
+    for (int i = 0; suffix[i]; ++i)
+    {
+        if (m_string[i + start] != suffix[i])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+hkString hkString::replace(char from, char to, ReplaceType type) const
+{
+    char * dst = hkAllocateChunk<char>(m_string.getSize(), 23);
+    memCpy(dst, m_string.begin(), m_string.getSize());
+    for (int i = 0; i < getLength(); ++i)
+    {
+        if (dst[i] == from)
+        {
+            dst[i] = to;
+            if (type == REPLACE_FIRST)
+            {
+                break;
+            }
+        }
+    }
+    dst[getLength()] = 0;
+    return hkString(dst, m_string.getSize(), m_string.getSize());
+}
+
+hkBool hkString::replaceInplace(char from, char to, ReplaceType type)
+{
+    hkBool replaced = false;
+    for (int i = 0; i < getLength(); ++i)
+    {
+        if (m_string[i] == from)
+        {
+            m_string[i] = to;
+            replaced = true;
+            if (type == REPLACE_FIRST)
+            {
+                break;
+            }
+        }
+    }
+    return replaced;
+}
+
+void hkString::copyAndReplace(char * destination, char const * src, int length, hkString const & from, hkString const & to, hkArray<int> const & indices)
+{
+    int readIndex = 0;
+    int dst = 0;
+    int fromLen = from.getLength();
+    int toLen = to.getLength();
+    for (int i = 0; i < indices.getSize(); ++i)
+    {
+        int count = i == 0 ? indices[i] : indices[i] - indices[i - 1] - fromLen;
+        memCpy(destination + dst, src + readIndex, count);
+        dst += count;
+        readIndex += count + fromLen;
+        memCpy(destination + dst, to.cString(), toLen);
+        dst += toLen;
+    }
+    memCpy(destination + dst, src + readIndex, length - indices[indices.getSize() - 1] - fromLen);
+}
+
+hkBool hkString::findAllOccurrences(char const * s, char const * from, hkArray<int> & indices, ReplaceType type)
+{
+    int fromLen = strlen(from);
+    char const * match = strStr(s, from);
+    hkBool found = false;
+    while (match)
+    {
+        found = true;
+        indices.pushBack(match - s);
+        match = type == REPLACE_FIRST ? HK_NULL : strStr(match + fromLen, from);
+    }
+    return found;
+}
+
+hkString hkString::replace(hkString const & from, hkString const & to, ReplaceType type) const
+{
+    hkArray<int> offsets;
+    findAllOccurrences(cString(), from.cString(), offsets, type);
+    int length = m_string.getSize() + (to.getLength() - from.getLength()) * offsets.getSize();
+    char * s = hkAllocateChunk<char>(length, 23);
+    if (!offsets.isEmpty())
+    {
+        copyAndReplace(s, cString(), getLength(), from, to, offsets);
+    }
+    else
+    {
+        memCpy(s, cString(), getLength());
+    }
+    s[length - 1] = 0;
+    return hkString(s, length, length);
+}
+
+hkBool hkString::replaceInplace(hkString const & from, hkString const & to, ReplaceType type)
+{
+    hkInplaceArray<int, 12> indices;
+    if (findAllOccurrences(cString(), from.cString(), indices, type))
+    {
+        int size = m_string.getSize() + (to.getLength() - from.getLength()) * indices.getSize();
+        char * data;
+        if (size > m_string.getSize())
+        {
+            data = hkAllocateChunk<char>(size, 23);
+        }
+        else
+        {
+            data = m_string.begin();
+        }
+        copyAndReplace(data, m_string.begin(), getLength(), from, to, indices);
+        data[size - 1] = 0;
+        if (data != m_string.begin())
+        {
+            m_string.clearAndDeallocate();
+            m_string.setOwnedData(data, size, size);
+        }
+        else
+        {
+            m_string.setSize(size);
+        }
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+
+void hkString::split(int delimiter, hkArray<hkString> & parts) const
+{
+    char c = static_cast<char>(delimiter);
+    int begin = 0;
+    int limit = indexOf(c, begin);
+    while (limit != -1)
+    {
+        parts.expandOne() = substr(begin, limit - begin);
+        begin = limit + 1;
+        limit = indexOf(c, begin);
+    }
+    if (m_string[begin])
+    {
+        parts.expandOne() = substr(begin);
+    }
+}
+
+hkBool hkString::beginsWith(char const * s, char const * prefix)
+{
+    for (int i = 0; prefix[i]; ++i)
+    {
+        if (s[i] != prefix[i])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+hkBool hkString::endsWith(char const * s, char const * suffix)
+{
+    int length = strLen(s);
+    int len = strLen(suffix);
+    if (length < len)
+    {
+        return false;
+    }
+    int startIndex = length - len;
+    for (int i = 0; i < len; ++i)
+    {
+        if (s[i + startIndex] != suffix[i])
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+int hkString::lastIndexOf(char const * s, char c)
+{
+    char const * found = strRchr(s, c);
+    if (found)
+    {
+        return found - s;
+    }
+    return -1;
+}
+
 
 /* ---------- private code */
 

@@ -113,11 +113,20 @@ template<typename Enum, typename Storage>
 class hkFlags
 {
 public:
+    hkFlags(Storage value) : m_storage(value) {}
+
     Storage get(Storage mask) const;
+    bool allAreSet(Storage mask) const;
 
 private:
     Storage m_storage;
 };
+
+template<typename Enum, typename Storage>
+inline Storage hkFlags<Enum, Storage>::get(Storage mask) const
+{
+    return m_storage & mask;
+}
 
 /* ---------- prototypes */
 

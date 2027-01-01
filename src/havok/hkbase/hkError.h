@@ -81,6 +81,7 @@ public:
         MESSAGE_ERROR
     };
 
+    hkError();
     virtual ~hkError();
     virtual int message(Message m, int id, char const * description, char const * file, int line) = 0;
     virtual void setEnabled(int id, hkBool enabled) = 0;

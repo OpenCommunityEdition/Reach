@@ -2,15 +2,432 @@
 
 #include "havok\hkserialize\hkBindingClassNameRegistry.h"
 
+#include "havok/hkserialize/hkStructureLayout.h"
+
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Util\\hkBindingClassNameRegistry.cpp"
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+void computeMemberOffsetsInplace(hkStringMap<hkClass *> const & classes);
+
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkBindingClassNameRegistry::ClassAllocationsTracker::UnresolvedClassPointerTracker::UnresolvedClassPointerTracker()
+{
+}
+
+hkBindingClassNameRegistry::ClassAllocationsTracker::UnresolvedClassPointerTracker::~UnresolvedClassPointerTracker()
+{
+#line 36
+    HK_ASSERT(0x15a09060, m_pointers.getNumKeys() == 0);
+}
+
+void hkBindingClassNameRegistry::ClassAllocationsTracker::UnresolvedClassPointerTracker::classPointedBy(hkClass const * klass, hkClass const ** address)
+{
+    hkClass const * old = *address;
+    if (old)
+    {
+        for (int i = m_pointers.getFirstIndex(const_cast<hkClass *>(old)); i != -1; i = m_pointers.getNextIndex(i))
+        {
+            if (m_pointers.getValue(i) == address)
+            {
+                if (klass == old)
+                {
+                    return;
+                }
+                m_pointers.removeByIndex(const_cast<hkClass *>(old), i);
+                break;
+            }
+        }
+    }
+    if (klass)
+    {
+        m_pointers.insert(const_cast<hkClass *>(klass), address);
+    }
+    *address = klass;
+}
+
+void hkBindingClassNameRegistry::ClassAllocationsTracker::UnresolvedClassPointerTracker::replaceClassAndRemove(hkClass const * oldClass, hkClass const * newClass)
+{
+    int index = m_pointers.getFirstIndex(const_cast<hkClass *>(oldClass));
+    while (index != -1)
+    {
+        hkClass const ** ptrOldClass = m_pointers.getValue(index);
+#line 76
+        HK_ASSERT(0x15a09066, *ptrOldClass == oldClass);
+        *ptrOldClass = newClass;
+        index = m_pointers.getNextIndex(index);
+    }
+    m_pointers.removeKey(const_cast<hkClass *>(oldClass));
+}
+
+void hkBindingClassNameRegistry::ClassAllocationsTracker::UnresolvedClassPointerTracker::resolveClasses(ClassMap & classes)
+{
+    ClassMap::Iterator it = classes.getIterator();
+    while (classes.isValid(it))
+    {
+        replaceClassAndRemove(classes.getKey(it), classes.getValue(it));
+        it = classes.getNext(it);
+    }
+}
+
+int hkBindingClassNameRegistry::ClassAllocationsTracker::UnresolvedClassPointerTracker::getSize() const
+{
+    return m_pointers.getNumKeys();
+}
+
+hkBindingClassNameRegistry::ClassAllocationsTracker::ClassAllocationsTracker()
+{
+}
+
+hkBindingClassNameRegistry::ClassAllocationsTracker::~ClassAllocationsTracker()
+{
+    for (int i = 0; i < m_classes.getSize(); ++i)
+    {
+        deallocateClass(m_classes[i].allocatedClass, m_classes[i].enums);
+    }
+}
+
+hkClass * hkBindingClassNameRegistry::ClassAllocationsTracker::restoreClassHierarchy(hkClass const & klass,
+    hkBindingClassNameRegistry const * registry, hkStringMap<char const *> const & names, hkStringMap<hkClass *> & restored)
+{
+    UnresolvedClassPointerTracker unresolved;
+    hkClass * allocatedClass = allocateClass(klass, names.getWithDefault(klass.getName(), klass.getName()), unresolved);
+    restored.insert(allocatedClass->getName(), allocatedClass);
+    if (unresolved.getSize() > 0)
+    {
+        ClassMap classMap;
+        {
+            Dummy * it = unresolved.m_pointers.m_indexMap.getIterator();
+            while (unresolved.m_pointers.m_indexMap.isValid(it))
+            {
+                hkClass const * unresolvedClass = static_cast<hkClass const *>(unresolved.m_pointers.m_indexMap.getKey(it));
+                char const * className = names.getWithDefault(unresolvedClass->getName(), unresolvedClass->getName());
+                hkClass const * resolvedClass = registry->getClassByNameNoRecurse(className);
+                if (!resolvedClass)
+                {
+                    resolvedClass = restored.getWithDefault(className, HK_NULL);
+                }
+                if (resolvedClass)
+                {
+                    classMap.insert(unresolvedClass, resolvedClass);
+                }
+                it = unresolved.m_pointers.m_indexMap.getNext(it);
+            }
+        }
+        unresolved.resolveClasses(classMap);
+    }
+    if (unresolved.getSize() > 0)
+    {
+        ClassMap classMap;
+        {
+            Dummy * it = unresolved.m_pointers.m_indexMap.getIterator();
+            while (unresolved.m_pointers.m_indexMap.isValid(it))
+            {
+                hkClass const * unresolvedClass = static_cast<hkClass const *>(unresolved.m_pointers.m_indexMap.getKey(it));
+                hkClass * resolvedClass = restoreClassHierarchy(*unresolvedClass, registry, names, restored);
+                classMap.insert(unresolvedClass, resolvedClass);
+                it = unresolved.m_pointers.m_indexMap.getNext(it);
+            }
+        }
+        unresolved.resolveClasses(classMap);
+    }
+    return allocatedClass;
+}
+
+hkInternalClassEnum * hkBindingClassNameRegistry::ClassAllocationsTracker::allocateEnums(hkInternalClassEnum const * enums, int count)
+{
+    if (!enums)
+    {
+        return HK_NULL;
+    }
+    hkInternalClassEnum * result = hkAllocate<hkInternalClassEnum>(count, 6);
+    hkString::memCpy(result, enums, count * sizeof(hkInternalClassEnum));
+    for (int i = 0; i < count; ++i)
+    {
+        result[i].name = hkString::strDup(result[i].name);
+        result[i].attributes = HK_NULL;
+        result[i].items = hkAllocate<hkInternalClassEnumItem>(result[i].numItems, 6);
+        hkString::memCpy(const_cast<hkInternalClassEnumItem *>(result[i].items), enums[i].items, result[i].numItems * sizeof(hkInternalClassEnumItem));
+        for (int j = 0; j < result[i].numItems; ++j)
+        {
+            const_cast<hkInternalClassEnumItem *>(result[i].items)[j].name = hkString::strDup(result[i].items[j].name);
+        }
+    }
+    return result;
+}
+
+hkInternalClassMember * hkBindingClassNameRegistry::ClassAllocationsTracker::allocateMembers(
+    hkInternalClassMember const * members, int count, hkInternalClassEnum const * enums,
+    hkInternalClassEnum const * newEnums, int numEnums, EnumMap & enumMap, UnresolvedClassPointerTracker & unresolved)
+{
+    if (!members)
+    {
+        return HK_NULL;
+    }
+    hkInternalClassMember * result = hkAllocate<hkInternalClassMember>(count, 6);
+    hkString::memCpy(result, members, count * sizeof(hkInternalClassMember));
+    hkPointerMap<hkClassEnum const *, hkInternalClassEnum *> copies;
+    for (int i = 0; i < count; ++i)
+    {
+        result[i].name = hkString::strDup(result[i].name);
+        result[i].attributes = HK_NULL;
+        if (result[i].klass)
+        {
+            if (result[i].klass->getFlags().allAreSet(hkClass::FLAGS_NOT_SERIALIZABLE))
+            {
+                result[i].klass = HK_NULL;
+            }
+            else
+            {
+                unresolved.classPointedBy(result[i].klass, &result[i].klass);
+            }
+        }
+        else if (result[i].enumeration)
+        {
+            for (int j = 0; j < numEnums; ++j)
+            {
+                if (result[i].enumeration == reinterpret_cast<hkClassEnum const *>(enums + j))
+                {
+                    result[i].enumeration = reinterpret_cast<hkClassEnum const *>(newEnums + j);
+                    enumMap.insert(reinterpret_cast<hkInternalClassEnum *>(const_cast<hkClassEnum *>(result[i].enumeration)), 0);
+                    break;
+                }
+            }
+            if (!enumMap.hasKey(reinterpret_cast<hkInternalClassEnum *>(const_cast<hkClassEnum *>(result[i].enumeration))))
+            {
+                hkInternalClassEnum * copy = HK_NULL;
+                if (copies.hasKey(result[i].enumeration))
+                {
+                    copies.get(result[i].enumeration, &copy);
+                }
+                else
+                {
+                    copy = allocateEnums(reinterpret_cast<hkInternalClassEnum const *>(result[i].enumeration), 1);
+                    enumMap.insert(copy, 1);
+                    copies.insert(result[i].enumeration, copy);
+                }
+                result[i].enumeration = reinterpret_cast<hkClassEnum const *>(copy);
+            }
+        }
+    }
+    return result;
+}
+
+
+void * hkBindingClassNameRegistry::ClassAllocationsTracker::allocateDefaults(hkClass const & klass, void * defaults)
+{
+    if (!defaults)
+    {
+        return HK_NULL;
+    }
+    int defaultsSize = 0;
+    int * offsets = static_cast<int *>(defaults);
+    for (int i = klass.getNumDeclaredMembers() - 1; i >= 0; --i)
+    {
+        if (offsets[i] != -1)
+        {
+            hkClassMember const & member = klass.getDeclaredMember(i);
+            defaultsSize = offsets[i] + member.getSizeInBytes();
+            break;
+        }
+    }
+#line 255
+    HK_ASSERT(0x15a09061, defaultsSize > 0);
+    char * newDefaults = hkAllocate<char>(defaultsSize, 6);
+    hkString::memCpy(newDefaults, defaults, defaultsSize);
+    return newDefaults;
+}
+
+hkClass * hkBindingClassNameRegistry::ClassAllocationsTracker::allocateClass(hkClass const & klass, char const * name, UnresolvedClassPointerTracker & unresolved)
+{
+    ClassData * classData = m_classes.expandBy(1);
+    classData->allocatedClass = hkAllocate<hkClass>(1, 6);
+#line 265
+    HK_ASSERT(0x15a09062, classData->allocatedClass);
+    if (klass.getParent())
+    {
+        hkClassAccessor copy(classData->allocatedClass, &hkClassClass);
+        unresolved.classPointedBy(klass.getParent(), static_cast<hkClass const **>(copy.member("parent").getAddress()));
+    }
+
+    hkClassAccessor accessor(const_cast<hkClass *>(&klass), &hkClassClass);
+    char * copiedName = name ? hkString::strDup(name) : hkString::strDup(klass.getName());
+    hkClassMemberAccessor::SimpleArray & declaredEnums = accessor.member("declaredEnums").asSimpleArray();
+    hkInternalClassEnum * newEnums = allocateEnums(static_cast<hkInternalClassEnum const *>(declaredEnums.m_data), declaredEnums.m_size);
+    hkClassMemberAccessor::SimpleArray & memberArray = accessor.member("declaredMembers").asSimpleArray();
+    hkInternalClassMember * classMembers = allocateMembers(static_cast<hkInternalClassMember const *>(memberArray.m_data), memberArray.m_size,
+        static_cast<hkInternalClassEnum const *>(declaredEnums.m_data), newEnums, declaredEnums.m_size, classData->enums, unresolved);
+    void * defaults = allocateDefaults(klass, accessor.member("defaults").asPointer());
+    new (classData->allocatedClass) hkClass(copiedName, klass.getParent(), 0, HK_NULL, accessor.member("numImplementedInterfaces").asInt32(),
+        reinterpret_cast<hkClassEnum const *>(newEnums), declaredEnums.m_size, reinterpret_cast<hkClassMember const *>(classMembers), memberArray.m_size,
+        defaults, HK_NULL, accessor.member("flags").asUint32(), 0);
+    return classData->allocatedClass;
+}
+
+void hkBindingClassNameRegistry::ClassAllocationsTracker::deallocateEnums(hkInternalClassEnum * enums, int count)
+{
+    if (count > 0)
+    {
+#line 298
+        HK_ASSERT(0x15a09063, enums);
+    }
+    for (int i = 0; i < count; ++i)
+    {
+        hkInternalClassEnum & classEnum = enums[i];
+        hkInternalClassEnumItem * classEnumItems = const_cast<hkInternalClassEnumItem *>(classEnum.items);
+#line 306
+        HK_ASSERT(0x15a09064, classEnumItems);
+        for (int j = 0; j < classEnum.numItems; ++j)
+        {
+            hkDeallocate(const_cast<char *>(classEnumItems[j].name));
+        }
+        hkDeallocate(classEnumItems);
+        hkDeallocate(const_cast<char *>(classEnum.name));
+    }
+    hkDeallocate(enums);
+}
+
+void hkBindingClassNameRegistry::ClassAllocationsTracker::deallocateMembers(hkInternalClassMember * members, int count, EnumMap & enumMap)
+{
+    if (count > 0)
+    {
+#line 323
+        HK_ASSERT(0x15a09065, members);
+    }
+    for (int i = 0; i < count; ++i)
+    {
+        hkInternalClassMember & member = members[i];
+        if (member.enumeration)
+        {
+            hkInternalClassEnum * classEnum = reinterpret_cast<hkInternalClassEnum *>(const_cast<hkClassEnum *>(member.enumeration));
+            if (enumMap.hasKey(classEnum) && enumMap.getWithDefault(classEnum, 0))
+            {
+                deallocateEnums(classEnum, 1);
+                enumMap.insert(classEnum, 0);
+            }
+        }
+        hkDeallocate(const_cast<char *>(member.name));
+    }
+    hkDeallocate(members);
+}
+
+void hkBindingClassNameRegistry::ClassAllocationsTracker::deallocateClass(hkClass * klass, EnumMap & enumMap)
+{
+    hkClassAccessor accessor(klass, &hkClassClass);
+    hkClassMemberAccessor::SimpleArray & enums = accessor.member("declaredEnums").asSimpleArray();
+    deallocateEnums(static_cast<hkInternalClassEnum *>(enums.m_data), enums.m_size);
+    hkClassMemberAccessor::SimpleArray & members = accessor.member("declaredMembers").asSimpleArray();
+    deallocateMembers(static_cast<hkInternalClassMember *>(members.m_data), members.m_size, enumMap);
+    hkDeallocate(static_cast<char *>(accessor.member("defaults").asPointer()));
+    hkDeallocate(accessor.member("name").asCstring());
+    hkDeallocate(klass);
+}
+
+hkBindingClassNameRegistry::hkBindingClassNameRegistry(hkVersionRegistry::ClassRename const * renames, hkClassNameRegistry const * nextRegistry)
+    : hkChainedClassNameRegistry(nextRegistry)
+{
+    if (renames)
+    {
+        for (int i = 0; renames[i].oldName; ++i)
+        {
+            m_newNames.insert(renames[i].oldName, renames[i].newName);
+            m_oldNames.insert(renames[i].newName, renames[i].oldName);
+        }
+    }
+}
+
+hkBindingClassNameRegistry::~hkBindingClassNameRegistry()
+{
+}
+
+hkClass const * hkBindingClassNameRegistry::getClassByNameNoRecurse(char const * name) const
+{
+    hkClassNameRegistry const * next = m_nextRegistry;
+    const_cast<hkBindingClassNameRegistry *>(this)->m_nextRegistry = HK_NULL;
+    hkClass const * result = hkChainedClassNameRegistry::getClassByName(name);
+    const_cast<hkBindingClassNameRegistry *>(this)->m_nextRegistry = next;
+    return result;
+}
+
+hkClass const * hkBindingClassNameRegistry::getClassByName(char const * name) const
+{
+    hkClass const * classFound = getClassByNameNoRecurse(name);
+    if (classFound || !m_nextRegistry)
+    {
+        return classFound;
+    }
+    char const * newName = getNewName(name);
+    classFound = hkChainedClassNameRegistry::getClassByName(newName);
+    if (classFound && !classFound->getFlags().allAreSet(hkClass::FLAGS_NOT_SERIALIZABLE))
+    {
+        hkStringMap<hkClass *> restored;
+        m_tracker.restoreClassHierarchy(*classFound, this, m_oldNames, restored);
+        computeMemberOffsetsInplace(restored);
+        const_cast<hkBindingClassNameRegistry *>(this)->merge(reinterpret_cast<hkStringMap<hkClass const *> const &>(restored));
+        return classFound;
+    }
+    return HK_NULL;
+}
+
+void computeMemberOffsetsInplace(hkStringMap<hkClass *> const & classes)
+{
+    hkStructureLayout layout;
+    hkPointerMap<hkClass const *, int> processed;
+    hkStringMap<hkClass *>::Iterator it = classes.getIterator();
+    while (classes.isValid(it))
+    {
+        hkClass * klass = classes.getValue(it);
+        layout.computeMemberOffsetsInplace(*klass, processed, 1);
+        it = classes.getNext(it);
+    }
+}
+
+char const * hkBindingClassNameRegistry::getNewName(char const * name) const
+{
+    return m_newNames.getWithDefault(name, name);
+}
+
+void hkBindingClassNameRegistry::registerRenames(hkVersionRegistry::ClassRename const * renames)
+{
+    if (renames)
+    {
+        for (int i = 0; renames[i].oldName; ++i)
+        {
+            m_newNames.insert(renames[i].oldName, renames[i].newName);
+            m_oldNames.insert(renames[i].newName, renames[i].oldName);
+        }
+    }
+}
+
+void hkBindingClassNameRegistry::registerRenames(hkStringMap<char const *> const & renames)
+{
+    hkStringMap<char const *>::Iterator it = renames.getIterator();
+    // The original map overload never advances the iterator for a nonempty map.
+    while (renames.isValid(it))
+    {
+        char const * oldName = renames.getKey(it);
+        char const * newName = renames.getValue(it);
+        m_newNames.insert(oldName, newName);
+        m_oldNames.insert(newName, oldName);
+    }
+}
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Reflection/hkClass.h"
+
+inline void * hkClass::operator new(unsigned int n, void * storage)
+{
+#line 32
+    HK_ASSERT(0x77bb90a1, n == sizeof(hkClass));
+    return storage;
+}
 
 /* ---------- private code */
 

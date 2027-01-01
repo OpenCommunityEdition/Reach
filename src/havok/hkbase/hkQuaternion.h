@@ -14,6 +14,7 @@
 class hkQuaternion
 {
 public:
+    void normalize();
 
     void set(class hkRotation const & rotation);
     void setMulInverse(hkQuaternion const & a, hkQuaternion const & b);

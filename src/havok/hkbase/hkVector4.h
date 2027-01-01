@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include <vectorintrinsics.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -15,6 +17,12 @@ class hkSimdReal;
 __declspec(align(16)) class hkVector4
 {
 public:
+    int equals3(hkVector4 const & other, float tolerance) const;
+    void _setMul3(class hkMatrix3 const & matrix, hkVector4 const & v);
+    hkSimdReal dot4(hkVector4 const & value) const;
+    hkSimdReal lengthSquared3() const;
+    __vector4 const & getQuad() const;
+    void fastNormalize3();
 
     hkSimdReal getSimdAt(int component) const;
     void setNeg3(hkVector4 const & value);

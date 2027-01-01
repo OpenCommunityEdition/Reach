@@ -1,8 +1,16 @@
 /* ---------- headers */
+#include <xtl.h>
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkStringBuf.h"
+#include "havok/hkbase/hkNativeFileSystem.h"
+
 
 #include "havok\hkbase\hkWin32ListDirectory.h"
 
 /* ---------- constants */
+#define __FILE_HAVOK__ ".\\System\\Io\\Directory\\Win32\\hkWin32ListDirectory.cpp"
+
 
 /* ---------- definitions */
 
@@ -11,6 +19,89 @@
 /* ---------- globals */
 
 /* ---------- public code */
+hkResult hkWin32ListDirectory(char const * directory, hkFileSystem::DirectoryListing & listing)
+{
+    hkStringBuf path;
+    {
+        hkStringBuf tmp(directory);
+#line 25
+        HK_ASSERT(0x425a4621, tmp.getLength());
+        if (tmp.getLength() > 0)
+        {
+            tmp.replace('\\', '/', hkStringBuf::REPLACE_ALL);
+            if (!tmp.endsWith("/"))
+            {
+                tmp += "/";
+            }
+            hkNativeFileSystem::havokToPlatformConvertPath(tmp.cString(), path);
+        }
+    }
+
+    DWORD dwAttrs = GetFileAttributesA(path);
+    if (dwAttrs == static_cast<DWORD>(-1))
+    {
+        return HK_FAILURE;
+    }
+    bool isDirectory = (dwAttrs & FILE_ATTRIBUTE_DIRECTORY) != 0;
+    if (!isDirectory)
+    {
+        return HK_FAILURE;
+    }
+
+    if (path.getLength())
+    {
+        path += "*";
+    }
+    WIN32_FIND_DATAA ffd;
+    HANDLE findHandle = FindFirstFileA(path, &ffd);
+    hkBool search = findHandle != INVALID_HANDLE_VALUE;
+    while (search)
+    {
+        if (hkString::strCmp(ffd.cFileName, ".") && hkString::strCmp(ffd.cFileName, ".."))
+        {
+            bool isDirectory = (ffd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+            if (isDirectory)
+            {
+                listing.addDirectory(ffd.cFileName);
+            }
+            else
+            {
+                __int64 mtime;
+                LARGE_INTEGER epoch = {0};
+                epoch.QuadPart = 116444736000000000LL;
+                mtime = (reinterpret_cast<LARGE_INTEGER &>(ffd.ftLastWriteTime).QuadPart - epoch.QuadPart) / 10000000;
+                listing.addFile(ffd.cFileName, static_cast<unsigned int>(mtime));
+            }
+        }
+        search = FindNextFileA(findHandle, &ffd) != 0;
+    }
+    CloseHandle(findHandle);
+    return HK_SUCCESS;
+}
+
+hkStringBuf::operator char const *() const
+{
+    return m_string.begin();
+}
+
+void hkFileSystem::DirectoryListing::addDirectory(char const * name)
+{
+    addEntry(name, FLAG_DIRECTORY, 0);
+}
+
+void hkFileSystem::DirectoryListing::addEntry(char const * name, Flags flags, unsigned int mtime)
+{
+    Entry & entry = m_entries._expandOne(*m_allocator);
+    entry.m_name = hkString::strDup(name, *m_allocator);
+    entry.m_flags = flags;
+    entry.m_mtime = mtime;
+}
+
+void hkFileSystem::DirectoryListing::addFile(char const * name, unsigned int mtime)
+{
+    addEntry(name, FLAG_FILE, mtime);
+}
+
 
 /* ---------- private code */
 

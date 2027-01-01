@@ -14,6 +14,14 @@
 class hkMatrix4
 {
 public:
+    static hkMatrix4 const & getIdentity();
+    hkVector4 & getColumn(int index);
+    void setCols(hkVector4 const & a, hkVector4 const & b, hkVector4 const & c, hkVector4 const & d);
+    void resetFourthRow();
+    void set4x4ColumnMajor(float const * matrix);
+    void setMul(hkMatrix4 const & a, hkMatrix4 const & b);
+    void setDiagonal(float a, float b, float c, float d);
+    hkBool isApproximatelyEqual(hkMatrix4 const & other, float epsilon) const;
     hkMatrix4();
 
     void setZero();

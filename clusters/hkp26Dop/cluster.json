@@ -1,0 +1,48 @@
+{
+  "cluster": "hkp26Dop",
+  "description": "havok/hkpinternal/hkp26Dop.cpp (5 functions, 1952 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkp26Dop.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpinternal/hkp26Dop.h"
+  ],
+  "functions": [
+    {
+      "name": "?getPlaneEquations@hkp26Dop@@QAAXABVhkTransform@@PAVhkVector4@@@Z",
+      "symbol": "?getPlaneEquations@hkp26Dop@@QAAXABVhkTransform@@PAVhkVector4@@@Z",
+      "rva": "0x847e84f8",
+      "size_bytes": 652,
+      "tu_file": "src/havok/hkpinternal/hkp26Dop.cpp"
+    },
+    {
+      "name": "?translate@hkp26Dop@@QAAXABVhkVector4@@@Z",
+      "symbol": "?translate@hkp26Dop@@QAAXABVhkVector4@@@Z",
+      "rva": "0x847e8788",
+      "size_bytes": 984,
+      "tu_file": "src/havok/hkpinternal/hkp26Dop.cpp"
+    },
+    {
+      "name": "?getLowDistance@hkp26Dop@@QBAMH@Z",
+      "symbol": "?getLowDistance@hkp26Dop@@QBAMH@Z",
+      "rva": "0x847e8b60",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpinternal/hkp26Dop.cpp"
+    },
+    {
+      "name": "?getHighDistance@hkp26Dop@@QBAMH@Z",
+      "symbol": "?getHighDistance@hkp26Dop@@QBAMH@Z",
+      "rva": "0x847e8be8",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpinternal/hkp26Dop.cpp"
+    },
+    {
+      "name": "?getAxis@hkp26Dop@@SAABVhkVector4@@H@Z",
+      "symbol": "?getAxis@hkp26Dop@@SAABVhkVector4@@H@Z",
+      "rva": "0x847e8c80",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpinternal/hkp26Dop.cpp"
+    }
+  ]
+}

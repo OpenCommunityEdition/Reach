@@ -12,6 +12,7 @@ class hkPseudoRandomGenerator
 {
 public:
     hkPseudoRandomGenerator(int seed);
+    unsigned int getRand32();
     float getRandReal01();
     float getRandRange(float min, float max);
 

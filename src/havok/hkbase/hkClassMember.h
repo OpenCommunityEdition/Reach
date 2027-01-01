@@ -77,6 +77,13 @@ public:
     static hkInternalClassMember const Members[];
 
     int getOffset() const;
+    void setOffset(int offset) { m_offset = static_cast<unsigned short>(offset); }
+    int getCstyleArraySize() const;
+    Type getType() const;
+    Type getSubType() const;
+    int getAlignment() const;
+    int getSizeInBytes() const;
+    hkFlags<FlagValues, unsigned short> const & getFlags() const;
     hkClass const & getStructClass() const;
     hkBool hasClass() const
     {

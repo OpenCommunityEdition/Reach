@@ -11,11 +11,14 @@
 
 /* ---------- definitions */
 
+class hkClassMemberAccessor;
+
 class hkClassAccessor
 {
 public:
     hkClassAccessor(void * object, hkClass const * klass);
     explicit hkClassAccessor(hkVariant & v);
+    hkClassMemberAccessor member(char const * name) const;
 
 private:
     hkVariant m_variant;

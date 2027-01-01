@@ -19,6 +19,7 @@ public:
     virtual hkClass const * getClassByName(char const * name) const;
 
 private:
+    friend class hkBindingClassNameRegistry;
     hkClassNameRegistry const * m_nextRegistry;
 };
 

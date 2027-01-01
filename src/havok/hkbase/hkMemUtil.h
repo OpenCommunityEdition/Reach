@@ -20,6 +20,20 @@ namespace hkMemUtil
 {
     template<unsigned N> void memCpy(void * dst, void const * src, int nbytes);
 
+    template<unsigned N>
+    inline void memCpy(void * dst, void const * src, int nbytes)
+    {
+        if (dst == src)
+        {
+            __debugbreak();
+        }
+        typedef typename hkMemCopyWord<N>::Type Word;
+        for (int count = 0, i = 0; count < nbytes; count += N, ++i)
+        {
+            static_cast<Word *>(dst)[i] = static_cast<Word const *>(src)[i];
+        }
+    }
+
     template<int Size, int Alignment> void memCpyOneAligned(void * dst, void const * src);
     void memCpy(void * dst, void const * src, int nbytes);
     void memSet(void * dst, int value, int nbytes);

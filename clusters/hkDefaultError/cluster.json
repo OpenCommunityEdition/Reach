@@ -1,0 +1,149 @@
+{
+  "cluster": "hkDefaultError",
+  "description": "havok/hkbase/hkDefaultError.cpp (19 functions, 2008 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkDefaultError.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkDefaultError.h",
+    "src/havok/hkbase/hkError.h",
+    "src/havok/hkbase/hkPointerMap.h",
+    "src/havok/hkbase/hkStackTracer.h",
+    "src/havok/hkbase/hkString.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkDefaultError@@QAA@P6AXPBDPAX@Z1@Z",
+      "symbol": "??0hkDefaultError@@QAA@P6AXPBDPAX@Z1@Z",
+      "rva": "0x83edea50",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?setEnabled@hkDefaultError@@UAAXHVhkBool@@@Z",
+      "symbol": "?setEnabled@hkDefaultError@@UAAXHVhkBool@@@Z",
+      "rva": "0x83edeac8",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?isEnabled@hkDefaultError@@UAA?AVhkBool@@H@Z",
+      "symbol": "?isEnabled@hkDefaultError@@UAA?AVhkBool@@H@Z",
+      "rva": "0x83edeb30",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?enableAll@hkDefaultError@@UAAXXZ",
+      "symbol": "?enableAll@hkDefaultError@@UAAXXZ",
+      "rva": "0x83edeb80",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?showMessage@hkDefaultError@@IAAXPBDH00HVhkBool@@@Z",
+      "symbol": "?showMessage@hkDefaultError@@IAAXPBDH00HVhkBool@@@Z",
+      "rva": "0x83edebb0",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?message@hkDefaultError@@UAAHW4Message@hkError@@HPBD1H@Z",
+      "symbol": "?message@hkDefaultError@@UAAHW4Message@hkError@@HPBD1H@Z",
+      "rva": "0x83edecd8",
+      "size_bytes": 396,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?sectionBegin@hkDefaultError@@UAAXHPBD@Z",
+      "symbol": "?sectionBegin@hkDefaultError@@UAAXHPBD@Z",
+      "rva": "0x83edee68",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?sectionEnd@hkDefaultError@@UAAXXZ",
+      "symbol": "?sectionEnd@hkDefaultError@@UAAXXZ",
+      "rva": "0x83edeea0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "merged_83EDEED0",
+      "symbol": "merged_83EDEED0",
+      "rva": "0x83edeed0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "??1hkDefaultError@@UAA@XZ",
+      "symbol": "??1hkDefaultError@@UAA@XZ",
+      "rva": "0x83edef18",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "??1?$hkPointerMap@HHUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkPointerMap@HHUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83edef58",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "??0?$hkPointerMap@HHUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkPointerMap@HHUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83edef80",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?insert@?$hkPointerMap@HHUhkContainerHeapAllocator@@@@QAAHHH@Z",
+      "symbol": "?insert@?$hkPointerMap@HHUhkContainerHeapAllocator@@@@QAAHHH@Z",
+      "rva": "0x83edefb0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?getWithDefault@?$hkPointerMap@HHUhkContainerHeapAllocator@@@@QBAHHH@Z",
+      "symbol": "?getWithDefault@?$hkPointerMap@HHUhkContainerHeapAllocator@@@@QBAHHH@Z",
+      "rva": "0x83edefe8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?remove@?$hkPointerMap@HHUhkContainerHeapAllocator@@@@QAA?AW4hkResult@@H@Z",
+      "symbol": "?remove@?$hkPointerMap@HHUhkContainerHeapAllocator@@@@QAA?AW4hkResult@@H@Z",
+      "rva": "0x83edf020",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?clear@?$hkPointerMap@HHUhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clear@?$hkPointerMap@HHUhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83edf050",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?replaceInstance@?$hkSingleton@VhkStackTracer@@@@SAXPAVhkStackTracer@@@Z",
+      "symbol": "?replaceInstance@?$hkSingleton@VhkStackTracer@@@@SAXPAVhkStackTracer@@@Z",
+      "rva": "0x83edf078",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?back@?$hkArrayBase@H@@QAAAAHXZ",
+      "symbol": "?back@?$hkArrayBase@H@@QAAAAHXZ",
+      "rva": "0x83edf0c0",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    },
+    {
+      "name": "?popBack@?$hkArrayBase@H@@QAAXH@Z",
+      "symbol": "?popBack@?$hkArrayBase@H@@QAAXH@Z",
+      "rva": "0x83edf158",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkbase/hkDefaultError.cpp"
+    }
+  ]
+}

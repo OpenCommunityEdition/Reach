@@ -18,6 +18,7 @@ private:
     float m_real[4];
 };
 
+hkSimdReal const operator-(hkSimdReal value);
 hkSimdReal const operator+(hkSimdReal a, hkSimdReal b);
 
 /* ---------- prototypes */

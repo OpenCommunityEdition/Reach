@@ -8,6 +8,26 @@
 
 /* ---------- definitions */
 
+#include "havok/hkvisualize/hkDisplayGeometry.h"
+
+class hkDisplaySemiCircle : public hkDisplayGeometry
+{
+public:
+    void setParameters(float radius, float minAngle, float maxAngle, int segments, hkVector4 const & center, hkVector4 const & normal, hkVector4 const & start);
+
+    virtual void getWireframeGeometry(hkArray<hkVector4> & lines);
+    virtual void buildGeometry();
+
+protected:
+    hkVector4 m_center;
+    hkVector4 m_normal;
+    hkVector4 m_start;
+    float m_radius;
+    float m_thetaMin;
+    float m_thetaMax;
+    int m_numSegments;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -1,0 +1,340 @@
+{
+  "cluster": "hkPlaneEquationUtil",
+  "description": "havok/hkinternal/hkPlaneEquationUtil.cpp (46 functions, 9268 bytes of .text)",
+  "tus": [
+    "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAlgorithm.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkMathTypes.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkinternal/hkgpConvexHull.h",
+    "src/havok/hkinternal/hkPlaneEquationUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?findTriPlaneIntersectionPoint@hkPlaneEquationUtil@@SA?AW4hkResult@@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@HHHAAUIntersectionPoint@1@@Z",
+      "symbol": "?findTriPlaneIntersectionPoint@hkPlaneEquationUtil@@SA?AW4hkResult@@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@HHHAAUIntersectionPoint@1@@Z",
+      "rva": "0x847ae348",
+      "size_bytes": 556,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?findPlanarIntersections@hkPlaneEquationUtil@@SA?AW4hkResult@@ABVhkVector4@@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@HHAAUIntersectionPoint@1@2@Z",
+      "symbol": "?findPlanarIntersections@hkPlaneEquationUtil@@SA?AW4hkResult@@ABVhkVector4@@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@HHAAUIntersectionPoint@1@2@Z",
+      "rva": "0x847ae578",
+      "size_bytes": 708,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?isNextIntersectionPoint@hkPlaneEquationUtil@@SA?AVhkBool@@ABVhkVector4@@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@HHAAV3@AAV?$hkArray@UIntersectionPoint@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?isNextIntersectionPoint@hkPlaneEquationUtil@@SA?AVhkBool@@ABVhkVector4@@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@HHAAV3@AAV?$hkArray@UIntersectionPoint@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x847ae840",
+      "size_bytes": 504,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?getStartingPoint@hkPlaneEquationUtil@@SA?AW4hkResult@@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAH1AAUIntersectionPoint@1@2@Z",
+      "symbol": "?getStartingPoint@hkPlaneEquationUtil@@SA?AW4hkResult@@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAH1AAUIntersectionPoint@1@2@Z",
+      "rva": "0x847aea38",
+      "size_bytes": 824,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?getConvexVerticesFromPlaneEquations@hkPlaneEquationUtil@@SA?AW4hkResult@@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAV3@@Z",
+      "symbol": "?getConvexVerticesFromPlaneEquations@hkPlaneEquationUtil@@SA?AW4hkResult@@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAV3@@Z",
+      "rva": "0x847aed70",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?calculateIntersectionLine@hkPlaneEquationUtil@@SAXABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@HHHAAVhkVector4@@@Z",
+      "symbol": "?calculateIntersectionLine@hkPlaneEquationUtil@@SAXABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@HHHAAVhkVector4@@@Z",
+      "rva": "0x847aee30",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?walkAlongEdge@hkPlaneEquationUtil@@SAXAAUVisitedEdge@1@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAV?$hkArray@UVisitedEdge@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@AAV3@@Z",
+      "symbol": "?walkAlongEdge@hkPlaneEquationUtil@@SAXAAUVisitedEdge@1@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAV?$hkArray@UVisitedEdge@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@AAV3@@Z",
+      "rva": "0x847aeed8",
+      "size_bytes": 524,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?weldXsortedVertices@hkPlaneEquationUtil@@CAXMAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAH@Z",
+      "symbol": "?weldXsortedVertices@hkPlaneEquationUtil@@CAXMAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAH@Z",
+      "rva": "0x847af0e8",
+      "size_bytes": 492,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?sort@IntersectionPoint@hkPlaneEquationUtil@@QAAXXZ",
+      "symbol": "?sort@IntersectionPoint@hkPlaneEquationUtil@@QAAXXZ",
+      "rva": "0x847af2d8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??4IntersectionPoint@hkPlaneEquationUtil@@QAAAAU01@ABU01@@Z",
+      "symbol": "??4IntersectionPoint@hkPlaneEquationUtil@@QAAAAU01@ABU01@@Z",
+      "rva": "0x847af328",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UIntersectionPoint@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UIntersectionPoint@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x847af390",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@UIntersectionPoint@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAAXABUIntersectionPoint@hkPlaneEquationUtil@@@Z",
+      "symbol": "?pushBack@?$hkArray@UIntersectionPoint@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAAXABUIntersectionPoint@hkPlaneEquationUtil@@@Z",
+      "rva": "0x847af3c0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x847af420",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAAXABUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@Z",
+      "symbol": "?pushBack@?$hkArray@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAAXABUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@Z",
+      "rva": "0x847af448",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@UVisitedEdge@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAAXABUVisitedEdge@hkPlaneEquationUtil@@@Z",
+      "symbol": "?pushBack@?$hkArray@UVisitedEdge@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAAXABUVisitedEdge@hkPlaneEquationUtil@@@Z",
+      "rva": "0x847af4a8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QAA@XZ",
+      "rva": "0x847af508",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QAAAAUIntersectionPoint@hkPlaneEquationUtil@@H@Z",
+      "symbol": "??A?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QAAAAUIntersectionPoint@hkPlaneEquationUtil@@H@Z",
+      "rva": "0x847af538",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QBAHXZ",
+      "rva": "0x847af5e0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QAAXXZ",
+      "rva": "0x847af5f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QAAXAAVhkMemoryAllocator@@ABUIntersectionPoint@hkPlaneEquationUtil@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QAAXAAVhkMemoryAllocator@@ABUIntersectionPoint@hkPlaneEquationUtil@@@Z",
+      "rva": "0x847af648",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UIntersectionPoint@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UIntersectionPoint@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x847af7b8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QAA@XZ",
+      "rva": "0x847af7e8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QBAHABUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QBAHABUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@HH@Z",
+      "rva": "0x847af958",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??8hkpPlaneEqnIndexPair@hkPlaneEquationUtil@@QAA?AVhkBool@@ABU01@@Z",
+      "symbol": "??8hkpPlaneEqnIndexPair@hkPlaneEquationUtil@@QAA?AVhkBool@@ABU01@@Z",
+      "rva": "0x847afa08",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QAAXAAVhkMemoryAllocator@@ABUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QAAXAAVhkMemoryAllocator@@ABUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@Z",
+      "rva": "0x847afa88",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x847afbf8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x847afc28",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@UVisitedEdge@hkPlaneEquationUtil@@@@QBAHABUVisitedEdge@hkPlaneEquationUtil@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@UVisitedEdge@hkPlaneEquationUtil@@@@QBAHABUVisitedEdge@hkPlaneEquationUtil@@HH@Z",
+      "rva": "0x847afc68",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??8VisitedEdge@hkPlaneEquationUtil@@QAA?AVhkBool@@ABU01@@Z",
+      "symbol": "??8VisitedEdge@hkPlaneEquationUtil@@QAA?AVhkBool@@ABU01@@Z",
+      "rva": "0x847afd18",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@UVisitedEdge@hkPlaneEquationUtil@@@@QAAXAAVhkMemoryAllocator@@ABUVisitedEdge@hkPlaneEquationUtil@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@UVisitedEdge@hkPlaneEquationUtil@@@@QAAXAAVhkMemoryAllocator@@ABUVisitedEdge@hkPlaneEquationUtil@@@Z",
+      "rva": "0x847afdc8",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UIntersectionPoint@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UIntersectionPoint@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x847aff38",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAA@PAUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@HH@Z",
+      "symbol": "??0?$hkArray@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAA@PAUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@HH@Z",
+      "rva": "0x847aff88",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x847affd0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QBAHXZ",
+      "rva": "0x847b0020",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UIntersectionPoint@hkPlaneEquationUtil@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x847b0038",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??$destruct@UIntersectionPoint@hkPlaneEquationUtil@@@hkArrayUtil@@SAXPAUIntersectionPoint@hkPlaneEquationUtil@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UIntersectionPoint@hkPlaneEquationUtil@@@hkArrayUtil@@SAXPAUIntersectionPoint@hkPlaneEquationUtil@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x847b00c0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@UIntersectionPoint@hkPlaneEquationUtil@@@hkArrayUtil@@SAXPAUIntersectionPoint@hkPlaneEquationUtil@@HABU12@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithCopy@UIntersectionPoint@hkPlaneEquationUtil@@@hkArrayUtil@@SAXPAUIntersectionPoint@hkPlaneEquationUtil@@HABU12@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x847b0100",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QAA@PAUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@HH@Z",
+      "symbol": "??0?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QAA@PAUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@HH@Z",
+      "rva": "0x847b01e8",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QAA@XZ",
+      "rva": "0x847b0390",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QBAHXZ",
+      "rva": "0x847b0500",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x847b0518",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@hkArrayUtil@@SAXPAUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@HABU12@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithCopy@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@hkArrayUtil@@SAXPAUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@HABU12@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x847b05a0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UVisitedEdge@hkPlaneEquationUtil@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UVisitedEdge@hkPlaneEquationUtil@@@@QBAHXZ",
+      "rva": "0x847b0648",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@UVisitedEdge@hkPlaneEquationUtil@@@hkArrayUtil@@SAXPAUVisitedEdge@hkPlaneEquationUtil@@HABU12@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithCopy@UVisitedEdge@hkPlaneEquationUtil@@@hkArrayUtil@@SAXPAUVisitedEdge@hkPlaneEquationUtil@@HABU12@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x847b0660",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@@QAAXXZ",
+      "rva": "0x847b0748",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    },
+    {
+      "name": "??$destruct@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@hkArrayUtil@@SAXPAUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@@hkArrayUtil@@SAXPAUhkpPlaneEqnIndexPair@hkPlaneEquationUtil@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x847b07a0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkinternal/hkPlaneEquationUtil.cpp"
+    }
+  ]
+}

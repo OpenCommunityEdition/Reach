@@ -1,0 +1,48 @@
+{
+  "cluster": "hkSubString",
+  "description": "havok/hkbase/hkSubString.cpp (5 functions, 888 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkSubString.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkString.h",
+    "src/havok/hkbase/hkSubString.h"
+  ],
+  "functions": [
+    {
+      "name": "??8hkSubString@@QBA?AVhkBool@@ABU0@@Z",
+      "symbol": "??8hkSubString@@QBA?AVhkBool@@ABU0@@Z",
+      "rva": "0x83f0f720",
+      "size_bytes": 320,
+      "tu_file": "src/havok/hkbase/hkSubString.cpp"
+    },
+    {
+      "name": "??8hkSubString@@QBA?AVhkBool@@PBD@Z",
+      "symbol": "??8hkSubString@@QBA?AVhkBool@@PBD@Z",
+      "rva": "0x83f0f860",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkbase/hkSubString.cpp"
+    },
+    {
+      "name": "?getInt@hkSubString@@QBAHXZ",
+      "symbol": "?getInt@hkSubString@@QBAHXZ",
+      "rva": "0x83f0f950",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkbase/hkSubString.cpp"
+    },
+    {
+      "name": "??6@YAAAVhkOstream@@AAV0@ABUhkSubString@@@Z",
+      "symbol": "??6@YAAAVhkOstream@@AAV0@ABUhkSubString@@@Z",
+      "rva": "0x83f0f9f0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkSubString.cpp"
+    },
+    {
+      "name": "?calcHash@hkSubString@@QBAIXZ",
+      "symbol": "?calcHash@hkSubString@@QBAIXZ",
+      "rva": "0x83f0fa38",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkSubString.cpp"
+    }
+  ]
+}

@@ -25,6 +25,12 @@ class hkMapBase
 public:
     typedef Dummy * Iterator;
     Key getKey(Iterator iterator) const;
+    Value getValue(Iterator it) const;
+    Iterator getIterator() const;
+    Iterator getNext(Iterator it) const;
+    hkBool isValid(Iterator it) const;
+    void remove(Iterator it);
+    int getSize() const;
     hkResult get(Key key, Value * value) const;
     hkBool hasKey(Key key) const;
     Value getWithDefault(Key key, Value fallback) const;
@@ -84,6 +90,8 @@ public:
 
     hkPointerMap();
     ~hkPointerMap();
+    void setValue(Iterator it, Value value);
+    int getSize() const;
     void clear();
 
 private:

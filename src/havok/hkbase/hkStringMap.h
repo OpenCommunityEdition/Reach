@@ -9,6 +9,9 @@
 #include "havok\hkbase\hkMemoryRouter.h"
 #include "havok\hkbase\hkString.h"
 
+#include "havok/hkbase/hkNew.h"
+#include "havok/hkbase/hkResult.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -25,6 +28,26 @@ template<typename Operations>
 class hkCachedHashMap
 {
 public:
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/StringMap/hkCachedHashMap.h"
+#line 17
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkCachedHashMap<Operations>)
+#pragma pop_macro("__FILE_HAVOK__")
+
+    typedef Dummy * Iterator;
+
+    hkBool hasKey(unsigned long key) const;
+    unsigned long getValue(Iterator iterator) const;
+    unsigned long getOrInsert(unsigned long key, unsigned long fallback);
+    hkResult get(unsigned long key, unsigned long * value) const;
+    hkResult remove(unsigned long key);
+    void remove(Iterator iterator);
+    hkBool isOk() const;
+    hkCachedHashMap * operator=(hkCachedHashMap const * other);
+    void swap(hkCachedHashMap & other);
+    void merge(hkCachedHashMap const & other);
+    int getCapacity() const;
     hkCachedHashMap(Operations operations);
     ~hkCachedHashMap();
     int getSize() const;
@@ -40,6 +63,7 @@ public:
     void clear();
 
 protected:
+    void resizeTable(int newcap);
     unsigned long * m_elem;
     int m_numElems;
     int m_hashMod;
@@ -57,6 +81,7 @@ public:
     int getSize() const { return m_map.getSize(); }
 
     typedef Dummy * Iterator;
+    T getValue(Iterator it) const { return reinterpret_cast<T>(m_map.getValue(it)); }
 
     void insert(char const * key, T value)
     {

@@ -1,0 +1,88 @@
+{
+  "cluster": "hkMathUtil",
+  "description": "havok/hkbase/hkMathUtil.cpp (10 functions, 1876 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMathUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMathUtil.h",
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkMatrix4.h",
+    "src/havok/hkbase/hkQuaternion.h",
+    "src/havok/hkbase/hkRotation.h",
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkbase/hkVector4.h"
+  ],
+  "functions": [
+    {
+      "name": "?decomposeMatrix@hkMathUtil@@YAXABVhkMatrix4@@AAUDecomposition@1@@Z",
+      "symbol": "?decomposeMatrix@hkMathUtil@@YAXABVhkMatrix4@@AAUDecomposition@1@@Z",
+      "rva": "0x83f05060",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkMathUtil.cpp"
+    },
+    {
+      "name": "?decomposeMatrix@hkMathUtil@@YAXABVhkMatrix3@@AAUDecomposition@1@@Z",
+      "symbol": "?decomposeMatrix@hkMathUtil@@YAXABVhkMatrix3@@AAUDecomposition@1@@Z",
+      "rva": "0x83f05090",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkMathUtil.cpp"
+    },
+    {
+      "name": "?decompose4x4ColTransform@hkMathUtil@@YAXPBMAAUDecomposition@1@@Z",
+      "symbol": "?decompose4x4ColTransform@hkMathUtil@@YAXPBMAAUDecomposition@1@@Z",
+      "rva": "0x83f05118",
+      "size_bytes": 1216,
+      "tu_file": "src/havok/hkbase/hkMathUtil.cpp"
+    },
+    {
+      "name": "?getZero@hkVector4@@SAABV1@XZ",
+      "symbol": "?getZero@hkVector4@@SAABV1@XZ",
+      "rva": "0x83f055d8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkMathUtil.cpp"
+    },
+    {
+      "name": "??RhkMatrix4@@QAAAAMHH@Z",
+      "symbol": "??RhkMatrix4@@QAAAAMHH@Z",
+      "rva": "0x83f055e8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkMathUtil.cpp"
+    },
+    {
+      "name": "?getColumn@hkMatrix4@@QAAAAVhkVector4@@H@Z",
+      "symbol": "?getColumn@hkMatrix4@@QAAAAVhkVector4@@H@Z",
+      "rva": "0x83f05630",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkMathUtil.cpp"
+    },
+    {
+      "name": "?setCols@hkMatrix4@@QAAXABVhkVector4@@000@Z",
+      "symbol": "?setCols@hkMatrix4@@QAAXABVhkVector4@@000@Z",
+      "rva": "0x83f05650",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkMathUtil.cpp"
+    },
+    {
+      "name": "?setDiagonal@hkMatrix4@@QAAXMMMM@Z",
+      "symbol": "?setDiagonal@hkMatrix4@@QAAXMMMM@Z",
+      "rva": "0x83f056c0",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkbase/hkMathUtil.cpp"
+    },
+    {
+      "name": "?setZero@hkMatrix4@@QAAXXZ",
+      "symbol": "?setZero@hkMatrix4@@QAAXXZ",
+      "rva": "0x83f05758",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkMathUtil.cpp"
+    },
+    {
+      "name": "?getIdentity@hkMatrix4@@SAABV1@XZ",
+      "symbol": "?getIdentity@hkMatrix4@@SAABV1@XZ",
+      "rva": "0x83f057b8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkMathUtil.cpp"
+    }
+  ]
+}

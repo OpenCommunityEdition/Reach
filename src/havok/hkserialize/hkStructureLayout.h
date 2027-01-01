@@ -4,9 +4,37 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkClassMember.h"
+#include "havok/hkbase/hkMap.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+namespace hkSerializerHostDetection
+{
+    enum { vtableAlwaysFirst = 1 };
+}
+
+class hkStructureLayout
+{
+public:
+    struct LayoutRules
+    {
+        hkUint8 m_bytesInPointer;
+        hkUint8 m_littleEndian;
+        hkUint8 m_reusePaddingOptimization;
+        hkUint8 m_emptyBaseClassOptimization;
+    };
+
+    static LayoutRules const HostLayoutRules;
+    hkStructureLayout();
+    hkStructureLayout(LayoutRules const & rules);
+    void computeMemberOffsetsInplace(hkClass & klass, hkPointerMap<hkClass const *, int, hkContainerHeapAllocator> & classesDone, int recursive) const;
+
+private:
+    LayoutRules m_rules;
+};
 
 /* ---------- prototypes */
 

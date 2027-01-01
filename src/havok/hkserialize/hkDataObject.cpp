@@ -1,6 +1,11 @@
 /* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#define __FILE_HAVOK__ ".\\Data\\hkDataObject.cpp"
+
 
 #include "havok\hkserialize\hkDataObject.h"
+
+#include "havok/hkbase/hkArrayInline.h"
 
 /* ---------- constants */
 
@@ -11,6 +16,538 @@
 /* ---------- globals */
 
 /* ---------- public code */
+hkDataClass::hkDataClass(hkDataClassImpl * impl) : m_impl(impl)
+{
+}
+
+hkDataClass::~hkDataClass()
+{
+}
+
+int hkDataClass::isNull() const
+{
+    return m_impl == HK_NULL;
+}
+
+char const * hkDataClass::getName() const
+{
+    return m_impl->getName();
+}
+
+int hkDataClass::getVersion() const
+{
+    return m_impl->getVersion();
+}
+
+hkDataClass hkDataClass::getParent() const
+{
+    return m_impl->getParent();
+}
+
+hkDataWorld const * hkDataClass::getWorld() const
+{
+    return m_impl->getWorld();
+}
+
+hkBool hkDataClass::isSuperClass(hkDataClass const & other) const
+{
+    return m_impl->isSuperClass(other.getImplementation());
+}
+
+int hkDataClass::getNumDeclaredMembers() const
+{
+    return m_impl->getNumDeclaredMembers();
+}
+
+int hkDataClass::getDeclaredMemberIndexByName(char const * name) const
+{
+    return m_impl->getDeclaredMemberIndexByName(name);
+}
+
+void hkDataClass::getDeclaredMemberInfo(int index, MemberInfo & info) const
+{
+    m_impl->getDeclaredMemberInfo(index, info);
+}
+
+void hkDataClass::getMemberInfo(int index, MemberInfo & info) const
+{
+    m_impl->getMemberInfo(index, info);
+}
+
+int hkDataClass::getNumMembers() const
+{
+    return m_impl->getNumMembers();
+}
+
+int hkDataClass::getMemberIndexByName(char const * name) const
+{
+    return m_impl->getMemberIndexByName(name);
+}
+
+void hkDataClass::getAllMemberInfo(hkArrayBase<MemberInfo> & minfos) const
+{
+    int n = getNumMembers();
+#line 86
+    HK_ASSERT2(0x544d43e2, minfos.getSize() == n, "Resize the array before calling");
+    for (int i = 0; i < n; ++i)
+    {
+        m_impl->getMemberInfo(i, minfos[i]);
+    }
+}
+
+void hkDataClass::getAllDeclaredMemberInfo(hkArrayBase<MemberInfo> & minfos) const
+{
+    int n = getNumDeclaredMembers();
+#line 97
+    HK_ASSERT2(0x126c746e, minfos.getSize() == n, "Resize the array before calling");
+    for (int i = 0; i < n; ++i)
+    {
+        m_impl->getDeclaredMemberInfo(i, minfos[i]);
+    }
+}
+
+hkDataObject::hkDataObject(hkDataObjectImpl * impl) : m_impl(impl)
+{
+    if (m_impl)
+    {
+        m_impl->addExternalReference();
+    }
+}
+
+hkDataObject::~hkDataObject()
+{
+    if (m_impl)
+    {
+        m_impl->removeExternalReference();
+    }
+}
+
+hkDataArray::hkDataArray(hkDataArrayImpl * impl) : m_impl(impl)
+{
+    if (m_impl)
+    {
+        m_impl->addExternalReference();
+    }
+}
+
+hkDataArray::~hkDataArray()
+{
+    if (m_impl)
+    {
+        m_impl->removeExternalReference();
+    }
+}
+
+hkDataObject::hkDataObject(hkDataObject const & other) : m_impl(other.m_impl)
+{
+    if (m_impl)
+    {
+        m_impl->addExternalReference();
+    }
+}
+
+void hkDataObject::operator=(hkDataObject const & other)
+{
+    if (other.m_impl)
+    {
+        other.m_impl->addExternalReference();
+    }
+    if (m_impl)
+    {
+        m_impl->removeExternalReference();
+    }
+    m_impl = other.m_impl;
+}
+
+bool hkDataObject::operator==(hkDataObject const & other)
+{
+    Handle a = getHandle();
+    Handle b = other.getHandle();
+    return a.p0 == b.p0 && a.p1 == b.p1;
+}
+
+bool hkDataObject::operator!=(hkDataObject const & other)
+{
+    return !(*this == other);
+}
+
+hkDataObject::Handle hkDataObject::getHandle() const
+{
+    Handle nullHandle = { HK_NULL, HK_NULL };
+    return m_impl ? m_impl->getHandle() : nullHandle;
+}
+
+hkDataClass const hkDataObject::getClass() const
+{
+    return const_cast<hkDataClassImpl *>(m_impl->getClass());
+}
+
+hkDataObject::Value hkDataObject::operator[](char const * name)
+{
+    return m_impl->accessByName(name);
+}
+
+hkDataObject::Value const hkDataObject::operator[](char const * name) const
+{
+    return m_impl->accessByName(name);
+}
+
+int hkDataObject::getMemberIterator() const
+{
+    return m_impl->getMemberIterator();
+}
+
+int hkDataObject::isValid(int iterator) const
+{
+    return m_impl->isValid(iterator);
+}
+
+int hkDataObject::getNextMember(int iterator) const
+{
+    return m_impl->getNextMember(iterator);
+}
+
+char const * hkDataObject::getMemberName(int iterator) const
+{
+    return m_impl->getMemberName(iterator);
+}
+
+hkDataObject::Value const hkDataObject::getMemberValue(int iterator) const
+{
+    return m_impl->getMemberValue(iterator);
+}
+
+int hkDataObject::hasMember(char const * name) const
+{
+    return m_impl->hasMember(name);
+}
+
+int hkDataObject::isNull() const
+{
+    return m_impl == HK_NULL;
+}
+
+hkDataObject::Type hkDataObject::Value::getType() const
+{
+    if (m_impl)
+    {
+        hkDataClassImpl const * klass = m_impl->getClass();
+        hkDataClass::MemberInfo minfo;
+        int index = klass->getMemberIndexByName(m_name);
+        klass->getMemberInfo(index, minfo);
+        return minfo.m_type;
+    }
+#line 221
+    HK_ASSERT(0x7d1e0e97, 0);
+    return TYPE_VOID;
+}
+
+int hkDataObject::Value::asInt() const
+{
+#line 232
+    HK_ASSERT(0x05deaf30, m_impl != HK_NULL);
+    return static_cast<int>(m_impl->asInt(m_name));
+}
+
+hkDataArray hkDataObject::Value::asArray() const
+{
+#line 238
+    HK_ASSERT(0x05deaf31, m_impl != HK_NULL);
+    return m_impl->asArray(m_name);
+}
+
+float const * hkDataObject::Value::asVec(int size) const
+{
+#line 243
+    HK_ASSERT(0x05deaf32, m_impl != HK_NULL);
+    return m_impl->asVec(m_name, size);
+}
+
+char const * hkDataObject::Value::asString() const
+{
+#line 248
+    HK_ASSERT(0x05deaf33, m_impl != HK_NULL);
+    return m_impl->asString(m_name);
+}
+
+hkDataObject hkDataObject::Value::asObject() const
+{
+#line 254
+    HK_ASSERT(0x05deaf34, m_impl != HK_NULL);
+    return m_impl->asObject(m_name);
+}
+
+float hkDataObject::Value::asReal() const
+{
+#line 259
+    HK_ASSERT(0x05deaf35, m_impl != HK_NULL);
+    return m_impl->asReal(m_name);
+}
+
+void hkDataObject::Value::operator=(Value const & value)
+{
+    m_impl->assign(m_name, value);
+}
+
+void hkDataObject::Value::operator=(int value)
+{
+#line 268
+    HK_ASSERT(0x05deaf36, m_impl != HK_NULL);
+    m_impl->assign(m_name, static_cast<__int64>(value));
+}
+
+void hkDataObject::Value::operator=(hkDataObject const & value)
+{
+    m_impl->assign(m_name, const_cast<hkDataObject &>(value).getImplementation());
+}
+
+void hkDataObject::Value::operator=(hkDataArray const & value)
+{
+    m_impl->assign(m_name, const_cast<hkDataArray &>(value).getImplementation());
+}
+
+void hkDataObject::Value::operator=(__int64 value)
+{
+    m_impl->assign(m_name, value);
+}
+
+void hkDataObject::Value::operator=(float value)
+{
+    m_impl->assign(m_name, value);
+}
+
+void hkDataObject::Value::operator=(hkHalf value)
+{
+    m_impl->assign(m_name, value);
+}
+
+void hkDataObject::Value::operator=(bool value)
+{
+    m_impl->assign(m_name, static_cast<__int64>(value));
+}
+
+void hkDataObject::Value::operator=(char const * value)
+{
+    m_impl->assign(m_name, value);
+}
+
+void hkDataObject::Value::setVec(float const * value, int size)
+{
+    m_impl->assign(m_name, value, size);
+}
+
+hkDataArray::Value hkDataArray::operator[](int index)
+{
+    return Value(m_impl, index);
+}
+
+hkDataArray::Value const hkDataArray::operator[](int index) const
+{
+    return Value(m_impl, index);
+}
+
+void hkDataArray::clear()
+{
+    m_impl->clear();
+}
+
+void hkDataArray::setSize(int size)
+{
+    m_impl->setSize(size);
+}
+
+void hkDataArray::reserve(int capacity)
+{
+    m_impl->reserve(capacity);
+}
+
+int hkDataArray::getSize() const
+{
+    return m_impl->getSize();
+}
+
+hkDataObject::Type hkDataArray::getType() const
+{
+    return m_impl->getType();
+}
+
+hkDataClass hkDataArray::getClass() const
+{
+    return const_cast<hkDataClassImpl *>(m_impl->getClass());
+}
+
+hkDataArray hkDataArray::swizzleObjectMember(char const * name) const
+{
+    return m_impl->swizzleObjectMember(name);
+}
+
+hkDataObject::Type hkDataArray::Value::getType() const
+{
+    return m_impl->getType();
+}
+
+float const * hkDataArray::Value::asVec(int) const
+{
+    return m_impl->asVec(m_index);
+}
+
+char const * hkDataArray::Value::asString() const
+{
+    return m_impl->asString(m_index);
+}
+
+float hkDataArray::Value::asReal() const
+{
+    return m_impl->asReal(m_index);
+}
+
+int hkDataArray::Value::asInt() const
+{
+    return m_impl->asInt(m_index);
+}
+
+hkDataObject hkDataArray::Value::asObject() const
+{
+    return m_impl->asObject(m_index);
+}
+
+hkDataArray hkDataArray::Value::asArray() const
+{
+    return m_impl->asArray(m_index);
+}
+
+void hkDataArray::Value::setVec(float const * value, int)
+{
+    m_impl->setVec(m_index, value);
+}
+
+void hkDataArray::Value::operator=(hkDataObject const & value)
+{
+    m_impl->setObject(m_index, const_cast<hkDataObjectImpl *>(value.getImplementation()));
+}
+
+void hkDataArray::Value::operator=(float value)
+{
+    m_impl->setReal(m_index, value);
+}
+
+void hkDataArray::Value::operator=(hkHalf value)
+{
+    m_impl->setHalf(m_index, value);
+}
+
+void hkDataArray::Value::operator=(__int64 value)
+{
+    m_impl->setInt64(m_index, value);
+}
+
+void hkDataArray::Value::operator=(int value)
+{
+    m_impl->setInt(m_index, value);
+}
+
+void hkDataArray::Value::operator=(char const * value)
+{
+    m_impl->setString(m_index, value);
+}
+
+void hkDataArray::setAll(hkBool const * values, int count)
+{
+    m_impl->setAll(values, count);
+}
+
+void hkDataArray::setAll(char const * values, int count)
+{
+    m_impl->setAll(values, count);
+}
+
+void hkDataArray::setAll(signed char const * values, int count)
+{
+    m_impl->setAll(values, count);
+}
+
+void hkDataArray::setAll(unsigned char const * values, int count)
+{
+    m_impl->setAll(values, count);
+}
+
+void hkDataArray::setAll(short const * values, int count)
+{
+    m_impl->setAll(values, count);
+}
+
+void hkDataArray::setAll(unsigned short const * values, int count)
+{
+    m_impl->setAll(values, count);
+}
+
+void hkDataArray::setAll(int const * values, int count)
+{
+    m_impl->setAll(values, count);
+}
+
+void hkDataArray::setAll(unsigned int const * values, int count)
+{
+    m_impl->setAll(values, count);
+}
+
+void hkDataArray::setAll(__int64 const * values, int count)
+{
+    m_impl->setAll(values, count);
+}
+
+void hkDataArray::setAll(unsigned __int64 const * values, int count)
+{
+    m_impl->setAll(values, count);
+}
+
+void hkDataArray::setAll(float const * values, int count)
+{
+    m_impl->setAll(values, count);
+}
+
+void hkDataArray::setAll(hkHalf const * values, int count)
+{
+    m_impl->setAll(values, count);
+}
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Common/Serialize/Data/hkDataObjectImpl.h"
+
+void hkDataRefCounted::addReference() const
+{
+#line 31
+    HK_ASSERT(0x5557d721, m_count >= 0);
+    ++m_count;
+}
+
+void hkDataRefCounted::removeReference() const
+{
+#line 36
+    HK_ASSERT(0x5557d720, m_count > 0);
+    if (--m_count == 0)
+    {
+        HK_ASSERT(0x5557d722, m_externalCount == 0);
+        delete this;
+    }
+}
+
+void hkDataRefCounted::addExternalReference() const
+{
+#line 50
+    HK_ASSERT(0x5557d72b, m_externalCount >= 0);
+    ++m_externalCount;
+    addReference();
+}
+
+void hkDataRefCounted::removeExternalReference() const
+{
+#line 56
+    HK_ASSERT(0x5557d72a, m_externalCount > 0);
+    --m_externalCount;
+    removeReference();
+}
+
 
 /* ---------- private code */
 

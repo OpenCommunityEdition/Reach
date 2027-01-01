@@ -22,6 +22,8 @@ struct hkSubString
         m_end = other.m_end;
     }
 
+    hkBool operator==(hkSubString const & other) const;
+    unsigned int calcHash() const;
     hkBool operator==(char const * text) const;
     int length() const;
     int getInt() const;

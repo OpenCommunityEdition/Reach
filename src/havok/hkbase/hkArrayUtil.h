@@ -17,6 +17,17 @@
 
 /* ---------- definitions */
 
+inline unsigned int hkNextPowerOf2(unsigned int size)
+{
+    --size;
+    size |= size >> 16;
+    size |= size >> 8;
+    size |= size >> 4;
+    size |= size >> 2;
+    size |= size >> 1;
+    return size + 1;
+}
+
 // The Omaha forward declarations use a different hkTraitBool template.
 #ifndef __HAVOK_BASE_H__
 template<typename T>
@@ -63,11 +74,29 @@ void * operator new(unsigned int size, hkPlacementNewArg * address);
 struct hkArrayUtil
 {
     template<typename T>
+    static inline void constructWithArray(T * p, int count, T const * source, hkTraitBool<true>)
+    {
+        for (int i = 0; i < count; ++i)
+        {
+            p[i] = source[i];
+        }
+    }
+
+    template<typename T>
     static inline void constructWithArray(T * p, int count, T const * src, hkTraitBool<false>)
     {
         for (int i = 0; i < count; ++i)
         {
             ::new (reinterpret_cast<hkPlacementNewArg *>(p + i)) T(src[i]);
+        }
+    }
+
+    template<typename T>
+    static inline void constructWithCopy(T * p, int numElem, T const & value, hkTraitBool<false>)
+    {
+        for (int i = 0; i < numElem; ++i)
+        {
+            ::new (reinterpret_cast<hkPlacementNewArg *>(p + i)) T(value);
         }
     }
 
@@ -158,6 +187,37 @@ public:
 
     T & operator[](int i);
     T const & operator[](int i) const;
+
+    void setSizeUnchecked(int size);
+
+    inline void setOwnedData(T * data, int size, int capacity)
+    {
+#line 479
+        HK_ASSERT(0x23483be5, size >= 0);
+        HK_ASSERT(0x23483be5, size <= (capacity&~DONT_DEALLOCATE_FLAG));
+        m_data = data;
+        m_size = size;
+        m_capacityAndFlags = capacity;
+    }
+
+    inline void _optimizeCapacity(hkMemoryAllocator & alloc, int freeSlots, int exact)
+    {
+        int capacity = exact ? m_size + freeSlots : hkNextPowerOf2(m_size + freeSlots);
+        if (capacity < getCapacity())
+        {
+            hkArrayUtil::_reduce(alloc, this, sizeof(T), HK_NULL, capacity);
+        }
+    }
+
+    inline void removeAtAndCopy(int index, int numToRemove)
+    {
+#line 242
+        HK_ASSERT(0x453a6436, numToRemove > 0);
+        HK_ASSERT(0x453a6437, index >= 0 && ((index + numToRemove) <= m_size));
+        hkArrayUtil::destruct(m_data + index, numToRemove, typename hkIsPodType<T>::type());
+        m_size -= numToRemove;
+        hkMemUtil::memCpy<__alignof(T)>(m_data + index, m_data + index + numToRemove, (m_size - index) * sizeof(T));
+    }
 
     inline void _setSize(hkMemoryAllocator & alloc, int size)
     {
@@ -401,6 +461,19 @@ public:
 
     explicit hkArray(int size);
 
+    hkArray(int size, T const & fillValue)
+    {
+        T * dst = size ? static_cast<T *>(Allocator().get(this).bufAlloc(size, sizeof(T))) : HK_NULL;
+        int len = size ? size : hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+        hkArrayBase<T>::setOwnedData(dst, size, len);
+        hkArrayUtil::constructWithCopy(m_data, m_size, fillValue, typename hkIsPodType<T>::type());
+    }
+
+    inline void optimizeCapacity(int freeSlots, int exact)
+    {
+        hkArrayBase<T>::_optimizeCapacity(Allocator().get(this), freeSlots, exact);
+    }
+
     explicit hkArray(class hkFinishLoadedObjectFlag flag);
     void setSize(int size);
     void setSize(int size, T const & fillValue);
@@ -412,6 +485,16 @@ public:
     void pushBack(T const & value);
 
     void reserve(int numElements);
+
+    inline void insertAt(int index, T const * values, int count)
+    {
+        hkArrayBase<T>::_insertAt(Allocator().get(this), index, values, count);
+    }
+
+    inline void insertAt(int index, T const & value)
+    {
+        hkArrayBase<T>::_insertAt(Allocator().get(this), index, value);
+    }
 
     inline T * expandBy(int numElements)
     {

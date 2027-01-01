@@ -15,6 +15,8 @@
 class hkpHingeLimitsData : public hkpConstraintData
 {
 public:
+    float getMaxAngularLimit() const;
+    float getMinAngularLimit() const;
     virtual hkBool isValid() const;
     virtual int getType() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;

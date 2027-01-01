@@ -8,6 +8,8 @@
 
 /* ---------- definitions */
 
+template<typename Enum, typename Storage> class hkFlags;
+
 #ifndef __HAVOK_BASE_H__
 class hkBool;
 #endif
@@ -57,6 +59,17 @@ public:
     char const * getName() const;
     hkBool isSuperClass(hkClass const & cls) const;
     int getObjectSize() const;
+    hkClass const * getParent() const;
+    int getNumDeclaredMembers() const;
+    hkClassMember const & getDeclaredMember(int index) const;
+    hkFlags<FlagValues, unsigned int> const & getFlags() const;
+    static void * operator new(unsigned int n, void * storage);
+    void setObjectSize(int size);
+    int getNumMembers() const;
+    hkClassMember & getMember(int index);
+    hkClassMember const & getMember(int index) const;
+    int getNumDeclaredInterfaces() const;
+    hkBool hasVtable() const;
 
     hkClass(char const * name, hkClass const * parent, int size, hkClass const ** interfaces,
         int numInterfaces, hkClassEnum const * enums, int numEnums,
@@ -99,6 +112,8 @@ private:
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+extern hkClass const hkClassClass;
 
 /* ---------- public code */
 

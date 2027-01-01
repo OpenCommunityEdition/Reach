@@ -102,6 +102,11 @@ template<typename T, int N, typename Allocator = hkContainerHeapAllocator>
 class hkInplaceArray : public hkArray<T, Allocator>
 {
 public:
+    inline hkArray<T, Allocator> & operator=(hkInplaceArray const & other)
+    {
+        return hkArray<T, Allocator>::operator=(other);
+    }
+
     explicit hkInplaceArray(int size = 0)
         : hkArray<T, Allocator>(m_storage, size, N)
     {

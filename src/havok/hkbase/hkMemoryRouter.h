@@ -33,6 +33,8 @@ struct hkStackMemory
     void const * getStackStart();
     void const * getStackEnd() { return m_end; }
     int getFreeStackSize();
+    void * allocateStack(int size, char const * name);
+    void deallocateStack(void * p);
 
     hkPadSpu<void *> m_next;
     hkPadSpu<void *> m_start;
@@ -98,6 +100,19 @@ inline void hkDeallocate(T * p)
 
 /* ---------- prototypes */
 
+template<typename T>
+inline T * hkAllocateStack(int count, char const *)
+{
+    hkMemoryRouter & router = hkMemoryRouter::getInstance();
+    return static_cast<T *>(router.stack().allocateStack((count * sizeof(T) + 127) & ~127, 0));
+}
+
+template<typename T>
+inline void hkDeallocateStack(T * p)
+{
+    hkMemoryRouter::getInstance().stack().deallocateStack(p);
+}
+
 /* ---------- globals */
 
 /* ---------- public code */
@@ -144,6 +159,12 @@ T * hkMemSolverBufAlloc(int & size);
 
 template<typename T>
 void hkMemSolverBufFree(T * buffer, int size);
+
+template<typename T>
+inline T * hkAllocateChunk(int count, int memoryClass)
+{
+    return static_cast<T *>(hkMemoryRouter::getInstance().heap().blockAlloc(count * sizeof(T)));
+}
 
 template<typename T>
 inline void hkDeallocateChunk(T * data, int count, int memoryClass)

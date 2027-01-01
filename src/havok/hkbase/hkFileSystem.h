@@ -3,10 +3,46 @@
 #define __HKFILESYSTEM_H__
 
 /* ---------- headers */
+#include "havok/hkbase/hkArrayUtil.h"
+
 
 /* ---------- constants */
 
 /* ---------- definitions */
+class hkFileSystem : public hkReferencedObject, public hkSingleton<hkFileSystem>
+{
+public:
+    enum FlagValues
+    {
+        FLAG_FILE = 1,
+        FLAG_DIRECTORY = 2
+    };
+
+    typedef hkFlags<FlagValues, unsigned int> Flags;
+
+    struct Entry
+    {
+        char * m_name;
+        unsigned int m_mtime;
+        Flags m_flags;
+    };
+
+    struct DirectoryListing
+    {
+        void addDirectory(char const * name);
+        void addFile(char const * name, unsigned int mtime);
+        void addEntry(char const * name, Flags flags, unsigned int mtime);
+
+        hkArrayBase<Entry> m_entries;
+        hkMemoryAllocator * m_allocator;
+    };
+};
+
+template<>
+struct hkIsPodType<hkFileSystem::Entry> : public hkTraitBool<true>
+{
+};
+
 
 /* ---------- prototypes */
 

@@ -1,0 +1,744 @@
+{
+  "cluster": "hkBindingClassNameRegistry",
+  "description": "havok/hkserialize/hkBindingClassNameRegistry.cpp (103 functions, 13408 bytes of .text)",
+  "tus": [
+    "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkbase/hkClassMember.h",
+    "src/havok/hkbase/hkClassMemberAccessor.h",
+    "src/havok/hkbase/hkMap.h",
+    "src/havok/hkbase/hkPointerMap.h",
+    "src/havok/hkbase/hkStringMap.h",
+    "src/havok/hkserialize/hkBindingClassNameRegistry.h",
+    "src/havok/hkserialize/hkChainedClassNameRegistry.h",
+    "src/havok/hkserialize/hkSerializeMultiMap.h",
+    "src/havok/hkserialize/hkStructureLayout.h",
+    "src/havok/hkserialize/hkVersionRegistry.h"
+  ],
+  "functions": [
+    {
+      "name": "??0UnresolvedClassPointerTracker@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAA@XZ",
+      "symbol": "??0UnresolvedClassPointerTracker@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAA@XZ",
+      "rva": "0x847555b0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??1UnresolvedClassPointerTracker@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAA@XZ",
+      "symbol": "??1UnresolvedClassPointerTracker@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAA@XZ",
+      "rva": "0x847555e0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?classPointedBy@UnresolvedClassPointerTracker@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAAXPBVhkClass@@PAPBV4@@Z",
+      "symbol": "?classPointedBy@UnresolvedClassPointerTracker@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAAXPBVhkClass@@PAPBV4@@Z",
+      "rva": "0x84755668",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?replaceClassAndRemove@UnresolvedClassPointerTracker@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAAXPBVhkClass@@0@Z",
+      "symbol": "?replaceClassAndRemove@UnresolvedClassPointerTracker@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAAXPBVhkClass@@0@Z",
+      "rva": "0x84755748",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?resolveClasses@UnresolvedClassPointerTracker@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAAXAAV?$hkPointerMap@PBVhkClass@@PBV1@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?resolveClasses@UnresolvedClassPointerTracker@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAAXAAV?$hkPointerMap@PBVhkClass@@PBV1@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84755830",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getSize@UnresolvedClassPointerTracker@ClassAllocationsTracker@hkBindingClassNameRegistry@@QBAHXZ",
+      "symbol": "?getSize@UnresolvedClassPointerTracker@ClassAllocationsTracker@hkBindingClassNameRegistry@@QBAHXZ",
+      "rva": "0x847558c8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??0ClassAllocationsTracker@hkBindingClassNameRegistry@@QAA@XZ",
+      "symbol": "??0ClassAllocationsTracker@hkBindingClassNameRegistry@@QAA@XZ",
+      "rva": "0x847558f0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??1ClassAllocationsTracker@hkBindingClassNameRegistry@@QAA@XZ",
+      "symbol": "??1ClassAllocationsTracker@hkBindingClassNameRegistry@@QAA@XZ",
+      "rva": "0x84755920",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?restoreClassHierarchy@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAAPAVhkClass@@ABV3@PBV2@ABV?$hkStringMap@PBD@@AAV?$hkStringMap@PAVhkClass@@@@@Z",
+      "symbol": "?restoreClassHierarchy@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAAPAVhkClass@@ABV3@PBV2@ABV?$hkStringMap@PBD@@AAV?$hkStringMap@PAVhkClass@@@@@Z",
+      "rva": "0x847559b0",
+      "size_bytes": 608,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?allocateEnums@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAPAUhkInternalClassEnum@@PBU3@H@Z",
+      "symbol": "?allocateEnums@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAPAUhkInternalClassEnum@@PBU3@H@Z",
+      "rva": "0x84755c10",
+      "size_bytes": 456,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?allocateMembers@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAPAUhkInternalClassMember@@PBU3@HPBUhkInternalClassEnum@@1HAAV?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@AAUUnresolvedClassPointerTracker@12@@Z",
+      "symbol": "?allocateMembers@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAPAUhkInternalClassMember@@PBU3@HPBUhkInternalClassEnum@@1HAAV?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@AAUUnresolvedClassPointerTracker@12@@Z",
+      "rva": "0x84755dd8",
+      "size_bytes": 836,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?allocateDefaults@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAPAXABVhkClass@@PAX@Z",
+      "symbol": "?allocateDefaults@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAPAXABVhkClass@@PAX@Z",
+      "rva": "0x84756120",
+      "size_bytes": 340,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?allocateClass@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAPAVhkClass@@ABV3@PBDAAUUnresolvedClassPointerTracker@12@@Z",
+      "symbol": "?allocateClass@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAPAVhkClass@@ABV3@PBDAAUUnresolvedClassPointerTracker@12@@Z",
+      "rva": "0x84756278",
+      "size_bytes": 752,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?deallocateEnums@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAXPAUhkInternalClassEnum@@H@Z",
+      "symbol": "?deallocateEnums@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAXPAUhkInternalClassEnum@@H@Z",
+      "rva": "0x84756568",
+      "size_bytes": 404,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?deallocateMembers@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAXPAUhkInternalClassMember@@HAAV?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?deallocateMembers@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAXPAUhkInternalClassMember@@HAAV?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84756700",
+      "size_bytes": 344,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?deallocateClass@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAXPAVhkClass@@AAV?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?deallocateClass@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAAXPAVhkClass@@AAV?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84756858",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??0hkBindingClassNameRegistry@@QAA@PBUClassRename@hkVersionRegistry@@PBVhkClassNameRegistry@@@Z",
+      "symbol": "??0hkBindingClassNameRegistry@@QAA@PBUClassRename@hkVersionRegistry@@PBVhkClassNameRegistry@@@Z",
+      "rva": "0x84756958",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??1hkBindingClassNameRegistry@@UAA@XZ",
+      "symbol": "??1hkBindingClassNameRegistry@@UAA@XZ",
+      "rva": "0x84756a68",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getClassByNameNoRecurse@hkBindingClassNameRegistry@@UBAPBVhkClass@@PBD@Z",
+      "symbol": "?getClassByNameNoRecurse@hkBindingClassNameRegistry@@UBAPBVhkClass@@PBD@Z",
+      "rva": "0x84756ac8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getClassByName@hkBindingClassNameRegistry@@UBAPBVhkClass@@PBD@Z",
+      "symbol": "?getClassByName@hkBindingClassNameRegistry@@UBAPBVhkClass@@PBD@Z",
+      "rva": "0x84756b28",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?computeMemberOffsetsInplace@@YAXABV?$hkStringMap@PAVhkClass@@@@@Z",
+      "symbol": "?computeMemberOffsetsInplace@@YAXABV?$hkStringMap@PAVhkClass@@@@@Z",
+      "rva": "0x84756c40",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getNewName@hkBindingClassNameRegistry@@IBAPBDPBD@Z",
+      "symbol": "?getNewName@hkBindingClassNameRegistry@@IBAPBDPBD@Z",
+      "rva": "0x84756ce0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?registerRenames@hkBindingClassNameRegistry@@UAAXPBUClassRename@hkVersionRegistry@@@Z",
+      "symbol": "?registerRenames@hkBindingClassNameRegistry@@UAAXPBUClassRename@hkVersionRegistry@@@Z",
+      "rva": "0x84756d18",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?registerRenames@hkBindingClassNameRegistry@@UAAXABV?$hkStringMap@PBD@@@Z",
+      "symbol": "?registerRenames@hkBindingClassNameRegistry@@UAAXABV?$hkStringMap@PBD@@@Z",
+      "rva": "0x84756de0",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??1?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QAA@XZ",
+      "symbol": "??1?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QAA@XZ",
+      "rva": "0x84756e80",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??1?$hkPointerMap@PBVhkClassEnum@@PAUhkInternalClassEnum@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkPointerMap@PBVhkClassEnum@@PAUhkInternalClassEnum@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84756eb8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "merged_84756EE0",
+      "symbol": "merged_84756EE0",
+      "rva": "0x84756ee0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?insert@?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@QAAHPAUhkInternalClassEnum@@H@Z",
+      "symbol": "?insert@?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@QAAHPAUhkInternalClassEnum@@H@Z",
+      "rva": "0x84756f28",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?hasKey@?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAUhkInternalClassEnum@@@Z",
+      "symbol": "?hasKey@?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAUhkInternalClassEnum@@@Z",
+      "rva": "0x84756f60",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getWithDefault@?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@QBAHPAUhkInternalClassEnum@@H@Z",
+      "symbol": "?getWithDefault@?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@QBAHPAUhkInternalClassEnum@@H@Z",
+      "rva": "0x84756fa0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??0?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QAA@XZ",
+      "symbol": "??0?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QAA@XZ",
+      "rva": "0x84756fd8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QBAABQAPBVhkClass@@H@Z",
+      "symbol": "?getValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QBAABQAPBVhkClass@@H@Z",
+      "rva": "0x84757020",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getNextIndex@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QBAHH@Z",
+      "symbol": "?getNextIndex@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QBAHH@Z",
+      "rva": "0x84757050",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getIterator@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QBAPAVDummy@@XZ",
+      "symbol": "?getIterator@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QBAPAVDummy@@XZ",
+      "rva": "0x84757088",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getKey@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QBAPAXPAVDummy@@@Z",
+      "symbol": "?getKey@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QBAPAXPAVDummy@@@Z",
+      "rva": "0x847570b0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getNext@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QBAPAVDummy@@PAV2@@Z",
+      "symbol": "?getNext@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QBAPAVDummy@@PAV2@@Z",
+      "rva": "0x847570e0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?isValid@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "symbol": "?isValid@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "rva": "0x84757110",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84757150",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?expandBy@?$hkArray@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@UhkContainerHeapAllocator@@@@QAAPAUClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@H@Z",
+      "symbol": "?expandBy@?$hkArray@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@UhkContainerHeapAllocator@@@@QAAPAUClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@H@Z",
+      "rva": "0x84757180",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getIterator@?$hkStringMap@PBD@@QBAPAVDummy@@XZ",
+      "symbol": "?getIterator@?$hkStringMap@PBD@@QBAPAVDummy@@XZ",
+      "rva": "0x847571e0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getKey@?$hkStringMap@PBD@@QBAPBDPAVDummy@@@Z",
+      "symbol": "?getKey@?$hkStringMap@PBD@@QBAPBDPAVDummy@@@Z",
+      "rva": "0x84757208",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getValue@?$hkStringMap@PBD@@QBAPBDPAVDummy@@@Z",
+      "symbol": "?getValue@?$hkStringMap@PBD@@QBAPBDPAVDummy@@@Z",
+      "rva": "0x84757238",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?isValid@?$hkStringMap@PBD@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "symbol": "?isValid@?$hkStringMap@PBD@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "rva": "0x84757268",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getWithDefault@?$hkStringMap@PAVhkClass@@@@QBAPAVhkClass@@PBDPAV2@@Z",
+      "symbol": "?getWithDefault@?$hkStringMap@PAVhkClass@@@@QBAPAVhkClass@@PBDPAV2@@Z",
+      "rva": "0x847572a8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getIterator@?$hkPointerMap@PBVhkClass@@PBV1@UhkContainerHeapAllocator@@@@QBAPAVDummy@@XZ",
+      "symbol": "?getIterator@?$hkPointerMap@PBVhkClass@@PBV1@UhkContainerHeapAllocator@@@@QBAPAVDummy@@XZ",
+      "rva": "0x847572e0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getKey@?$hkPointerMap@PBVhkClass@@PBV1@UhkContainerHeapAllocator@@@@QBAPBVhkClass@@PAVDummy@@@Z",
+      "symbol": "?getKey@?$hkPointerMap@PBVhkClass@@PBV1@UhkContainerHeapAllocator@@@@QBAPBVhkClass@@PAVDummy@@@Z",
+      "rva": "0x84757308",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getValue@?$hkPointerMap@PBVhkClass@@PBV1@UhkContainerHeapAllocator@@@@QBAPBVhkClass@@PAVDummy@@@Z",
+      "symbol": "?getValue@?$hkPointerMap@PBVhkClass@@PBV1@UhkContainerHeapAllocator@@@@QBAPBVhkClass@@PAVDummy@@@Z",
+      "rva": "0x84757338",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getNext@?$hkPointerMap@PBVhkClass@@PBV1@UhkContainerHeapAllocator@@@@QBAPAVDummy@@PAV2@@Z",
+      "symbol": "?getNext@?$hkPointerMap@PBVhkClass@@PBV1@UhkContainerHeapAllocator@@@@QBAPAVDummy@@PAV2@@Z",
+      "rva": "0x84757368",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?isValid@?$hkPointerMap@PBVhkClass@@PBV1@UhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "symbol": "?isValid@?$hkPointerMap@PBVhkClass@@PBV1@UhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "rva": "0x84757398",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??0?$hkPointerMap@PBVhkClassEnum@@PAUhkInternalClassEnum@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkPointerMap@PBVhkClassEnum@@PAUhkInternalClassEnum@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x847573d8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?insert@?$hkPointerMap@PBVhkClassEnum@@PAUhkInternalClassEnum@@UhkContainerHeapAllocator@@@@QAAHPBVhkClassEnum@@PAUhkInternalClassEnum@@@Z",
+      "symbol": "?insert@?$hkPointerMap@PBVhkClassEnum@@PAUhkInternalClassEnum@@UhkContainerHeapAllocator@@@@QAAHPBVhkClassEnum@@PAUhkInternalClassEnum@@@Z",
+      "rva": "0x84757408",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?hasKey@?$hkPointerMap@PBVhkClassEnum@@PAUhkInternalClassEnum@@UhkContainerHeapAllocator@@@@QBA?AVhkBool@@PBVhkClassEnum@@@Z",
+      "symbol": "?hasKey@?$hkPointerMap@PBVhkClassEnum@@PAUhkInternalClassEnum@@UhkContainerHeapAllocator@@@@QBA?AVhkBool@@PBVhkClassEnum@@@Z",
+      "rva": "0x84757440",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?get@?$hkPointerMap@PBVhkClassEnum@@PAUhkInternalClassEnum@@UhkContainerHeapAllocator@@@@QBA?AW4hkResult@@PBVhkClassEnum@@PAPAUhkInternalClassEnum@@@Z",
+      "symbol": "?get@?$hkPointerMap@PBVhkClassEnum@@PAUhkInternalClassEnum@@UhkContainerHeapAllocator@@@@QBA?AW4hkResult@@PBVhkClassEnum@@PAPAUhkInternalClassEnum@@@Z",
+      "rva": "0x84757480",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x847574d8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QAA@XZ",
+      "rva": "0x84757508",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QBAABUValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@H@Z",
+      "symbol": "??A?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QBAABUValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@H@Z",
+      "rva": "0x84757538",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x847575e0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QAA@XZ",
+      "rva": "0x84757610",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getFirstIndex@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QBAHPAX@Z",
+      "symbol": "?getFirstIndex@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QBAHPAX@Z",
+      "rva": "0x84757780",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?insert@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QAAHPAXABQAPBVhkClass@@@Z",
+      "symbol": "?insert@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QAAHPAXABQAPBVhkClass@@@Z",
+      "rva": "0x847577b8",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getNumKeys@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QBAHXZ",
+      "symbol": "?getNumKeys@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QBAHXZ",
+      "rva": "0x84757848",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?removeByIndex@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QAAHPAXH@Z",
+      "symbol": "?removeByIndex@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QAAHPAXH@Z",
+      "rva": "0x84757878",
+      "size_bytes": 800,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?removeKey@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QAAXPAX@Z",
+      "symbol": "?removeKey@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@QAAXPAX@Z",
+      "rva": "0x84757b98",
+      "size_bytes": 316,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAA@XZ",
+      "rva": "0x84757cd8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAAAAUClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@H@Z",
+      "symbol": "??A?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAAAAUClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@H@Z",
+      "rva": "0x84757d08",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QBAHXZ",
+      "rva": "0x84757db0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?_expandBy@?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAAPAUClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_expandBy@?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAAPAUClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@AAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84757dc0",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84757e78",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAA@XZ",
+      "rva": "0x84757ea8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??$hkAllocate@UhkInternalClassEnum@@@@YAPAUhkInternalClassEnum@@HH@Z",
+      "symbol": "??$hkAllocate@UhkInternalClassEnum@@@@YAPAUhkInternalClassEnum@@HH@Z",
+      "rva": "0x84758018",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??$hkAllocate@UhkInternalClassEnumItem@@@@YAPAUhkInternalClassEnumItem@@HH@Z",
+      "symbol": "??$hkAllocate@UhkInternalClassEnumItem@@@@YAPAUhkInternalClassEnumItem@@HH@Z",
+      "rva": "0x84758068",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??$hkAllocate@UhkInternalClassMember@@@@YAPAUhkInternalClassMember@@HH@Z",
+      "symbol": "??$hkAllocate@UhkInternalClassMember@@@@YAPAUhkInternalClassMember@@HH@Z",
+      "rva": "0x847580b8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??$hkAllocate@VhkClass@@@@YAPAVhkClass@@HH@Z",
+      "symbol": "??$hkAllocate@VhkClass@@@@YAPAVhkClass@@HH@Z",
+      "rva": "0x84758108",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??$hkDeallocate@UhkInternalClassEnumItem@@@@YAXPAUhkInternalClassEnumItem@@@Z",
+      "symbol": "??$hkDeallocate@UhkInternalClassEnumItem@@@@YAXPAUhkInternalClassEnumItem@@@Z",
+      "rva": "0x84758158",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??$hkDeallocate@UhkInternalClassEnum@@@@YAXPAUhkInternalClassEnum@@@Z",
+      "symbol": "??$hkDeallocate@UhkInternalClassEnum@@@@YAXPAUhkInternalClassEnum@@@Z",
+      "rva": "0x847581a0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??$hkDeallocate@UhkInternalClassMember@@@@YAXPAUhkInternalClassMember@@@Z",
+      "symbol": "??$hkDeallocate@UhkInternalClassMember@@@@YAXPAUhkInternalClassMember@@@Z",
+      "rva": "0x847581e8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??$hkDeallocate@VhkClass@@@@YAXPAVhkClass@@@Z",
+      "symbol": "??$hkDeallocate@VhkClass@@@@YAXPAVhkClass@@@Z",
+      "rva": "0x84758230",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84758278",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?remove@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QAAXPAVDummy@@@Z",
+      "symbol": "?remove@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QAAXPAVDummy@@@Z",
+      "rva": "0x847582c8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getSize@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QBAHXZ",
+      "rva": "0x847582f8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84758320",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QAAAAUValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@H@Z",
+      "symbol": "??A?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QAAAAUValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@H@Z",
+      "rva": "0x84758370",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84758418",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getFreeIndex@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@IAAHXZ",
+      "symbol": "?getFreeIndex@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@IAAHXZ",
+      "rva": "0x847584a0",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84758518",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x847585a0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??$construct@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@hkArrayUtil@@SAXPAUClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@hkArrayUtil@@SAXPAUClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84758630",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??0ClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAA@XZ",
+      "symbol": "??0ClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAA@XZ",
+      "rva": "0x847586c8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??0?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x847586f8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?expandOne@?$hkArray@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@UhkContainerHeapAllocator@@@@QAAAAUValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@XZ",
+      "symbol": "?expandOne@?$hkArray@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@UhkContainerHeapAllocator@@@@QAAAAUValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@XZ",
+      "rva": "0x84758728",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QBAHXZ",
+      "rva": "0x84758778",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QBAHXZ",
+      "rva": "0x84758788",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QAAXXZ",
+      "rva": "0x847587a0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?_expandOne@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QAAAAUValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@AAVhkMemoryAllocator@@@Z",
+      "symbol": "?_expandOne@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@@QAAAAUValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@AAVhkMemoryAllocator@@@Z",
+      "rva": "0x847587f8",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QBAHXZ",
+      "rva": "0x847588b8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@@QAAXXZ",
+      "rva": "0x847588d0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??$destruct@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@hkArrayUtil@@SAXPAUValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@hkArrayUtil@@SAXPAUValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84758928",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??$construct@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@hkArrayUtil@@SAXPAUValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@UValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@@hkArrayUtil@@SAXPAUValue@?$hkSerializeMultiMap@PAXPAPBVhkClass@@@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84758938",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??$destruct@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@hkArrayUtil@@SAXPAUClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@@hkArrayUtil@@SAXPAUClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84758948",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??_GClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAAPAXI@Z",
+      "symbol": "??_GClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAAPAXI@Z",
+      "rva": "0x847589b8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??1ClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAA@XZ",
+      "symbol": "??1ClassData@ClassAllocationsTracker@hkBindingClassNameRegistry@@QAA@XZ",
+      "rva": "0x84758a00",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??1?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkPointerMap@PAUhkInternalClassEnum@@HUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84758a30",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    },
+    {
+      "name": "??2hkClass@@SAPAXIPAX@Z",
+      "symbol": "??2hkClass@@SAPAXIPAX@Z",
+      "rva": "0x84758a58",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkserialize/hkBindingClassNameRegistry.cpp"
+    }
+  ]
+}

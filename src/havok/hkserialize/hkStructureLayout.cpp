@@ -2,15 +2,304 @@
 
 #include "havok\hkserialize\hkStructureLayout.h"
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkbase/hkArrayInline.h"
+#undef HK_SOURCE_ROOT
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkPointerMap.h"
+
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Util\\hkStructureLayout.cpp"
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+typedef hkPointerMap<hkClass const *, int, hkContainerHeapAllocator> ClassMap;
+
+void retargetClassInplace(hkClass & topLevelClass, hkStructureLayout::LayoutRules const & rules, ClassMap & classesDone, int recursive);
+int computeMemberSize(hkClassMember const & member, hkStructureLayout::LayoutRules const & rules, hkClassMember::Type type);
+int getLayoutAlignment(hkClassMember const & member, hkClassMember::Type type, int pointerSize);
+
 /* ---------- globals */
 
+static hkUint8 const endianTest[4] = { 1, 0, 0, 0 };
+
+hkStructureLayout::LayoutRules const hkStructureLayout::HostLayoutRules =
+{
+    sizeof(void *),
+    *reinterpret_cast<unsigned int const *>(endianTest) == 1,
+    0,
+    1
+};
+
 /* ---------- public code */
+
+hkStructureLayout::hkStructureLayout()
+    : m_rules(HostLayoutRules)
+{
+}
+
+hkStructureLayout::hkStructureLayout(LayoutRules const & rules)
+{
+    m_rules = rules;
+}
+
+void hkStructureLayout::computeMemberOffsetsInplace(hkClass & klass, ClassMap & classesDone, int recursive) const
+{
+    if (classesDone.hasKey(&klass) == false)
+    {
+        retargetClassInplace(klass, m_rules, classesDone, recursive);
+    }
+}
+
+void retargetClassInplace(hkClass & topLevelClass, hkStructureLayout::LayoutRules const & rules, ClassMap & classesDone, int recursive)
+{
+#line 292
+    HK_ASSERT(0x8301838b, classesDone.hasKey( &topLevelClass ) == false);
+    classesDone.insert(&topLevelClass, 0);
+    if (recursive)
+    {
+        int numMembers = topLevelClass.getNumMembers();
+        for (int i = 0; i < numMembers; ++i)
+        {
+            hkClassMember & member = topLevelClass.getMember(i);
+            if (member.hasClass() && classesDone.hasKey(&member.getStructClass()) == false)
+            {
+                retargetClassInplace(const_cast<hkClass &>(member.getStructClass()), rules, classesDone, recursive);
+            }
+        }
+    }
+    hkArray<hkClass *, hkContainerTempAllocator> hier;
+    {
+        hkClass const * parent = &topLevelClass;
+        while (parent)
+        {
+            hier.insertAt(0, const_cast<hkClass *>(parent));
+            parent = parent->getParent();
+        }
+    }
+#line 324
+    HK_ASSERT2(0x55e6397d, topLevelClass.hasVtable() == false || hkSerializerHostDetection::vtableAlwaysFirst || hier[0]->getNumMembers() == 0, "The vtable for " << topLevelClass.getName() << " is not at the start of the class.");
+#line 326
+    HK_ASSERT2(0x45797d50, topLevelClass.hasVtable() == hier[0]->hasVtable(), "Virtual class inheriting from nonvirtual class not supported");
+
+    int currentOffset = 0;
+    int alignment = 1;
+    int pointerSize = rules.m_bytesInPointer;
+    int vtableSize = rules.m_bytesInPointer;
+    for (int i = 0; i < hier.getSize(); ++i)
+    {
+        hkClass & klass = *hier[i];
+        for (int j = 0; j < klass.getNumDeclaredInterfaces(); ++j)
+        {
+            if (currentOffset % pointerSize)
+            {
+                currentOffset -= currentOffset % pointerSize;
+                currentOffset += pointerSize;
+            }
+            currentOffset += vtableSize;
+            if (pointerSize > alignment)
+            {
+                alignment = pointerSize;
+            }
+        }
+        for (int j = 0; j < klass.getNumDeclaredMembers(); ++j)
+        {
+            hkClassMember & member = const_cast<hkClassMember &>(klass.getDeclaredMember(j));
+            if (currentOffset == 0 && i != 0 && !rules.m_emptyBaseClassOptimization)
+            {
+                currentOffset = 1;
+            }
+            int align = getLayoutAlignment(member, member.getType(), rules.m_bytesInPointer);
+            if (align > alignment)
+            {
+                alignment = align;
+            }
+            if (currentOffset % align)
+            {
+                currentOffset -= currentOffset % align;
+                currentOffset += align;
+            }
+            if (member.getOffset() != currentOffset)
+            {
+                member.setOffset(currentOffset);
+            }
+            currentOffset += computeMemberSize(member, rules, member.getType());
+        }
+        int paddedSize = currentOffset;
+        if (paddedSize % alignment)
+        {
+            paddedSize -= paddedSize % alignment;
+            paddedSize += alignment;
+        }
+        int newSize = paddedSize ? paddedSize : 1;
+        if (klass.getObjectSize() != newSize)
+        {
+            klass.setObjectSize(newSize);
+        }
+        if (!rules.m_reusePaddingOptimization)
+        {
+            currentOffset = paddedSize;
+        }
+    }
+}
+
+int computeMemberSize(hkClassMember const & member, hkStructureLayout::LayoutRules const & rules, hkClassMember::Type type)
+{
+    int size = 0;
+    switch (type)
+    {
+    case hkClassMember::TYPE_BOOL:
+    case hkClassMember::TYPE_CHAR:
+    case hkClassMember::TYPE_INT8:
+    case hkClassMember::TYPE_UINT8:
+    case hkClassMember::TYPE_INT16:
+    case hkClassMember::TYPE_UINT16:
+    case hkClassMember::TYPE_INT32:
+    case hkClassMember::TYPE_UINT32:
+    case hkClassMember::TYPE_INT64:
+    case hkClassMember::TYPE_UINT64:
+    case hkClassMember::TYPE_REAL:
+    case hkClassMember::TYPE_VECTOR4:
+    case hkClassMember::TYPE_QUATERNION:
+    case hkClassMember::TYPE_MATRIX3:
+    case hkClassMember::TYPE_ROTATION:
+    case hkClassMember::TYPE_QSTRANSFORM:
+    case hkClassMember::TYPE_MATRIX4:
+    case hkClassMember::TYPE_TRANSFORM:
+    case hkClassMember::TYPE_ENUM:
+    case hkClassMember::TYPE_FLAGS:
+    case hkClassMember::TYPE_HALF:
+        size = member.getSizeInBytes();
+        break;
+    case hkClassMember::TYPE_POINTER:
+    case hkClassMember::TYPE_FUNCTIONPOINTER:
+    case hkClassMember::TYPE_CSTRING:
+    case hkClassMember::TYPE_ULONG:
+    case hkClassMember::TYPE_STRINGPTR:
+        size = rules.m_bytesInPointer;
+        size *= member.getCstyleArraySize() ? member.getCstyleArraySize() : 1;
+        break;
+    case hkClassMember::TYPE_VARIANT:
+        size = 2 * rules.m_bytesInPointer;
+        break;
+    case hkClassMember::TYPE_ARRAY:
+        size = 4;
+        // Fall through for the shared data pointer and size.
+    case hkClassMember::TYPE_SIMPLEARRAY:
+        size += rules.m_bytesInPointer + 4;
+        break;
+    case hkClassMember::TYPE_STRUCT:
+    {
+        hkClass const & klass = member.getStructClass();
+        size = klass.getObjectSize();
+        size *= member.getCstyleArraySize() ? member.getCstyleArraySize() : 1;
+        break;
+    }
+    case hkClassMember::TYPE_ZERO:
+        size = computeMemberSize(member, rules, member.getSubType());
+        break;
+    case hkClassMember::TYPE_HOMOGENEOUSARRAY:
+        size = 2 * rules.m_bytesInPointer + 4;
+        break;
+    case hkClassMember::TYPE_INPLACEARRAY:
+#line 192
+        HK_ASSERT2(0x50a18b57, 0, "Inplace Array not currently handled in structure layout computations.");
+        break;
+    default:
+    {
+        char buf[512];
+        hkErrStream stream(buf, sizeof(buf));
+        stream << "Unknown class member type in structureLayout::getMemberSize().";
+        if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ERROR, 0x50a18b58, buf, __FILE_HAVOK__, 197))
+        {
+            __debugbreak();
+        }
+    }
+    }
+    return size;
+}
+
+int getLayoutAlignment(hkClassMember const & member, hkClassMember::Type type, int pointerSize)
+{
+    int align = -1;
+    switch (type)
+    {
+    case hkClassMember::TYPE_VOID:
+    case hkClassMember::TYPE_BOOL:
+    case hkClassMember::TYPE_CHAR:
+    case hkClassMember::TYPE_INT8:
+    case hkClassMember::TYPE_UINT8:
+    case hkClassMember::TYPE_INT16:
+    case hkClassMember::TYPE_UINT16:
+    case hkClassMember::TYPE_INT32:
+    case hkClassMember::TYPE_UINT32:
+    case hkClassMember::TYPE_INT64:
+    case hkClassMember::TYPE_UINT64:
+    case hkClassMember::TYPE_REAL:
+    case hkClassMember::TYPE_VECTOR4:
+    case hkClassMember::TYPE_QUATERNION:
+    case hkClassMember::TYPE_MATRIX3:
+    case hkClassMember::TYPE_ROTATION:
+    case hkClassMember::TYPE_QSTRANSFORM:
+    case hkClassMember::TYPE_MATRIX4:
+    case hkClassMember::TYPE_TRANSFORM:
+    case hkClassMember::TYPE_ENUM:
+    case hkClassMember::TYPE_FLAGS:
+    case hkClassMember::TYPE_HALF:
+        align = member.getAlignment();
+        break;
+    case hkClassMember::TYPE_POINTER:
+    case hkClassMember::TYPE_FUNCTIONPOINTER:
+    case hkClassMember::TYPE_CSTRING:
+    case hkClassMember::TYPE_ULONG:
+    case hkClassMember::TYPE_STRINGPTR:
+    case hkClassMember::TYPE_ARRAY:
+    case hkClassMember::TYPE_SIMPLEARRAY:
+    case hkClassMember::TYPE_HOMOGENEOUSARRAY:
+    case hkClassMember::TYPE_VARIANT:
+        align = pointerSize;
+        break;
+    case hkClassMember::TYPE_ZERO:
+        align = getLayoutAlignment(member, member.getSubType(), pointerSize);
+        break;
+    case hkClassMember::TYPE_STRUCT:
+    {
+#line 255
+        HK_ASSERT(0x2a66fb73, member.hasClass());
+        int alignment = 1;
+        hkClass const & klass = member.getStructClass();
+        for (int i = 0; i < klass.getNumMembers(); ++i)
+        {
+            hkClassMember const & field = klass.getMember(i);
+            int align = getLayoutAlignment(field, field.getType(), pointerSize);
+            if (align > alignment)
+            {
+                alignment = align;
+            }
+        }
+        align = alignment;
+        break;
+    }
+    case hkClassMember::TYPE_INPLACEARRAY:
+    case hkClassMember::TYPE_MAX:
+#line 273
+        HK_ASSERT(0x4a8dd63d, 0);
+    }
+#line 277
+    HK_ASSERT(0x6b0ba3d6, align != -1);
+    {
+        int alignmentFlags = member.getFlags().get(hkClassMember::ALIGN_8 | hkClassMember::ALIGN_16);
+        if (alignmentFlags)
+        {
+            align = hkMath::max2(alignmentFlags == hkClassMember::ALIGN_16 ? 16 : 8, align);
+        }
+    }
+    return align;
+}
+
 
 /* ---------- private code */
 

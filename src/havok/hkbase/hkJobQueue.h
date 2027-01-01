@@ -68,6 +68,8 @@ public:
     JobStatus processAllJobs();
     void addJob(JobQueueEntry & job, JobPriority priority);
     void addJob(hkJob & job, JobPriority priority);
+    DynamicData * lockQueue(char * dynamicDataStorage);
+    void unlockQueue(DynamicData * data);
     void addJobQueueLocked(DynamicData * data, JobQueueEntry const & job, JobPriority priority);
     JobStatus finishJobAndGetNextJob(const JobQueueEntry * oldJob, JobQueueEntry & nextJob, WaitStatus wait);
     JobStatus finishAddAndGetNextJob(hkJobType jobType, JobPriority priority, JobQueueEntry & job, WaitStatus wait);

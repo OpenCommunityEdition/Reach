@@ -12,6 +12,7 @@
 #include "havok/hkbase/hkJobQueue.h"
 #include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkpcollide/hkpCollisionFilter.h"
+#include "havok/hkinternal/hkKdTreeBuildingUtils.h"
 
 class hkKdTree;
 class hkSemaphore;
@@ -176,8 +177,39 @@ struct hkpKdTreeBuildDistributedJob : public hkpRayCastQueryJob
     void * m_extraData;
 };
 
+struct hkpKdTreeBuildJobFast : public hkpRayCastQueryJob
+{
+    int m_numAvailableEmptyNodes;
+    hkKdTreeNode * m_nodesOut;
+    hkKdTreeProjectedEntry * m_projEntOut;
+    int * m_numNodesOut;
+    int m_numPrimitives;
+    int m_maxNodeIdx;
+    hkKdTreeBuildInput::WorkingSet m_buffers;
+};
+
+struct hkpKdTreeBuildDistributedSubJob : public hkpRayCastQueryJob
+{
+    hkpKdTreeBuildDistributedSubJob();
+
+    hkKdTreeNode * m_nodesOut;
+    hkKdTreeProjectedEntry * m_projEntOut;
+    int m_currentBuffer;
+    hkKdTreeBuildInput::WorkingSet m_buffers;
+    int m_startPrimIdx;
+    int m_endPrimIdx;
+    int m_maxDepth;
+    hkKdTreeProjectedEntry m_bounds;
+    int * m_numNodesOut;
+    int m_currentNodeIdx;
+    int m_numAvailableEmptyNodes;
+};
+
 struct hkpKdTreeBuildSetupJob : public hkpKdTreeBuildDistributedJob
 {
+    hkpKdTreeBuildSetupJob();
+    ~hkpKdTreeBuildSetupJob();
+
     hkpCollidable const * * m_collidables;
     void * m_projectedEntries;
     int m_numNodes;

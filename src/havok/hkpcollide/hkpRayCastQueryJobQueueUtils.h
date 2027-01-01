@@ -40,6 +40,9 @@ hkJobQueue::JobStatus hkCpuAutoRayBundleJob(hkJobQueue & queue, hkJobQueue::JobQ
 
 /* ---------- prototypes */
 
+struct hkpKdTreeBuildDistributedJob;
+void hkInitKdTreeBuildJob(hkpKdTreeBuildDistributedJob const & from, hkpKdTreeBuildDistributedJob & to);
+
 /* ---------- globals */
 
 /* ---------- public code */

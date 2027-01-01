@@ -10,6 +10,17 @@
 
 /* ---------- definitions */
 
+class hkSemaphore;
+class hkpCollidable;
+struct hkKdTreeProjectedEntry;
+struct hkpKdTreeBuildSetupJob;
+
+class hkKdTreeRayCastJobUtil
+{
+public:
+    static void initializeBuildSetupJobs(hkpCollidable const * * collidables, int numCollidables, hkKdTreeProjectedEntry * projectedEntries, hkSemaphore * semaphore, int numJobs, hkpKdTreeBuildSetupJob * jobsOut);
+};
+
 class hkKdTree;
 class hkSpu4WayCache;
 class hkVector4;

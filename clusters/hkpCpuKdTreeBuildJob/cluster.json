@@ -1,0 +1,95 @@
+{
+  "cluster": "hkpCpuKdTreeBuildJob",
+  "description": "havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp (11 functions, 3768 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkJobQueue.h",
+    "src/havok/hkinternal/hkKdTree.h",
+    "src/havok/hkinternal/hkKdTreeBuilder.h",
+    "src/havok/hkinternal/hkKdTreeBuildingUtils.h",
+    "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.h",
+    "src/havok/hkpcollide/hkpRayCastQueryJobUtils.h",
+    "src/havok/hkpcollide/hkpRayCastQueryJobs.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkCpuKdTreeBuildJobFast@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuKdTreeBuildJobFast@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x84ca16c0",
+      "size_bytes": 348,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp"
+    },
+    {
+      "name": "?hkCpuKdTreeBuildFastDistributedJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuKdTreeBuildFastDistributedJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x84ca1820",
+      "size_bytes": 1460,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp"
+    },
+    {
+      "name": "?hkCpuKdTreeBuildFastDistributedSubJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuKdTreeBuildFastDistributedSubJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x84ca1dd8",
+      "size_bytes": 396,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp"
+    },
+    {
+      "name": "?hkCpuKdTreeBuildCoordinatorJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuKdTreeBuildCoordinatorJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x84ca1f68",
+      "size_bytes": 440,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp"
+    },
+    {
+      "name": "?hkCpuKdTreeBuildSetupJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuKdTreeBuildSetupJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x84ca2120",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp"
+    },
+    {
+      "name": "?hkSetupKdTreeBuildSubJob@@YAXABUhkpKdTreeBuildDistributedJob@@ABUBuildRecursiveInput@hkKdTreeBuildInput@@AAUhkpKdTreeBuildDistributedSubJob@@@Z",
+      "symbol": "?hkSetupKdTreeBuildSubJob@@YAXABUhkpKdTreeBuildDistributedJob@@ABUBuildRecursiveInput@hkKdTreeBuildInput@@AAUhkpKdTreeBuildDistributedSubJob@@@Z",
+      "rva": "0x84ca2228",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp"
+    },
+    {
+      "name": "??0hkpKdTreeBuildDistributedSubJob@@QAA@XZ",
+      "symbol": "??0hkpKdTreeBuildDistributedSubJob@@QAA@XZ",
+      "rva": "0x84ca2300",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp"
+    },
+    {
+      "name": "??1hkpKdTreeBuildSetupJob@@QAA@XZ",
+      "symbol": "??1hkpKdTreeBuildSetupJob@@QAA@XZ",
+      "rva": "0x84ca2340",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp"
+    },
+    {
+      "name": "??0hkpKdTreeBuildSetupJob@@QAA@XZ",
+      "symbol": "??0hkpKdTreeBuildSetupJob@@QAA@XZ",
+      "rva": "0x84ca2348",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@QAA@PAPBVhkpCollidable@@HH@Z",
+      "symbol": "??0?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@QAA@PAPBVhkpCollidable@@HH@Z",
+      "rva": "0x84ca23a0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PBVhkpCollidable@@@@QAA@PAPBVhkpCollidable@@HH@Z",
+      "symbol": "??0?$hkArrayBase@PBVhkpCollidable@@@@QAA@PAPBVhkpCollidable@@HH@Z",
+      "rva": "0x84ca23e8",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeBuildJob.cpp"
+    }
+  ]
+}

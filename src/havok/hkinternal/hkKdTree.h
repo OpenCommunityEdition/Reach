@@ -15,6 +15,22 @@
 class hkKdTreeNode;
 struct hkKdTreeProjectedEntry;
 
+class hkKdTreeNode
+{
+public:
+    hkUint32 m_data;
+    hkUint32 m_data2;
+};
+
+struct __declspec(align(16)) hkKdTreeProjectedEntry
+{
+    void reset();
+    void operator=(hkKdTreeProjectedEntry const & other);
+
+    hkUint16 m_min[4];
+    hkUint16 m_max[4];
+};
+
 struct hkKdTreeCinfo
 {
     enum EmptyNodeAllocation

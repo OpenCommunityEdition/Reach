@@ -13,11 +13,7 @@
 
 /* ---------- definitions */
 
-template<typename T>
-inline T hkPadSpu<T>::val() const
-{
-    return m_value;
-}
+class hkpConstraintInstance;
 
 #include "havok/hkpconstraintsolver/hkpVelocityAccumulator.h"
 
@@ -43,8 +39,18 @@ public:
     hkPadSpu<float> m_tau;
     hkPadSpu<float> m_damping;
     hkPadSpu<float> m_frictionRhsFactor;
+    __declspec(align(16))
     hkPadSpu<hkpVelocityAccumulator const *> m_bodyA;
     hkPadSpu<hkpVelocityAccumulator const *> m_bodyB;
+    hkPadSpu<hkTransform const *> m_transformA;
+    hkPadSpu<hkTransform const *> m_transformB;
+    hkPadSpu<float> m_maxConstraintViolation;
+    hkPadSpu<float> m_maxAngularConstraintViolation;
+    hkPadSpu<hkpConstraintInstance *> m_constraintInstance;
+    hkPadSpu<void *> m_constraintRuntime;
+    hkPadSpu<unsigned int> m_accumulatorAIndex;
+    hkPadSpu<unsigned int> m_accumulatorBIndex;
+    hkPadSpu<void *> m_constraintRuntimeInMainMemory;
 };
 
 class hkp2AngJacobian
@@ -57,6 +63,8 @@ public:
 class hkp1dLinearBilateralConstraintInfo
 {
 public:
+    hkp1dLinearBilateralConstraintInfo();
+
     hkVector4 m_pivotA;
     hkVector4 m_pivotB;
     hkVector4 m_direction;
@@ -207,6 +215,9 @@ extern "C" void hkSetInvMassBuildJacobian(hkVector4 const & invMassA, hkVector4 
 extern "C" void hkAddVelocityBuildJacobian(hkVector4 const & velocity, int bodyIndex, hkpConstraintQueryOut & out);
 
 extern "C" void hkSetCenterOfMassBuildJacobian(hkMatrix3 const & transformA, hkMatrix3 const & transformB, hkpConstraintQueryOut & out);
+
+extern "C" void hkBeginConstraints(hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out, hkpSolverResults * results, int stride);
+void hkEndConstraints();
 
 extern "C" void hkLoadVelocityAccumulators(hkpConstraintQueryIn const & in);
 

@@ -27,17 +27,18 @@ class hkpActionListener
 {
 public:
     virtual ~hkpActionListener();
-    virtual void actionAddedCallback(hkpAction * action) = 0;
-    virtual void actionRemovedCallback(hkpAction * action) = 0;
+    virtual void actionAddedCallback(hkpAction * action);
+    virtual void actionRemovedCallback(hkpAction * action);
 };
 
 class hkpPhantomListener
 {
 public:
     virtual ~hkpPhantomListener();
-    virtual void phantomAddedCallback(hkpPhantom * phantom) = 0;
-    virtual void phantomRemovedCallback(hkpPhantom * phantom) = 0;
-    virtual void phantomShapeSetCallback(hkpPhantom * phantom) = 0;
+    virtual void phantomAddedCallback(hkpPhantom * phantom);
+    virtual void phantomRemovedCallback(hkpPhantom * phantom);
+    virtual void phantomShapeSetCallback(hkpPhantom * phantom);
+    virtual void phantomDeletedCallback(hkpPhantom * phantom);
 };
 
 class hkpWorldDeletionListener
@@ -45,7 +46,7 @@ class hkpWorldDeletionListener
 public:
     virtual ~hkpWorldDeletionListener();
     virtual void worldDeletedCallback(hkpWorld * world) = 0;
-    virtual void worldRemoveAllCallback(hkpWorld * world) = 0;
+    virtual void worldRemoveAllCallback(hkpWorld * world);
 };
 
 class hkpIslandActivationListener

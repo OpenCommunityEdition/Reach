@@ -13,7 +13,9 @@
 class hkDisplayBox : public hkDisplayGeometry
 {
 public:
+    hkDisplayBox();
     hkDisplayBox(hkVector4 const & halfExtents);
+    void setParameters(hkVector4 const & halfExtents, hkTransform const & transform);
     virtual void getWireframeGeometry(hkArray<hkVector4> & lines);
     virtual void buildGeometry();
 

@@ -14,10 +14,12 @@
 #include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkbase/hkArrayUtil.h"
 
+#ifndef HK_USHORT_IS_POD
 template<>
 struct hkIsPodType<unsigned short> : public hkTraitBool<true>
 {
 };
+#endif
 
 #ifndef HK_UINT_IS_POD
 template<>

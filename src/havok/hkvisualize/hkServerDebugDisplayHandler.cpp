@@ -1,6 +1,15 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkvisualize\hkServerDebugDisplayHandler.h"
+
+#include "havok/hkvisualize/hkDisplaySerializeOStream.h"
+#include "havok/hkbase/hkWin32CriticalSection.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkQsTransform.h"
+#include "havok/hkbase/hkString.h"
 
 /* ---------- constants */
 
@@ -11,6 +20,417 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkServerDebugDisplayHandler::hkServerDebugDisplayHandler(hkDisplaySerializeOStream * stream)
+    : m_stream(stream)
+{
+    m_lock = new hkCriticalSection(1000);
+}
+
+hkServerDebugDisplayHandler::~hkServerDebugDisplayHandler()
+{
+    delete m_lock;
+}
+
+void hkServerDebugDisplayHandler::sendGeometryData(hkArrayBase<hkDisplayGeometry *> const & geometries)
+{
+    m_lock->enter();
+    m_stream->write32(geometries.getSize());
+    for (int i = 0; i < geometries.getSize(); ++i)
+        m_stream->writeDisplayGeometry(geometries[i]);
+    m_lock->leave();
+}
+
+unsigned int _getGeometryByteSize(hkArrayBase<hkDisplayGeometry *> const & geometries)
+{
+    unsigned int size = 4;
+    for (int i = 0; i < geometries.getSize(); ++i)
+        size += hkDisplaySerializeOStream::computeBytesRequired(geometries[i]);
+    return size;
+}
+
+hkResult hkServerDebugDisplayHandler::addGeometry(hkArray<hkDisplayGeometry *> const & geometries, hkTransform const & transform, unsigned long id, int tag, unsigned long shapeId)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        int numBytes = _getGeometryByteSize(geometries) + 41;
+        unsigned __int64 id64 = id;
+        m_stream->write32(numBytes);
+        m_stream->write8u(1);
+        sendGeometryData(geometries);
+        m_stream->writeTransform(transform);
+        m_stream->write64u(id64);
+        m_stream->write32(tag);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::addGeometryInstance(unsigned long originalId, hkTransform const & transform, unsigned long id, int tag, unsigned long shapeId)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        // This protocol version has no instance packet.
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::setGeometryColor(int color, unsigned long id, int tag)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        int const numBytes = 17;
+        unsigned __int64 id64 = id;
+        m_stream->write32u(numBytes);
+        m_stream->write8u(3);
+        m_stream->write32u(color);
+        m_stream->write64u(id64);
+        m_stream->write32(tag);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::updateGeometry(hkTransform const & transform, unsigned long id, int tag)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        int const numBytes = 41;
+        unsigned __int64 id64 = id;
+        m_stream->write32u(numBytes);
+        m_stream->write8u(2);
+        m_stream->writeTransform(transform);
+        m_stream->write64u(id64);
+        m_stream->write32(tag);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::removeGeometry(unsigned long id, int tag, unsigned long shapeId)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        int const numBytes = 13;
+        unsigned __int64 id64 = id;
+        m_stream->write32u(numBytes);
+        m_stream->write8u(4);
+        m_stream->write64u(id64);
+        m_stream->write32(tag);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::updateCamera(hkVector4 const & from, hkVector4 const & to, hkVector4 const & up, float nearPlane, float farPlane, float fov, char const * name)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        int length = hkString::strLen(name);
+        int numBytes = 51 + length;
+        m_stream->write32u(numBytes);
+        m_stream->write8u(13);
+        m_stream->writeQuadVector4(from);
+        m_stream->writeQuadVector4(to);
+        m_stream->writeQuadVector4(up);
+        m_stream->writeFloat32(nearPlane);
+        m_stream->writeFloat32(farPlane);
+        m_stream->writeFloat32(fov);
+        m_stream->write16u(length);
+        m_stream->writeRaw(name, length);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::updateBehavior(hkArray<int> & wordIndices, hkArray<int> & wordValues, hkArray<int> & quadIndices, hkArray<hkVector4> & quadValues, hkArray<char *> & names, hkArray<int> & activeNodes, hkArray<int> & activeTransitions, hkArray<hkQsTransform> & transforms)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        int numBytesToWrite = 1;
+        int wordCount = wordValues.getSize();
+        int numQuadVars = quadValues.getSize();
+        numBytesToWrite += 8 + 8 * wordCount + 16 * numQuadVars + 4 + 28 * transforms.getSize()
+                  + 4 + 4 * activeTransitions.getSize() + 4 + 4 * activeNodes.getSize();
+
+        numBytesToWrite += 4;
+        hkArray<int> lengths;
+        for (int i = 0; i < names.getSize(); ++i)
+        {
+            if (names[i])
+            {
+                numBytesToWrite += 2;
+                int length = hkString::strLen(names[i]);
+                lengths.pushBack(length);
+                numBytesToWrite += length;
+            }
+            else
+            {
+                lengths.pushBack(0);
+            }
+        }
+
+        m_stream->write32u(numBytesToWrite);
+        m_stream->write8u(18);
+        m_stream->write32u(wordCount);
+        for (int i = 0; i < wordValues.getSize(); ++i)
+        {
+            m_stream->write32u(wordIndices[i]);
+            m_stream->write32u(wordValues[i]);
+        }
+        m_stream->write32u(numQuadVars);
+        for (int i = 0; i < quadValues.getSize(); ++i)
+        {
+            m_stream->write32u(quadIndices[i]);
+            m_stream->writeQuadVector4(quadValues[i]);
+        }
+        m_stream->write32u(static_cast<unsigned short>(names.getSize()));
+        for (int i = 0; i < names.getSize(); ++i)
+        {
+            if (names[i])
+            {
+                int length = lengths[i];
+                m_stream->write16u(length);
+                m_stream->writeRaw(names[i], length);
+            }
+        }
+        m_stream->write32u(transforms.getSize());
+        for (int i = 0; i < transforms.getSize(); ++i)
+        {
+            hkTransform transform;
+            transforms[i].copyToTransform(transform);
+            m_stream->writeTransform(transform);
+        }
+        m_stream->write32u(activeNodes.getSize());
+        for (int i = 0; i < activeNodes.getSize(); ++i)
+            m_stream->write32u(activeNodes[i]);
+        m_stream->write32u(activeTransitions.getSize());
+        for (int i = 0; i < activeTransitions.getSize(); ++i)
+            m_stream->write32u(activeTransitions[i]);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::displayPoint(hkVector4 const & position, int color, int id, int tag)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        int const numBytes = 29;
+        unsigned __int64 id64 = id;
+        m_stream->write32u(numBytes);
+        m_stream->write8u(7);
+        m_stream->writeQuadVector4(position);
+        m_stream->write32u(color);
+        m_stream->write64u(id64);
+        m_stream->write32(tag);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::displayLine(hkVector4 const & start, hkVector4 const & end, int color, int id, int tag)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        int const numBytes = 41;
+        unsigned __int64 id64 = id;
+        m_stream->write32u(numBytes);
+        m_stream->write8u(8);
+        m_stream->writeQuadVector4(start);
+        m_stream->writeQuadVector4(end);
+        m_stream->write32u(color);
+        m_stream->write64u(id64);
+        m_stream->write32(tag);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::displayTriangle(hkVector4 const & a, hkVector4 const & b, hkVector4 const & c, int color, int id, int tag)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        hkVector4 vertices[4];
+        vertices[0] = a;
+        vertices[1] = b;
+        vertices[2] = c;
+        vertices[3] = a;
+
+        for (int i = 0; i < 3; ++i)
+        {
+            int const numBytes = 41;
+            unsigned __int64 id64 = id;
+            m_stream->write32u(numBytes);
+            m_stream->write8u(8);
+            m_stream->writeQuadVector4(vertices[i]);
+            m_stream->writeQuadVector4(vertices[i + 1]);
+            m_stream->write32u(color);
+            m_stream->write64u(id64);
+            m_stream->write32(tag);
+        }
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::displayText(char const * text, int color, int id, int tag)
+{
+    m_lock->enter();
+    int textLen;
+    if (m_stream)
+    {
+        textLen = hkMath::min2(hkString::strLen(text), 0xffff);
+        int numBytes = 19 + textLen;
+        unsigned __int64 id64 = id;
+        m_stream->write32u(numBytes);
+        m_stream->write8u(9);
+        m_stream->write16u(textLen);
+        m_stream->writeRaw(text, textLen);
+        m_stream->write32(color);
+        m_stream->write64u(id64);
+        m_stream->write32(tag);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::display3dText(char const * text, hkVector4 const & position, int color, int id, int tag)
+{
+    m_lock->enter();
+    int textLen;
+    if (m_stream)
+    {
+        textLen = hkMath::min2(hkString::strLen(text), 0xffff);
+        int numBytes = 31 + textLen;
+        unsigned __int64 id64 = id;
+        m_stream->write32u(numBytes);
+        m_stream->write8u(17);
+        m_stream->write16u(textLen);
+        m_stream->writeRaw(text, textLen);
+        m_stream->write32(color);
+        m_stream->write64u(id64);
+        m_stream->write32(tag);
+        m_stream->writeFloat32(position(0));
+        m_stream->writeFloat32(position(1));
+        m_stream->writeFloat32(position(2));
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::displayAnnotation(char const * text, int id, int tag)
+{
+    m_lock->enter();
+    int textLen;
+    if (m_stream)
+    {
+        textLen = hkMath::min2(hkString::strLen(text), 0xffff);
+        int numBytes = 15 + textLen;
+        unsigned __int64 id64 = id;
+        m_stream->write32u(numBytes);
+        m_stream->write8u(20);
+        m_stream->write16u(textLen);
+        m_stream->writeRaw(text, textLen);
+        m_stream->write64u(id64);
+        m_stream->write32(tag);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::displayGeometry(hkArrayBase<hkDisplayGeometry *> const & geometries, hkTransform const & transform, int color, int id, int tag)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        int numBytes = _getGeometryByteSize(geometries) + 45;
+        unsigned __int64 id64 = id;
+        m_stream->write32(numBytes);
+        m_stream->write8u(5);
+        sendGeometryData(geometries);
+        m_stream->writeTransform(transform);
+        m_stream->write32u(color);
+        m_stream->write64u(id64);
+        m_stream->write32(tag);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::displayGeometry(hkArrayBase<hkDisplayGeometry *> const & geometries, int color, int id, int tag)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        int numBytes = _getGeometryByteSize(geometries) + 17;
+        unsigned __int64 id64 = id;
+        m_stream->write32(numBytes);
+        m_stream->write8u(6);
+        sendGeometryData(geometries);
+        m_stream->write32u(color);
+        m_stream->write64u(id64);
+        m_stream->write32(tag);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::sendMemStatsDump(char const * data, int size)
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        int numBytes = size + 5;
+        m_stream->write32u(numBytes);
+        m_stream->write8u(15);
+        m_stream->write32(size);
+        m_stream->writeRaw(data, size);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
+
+hkResult hkServerDebugDisplayHandler::holdImmediate()
+{
+    m_lock->enter();
+    if (m_stream)
+    {
+        int const numBytes = 1;
+        m_stream->write32u(numBytes);
+        m_stream->write8u(11);
+    }
+    bool ok = m_stream && m_stream->isOk();
+    m_lock->leave();
+    return ok ? HK_SUCCESS : HK_FAILURE;
+}
 
 /* ---------- private code */
 

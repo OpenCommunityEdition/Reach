@@ -25,6 +25,7 @@ public:
     hkpPhysicsSystem();
     static void * operator new(unsigned int size);
     void removeAll();
+    hkArray<hkpRigidBody *> const & getRigidBodies() const;
     void addRigidBody(hkpRigidBody * body);
     void removeRigidBody(int index);
     void addPhantom(hkpPhantom * phantom);
@@ -54,6 +55,8 @@ public:
     {
     }
 
+    hkArray<hkpConstraintInstance *> const & getConstraints() const;
+    hkArray<hkpPhantom *> const & getPhantoms() const;
     hkArray<hkpAction *> const & getActions() const;
     void copy(hkpPhysicsSystem const & other);
     virtual ~hkpPhysicsSystem();

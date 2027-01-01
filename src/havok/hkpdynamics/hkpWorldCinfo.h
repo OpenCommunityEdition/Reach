@@ -21,6 +21,7 @@ class hkpWorldCinfo : public hkReferencedObject
 {
 public:
     static hkClass const & staticClass();
+    hkpWorldCinfo();
     explicit hkpWorldCinfo(hkFinishLoadedObjectFlag flag);
     virtual ~hkpWorldCinfo();
 

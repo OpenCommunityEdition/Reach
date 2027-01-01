@@ -4,6 +4,7 @@
 
 /* ---------- headers */
 #include "havok/hkbase/hkArrayUtil.h"
+#include "havok/hkbase/hkNew.h"
 
 
 /* ---------- constants */
@@ -19,6 +20,13 @@ class hkDataArrayImpl;
 class hkDataObject
 {
 public:
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Serialize/Data/hkDataObject.h"
+#line 30
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDataObject)
+#pragma pop_macro("__FILE_HAVOK__")
+
     enum Type
     {
         TYPE_BYTE = 1,

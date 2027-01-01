@@ -14,6 +14,8 @@ template<> struct hkMemCopyWord<2> { typedef unsigned short Type; };
 template<> struct hkMemCopyWord<4> { typedef unsigned int Type; };
 template<> struct hkMemCopyWord<8> { typedef unsigned __int64 Type; };
 
+template<> struct hkMemCopyWord<16> { typedef unsigned __int64 Type; };
+
 /* ---------- prototypes */
 
 namespace hkMemUtil

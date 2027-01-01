@@ -14,6 +14,8 @@
 
 namespace hkMath
 {
+    float acos(float value);
+    int isNegative(float value);
     float fabs(float value);
     float sqrt(float value);
     float sqrtInverse(float value);

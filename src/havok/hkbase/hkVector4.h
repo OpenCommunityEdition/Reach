@@ -34,6 +34,7 @@ public:
     hkSimdReal normalizeWithLength3();
     hkSimdReal lengthSquared3() const;
     __vector4 const & getQuad() const;
+    int getMajorAxis() const;
     void fastNormalize3();
     class hkBool isOk3() const;
     void setMul3(class hkMatrix3 const & matrix, hkVector4 const & vector);

@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkputilities/hkpContactPointViewer.h"
+
+class hkpPhantomDisplayViewer : public hkpWorldViewerBase, public hkpPhantomListener, public hkpWorldPostSimulationListener
+{
+public:
+    static void registerViewer();
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

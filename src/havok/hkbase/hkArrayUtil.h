@@ -41,6 +41,12 @@ struct hkIsPodType<unsigned int> : public hkTraitBool<true>
 {
 };
 
+#define HK_USHORT_IS_POD
+template<>
+struct hkIsPodType<unsigned short> : public hkTraitBool<true>
+{
+};
+
 template<>
 struct hkIsPodType<int> : public hkTraitBool<true>
 {

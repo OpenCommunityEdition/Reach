@@ -1,169 +1,160 @@
 /* ---------- headers */
 
-#include "havok\hkpdynamics\hkpBallSocketChainData.h"
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
+#include "havok/hkpdynamics/hkpConstraintChainInstanceAction.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#include "havok/hkpdynamics/hkpConstraintChainInstance.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h"
+#include "havok/hkbase/hkRadixSort.h"
+#include "havok/hkpdynamics/hkpBallSocketChainData.h"
 
 /* ---------- constants */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Constraint\\Chain\\BallSocket\\hkpBallSocketChainData.cpp"
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkpBallSocketChainData::hkpBallSocketChainData()
+{
+    m_tau = 0.6f;
+    m_damping = 1.0f;
+    m_cfm = 0.1f * 1.192092896e-7f;
+    m_maxErrorDistance = 0.1f;
+    m_atoms.m_bridgeAtom.init(this);
+}
 
-/* ---------- reverse engineering */
+hkpBallSocketChainData::hkpBallSocketChainData(hkFinishLoadedObjectFlag flag)
+    : hkpConstraintChainData(flag), m_atoms(flag), m_infos(flag)
+{
+    if (flag.m_finishing)
+    {
+        m_atoms.m_bridgeAtom.init(this);
+    }
+}
 
-// const hkpBallSocketChainData::`RTTI Complete Object Locator'; // "??_R4hkpBallSocketChainData@@6B@"
-// hkpBallSocketChainData::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpBallSocketChainData@@8"
-// hkpBallSocketChainData::`RTTI Base Class Array'; // "??_R2hkpBallSocketChainData@@8"
-// hkpBallSocketChainData::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpBallSocketChainData@@8"
-// class hkpBallSocketChainData::`RTTI Type Descriptor'; // "??_R0?AVhkpBallSocketChainData@@@8"
+hkpBallSocketChainData::~hkpBallSocketChainData()
+{
+}
 
-// public: hkpBallSocketChainData::hkpBallSocketChainData(void);
-// public: hkpBallSocketChainData::hkpBallSocketChainData(class hkFinishLoadedObjectFlag);
-// public: virtual hkpBallSocketChainData::~hkpBallSocketChainData(void);
-// public: virtual int hkpBallSocketChainData::getType(void) const;
-// public: void hkpBallSocketChainData::addConstraintInfoInBodySpace(class hkVector4const &, class hkVector4const &);
-// public: virtual void hkpBallSocketChainData::getConstraintInfo(struct hkpConstraintData::ConstraintInfo &) const;
-// public: virtual void hkpBallSocketChainData::getRuntimeInfo(class hkBool, struct hkpConstraintData::RuntimeInfo &) const;
-// public: virtual void hkpBallSocketChainData::buildJacobian(class hkpConstraintQueryIn const &, class hkpConstraintQueryOut &);
-// public: virtual class hkBool hkpBallSocketChainData::isValid(void) const;
-// public: virtual int hkpBallSocketChainData::getNumConstraintInfos(void);
-// merged_84663C50;
-// public: static void hkpBallSocketChainData::operator delete(void *);
-// public: hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>(void);
-// public: hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: struct hkpBallSocketChainData::ConstraintInfo & hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>::expandOne(void);
-// public: hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>(class hkFinishLoadedObjectFlag);
-// public: hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>(void);
-// public: struct hkpBallSocketChainData::ConstraintInfo & hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_expandOne(class hkMemoryAllocator &);
-// public: hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>::~hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::~hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>(void);
-// public: void hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::construct<struct hkpBallSocketChainData::ConstraintInfo>(struct hkpBallSocketChainData::ConstraintInfo *, int, struct hkTraitBool<0>);
-// public: void hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::clear(void);
+int hkpBallSocketChainData::getType() const
+{
+    return BEGIN_CONSTRAINT_CHAIN_TYPES + 1;
+}
 
-//public: hkpBallSocketChainData::hkpBallSocketChainData(void)
-//{
-//    mangled_ppc("??0hkpBallSocketChainData@@QAA@XZ");
-//};
+void hkpBallSocketChainData::addConstraintInfoInBodySpace(hkVector4 const & pivotInA, hkVector4 const & pivotInB)
+{
+    ConstraintInfo & info = m_infos.expandOne();
+    info.m_pivotInA = pivotInA;
+    info.m_pivotInB = pivotInB;
+}
 
-//public: hkpBallSocketChainData::hkpBallSocketChainData(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpBallSocketChainData@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+void hkpBallSocketChainData::getConstraintInfo(hkpConstraintData::ConstraintInfo & info) const
+{
+    info.m_atoms = m_atoms.getAtoms();
+    info.m_sizeOfAllAtoms = m_atoms.getSizeOfAllAtoms();
+    info.clear();
+    info.addHeader();
 
-//public: virtual hkpBallSocketChainData::~hkpBallSocketChainData(void)
-//{
-//    mangled_ppc("??1hkpBallSocketChainData@@UAA@XZ");
-//};
+    int numConstraints = m_infos.getSize();
+    int sizeOfSchemas = sizeof(hkpJacobianBallSocketChainSchema)
+        + numConstraints * 3 * sizeof(hkp1Lin2AngJacobian)
+        + numConstraints * sizeof(hkpConstraintChainMatrixTriple)
+        + (numConstraints + 1) * sizeof(hkVector4)
+        + (numConstraints + 1) * sizeof(hkpVelocityAccumulatorOffset);
+    sizeOfSchemas = (sizeOfSchemas + 15) & ~15;
+    int numSolverResults = numConstraints * 3;
+    info.add(sizeOfSchemas, numSolverResults, numSolverResults);
+}
 
-//public: virtual int hkpBallSocketChainData::getType(void) const
-//{
-//    mangled_ppc("?getType@hkpBallSocketChainData@@UBAHXZ");
-//};
+void hkpBallSocketChainData::getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const
+{
+    if (wantRuntime)
+    {
+        int resultsPerConstraint = 3;
+        info.m_numSolverResults = m_infos.getSize() * resultsPerConstraint;
+        info.m_sizeOfExternalRuntime = info.m_numSolverResults * sizeof(hkpSolverResults);
+    }
+    else
+    {
+        info.m_numSolverResults = 0;
+        info.m_sizeOfExternalRuntime = 0;
+    }
+}
 
-//public: void hkpBallSocketChainData::addConstraintInfoInBodySpace(class hkVector4const &, class hkVector4const &)
-//{
-//    mangled_ppc("?addConstraintInfoInBodySpace@hkpBallSocketChainData@@QAAXABVhkVector4@@0@Z");
-//};
+void hkpBallSocketChainData::buildJacobian(hkpConstraintQueryIn const & inChain, hkpConstraintQueryOut & out)
+{
+    hkpSolverResults * solverResults = static_cast<hkpSolverResults *>(inChain.m_constraintRuntime.val());
+    hkBeginConstraints(inChain, out, solverResults, sizeof(hkpSolverResults));
+    hkpConstraintQueryIn newIn = inChain;
+    newIn.m_constraintInstance = HK_NULL;
+    newIn.m_constraintRuntime = HK_NULL;
+    hkInplaceArray<hkpVelocityAccumulatorOffset, 32> accumulators;
 
-//public: virtual void hkpBallSocketChainData::getConstraintInfo(struct hkpConstraintData::ConstraintInfo &) const
-//{
-//    mangled_ppc("?getConstraintInfo@hkpBallSocketChainData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z");
-//};
+    {
+        hkp1Lin2AngJacobian * jac;
+        hkpConstraintChainInstance * chainInstance;
+        {
+#line 129
+            HK_ASSERT2(0xad677d6d, inChain.m_constraintInstance, "internal error");
+            chainInstance = reinterpret_cast<hkpConstraintChainInstance *>(inChain.m_constraintInstance.val());
+            hkpEntity * accumulatorBase = chainInstance->getEntityA();
+            hkpVelocityAccumulator const * base = hkAddByteOffsetConst(inChain.m_bodyA.val(), -accumulatorBase->m_solverData);
+#line 137
+            HK_ASSERT2(0xad5677dd, chainInstance->m_action->getWorld() == static_cast<hkpSimulationIsland*>(reinterpret_cast<hkpConstraintChainInstance*>(inChain.m_constraintInstance.val())->getOwner())->getWorld(), "The action and the chain instance must be both added to the world before running simulation.");
+            hkArray<hkpEntity *> const & entities = chainInstance->m_chainedEntities;
+            int numConstraints = entities.getSize() - 1;
+#line 142
+            HK_ASSERT2(0xad567755, numConstraints <= m_infos.getSize(), "Not enough pivot sets are specified in the hkChainConstraintData to handle all entities referenced by the hkpConstraintChainInstance.");
 
-//public: virtual void hkpBallSocketChainData::getRuntimeInfo(class hkBool, struct hkpConstraintData::RuntimeInfo &) const
-//{
-//    mangled_ppc("?getRuntimeInfo@hkpBallSocketChainData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z");
-//};
+            hkpEntity * rB = entities[0];
+            hkpMotion * motionB = rB->getMotion();
+            newIn.m_bodyB = hkAddByteOffsetConst(base, rB->m_solverData);
+            accumulators.pushBackUnchecked(hkpVelocityAccumulatorOffset(base, newIn.m_bodyB));
+            newIn.m_transformB = &motionB->getTransform();
+#line 152
+            HK_ASSERT(0xf0140201, &rB->getCollidable()->getTransform() == newIn.m_transformB);
+            newIn.m_rhsFactor = newIn.m_invMicroStepDeltaTime;
+            newIn.m_virtualMassFactor = 1.0f;
+            hkp1Lin2AngJacobian * jacobiansStart = hkJacobianBallSocketChainSchema_getJacobians(out.m_jacobianSchemas.val());
+            jac = jacobiansStart;
+            for (int i = 0; i < numConstraints; ++i)
+            {
+                newIn.m_bodyA = newIn.m_bodyB;
+                newIn.m_transformA = newIn.m_transformB;
+                rB = entities[i + 1];
+                motionB = rB->getMotion();
+                newIn.m_bodyB = hkAddByteOffsetConst(base, rB->m_solverData);
+                accumulators.pushBack(hkpVelocityAccumulatorOffset(base, newIn.m_bodyB));
+                newIn.m_transformB = &motionB->getTransform();
+#line 174
+                HK_ASSERT(0xf0140201, &rB->getCollidable()->getTransform() == newIn.m_transformB);
 
-//public: virtual void hkpBallSocketChainData::buildJacobian(class hkpConstraintQueryIn const &, class hkpConstraintQueryOut &)
-//{
-//    mangled_ppc("?buildJacobian@hkpBallSocketChainData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z");
-//};
+                hkVector4 pivotAWorld, pivotBWorld;
+                pivotAWorld._setTransformedPos(*newIn.m_transformA, m_infos[i].m_pivotInA);
+                pivotBWorld._setTransformedPos(*newIn.m_transformB, m_infos[i].m_pivotInB);
+                hkLoadVelocityAccumulators(newIn);
+                hkStabilizedBallSocketConstraintBuildJacobian_noSchema(pivotAWorld, pivotBWorld, m_maxErrorDistance, newIn, jac);
+                jac += 3;
+            }
 
-//public: virtual class hkBool hkpBallSocketChainData::isValid(void) const
-//{
-//    mangled_ppc("?isValid@hkpBallSocketChainData@@UBA?AVhkBool@@XZ");
-//};
+#line 190
+            HK_ASSERT2(0xad674d4d, numConstraints == accumulators.getSize() - 1, "Number of chained constraints and number of velocity accumulators don't match.");
+            hkBallSocketChainBuildJacobian(numConstraints, m_tau, m_damping, m_cfm, accumulators.begin(), base, jac, inChain, out);
+        }
+    }
+    hkEndConstraints();
+}
 
-//public: virtual int hkpBallSocketChainData::getNumConstraintInfos(void)
-//{
-//    mangled_ppc("?getNumConstraintInfos@hkpBallSocketChainData@@UAAHXZ");
-//};
+hkBool hkpBallSocketChainData::isValid() const
+{
+    return true;
+}
 
-//merged_84663C50
-//{
-//    mangled_ppc("merged_84663C50");
-//};
-
-//public: static void hkpBallSocketChainData::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpBallSocketChainData@@SAXPAX@Z");
-//};
-
-//public: hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: struct hkpBallSocketChainData::ConstraintInfo & hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAAAAUConstraintInfo@hkpBallSocketChainData@@XZ");
-//};
-
-//public: hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAA@XZ");
-//};
-
-//public: struct hkpBallSocketChainData::ConstraintInfo & hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAAAUConstraintInfo@hkpBallSocketChainData@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>::~hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::~hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkpBallSocketChainData::ConstraintInfo>(struct hkpBallSocketChainData::ConstraintInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UConstraintInfo@hkpBallSocketChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpBallSocketChainData@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAXXZ");
-//};
-
+int hkpBallSocketChainData::getNumConstraintInfos()
+{
+    return m_infos.getSize();
+}

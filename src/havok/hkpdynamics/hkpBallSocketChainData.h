@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkMemoryRouter.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -36,6 +38,15 @@ public:
         return storage;
     }
 
+    static void operator delete(void * object)
+    {
+        hkReferencedObject * referenced = static_cast<hkReferencedObject *>(object);
+        hkMemoryRouter::getInstance().heap().blockFree(object, referenced->m_memSizeAndFlags);
+    }
+
+    void addConstraintInfoInBodySpace(hkVector4 const & pivotInA, hkVector4 const & pivotInB);
+
+    hkpBallSocketChainData();
     explicit hkpBallSocketChainData(hkFinishLoadedObjectFlag flag);
     virtual ~hkpBallSocketChainData();
     virtual int getNumConstraintInfos();

@@ -8,6 +8,19 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkQuaternion.h"
+#include "havok/hkbase/hkTransform.h"
+
+class hkQsTransform
+{
+public:
+    void copyToTransform(hkTransform & transform) const;
+
+    hkVector4 m_translation;
+    hkQuaternion m_rotation;
+    hkVector4 m_scale;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -19,18 +19,7 @@ namespace hkMath
     float max2(float a, float b);
 }
 
-template<typename T>
-class hkPadSpu
-{
-public:
-    T val() const;
-    operator T() const { return val(); }
-    T operator->() const { return m_value; }
-    void operator=(T value);
-
-private:
-    T m_value;
-};
+#include "havok/hkbase/hkPadSpuInline.h"
 
 class hkpJacobianSchema
 {
@@ -63,6 +52,10 @@ class hkpVelocityAccumulator;
 class hkpVelocityAccumulatorOffset
 {
 public:
+    hkpVelocityAccumulatorOffset() {}
+    hkpVelocityAccumulatorOffset(hkpVelocityAccumulator const * base, hkpVelocityAccumulator const * accumulator)
+        : m_offset(hkGetByteOffset(base, accumulator)) {}
+
     hkpVelocityAccumulator const & getAccumulator(hkpVelocityAccumulator const * base);
     int m_offset;
 };

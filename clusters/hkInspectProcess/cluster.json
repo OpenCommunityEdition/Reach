@@ -1,0 +1,407 @@
+{
+  "cluster": "hkInspectProcess",
+  "description": "havok/hkvisualize/hkInspectProcess.cpp (56 functions, 9208 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkInspectProcess.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkIArchive.h",
+    "src/havok/hkSceneData/hkxIndexBuffer.h",
+    "src/havok/hkvisualize/hkInspectProcess.h"
+  ],
+  "functions": [
+    {
+      "name": "?create@hkInspectProcess@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkInspectProcess@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84820ad0",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?registerProcess@hkInspectProcess@@SAXXZ",
+      "symbol": "?registerProcess@hkInspectProcess@@SAXXZ",
+      "rva": "0x84820b50",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??0hkInspectProcess@@QAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkInspectProcess@@QAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84820ba8",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?myTrackedObjectCallback@@YAXPAXPBVhkClass@@VhkBool@@0@Z",
+      "symbol": "?myTrackedObjectCallback@@YAXPAXPBVhkClass@@VhkBool@@0@Z",
+      "rva": "0x84820ca0",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??1hkInspectProcess@@UAA@XZ",
+      "symbol": "??1hkInspectProcess@@UAA@XZ",
+      "rva": "0x84820dc8",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?init@hkInspectProcess@@UAAXXZ",
+      "symbol": "?init@hkInspectProcess@@UAAXXZ",
+      "rva": "0x84820eb8",
+      "size_bytes": 312,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?step@hkInspectProcess@@UAAXM@Z",
+      "symbol": "?step@hkInspectProcess@@UAAXM@Z",
+      "rva": "0x84820ff0",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?getConsumableCommands@hkInspectProcess@@UAAXAAPAEAAH@Z",
+      "symbol": "?getConsumableCommands@hkInspectProcess@@UAAXAAPAEAAH@Z",
+      "rva": "0x848210e0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?consumeCommand@hkInspectProcess@@UAAXE@Z",
+      "symbol": "?consumeCommand@hkInspectProcess@@UAAXE@Z",
+      "rva": "0x84821110",
+      "size_bytes": 1012,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?_FindMemberItem@@YAPAXPAXABV?$hkArray@GUhkContainerHeapAllocator@@@@HW4Type@hkClassMember@@2PBV3@@Z",
+      "symbol": "?_FindMemberItem@@YAPAXPAXABV?$hkArray@GUhkContainerHeapAllocator@@@@HW4Type@hkClassMember@@2PBV3@@Z",
+      "rva": "0x84821508",
+      "size_bytes": 756,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?addTopLevelObject@hkInspectProcess@@QAAHPAXABVhkClass@@@Z",
+      "symbol": "?addTopLevelObject@hkInspectProcess@@QAAHPAXABVhkClass@@@Z",
+      "rva": "0x84821800",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?removeTopLevelObject@hkInspectProcess@@QAAHPAX@Z",
+      "symbol": "?removeTopLevelObject@hkInspectProcess@@QAAHPAX@Z",
+      "rva": "0x848218f0",
+      "size_bytes": 208,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?writeObject@hkInspectProcess@@QAAHPBXABVhkClass@@VhkBool@@AAV?$hkArray@UObjectPair@hkInspectProcess@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?writeObject@hkInspectProcess@@QAAHPBXABVhkClass@@VhkBool@@AAV?$hkArray@UObjectPair@hkInspectProcess@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x848219c0",
+      "size_bytes": 804,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??2hkInspectProcess@@SAPAXI@Z",
+      "symbol": "??2hkInspectProcess@@SAPAXI@Z",
+      "rva": "0x84821ce8",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?getName@hkInspectProcess@@SAPBDXZ",
+      "symbol": "?getName@hkInspectProcess@@SAPBDXZ",
+      "rva": "0x84821d50",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkInspectProcess@@UAAHXZ",
+      "symbol": "?getProcessTag@hkInspectProcess@@UAAHXZ",
+      "rva": "0x84821d60",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "merged_84821D70",
+      "symbol": "merged_84821D70",
+      "rva": "0x84821d70",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??3hkInspectProcess@@SAXPAX@Z",
+      "symbol": "??3hkInspectProcess@@SAXPAX@Z",
+      "rva": "0x84821db8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?getTrackedObjects@hkVisualDebugger@@QBAABV?$hkArray@UhkVisualDebuggerTrackedObject@@UhkContainerHeapAllocator@@@@XZ",
+      "symbol": "?getTrackedObjects@hkVisualDebugger@@QBAABV?$hkArray@UhkVisualDebuggerTrackedObject@@UhkContainerHeapAllocator@@@@XZ",
+      "rva": "0x84821e10",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?read16u@hkIArchive@@QAAGXZ",
+      "symbol": "?read16u@hkIArchive@@QAAGXZ",
+      "rva": "0x84821e20",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?read32u@hkIArchive@@QAAIXZ",
+      "symbol": "?read32u@hkIArchive@@QAAIXZ",
+      "rva": "0x84821e58",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?getClassReg@hkVisualDebugger@@QBAPBVhkVtableClassRegistry@@XZ",
+      "symbol": "?getClassReg@hkVisualDebugger@@QBAPBVhkVtableClassRegistry@@XZ",
+      "rva": "0x84821e90",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UObjectPair@hkInspectProcess@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UObjectPair@hkInspectProcess@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84821ea0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@UObjectPair@hkInspectProcess@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@UObjectPair@hkInspectProcess@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x84821ed0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?expandOne@?$hkArray@UObjectPair@hkInspectProcess@@UhkContainerHeapAllocator@@@@QAAAAUObjectPair@hkInspectProcess@@XZ",
+      "symbol": "?expandOne@?$hkArray@UObjectPair@hkInspectProcess@@UhkContainerHeapAllocator@@@@QAAAAUObjectPair@hkInspectProcess@@XZ",
+      "rva": "0x84821f30",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UGlobalFixup@hkObjectSerialize@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UGlobalFixup@hkObjectSerialize@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84821f80",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UhkVisualDebuggerTrackedObject@@@@QBAABUhkVisualDebuggerTrackedObject@@H@Z",
+      "symbol": "??A?$hkArrayBase@UhkVisualDebuggerTrackedObject@@@@QBAABUhkVisualDebuggerTrackedObject@@H@Z",
+      "rva": "0x84821fb0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAA@XZ",
+      "rva": "0x84822058",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAAAUObjectPair@hkInspectProcess@@H@Z",
+      "symbol": "??A?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAAAUObjectPair@hkInspectProcess@@H@Z",
+      "rva": "0x84822088",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QBAHXZ",
+      "rva": "0x84822130",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAXH@Z",
+      "rva": "0x84822140",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84822260",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?_expandOne@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAAAUObjectPair@hkInspectProcess@@AAVhkMemoryAllocator@@@Z",
+      "symbol": "?_expandOne@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAAAUObjectPair@hkInspectProcess@@AAVhkMemoryAllocator@@@Z",
+      "rva": "0x84822328",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UObjectPair@hkInspectProcess@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UObjectPair@hkInspectProcess@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x848223e8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAA@XZ",
+      "rva": "0x84822418",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??0?$hkArray@GUhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkArray@GUhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x84822588",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??0?$hkArray@EUhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkArray@EUhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x84822688",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QAA@XZ",
+      "rva": "0x84822788",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QAAAAUGlobalFixup@hkObjectSerialize@@H@Z",
+      "symbol": "??A?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QAAAAUGlobalFixup@hkObjectSerialize@@H@Z",
+      "rva": "0x848227b8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QBAHXZ",
+      "rva": "0x84822860",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UGlobalFixup@hkObjectSerialize@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UGlobalFixup@hkObjectSerialize@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84822870",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QAA@XZ",
+      "rva": "0x848228a0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UObjectPair@hkInspectProcess@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UObjectPair@hkInspectProcess@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84822a10",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UGlobalFixup@hkObjectSerialize@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UGlobalFixup@hkObjectSerialize@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84822a60",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QBAHXZ",
+      "rva": "0x84822ab0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84822ac8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84822b50",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??$destruct@UObjectPair@hkInspectProcess@@@hkArrayUtil@@SAXPAUObjectPair@hkInspectProcess@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UObjectPair@hkInspectProcess@@@hkArrayUtil@@SAXPAUObjectPair@hkInspectProcess@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84822be0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??$construct@UObjectPair@hkInspectProcess@@@hkArrayUtil@@SAXPAUObjectPair@hkInspectProcess@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UObjectPair@hkInspectProcess@@@hkArrayUtil@@SAXPAUObjectPair@hkInspectProcess@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84822c20",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?setOwnedData@?$hkArrayBase@G@@QAAXPAGHH@Z",
+      "symbol": "?setOwnedData@?$hkArrayBase@G@@QAAXPAGHH@Z",
+      "rva": "0x84822c90",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84822d98",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UObjectPair@hkInspectProcess@@@@QAAXXZ",
+      "rva": "0x84822e20",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QBAHXZ",
+      "rva": "0x84822e78",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UGlobalFixup@hkObjectSerialize@@@@QAAXXZ",
+      "rva": "0x84822e90",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??$destruct@UGlobalFixup@hkObjectSerialize@@@hkArrayUtil@@SAXPAUGlobalFixup@hkObjectSerialize@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UGlobalFixup@hkObjectSerialize@@@hkArrayUtil@@SAXPAUGlobalFixup@hkObjectSerialize@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84822ee8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    },
+    {
+      "name": "??_EhkInspectProcess@@W7AAPAXI@Z",
+      "symbol": "??_EhkInspectProcess@@W7AAPAXI@Z",
+      "rva": "0x84822f28",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkvisualize/hkInspectProcess.cpp"
+    }
+  ]
+}

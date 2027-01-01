@@ -1,0 +1,63 @@
+{
+  "cluster": "hkpReorientAction",
+  "description": "havok/hkputilities/hkpReorientAction.cpp (7 functions, 1776 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpReorientAction.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkputilities/hkpReorientAction.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpReorientAction@@QAA@XZ",
+      "symbol": "??0hkpReorientAction@@QAA@XZ",
+      "rva": "0x83f2fe20",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpReorientAction.cpp"
+    },
+    {
+      "name": "??0hkpReorientAction@@QAA@PAVhkpRigidBody@@ABVhkVector4@@1MM@Z",
+      "symbol": "??0hkpReorientAction@@QAA@PAVhkpRigidBody@@ABVhkVector4@@1MM@Z",
+      "rva": "0x83f2feb8",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkputilities/hkpReorientAction.cpp"
+    },
+    {
+      "name": "?applyAction@hkpReorientAction@@UAAXABVhkStepInfo@@@Z",
+      "symbol": "?applyAction@hkpReorientAction@@UAAXABVhkStepInfo@@@Z",
+      "rva": "0x83f2ff60",
+      "size_bytes": 548,
+      "tu_file": "src/havok/hkputilities/hkpReorientAction.cpp"
+    },
+    {
+      "name": "?clone@hkpReorientAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?clone@hkpReorientAction@@UBAPAVhkpAction@@ABV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@ABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f30188",
+      "size_bytes": 580,
+      "tu_file": "src/havok/hkputilities/hkpReorientAction.cpp"
+    },
+    {
+      "name": "?isNegative@hkMath@@YAHM@Z",
+      "symbol": "?isNegative@hkMath@@YAHM@Z",
+      "rva": "0x83f303d0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpReorientAction.cpp"
+    },
+    {
+      "name": "?applyAngularImpulse@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "symbol": "?applyAngularImpulse@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "rva": "0x83f30408",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkputilities/hkpReorientAction.cpp"
+    },
+    {
+      "name": "?getRigidBody@hkpUnaryAction@@QAAPAVhkpRigidBody@@XZ",
+      "symbol": "?getRigidBody@hkpUnaryAction@@QAAPAVhkpRigidBody@@XZ",
+      "rva": "0x83f30510",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpReorientAction.cpp"
+    }
+  ]
+}

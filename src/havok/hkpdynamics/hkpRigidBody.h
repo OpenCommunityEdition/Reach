@@ -34,6 +34,7 @@ public:
     virtual hkWorldOperation::Result setShape(hkpShape const * shape);
     virtual hkpRigidBody * clone() const;
     float getMass() const;
+    class hkVector4 const & getCenterOfMassLocal() const;
     class hkVector4 const & getCenterOfMassInWorld() const;
     class hkTransform const & getTransform() const;
     explicit hkpRigidBody(hkpRigidBodyCinfo const & info);

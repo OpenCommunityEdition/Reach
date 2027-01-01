@@ -1,8 +1,19 @@
 /* ---------- headers */
 
+#define HK_LIBRARY_BUILD
 #include "havok\hkvisualize\hkInspectProcess.h"
 
+#include "havok/hkbase/hkArrayStreamWriter.h"
+#include "havok/hkbase/hkClassMemberClass.h"
+#include "havok/hkvisualize/hkDisplaySerializeIStream.h"
+#include "havok/hkvisualize/hkDisplaySerializeOStream.h"
+#include "havok/hkvisualize/hkObjectSerialize.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkputilities/hkpPhysicsContext.h"
+
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Process\\hkInspectProcess.cpp"
 
 /* ---------- definitions */
 
@@ -10,7 +21,309 @@
 
 /* ---------- globals */
 
+int hkInspectProcess::m_tag;
+
 /* ---------- public code */
+
+hkProcess * hkInspectProcess::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkInspectProcess(contexts);
+}
+
+void hkInspectProcess::registerProcess()
+{
+    m_tag = hkProcessFactory::getInstance().registerProcess(getName(), create);
+}
+
+void myTrackedObjectCallback(void * ptr, hkClass const * klass, hkBool added, void * userHandle)
+{
+    hkInspectProcess * process = static_cast<hkInspectProcess *>(userHandle);
+    if (added)
+    {
+#line 29
+        HK_ASSERT(0x210f3135, klass && ptr);
+        process->addTopLevelObject(ptr, *klass);
+    }
+    else
+    {
+#line 34
+        HK_ASSERT(0x77833b63, ptr);
+        process->removeTopLevelObject(ptr);
+    }
+}
+
+hkInspectProcess::hkInspectProcess(hkArray<hkProcessContext *> const & contexts)
+    : hkProcess(true)
+{
+    m_owner = contexts.getSize() > 0 ? contexts[0]->m_owner : HK_NULL;
+    if (m_owner)
+    {
+        m_owner->addReference();
+        m_owner->addTrackedObjectCallback(myTrackedObjectCallback, this);
+    }
+}
+
+hkInspectProcess::~hkInspectProcess()
+{
+    if (m_owner)
+    {
+        hkArray<hkVisualDebuggerTrackedObject> const & objects = m_owner->getTrackedObjects();
+        for (int i = 0; i < objects.getSize(); ++i)
+        {
+            hkVisualDebuggerTrackedObject const & object = objects[i];
+            removeTopLevelObject(object.m_object);
+        }
+        m_owner->removeTrackedObjectCallback(myTrackedObjectCallback);
+        m_owner->removeReference();
+    }
+}
+
+void hkInspectProcess::init()
+{
+    if (m_owner)
+    {
+        int length = 13;
+        m_outStream->write32u(length);
+        m_outStream->write8u(32);
+        m_outStream->write64u(reinterpret_cast<hkUlong>(&hkClassClass));
+        m_outStream->write8u(hkStructureLayout::HostLayoutRules.m_bytesInPointer);
+        m_outStream->write8u(hkStructureLayout::HostLayoutRules.m_littleEndian);
+        m_outStream->write8u(hkStructureLayout::HostLayoutRules.m_reusePaddingOptimization);
+        m_outStream->write8u(hkStructureLayout::HostLayoutRules.m_emptyBaseClassOptimization);
+        hkArray<hkVisualDebuggerTrackedObject> const & trackedObjects = m_owner->getTrackedObjects();
+        for (int i = 0; i < trackedObjects.getSize(); ++i)
+        {
+            hkVisualDebuggerTrackedObject const & object = trackedObjects[i];
+            addTopLevelObject(object.m_object, *object.m_class);
+        }
+    }
+}
+
+void hkInspectProcess::step(float frameTime)
+{
+    hkArray<ObjectPair> written;
+    for (int i = 0; i < m_autoUpdate.getSize(); ++i)
+    {
+        written.setSize(0);
+        writeObject(m_autoUpdate[i].m_object, *m_autoUpdate[i].m_class, false, written);
+    }
+}
+
+void hkInspectProcess::getConsumableCommands(unsigned char *& commands, int & count)
+{
+    static unsigned char commandList[] = { 33, 34, 35, 36, 37 };
+    commands = commandList;
+    count = sizeof(commandList);
+}
+
+void * _FindMemberItem(void * ptr, hkArray<unsigned short> const & memberPath, int curMemberIndex,
+    hkClassMember::Type type, hkClassMember::Type subType, hkClassMember const * member)
+{
+    switch (type)
+    {
+    case hkClassMember::TYPE_BOOL:
+    case hkClassMember::TYPE_CHAR:
+    case hkClassMember::TYPE_INT8:
+    case hkClassMember::TYPE_UINT8:
+    case hkClassMember::TYPE_INT16:
+    case hkClassMember::TYPE_UINT16:
+    case hkClassMember::TYPE_INT32:
+    case hkClassMember::TYPE_UINT32:
+    case hkClassMember::TYPE_INT64:
+    case hkClassMember::TYPE_UINT64:
+    case hkClassMember::TYPE_REAL:
+    case hkClassMember::TYPE_VECTOR4:
+    case hkClassMember::TYPE_QUATERNION:
+    case hkClassMember::TYPE_ENUM:
+    case hkClassMember::TYPE_ULONG:
+    case hkClassMember::TYPE_FLAGS:
+    case hkClassMember::TYPE_HALF:
+#line 150
+        HK_ASSERT(0x0aa0ba0b, memberPath.getSize() == (curMemberIndex + 1));
+        return ptr;
+    case hkClassMember::TYPE_MATRIX3:
+    case hkClassMember::TYPE_ROTATION:
+    case hkClassMember::TYPE_QSTRANSFORM:
+    case hkClassMember::TYPE_MATRIX4:
+    case hkClassMember::TYPE_TRANSFORM:
+    {
+        int index = memberPath[curMemberIndex + 1];
+        float * vector = static_cast<float *>(ptr) + index * 4;
+        return _FindMemberItem(vector, memberPath, curMemberIndex + 1, hkClassMember::TYPE_VECTOR4, hkClassMember::TYPE_VOID, member);
+    }
+    case hkClassMember::TYPE_POINTER:
+        return HK_NULL;
+    case hkClassMember::TYPE_ARRAY:
+    case hkClassMember::TYPE_SIMPLEARRAY:
+    {
+        int index = memberPath[curMemberIndex + 1];
+        char ** array = static_cast<char **>(ptr);
+        char * element = *array + member->getArrayMemberSize() * index;
+        return _FindMemberItem(element, memberPath, curMemberIndex + 1, member->getSubType(), hkClassMember::TYPE_VOID, member);
+    }
+    case hkClassMember::TYPE_STRUCT:
+    {
+        hkClass const * klass = member && member->hasClass() ? &member->getStructClass() : HK_NULL;
+        if (klass)
+        {
+            int index = memberPath[curMemberIndex + 1];
+            hkClassMember const & childMember = klass->getMember(index);
+            return _FindMemberItem(static_cast<char *>(ptr) + childMember.getOffset(), memberPath, curMemberIndex + 1, childMember.getType(), childMember.getSubType(), &childMember);
+        }
+    }
+    }
+    return HK_NULL;
+}
+
+void hkInspectProcess::consumeCommand(unsigned char command)
+{
+    switch (command)
+    {
+    case 33:
+    case 34:
+    case 36:
+        break;
+    case 37:
+    {
+        unsigned __int64 objectId = m_inStream->read64u();
+        unsigned __int64 classID = m_inStream->read64u();
+        unsigned short pathLength = m_inStream->read16u();
+        hkArray<unsigned short> memberPath(pathLength);
+        memberPath.setSize(pathLength);
+        for (int i = 0; i < pathLength; ++i)
+            memberPath[i] = m_inStream->read16u();
+
+        unsigned int length = m_inStream->read32u();
+        hkArray<unsigned char> bytes(length);
+        bytes.setSize(length);
+        m_inStream->readRaw(bytes.begin(), length);
+        if (objectId > 0 && classID > 0 && memberPath.getSize() > 0 && length > 0)
+        {
+            char * objectData = reinterpret_cast<char *>(objectId);
+            hkClass * klass = reinterpret_cast<hkClass *>(classID);
+            hkClassMember const & member = klass->getMember(memberPath[0]);
+            void * address = _FindMemberItem(objectData + member.getOffset(), memberPath, 0, member.getType(), member.getSubType(), &member);
+            if (address)
+                hkString::memCpy(address, bytes.begin(), length);
+        }
+        break;
+    }
+    default:
+        break;
+    case 35:
+    {
+        unsigned __int64 objectId = m_inStream->read64u();
+        unsigned __int64 classID = m_inStream->read64u();
+        unsigned char updateFlags = m_inStream->read8u();
+        if (objectId > 0 && classID > 0)
+        {
+            void * object = reinterpret_cast<void *>(objectId);
+            hkClass * klass = reinterpret_cast<hkClass *>(classID);
+            hkArray<ObjectPair> seenObjects;
+            bool recurse = klass == &hkClassClass || (updateFlags & 2);
+            writeObject(object, *klass, recurse, seenObjects);
+            int const index = m_autoUpdate.getSize();
+            int num;
+            for (num = 0; num < index; ++num)
+            {
+                if (m_autoUpdate[num].m_object == object)
+                    break;
+            }
+            bool found = num != index;
+            if (updateFlags & 1)
+            {
+                if (!found)
+                {
+                    ObjectPair & pair = m_autoUpdate.expandOne();
+                    pair.m_class = klass;
+                    pair.m_object = object;
+                }
+            }
+            else if (found)
+                m_autoUpdate.removeAt(num);
+        }
+    }
+    }
+}
+
+int hkInspectProcess::addTopLevelObject(void * ptr, hkClass const & klass)
+{
+    int size = 17;
+    m_outStream->write32u(size);
+    hkClass const * actualClass = &klass;
+    if (m_owner->getClassReg() && klass.hasVtable())
+    {
+        actualClass = m_owner->getClassReg()->getClassFromVirtualInstance(ptr);
+        if (!actualClass)
+            actualClass = &klass;
+    }
+    m_outStream->write8u(33);
+    m_outStream->write64u(reinterpret_cast<hkUlong>(ptr));
+    m_outStream->write64u(reinterpret_cast<hkUlong>(actualClass));
+    return size;
+}
+
+int hkInspectProcess::removeTopLevelObject(void * ptr)
+{
+    int size = 9;
+    m_outStream->write32u(size);
+    m_outStream->write8u(34);
+    m_outStream->write64u(reinterpret_cast<hkUlong>(ptr));
+    int count = m_autoUpdate.getSize();
+    for (int i = 0; i < count; ++i)
+    {
+        if (m_autoUpdate[i].m_object == ptr)
+        {
+            m_autoUpdate.removeAt(i);
+            break;
+        }
+    }
+    return size;
+}
+
+int hkInspectProcess::writeObject(void const * ptr, hkClass const & klass, hkBool recurse, hkArray<ObjectPair> & written)
+{
+    hkStructureLayout layout(hkStructureLayout::MsvcWin32LayoutRules);
+    hkArray<hkObjectSerialize::GlobalFixup> globalRefs;
+    hkClass const * actualClass = &klass;
+    if (m_owner->getClassReg() && klass.hasVtable())
+    {
+        actualClass = m_owner->getClassReg()->getClassFromVirtualInstance(ptr);
+        if (!actualClass)
+            actualClass = &klass;
+    }
+    if (recurse)
+    {
+        int i = 0;
+        while (i < written.getSize() && written[i].m_object != ptr)
+            ++i;
+        if (i < written.getSize())
+            return 0;
+        ObjectPair & pair = written.expandOne();
+        pair.m_object = ptr;
+        pair.m_class = actualClass;
+    }
+    hkArray<char> data;
+    hkArrayStreamWriter stream(&data, hkArrayStreamWriter::ARRAY_INPLACE);
+    int bytes = hkObjectSerialize::writeObject(&stream, layout, reinterpret_cast<hkUlong>(ptr), ptr, *actualClass, globalRefs);
+    if (bytes != data.getSize() || bytes < 1)
+        return -1;
+    int packetSize = bytes + 1;
+    m_outStream->write32u(packetSize);
+    m_outStream->write8u(36);
+    m_outStream->writeRaw(data.begin(), data.getSize());
+    if (recurse)
+    {
+        for (int i = 0; i < globalRefs.getSize(); ++i)
+        {
+            hkObjectSerialize::GlobalFixup const & global = globalRefs[i];
+            void const * ptrOut = reinterpret_cast<void const *>(global.m_toID);
+            hkClass * klass = reinterpret_cast<hkClass *>(global.m_toClassID);
+            packetSize += writeObject(ptrOut, *klass, true, written);
+        }
+    }
+    return packetSize;
+}
 
 /* ---------- private code */
 

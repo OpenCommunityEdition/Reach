@@ -1,6 +1,11 @@
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkserialize\hkTextTagfileWriter.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Tagfile\\Text\\hkTextTagfileWriter.cpp"
 
 /* ---------- constants */
 
@@ -8,9 +13,405 @@
 
 /* ---------- prototypes */
 
+template class hkMapBase<hkDataObject::Handle, int, Context::HandleOps>;
+template class hkMap<hkDataObject::Handle, int, Context::HandleOps>;
+
 /* ---------- globals */
 
+
 /* ---------- public code */
+
+hkResult hkTextTagfileWriter::save(hkDataObject const & obj, hkStreamWriter * stream, AddDataObjectListener * listener)
+{
+    Context context(stream, listener);
+    context.scanObject(obj);
+    context.writeObject(obj);
+    return HK_SUCCESS;
+}
+
+Context::ListenerCache::ListenerCache(hkTagfileWriter::AddDataObjectListener * listener)
+    : m_listener(listener)
+{
+}
+
+Context::ListenerCache::~ListenerCache()
+{
+    for (int i = 0; i < m_objects.getSize(); ++i)
+    {
+        delete m_objects[i];
+    }
+}
+
+hkDataObject Context::ListenerCache::getCachedDataObject(hkDataObject const & obj)
+{
+    if (m_listener && !obj.isNull())
+    {
+        hkDataObject::Handle h = obj.getHandle();
+        int index = m_index.getWithDefault(h, -1);
+        if (index != -1)
+            return hkDataObject(m_objects[index]->getImplementation());
+    }
+    return obj;
+}
+
+hkDataObject Context::ListenerCache::callListenerAndCache(hkDataObject const & obj)
+{
+    if (m_listener && !obj.isNull())
+    {
+        hkDataObject::Handle h = obj.getHandle();
+#line 464
+        HK_ASSERT(0x36ed57e1, h.p0);
+        int index = m_index.getWithDefault(h, -1);
+        if (index == -1)
+        {
+            hkDataObject result = m_listener->addDataObject(obj);
+            if (result != obj)
+            {
+                m_index.insert(h, m_objects.getSize());
+                m_objects.expandOne() = new hkDataObject(result);
+                return result;
+            }
+        }
+        else
+        {
+            return hkDataObject(m_objects[index]->getImplementation());
+        }
+    }
+    return obj;
+}
+
+template<typename T>
+int worthPrinting(T const & value)
+{
+    if (value.getType() & hkDataObject::TYPE_ARRAY)
+    {
+        return value.asArray().getSize();
+    }
+    else if (value.getType() & hkDataObject::TYPE_TUPLE)
+    {
+        hkDataArray a = value.asArray();
+        int size = a.getSize();
+        for (int i = 0; i < size; ++i)
+        {
+            if (worthPrinting(a[i]))
+                return 1;
+        }
+        return 0;
+    }
+
+    switch (value.getType())
+    {
+    case hkDataObject::TYPE_BYTE:
+    case hkDataObject::TYPE_INT:
+        return value.asInt() != 0;
+    case hkDataObject::TYPE_REAL:
+        return value.asReal() != 0.0f;
+    case hkDataObject::TYPE_VEC_4:
+    case hkDataObject::TYPE_VEC_12:
+    case hkDataObject::TYPE_VEC_16:
+        return 1;
+    case hkDataObject::TYPE_OBJECT:
+    case hkDataObject::TYPE_STRUCT:
+        return !value.asObject().isNull();
+    case hkDataObject::TYPE_CSTRING:
+    {
+        char const * s = value.asString();
+        return s != HK_NULL;
+    }
+    case hkDataObject::TYPE_VOID:
+        return 0;
+    default:
+#line 68
+        HK_ASSERT(0x43e4b8f8, 0);
+    }
+    return 0;
+}
+
+void writeFloat(hkOstream & out, float value)
+{
+    hkStringBuf text;
+    text.printf("%g", value);
+    if (text.indexOf('.') == -1)
+        text += ".0";
+    out.write(text.cString(), text.getLength());
+}
+
+void writeReals(hkOstream & out, float const * values, int count)
+{
+    out.printf("<");
+    for (int i = 0; i < count; ++i)
+    {
+        if (i)
+            out.printf(", ");
+        writeFloat(out, values[i]);
+    }
+    out.printf(">");
+}
+
+Context::Context(hkStreamWriter * stream, hkTagfileWriter::AddDataObjectListener * listener)
+    : m_indentWidth(1), m_stream(stream), m_out(stream), m_cache(listener)
+{
+    m_indent.pushBack('\0');
+    m_indent.popBack();
+    hkDataObject::Handle nullHandle = { HK_NULL, HK_NULL };
+    m_indices.insert(nullHandle, 0);
+    m_details.expandOne().clear();
+    m_details[0].wasWritten = 1;
+}
+
+void Context::Details::clear()
+{
+    refCount = 0;
+    wasWritten = 0;
+}
+
+void Context::scanObject(hkDataObject const & input)
+{
+    hkDataObject obj = m_cache.callListenerAndCache(input);
+    if (!obj.isNull() && isFirstTimeSeeing(obj))
+        scanObjectMembers(obj);
+}
+
+int Context::isFirstTimeSeeing(hkDataObject const & obj)
+{
+    int isFirst = 0;
+    hkDataObject::Handle h = obj.getHandle();
+    {
+        int index = m_indices.getWithDefault(h, -1);
+        if (index == -1)
+        {
+            index = m_details.getSize();
+            m_indices.insert(h, index);
+            m_details.expandOne().clear();
+            isFirst = 1;
+        }
+        Details & data = m_details[index];
+        ++data.refCount;
+    }
+    return isFirst;
+}
+
+void Context::scanObjectMembers(hkDataObject const & obj)
+{
+    for (int it = obj.getMemberIterator(); obj.isValid(it); it = obj.getNextMember(it))
+    {
+        hkDataObject::Value value = obj.getMemberValue(it);
+        int basicType = value.getType() & hkDataObject::TYPE_BASIC_MASK;
+        if (basicType == hkDataObject::TYPE_STRUCT || basicType == hkDataObject::TYPE_OBJECT)
+        {
+            switch (value.getType())
+            {
+            case hkDataObject::TYPE_STRUCT:
+                scanObjectMembers(value.asObject());
+                break;
+            case hkDataObject::TYPE_OBJECT:
+                scanObject(value.asObject());
+                break;
+            case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_OBJECT:
+            case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_OBJECT:
+            {
+                hkDataArray a = value.asArray();
+                int size = a.getSize();
+                for (int i = 0; i < size; ++i)
+                    scanObject(a[i].asObject());
+                break;
+            }
+            case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_STRUCT:
+            case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_STRUCT:
+            {
+                hkDataArray a = value.asArray();
+                int size = a.getSize();
+                for (int i = 0; i < size; ++i)
+                    scanObjectMembers(a[i].asObject());
+                break;
+            }
+            default:
+#line 229
+                HK_ASSERT(0x6c5caf8e, 0);
+            }
+        }
+    }
+}
+
+void Context::writeObject(hkDataObject const & input)
+{
+    hkDataObject objectToWrite = m_cache.getCachedDataObject(input);
+    if (objectToWrite.isNull())
+    {
+        m_out.printf("*_0000");
+        return;
+    }
+    int index = getObjectIndex(objectToWrite);
+    if (index != -1)
+    {
+        Details & details = m_details[index];
+        if (details.wasWritten)
+        {
+            m_out.printf("*_%04i", index);
+            return;
+        }
+        m_out.printf("\n%s", getIndent());
+        if (details.refCount > 1)
+            m_out.printf("&_%04i ", index);
+        m_out.printf("{ ");
+        details.wasWritten = 1;
+        hkDataClass klass = objectToWrite.getClass();
+        m_out.printf("(%s, %i)", klass.getName(), klass.getVersion());
+    }
+    else
+    {
+        m_out.printf("\n%s{ ", getIndent());
+    }
+    writeObjectMembers(objectToWrite);
+    m_out.printf(" }");
+}
+
+char const * Context::getIndent() const
+{
+    return m_indent.begin();
+}
+
+int Context::getObjectIndex(hkDataObject const & obj) const
+{
+    return m_indices.getWithDefault(obj.getHandle(), -1);
+}
+
+void Context::writeObjectMembers(hkDataObject const & obj)
+{
+    pushIndent();
+    char const * separator = "";
+    for (int it = obj.getMemberIterator(); obj.isValid(it); it = obj.getNextMember(it))
+    {
+        hkDataObject::Value value = obj.getMemberValue(it);
+        if (worthPrinting(value))
+        {
+            m_out.printf("%s\n%s%s : ", separator, getIndent(), obj.getMemberName(it));
+            separator = ",";
+            writeValue(value);
+        }
+    }
+    popIndent();
+}
+
+void Context::pushIndent()
+{
+    m_indent.setSize(m_indent.getSize() + m_indentWidth, ' ');
+    m_indent.pushBack('\0');
+    m_indent.popBack();
+}
+
+void Context::popIndent()
+{
+    m_indent[m_indent.getSize() - m_indentWidth] = '\0';
+    m_indent.setSize(m_indent.getSize() - m_indentWidth);
+}
+
+template<typename T>
+void Context::writeValue(T const & value)
+{
+    switch (value.getType())
+    {
+    case hkDataObject::TYPE_VOID:
+#line 243
+        HK_ASSERT(0x7fe599dc, 0);
+        break;
+    case hkDataObject::TYPE_BYTE:
+    case hkDataObject::TYPE_INT:
+        m_out.printf("%i", value.asInt());
+        break;
+    case hkDataObject::TYPE_REAL:
+        writeFloat(m_out, value.asReal());
+        break;
+    case hkDataObject::TYPE_VEC_4:
+    case hkDataObject::TYPE_VEC_12:
+    case hkDataObject::TYPE_VEC_16:
+    {
+        int n = hkDataObject::getNumRealsFromType(value.getType());
+        writeReals(m_out, value.asVec(n), n);
+        break;
+    }
+    case hkDataObject::TYPE_OBJECT:
+        writeObject(value.asObject());
+        break;
+    case hkDataObject::TYPE_STRUCT:
+        m_out.printf("{ ");
+        writeObjectMembers(value.asObject());
+        m_out.printf(" }");
+        break;
+    case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_BYTE:
+    case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_INT:
+    case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_REAL:
+    case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_VEC_4:
+    case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_VEC_12:
+    case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_VEC_16:
+    case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_OBJECT:
+    case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_CSTRING:
+    case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_BYTE:
+    case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_INT:
+    case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_REAL:
+    case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_VEC_4:
+    case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_VEC_12:
+    case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_VEC_16:
+    case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_OBJECT:
+    case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_CSTRING:
+        pushIndent();
+        writeArray(value.asArray());
+        popIndent();
+        break;
+    case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_STRUCT:
+    case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_STRUCT:
+    {
+        hkDataArray a = value.asArray();
+        pushIndent();
+        m_out.printf("[");
+        hkDataClass classInfo = a.getClass();
+        hkArray<hkDataClass::MemberInfo, hkContainerTempAllocator> details(classInfo.getNumMembers());
+        classInfo.getAllMemberInfo(details);
+        for (int i = 0; i < details.getSize(); ++i)
+        {
+            if (details[i].m_type == hkDataObject::TYPE_VOID)
+                continue;
+            hkDataArray member = a.swizzleObjectMember(details[i].m_name);
+            m_out.printf("\n%s%s : ", m_indent.begin(), details[i].m_name);
+            writeArray(member);
+        }
+        m_out.printf("]");
+        popIndent();
+        break;
+    }
+    case hkDataObject::TYPE_CSTRING:
+        m_out.printf("\"%s\"", value.asString());
+        break;
+    default:
+#line 330
+        HK_ASSERT(0x43e4b8f8, 0);
+    }
+}
+
+void Context::writeArray(hkDataArray const & array)
+{
+    m_out.printf("[");
+    static int const wrapModLut[] = { 32, 32, 16, 16, 4, 1, 1, 1, -1, -1, 1 };
+    int wrapMod = array.getType() < 11 ? wrapModLut[array.getType()] : 1;
+    int wrap = wrapMod;
+    {
+        int size = array.getSize();
+        for (int i = 0; i < size; ++i)
+        {
+            writeValue(array[i]);
+            if (i != size - 1)
+            {
+                m_out.printf(", ");
+                if (--wrap == 0)
+                {
+                    m_out.printf("\n%s", getIndent());
+                    wrap = wrapMod;
+                }
+            }
+        }
+    }
+    m_out.printf("]");
+}
 
 /* ---------- private code */
 

@@ -30,6 +30,20 @@ public:
     hkBool isOk() const;
     void readArrayGeneric(void * buffer, int elementSize, int count);
 
+    unsigned short read16u()
+    {
+        unsigned short value;
+        readArrayGeneric(&value, sizeof(value), 1);
+        return value;
+    }
+
+    unsigned int read32u()
+    {
+        unsigned int value;
+        readArrayGeneric(&value, sizeof(value), 1);
+        return value;
+    }
+
     unsigned __int64 read64u()
     {
         unsigned __int64 value;

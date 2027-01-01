@@ -51,6 +51,12 @@ class hkpIslandPostCollideListener;
 class hkpContactListener;
 class hkpContactImpulseLimitBreachedListener;
 
+enum hkpEntityActivation
+{
+    HK_ENTITY_ACTIVATION_DO_NOT_ACTIVATE,
+    HK_ENTITY_ACTIVATION_ACTIVATE
+};
+
 class hkpWorld : public hkReferencedObject
 {
 public:
@@ -58,6 +64,7 @@ public:
     hkpProcessCollisionInput const * getCollisionInput() const;
     hkMultiThreadCheck & getMultiThreadCheck() const;
 
+    hkpEntity * addEntity(hkpEntity * entity, hkpEntityActivation activation = HK_ENTITY_ACTIVATION_ACTIVATE);
     hkBool removeEntity(hkpEntity * entity);
     float getCurrentTime() const;
     hkpBroadPhase * getBroadPhase();
@@ -65,6 +72,13 @@ public:
     void removeAction(class hkpAction * action);
     void addContactListener(hkpContactListener * listener);
     void removeContactListener(hkpContactListener * listener);
+    void getCinfo(hkpWorldCinfo & info) const;
+    void addWorldDeletionListener(hkpWorldDeletionListener * listener);
+    void removeWorldDeletionListener(hkpWorldDeletionListener * listener);
+    void addPhantomListener(hkpPhantomListener * listener);
+    void removePhantomListener(hkpPhantomListener * listener);
+    void addConstraintListener(hkpConstraintListener * listener);
+    void removeConstraintListener(hkpConstraintListener * listener);
     void addActionListener(hkpActionListener * listener);
     void removeActionListener(hkpActionListener * listener);
     class hkpPhysicsSystem * getWorldAsOneSystem() const;

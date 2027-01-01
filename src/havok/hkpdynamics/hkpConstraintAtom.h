@@ -117,12 +117,19 @@ struct hkpBridgeConstraintAtom : public hkpConstraintAtom
 {
     typedef void (*BuildJacobianFunc)(hkpConstraintData *, hkpConstraintQueryIn const &, hkpConstraintQueryOut &);
 
+    hkpBridgeConstraintAtom() : hkpConstraintAtom(TYPE_BRIDGE) {}
+    void init(hkpConstraintData * data);
+
     BuildJacobianFunc m_buildJacobianFunc;
     hkpConstraintData * m_constraintData;
 };
 
 struct hkpBridgeAtoms
 {
+    hkpBridgeAtoms() {}
+    hkpConstraintAtom const * getAtoms() const { return &m_bridgeAtom; }
+    int getSizeOfAllAtoms() const { return hkGetByteOffsetInt(this, &m_bridgeAtom + 1); }
+
     explicit hkpBridgeAtoms(hkFinishLoadedObjectFlag flag);
 
     hkpBridgeConstraintAtom m_bridgeAtom;

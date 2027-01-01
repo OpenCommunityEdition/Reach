@@ -1,187 +1,182 @@
 /* ---------- headers */
 
-#include "havok\hkpdynamics\hkpStiffSpringChainData.h"
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
+#include "havok/hkpdynamics/hkpConstraintChainInstanceAction.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#include "havok/hkpdynamics/hkpConstraintChainInstance.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h"
+#include "havok/hkbase/hkRadixSort.h"
+#include "havok/hkpdynamics/hkpStiffSpringChainData.h"
 
 /* ---------- constants */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Constraint\\Chain\\StiffSpring\\hkpStiffSpringChainData.cpp"
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkpStiffSpringChainData::hkpStiffSpringChainData()
+{
+    m_tau = 0.6f;
+    m_damping = 1.0f;
+    m_cfm = 0.1f * 1.192092896e-7f;
+    m_atoms.m_bridgeAtom.init(this);
+}
 
-/* ---------- reverse engineering */
+hkpStiffSpringChainData::hkpStiffSpringChainData(hkFinishLoadedObjectFlag flag)
+    : hkpConstraintChainData(flag), m_atoms(flag), m_infos(flag)
+{
+    if (flag.m_finishing)
+    {
+        m_atoms.m_bridgeAtom.init(this);
+    }
+}
 
-// const hkpStiffSpringChainData::`RTTI Complete Object Locator'; // "??_R4hkpStiffSpringChainData@@6B@"
-// hkpStiffSpringChainData::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpStiffSpringChainData@@8"
-// hkpStiffSpringChainData::`RTTI Base Class Array'; // "??_R2hkpStiffSpringChainData@@8"
-// hkpStiffSpringChainData::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpStiffSpringChainData@@8"
-// class hkpStiffSpringChainData::`RTTI Type Descriptor'; // "??_R0?AVhkpStiffSpringChainData@@@8"
+hkpStiffSpringChainData::~hkpStiffSpringChainData()
+{
+}
 
-// public: hkpStiffSpringChainData::hkpStiffSpringChainData(void);
-// public: hkpStiffSpringChainData::hkpStiffSpringChainData(class hkFinishLoadedObjectFlag);
-// public: virtual hkpStiffSpringChainData::~hkpStiffSpringChainData(void);
-// public: virtual int hkpStiffSpringChainData::getType(void) const;
-// public: void hkpStiffSpringChainData::addConstraintInfoInBodySpace(class hkVector4const &, class hkVector4const &, float);
-// public: virtual void hkpStiffSpringChainData::getConstraintInfo(struct hkpConstraintData::ConstraintInfo &) const;
-// public: virtual void hkpStiffSpringChainData::getRuntimeInfo(class hkBool, struct hkpConstraintData::RuntimeInfo &) const;
-// public: virtual void hkpStiffSpringChainData::buildJacobian(class hkpConstraintQueryIn const &, class hkpConstraintQueryOut &);
-// public: virtual class hkBool hkpStiffSpringChainData::isValid(void) const;
-// public: virtual int hkpStiffSpringChainData::getNumConstraintInfos(void);
-// merged_8466B748;
-// public: static void hkpStiffSpringChainData::operator delete(void *);
-// public: hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>(void);
-// public: hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: struct hkpStiffSpringChainData::ConstraintInfo & hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>::expandOne(void);
-// public: hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>(class hkFinishLoadedObjectFlag);
-// public: hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>(void);
-// public: int hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::getSize(void) const;
-// public: struct hkpStiffSpringChainData::ConstraintInfo & hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::_expandOne(class hkMemoryAllocator &);
-// public: hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>::~hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::~hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>(void);
-// public: void hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: int hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::construct<struct hkpStiffSpringChainData::ConstraintInfo>(struct hkpStiffSpringChainData::ConstraintInfo *, int, struct hkTraitBool<0>);
-// public: void hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::clear(void);
-// public: static void hkArrayUtil::destruct<struct hkpStiffSpringChainData::ConstraintInfo>(struct hkpStiffSpringChainData::ConstraintInfo *, int, struct hkTraitBool<0>);
+int hkpStiffSpringChainData::getType() const
+{
+    return BEGIN_CONSTRAINT_CHAIN_TYPES;
+}
 
-//public: hkpStiffSpringChainData::hkpStiffSpringChainData(void)
-//{
-//    mangled_ppc("??0hkpStiffSpringChainData@@QAA@XZ");
-//};
+void hkpStiffSpringChainData::addConstraintInfoInBodySpace(hkVector4 const & pivotInA, hkVector4 const & pivotInB, float springLength)
+{
+    ConstraintInfo & info = m_infos.expandOne();
+    info.m_pivotInA = pivotInA;
+    info.m_pivotInB = pivotInB;
+    info.m_springLength = springLength;
+}
 
-//public: hkpStiffSpringChainData::hkpStiffSpringChainData(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpStiffSpringChainData@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+void hkpStiffSpringChainData::getConstraintInfo(hkpConstraintData::ConstraintInfo & info) const
+{
+    info.m_atoms = m_atoms.getAtoms();
+    info.m_sizeOfAllAtoms = m_atoms.getSizeOfAllAtoms();
+    info.clear();
+    info.addHeader();
 
-//public: virtual hkpStiffSpringChainData::~hkpStiffSpringChainData(void)
-//{
-//    mangled_ppc("??1hkpStiffSpringChainData@@UAA@XZ");
-//};
+    int numConstraints = m_infos.getSize();
+    int sizeOfSchemas = sizeof(hkpJacobianStiffSpringChainSchema)
+        + numConstraints * sizeof(hkp1Lin2AngJacobian)
+        + numConstraints * sizeof(hkpConstraintChainTriple)
+        + (numConstraints + 1) * sizeof(hkVector4)
+        + (numConstraints + 1) * sizeof(hkpVelocityAccumulatorOffset);
+    sizeOfSchemas = (sizeOfSchemas + 15) & ~15;
+    int numSolverResults = numConstraints;
+    info.add(sizeOfSchemas, numSolverResults, numSolverResults);
+}
 
-//public: virtual int hkpStiffSpringChainData::getType(void) const
-//{
-//    mangled_ppc("?getType@hkpStiffSpringChainData@@UBAHXZ");
-//};
+void hkpStiffSpringChainData::getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const
+{
+    if (wantRuntime)
+    {
+        int resultsPerConstraint = 1;
+        info.m_numSolverResults = m_infos.getSize() * resultsPerConstraint;
+        info.m_sizeOfExternalRuntime = info.m_numSolverResults * sizeof(hkpSolverResults);
+    }
+    else
+    {
+        info.m_numSolverResults = 0;
+        info.m_sizeOfExternalRuntime = 0;
+    }
+}
 
-//public: void hkpStiffSpringChainData::addConstraintInfoInBodySpace(class hkVector4const &, class hkVector4const &, float)
-//{
-//    mangled_ppc("?addConstraintInfoInBodySpace@hkpStiffSpringChainData@@QAAXABVhkVector4@@0M@Z");
-//};
+void hkpStiffSpringChainData::buildJacobian(hkpConstraintQueryIn const & inNotValid, hkpConstraintQueryOut & out)
+{
+    hkpSolverResults * solverResults = static_cast<hkpSolverResults *>(inNotValid.m_constraintRuntime.val());
+    hkBeginConstraints(inNotValid, out, solverResults, sizeof(hkpSolverResults));
+    hkpConstraintQueryIn newIn = inNotValid;
+    newIn.m_constraintInstance = HK_NULL;
+    newIn.m_constraintRuntime = HK_NULL;
+    hkInplaceArray<hkpVelocityAccumulatorOffset, 32> accumulators;
 
-//public: virtual void hkpStiffSpringChainData::getConstraintInfo(struct hkpConstraintData::ConstraintInfo &) const
-//{
-//    mangled_ppc("?getConstraintInfo@hkpStiffSpringChainData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z");
-//};
+    {
+        hkp1Lin2AngJacobian * jac;
+        hkpConstraintChainInstance * chainInstance;
+        {
+#line 122
+            HK_ASSERT2(0xad677d6d, inNotValid.m_constraintInstance, "internal error");
+            chainInstance = reinterpret_cast<hkpConstraintChainInstance *>(inNotValid.m_constraintInstance.val());
+            hkpEntity * accumulatorBase = chainInstance->getEntityA();
+            hkpVelocityAccumulator const * base = hkAddByteOffsetConst(inNotValid.m_bodyA.val(), -accumulatorBase->m_solverData);
+#line 130
+            HK_ASSERT2(0xad5677dd, chainInstance->m_action->getWorld() == static_cast<hkpSimulationIsland*>(reinterpret_cast<hkpConstraintChainInstance*>(inNotValid.m_constraintInstance.val())->getOwner())->getWorld(), "The action and the chain instance must be both added to the world before running simulation.");
+            hkArray<hkpEntity *> const & entities = chainInstance->m_chainedEntities;
+            int numConstraints = entities.getSize() - 1;
+#line 135
+            HK_ASSERT2(0xad567755, numConstraints <= m_infos.getSize(), "Not enough pivot sets are specified in the hkChainConstraintData to handle all entities referenced by the hkpConstraintChainInstance.");
 
-//public: virtual void hkpStiffSpringChainData::getRuntimeInfo(class hkBool, struct hkpConstraintData::RuntimeInfo &) const
-//{
-//    mangled_ppc("?getRuntimeInfo@hkpStiffSpringChainData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z");
-//};
+            hkpEntity * rB = entities[0];
+            hkpMotion * motionB = rB->getMotion();
+            newIn.m_bodyB = hkAddByteOffsetConst(base, rB->m_solverData);
+            accumulators.pushBackUnchecked(hkpVelocityAccumulatorOffset(base, newIn.m_bodyB));
+            newIn.m_transformB = &motionB->getTransform();
+#line 144
+            HK_ASSERT(0xf0140201, &rB->getCollidable()->getTransform() == newIn.m_transformB);
+            newIn.m_rhsFactor = newIn.m_invMicroStepDeltaTime;
+            newIn.m_virtualMassFactor = 1.0f;
+            jac = hkJacobianStiffSpringChainSchema_getJacobians(out.m_jacobianSchemas.val());
+            for (int i = 0; i < numConstraints; ++i)
+            {
+                newIn.m_bodyA = newIn.m_bodyB;
+                newIn.m_transformA = newIn.m_transformB;
+                rB = entities[i + 1];
+                motionB = rB->getMotion();
+                newIn.m_bodyB = hkAddByteOffsetConst(base, rB->m_solverData);
+                accumulators.pushBack(hkpVelocityAccumulatorOffset(base, newIn.m_bodyB));
+                newIn.m_transformB = &motionB->getTransform();
+#line 164
+                HK_ASSERT(0xf0140201, &rB->getCollidable()->getTransform() == newIn.m_transformB);
 
-//public: virtual void hkpStiffSpringChainData::buildJacobian(class hkpConstraintQueryIn const &, class hkpConstraintQueryOut &)
-//{
-//    mangled_ppc("?buildJacobian@hkpStiffSpringChainData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z");
-//};
+                hkVector4 pivotAWorld, pivotBWorld;
+                pivotAWorld._setTransformedPos(*newIn.m_transformA, m_infos[i].m_pivotInA);
+                pivotBWorld._setTransformedPos(*newIn.m_transformB, m_infos[i].m_pivotInB);
 
-//public: virtual class hkBool hkpStiffSpringChainData::isValid(void) const
-//{
-//    mangled_ppc("?isValid@hkpStiffSpringChainData@@UBA?AVhkBool@@XZ");
-//};
+                // The bilateral row computes its own pivots after the chain transform pass.
+                hkp1dLinearBilateralConstraintInfo info;
+                info.m_pivotA.setTransformedPos(*newIn.m_transformA, m_infos[i].m_pivotInA);
+                info.m_pivotB.setTransformedPos(*newIn.m_transformB, m_infos[i].m_pivotInB);
+                float len;
+                {
+                    hkVector4 dir;
+                    dir.setSub4(info.m_pivotA, info.m_pivotB);
+                    len = dir.normalizeWithLength3();
+                    if (len > 0.0f)
+                    {
+                        info.m_direction = dir;
+                    }
+                    else
+                    {
+                        info.m_direction = hkTransform::getIdentity().getColumn(0);
+                        len = 0.0f;
+                    }
+                }
+                hkLoadVelocityAccumulators(newIn);
+                {
+                    float rhs = m_infos[i].m_springLength - len;
+                    hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema(info, newIn, *jac, rhs);
+                    ++jac;
+                }
+            }
 
-//public: virtual int hkpStiffSpringChainData::getNumConstraintInfos(void)
-//{
-//    mangled_ppc("?getNumConstraintInfos@hkpStiffSpringChainData@@UAAHXZ");
-//};
+#line 204
+            HK_ASSERT2(0xad674d4d, numConstraints == accumulators.getSize() - 1, "Number of chained constraints and number of velocity accumulators don't match.");
+            hkStiffSpringChainBuildJacobian(numConstraints, m_tau, m_damping, m_cfm, accumulators.begin(), base, jac, inNotValid, out);
+        }
+    }
+    hkEndConstraints();
+}
 
-//merged_8466B748
-//{
-//    mangled_ppc("merged_8466B748");
-//};
+hkBool hkpStiffSpringChainData::isValid() const
+{
+    return true;
+}
 
-//public: static void hkpStiffSpringChainData::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpStiffSpringChainData@@SAXPAX@Z");
-//};
-
-//public: hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UConstraintInfo@hkpStiffSpringChainData@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@UConstraintInfo@hkpStiffSpringChainData@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: struct hkpStiffSpringChainData::ConstraintInfo & hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@UConstraintInfo@hkpStiffSpringChainData@@UhkContainerHeapAllocator@@@@QAAAAUConstraintInfo@hkpStiffSpringChainData@@XZ");
-//};
-
-//public: hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UConstraintInfo@hkpStiffSpringChainData@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UConstraintInfo@hkpStiffSpringChainData@@@@QAA@XZ");
-//};
-
-//public: int hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UConstraintInfo@hkpStiffSpringChainData@@@@QBAHXZ");
-//};
-
-//public: struct hkpStiffSpringChainData::ConstraintInfo & hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UConstraintInfo@hkpStiffSpringChainData@@@@QAAAAUConstraintInfo@hkpStiffSpringChainData@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>::~hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UConstraintInfo@hkpStiffSpringChainData@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::~hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UConstraintInfo@hkpStiffSpringChainData@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct hkpStiffSpringChainData::ConstraintInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UConstraintInfo@hkpStiffSpringChainData@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: int hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UConstraintInfo@hkpStiffSpringChainData@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UConstraintInfo@hkpStiffSpringChainData@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkpStiffSpringChainData::ConstraintInfo>(struct hkpStiffSpringChainData::ConstraintInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UConstraintInfo@hkpStiffSpringChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpStiffSpringChainData@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkpStiffSpringChainData::ConstraintInfo>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UConstraintInfo@hkpStiffSpringChainData@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkpStiffSpringChainData::ConstraintInfo>(struct hkpStiffSpringChainData::ConstraintInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UConstraintInfo@hkpStiffSpringChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpStiffSpringChainData@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
+int hkpStiffSpringChainData::getNumConstraintInfos()
+{
+    return m_infos.getSize();
+}

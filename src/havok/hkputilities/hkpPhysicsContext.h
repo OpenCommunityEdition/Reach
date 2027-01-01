@@ -11,6 +11,8 @@
 /* ---------- definitions */
 
 #include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#include "havok/hkpdynamics/hkpWorldCallbackUtil.h"
 
 class hkpWorld;
 
@@ -27,6 +29,7 @@ class hkVisualDebugger;
 class hkProcessContext
 {
 public:
+    hkProcessContext();
     virtual ~hkProcessContext();
     virtual char const * getType() = 0;
     virtual void setOwner(hkVisualDebugger * owner);
@@ -37,13 +40,40 @@ public:
 };
 
 class hkpPhysicsContext : public hkReferencedObject, public hkProcessContext
+    , public hkpWorldDeletionListener, public hkpEntityListener, public hkpPhantomListener
+    , public hkpConstraintListener, public hkpActionListener
 {
 public:
+    hkpPhysicsContext();
+    static void registerAllPhysicsProcesses();
+    static void operator delete(void * p);
     virtual char const * getType();
+    virtual void setOwner(hkVisualDebugger * owner);
+    void addWorld(hkpWorld * world);
+    void removeWorld(hkpWorld * world);
+    int findWorld(hkpWorld * world);
+    virtual void worldDeletedCallback(hkpWorld * world);
+    virtual void entityAddedCallback(hkpEntity * entity);
+    virtual void entityRemovedCallback(hkpEntity * entity);
+    virtual void phantomAddedCallback(hkpPhantom * phantom);
+    virtual void phantomRemovedCallback(hkpPhantom * phantom);
+    virtual void constraintAddedCallback(hkpConstraintInstance * constraint);
+    virtual void constraintRemovedCallback(hkpConstraintInstance * constraint);
+    virtual void actionAddedCallback(hkpAction * action);
+    virtual void actionRemovedCallback(hkpAction * action);
     void addWorldAddedListener(hkpPhysicsContextWorldListener * listener);
     void removeWorldAddedListener(hkpPhysicsContextWorldListener * listener);
     int getNumWorlds();
     hkpWorld * getWorld(int index);
+
+protected:
+    virtual ~hkpPhysicsContext();
+    void addForInspection(hkpWorld * world);
+    void removeFromInspection(hkpWorld * world);
+
+    hkArray<hkpWorld *> m_worlds;
+    hkArray<hkpWorldCinfo> m_worldCinfos;
+    hkArray<hkpPhysicsContextWorldListener *> m_worldListeners;
 };
 
 /* ---------- prototypes */

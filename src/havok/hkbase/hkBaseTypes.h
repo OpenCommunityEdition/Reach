@@ -119,6 +119,9 @@ public:
     hkFlags() {}
     hkFlags(Storage value) : m_storage(value) {}
 
+    Storage get() const { return m_storage; }
+    void orWith(Storage mask) { m_storage |= mask; }
+    void andWith(Storage mask) { m_storage &= mask; }
     Storage get(Storage mask) const;
     bool allAreSet(Storage mask) const;
 

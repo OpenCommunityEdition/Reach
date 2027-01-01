@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkputilities\hkpRigidBodyInertiaViewer.h"
@@ -11,6 +12,221 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkArrayInline.h"
+
+
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkRotation.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkvisualize/hkDebugDisplay.h"
+
+int hkpRigidBodyInertiaViewer::m_tag;
+
+void hkpRigidBodyInertiaViewer::registerViewer()
+{
+    m_tag = hkProcessFactory::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpRigidBodyInertiaViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpRigidBodyInertiaViewer(contexts);
+}
+
+char const * hkpRigidBodyInertiaViewer::getName()
+{
+    return "Inertia Tensors";
+}
+
+int hkpRigidBodyInertiaViewer::getProcessTag()
+{
+    return m_tag;
+}
+
+hkpRigidBodyInertiaViewer::hkpRigidBodyInertiaViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+{
+}
+
+void hkpRigidBodyInertiaViewer::init()
+{
+    if (m_context)
+    {
+        int numWorlds = m_context->getNumWorlds();
+        for (int i = 0; i < numWorlds; ++i)
+        {
+            addWorld(m_context->getWorld(i));
+        }
+    }
+}
+
+hkpRigidBodyInertiaViewer::~hkpRigidBodyInertiaViewer()
+{
+    if (m_context)
+    {
+        int numWorlds = m_context->getNumWorlds();
+        for (int i = 0; i < numWorlds; ++i)
+        {
+            removeWorld(m_context->getWorld(i));
+        }
+    }
+}
+
+void hkpRigidBodyInertiaViewer::worldRemovedCallback(hkpWorld * world)
+{
+    removeWorld(world);
+}
+
+void hkpRigidBodyInertiaViewer::removeWorld(hkpWorld * world)
+{
+    world->markForWrite();
+    world->removeEntityListener(this);
+    world->removeWorldPostSimulationListener(this);
+
+    hkArray<hkpSimulationIsland *> const & activeIslands = world->getActiveSimulationIslands();
+    for (int i = 0; i < activeIslands.getSize(); ++i)
+    {
+        hkArray<hkpEntity *> const & entities = activeIslands[i]->getEntities();
+        for (int j = 0; j < entities.getSize(); ++j)
+        {
+            entityRemovedCallback(entities[j]);
+        }
+    }
+
+    hkArray<hkpSimulationIsland *> const & inactiveIslands = world->getInactiveSimulationIslands();
+    for (int i = 0; i < inactiveIslands.getSize(); ++i)
+    {
+        hkArray<hkpEntity *> const & entities = inactiveIslands[i]->getEntities();
+        for (int j = 0; j < entities.getSize(); ++j)
+        {
+            entityRemovedCallback(entities[j]);
+        }
+    }
+
+    if (world->getFixedIsland())
+    {
+        hkArray<hkpEntity *> const & entities = world->getFixedIsland()->getEntities();
+        for (int i = 0; i < entities.getSize(); ++i)
+        {
+            entityRemovedCallback(entities[i]);
+        }
+    }
+    world->unmarkForWrite();
+}
+
+void hkpRigidBodyInertiaViewer::worldAddedCallback(hkpWorld * world)
+{
+    addWorld(world);
+}
+
+void hkpRigidBodyInertiaViewer::addWorld(hkpWorld * world)
+{
+    world->markForWrite();
+    world->addEntityListener(this);
+    world->addWorldPostSimulationListener(this);
+
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getActiveSimulationIslands();
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                entityAddedCallback(entities[j]);
+            }
+        }
+    }
+
+    {
+        hkArray<hkpSimulationIsland *> const & islands = world->getInactiveSimulationIslands();
+        for (int i = 0; i < islands.getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = islands[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                entityAddedCallback(entities[j]);
+            }
+        }
+    }
+
+    if (world->getFixedIsland())
+    {
+        hkArray<hkpEntity *> const & entities = world->getFixedIsland()->getEntities();
+        for (int i = 0; i < entities.getSize(); ++i)
+        {
+            entityAddedCallback(entities[i]);
+        }
+    }
+    world->unmarkForWrite();
+}
+
+void hkpRigidBodyInertiaViewer::entityAddedCallback(hkpEntity * entity)
+{
+    hkpRigidBody * rigidBody = static_cast<hkpRigidBody *>(entity);
+    m_bodies.pushBack(rigidBody);
+}
+
+void hkpRigidBodyInertiaViewer::entityRemovedCallback(hkpEntity * entity)
+{
+    hkpRigidBody * rigidBody = static_cast<hkpRigidBody *>(entity);
+    int index = m_bodies.indexOf(rigidBody);
+    if (index >= 0)
+    {
+        m_bodies.removeAt(index);
+    }
+}
+
+void hkpRigidBodyInertiaViewer::postSimulationCallback(hkpWorld *)
+{
+    HK_MONITOR_TIMER("TthkpRigidBodyInertiaViewer");
+    HK_MONITOR_TIMER("TtgetProps");
+    m_boxes.setSize(m_bodies.getSize());
+    int numBoxes = 0;
+    for (int i = 0; i < m_bodies.getSize(); ++i)
+    {
+        float mass = m_bodies[i]->getMass();
+        if (mass != 0.0f)
+        {
+            hkMatrix3 inertiaLocal;
+            m_bodies[i]->getInertiaLocal(inertiaLocal);
+            float squaredY = (inertiaLocal(0, 0) - inertiaLocal(1, 1) + inertiaLocal(2, 2)) / mass * 6.0f;
+            float boxSizeY = squaredY < 0.0f ? 0.0f : hkMath::sqrt(squaredY);
+            float sz2 = inertiaLocal(0, 0) / mass * 12.0f - squaredY;
+            float z = sz2 < 0.0f ? 0.0f : hkMath::sqrt(sz2);
+            float sizeXSquared = inertiaLocal(2, 2) / mass * 12.0f - squaredY;
+            float x = sizeXSquared < 0.0f ? 0.0f : hkMath::sqrt(sizeXSquared);
+            float scale = 1.01f;
+            hkVector4 halfExtents;
+            halfExtents.set(scale * x * 0.5f, scale * boxSizeY * 0.5f, scale * z * 0.5f, 0.0f);
+
+            hkTransform t = m_bodies[i]->getTransform();
+            hkVector4 centerOfMass = m_bodies[i]->getCenterOfMassLocal();
+            hkVector4 worldCenter;
+            worldCenter.setRotatedDir(t.getRotation(), centerOfMass);
+            worldCenter.add4(t.getTranslation());
+            t.setTranslation(worldCenter);
+            m_boxes[numBoxes++].setParameters(halfExtents, t);
+        }
+    }
+    HK_MONITOR_TIMER("Et");
+
+    HK_MONITOR_TIMER("TtsendProps");
+    m_boxes.setSize(numBoxes);
+    hkArray<hkDisplayGeometry *> geometries;
+    geometries.setSize(m_boxes.getSize());
+    for (int i = m_boxes.getSize() - 1; i >= 0; --i)
+    {
+        geometries[i] = &m_boxes[i];
+    }
+    m_displayHandler->displayGeometry(geometries, 0xffff00ff, 0, m_tag);
+    HK_MONITOR_TIMER("Et");
+    HK_MONITOR_TIMER("Et");
+}
 
 /* ---------- private code */
 

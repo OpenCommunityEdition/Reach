@@ -14,6 +14,9 @@
 class hkpReorientAction : public hkpUnaryAction
 {
 public:
+    hkpReorientAction();
+    hkpReorientAction(class hkpRigidBody * body, hkVector4 const & rotationAxis,
+        hkVector4 const & upAxis, float strength, float damping);
     static hkClass const & staticClass();
 
     explicit hkpReorientAction(hkFinishLoadedObjectFlag flag)

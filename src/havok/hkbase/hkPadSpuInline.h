@@ -7,3 +7,9 @@ inline hkPadSpu<T>::operator T() const
 {
     return val();
 }
+
+template<typename T>
+inline T hkPadSpu<T>::operator->() const
+{
+    return m_value;
+}

@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkputilities/hkpContactPointViewer.h"
+
+class hkpMidphaseViewer : public hkpWorldViewerBase
+{
+public:
+    static void registerViewer();
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

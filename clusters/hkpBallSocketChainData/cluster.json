@@ -1,0 +1,185 @@
+{
+  "cluster": "hkpBallSocketChainData",
+  "description": "havok/hkpdynamics/hkpBallSocketChainData.cpp (24 functions, 4080 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkPadSpuInline.h",
+    "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.h",
+    "src/havok/hkpdynamics/hkpBallSocketChainData.h",
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintChainDataClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpBallSocketChainData@@QAA@XZ",
+      "symbol": "??0hkpBallSocketChainData@@QAA@XZ",
+      "rva": "0x846631c8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "??0hkpBallSocketChainData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpBallSocketChainData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84663270",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "??1hkpBallSocketChainData@@UAA@XZ",
+      "symbol": "??1hkpBallSocketChainData@@UAA@XZ",
+      "rva": "0x846632f0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "?getType@hkpBallSocketChainData@@UBAHXZ",
+      "symbol": "?getType@hkpBallSocketChainData@@UBAHXZ",
+      "rva": "0x84663338",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "?addConstraintInfoInBodySpace@hkpBallSocketChainData@@QAAXABVhkVector4@@0@Z",
+      "symbol": "?addConstraintInfoInBodySpace@hkpBallSocketChainData@@QAAXABVhkVector4@@0@Z",
+      "rva": "0x84663348",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpBallSocketChainData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "symbol": "?getConstraintInfo@hkpBallSocketChainData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "rva": "0x846633a0",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "?getRuntimeInfo@hkpBallSocketChainData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "symbol": "?getRuntimeInfo@hkpBallSocketChainData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "rva": "0x84663480",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "?buildJacobian@hkpBallSocketChainData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "symbol": "?buildJacobian@hkpBallSocketChainData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "rva": "0x84663510",
+      "size_bytes": 1752,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "?isValid@hkpBallSocketChainData@@UBA?AVhkBool@@XZ",
+      "symbol": "?isValid@hkpBallSocketChainData@@UBA?AVhkBool@@XZ",
+      "rva": "0x84663be8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "?getNumConstraintInfos@hkpBallSocketChainData@@UAAHXZ",
+      "symbol": "?getNumConstraintInfos@hkpBallSocketChainData@@UAAHXZ",
+      "rva": "0x84663c20",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "merged_84663C50",
+      "symbol": "merged_84663C50",
+      "rva": "0x84663c50",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "??3hkpBallSocketChainData@@SAXPAX@Z",
+      "symbol": "??3hkpBallSocketChainData@@SAXPAX@Z",
+      "rva": "0x84663c98",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84663cf0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84663d20",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "?expandOne@?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAAAAUConstraintInfo@hkpBallSocketChainData@@XZ",
+      "symbol": "?expandOne@?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAAAAUConstraintInfo@hkpBallSocketChainData@@XZ",
+      "rva": "0x84663d58",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84663da8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAA@XZ",
+      "rva": "0x84663db8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "?_expandOne@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAAAUConstraintInfo@hkpBallSocketChainData@@AAVhkMemoryAllocator@@@Z",
+      "symbol": "?_expandOne@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAAAUConstraintInfo@hkpBallSocketChainData@@AAVhkMemoryAllocator@@@Z",
+      "rva": "0x84663de8",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84663ea8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAA@XZ",
+      "rva": "0x84663ed8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84664048",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84664098",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "??$construct@UConstraintInfo@hkpBallSocketChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpBallSocketChainData@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UConstraintInfo@hkpBallSocketChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpBallSocketChainData@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84664120",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAXXZ",
+      "rva": "0x84664190",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpBallSocketChainData.cpp"
+    }
+  ]
+}

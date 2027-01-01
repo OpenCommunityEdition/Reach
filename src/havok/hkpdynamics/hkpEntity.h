@@ -116,6 +116,8 @@ public:
     virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
     explicit hkpEntity(hkFinishLoadedObjectFlag flag);
     virtual ~hkpEntity();
+    void addContactListener(hkpContactListener * listener);
+    void removeContactListener(hkpContactListener * listener);
     void addEntityListener(hkpEntityListener * listener);
     void removeEntityListener(hkpEntityListener * listener);
 

@@ -33,6 +33,7 @@ public:
     struct SimpleArray { void * m_data; int m_size; };
     struct HomogeneousArray { hkClass const * m_class; void * m_data; int m_size; };
 
+    hkClassMemberAccessor() {}
     hkClassMemberAccessor(void * obj, hkClassMember const * mem);
     hkClassMemberAccessor(hkVariant const & v, char const * memberName);
     hkClassMemberAccessor(void * obj, hkClass const & klass, char const * memberName);

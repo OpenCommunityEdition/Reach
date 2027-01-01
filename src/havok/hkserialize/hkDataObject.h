@@ -21,8 +21,23 @@ class hkDataObject
 public:
     enum Type
     {
+        TYPE_BYTE = 1,
+        TYPE_INT = 2,
+        TYPE_REAL = 3,
+        TYPE_VEC_4 = 4,
+        TYPE_VEC_8 = 5,
+        TYPE_VEC_12 = 6,
+        TYPE_VEC_16 = 7,
+        TYPE_OBJECT = 8,
+        TYPE_STRUCT = 9,
+        TYPE_CSTRING = 10,
+        TYPE_BASIC_MASK = 15,
+        TYPE_ARRAY = 16,
+        TYPE_TUPLE = 32,
         TYPE_VOID = 0
     };
+
+    static int getNumRealsFromType(Type type);
 
     struct Handle
     {
@@ -54,6 +69,7 @@ public:
 
     private:
         friend class hkDataObjectImpl;
+        friend class Reader;
         hkDataObjectImpl * m_impl;
         char const * m_name;
     };
@@ -275,6 +291,43 @@ public:
     virtual void setAll(hkHalf const * values, int count);
 };
 
+
+class hkDataWorld : public hkReferencedObject
+{
+public:
+    enum DataWorldType
+    {
+        TYPE_NATIVE,
+        TYPE_DICTIONARY
+    };
+
+    struct ClassCinfo
+    {
+        struct Member
+        {
+            char const * name;
+            hkDataObject::Type type;
+            int tupleSize;
+            char const * className;
+        };
+
+        ClassCinfo();
+        ~ClassCinfo();
+        char const * name;
+        int version;
+        hkDataClassImpl * parent;
+        hkArray<Member> members;
+    };
+
+    virtual hkDataClassImpl * newClass(ClassCinfo const & info) = 0;
+    virtual hkDataObjectImpl * newObject(hkDataClass const & klass) const = 0;
+    virtual hkDataArrayImpl * newArray(hkDataObject & object, hkDataClass::MemberInfo const & member) const = 0;
+    virtual hkEnum<DataWorldType, int> getType() const = 0;
+    virtual hkDataObject getContents() const = 0;
+    virtual void findAllClasses(hkArray<hkDataClassImpl *> & classes) const = 0;
+    virtual hkDataClassImpl * findClass(char const * name) const = 0;
+    virtual hkDataObject findObject(hkDataObject::Handle const & handle) const = 0;
+};
 
 /* ---------- prototypes */
 

@@ -1,6 +1,22 @@
+#define HK_LIBRARY_BUILD
 /* ---------- headers */
 
 #include "havok\hkbase\hkBaseSystem.h"
+
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkbase/hkSingletonInline.h"
+#include "havok/hkbase/hkMultiThreadCheck.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkDefaultError.h"
+#include "havok/hkbase/hkNativeFileSystem.h"
+#include "havok/hkbase/hkStringBuf.h"
+#include "havok/hkbase/hkSocket.h"
+#include "havok/hkbase/hkBufferedStreamReader.h"
+#include "havok/hkbase/hkBufferedStreamWriter.h"
+#include "havok/hkbase/hkStdioStreamReader.h"
+#include "havok/hkbase/hkStdioStreamWriter.h"
+
+#define __FILE_HAVOK__ ".\\System\\hkBaseSystem.cpp"
 
 /* ---------- constants */
 
@@ -8,9 +24,312 @@
 
 /* ---------- prototypes */
 
+void showKeycode(char const * text);
+void showHavokBuild();
+hkReferencedObject * hkDummySingletoncreate();
+
 /* ---------- globals */
 
+hkBool hkBaseSystemIsInitialized;
+hkBool hkBaseSystemInitVerbose = true;
+template<> hkDummySingleton * hkSingleton<hkDummySingleton>::s_instance = HK_NULL;
+static hkSingletonInitNode hkSingletonRegisterhkDummySingleton("hkDummySingleton", hkDummySingletoncreate, reinterpret_cast<void **>(&hkDummySingleton::s_instance));
+
+
 /* ---------- public code */
+
+void hkGetHardwareInfo(hkHardwareInfo & info)
+{
+    info.m_numThreads = 6;
+}
+
+void hkBaseSystem::initSingletons()
+{
+    hkSingletonInitNode ** tail = &hkSingletonInitList;
+    hkSingletonInitNode * cur = *tail;
+    hkArray<hkSingletonInitNode *, hkContainerTempAllocator> again;
+    if (!cur)
+    {
+        printf("\n*****************************************************************\n");
+        printf("Havok Error:\n");
+        printf("The singletons list is empty - the static variable constructors have\n");
+        printf("not been called. Check that the global constructor chain has been called.\n");
+        printf("Hint: if you are using Metrowerks, check that you have called mwInit()\n");
+        printf("prior to calling hkBaseSystem::init().\n");
+        printf("*****************************************************************\n");
+        __debugbreak();
+    }
+    while (cur)
+    {
+        if (!*cur->m_instance && cur->m_create)
+        {
+            hkReferencedObject * obj = cur->m_create();
+            if (obj)
+            {
+                *cur->m_instance = obj;
+                tail = &cur->m_next;
+                cur = cur->m_next;
+            }
+            else
+            {
+                again.pushBack(cur);
+                cur = cur->m_next;
+                (*tail)->m_next = HK_NULL;
+                *tail = cur;
+            }
+        }
+        else
+        {
+            tail = &cur->m_next;
+            cur = cur->m_next;
+        }
+    }
+    while (again.getSize())
+    {
+        int origSize = again.getSize();
+        for (int i = origSize - 1; i >= 0; --i)
+        {
+            cur = again[i];
+#line 231
+            HK_ASSERT(0x491ec52a, cur->m_next == HK_NULL);
+            hkReferencedObject * obj = cur->m_create();
+            if (obj)
+            {
+                *cur->m_instance = obj;
+                *tail = cur;
+                tail = &cur->m_next;
+                again.removeAt(i);
+            }
+        }
+#line 243
+        HK_ASSERT2(0x14db3060, again.getSize() < origSize, "cycle detected in singleton construction");
+    }
+}
+
+void hkBaseSystem::quitSingletons()
+{
+    hkInplaceArray<hkSingletonInitNode *, 128> nodes;
+    hkSingletonInitNode * cur = hkSingletonInitList;
+    while (cur)
+    {
+        nodes.pushBack(cur);
+        cur = cur->m_next;
+    }
+    for (int i = nodes.getSize() - 1; i >= 0; --i)
+    {
+        hkReferencedObject * obj = static_cast<hkReferencedObject *>(*nodes[i]->m_instance);
+        if (obj)
+        {
+            obj->removeReferenceLockUnchecked();
+            *nodes[i]->m_instance = HK_NULL;
+        }
+    }
+}
+
+hkResult hkBaseSystem::init(hkMemoryRouter * router, void (*report)(char const *, void *), void * context)
+{
+    if (hkBaseSystemIsInitialized == false)
+    {
+        initThread(router);
+        hkFileSystem::replaceInstance(new hkNativeFileSystem);
+        hkSingleton<hkError>::replaceInstance(new hkDefaultError(report, context));
+        initSingletons();
+        hkDummySingleton::getInstance().forceLinkage();
+        hkBaseSystemIsInitialized = true;
+        showHavokBuild();
+        hkMultiThreadCheck::staticInit();
+    }
+    return HK_SUCCESS;
+}
+
+void showHavokBuild()
+{
+    if (hkBaseSystemInitVerbose)
+    {
+        printf("------------------------------------------------------------------\n");
+        printf(" Havok - Build (%d)\n", 20090926);
+        printf(" Version %d.%d.%d (%s)\n", 7, 0, 0, "r1");
+        printf(" Base system initialized.   \n");
+        printf("------------------------------------------------------------------\n");
+        printf("Havok License Keys:\n");
+        showKeycode(HK_PHYSICS_KEYCODE);
+        showKeycode(HK_ANIMATION_KEYCODE);
+        showKeycode(HK_BEHAVIOR_KEYCODE);
+        showKeycode(HK_DESTRUCTION_KEYCODE);
+        showKeycode(HK_CLOTH_KEYCODE);
+        showKeycode(HK_AI_KEYCODE);
+        printf("------------------------------------------------------------------\n");
+    }
+}
+
+void showKeycode(char const * text)
+{
+    if (!text || !*text)
+    {
+        return;
+    }
+    int const capacity = 20;
+    char expiration[capacity];
+    char nameBuffer[capacity];
+    while (*text && *text++ != ':')
+    {
+    }
+    char * datePtr = expiration;
+    while (*text && datePtr - expiration < capacity - 1 && *text != '.')
+    {
+        *datePtr++ = *text++;
+    }
+    *datePtr = 0;
+    char * namePtr = nameBuffer;
+    ++text;
+    while (*text && namePtr - nameBuffer < capacity - 1 && *text != '.')
+    {
+        *namePtr++ = *text++;
+    }
+    *namePtr = 0;
+    ++text;
+    printf(" %-11s : %s (expires %s)\n", nameBuffer, text, expiration);
+}
+
+hkResult hkBaseSystem::initThread(hkMemoryRouter * router)
+{
+    hkMemoryRouter::replaceInstance(router);
+    hkMonitorStream::init();
+    return HK_SUCCESS;
+}
+
+hkResult hkBaseSystem::quitThread()
+{
+    if (hkMonitorStream * stream = hkMonitorStream::getInstancePtr())
+    {
+        stream->quit();
+    }
+    if (hkMemoryRouter * router = hkMemoryRouter::getInstancePtr())
+    {
+        hkMemoryRouter::replaceInstance(HK_NULL);
+    }
+    return HK_SUCCESS;
+}
+
+hkResult hkBaseSystem::quit()
+{
+    hkResult result = HK_SUCCESS;
+    if (hkBaseSystemIsInitialized)
+    {
+        hkMultiThreadCheck::staticQuit();
+        hkReferencedObject::setLockMode(hkReferencedObject::LOCK_MODE_NONE);
+        quitSingletons();
+        if (hkSocket::s_platformNetInitialized && hkSocket::s_platformNetQuit)
+        {
+            hkSocket::s_platformNetQuit();
+            hkSocket::s_platformNetInitialized = false;
+        }
+        hkSingleton<hkError>::replaceInstance(HK_NULL);
+        hkFileSystem::replaceInstance(HK_NULL);
+        quitThread();
+        hkBaseSystemIsInitialized = false;
+    }
+    return result;
+}
+
+hkBool hkBaseSystem::isInitialized()
+{
+    return hkBaseSystemIsInitialized;
+}
+
+hkReferencedObject * hkDummySingletoncreate()
+{
+    return new hkDummySingleton;
+}
+
+hkBool hkBool::operator==(bool value) const
+{
+    return m_bool == value;
+}
+
+void * hkReferencedObject::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+    object->m_memSizeAndFlags = static_cast<hkUint16>(size);
+    return object;
+}
+
+hkResult hkFileSystem::listDirectory(char const *, DirectoryListing &)
+{
+    return HK_FAILURE;
+}
+
+hkStreamReader * hkNativeFileSystem::openReader(char const * name)
+{
+    hkStringBuf path;
+    hkStreamReader * reader = new hkStdioStreamReader(havokToPlatformConvertPath(name, path));
+    if (reader->markSupported() == false)
+    {
+        hkStreamReader * buffered = new hkBufferedStreamReader(reader, 4096);
+        reader->removeReference();
+        return buffered;
+    }
+    return reader;
+}
+
+hkStringBuf::hkStringBuf()
+{
+    setLength(0);
+    m_string[0] = 0;
+}
+
+void hkStringBuf::setLength(int length)
+{
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Common/Base/Container/String/hkStringBuf.inl"
+#line 11
+    HK_ASSERT(0x3b46ed0d, length >= 0);
+    m_string.setSize(length + 1);
+    m_string[length] = 0;
+}
+
+hkMemoryAllocator & hkContainerTempAllocator::get(void *)
+{
+    return hkMemoryRouter::getInstance().temp();
+}
+
+hkMemoryAllocator & hkMemoryRouter::temp()
+{
+    return *m_temp;
+}
+
+void * hkStreamReader::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    hkStreamReader * reader = static_cast<hkStreamReader *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+    reader->m_memSizeAndFlags = static_cast<hkUint16>(size);
+    return reader;
+}
+
+hkStreamWriter * hkNativeFileSystem::openWriter(char const * name)
+{
+    hkStringBuf path;
+    hkStreamWriter * writer = new hkStdioStreamWriter(havokToPlatformConvertPath(name, path));
+    hkStreamWriter * buffered = new hkBufferedStreamWriter(writer, 4096);
+    writer->removeReference();
+    return buffered;
+}
+
+char const * hkNativeFileSystem::havokToPlatformConvertPath(char const * path, hkStringBuf & result)
+{
+    return s_havokToPlatformConvert(path, result);
+}
+
+hkResult hkNativeFileSystem::listDirectory(char const * path, DirectoryListing & listing)
+{
+    return s_listDirectory(path, listing);
+}
+
+hkStringBuf::~hkStringBuf()
+{
+}
+
 
 /* ---------- private code */
 

@@ -15,6 +15,10 @@ class hkSocket : public hkReferencedObject
 public:
     enum SOCKET_EVENTS;
 
+
+    hkStreamReader & getReader() { return m_reader; }
+    hkStreamWriter & getWriter() { return m_writer; }
+
     class ReaderAdapter : public hkStreamReader
     {
     public:
@@ -49,6 +53,7 @@ public:
 
 protected:
     hkSocket();
+private:
     ReaderAdapter m_reader;
     WriterAdapter m_writer;
 };

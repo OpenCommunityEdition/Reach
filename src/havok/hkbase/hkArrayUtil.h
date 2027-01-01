@@ -159,6 +159,8 @@ public:
         DONT_DEALLOCATE_FLAG = 0x80000000
     };
 
+    static void operator delete(void * p);
+
     inline hkArrayBase()
         : m_data(HK_NULL), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG)
     {
@@ -189,6 +191,14 @@ public:
     T const & operator[](int i) const;
 
     void setSizeUnchecked(int size);
+
+    inline void _setSize(hkMemoryAllocator & alloc, int size, T const & fillValue)
+    {
+        _reserve(alloc, size);
+        hkArrayUtil::destruct(m_data + size, m_size - size, typename hkIsPodType<T>::type());
+        hkArrayUtil::constructWithCopy(m_data + m_size, size - m_size, fillValue, typename hkIsPodType<T>::type());
+        m_size = size;
+    }
 
     inline void setOwnedData(T * data, int size, int capacity)
     {

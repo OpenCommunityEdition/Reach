@@ -43,6 +43,7 @@ public:
 
 private:
     friend class hkRootLevelContainer;
+    friend class hkMemoryResourceHandle;
     friend class hkxNode;
     friend class hkxAttributeHolder;
     friend struct hkxAttributeGroup;

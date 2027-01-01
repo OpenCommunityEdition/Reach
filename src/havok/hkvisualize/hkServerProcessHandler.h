@@ -25,6 +25,16 @@ public:
         DELETE_PROCESS = 0xc3
     };
 
+    hkArray<hkProcess *> const & getProcessList() const { return m_processes; }
+
+    static void * operator new(unsigned int size)
+    {
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+        hkReferencedObject * object = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+        object->m_memSizeAndFlags = static_cast<hkUint16>(size);
+        return object;
+    }
+
     static void operator delete(void * p)
     {
         hkReferencedObject * object = static_cast<hkReferencedObject *>(p);

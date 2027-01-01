@@ -34,7 +34,9 @@ public:
     };
 
     hkStreamWriter();
+#ifndef HK_LIBRARY_BUILD
     virtual ~hkStreamWriter();
+#endif
 #ifdef HK_LIBRARY_BUILD
     static void * operator new(unsigned int size);
     static void * operator new(unsigned int, void * storage) { return storage; }

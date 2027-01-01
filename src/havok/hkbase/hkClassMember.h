@@ -76,6 +76,8 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
+    char const * getName() const;
+    hkClass const * getClass() const;
     int getOffset() const;
     void setOffset(int offset) { m_offset = static_cast<unsigned short>(offset); }
     int getCstyleArraySize() const;

@@ -6,6 +6,8 @@
 #include "havok/hkbase/hkArrayUtil.h"
 
 
+#include "havok/hkbase/hkResult.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -46,6 +48,8 @@ public:
         hkArrayBase<Entry> m_entries;
         hkMemoryAllocator * m_allocator;
     };
+
+    virtual hkResult listDirectory(char const * path, DirectoryListing & listing);
 };
 
 template<>

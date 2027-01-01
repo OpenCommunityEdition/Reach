@@ -10,6 +10,7 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkArrayUtil.h"
 #include "havok/hkbase/hkOArchive.h"
 
 class hkVector4;
@@ -19,6 +20,7 @@ class hkDisplayGeometry;
 class hkDisplaySerializeOStream : public hkOArchive
 {
 public:
+    explicit hkDisplaySerializeOStream(hkArray<char> & buffer);
     explicit hkDisplaySerializeOStream(hkStreamWriter * stream);
     static void * operator new(unsigned int size)
     {

@@ -1,575 +1,272 @@
-/* ---------- headers */
-
-#include "havok\hkserialize\hkPackfileWriter.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkPackfileWriter::`RTTI Complete Object Locator'; // "??_R4hkPackfileWriter@@6B@"
-// public: static char const *const hkPackfileWriter::SECTION_TAG_DATA; // "?SECTION_TAG_DATA@hkPackfileWriter@@2PBDB"
-// public: static char const *const hkPackfileWriter::SECTION_TAG_TYPES; // "?SECTION_TAG_TYPES@hkPackfileWriter@@2PBDB"
-
-// public: hkPackfileWriter::hkPackfileWriter(void);
-// public: virtual hkPackfileWriter::~hkPackfileWriter(void);
-// public: virtual void hkPackfileWriter::setContentsWithRegistry(void const *, class hkClass const &, class hkVtableClassRegistry const *, class hkPackfileWriter::AddObjectListener *);
-// public: virtual void hkPackfileWriter::setContents(void const *, class hkClass const &, class hkPackfileWriter::AddObjectListener *);
-// public: virtual void hkPackfileWriter::addImport(void const *, char const *);
-// public: virtual void hkPackfileWriter::addExport(void const *, char const *);
-// protected: unsigned int hkPackfileWriter::sectionTagToIndex(char const *);
-// protected: unsigned int hkPackfileWriter::findSectionFor(void const *, class hkClass const &, char const *);
-// protected: void hkPackfileWriter::addPendingWrite(void const *, class hkClass const &, void const *, class hkClass const &, char const *);
-// protected: int hkPackfileWriter::notDuplicateMetaData(void const *, class hkClass const *);
-// protected: void hkPackfileWriter::addObject(void const *, class hkClass const &, class hkVtableClassRegistry const *, class hkPackfileWriter::AddObjectListener *, char const *);
-// class hkClass const * getExactClass(void const *, class hkClass const &, class hkVtableClassRegistry const *);
-// void chasePointers(void const *, class hkClass const &, class hkRelocationInfo &);
-// public: virtual void hkPackfileWriter::addSection(char const *);
-// public: virtual void hkPackfileWriter::setSectionForPointer(void const *, char const *);
-// public: virtual void hkPackfileWriter::setSectionForClass(class hkClass const &, char const *);
-// public: static void hkPackfileWriter::getCurrentVersion(char *, int);
-// merged_846F5020;
-// public: hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator>::~hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator>(void);
-// public: hkStringMap<class hkClassEnum const *>::~hkStringMap<class hkClassEnum const *>(void);
-// public: hkPointerMap<void const *, void const *, struct hkContainerHeapAllocator>::~hkPointerMap<void const *, void const *, struct hkContainerHeapAllocator>(void);
-// public: hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>::~hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>(void);
-// public: hkStringMap<unsigned int>::~hkStringMap<unsigned int>(void);
-// public: hkSerializeMultiMap<void const *, int>::~hkSerializeMultiMap<void const *, int>(void);
-// public: virtual hkOffsetOnlyStreamWriter::~hkOffsetOnlyStreamWriter(void);
-// public: hkArray<struct hkPackfileWriter::PendingWrite, struct hkContainerHeapAllocator>::hkArray<struct hkPackfileWriter::PendingWrite, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<struct hkPackfileWriter::PendingWrite, struct hkContainerHeapAllocator>::pushBack(struct hkPackfileWriter::PendingWrite const &);
-// public: class hkBool hkPointerMap<void const *, int, struct hkContainerHeapAllocator>::hasKey(void const *) const;
-// public: hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator>::hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator>(void);
-// public: hkStringMap<class hkClassEnum const *>::hkStringMap<class hkClassEnum const *>(void);
-// public: void hkStringMap<class hkClassEnum const *>::insert(char const *, class hkClassEnum const *);
-// public: class hkClassEnum const * hkStringMap<class hkClassEnum const *>::getWithDefault(char const *, class hkClassEnum const *) const;
-// public: hkPointerMap<void const *, void const *, struct hkContainerHeapAllocator>::hkPointerMap<void const *, void const *, struct hkContainerHeapAllocator>(void);
-// public: int hkPointerMap<void const *, void const *, struct hkContainerHeapAllocator>::insert(void const *, void const *);
-// public: hkArray<char *, struct hkContainerHeapAllocator>::hkArray<char *, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<char *, struct hkContainerHeapAllocator>::pushBack(char *const &);
-// public: enum hkResult hkStringMap<int>::get(char const *, int *) const;
-// public: hkArray<struct hkVariant, struct hkContainerHeapAllocator>::hkArray<struct hkVariant, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<struct hkVariant, struct hkContainerHeapAllocator>::pushBack(struct hkVariant const &);
-// public: hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>::hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>(void);
-// public: int hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>::insert(void const *, unsigned int);
-// public: class hkBool hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>::hasKey(void const *) const;
-// public: unsigned int hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>::getWithDefault(void const *, unsigned int) const;
-// public: hkStringMap<unsigned int>::hkStringMap<unsigned int>(void);
-// public: void hkStringMap<unsigned int>::insert(char const *, unsigned int);
-// public: unsigned int hkStringMap<unsigned int>::getWithDefault(char const *, unsigned int) const;
-// public: hkSerializeMultiMap<void const *, int>::hkSerializeMultiMap<void const *, int>(void);
-// public: hkArray<struct hkSerializeMultiMap<void const *, int>::Value, struct hkContainerHeapAllocator>::hkArray<struct hkSerializeMultiMap<void const *, int>::Value, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkPackfileWriter::PendingWrite>::hkArrayBase<struct hkPackfileWriter::PendingWrite>(void);
-// public: void hkArrayBase<struct hkPackfileWriter::PendingWrite>::_pushBack(class hkMemoryAllocator &, struct hkPackfileWriter::PendingWrite const &);
-// public: hkArray<struct hkPackfileWriter::PendingWrite, struct hkContainerHeapAllocator>::~hkArray<struct hkPackfileWriter::PendingWrite, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkPackfileWriter::PendingWrite>::~hkArrayBase<struct hkPackfileWriter::PendingWrite>(void);
-// public: hkArrayBase<char *>::hkArrayBase<char *>(void);
-// public: void hkArrayBase<char *>::_pushBack(class hkMemoryAllocator &, char *const &);
-// public: hkArray<char *, struct hkContainerHeapAllocator>::~hkArray<char *, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<char *>::~hkArrayBase<char *>(void);
-// public: hkArrayBase<struct hkVariant>::hkArrayBase<struct hkVariant>(void);
-// public: void hkArrayBase<struct hkVariant>::_pushBack(class hkMemoryAllocator &, struct hkVariant const &);
-// public: hkArray<struct hkVariant, struct hkContainerHeapAllocator>::~hkArray<struct hkVariant, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkVariant>::~hkArrayBase<struct hkVariant>(void);
-// public: hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>(void);
-// public: hkArray<struct hkSerializeMultiMap<void const *, int>::Value, struct hkContainerHeapAllocator>::~hkArray<struct hkSerializeMultiMap<void const *, int>::Value, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::~hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>(void);
-// public: int hkSerializeMultiMap<void const *, int>::insert(void const *, int const &);
-// public: void hkArray<struct hkPackfileWriter::PendingWrite, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<char *, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<struct hkVariant, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<struct hkSerializeMultiMap<void const *, int>::Value, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: int hkArrayBase<struct hkPackfileWriter::PendingWrite>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkPackfileWriter::PendingWrite>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::constructWithCopy<struct hkPackfileWriter::PendingWrite>(struct hkPackfileWriter::PendingWrite *, int, struct hkPackfileWriter::PendingWrite const &, struct hkTraitBool<0>);
-// public: int hkArrayBase<char *>::getCapacity(void) const;
-// public: void hkArrayBase<char *>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::constructWithCopy<char *>(char **, int, char *const &, struct hkTraitBool<1>);
-// public: int hkArrayBase<struct hkVariant>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkVariant>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::constructWithCopy<struct hkVariant>(struct hkVariant *, int, struct hkVariant const &, struct hkTraitBool<1>);
-// public: void hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::_clearAndDeallocate(class hkMemoryAllocator &);
-// protected: int hkSerializeMultiMap<void const *, int>::getFreeIndex(void);
-// public: struct hkSerializeMultiMap<void const *, int>::Value & hkArray<struct hkSerializeMultiMap<void const *, int>::Value, struct hkContainerHeapAllocator>::expandOne(void);
-// public: void hkArrayBase<struct hkPackfileWriter::PendingWrite>::clear(void);
-// public: void hkArrayBase<char *>::clear(void);
-// public: void hkArrayBase<struct hkVariant>::clear(void);
-// public: int hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::getSize(void) const;
-// public: int hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::clear(void);
-// public: struct hkSerializeMultiMap<void const *, int>::Value & hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::_expandOne(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::destruct<struct hkPackfileWriter::PendingWrite>(struct hkPackfileWriter::PendingWrite *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::destruct<char *>(char **, int, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::destruct<struct hkVariant>(struct hkVariant *, int, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::destruct<struct hkSerializeMultiMap<void const *, int>::Value>(struct hkSerializeMultiMap<void const *, int>::Value *, int, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::construct<struct hkSerializeMultiMap<void const *, int>::Value>(struct hkSerializeMultiMap<void const *, int>::Value *, int, struct hkTraitBool<1>);
-
-//public: hkPackfileWriter::hkPackfileWriter(void)
-//{
-//    mangled_ppc("??0hkPackfileWriter@@QAA@XZ");
-//};
-
-//public: virtual hkPackfileWriter::~hkPackfileWriter(void)
-//{
-//    mangled_ppc("??1hkPackfileWriter@@UAA@XZ");
-//};
-
-//public: virtual void hkPackfileWriter::setContentsWithRegistry(void const *, class hkClass const &, class hkVtableClassRegistry const *, class hkPackfileWriter::AddObjectListener *)
-//{
-//    mangled_ppc("?setContentsWithRegistry@hkPackfileWriter@@UAAXPBXABVhkClass@@PBVhkVtableClassRegistry@@PAVAddObjectListener@1@@Z");
-//};
-
-//public: virtual void hkPackfileWriter::setContents(void const *, class hkClass const &, class hkPackfileWriter::AddObjectListener *)
-//{
-//    mangled_ppc("?setContents@hkPackfileWriter@@UAAXPBXABVhkClass@@PAVAddObjectListener@1@@Z");
-//};
-
-//public: virtual void hkPackfileWriter::addImport(void const *, char const *)
-//{
-//    mangled_ppc("?addImport@hkPackfileWriter@@UAAXPBXPBD@Z");
-//};
-
-//public: virtual void hkPackfileWriter::addExport(void const *, char const *)
-//{
-//    mangled_ppc("?addExport@hkPackfileWriter@@UAAXPBXPBD@Z");
-//};
-
-//protected: unsigned int hkPackfileWriter::sectionTagToIndex(char const *)
-//{
-//    mangled_ppc("?sectionTagToIndex@hkPackfileWriter@@IAAIPBD@Z");
-//};
-
-//protected: unsigned int hkPackfileWriter::findSectionFor(void const *, class hkClass const &, char const *)
-//{
-//    mangled_ppc("?findSectionFor@hkPackfileWriter@@IAAIPBXABVhkClass@@PBD@Z");
-//};
-
-//protected: void hkPackfileWriter::addPendingWrite(void const *, class hkClass const &, void const *, class hkClass const &, char const *)
-//{
-//    mangled_ppc("?addPendingWrite@hkPackfileWriter@@IAAXPBXABVhkClass@@01PBD@Z");
-//};
-
-//protected: int hkPackfileWriter::notDuplicateMetaData(void const *, class hkClass const *)
-//{
-//    mangled_ppc("?notDuplicateMetaData@hkPackfileWriter@@IAAHPBXPBVhkClass@@@Z");
-//};
-
-//protected: void hkPackfileWriter::addObject(void const *, class hkClass const &, class hkVtableClassRegistry const *, class hkPackfileWriter::AddObjectListener *, char const *)
-//{
-//    mangled_ppc("?addObject@hkPackfileWriter@@IAAXPBXABVhkClass@@PBVhkVtableClassRegistry@@PAVAddObjectListener@1@PBD@Z");
-//};
-
-//class hkClass const * getExactClass(void const *, class hkClass const &, class hkVtableClassRegistry const *)
-//{
-//    mangled_ppc("?getExactClass@@YAPBVhkClass@@PBXABV1@PBVhkVtableClassRegistry@@@Z");
-//};
-
-//void chasePointers(void const *, class hkClass const &, class hkRelocationInfo &)
-//{
-//    mangled_ppc("?chasePointers@@YAXPBXABVhkClass@@AAVhkRelocationInfo@@@Z");
-//};
-
-//public: virtual void hkPackfileWriter::addSection(char const *)
-//{
-//    mangled_ppc("?addSection@hkPackfileWriter@@UAAXPBD@Z");
-//};
-
-//public: virtual void hkPackfileWriter::setSectionForPointer(void const *, char const *)
-//{
-//    mangled_ppc("?setSectionForPointer@hkPackfileWriter@@UAAXPBXPBD@Z");
-//};
-
-//public: virtual void hkPackfileWriter::setSectionForClass(class hkClass const &, char const *)
-//{
-//    mangled_ppc("?setSectionForClass@hkPackfileWriter@@UAAXABVhkClass@@PBD@Z");
-//};
-
-//public: static void hkPackfileWriter::getCurrentVersion(char *, int)
-//{
-//    mangled_ppc("?getCurrentVersion@hkPackfileWriter@@SAXPADH@Z");
-//};
-
-//merged_846F5020
-//{
-//    mangled_ppc("merged_846F5020");
-//};
-
-//public: hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator>::~hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkPointerMap@PBXPBDUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkStringMap<class hkClassEnum const *>::~hkStringMap<class hkClassEnum const *>(void)
-//{
-//    mangled_ppc("??1?$hkStringMap@PBVhkClassEnum@@@@QAA@XZ");
-//};
-
-//public: hkPointerMap<void const *, void const *, struct hkContainerHeapAllocator>::~hkPointerMap<void const *, void const *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkPointerMap@PBXPBXUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>::~hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkPointerMap@PBXIUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkStringMap<unsigned int>::~hkStringMap<unsigned int>(void)
-//{
-//    mangled_ppc("??1?$hkStringMap@I@@QAA@XZ");
-//};
-
-//public: hkSerializeMultiMap<void const *, int>::~hkSerializeMultiMap<void const *, int>(void)
-//{
-//    mangled_ppc("??1?$hkSerializeMultiMap@PBXH@@QAA@XZ");
-//};
-
-//public: virtual hkOffsetOnlyStreamWriter::~hkOffsetOnlyStreamWriter(void)
-//{
-//    mangled_ppc("??1hkOffsetOnlyStreamWriter@@UAA@XZ");
-//};
-
-//public: hkArray<struct hkPackfileWriter::PendingWrite, struct hkContainerHeapAllocator>::hkArray<struct hkPackfileWriter::PendingWrite, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UPendingWrite@hkPackfileWriter@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct hkPackfileWriter::PendingWrite, struct hkContainerHeapAllocator>::pushBack(struct hkPackfileWriter::PendingWrite const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@UPendingWrite@hkPackfileWriter@@UhkContainerHeapAllocator@@@@QAAXABUPendingWrite@hkPackfileWriter@@@Z");
-//};
-
-//public: class hkBool hkPointerMap<void const *, int, struct hkContainerHeapAllocator>::hasKey(void const *) const
-//{
-//    mangled_ppc("?hasKey@?$hkPointerMap@PBXHUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PBX@Z");
-//};
-
-//public: hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator>::hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkPointerMap@PBXPBDUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkStringMap<class hkClassEnum const *>::hkStringMap<class hkClassEnum const *>(void)
-//{
-//    mangled_ppc("??0?$hkStringMap@PBVhkClassEnum@@@@QAA@XZ");
-//};
-
-//public: void hkStringMap<class hkClassEnum const *>::insert(char const *, class hkClassEnum const *)
-//{
-//    mangled_ppc("?insert@?$hkStringMap@PBVhkClassEnum@@@@QAAXPBDPBVhkClassEnum@@@Z");
-//};
-
-//public: class hkClassEnum const * hkStringMap<class hkClassEnum const *>::getWithDefault(char const *, class hkClassEnum const *) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkStringMap@PBVhkClassEnum@@@@QBAPBVhkClassEnum@@PBDPBV2@@Z");
-//};
-
-//public: hkPointerMap<void const *, void const *, struct hkContainerHeapAllocator>::hkPointerMap<void const *, void const *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkPointerMap@PBXPBXUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: int hkPointerMap<void const *, void const *, struct hkContainerHeapAllocator>::insert(void const *, void const *)
-//{
-//    mangled_ppc("?insert@?$hkPointerMap@PBXPBXUhkContainerHeapAllocator@@@@QAAHPBX0@Z");
-//};
-
-//public: hkArray<char *, struct hkContainerHeapAllocator>::hkArray<char *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@PADUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<char *, struct hkContainerHeapAllocator>::pushBack(char *const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@PADUhkContainerHeapAllocator@@@@QAAXABQAD@Z");
-//};
-
-//public: enum hkResult hkStringMap<int>::get(char const *, int *) const
-//{
-//    mangled_ppc("?get@?$hkStringMap@H@@QBA?AW4hkResult@@PBDPAH@Z");
-//};
-
-//public: hkArray<struct hkVariant, struct hkContainerHeapAllocator>::hkArray<struct hkVariant, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UhkVariant@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct hkVariant, struct hkContainerHeapAllocator>::pushBack(struct hkVariant const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@UhkVariant@@UhkContainerHeapAllocator@@@@QAAXABUhkVariant@@@Z");
-//};
-
-//public: hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>::hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkPointerMap@PBXIUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: int hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>::insert(void const *, unsigned int)
-//{
-//    mangled_ppc("?insert@?$hkPointerMap@PBXIUhkContainerHeapAllocator@@@@QAAHPBXI@Z");
-//};
-
-//public: class hkBool hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>::hasKey(void const *) const
-//{
-//    mangled_ppc("?hasKey@?$hkPointerMap@PBXIUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PBX@Z");
-//};
-
-//public: unsigned int hkPointerMap<void const *, unsigned int, struct hkContainerHeapAllocator>::getWithDefault(void const *, unsigned int) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkPointerMap@PBXIUhkContainerHeapAllocator@@@@QBAIPBXI@Z");
-//};
-
-//public: hkStringMap<unsigned int>::hkStringMap<unsigned int>(void)
-//{
-//    mangled_ppc("??0?$hkStringMap@I@@QAA@XZ");
-//};
-
-//public: void hkStringMap<unsigned int>::insert(char const *, unsigned int)
-//{
-//    mangled_ppc("?insert@?$hkStringMap@I@@QAAXPBDI@Z");
-//};
-
-//public: unsigned int hkStringMap<unsigned int>::getWithDefault(char const *, unsigned int) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkStringMap@I@@QBAIPBDI@Z");
-//};
-
-//public: hkSerializeMultiMap<void const *, int>::hkSerializeMultiMap<void const *, int>(void)
-//{
-//    mangled_ppc("??0?$hkSerializeMultiMap@PBXH@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkSerializeMultiMap<void const *, int>::Value, struct hkContainerHeapAllocator>::hkArray<struct hkSerializeMultiMap<void const *, int>::Value, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UValue@?$hkSerializeMultiMap@PBXH@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkPackfileWriter::PendingWrite>::hkArrayBase<struct hkPackfileWriter::PendingWrite>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UPendingWrite@hkPackfileWriter@@@@QAA@XZ");
-//};
-
-//public: void hkArrayBase<struct hkPackfileWriter::PendingWrite>::_pushBack(class hkMemoryAllocator &, struct hkPackfileWriter::PendingWrite const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@UPendingWrite@hkPackfileWriter@@@@QAAXAAVhkMemoryAllocator@@ABUPendingWrite@hkPackfileWriter@@@Z");
-//};
-
-//public: hkArray<struct hkPackfileWriter::PendingWrite, struct hkContainerHeapAllocator>::~hkArray<struct hkPackfileWriter::PendingWrite, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UPendingWrite@hkPackfileWriter@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkPackfileWriter::PendingWrite>::~hkArrayBase<struct hkPackfileWriter::PendingWrite>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UPendingWrite@hkPackfileWriter@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<char *>::hkArrayBase<char *>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAD@@QAA@XZ");
-//};
-
-//public: void hkArrayBase<char *>::_pushBack(class hkMemoryAllocator &, char *const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@PAD@@QAAXAAVhkMemoryAllocator@@ABQAD@Z");
-//};
-
-//public: hkArray<char *, struct hkContainerHeapAllocator>::~hkArray<char *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@PADUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<char *>::~hkArrayBase<char *>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@PAD@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkVariant>::hkArrayBase<struct hkVariant>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UhkVariant@@@@QAA@XZ");
-//};
-
-//public: void hkArrayBase<struct hkVariant>::_pushBack(class hkMemoryAllocator &, struct hkVariant const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@UhkVariant@@@@QAAXAAVhkMemoryAllocator@@ABUhkVariant@@@Z");
-//};
-
-//public: hkArray<struct hkVariant, struct hkContainerHeapAllocator>::~hkArray<struct hkVariant, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UhkVariant@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkVariant>::~hkArrayBase<struct hkVariant>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UhkVariant@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UValue@?$hkSerializeMultiMap@PBXH@@@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkSerializeMultiMap<void const *, int>::Value, struct hkContainerHeapAllocator>::~hkArray<struct hkSerializeMultiMap<void const *, int>::Value, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UValue@?$hkSerializeMultiMap@PBXH@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::~hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UValue@?$hkSerializeMultiMap@PBXH@@@@QAA@XZ");
-//};
-
-//public: int hkSerializeMultiMap<void const *, int>::insert(void const *, int const &)
-//{
-//    mangled_ppc("?insert@?$hkSerializeMultiMap@PBXH@@QAAHPBXABH@Z");
-//};
-
-//public: void hkArray<struct hkPackfileWriter::PendingWrite, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UPendingWrite@hkPackfileWriter@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<char *, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@PADUhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<struct hkVariant, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UhkVariant@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<struct hkSerializeMultiMap<void const *, int>::Value, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UValue@?$hkSerializeMultiMap@PBXH@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: int hkArrayBase<struct hkPackfileWriter::PendingWrite>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UPendingWrite@hkPackfileWriter@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkPackfileWriter::PendingWrite>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UPendingWrite@hkPackfileWriter@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<struct hkPackfileWriter::PendingWrite>(struct hkPackfileWriter::PendingWrite *, int, struct hkPackfileWriter::PendingWrite const &, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$constructWithCopy@UPendingWrite@hkPackfileWriter@@@hkArrayUtil@@SAXPAUPendingWrite@hkPackfileWriter@@HABU12@U?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: int hkArrayBase<char *>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@PAD@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<char *>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@PAD@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<char *>(char **, int, char *const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@PAD@hkArrayUtil@@SAXPAPADHABQADU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: int hkArrayBase<struct hkVariant>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UhkVariant@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkVariant>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UhkVariant@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<struct hkVariant>(struct hkVariant *, int, struct hkVariant const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@UhkVariant@@@hkArrayUtil@@SAXPAUhkVariant@@HABU1@U?$hkTraitBool@$00@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PBXH@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//protected: int hkSerializeMultiMap<void const *, int>::getFreeIndex(void)
-//{
-//    mangled_ppc("?getFreeIndex@?$hkSerializeMultiMap@PBXH@@IAAHXZ");
-//};
-
-//public: struct hkSerializeMultiMap<void const *, int>::Value & hkArray<struct hkSerializeMultiMap<void const *, int>::Value, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@UValue@?$hkSerializeMultiMap@PBXH@@UhkContainerHeapAllocator@@@@QAAAAUValue@?$hkSerializeMultiMap@PBXH@@XZ");
-//};
-
-//public: void hkArrayBase<struct hkPackfileWriter::PendingWrite>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UPendingWrite@hkPackfileWriter@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<char *>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@PAD@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct hkVariant>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UhkVariant@@@@QAAXXZ");
-//};
-
-//public: int hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PBXH@@@@QBAHXZ");
-//};
-
-//public: int hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PBXH@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PBXH@@@@QAAXXZ");
-//};
-
-//public: struct hkSerializeMultiMap<void const *, int>::Value & hkArrayBase<struct hkSerializeMultiMap<void const *, int>::Value>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PBXH@@@@QAAAAUValue@?$hkSerializeMultiMap@PBXH@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkPackfileWriter::PendingWrite>(struct hkPackfileWriter::PendingWrite *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UPendingWrite@hkPackfileWriter@@@hkArrayUtil@@SAXPAUPendingWrite@hkPackfileWriter@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<char *>(char **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@PAD@hkArrayUtil@@SAXPAPADHU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkVariant>(struct hkVariant *, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@UhkVariant@@@hkArrayUtil@@SAXPAUhkVariant@@HU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkSerializeMultiMap<void const *, int>::Value>(struct hkSerializeMultiMap<void const *, int>::Value *, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@UValue@?$hkSerializeMultiMap@PBXH@@@hkArrayUtil@@SAXPAUValue@?$hkSerializeMultiMap@PBXH@@HU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkSerializeMultiMap<void const *, int>::Value>(struct hkSerializeMultiMap<void const *, int>::Value *, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$construct@UValue@?$hkSerializeMultiMap@PBXH@@@hkArrayUtil@@SAXPAUValue@?$hkSerializeMultiMap@PBXH@@HU?$hkTraitBool@$00@@@Z");
-//};
-
+#define HK_LIBRARY_BUILD
+
+#include "havok/hkserialize/hkPackfileWriter.h"
+#include "havok/hkbase/hkOffsetOnlyStreamWriter.h"
+#include "havok/hkbase/hkVtableClassRegistry.h"
+#include "havok/hkserialize/hkBuiltinTypeRegistry.h"
+#include "havok/hkserialize/hkPlatformObjectWriter.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Packfile\\hkPackfileWriter.cpp"
+
+hkPackfileWriter::hkPackfileWriter()
+    : m_contentsIndex(INDEX_IGNORE), m_contentsClassIndex(INDEX_IGNORE), m_numObjects(0), m_numClasses(0)
+{
+    m_knownObjects.insert(&hkClassEnumClass, INDEX_IGNORE);
+    m_knownObjects.insert(&hkClassMemberClass, INDEX_IGNORE);
+    m_knownObjects.insert(&hkClassClass, INDEX_IGNORE);
+}
+
+hkPackfileWriter::~hkPackfileWriter()
+{
+    for (int i = 0; i < m_sectionTags.getSize(); ++i)
+        hkDeallocate(m_sectionTags[i]);
+}
+
+void hkPackfileWriter::setContentsWithRegistry(void const * object, hkClass const & klass,
+    hkVtableClassRegistry const * registry, AddObjectListener * listener)
+{
+#line 54
+    HK_ASSERT2(0xb7b45a9d, m_pendingWrites.getSize() == 0, "You can't reuse hkPackfileWriters. Please make a new one for each setContents call.");
+    hkVtableClassRegistry const * vtableReg = registry ? registry : hkBuiltinTypeRegistry::getInstance().getVtableClassRegistry();
+#line 57
+    HK_ASSERT(0x3d392f50, vtableReg);
+    hkClass const * actualClass = klass.hasVtable() ? vtableReg->getClassFromVirtualInstance(object) : &klass;
+    HK_ASSERT(0x149cff9c, actualClass);
+    addObject(object, *actualClass, registry, listener, SECTION_TAG_DATA);
+    m_contentsIndex = m_knownObjects.getWithDefault(object, INDEX_IGNORE);
+    m_contentsClassIndex = m_knownObjects.getWithDefault(actualClass, INDEX_IGNORE);
+}
+
+void hkPackfileWriter::setContents(void const * object, hkClass const & klass, AddObjectListener * listener)
+{
+    setContentsWithRegistry(object, klass, hkBuiltinTypeRegistry::getInstance().getVtableClassRegistry(), listener);
+}
+
+void hkPackfileWriter::addImport(void const * object, char const * name)
+{
+    int index = m_knownObjects.getWithDefault(object, INDEX_IGNORE);
+    if (index >= 0)
+        m_pendingWrites[index].m_sectionIndex = INDEX_IMPORT;
+    m_knownObjects.insert(object, INDEX_IMPORT);
+    m_imports.insert(object, name);
+}
+
+void hkPackfileWriter::addExport(void const * object, char const * name)
+{
+#line 86
+    HK_ASSERT2(0x676c83ae, m_knownObjects.getWithDefault( object, INDEX_ERROR) != INDEX_ERROR, "Cannot export an unknown object");
+    m_exports.insert(object, name);
+}
+
+unsigned int hkPackfileWriter::sectionTagToIndex(char const * tag)
+{
+    int index;
+    if (m_sectionIndices.get(tag, &index) != HK_SUCCESS)
+    {
+        char * newTag = hkString::strDup(tag);
+        index = m_sectionTags.getSize();
+        m_sectionIndices.insert(newTag, index);
+        m_sectionTags.pushBack(newTag);
+    }
+    return index;
+}
+
+unsigned int hkPackfileWriter::findSectionFor(void const * object, hkClass const & klass, char const * defaultSection)
+{
+    hkUint32 sectionIndex = m_sectionForPointer.getWithDefault(object, hkUint32(-1));
+    if (sectionIndex == hkUint32(-1))
+    {
+        hkClass const * current = &klass;
+        for (;;)
+        {
+            sectionIndex = m_sectionForClass.getWithDefault(current->getName(), hkUint32(-1));
+            if (sectionIndex == hkUint32(-1))
+            {
+                current = current->getParent();
+                if (!current)
+                {
+                    sectionIndex = sectionTagToIndex(defaultSection);
+                    break;
+                }
+            }
+            else
+                break;
+        }
+    }
+#line 128
+    HK_ASSERT2(0x48ba6115, sectionIndex != hkUint32(-1), "Could not find section for requested pointer.");
+    return sectionIndex;
+}
+
+void hkPackfileWriter::addPendingWrite(void const * object, hkClass const & klass, void const * originalObject,
+    hkClass const & originalClass, char const * section)
+{
+    PendingWrite pending;
+    pending.m_object = object;
+    pending.m_class = &klass;
+    pending.m_originalObject = originalObject;
+    pending.m_originalClass = &originalClass;
+    pending.m_sectionIndex = findSectionFor(originalObject, originalClass, section);
+    pending.m_offset = -1;
+    m_pendingWrites.pushBack(pending);
+    m_numClasses += &klass == &hkClassClass;
+    m_numObjects += &klass != &hkClassClass;
+}
+
+int hkPackfileWriter::notDuplicateMetaData(void const * pointer, hkClass const * klass)
+{
+    if (hkString::strCmp(klass->getName(), "hkClass") == 0)
+    {
+        hkClass const * thisOne = static_cast<hkClass const *>(pointer);
+        if (hkClass const * previous = m_knownClasses.getWithDefault(thisOne->getName(), HK_NULL))
+        {
+#line 174
+            HK_ASSERT(0xe1493f15, thisOne != previous);
+            HK_ASSERT(0x4d7ecdcd, m_knownObjects.hasKey(previous));
+            if (thisOne->getSignature() != previous->getSignature())
+            {
+                char buf[512];
+                hkErrStream ostr(buf, sizeof(buf));
+                ostr << "Conflicting metadata found for class " << thisOne->getName()
+                     << ". Perhaps you have called setContents on data which has not been updated to the current version.";
+#line 179
+                if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ERROR, 0x2518721c, buf, __FILE_HAVOK__, __LINE__))
+                    __debugbreak();
+            }
+            m_knownObjects.insert(pointer, m_knownObjects.getWithDefault(previous, INDEX_IGNORE));
+            m_replacements.insert(pointer, previous);
+            return 0;
+        }
+        else
+        {
+            m_knownClasses.insert(thisOne->getName(), thisOne);
+            return 1;
+        }
+    }
+    else if (hkString::strCmp(klass->getName(), "hkClassEnum") == 0)
+    {
+        hkClassEnum const * thisOne = static_cast<hkClassEnum const *>(pointer);
+        if (hkClassEnum const * previous = m_knownEnums.getWithDefault(thisOne->getName(), HK_NULL))
+        {
+#line 196
+            HK_ASSERT(0x0675fe40, thisOne != previous);
+#line 199
+            HK_ASSERT2(0x0675fe41, thisOne->getSignature() == previous->getSignature(), "\nEnum " << thisOne->getName() << " signatures check failed (0x" << reinterpret_cast<void *>(thisOne->getSignature()) << " != 0x" << reinterpret_cast<void *>(previous->getSignature()) << "). Make sure the enum name is unique. The enum first items are '" << thisOne->getName() << "::" << thisOne->getItem(0).getName() << "' and '" << previous->getName() << "::" << previous->getItem(0).getName() << "'.");
+            HK_ASSERT(0x0675fe42, m_knownObjects.hasKey(previous));
+            m_knownObjects.insert(pointer, m_knownObjects.getWithDefault(previous, INDEX_IGNORE));
+            m_replacements.insert(pointer, previous);
+            return 0;
+        }
+        else
+        {
+            m_knownEnums.insert(thisOne->getName(), thisOne);
+            return 1;
+        }
+    }
+    return 1;
+}
+
+hkClass const * getExactClass(void const * object, hkClass const & klass, hkVtableClassRegistry const * registry)
+{
+    if (klass.hasVtable())
+        return registry ? registry->getClassFromVirtualInstance(object) : HK_NULL;
+    return &klass;
+}
+
+void chasePointers(void const * object, hkClass const & klass, hkRelocationInfo & relocations)
+{
+    hkStructureLayout layout;
+    hkPlatformObjectWriter writer(layout);
+    hkOffsetOnlyStreamWriter stream;
+    writer.writeObject(&stream, object, klass, relocations);
+}
+
+void hkPackfileWriter::addObject(void const * pointerIn, hkClass const & klassIn,
+    hkVtableClassRegistry const * registry, AddObjectListener * listener, char const * section)
+{
+#line 216
+    HK_ASSERT(0x45364543, pointerIn);
+    HK_ASSERT(0x45364544, &klassIn);
+
+    if (m_knownObjects.hasKey(pointerIn) == false)
+    {
+        hkClass const * actualClass = getExactClass(pointerIn, klassIn, registry);
+        if (actualClass)
+        {
+            void const * pointer = pointerIn;
+            hkClass const * klass = actualClass;
+            if (listener)
+                listener->addObjectCallback(pointer, klass);
+
+            if (pointer)
+            {
+#line 234
+                HK_ASSERT2(0x6087f47e, klass != HK_NULL, "Trying to add an object with no class in packfile writer.");
+                if (notDuplicateMetaData(pointer, klass) &&
+                    (pointerIn == pointer || m_knownObjects.hasKey(pointer) == false))
+                {
+                    m_knownObjects.insert(pointerIn, m_pendingWrites.getSize());
+                    if (pointer != pointerIn)
+                    {
+                        m_knownObjects.insert(pointer, m_pendingWrites.getSize());
+                        m_replacements.insert(pointer, pointerIn);
+                    }
+                    addPendingWrite(pointer, *klass, pointerIn, klassIn, section);
+                    hkRelocationInfo relocations;
+                    chasePointers(pointer, *klass, relocations);
+                    for (int i = 0; i < relocations.m_global.getSize(); ++i)
+                    {
+                        void const * child = relocations.m_global[i].m_toAddress;
+                        hkClass const * childClass = relocations.m_global[i].m_toClass;
+                        if (childClass && child)
+                        {
+                            if (relocations.m_global[i].m_related && !m_sectionForPointer.hasKey(child))
+                                m_sectionForPointer.insert(child, m_sectionForPointer.getWithDefault(pointer, sectionTagToIndex(section)));
+                            addObject(child, *childClass, registry, listener, section);
+                            if (pointer != child)
+                            {
+                                int index = m_knownObjects.getWithDefault(child, INDEX_IGNORE);
+                                if (index != INDEX_IGNORE)
+                                    m_references.insert(pointer, index);
+                            }
+                        }
+                    }
+                    addObject(klass, hkClassClass, registry, listener, SECTION_TAG_TYPES);
+                }
+            }
+            else
+            {
+                m_knownObjects.insert(pointerIn, INDEX_IGNORE);
+            }
+        }
+        else
+        {
+#line 290
+            HK_WARN(0xabbaabba, "Found an un-registered class derived from " << klassIn.getName() << ". Derived class will not be serialized unless added to class registry.\n" << "All saved pointers to this object will be set to NULL.\n" << "Saved file will not generate warnings (or asserts) on load but NULL pointers may cause runtime crashes.");
+            m_knownObjects.insert(pointerIn, INDEX_IGNORE);
+            hkVariant skipped = { const_cast<void *>(pointerIn), &klassIn };
+            m_skippedObjects.pushBack(skipped);
+        }
+    }
+}
+
+void hkPackfileWriter::addSection(char const * tag)
+{
+    sectionTagToIndex(tag);
+}
+
+void hkPackfileWriter::setSectionForPointer(void const * pointer, char const * tag)
+{
+    m_sectionForPointer.insert(pointer, sectionTagToIndex(tag));
+}
+
+void hkPackfileWriter::setSectionForClass(hkClass const & klass, char const * tag)
+{
+    m_sectionForClass.insert(klass.getName(), sectionTagToIndex(tag));
+}
+
+void hkPackfileWriter::getCurrentVersion(char * buffer, int size)
+{
+    hkString::snprintf(buffer, size, "Havok-%i.%i.%i-%s", 7, 0, 0, "r1");
+}

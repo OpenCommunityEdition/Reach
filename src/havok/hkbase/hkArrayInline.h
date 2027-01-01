@@ -96,6 +96,22 @@ inline hkArray<T, Allocator>::hkArray(int size)
     hkArrayUtil::construct(m_data, size, typename hkIsPodType<T>::type());
 }
 
+template<typename T>
+inline void hkArrayBase<T>::setSizeUnchecked(int n)
+{
+#line 329
+    HK_ASSERT(0x39192e68, n <= getCapacity());
+    hkArrayUtil::destruct(m_data + n, m_size - n, typename hkIsPodType<T>::type());
+    hkArrayUtil::construct(m_data + m_size, n - m_size, typename hkIsPodType<T>::type());
+    m_size = n;
+}
+
+template<typename T, typename Allocator>
+inline void hkArray<T, Allocator>::setSize(int size, T const & fillValue)
+{
+    hkArrayBase<T>::_setSize(Allocator().get(this), size, fillValue);
+}
+
 #pragma pop_macro("__FILE_HAVOK__")
 
 template<typename T>
@@ -159,6 +175,7 @@ class __declspec(align(16)) hkLocalArray : public hkArray<T>
 public:
     explicit hkLocalArray(int numElements);
     ~hkLocalArray();
+    hkBool wasReallocated() const;
 
 private:
     T * m_localMemory;
@@ -168,6 +185,32 @@ template<typename T, typename Allocator>
 inline void hkArray<T, Allocator>::reserve(int numElements)
 {
     hkArrayBase<T>::_reserve(Allocator().get(this), numElements);
+}
+
+#include "havok/hkbase/hkMemoryRouter.h"
+
+template<typename T>
+inline hkLocalArray<T>::hkLocalArray(int numElements)
+{
+    this->m_data = hkAllocateStack<T>(numElements, HK_NULL);
+    this->m_capacityAndFlags = numElements | hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    m_localMemory = this->m_data;
+}
+
+template<typename T>
+inline hkLocalArray<T>::~hkLocalArray()
+{
+    if (!wasReallocated())
+    {
+        this->clear();
+    }
+    hkDeallocateStack(m_localMemory);
+}
+
+template<typename T>
+inline hkBool hkLocalArray<T>::wasReallocated() const
+{
+    return m_localMemory != this->m_data;
 }
 
 #endif // __HKARRAYINLINE_H__

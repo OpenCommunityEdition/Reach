@@ -1,0 +1,28 @@
+{
+  "cluster": "hkVersionReporter",
+  "description": "havok/hkvisualize/hkVersionReporter.cpp (2 functions, 468 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkVersionReporter.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkStreamWriter.h",
+    "src/havok/hkvisualize/hkDisplaySerializeOStream.h",
+    "src/havok/hkvisualize/hkVersionReporter.h"
+  ],
+  "functions": [
+    {
+      "name": "?sendVersionInformation@hkVersionReporter@@SA?AW4hkResult@@PAVhkStreamWriter@@@Z",
+      "symbol": "?sendVersionInformation@hkVersionReporter@@SA?AW4hkResult@@PAVhkStreamWriter@@@Z",
+      "rva": "0x848208f8",
+      "size_bytes": 428,
+      "tu_file": "src/havok/hkvisualize/hkVersionReporter.cpp"
+    },
+    {
+      "name": "??1hkDisplaySerializeOStream@@UAA@XZ",
+      "symbol": "??1hkDisplaySerializeOStream@@UAA@XZ",
+      "rva": "0x84820aa8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkvisualize/hkVersionReporter.cpp"
+    }
+  ]
+}

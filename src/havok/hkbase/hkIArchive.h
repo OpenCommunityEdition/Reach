@@ -23,6 +23,7 @@ public:
     int readRaw(void * buffer, int size);
     signed char read8();
     float readFloat32();
+    void readArray8u(unsigned char * values, int count);
     void readArrayFloat32(float * values, int count);
     int read32();
     unsigned char read8u();

@@ -12,6 +12,10 @@
 
 /* ---------- definitions */
 
+template<typename T, typename Allocator> class hkArray;
+struct hkContainerHeapAllocator;
+class hkMemoryTrack;
+class hkStringBuf;
 class hkStreamWriter;
 class hkStringPtr;
 struct hkInternalClassMember;
@@ -20,6 +24,21 @@ struct hkInternalClassMember;
 class hkOstream : public hkReferencedObject
 {
 public:
+    explicit hkOstream(char const * filename);
+    hkOstream(void * buffer, int size, hkBool string);
+    explicit hkOstream(hkArray<char, hkContainerHeapAllocator> & array);
+    explicit hkOstream(hkMemoryTrack * track);
+    hkBool isOk() const;
+    void flush();
+    void setStreamWriter(hkStreamWriter * stream);
+    hkOstream & operator<<(hkBool value);
+    hkOstream & operator<<(short value);
+    hkOstream & operator<<(unsigned short value);
+    hkOstream & operator<<(unsigned int value);
+    hkOstream & operator<<(float value);
+    hkOstream & operator<<(__int64 value);
+    hkOstream & operator<<(unsigned __int64 value);
+    hkOstream & operator<<(hkStringBuf const & s);
     hkOstream(hkStreamWriter * sw);
     explicit hkOstream(hkFinishLoadedObjectFlag) {}
     static void * operator new(unsigned int, void * storage) { return storage; }

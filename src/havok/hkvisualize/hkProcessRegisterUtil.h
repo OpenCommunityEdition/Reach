@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+class hkProcessRegisterUtil
+{
+public:
+    static void registerAllCommonProcesses();
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

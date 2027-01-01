@@ -1,331 +1,262 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 
-#include "havok\hkbase\hkArrayStreamWriter.h"
+#include "havok/hkbase/hkArrayStreamWriter.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkRadixSort.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkbase/hkString.h"
 
-/* ---------- constants */
+#define __FILE_HAVOK__ ".\\System\\Io\\Writer\\Array\\hkArrayStreamWriter.cpp"
 
-/* ---------- definitions */
+hkClass const hkArrayStreamWriterClass(
+    "hkArrayStreamWriter", HK_NULL, sizeof(hkArrayStreamWriter),
+    HK_NULL, 0, HK_NULL, 0, HK_NULL, 0, HK_NULL, HK_NULL, 0, 0);
 
-/* ---------- prototypes */
+hkMemoryTrack::hkMemoryTrack(int sectorSize)
+{
+    m_numBytesLastSector = sectorSize;
+    m_sectorSize = sectorSize;
+}
 
-/* ---------- globals */
+hkMemoryTrack::~hkMemoryTrack()
+{
+    clear();
+}
 
-/* ---------- public code */
+void hkMemoryTrack::clear()
+{
+    for (int i = 0; i < m_sectors.getSize(); ++i)
+        hkDeallocateChunk(m_sectors[i], m_sectorSize, 1);
+    m_sectors.clearAndDeallocate();
+    m_numBytesLastSector = m_sectorSize;
+}
 
-/* ---------- private code */
+void hkMemoryTrack::write(void const * data, int bytes)
+{
+    int sector = m_sectors.getSize() - 1;
+    while (bytes > 0)
+    {
+        int available = m_sectorSize - m_numBytesLastSector;
+        if (available == 0)
+        {
+            m_sectors.pushBack(hkAllocateChunk<hkUint8>(m_sectorSize, 1));
+            m_numBytesLastSector = 0;
+            ++sector;
+            available = m_sectorSize;
+        }
+        hkUint8 * dst = m_sectors[sector] + m_numBytesLastSector;
+        if (bytes <= available)
+        {
+            hkString::memCpy(dst, data, bytes);
+            m_numBytesLastSector += bytes;
+            bytes = 0;
+            break;
+        }
+        hkString::memCpy(dst, data, available);
+        data = hkAddByteOffsetConst(data, available);
+        bytes -= available;
+        m_numBytesLastSector = m_sectorSize;
+    }
+}
 
-/* ---------- reverse engineering */
+void hkMemoryTrack::appendByMove(hkMemoryTrack * other)
+{
+    int numSectors = other->m_sectors.getSize();
+    for (int i = 0; i < numSectors - 1; ++i)
+    {
+        hkUint8 * sector = other->m_sectors[i];
+        write(sector, other->m_sectorSize);
+        hkDeallocateChunk(sector, other->m_sectorSize, 1);
+    }
+    if (numSectors)
+    {
+        hkUint8 * sector = other->m_sectors[numSectors - 1];
+        write(sector, other->m_numBytesLastSector);
+        hkDeallocateChunk(sector, other->m_sectorSize, 1);
+    }
+    other->m_sectors.clearAndDeallocate();
+    other->clear();
+}
 
-// const hkMemoryTrackStreamReader::`RTTI Complete Object Locator'; // "??_R4hkMemoryTrackStreamReader@@6B@"
-// hkMemoryTrackStreamReader::`RTTI Class Hierarchy Descriptor'; // "??_R3hkMemoryTrackStreamReader@@8"
-// hkMemoryTrackStreamReader::`RTTI Base Class Array'; // "??_R2hkMemoryTrackStreamReader@@8"
-// hkMemoryTrackStreamReader::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkMemoryTrackStreamReader@@8"
-// hkStreamReader::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkStreamReader@@8"
-// hkStreamReader::`RTTI Class Hierarchy Descriptor'; // "??_R3hkStreamReader@@8"
-// hkStreamReader::`RTTI Base Class Array'; // "??_R2hkStreamReader@@8"
-// const hkStreamReader::`RTTI Complete Object Locator'; // "??_R4hkStreamReader@@6B@"
-// class hkMemoryTrackStreamReader::`RTTI Type Descriptor'; // "??_R0?AVhkMemoryTrackStreamReader@@@8"
-// class hkStreamReader::`RTTI Type Descriptor'; // "??_R0?AVhkStreamReader@@@8"
-// class hkClass const hkArrayStreamWriterClass; // "?hkArrayStreamWriterClass@@3VhkClass@@B"
+void hkMemoryTrack::read(void * data, int numBytes, int offset) const
+{
+#line 96
+    HK_ASSERT2(0xf023defd, offset + numBytes <= getSize(), "Cannot read data");
+    int sector = offset / m_sectorSize;
+    int sectorOffset = offset - sector * m_sectorSize;
+    while (numBytes > 0)
+    {
+        int available = sector < m_sectors.getSize() - 1 ? m_sectorSize : m_numBytesLastSector;
+        available -= sectorOffset;
+        hkUint8 const * src = m_sectors[sector] + sectorOffset;
+        if (numBytes <= available)
+        {
+            hkString::memCpy(data, src, numBytes);
+            numBytes = 0;
+            break;
+        }
+        hkString::memCpy(data, src, available);
+        numBytes -= available;
+        data = hkAddByteOffset(data, available);
+        ++sector;
+        sectorOffset = 0;
+    }
+}
 
-// public: hkMemoryTrack::hkMemoryTrack(int);
-// public: hkMemoryTrack::~hkMemoryTrack(void);
-// public: void hkMemoryTrack::clear(void);
-// public: void hkMemoryTrack::write(void const *, int);
-// public: void hkMemoryTrack::appendByMove(class hkMemoryTrack *);
-// public: void hkMemoryTrack::read(void *, int, int) const;
-// public: virtual void hkMemoryTrackStreamWriter::clear(void);
-// public: virtual int hkMemoryTrackStreamWriter::write(void const *, int);
-// public: virtual void hkArrayStreamWriter::clear(void);
-// public: virtual int hkArrayStreamWriter::write(void const *, int);
-// public: hkMemoryTrackStreamReader::hkMemoryTrackStreamReader(class hkMemoryTrack const *, enum hkMemoryTrackStreamReader::MemoryType);
-// public: virtual hkMemoryTrackStreamReader::~hkMemoryTrackStreamReader(void);
-// public: virtual int hkMemoryTrackStreamReader::read(void *, int);
-// public: virtual enum hkResult hkArrayStreamWriter::seek(int, enum hkStreamWriter::SeekWhence);
-// public: virtual void hkArrayStreamWriter::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const;
-// public: hkStreamReader::hkStreamReader(void);
-// merged_83EC8730;
-// public: static void hkStreamReader::operator delete(void *);
-// public: virtual hkStreamReader::~hkStreamReader(void);
-// public: virtual int hkMemoryTrackStreamReader::skip(int);
-// public: virtual class hkBool hkMemoryTrackStreamReader::isOk(void) const;
-// public: virtual class hkBool hkMemoryTrackStreamReader::markSupported(void) const;
-// public: virtual enum hkResult hkMemoryTrackStreamReader::setMark(int);
-// public: virtual enum hkResult hkMemoryTrackStreamReader::rewindToMark(void);
-// public: virtual class hkBool hkMemoryTrackStreamReader::seekTellSupported(void) const;
-// public: virtual enum hkResult hkMemoryTrackStreamReader::seek(int, enum hkStreamReader::SeekWhence);
-// public: virtual int hkMemoryTrackStreamReader::tell(void) const;
-// merged_83EC8948;
-// public: void hkArray<char, struct hkContainerHeapAllocator>::setSize(int, char const &);
-// public: hkArray<unsigned char *, struct hkContainerHeapAllocator>::hkArray<unsigned char *, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<unsigned char *, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<unsigned char *, struct hkContainerHeapAllocator>::pushBack(unsigned char *const &);
-// public: hkArrayBase<unsigned char *>::hkArrayBase<unsigned char *>(void);
-// public: unsigned char *const & hkArrayBase<unsigned char *>::operator[](int) const;
-// public: unsigned char *& hkArrayBase<unsigned char *>::operator[](int);
-// public: void hkArrayBase<unsigned char *>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkArrayBase<unsigned char *>::_pushBack(class hkMemoryAllocator &, unsigned char *const &);
-// public: hkArray<unsigned char *, struct hkContainerHeapAllocator>::~hkArray<unsigned char *, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<unsigned char *>::~hkArrayBase<unsigned char *>(void);
-// public: void hkArrayBase<char>::_setSize(class hkMemoryAllocator &, int, char const &);
-// public: void hkArrayBase<char>::setSizeUnchecked(int);
-// void hkDeallocateChunk<unsigned char>(unsigned char *, int, int);
-// unsigned char * hkAllocateChunk<unsigned char>(int, int);
-// void const * hkAddByteOffsetConst<void>(void const *, long);
-// public: void hkStatisticsCollector::addArray<char>(char const *, class hkArray<char, struct hkContainerHeapAllocator> const &);
-// public: int hkArrayBase<unsigned char *>::getCapacity(void) const;
-// public: void hkArrayBase<unsigned char *>::clear(void);
-// public: static void hkArrayUtil::constructWithCopy<unsigned char *>(unsigned char **, int, unsigned char *const &, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::destruct<unsigned char *>(unsigned char **, int, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::constructWithCopy<char>(char *, int, char const &, struct hkTraitBool<1>);
+void hkMemoryTrackStreamWriter::clear()
+{
+    m_track->clear();
+}
 
-//public: hkMemoryTrack::hkMemoryTrack(int)
-//{
-//    mangled_ppc("??0hkMemoryTrack@@QAA@H@Z");
-//};
+int hkMemoryTrackStreamWriter::write(void const * data, int bytes)
+{
+    m_track->write(data, bytes);
+    return bytes;
+}
 
-//public: hkMemoryTrack::~hkMemoryTrack(void)
-//{
-//    mangled_ppc("??1hkMemoryTrack@@QAA@XZ");
-//};
+void hkArrayStreamWriter::clear()
+{
+    m_arr->clear();
+    m_offset = 0;
+    nullTerminate();
+}
 
-//public: void hkMemoryTrack::clear(void)
-//{
-//    mangled_ppc("?clear@hkMemoryTrack@@QAAXXZ");
-//};
+int hkArrayStreamWriter::write(void const * buffer, int bytes)
+{
+#line 149
+    HK_ASSERT2(0x170ce358, m_offset <= m_arr->getSize(), "Array size has changed without a call to seek");
+    int available = m_arr->getSize() - m_offset;
+    if (bytes > available)
+    {
+        int newSize = bytes + m_arr->getSize() - available;
+        m_arr->reserve(newSize + 1);
+        m_arr->setSizeUnchecked(newSize);
+        m_arr->begin()[newSize] = 0;
+    }
+    else if (m_arr->getCapacity() > m_arr->getSize())
+    {
+        m_arr->begin()[m_arr->getSize()] = 0;
+    }
+    char * dst = m_arr->begin() + m_offset;
+    hkString::memCpy(dst, buffer, bytes);
+    m_offset += bytes;
+    return bytes;
+}
 
-//public: void hkMemoryTrack::write(void const *, int)
-//{
-//    mangled_ppc("?write@hkMemoryTrack@@QAAXPBXH@Z");
-//};
+hkMemoryTrackStreamReader::hkMemoryTrackStreamReader(hkMemoryTrack const * track, MemoryType type)
+    : m_memoryType(type)
+{
+    m_track = track;
+    m_position = 0;
+}
 
-//public: void hkMemoryTrack::appendByMove(class hkMemoryTrack *)
-//{
-//    mangled_ppc("?appendByMove@hkMemoryTrack@@QAAXPAV1@@Z");
-//};
+hkMemoryTrackStreamReader::~hkMemoryTrackStreamReader()
+{
+    if (m_memoryType == MEMORY_TAKE)
+        delete m_track;
+}
 
-//public: void hkMemoryTrack::read(void *, int, int) const
-//{
-//    mangled_ppc("?read@hkMemoryTrack@@QBAXPAXHH@Z");
-//};
+int hkMemoryTrackStreamReader::read(void * buffer, int bytes)
+{
+    if (isOk())
+    {
+        int available = m_track->getSize() - m_position;
+        int numRead = hkMath::min2(bytes, available);
+        m_track->read(buffer, numRead, m_position);
+        m_position += bytes;
+        return numRead;
+    }
+    return 0;
+}
 
-//public: virtual void hkMemoryTrackStreamWriter::clear(void)
-//{
-//    mangled_ppc("?clear@hkMemoryTrackStreamWriter@@UAAXXZ");
-//};
+hkResult hkArrayStreamWriter::seek(int offset, SeekWhence whence)
+{
+    int position = m_offset;
+    switch (whence)
+    {
+    case STREAM_SET:
+        position = offset;
+        break;
+    case STREAM_CUR:
+        position = m_offset + offset;
+        break;
+    case STREAM_END:
+        position = m_arr->getSize() - offset;
+        break;
+    default:
+#line 214
+        HK_ASSERT2(0x55f1b803, 0, "Bad 'whence' passed to seek()");
+    }
+    if (position >= 0)
+    {
+        if (position > m_arr->getSize())
+        {
+            m_arr->setSize(position + 1, '\0');
+            m_arr->setSizeUnchecked(position);
+        }
+        m_offset = position;
+        return HK_SUCCESS;
+    }
+    return HK_FAILURE;
+}
 
-//public: virtual int hkMemoryTrackStreamWriter::write(void const *, int)
-//{
-//    mangled_ppc("?write@hkMemoryTrackStreamWriter@@UAAHPBXH@Z");
-//};
+void hkArrayStreamWriter::calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const
+{
+    if (m_arr)
+        collector->addArray("array", *m_arr);
+}
 
-//public: virtual void hkArrayStreamWriter::clear(void)
-//{
-//    mangled_ppc("?clear@hkArrayStreamWriter@@UAAXXZ");
-//};
+hkStreamReader::hkStreamReader()
+{
+}
 
-//public: virtual int hkArrayStreamWriter::write(void const *, int)
-//{
-//    mangled_ppc("?write@hkArrayStreamWriter@@UAAHPBXH@Z");
-//};
+void hkStreamReader::operator delete(void * pointer)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(pointer);
+    hkMemoryRouter::getInstance().heap().blockFree(pointer, object->m_memSizeAndFlags);
+}
 
-//public: hkMemoryTrackStreamReader::hkMemoryTrackStreamReader(class hkMemoryTrack const *, enum hkMemoryTrackStreamReader::MemoryType)
-//{
-//    mangled_ppc("??0hkMemoryTrackStreamReader@@QAA@PBVhkMemoryTrack@@W4MemoryType@0@@Z");
-//};
+int hkMemoryTrackStreamReader::skip(int bytes)
+{
+    m_position += bytes;
+    return bytes;
+}
 
-//public: virtual hkMemoryTrackStreamReader::~hkMemoryTrackStreamReader(void)
-//{
-//    mangled_ppc("??1hkMemoryTrackStreamReader@@UAA@XZ");
-//};
+hkBool hkMemoryTrackStreamReader::isOk() const
+{
+    return m_position <= m_track->getSize() ? true : false;
+}
 
-//public: virtual int hkMemoryTrackStreamReader::read(void *, int)
-//{
-//    mangled_ppc("?read@hkMemoryTrackStreamReader@@UAAHPAXH@Z");
-//};
+hkBool hkMemoryTrackStreamReader::markSupported() const
+{
+    return false;
+}
 
-//public: virtual enum hkResult hkArrayStreamWriter::seek(int, enum hkStreamWriter::SeekWhence)
-//{
-//    mangled_ppc("?seek@hkArrayStreamWriter@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamWriter@@@Z");
-//};
+hkResult hkMemoryTrackStreamReader::setMark(int markLimit)
+{
+    return HK_FAILURE;
+}
 
-//public: virtual void hkArrayStreamWriter::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const
-//{
-//    mangled_ppc("?calcContentStatistics@hkArrayStreamWriter@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z");
-//};
+hkResult hkMemoryTrackStreamReader::rewindToMark()
+{
+    return HK_FAILURE;
+}
 
-//public: hkStreamReader::hkStreamReader(void)
-//{
-//    mangled_ppc("??0hkStreamReader@@QAA@XZ");
-//};
+hkBool hkMemoryTrackStreamReader::seekTellSupported() const
+{
+    return false;
+}
 
-//merged_83EC8730
-//{
-//    mangled_ppc("merged_83EC8730");
-//};
+hkResult hkMemoryTrackStreamReader::seek(int offset, SeekWhence whence)
+{
+    return HK_FAILURE;
+}
 
-//public: static void hkStreamReader::operator delete(void *)
-//{
-//    mangled_ppc("??3hkStreamReader@@SAXPAX@Z");
-//};
-
-//public: virtual hkStreamReader::~hkStreamReader(void)
-//{
-//    mangled_ppc("??1hkStreamReader@@UAA@XZ");
-//};
-
-//public: virtual int hkMemoryTrackStreamReader::skip(int)
-//{
-//    mangled_ppc("?skip@hkMemoryTrackStreamReader@@UAAHH@Z");
-//};
-
-//public: virtual class hkBool hkMemoryTrackStreamReader::isOk(void) const
-//{
-//    mangled_ppc("?isOk@hkMemoryTrackStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual class hkBool hkMemoryTrackStreamReader::markSupported(void) const
-//{
-//    mangled_ppc("?markSupported@hkMemoryTrackStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual enum hkResult hkMemoryTrackStreamReader::setMark(int)
-//{
-//    mangled_ppc("?setMark@hkMemoryTrackStreamReader@@UAA?AW4hkResult@@H@Z");
-//};
-
-//public: virtual enum hkResult hkMemoryTrackStreamReader::rewindToMark(void)
-//{
-//    mangled_ppc("?rewindToMark@hkMemoryTrackStreamReader@@UAA?AW4hkResult@@XZ");
-//};
-
-//public: virtual class hkBool hkMemoryTrackStreamReader::seekTellSupported(void) const
-//{
-//    mangled_ppc("?seekTellSupported@hkMemoryTrackStreamReader@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual enum hkResult hkMemoryTrackStreamReader::seek(int, enum hkStreamReader::SeekWhence)
-//{
-//    mangled_ppc("?seek@hkMemoryTrackStreamReader@@UAA?AW4hkResult@@HW4SeekWhence@hkStreamReader@@@Z");
-//};
-
-//public: virtual int hkMemoryTrackStreamReader::tell(void) const
-//{
-//    mangled_ppc("?tell@hkMemoryTrackStreamReader@@UBAHXZ");
-//};
-
-//merged_83EC8948
-//{
-//    mangled_ppc("merged_83EC8948");
-//};
-
-//public: void hkArray<char, struct hkContainerHeapAllocator>::setSize(int, char const &)
-//{
-//    mangled_ppc("?setSize@?$hkArray@DUhkContainerHeapAllocator@@@@QAAXHABD@Z");
-//};
-
-//public: hkArray<unsigned char *, struct hkContainerHeapAllocator>::hkArray<unsigned char *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@PAEUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<unsigned char *, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@PAEUhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<unsigned char *, struct hkContainerHeapAllocator>::pushBack(unsigned char *const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@PAEUhkContainerHeapAllocator@@@@QAAXABQAE@Z");
-//};
-
-//public: hkArrayBase<unsigned char *>::hkArrayBase<unsigned char *>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAE@@QAA@XZ");
-//};
-
-//public: unsigned char *const & hkArrayBase<unsigned char *>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@PAE@@QBAABQAEH@Z");
-//};
-
-//public: unsigned char *& hkArrayBase<unsigned char *>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@PAE@@QAAAAPAEH@Z");
-//};
-
-//public: void hkArrayBase<unsigned char *>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@PAE@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkArrayBase<unsigned char *>::_pushBack(class hkMemoryAllocator &, unsigned char *const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@PAE@@QAAXAAVhkMemoryAllocator@@ABQAE@Z");
-//};
-
-//public: hkArray<unsigned char *, struct hkContainerHeapAllocator>::~hkArray<unsigned char *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@PAEUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<unsigned char *>::~hkArrayBase<unsigned char *>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@PAE@@QAA@XZ");
-//};
-
-//public: void hkArrayBase<char>::_setSize(class hkMemoryAllocator &, int, char const &)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@D@@QAAXAAVhkMemoryAllocator@@HABD@Z");
-//};
-
-//public: void hkArrayBase<char>::setSizeUnchecked(int)
-//{
-//    mangled_ppc("?setSizeUnchecked@?$hkArrayBase@D@@QAAXH@Z");
-//};
-
-//void hkDeallocateChunk<unsigned char>(unsigned char *, int, int)
-//{
-//    mangled_ppc("??$hkDeallocateChunk@E@@YAXPAEHH@Z");
-//};
-
-//unsigned char * hkAllocateChunk<unsigned char>(int, int)
-//{
-//    mangled_ppc("??$hkAllocateChunk@E@@YAPAEHH@Z");
-//};
-
-//void const * hkAddByteOffsetConst<void>(void const *, long)
-//{
-//    mangled_ppc("??$hkAddByteOffsetConst@X@@YAPBXPBXJ@Z");
-//};
-
-//public: void hkStatisticsCollector::addArray<char>(char const *, class hkArray<char, struct hkContainerHeapAllocator> const &)
-//{
-//    mangled_ppc("??$addArray@D@hkStatisticsCollector@@QAAXPBDABV?$hkArray@DUhkContainerHeapAllocator@@@@@Z");
-//};
-
-//public: int hkArrayBase<unsigned char *>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@PAE@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<unsigned char *>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@PAE@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<unsigned char *>(unsigned char **, int, unsigned char *const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@PAE@hkArrayUtil@@SAXPAPAEHABQAEU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<unsigned char *>(unsigned char **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@PAE@hkArrayUtil@@SAXPAPAEHU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<char>(char *, int, char const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@D@hkArrayUtil@@SAXPADHABDU?$hkTraitBool@$00@@@Z");
-//};
-
+int hkMemoryTrackStreamReader::tell() const
+{
+    return m_position;
+}

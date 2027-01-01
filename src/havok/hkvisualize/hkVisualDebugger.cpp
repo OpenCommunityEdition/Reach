@@ -1,8 +1,32 @@
 /* ---------- headers */
 
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include <float.h>
 #include "havok\hkvisualize\hkVisualDebugger.h"
 
+#include "havok/hkvisualize/hkServerProcessHandler.h"
+#include "havok/hkvisualize/hkProcessRegisterUtil.h"
+#include "havok/hkvisualize/hkDebugDisplayProcess.h"
+#include "havok/hkvisualize/hkVersionReporter.h"
+#include "havok/hkvisualize/hkDisplaySerializeOStream.h"
+#include "havok/hkbase/hkFileSystem.h"
+#include "havok/hkbase/hkSocket.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkStringBuf.h"
+#include "havok/hkputilities/hkpPhysicsContext.h"
+
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\hkVisualDebugger.cpp"
+#define HK_REPORT(msg) \
+    do { \
+        char buf[512]; \
+        hkErrStream ostr(buf, sizeof(buf)); \
+        ostr << msg; \
+        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_REPORT, -1, buf, __FILE_HAVOK__, __LINE__); \
+    } while (0)
 
 /* ---------- definitions */
 
@@ -11,6 +35,309 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkVisualDebugger::hkVisualDebugger(hkArray<hkProcessContext *> const & contexts, hkVtableClassRegistry const * registry)
+    : m_server(HK_NULL), m_suppressPoll(false), m_classReg(registry), m_useTimer(false), m_frameTimer("Frame Timer")
+{
+    m_contexts = contexts;
+    for (int i = 0; i < m_contexts.getSize(); ++i)
+        m_contexts[i]->setOwner(this);
+
+    hkSingleton<hkError>::getInstance().sectionBegin(0x1293adef, "Visual Debugger");
+#line 40
+    HK_REPORT("VDB Server instance has been created");
+    hkProcessRegisterUtil::registerAllCommonProcesses();
+    addDefaultProcess(hkDebugDisplayProcess::getName());
+    addDefaultProcess("Shapes");
+    addDefaultProcess("MousePicking");
+    if (m_classReg)
+        m_classReg->addReference();
+    hkSingleton<hkError>::getInstance().sectionEnd();
+}
+
+hkVisualDebugger::~hkVisualDebugger()
+{
+    shutdown();
+    for (int i = 0; i < m_contexts.getSize(); ++i)
+        m_contexts[i]->setOwner(HK_NULL);
+    m_defaultProcesses.clear();
+    if (m_classReg)
+        m_classReg->removeReference();
+}
+
+void hkVisualDebugger::shutdown()
+{
+    hkSingleton<hkError>::getInstance().sectionBegin(0x1293adef, "Shuting down Visual Debugger..");
+    for (int i = m_clients.getSize() - 1; i >= 0; --i)
+    {
+        writeStep(i, 0.0f);
+        deleteClient(i);
+#line 81
+        HK_REPORT("Client deleted.");
+    }
+    if (m_server)
+    {
+        delete m_server;
+        m_server = HK_NULL;
+#line 88
+        HK_REPORT("Server deleted.");
+    }
+    hkSingleton<hkError>::getInstance().sectionEnd();
+}
+
+void hkVisualDebugger::serve(int port)
+{
+    hkSingleton<hkError>::getInstance().sectionBegin(0x1293ade8, "Serving");
+    if (!m_server)
+    {
+        m_server = hkSocket::create();
+        if (m_server)
+        {
+            m_server->listen(port);
+#line 103
+            HK_REPORT("Server created and will poll for new client(s) on port " << port << " every frame");
+        }
+        else
+        {
+#line 107
+            HK_REPORT("Server could not be created, please check that you platform supports sockets with the hkBase library");
+        }
+    }
+    else
+    {
+#line 112
+        HK_REPORT("Server has already been created, only one server allowed per visual debugger instance");
+    }
+    hkSingleton<hkError>::getInstance().sectionEnd();
+}
+
+void hkVisualDebugger::capture(char const * fileName)
+{
+    hkSingleton<hkError>::getInstance().sectionBegin(0x1293ade7, "Capturing");
+    hkStreamWriter * writer = hkFileSystem::getInstance().openWriter(fileName);
+    if (writer && writer->isOk())
+    {
+#line 125
+        HK_REPORT("Capturing simulation state to '" << fileName << "'");
+        createClient(HK_NULL, HK_NULL, writer);
+        writer->removeReference();
+        hkVisualDebuggerClient & client = m_clients.back();
+        hkStringBuf message;
+        message = "Turning on the following viewers: [";
+        for (int i = 0; i < m_defaultProcesses.getSize(); ++i)
+        {
+            int id = client.m_processHandler->getProcessId(m_defaultProcesses[i]);
+            if (id >= 0)
+            {
+                message.appendJoin(" ", m_defaultProcesses[i], HK_NULL, HK_NULL, HK_NULL, HK_NULL);
+                client.m_processHandler->createProcess(id);
+            }
+        }
+        message += "]";
+#line 147
+        HK_REPORT(message.cString());
+    }
+    else
+    {
+#line 151
+        HK_REPORT("Capture file '" << fileName << "' could not be opened for writing");
+    }
+    hkSingleton<hkError>::getInstance().sectionEnd();
+}
+
+void hkVisualDebugger::endCapture()
+{
+    int count = m_clients.getSize();
+    for (int i = count - 1; i >= 0; --i)
+    {
+        hkVisualDebuggerClient & client = m_clients[i];
+        if (!client.m_socket)
+            deleteClient(i);
+    }
+}
+
+void hkVisualDebugger::deleteClient(int index)
+{
+    hkVisualDebuggerClient & client = m_clients[index];
+    if (client.m_processHandler)
+        client.m_processHandler->removeReference();
+    if (client.m_socket)
+        client.m_socket->removeReference();
+    m_clients.removeAt(index);
+}
+
+void hkVisualDebugger::createClient(hkSocket * socket, hkStreamReader * reader, hkStreamWriter * writer)
+{
+    if (writer)
+        hkVersionReporter::sendVersionInformation(writer);
+    hkVisualDebuggerClient * client = m_clients.expandBy(1);
+    client->m_socket = socket;
+    client->m_processHandler = new hkServerProcessHandler(m_contexts, reader, writer);
+    client->m_processHandler->registerAllAvailableProcesss();
+    for (int i = 0; i < m_defaultProcesses.getSize(); ++i)
+    {
+        int id = client->m_processHandler->getProcessId(m_defaultProcesses[i].cString());
+        if (id >= 0)
+            client->m_processHandler->selectProcess(id);
+    }
+    writeStep(m_clients.getSize() - 1, 0.0f);
+}
+
+void hkVisualDebugger::SupressPollForNewClient(bool suppress)
+{
+    m_suppressPoll = suppress;
+}
+
+void hkVisualDebugger::pollForNewClients()
+{
+    if (m_suppressPoll)
+        return;
+    if (m_useTimer && m_frameTimer.isRunning())
+        m_frameTimer.stop();
+    if (m_server)
+    {
+        hkSocket * socket = m_server->pollForNewClient();
+        if (socket)
+        {
+#line 232
+            HK_REPORT("A new network client has been received (host name not available at present)");
+            hkStreamWriter & writer = socket->getWriter();
+            hkStreamReader & reader = socket->getReader();
+            createClient(socket, &reader, &writer);
+        }
+    }
+    if (m_useTimer)
+        m_frameTimer.start();
+}
+
+void hkVisualDebugger::writeStep(int index, float frameTime)
+{
+    hkVisualDebuggerClient & client = m_clients[index];
+    if (client.m_processHandler->isOk())
+    {
+        hkDisplaySerializeOStream * stream = client.m_processHandler->m_outStream;
+        stream->write32u(5);
+        stream->write8u(0);
+        stream->writeFloat32(frameTime);
+        stream->getStreamWriter()->flush();
+    }
+}
+
+void hkVisualDebugger::step(float frameTime)
+{
+    float time = 16.0f;
+    if (m_useTimer)
+    {
+        time = m_frameTimer.getElapsedSeconds() * 1000.0f;
+        m_frameTimer.stop();
+    }
+    m_useTimer = true;
+    if (hkMath::fabs(frameTime) > FLT_EPSILON)
+        time = frameTime;
+    pollForNewClients();
+    int count = m_clients.getSize();
+    for (int i = count - 1; i >= 0; --i)
+    {
+        hkVisualDebuggerClient & client = m_clients[i];
+        if (client.m_processHandler->isOk())
+        {
+            client.m_processHandler->step(time);
+            writeStep(i, time);
+        }
+        if (!client.m_processHandler->isOk())
+        {
+            hkSingleton<hkError>::getInstance().sectionBegin(0x76e3a642, "Client Dies");
+#line 288
+            HK_REPORT("Client has died, cleaning up (host name not available at present)");
+            hkSingleton<hkError>::getInstance().sectionEnd();
+            deleteClient(i);
+        }
+    }
+    if (m_useTimer)
+    {
+        m_frameTimer.reset();
+        m_frameTimer.start();
+    }
+}
+
+void hkVisualDebugger::addDefaultProcess(char const * name)
+{
+    m_defaultProcesses.expandOne() = name;
+}
+
+void hkVisualDebugger::removeDefaultProcess(char const * name)
+{
+    for (int i = 0; i < m_defaultProcesses.getSize(); ++i)
+    {
+        if (hkString::strCmp(m_defaultProcesses[i].cString(), name) == 0)
+        {
+            m_defaultProcesses.removeAt(i);
+            return;
+        }
+    }
+    hkSingleton<hkError>::getInstance().sectionBegin(0x76565454, "removeDefaultProcess");
+#line 318
+    HK_REPORT("The default Process'" << name << "', cannot not be removed from the default process list as it cannot be found!");
+    hkSingleton<hkError>::getInstance().sectionEnd();
+}
+
+void hkVisualDebugger::addTrackedObject(void * object, hkClass const & klass, char const * group)
+{
+    hkVisualDebuggerTrackedObject & tracked = m_trackedObjects.expandOne();
+    tracked.m_object = object;
+    tracked.m_class = &klass;
+    for (int i = 0; i < m_callbacks.getSize(); ++i)
+        m_callbacks[i](object, &klass, true, m_callbackHandles[i]);
+}
+
+void hkVisualDebugger::removeTrackedObject(void * object)
+{
+    for (int i = 0; i < m_trackedObjects.getSize(); ++i)
+    {
+        if (m_trackedObjects[i].m_object == object)
+        {
+            m_trackedObjects.removeAt(i);
+            for (int j = 0; j < m_callbacks.getSize(); ++j)
+                m_callbacks[j](object, HK_NULL, false, m_callbackHandles[j]);
+            break;
+        }
+    }
+}
+
+void hkVisualDebugger::addTrackedObjectCallback(TrackedObjectCallback callback, void * userHandle)
+{
+    m_callbacks.pushBack(callback);
+    m_callbackHandles.pushBack(userHandle);
+}
+
+void hkVisualDebugger::removeTrackedObjectCallback(TrackedObjectCallback callback)
+{
+    int index = m_callbacks.indexOf(callback);
+    if (index >= 0)
+    {
+        m_callbacks.removeAt(index);
+        m_callbackHandles.removeAt(index);
+    }
+}
+
+void hkVisualDebugger::getCurrentProcesses(hkArray<hkProcess *> & processes)
+{
+    int count = m_clients.getSize();
+    for (int i = 0; i < count; ++i)
+    {
+        hkVisualDebuggerClient & client = m_clients[i];
+        if (client.m_processHandler)
+        {
+            hkArray<hkProcess *> const & list = client.m_processHandler->getProcessList();
+            processes.insertAt(processes.getSize(), list.begin(), list.getSize());
+        }
+    }
+}
+
+char const * hkDebugDisplayProcess::getName()
+{
+    return "Debug Display";
+}
 
 /* ---------- private code */
 

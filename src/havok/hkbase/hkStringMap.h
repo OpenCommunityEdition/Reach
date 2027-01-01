@@ -78,6 +78,18 @@ class hkStringMap
 public:
     hkStringMap();
     ~hkStringMap();
+
+    hkResult get(char const * key, T * value) const
+    {
+        unsigned long result;
+        if (m_map.get(reinterpret_cast<unsigned long>(key), &result) == HK_SUCCESS)
+        {
+            *value = (T)result;
+            return HK_SUCCESS;
+        }
+        return HK_FAILURE;
+    }
+
     int getSize() const { return m_map.getSize(); }
 
     typedef Dummy * Iterator;
@@ -115,6 +127,18 @@ inline hkStringMap<T>::hkStringMap()
 template<typename T>
 inline hkStringMap<T>::~hkStringMap()
 {
+}
+
+template<>
+inline void hkStringMap<unsigned int>::insert(char const * key, unsigned int value)
+{
+    m_map.insert(reinterpret_cast<unsigned long>(key), static_cast<unsigned long>(value));
+}
+
+template<>
+inline unsigned int hkStringMap<unsigned int>::getWithDefault(char const * key, unsigned int fallback) const
+{
+    return m_map.getWithDefault(reinterpret_cast<unsigned long>(key), fallback);
 }
 
 template<>

@@ -19,7 +19,7 @@ hkSingletonInitNode::hkSingletonInitNode(char const * name, CreateFunction creat
 }
 
 hkErrStream::hkErrStream(void * mem, int memSize)
-    : hkOstream(HK_NULL)
+    : hkOstream(static_cast<hkStreamWriter *>(HK_NULL))
 {
     int size = (sizeof(hkBufferedStreamWriter) + 15) & ~15;
     char * writer = static_cast<char *>(mem) + memSize - size;

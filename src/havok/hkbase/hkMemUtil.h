@@ -35,6 +35,18 @@ namespace hkMemUtil
     }
 
     template<int Size, int Alignment> void memCpyOneAligned(void * dst, void const * src);
+    template<int Size, int Alignment>
+    inline void memCpyOneAligned(void * dst, void const * src)
+    {
+        typedef typename hkMemCopyWord<Alignment>::Type Word;
+        unsigned int i = 0;
+        do
+        {
+            static_cast<Word *>(dst)[i] = static_cast<Word const *>(src)[i];
+            ++i;
+        } while (i < Size / sizeof(Word));
+    }
+
     void memCpy(void * dst, void const * src, int nbytes);
     void memSet(void * dst, int value, int nbytes);
     void memCpyBackwards(void * dst, void const * src, int nbytes);

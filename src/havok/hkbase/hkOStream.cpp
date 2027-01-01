@@ -1,6 +1,18 @@
+#define HK_LIBRARY_BUILD
 /* ---------- headers */
 
 #include "havok\hkbase\hkOStream.h"
+
+#include <stdarg.h>
+#include "havok/hkbase/hkArrayStreamWriter.h"
+#include "havok/hkbase/hkBufferedStreamWriter.h"
+#include "havok/hkbase/hkFileSystem.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkStringPtr.h"
+#include "havok/hkbase/hkStringBuf.h"
 
 /* ---------- constants */
 
@@ -11,6 +23,281 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkClass const hkOstreamClass(
+    "hkOstream", 0, sizeof(hkOstream), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+
+template<typename T>
+inline T & hkSingleton<T>::getInstance()
+{
+    return *s_instance;
+}
+
+hkOstream::hkOstream(hkStreamWriter * stream) : m_writer(stream)
+{
+    if (m_writer)
+        m_writer->addReferenceLockUnchecked();
+}
+
+hkOstream::hkOstream(char const * filename)
+{
+    m_writer = hkFileSystem::getInstance().openWriter(filename);
+}
+
+hkOstream::hkOstream(void * buffer, int size, hkBool string)
+{
+    m_writer = new hkBufferedStreamWriter(buffer, size, string);
+}
+
+hkOstream::hkOstream(hkArray<char> & array)
+{
+    m_writer = new hkArrayStreamWriter(&array, hkArrayStreamWriter::ARRAY_INPLACE);
+}
+
+hkOstream::hkOstream(hkMemoryTrack * track)
+{
+    m_writer = new hkMemoryTrackStreamWriter(track, hkMemoryTrackStreamWriter::TRACK_INPLACE);
+}
+
+hkOstream::~hkOstream()
+{
+    if (m_writer)
+        m_writer->removeReferenceLockUnchecked();
+}
+
+hkBool hkOstream::isOk() const
+{
+    return m_writer->isOk();
+}
+
+void writeString(hkStreamWriter * stream, char const * text)
+{
+    if (text)
+        stream->write(text, hkString::strLen(text));
+    else
+        stream->write("(null)", 6);
+}
+
+hkOstream & hkOstream::operator<<(hkBool value)
+{
+    writeString(m_writer, value ? "true" : "false");
+    return *this;
+}
+
+hkOstream & hkOstream::operator<<(char c)
+{
+    m_writer->write(&c, 1);
+    return *this;
+}
+
+hkOstream & hkOstream::operator<<(char const * text)
+{
+    writeString(m_writer, text);
+    return *this;
+}
+
+hkOstream & hkOstream::operator<<(void const * value)
+{
+    char buffer[10024];
+    hkString::snprintf(buffer, sizeof(buffer), "%p", value);
+    writeString(m_writer, buffer);
+    return *this;
+}
+
+hkOstream & hkOstream::operator<<(short value)
+{
+    char buffer[10024];
+    hkString::snprintf(buffer, sizeof(buffer), "%i", value);
+    writeString(m_writer, buffer);
+    return *this;
+}
+
+hkOstream & hkOstream::operator<<(unsigned short value)
+{
+    char buffer[10024];
+    hkString::snprintf(buffer, sizeof(buffer), "%u", value);
+    writeString(m_writer, buffer);
+    return *this;
+}
+
+hkOstream & hkOstream::operator<<(int value)
+{
+    char buffer[10024];
+    hkString::snprintf(buffer, sizeof(buffer), "%i", value);
+    writeString(m_writer, buffer);
+    return *this;
+}
+
+hkOstream & hkOstream::operator<<(unsigned int value)
+{
+    char buffer[10024];
+    hkString::snprintf(buffer, sizeof(buffer), "%u", value);
+    writeString(m_writer, buffer);
+    return *this;
+}
+
+hkOstream & hkOstream::operator<<(float value)
+{
+    char buffer[10024];
+    hkString::snprintf(buffer, sizeof(buffer), "%f", value);
+    writeString(m_writer, buffer);
+    return *this;
+}
+
+hkOstream & hkOstream::operator<<(__int64 value)
+{
+    char buffer[10024];
+    hkString::snprintf(buffer, sizeof(buffer), "%I64i", value);
+    writeString(m_writer, buffer);
+    return *this;
+}
+
+hkOstream & hkOstream::operator<<(unsigned __int64 value)
+{
+    char buffer[10024];
+    hkString::snprintf(buffer, sizeof(buffer), "%I64u", value);
+    writeString(m_writer, buffer);
+    return *this;
+}
+
+void hkOstream::printf(char const * format, ...)
+{
+    va_list args;
+    char buffer[10024];
+    va_start(args, format);
+    hkString::vsnprintf(buffer, sizeof(buffer), format, args);
+    va_end(args);
+    writeString(m_writer, buffer);
+}
+
+char const * hkStringBuf::cString() const { return m_string.begin(); }
+int hkStringBuf::getLength() const { return m_string.getSize() - 1; }
+
+char const * hkStringPtr::cString() const
+{
+    return reinterpret_cast<char const *>(reinterpret_cast<unsigned int>(m_stringAndFlag) & ~1u);
+}
+
+hkOstream & hkOstream::operator<<(hkStringPtr const & s)
+{
+    if (s.cString())
+        m_writer->write(s.cString(), s.getLength());
+    else
+        m_writer->write("(null)", 6);
+    return *this;
+}
+
+hkOstream & hkOstream::operator<<(hkStringBuf const & s)
+{
+    if (s.cString())
+        m_writer->write(s.cString(), s.getLength());
+    else
+        m_writer->write("(null)", 6);
+    return *this;
+}
+
+void hkOstream::flush()
+{
+    m_writer->flush();
+}
+
+int hkOstream::write(char const * buffer, int length)
+{
+    return m_writer->write(buffer, length);
+}
+
+void hkOstream::setStreamWriter(hkStreamWriter * stream)
+{
+    stream->addReference();
+    m_writer->removeReference();
+    m_writer = stream;
+}
+
+void hkOstream::calcContentStatistics(hkStatisticsCollector * collector, hkClass const *) const
+{
+    collector->addReferencedObject("writer", m_writer, 0);
+}
+
+hkClass const * hkOstream::getClassType() const
+{
+    return &hkOstreamClass;
+}
+
+void * hkStreamWriter::operator new(unsigned int size)
+{
+    HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+    object->m_memSizeAndFlags = static_cast<hkUint16>(size);
+    return object;
+}
+
+void hkStreamWriter::operator delete(void * p)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+}
+
+hkStreamWriter::hkStreamWriter() {}
+
+// Unbuffered writers have no pending bytes to flush.
+void hkStreamWriter::flush() {}
+
+template<typename T>
+void hkArrayBase<T>::operator delete(void * p)
+{
+    if (p)
+        hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkArrayBase<T>));
+}
+
+hkArrayStreamWriter::hkArrayStreamWriter(hkArray<char> * array, ArrayOwnership ownership)
+    : m_arr(array), m_offset(array->getSize()), m_ownership(ownership)
+{
+    nullTerminate();
+}
+
+hkArrayStreamWriter::~hkArrayStreamWriter()
+{
+    if (m_ownership == TAKE_OWNERSHIP)
+        delete m_arr;
+}
+
+void hkArrayStreamWriter::nullTerminate()
+{
+    m_arr->reserve(m_arr->getSize() + 1);
+    m_arr->begin()[m_arr->getSize()] = 0;
+}
+
+hkBool hkArrayStreamWriter::isOk() const { return true; }
+hkBool hkArrayStreamWriter::seekTellSupported() const { return true; }
+int hkArrayStreamWriter::tell() const { return m_offset; }
+hkClass const * hkArrayStreamWriter::getClassType() const { return &hkArrayStreamWriterClass; }
+
+hkMemoryTrackStreamWriter::hkMemoryTrackStreamWriter(hkMemoryTrack * track, TrackOwnership ownership)
+    : m_track(track), m_ownership(ownership)
+{
+}
+
+hkMemoryTrackStreamWriter::~hkMemoryTrackStreamWriter()
+{
+    if (m_ownership == TAKE_OWNERSHIP)
+        delete m_track;
+}
+
+hkBool hkMemoryTrackStreamWriter::isOk() const { return true; }
+hkBool hkMemoryTrackStreamWriter::seekTellSupported() const { return false; }
+hkResult hkMemoryTrackStreamWriter::seek(int, SeekWhence) { return HK_FAILURE; }
+int hkMemoryTrackStreamWriter::tell() const { return m_track->getSize(); }
+
+int hkMemoryTrack::getSize() const
+{
+    return (m_sectors.getSize() - 1) * m_sectorSize + m_numBytesLastSector;
+}
+
+void hkMemoryTrack::operator delete(void * p)
+{
+    if (p)
+        hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkMemoryTrack));
+}
 
 /* ---------- private code */
 

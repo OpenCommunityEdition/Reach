@@ -86,6 +86,9 @@ public:
     virtual int message(Message m, int id, char const * description, char const * file, int line) = 0;
     virtual void setEnabled(int id, hkBool enabled) = 0;
     virtual hkBool isEnabled(int id) = 0;
+    virtual void enableAll() = 0;
+    virtual void sectionBegin(int id, char const * name) = 0;
+    virtual void sectionEnd() = 0;
 };
 
 /* ---------- prototypes */

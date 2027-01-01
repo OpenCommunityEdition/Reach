@@ -31,6 +31,7 @@ public:
     };
 
     static hkMonitorStream & getInstance();
+    static hkMonitorStream * getInstancePtr();
     hkBool memoryAvailable();
     char * getEnd();
     void setEnd(char * end);

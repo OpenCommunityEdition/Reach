@@ -73,6 +73,7 @@ public:
     hkClassMember const & getMember(int index) const;
     int getNumDeclaredInterfaces() const;
     hkBool hasVtable() const;
+    unsigned int getSignature(int flags = 0) const;
 
     hkClass(char const * name, hkClass const * parent, int size, hkClass const ** interfaces,
         int numInterfaces, hkClassEnum const * enums, int numEnums,

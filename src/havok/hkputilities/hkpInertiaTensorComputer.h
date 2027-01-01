@@ -12,7 +12,7 @@
 #include "havok/hkbase/hkMatrix3.h"
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
 
-class hkpMassProperties
+struct hkpMassProperties
 {
 public:
     static hkClass const & staticClass();

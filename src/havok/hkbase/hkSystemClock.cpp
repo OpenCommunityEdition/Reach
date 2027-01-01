@@ -1,5 +1,7 @@
 /* ---------- headers */
-
+#include <xtl.h>
+#include <ppcintrinsics.h>
+#include "havok/hkbase/hkSingletonInline.h"
 #include "havok\hkbase\hkSystemClock.h"
 
 /* ---------- constants */
@@ -7,10 +9,69 @@
 /* ---------- definitions */
 
 /* ---------- prototypes */
+hkReferencedObject * hkSystemClockcreate();
+
 
 /* ---------- globals */
+template<> hkSystemClock * hkSingleton<hkSystemClock>::s_instance = HK_NULL;
+
+static hkSingletonInitNode hkSingletonRegisterhkSystemClock(
+    "hkSystemClock", hkSystemClockcreate, reinterpret_cast<void **>(&hkSingleton<hkSystemClock>::s_instance));
+
 
 /* ---------- public code */
+hkReferencedObject * hkSystemClockcreate()
+{
+    return new hkWindowsSystemClock();
+}
+
+hkSystemClock::hkSystemClock()
+{
+}
+
+unsigned __int64 hkWindowsSystemClock::getTickCounter()
+{
+    unsigned __int64 ticks = __mftb();
+    return ticks;
+}
+
+unsigned __int64 hkWindowsSystemClock::getTicksPerSecond()
+{
+    static unsigned __int64 freq = 0;
+    if (freq == 0)
+    {
+        double minRatio = 1000000.0;
+        LARGE_INTEGER startCount, counterFinish;
+        unsigned __int64 tickStart, endTicks;
+        for (int i = 0; i < 10; ++i)
+        {
+            tickStart = getTickCounter();
+            QueryPerformanceCounter(&startCount);
+
+            // Use a fixed workload between the two counter samples.
+            volatile unsigned int v = 1;
+            for (int j = 0; j < 5000; ++j)
+            {
+                v += v * v;
+            }
+
+            endTicks = getTickCounter();
+            QueryPerformanceCounter(&counterFinish);
+            QueryPerformanceFrequency(reinterpret_cast<LARGE_INTEGER *>(&freq));
+
+            unsigned __int64 countDelta = endTicks - tickStart;
+            unsigned __int64 elapsedTime = counterFinish.QuadPart - startCount.QuadPart;
+            double scale = double(countDelta) / double(elapsedTime);
+            if (scale < minRatio)
+            {
+                minRatio = scale;
+            }
+        }
+        freq = static_cast<__int64>(minRatio * double(freq));
+    }
+    return freq;
+}
+
 
 /* ---------- private code */
 

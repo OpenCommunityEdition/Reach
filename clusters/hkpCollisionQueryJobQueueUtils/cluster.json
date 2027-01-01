@@ -1,0 +1,100 @@
+{
+  "cluster": "hkpCollisionQueryJobQueueUtils",
+  "description": "havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp (12 functions, 1920 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkJobQueue.h",
+    "src/havok/hkbase/hkString.h",
+    "src/havok/hkbase/hkWin32CriticalSection.h",
+    "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.h",
+    "src/havok/hkpcollide/hkpCollisionQueryJobs.h"
+  ],
+  "functions": [
+    {
+      "name": "?popCollisionJob@hkpCollisionQueryJobQueueUtils@@SA?AW4JobPopFuncResult@hkJobQueue@@AAV3@PAUDynamicData@3@AAUJobQueueEntry@3@2@Z",
+      "symbol": "?popCollisionJob@hkpCollisionQueryJobQueueUtils@@SA?AW4JobPopFuncResult@hkJobQueue@@AAV3@PAUDynamicData@3@AAUJobQueueEntry@3@2@Z",
+      "rva": "0x84c9bb00",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?finishCollisionJob@hkpCollisionQueryJobQueueUtils@@SA?AW4JobCreationStatus@hkJobQueue@@AAV3@PAUDynamicData@3@ABUJobQueueEntry@3@AAUJobQueueEntryInput@3@@Z",
+      "symbol": "?finishCollisionJob@hkpCollisionQueryJobQueueUtils@@SA?AW4JobCreationStatus@hkJobQueue@@AAV3@PAUDynamicData@3@ABUJobQueueEntry@3@AAUJobQueueEntryInput@3@@Z",
+      "rva": "0x84c9bc00",
+      "size_bytes": 644,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?registerWithJobQueue@hkpCollisionQueryJobQueueUtils@@SAXPAVhkJobQueue@@@Z",
+      "symbol": "?registerWithJobQueue@hkpCollisionQueryJobQueueUtils@@SAXPAVhkJobQueue@@@Z",
+      "rva": "0x84c9be88",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?popJobTask@hkpPairLinearCastJob@@IAA?AW4JobPopFuncResult@hkJobQueue@@AAU1@@Z",
+      "symbol": "?popJobTask@hkpPairLinearCastJob@@IAA?AW4JobPopFuncResult@hkJobQueue@@AAU1@@Z",
+      "rva": "0x84c9bf78",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?popJobTask@hkpWorldLinearCastJob@@IAA?AW4JobPopFuncResult@hkJobQueue@@AAU1@@Z",
+      "symbol": "?popJobTask@hkpWorldLinearCastJob@@IAA?AW4JobPopFuncResult@hkJobQueue@@AAU1@@Z",
+      "rva": "0x84c9c010",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?popJobTask@hkpMoppAabbJob@@IAA?AW4JobPopFuncResult@hkJobQueue@@AAU1@@Z",
+      "symbol": "?popJobTask@hkpMoppAabbJob@@IAA?AW4JobPopFuncResult@hkJobQueue@@AAU1@@Z",
+      "rva": "0x84c9c0a8",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?popJobTask@hkpPairGetClosestPointsJob@@IAA?AW4JobPopFuncResult@hkJobQueue@@AAU1@@Z",
+      "symbol": "?popJobTask@hkpPairGetClosestPointsJob@@IAA?AW4JobPopFuncResult@hkJobQueue@@AAU1@@Z",
+      "rva": "0x84c9c140",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "?atomicIncrementAndReleaseSemaphore@hkpCollisionQueryJob@@QBAXXZ",
+      "symbol": "?atomicIncrementAndReleaseSemaphore@hkpCollisionQueryJob@@QBAXXZ",
+      "rva": "0x84c9c1d8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@UhkpPairLinearCastCommand@@@@YAPBUhkpPairLinearCastCommand@@PBU0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@UhkpPairLinearCastCommand@@@@YAPBUhkpPairLinearCastCommand@@PBU0@J@Z",
+      "rva": "0x84c9c238",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@UhkpWorldLinearCastCommand@@@@YAPBUhkpWorldLinearCastCommand@@PBU0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@UhkpWorldLinearCastCommand@@@@YAPBUhkpWorldLinearCastCommand@@PBU0@J@Z",
+      "rva": "0x84c9c250",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@UhkpMoppAabbCommand@@@@YAPBUhkpMoppAabbCommand@@PBU0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@UhkpMoppAabbCommand@@@@YAPBUhkpMoppAabbCommand@@PBU0@J@Z",
+      "rva": "0x84c9c268",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@UhkpPairGetClosestPointsCommand@@@@YAPBUhkpPairGetClosestPointsCommand@@PBU0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@UhkpPairGetClosestPointsCommand@@@@YAPBUhkpPairGetClosestPointsCommand@@PBU0@J@Z",
+      "rva": "0x84c9c280",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpCollisionQueryJobQueueUtils.cpp"
+    }
+  ]
+}

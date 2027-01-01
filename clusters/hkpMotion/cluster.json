@@ -1,0 +1,119 @@
+{
+  "cluster": "hkpMotion",
+  "description": "havok/hkpdynamics/hkpMotion.cpp (15 functions, 1928 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpMotion.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkCheckDeterminismUtil.h",
+    "src/havok/hkpconstraintsolver/hkpSolverInfo.h",
+    "src/havok/hkpdynamics/hkpMotion.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpMotion@@QAA@ABVhkVector4@@ABVhkQuaternion@@_N@Z",
+      "symbol": "??0hkpMotion@@QAA@ABVhkVector4@@ABVhkQuaternion@@_N@Z",
+      "rva": "0x8464cbe0",
+      "size_bytes": 404,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?setMass@hkpMotion@@UAAXM@Z",
+      "symbol": "?setMass@hkpMotion@@UAAXM@Z",
+      "rva": "0x8464cd78",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?getMass@hkpMotion@@QBAMXZ",
+      "symbol": "?getMass@hkpMotion@@QBAMXZ",
+      "rva": "0x8464cdf0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?setMassInv@hkpMotion@@UAAXM@Z",
+      "symbol": "?setMassInv@hkpMotion@@UAAXM@Z",
+      "rva": "0x8464ce58",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?setCenterOfMassInLocal@hkpMotion@@UAAXABVhkVector4@@@Z",
+      "symbol": "?setCenterOfMassInLocal@hkpMotion@@UAAXABVhkVector4@@@Z",
+      "rva": "0x8464ce98",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?setPosition@hkpMotion@@UAAXABVhkVector4@@@Z",
+      "symbol": "?setPosition@hkpMotion@@UAAXABVhkVector4@@@Z",
+      "rva": "0x8464ced0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?setRotation@hkpMotion@@UAAXABVhkQuaternion@@@Z",
+      "symbol": "?setRotation@hkpMotion@@UAAXABVhkQuaternion@@@Z",
+      "rva": "0x8464cf08",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?setPositionAndRotation@hkpMotion@@UAAXABVhkVector4@@ABVhkQuaternion@@@Z",
+      "symbol": "?setPositionAndRotation@hkpMotion@@UAAXABVhkVector4@@ABVhkQuaternion@@@Z",
+      "rva": "0x8464cf40",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?setTransform@hkpMotion@@UAAXABVhkTransform@@@Z",
+      "symbol": "?setTransform@hkpMotion@@UAAXABVhkTransform@@@Z",
+      "rva": "0x8464cf80",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?approxTransformAt@hkpMotion@@QAAXMAAVhkTransform@@@Z",
+      "symbol": "?approxTransformAt@hkpMotion@@QAAXMAAVhkTransform@@@Z",
+      "rva": "0x8464cfb8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?setLinearVelocity@hkpMotion@@UAAXABVhkVector4@@@Z",
+      "symbol": "?setLinearVelocity@hkpMotion@@UAAXABVhkVector4@@@Z",
+      "rva": "0x8464d010",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?setAngularVelocity@hkpMotion@@UAAXABVhkVector4@@@Z",
+      "symbol": "?setAngularVelocity@hkpMotion@@UAAXABVhkVector4@@@Z",
+      "rva": "0x8464d0f8",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?applyLinearImpulse@hkpMotion@@UAAXABVhkVector4@@@Z",
+      "symbol": "?applyLinearImpulse@hkpMotion@@UAAXABVhkVector4@@@Z",
+      "rva": "0x8464d1e0",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?getMotionStateAndVelocitiesAndDeactivationType@hkpMotion@@UAAXPAV1@@Z",
+      "symbol": "?getMotionStateAndVelocitiesAndDeactivationType@hkpMotion@@UAAXPAV1@@Z",
+      "rva": "0x8464d230",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    },
+    {
+      "name": "?setDeactivationClass@hkpMotion@@QAAXH@Z",
+      "symbol": "?setDeactivationClass@hkpMotion@@QAAXH@Z",
+      "rva": "0x8464d2a0",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkpdynamics/hkpMotion.cpp"
+    }
+  ]
+}

@@ -26,6 +26,7 @@ struct hkSubString
     unsigned int calcHash() const;
     hkBool operator==(char const * text) const;
     int length() const;
+    void set(char const * start, int length);
     int getInt() const;
 
     void empty()

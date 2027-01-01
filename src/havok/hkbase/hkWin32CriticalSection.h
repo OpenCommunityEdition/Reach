@@ -15,6 +15,7 @@ public:
     ~hkCriticalSection();
     void enter();
     void leave();
+    static unsigned int atomicExchangeAdd(unsigned int * value, int increment);
     static void * operator new(unsigned int nbytes);
     static void operator delete(void * p);
 

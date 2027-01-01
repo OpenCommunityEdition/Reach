@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpBoxMotion.h"
+
+class hkpThinBoxMotion : public hkpBoxMotion
+{
+public:
+    static hkClass const & staticClass();
+    explicit hkpThinBoxMotion(hkFinishLoadedObjectFlag flag) : hkpBoxMotion(flag) {}
+    hkpThinBoxMotion(hkVector4 const & position, hkQuaternion const & rotation);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

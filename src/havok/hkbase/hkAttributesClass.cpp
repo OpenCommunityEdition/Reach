@@ -1,180 +1,339 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
+#define __FILE_HAVOK__ HK_FILE
+#include "havok/hkbase/hkAttributesClass.h"
+#include <stddef.h>
 
-#include "havok\hkbase\hkAttributesClass.h"
+static hkInternalClassMember const hkRangeRealAttributeClass_Members[] =
+{
+    { "absmin", 0, 0, 11, 0, 0, 0, offsetof(hkRangeRealAttribute, m_absmin), 0 },
+    { "absmax", 0, 0, 11, 0, 0, 0, offsetof(hkRangeRealAttribute, m_absmax), 0 },
+    { "softmin", 0, 0, 11, 0, 0, 0, offsetof(hkRangeRealAttribute, m_softmin), 0 },
+    { "softmax", 0, 0, 11, 0, 0, 0, offsetof(hkRangeRealAttribute, m_softmax), 0 }
+};
 
-/* ---------- constants */
+hkClass const hkRangeRealAttributeClass(
+    "hkRangeRealAttribute", 0, sizeof(hkRangeRealAttribute), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkRangeRealAttributeClass_Members), 4, 0, 0, 0, 0);
 
-/* ---------- definitions */
+hkClass const & hkRangeRealAttribute::staticClass()
+{
+    return hkRangeRealAttributeClass;
+}
 
-/* ---------- prototypes */
+void cleanupLoadedObjecthkRangeRealAttribute(void * object)
+{
+    static_cast<hkRangeRealAttribute *>(object)->~hkRangeRealAttribute();
+}
 
-/* ---------- globals */
+hkTypeInfo const hkRangeRealAttributeTypeInfo("hkRangeRealAttribute", 0, cleanupLoadedObjecthkRangeRealAttribute, 0);
 
-/* ---------- public code */
+static hkInternalClassMember const hkRangeInt32AttributeClass_Members[] =
+{
+    { "absmin", 0, 0, 7, 0, 0, 0, offsetof(hkRangeInt32Attribute, m_absmin), 0 },
+    { "absmax", 0, 0, 7, 0, 0, 0, offsetof(hkRangeInt32Attribute, m_absmax), 0 },
+    { "softmin", 0, 0, 7, 0, 0, 0, offsetof(hkRangeInt32Attribute, m_softmin), 0 },
+    { "softmax", 0, 0, 7, 0, 0, 0, offsetof(hkRangeInt32Attribute, m_softmax), 0 }
+};
 
-/* ---------- private code */
+hkClass const hkRangeInt32AttributeClass(
+    "hkRangeInt32Attribute", 0, sizeof(hkRangeInt32Attribute), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkRangeInt32AttributeClass_Members), 4, 0, 0, 0, 0);
 
-/* ---------- reverse engineering */
+hkClass const & hkRangeInt32Attribute::staticClass()
+{
+    return hkRangeInt32AttributeClass;
+}
 
-// class hkClassEnum const *const hkUiAttributeHideInModelerEnum; // "?hkUiAttributeHideInModelerEnum@@3PBVhkClassEnum@@B"
-// class hkClassEnum const *const hkGizmoAttributeGizmoTypeEnum; // "?hkGizmoAttributeGizmoTypeEnum@@3PBVhkClassEnum@@B"
-// class hkClassEnum const *const hkModelerNodeTypeAttributeModelerTypeEnum; // "?hkModelerNodeTypeAttributeModelerTypeEnum@@3PBVhkClassEnum@@B"
-// class hkClassEnum const *const hkLinkAttributeLinkEnum; // "?hkLinkAttributeLinkEnum@@3PBVhkClassEnum@@B"
-// class hkClassEnum const *const hkSemanticsAttributeSemanticsEnum; // "?hkSemanticsAttributeSemanticsEnum@@3PBVhkClassEnum@@B"
-// class hkClassEnum const *const hkArrayTypeAttributeArrayTypeEnum; // "?hkArrayTypeAttributeArrayTypeEnum@@3PBVhkClassEnum@@B"
-// class hkClass const hkRangeRealAttributeClass; // "?hkRangeRealAttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkRangeRealAttributeTypeInfo; // "?hkRangeRealAttributeTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkRangeInt32AttributeClass; // "?hkRangeInt32AttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkRangeInt32AttributeTypeInfo; // "?hkRangeInt32AttributeTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkUiAttributeClass; // "?hkUiAttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkUiAttributeTypeInfo; // "?hkUiAttributeTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkGizmoAttributeClass; // "?hkGizmoAttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkGizmoAttributeTypeInfo; // "?hkGizmoAttributeTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkModelerNodeTypeAttributeClass; // "?hkModelerNodeTypeAttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkModelerNodeTypeAttributeTypeInfo; // "?hkModelerNodeTypeAttributeTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkLinkAttributeClass; // "?hkLinkAttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkLinkAttributeTypeInfo; // "?hkLinkAttributeTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkSemanticsAttributeClass; // "?hkSemanticsAttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkSemanticsAttributeTypeInfo; // "?hkSemanticsAttributeTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkDescriptionAttributeClass; // "?hkDescriptionAttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkDescriptionAttributeTypeInfo; // "?hkDescriptionAttributeTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkArrayTypeAttributeClass; // "?hkArrayTypeAttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkArrayTypeAttributeTypeInfo; // "?hkArrayTypeAttributeTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkDataObjectTypeAttributeClass; // "?hkDataObjectTypeAttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkDataObjectTypeAttributeTypeInfo; // "?hkDataObjectTypeAttributeTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkDocumentationAttributeClass; // "?hkDocumentationAttributeClass@@3VhkClass@@B"
-// class hkTypeInfo const hkDocumentationAttributeTypeInfo; // "?hkDocumentationAttributeTypeInfo@@3VhkTypeInfo@@B"
+void cleanupLoadedObjecthkRangeInt32Attribute(void * object)
+{
+    static_cast<hkRangeInt32Attribute *>(object)->~hkRangeInt32Attribute();
+}
 
-// public: static class hkClass const & hkRangeRealAttribute::staticClass(void);
-// public: static class hkClass const & hkRangeInt32Attribute::staticClass(void);
-// public: static class hkClass const & hkUiAttribute::staticClass(void);
-// public: static class hkClass const & hkGizmoAttribute::staticClass(void);
-// public: static class hkClass const & hkModelerNodeTypeAttribute::staticClass(void);
-// public: static class hkClass const & hkLinkAttribute::staticClass(void);
-// public: static class hkClass const & hkSemanticsAttribute::staticClass(void);
-// public: static class hkClass const & hkDescriptionAttribute::staticClass(void);
-// public: static class hkClass const & hkArrayTypeAttribute::staticClass(void);
-// public: static class hkClass const & hkDataObjectTypeAttribute::staticClass(void);
-// public: static class hkClass const & hkDocumentationAttribute::staticClass(void);
-// void cleanupLoadedObjecthkRangeRealAttribute(void *);
-// void cleanupLoadedObjecthkRangeInt32Attribute(void *);
-// void cleanupLoadedObjecthkUiAttribute(void *);
-// void cleanupLoadedObjecthkGizmoAttribute(void *);
-// void cleanupLoadedObjecthkModelerNodeTypeAttribute(void *);
-// void cleanupLoadedObjecthkLinkAttribute(void *);
-// void cleanupLoadedObjecthkSemanticsAttribute(void *);
-// void cleanupLoadedObjecthkDescriptionAttribute(void *);
-// void cleanupLoadedObjecthkArrayTypeAttribute(void *);
-// void cleanupLoadedObjecthkDataObjectTypeAttribute(void *);
-// void cleanupLoadedObjecthkDocumentationAttribute(void *);
+hkTypeInfo const hkRangeInt32AttributeTypeInfo("hkRangeInt32Attribute", 0, cleanupLoadedObjecthkRangeInt32Attribute, 0);
 
-//public: static class hkClass const & hkRangeRealAttribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkRangeRealAttribute@@SAABVhkClass@@XZ");
-//};
+static hkInternalClassEnumItem const hkUiAttributeHideInModelerEnumItems[] =
+{
+    { hkUiAttribute::NONE, "NONE" },
+    { hkUiAttribute::MAX, "MAX" },
+    { hkUiAttribute::MAYA, "MAYA" }
+};
 
-//public: static class hkClass const & hkRangeInt32Attribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkRangeInt32Attribute@@SAABVhkClass@@XZ");
-//};
+static hkInternalClassEnum const hkUiAttributeEnums[] =
+{
+    { "HideInModeler", hkUiAttributeHideInModelerEnumItems, 3, 0, 0 }
+};
 
-//public: static class hkClass const & hkUiAttribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkUiAttribute@@SAABVhkClass@@XZ");
-//};
+hkClassEnum const * hkUiAttributeHideInModelerEnum = reinterpret_cast<hkClassEnum const *>(hkUiAttributeEnums);
 
-//public: static class hkClass const & hkGizmoAttribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkGizmoAttribute@@SAABVhkClass@@XZ");
-//};
+// The version 2 reflection names differ from the legacy field names at offsets 12 through 18.
+static hkInternalClassMember const hkUiAttributeClass_Members[] =
+{
+    { "visible", 0, 0, 1, 0, 0, 0, offsetof(hkUiAttribute, m_visible), 0 },
+    { "hideInModeler", 0, hkUiAttributeHideInModelerEnum, 24, 3, 0, 0, offsetof(hkUiAttribute, m_hideInModeler), 0 },
+    { "label", 0, 0, 29, 0, 0, 0, offsetof(hkUiAttribute, m_label), 0 },
+    { "group", 0, 0, 29, 0, 0, 0, offsetof(hkUiAttribute, m_group), 0 },
+    { "hideBaseClassMembers", 0, 0, 29, 0, 0, 0, offsetof(hkUiAttribute, m_tooltip), 0 },
+    { "endGroup", 0, 0, 1, 0, 0, 0, offsetof(hkUiAttribute, m_hideBaseClassMembers), 0 },
+    { "endGroup2", 0, 0, 1, 0, 0, 0, offsetof(hkUiAttribute, m_enable), 0 },
+    { "advanced", 0, 0, 1, 0, 0, 0, offsetof(hkUiAttribute, m_update), 0 }
+};
 
-//public: static class hkClass const & hkModelerNodeTypeAttribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkModelerNodeTypeAttribute@@SAABVhkClass@@XZ");
-//};
+hkClass const hkUiAttributeClass(
+    "hkUiAttribute", 0, sizeof(hkUiAttribute), 0, 0, reinterpret_cast<hkClassEnum const *>(hkUiAttributeEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkUiAttributeClass_Members), 8, 0, 0, 0, 2);
 
-//public: static class hkClass const & hkLinkAttribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkLinkAttribute@@SAABVhkClass@@XZ");
-//};
+hkClass const & hkUiAttribute::staticClass()
+{
+    return hkUiAttributeClass;
+}
 
-//public: static class hkClass const & hkSemanticsAttribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkSemanticsAttribute@@SAABVhkClass@@XZ");
-//};
+void cleanupLoadedObjecthkUiAttribute(void * object)
+{
+    static_cast<hkUiAttribute *>(object)->~hkUiAttribute();
+}
 
-//public: static class hkClass const & hkDescriptionAttribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkDescriptionAttribute@@SAABVhkClass@@XZ");
-//};
+hkTypeInfo const hkUiAttributeTypeInfo("hkUiAttribute", 0, cleanupLoadedObjecthkUiAttribute, 0);
 
-//public: static class hkClass const & hkArrayTypeAttribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkArrayTypeAttribute@@SAABVhkClass@@XZ");
-//};
+static hkInternalClassEnumItem const hkGizmoAttributeGizmoTypeEnumItems[] =
+{
+    { hkGizmoAttribute::POINT, "POINT" },
+    { hkGizmoAttribute::SPHERE, "SPHERE" },
+    { hkGizmoAttribute::PLANE, "PLANE" },
+    { hkGizmoAttribute::ARROW, "ARROW" }
+};
 
-//public: static class hkClass const & hkDataObjectTypeAttribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkDataObjectTypeAttribute@@SAABVhkClass@@XZ");
-//};
+static hkInternalClassEnum const hkGizmoAttributeEnums[] =
+{
+    { "GizmoType", hkGizmoAttributeGizmoTypeEnumItems, 4, 0, 0 }
+};
 
-//public: static class hkClass const & hkDocumentationAttribute::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkDocumentationAttribute@@SAABVhkClass@@XZ");
-//};
+hkClassEnum const * hkGizmoAttributeGizmoTypeEnum = reinterpret_cast<hkClassEnum const *>(hkGizmoAttributeEnums);
 
-//void cleanupLoadedObjecthkRangeRealAttribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkRangeRealAttribute@@YAXPAX@Z");
-//};
+static hkInternalClassMember const hkGizmoAttributeClass_Members[] =
+{
+    { "visible", 0, 0, 1, 0, 0, 0, offsetof(hkGizmoAttribute, m_visible), 0 },
+    { "label", 0, 0, 29, 0, 0, 0, offsetof(hkGizmoAttribute, m_label), 0 },
+    { "type", 0, hkGizmoAttributeGizmoTypeEnum, 24, 3, 0, 0, offsetof(hkGizmoAttribute, m_type), 0 }
+};
 
-//void cleanupLoadedObjecthkRangeInt32Attribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkRangeInt32Attribute@@YAXPAX@Z");
-//};
+hkClass const hkGizmoAttributeClass(
+    "hkGizmoAttribute", 0, sizeof(hkGizmoAttribute), 0, 0, reinterpret_cast<hkClassEnum const *>(hkGizmoAttributeEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkGizmoAttributeClass_Members), 3, 0, 0, 0, 0);
 
-//void cleanupLoadedObjecthkUiAttribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkUiAttribute@@YAXPAX@Z");
-//};
+hkClass const & hkGizmoAttribute::staticClass()
+{
+    return hkGizmoAttributeClass;
+}
 
-//void cleanupLoadedObjecthkGizmoAttribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkGizmoAttribute@@YAXPAX@Z");
-//};
+void cleanupLoadedObjecthkGizmoAttribute(void * object)
+{
+    static_cast<hkGizmoAttribute *>(object)->~hkGizmoAttribute();
+}
 
-//void cleanupLoadedObjecthkModelerNodeTypeAttribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkModelerNodeTypeAttribute@@YAXPAX@Z");
-//};
+hkTypeInfo const hkGizmoAttributeTypeInfo("hkGizmoAttribute", 0, cleanupLoadedObjecthkGizmoAttribute, 0);
 
-//void cleanupLoadedObjecthkLinkAttribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkLinkAttribute@@YAXPAX@Z");
-//};
+static hkInternalClassEnumItem const hkModelerNodeTypeAttributeModelerTypeEnumItems[] =
+{
+    { hkModelerNodeTypeAttribute::DEFAULT, "DEFAULT" },
+    { hkModelerNodeTypeAttribute::LOCATOR, "LOCATOR" }
+};
 
-//void cleanupLoadedObjecthkSemanticsAttribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkSemanticsAttribute@@YAXPAX@Z");
-//};
+static hkInternalClassEnum const hkModelerNodeTypeAttributeEnums[] =
+{
+    { "ModelerType", hkModelerNodeTypeAttributeModelerTypeEnumItems, 2, 0, 0 }
+};
 
-//void cleanupLoadedObjecthkDescriptionAttribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkDescriptionAttribute@@YAXPAX@Z");
-//};
+hkClassEnum const * hkModelerNodeTypeAttributeModelerTypeEnum = reinterpret_cast<hkClassEnum const *>(hkModelerNodeTypeAttributeEnums);
 
-//void cleanupLoadedObjecthkArrayTypeAttribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkArrayTypeAttribute@@YAXPAX@Z");
-//};
+static hkInternalClassMember const hkModelerNodeTypeAttributeClass_Members[] =
+{
+    { "type", 0, hkModelerNodeTypeAttributeModelerTypeEnum, 24, 3, 0, 0, offsetof(hkModelerNodeTypeAttribute, m_type), 0 }
+};
 
-//void cleanupLoadedObjecthkDataObjectTypeAttribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkDataObjectTypeAttribute@@YAXPAX@Z");
-//};
+hkClass const hkModelerNodeTypeAttributeClass(
+    "hkModelerNodeTypeAttribute", 0, sizeof(hkModelerNodeTypeAttribute), 0, 0, reinterpret_cast<hkClassEnum const *>(hkModelerNodeTypeAttributeEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkModelerNodeTypeAttributeClass_Members), 1, 0, 0, 0, 0);
 
-//void cleanupLoadedObjecthkDocumentationAttribute(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkDocumentationAttribute@@YAXPAX@Z");
-//};
+hkClass const & hkModelerNodeTypeAttribute::staticClass()
+{
+    return hkModelerNodeTypeAttributeClass;
+}
 
+void cleanupLoadedObjecthkModelerNodeTypeAttribute(void * object)
+{
+    static_cast<hkModelerNodeTypeAttribute *>(object)->~hkModelerNodeTypeAttribute();
+}
+
+hkTypeInfo const hkModelerNodeTypeAttributeTypeInfo("hkModelerNodeTypeAttribute", 0, cleanupLoadedObjecthkModelerNodeTypeAttribute, 0);
+
+static hkInternalClassEnumItem const hkLinkAttributeLinkEnumItems[] =
+{
+    { hkLinkAttribute::NONE, "NONE" },
+    { hkLinkAttribute::DIRECT_LINK, "DIRECT_LINK" },
+    { hkLinkAttribute::CHILD, "CHILD" },
+    { hkLinkAttribute::MESH, "MESH" },
+    { hkLinkAttribute::PARENT_NAME, "PARENT_NAME" }
+};
+
+static hkInternalClassEnum const hkLinkAttributeEnums[] =
+{
+    { "Link", hkLinkAttributeLinkEnumItems, 5, 0, 0 }
+};
+
+hkClassEnum const * hkLinkAttributeLinkEnum = reinterpret_cast<hkClassEnum const *>(hkLinkAttributeEnums);
+
+static hkInternalClassMember const hkLinkAttributeClass_Members[] =
+{
+    { "type", 0, hkLinkAttributeLinkEnum, 24, 3, 0, 0, offsetof(hkLinkAttribute, m_type), 0 }
+};
+
+hkClass const hkLinkAttributeClass(
+    "hkLinkAttribute", 0, sizeof(hkLinkAttribute), 0, 0, reinterpret_cast<hkClassEnum const *>(hkLinkAttributeEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkLinkAttributeClass_Members), 1, 0, 0, 0, 0);
+
+hkClass const & hkLinkAttribute::staticClass()
+{
+    return hkLinkAttributeClass;
+}
+
+void cleanupLoadedObjecthkLinkAttribute(void * object)
+{
+    static_cast<hkLinkAttribute *>(object)->~hkLinkAttribute();
+}
+
+hkTypeInfo const hkLinkAttributeTypeInfo("hkLinkAttribute", 0, cleanupLoadedObjecthkLinkAttribute, 0);
+
+static hkInternalClassEnumItem const hkSemanticsAttributeSemanticsEnumItems[] =
+{
+    { hkSemanticsAttribute::UNKNOWN, "UNKNOWN" },
+    { hkSemanticsAttribute::DISTANCE, "DISTANCE" },
+    { hkSemanticsAttribute::ANGLE, "ANGLE" },
+    { hkSemanticsAttribute::NORMAL, "NORMAL" },
+    { hkSemanticsAttribute::POSITION, "POSITION" }
+};
+
+static hkInternalClassEnum const hkSemanticsAttributeEnums[] =
+{
+    { "Semantics", hkSemanticsAttributeSemanticsEnumItems, 5, 0, 0 }
+};
+
+hkClassEnum const * hkSemanticsAttributeSemanticsEnum = reinterpret_cast<hkClassEnum const *>(hkSemanticsAttributeEnums);
+
+static hkInternalClassMember const hkSemanticsAttributeClass_Members[] =
+{
+    { "type", 0, hkSemanticsAttributeSemanticsEnum, 24, 3, 0, 0, offsetof(hkSemanticsAttribute, m_type), 0 }
+};
+
+hkClass const hkSemanticsAttributeClass(
+    "hkSemanticsAttribute", 0, sizeof(hkSemanticsAttribute), 0, 0, reinterpret_cast<hkClassEnum const *>(hkSemanticsAttributeEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkSemanticsAttributeClass_Members), 1, 0, 0, 0, 0);
+
+hkClass const & hkSemanticsAttribute::staticClass()
+{
+    return hkSemanticsAttributeClass;
+}
+
+void cleanupLoadedObjecthkSemanticsAttribute(void * object)
+{
+    static_cast<hkSemanticsAttribute *>(object)->~hkSemanticsAttribute();
+}
+
+hkTypeInfo const hkSemanticsAttributeTypeInfo("hkSemanticsAttribute", 0, cleanupLoadedObjecthkSemanticsAttribute, 0);
+
+static hkInternalClassMember const hkDescriptionAttributeClass_Members[] =
+{
+    { "string", 0, 0, 29, 0, 0, 0, offsetof(hkDescriptionAttribute, m_string), 0 }
+};
+
+hkClass const hkDescriptionAttributeClass(
+    "hkDescriptionAttribute", 0, sizeof(hkDescriptionAttribute), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkDescriptionAttributeClass_Members), 1, 0, 0, 0, 0);
+
+hkClass const & hkDescriptionAttribute::staticClass()
+{
+    return hkDescriptionAttributeClass;
+}
+
+void cleanupLoadedObjecthkDescriptionAttribute(void * object)
+{
+    static_cast<hkDescriptionAttribute *>(object)->~hkDescriptionAttribute();
+}
+
+hkTypeInfo const hkDescriptionAttributeTypeInfo("hkDescriptionAttribute", 0, cleanupLoadedObjecthkDescriptionAttribute, 0);
+
+static hkInternalClassEnumItem const hkArrayTypeAttributeArrayTypeEnumItems[] =
+{
+    { hkArrayTypeAttribute::NONE, "NONE" },
+    { hkArrayTypeAttribute::POINTSOUP, "POINTSOUP" },
+    { hkArrayTypeAttribute::ENTITIES, "ENTITIES" }
+};
+
+static hkInternalClassEnum const hkArrayTypeAttributeEnums[] =
+{
+    { "ArrayType", hkArrayTypeAttributeArrayTypeEnumItems, 3, 0, 0 }
+};
+
+hkClassEnum const * hkArrayTypeAttributeArrayTypeEnum = reinterpret_cast<hkClassEnum const *>(hkArrayTypeAttributeEnums);
+
+static hkInternalClassMember const hkArrayTypeAttributeClass_Members[] =
+{
+    { "type", 0, hkArrayTypeAttributeArrayTypeEnum, 24, 3, 0, 0, offsetof(hkArrayTypeAttribute, m_type), 0 }
+};
+
+hkClass const hkArrayTypeAttributeClass(
+    "hkArrayTypeAttribute", 0, sizeof(hkArrayTypeAttribute), 0, 0, reinterpret_cast<hkClassEnum const *>(hkArrayTypeAttributeEnums), 1,
+    reinterpret_cast<hkClassMember const *>(hkArrayTypeAttributeClass_Members), 1, 0, 0, 0, 0);
+
+hkClass const & hkArrayTypeAttribute::staticClass()
+{
+    return hkArrayTypeAttributeClass;
+}
+
+void cleanupLoadedObjecthkArrayTypeAttribute(void * object)
+{
+    static_cast<hkArrayTypeAttribute *>(object)->~hkArrayTypeAttribute();
+}
+
+hkTypeInfo const hkArrayTypeAttributeTypeInfo("hkArrayTypeAttribute", 0, cleanupLoadedObjecthkArrayTypeAttribute, 0);
+
+static hkInternalClassMember const hkDataObjectTypeAttributeClass_Members[] =
+{
+    { "typeName", 0, 0, 29, 0, 0, 0, offsetof(hkDataObjectTypeAttribute, m_typeName), 0 }
+};
+
+hkClass const hkDataObjectTypeAttributeClass(
+    "hkDataObjectTypeAttribute", 0, sizeof(hkDataObjectTypeAttribute), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkDataObjectTypeAttributeClass_Members), 1, 0, 0, 0, 0);
+
+hkClass const & hkDataObjectTypeAttribute::staticClass()
+{
+    return hkDataObjectTypeAttributeClass;
+}
+
+void cleanupLoadedObjecthkDataObjectTypeAttribute(void * object)
+{
+    static_cast<hkDataObjectTypeAttribute *>(object)->~hkDataObjectTypeAttribute();
+}
+
+hkTypeInfo const hkDataObjectTypeAttributeTypeInfo("hkDataObjectTypeAttribute", 0, cleanupLoadedObjecthkDataObjectTypeAttribute, 0);
+
+static hkInternalClassMember const hkDocumentationAttributeClass_Members[] =
+{
+    { "docsSectionTag", 0, 0, 29, 0, 0, 0, offsetof(hkDocumentationAttribute, m_docsSectionTag), 0 }
+};
+
+hkClass const hkDocumentationAttributeClass(
+    "hkDocumentationAttribute", 0, sizeof(hkDocumentationAttribute), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkDocumentationAttributeClass_Members), 1, 0, 0, 0, 0);
+
+hkClass const & hkDocumentationAttribute::staticClass()
+{
+    return hkDocumentationAttributeClass;
+}
+
+void cleanupLoadedObjecthkDocumentationAttribute(void * object)
+{
+    static_cast<hkDocumentationAttribute *>(object)->~hkDocumentationAttribute();
+}
+
+hkTypeInfo const hkDocumentationAttributeTypeInfo("hkDocumentationAttribute", 0, cleanupLoadedObjecthkDocumentationAttribute, 0);

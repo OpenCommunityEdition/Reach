@@ -34,7 +34,6 @@ public:
 
     hkpMotion(hkVector4 const & position, hkQuaternion const & rotation, bool wantDeactivation);
     explicit hkpMotion(hkFinishLoadedObjectFlag flag);
-    virtual ~hkpMotion();
     static void * operator new(unsigned int size, void * storage);
     static void operator delete(void * object);
     hkTransform const & getTransform() const;
@@ -43,14 +42,17 @@ public:
     hkVector4 const & getCenterOfMassInWorld() const;
     class hkSimdReal getMassInv() const;
 
+    float getMass() const;
+    void approxTransformAt(float time, hkTransform & result);
+    void setDeactivationClass(int deactivationClass);
     virtual void setMass(float mass);
     virtual void setMassInv(float massInv);
-    virtual void getInertiaLocal(class hkMatrix3 & inertia) const;
-    virtual void getInertiaWorld(hkMatrix3 & inertia) const;
-    virtual void setInertiaLocal(hkMatrix3 const & inertia);
-    virtual void setInertiaInvLocal(hkMatrix3 const & inertiaInv);
-    virtual void getInertiaInvLocal(hkMatrix3 & inertiaInv) const;
-    virtual void getInertiaInvWorld(hkMatrix3 & inertiaInv) const;
+    virtual void getInertiaLocal(class hkMatrix3 & inertia) const = 0;
+    virtual void getInertiaWorld(hkMatrix3 & inertia) const = 0;
+    virtual void setInertiaLocal(hkMatrix3 const & inertia) = 0;
+    virtual void setInertiaInvLocal(hkMatrix3 const & inertiaInv) = 0;
+    virtual void getInertiaInvLocal(hkMatrix3 & inertiaInv) const = 0;
+    virtual void getInertiaInvWorld(hkMatrix3 & inertiaInv) const = 0;
     virtual void setCenterOfMassInLocal(hkVector4 const & center);
     virtual void setPosition(hkVector4 const & position);
     virtual void setRotation(hkQuaternion const & rotation);
@@ -58,16 +60,14 @@ public:
     virtual void setTransform(hkTransform const & transform);
     virtual void setLinearVelocity(hkVector4 const & velocity);
     virtual void setAngularVelocity(hkVector4 const & velocity);
-    virtual void getProjectedPointVelocity(hkVector4 const & point, hkVector4 const & normal, float & velocity, float & invVirtualMass) const;
+    virtual void getProjectedPointVelocity(hkVector4 const & point, hkVector4 const & normal, float & velocity, float & invVirtualMass) const = 0;
     virtual void applyLinearImpulse(hkVector4 const & impulse);
-    virtual void applyPointImpulse(hkVector4 const & impulse, hkVector4 const & point);
-    virtual void applyAngularImpulse(hkVector4 const & impulse);
-    virtual void applyForce(float deltaTime, hkVector4 const & force);
-    virtual void applyForce(float deltaTime, hkVector4 const & force, hkVector4 const & point);
-    virtual void applyTorque(float deltaTime, hkVector4 const & torque);
-    virtual void setStepPosition(float position, float deltaTime);
-    virtual void getPositionAndVelocities(hkpMotion * motion);
-    virtual void setStoredMotion(hkpMaxSizeMotion * motion);
+    virtual void applyPointImpulse(hkVector4 const & impulse, hkVector4 const & point) = 0;
+    virtual void applyAngularImpulse(hkVector4 const & impulse) = 0;
+    virtual void applyForce(float deltaTime, hkVector4 const & force) = 0;
+    virtual void applyForce(float deltaTime, hkVector4 const & force, hkVector4 const & point) = 0;
+    virtual void applyTorque(float deltaTime, hkVector4 const & torque) = 0;
+    virtual void getMotionStateAndVelocitiesAndDeactivationType(hkpMotion * motion);
 
     hkEnum<MotionType, hkUint8> m_type;
     hkUint8 m_deactivationIntegrateCounter;
@@ -80,7 +80,7 @@ public:
     unsigned int m_deactivationRefOrientation[2];
     hkpMaxSizeMotion * m_savedMotion;
     hkUint16 m_savedQualityTypeIndex;
-    hkUint16 m_gravityFactor;
+    hkHalf m_gravityFactor;
 };
 
 /* ---------- prototypes */

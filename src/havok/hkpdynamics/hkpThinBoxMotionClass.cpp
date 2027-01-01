@@ -1,5 +1,6 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "havok\hkpdynamics\hkpThinBoxMotionClass.h"
 
 /* ---------- constants */
@@ -11,6 +12,69 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkClass const hkpThinBoxMotionClass(
+    "hkpThinBoxMotion", &hkpBoxMotionClass, sizeof(hkpThinBoxMotion), 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0);
+
+hkClass const & hkpThinBoxMotion::staticClass()
+{
+    return hkpThinBoxMotionClass;
+}
+
+void finishLoadedObjecthkpThinBoxMotion(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpThinBoxMotion(flag);
+}
+
+void cleanupLoadedObjecthkpThinBoxMotion(void * object)
+{
+    static_cast<hkpThinBoxMotion *>(object)->~hkpThinBoxMotion();
+}
+
+void const * getVtablehkpThinBoxMotion()
+{
+    hkFinishLoadedObjectFlag flag;
+    union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpThinBoxMotion)];
+    } storage;
+    new (storage.bytes) hkpThinBoxMotion(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpThinBoxMotionTypeInfo(
+    "hkpThinBoxMotion", finishLoadedObjecthkpThinBoxMotion,
+    cleanupLoadedObjecthkpThinBoxMotion, getVtablehkpThinBoxMotion());
+
+
+#include "havok/hkbase/hkMemoryRouter.h"
+
+hkpBoxMotion::hkpBoxMotion(hkFinishLoadedObjectFlag flag) : hkpMotion(flag)
+{
+}
+
+void hkpMotion::operator delete(void * object)
+{
+    hkpMotion * motion = static_cast<hkpMotion *>(object);
+    hkMemoryRouter::getInstance().heap().blockFree(object, motion->m_memSizeAndFlags);
+}
+
+void * hkpMotion::operator new(unsigned int, void * storage)
+{
+    return storage;
+}
+
+hkpMotion::hkpMotion(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag)
+{
+    if (flag.m_finishing)
+    {
+        m_gravityFactor = 1.0f;
+    }
+}
 
 /* ---------- private code */
 

@@ -4,9 +4,15 @@
 
 /* ---------- headers */
 
+#include "havok/hkpcollide/hkpCollisionQueryJobs.h"
+#include "havok/hkpinternal/hkpMoppObbVirtualMachine.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+hkJobQueue::JobStatus hkCpuMoppAabbQueryJob(hkJobQueue & queue, hkJobQueue::JobQueueEntry & entry);
+void hkCpuMoppAabbJobProcessCommand(hkpMoppObbVirtualMachine & machine, hkpMoppCode * code, const hkpMoppAabbCommand & command);
 
 /* ---------- prototypes */
 

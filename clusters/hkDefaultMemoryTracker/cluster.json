@@ -1,0 +1,492 @@
+{
+  "cluster": "hkDefaultMemoryTracker",
+  "description": "havok/hkbase/hkDefaultMemoryTracker.cpp (68 functions, 10872 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkDefaultMemoryTracker.h",
+    "src/havok/hkbase/hkFreeList.h",
+    "src/havok/hkbase/hkMapInline.h",
+    "src/havok/hkbase/hkMemoryTracker.h",
+    "src/havok/hkbase/hkSubString.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkDefaultMemoryTracker@@QAA@PAVhkMemoryAllocator@@@Z",
+      "symbol": "??0hkDefaultMemoryTracker@@QAA@PAVhkMemoryAllocator@@@Z",
+      "rva": "0x83eed588",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??1hkDefaultMemoryTracker@@UAA@XZ",
+      "symbol": "??1hkDefaultMemoryTracker@@UAA@XZ",
+      "rva": "0x83eed650",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?_addClassAlloc@hkDefaultMemoryTracker@@IAAPAUClassAlloc@1@PBVtype_info@@IPAXH@Z",
+      "symbol": "?_addClassAlloc@hkDefaultMemoryTracker@@IAAPAUClassAlloc@1@PBVtype_info@@IPAXH@Z",
+      "rva": "0x83eed778",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?_removeClassAlloc@hkDefaultMemoryTracker@@IAAXPAX@Z",
+      "symbol": "?_removeClassAlloc@hkDefaultMemoryTracker@@IAAXPAX@Z",
+      "rva": "0x83eed888",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?onNewReferencedObject@hkDefaultMemoryTracker@@UAAXIPAX@Z",
+      "symbol": "?onNewReferencedObject@hkDefaultMemoryTracker@@UAAXIPAX@Z",
+      "rva": "0x83eed990",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?onDeleteReferencedObject@hkDefaultMemoryTracker@@UAAXPAX@Z",
+      "symbol": "?onDeleteReferencedObject@hkDefaultMemoryTracker@@UAAXPAX@Z",
+      "rva": "0x83eed9d0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?onNewObject@hkDefaultMemoryTracker@@UAAXABVtype_info@@IPAX@Z",
+      "symbol": "?onNewObject@hkDefaultMemoryTracker@@UAAXABVtype_info@@IPAX@Z",
+      "rva": "0x83eeda00",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?onDeleteObject@hkDefaultMemoryTracker@@UAAXPAX@Z",
+      "symbol": "?onDeleteObject@hkDefaultMemoryTracker@@UAAXPAX@Z",
+      "rva": "0x83eeda48",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?addClassDefinition@hkDefaultMemoryTracker@@UAAXABUClassDefinition@hkMemoryTracker@@@Z",
+      "symbol": "?addClassDefinition@hkDefaultMemoryTracker@@UAAXABUClassDefinition@hkMemoryTracker@@@Z",
+      "rva": "0x83eeda78",
+      "size_bytes": 688,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?_calcHash@@YAKPBDH@Z",
+      "symbol": "?_calcHash@@YAKPBDH@Z",
+      "rva": "0x83eedd28",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?getClassDefinition@hkDefaultMemoryTracker@@UAAPBUClassDefinition@hkMemoryTracker@@ABVtype_info@@@Z",
+      "symbol": "?getClassDefinition@hkDefaultMemoryTracker@@UAAPBUClassDefinition@hkMemoryTracker@@ABVtype_info@@@Z",
+      "rva": "0x83eedd90",
+      "size_bytes": 324,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?findClassDefinition@hkDefaultMemoryTracker@@UAAPBUClassDefinition@hkMemoryTracker@@ABUhkSubString@@@Z",
+      "symbol": "?findClassDefinition@hkDefaultMemoryTracker@@UAAPBUClassDefinition@hkMemoryTracker@@ABUhkSubString@@@Z",
+      "rva": "0x83eeded8",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?memorySizeToText@hkDefaultMemoryTracker@@SAXIAAVhkStringBuf@@@Z",
+      "symbol": "?memorySizeToText@hkDefaultMemoryTracker@@SAXIAAVhkStringBuf@@@Z",
+      "rva": "0x83eedfe8",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??0hkAllocatorFreeListMemoryServer@@QAA@PAVhkMemoryAllocator@@@Z",
+      "symbol": "??0hkAllocatorFreeListMemoryServer@@QAA@PAVhkMemoryAllocator@@@Z",
+      "rva": "0x83eee0e8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??0hkFreeListAllocatorServer@@QAA@XZ",
+      "symbol": "??0hkFreeListAllocatorServer@@QAA@XZ",
+      "rva": "0x83eee138",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "merged_83EEE158",
+      "symbol": "merged_83EEE158",
+      "rva": "0x83eee158",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??1hkFreeListAllocatorServer@@UAA@XZ",
+      "symbol": "??1hkFreeListAllocatorServer@@UAA@XZ",
+      "rva": "0x83eee1a0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?alloc@hkAllocatorFreeListMemoryServer@@UAAPAXI@Z",
+      "symbol": "?alloc@hkAllocatorFreeListMemoryServer@@UAAPAXI@Z",
+      "rva": "0x83eee1b8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?free@hkAllocatorFreeListMemoryServer@@UAAXPAX@Z",
+      "symbol": "?free@hkAllocatorFreeListMemoryServer@@UAAXPAX@Z",
+      "rva": "0x83eee1f0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?isValidAlloc@hkAllocatorFreeListMemoryServer@@UAA?AVhkBool@@PAX@Z",
+      "symbol": "?isValidAlloc@hkAllocatorFreeListMemoryServer@@UAA?AVhkBool@@PAX@Z",
+      "rva": "0x83eee228",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?getAllocatedSize@hkAllocatorFreeListMemoryServer@@UAAIPBXI@Z",
+      "symbol": "?getAllocatedSize@hkAllocatorFreeListMemoryServer@@UAAIPBXI@Z",
+      "rva": "0x83eee260",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?getAllocatedSizeWithOverhead@hkAllocatorFreeListMemoryServer@@UAAIPAXI@Z",
+      "symbol": "?getAllocatedSizeWithOverhead@hkAllocatorFreeListMemoryServer@@UAAIPAXI@Z",
+      "rva": "0x83eee278",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?criticalAlloc@hkAllocatorFreeListMemoryServer@@UAAPAXI@Z",
+      "symbol": "?criticalAlloc@hkAllocatorFreeListMemoryServer@@UAAPAXI@Z",
+      "rva": "0x83eee290",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?criticalFree@hkAllocatorFreeListMemoryServer@@UAAXPAXI@Z",
+      "symbol": "?criticalFree@hkAllocatorFreeListMemoryServer@@UAAXPAXI@Z",
+      "rva": "0x83eee2d0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "merged_83EEE318",
+      "symbol": "merged_83EEE318",
+      "rva": "0x83eee318",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??3hkAllocatorFreeListMemoryServer@@SAXPAX@Z",
+      "symbol": "??3hkAllocatorFreeListMemoryServer@@SAXPAX@Z",
+      "rva": "0x83eee360",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??1hkAllocatorFreeListMemoryServer@@UAA@XZ",
+      "symbol": "??1hkAllocatorFreeListMemoryServer@@UAA@XZ",
+      "rva": "0x83eee368",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "merged_83EEE390",
+      "symbol": "merged_83EEE390",
+      "rva": "0x83eee390",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??3hkDefaultMemoryTracker@@SAXPAX@Z",
+      "symbol": "??3hkDefaultMemoryTracker@@SAXPAX@Z",
+      "rva": "0x83eee3d8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??0hkMemoryTracker@@QAA@XZ",
+      "symbol": "??0hkMemoryTracker@@QAA@XZ",
+      "rva": "0x83eee3e0",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "merged_83EEE400",
+      "symbol": "merged_83EEE400",
+      "rva": "0x83eee400",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??3hkMemoryTracker@@SAXPAX@Z",
+      "symbol": "??3hkMemoryTracker@@SAXPAX@Z",
+      "rva": "0x83eee448",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??1hkMemoryTracker@@UAA@XZ",
+      "symbol": "??1hkMemoryTracker@@UAA@XZ",
+      "rva": "0x83eee450",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?length@hkSubString@@QBAHXZ",
+      "symbol": "?length@hkSubString@@QBAHXZ",
+      "rva": "0x83eee468",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?set@hkSubString@@QAAXPBDH@Z",
+      "symbol": "?set@hkSubString@@QAAXPBDH@Z",
+      "rva": "0x83eee488",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??0?$hkMap@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@UhkDefaultMemoryTrackerAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkMap@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@UhkDefaultMemoryTrackerAllocator@@@@QAA@H@Z",
+      "rva": "0x83eee4b8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??1?$hkMap@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@UhkDefaultMemoryTrackerAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkMap@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@UhkDefaultMemoryTrackerAllocator@@@@QAA@XZ",
+      "rva": "0x83eee4f8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?get@hkDefaultMemoryTrackerAllocator@@QAAAAVhkMemoryAllocator@@PAX@Z",
+      "symbol": "?get@hkDefaultMemoryTrackerAllocator@@QAAAAVhkMemoryAllocator@@PAX@Z",
+      "rva": "0x83eee550",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?insert@?$hkMap@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@UhkDefaultMemoryTrackerAllocator@@@@QAAHPAXPAUClassAlloc@hkDefaultMemoryTracker@@@Z",
+      "symbol": "?insert@?$hkMap@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@UhkDefaultMemoryTrackerAllocator@@@@QAAHPAXPAUClassAlloc@hkDefaultMemoryTracker@@@Z",
+      "rva": "0x83eee568",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?hasKey@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QBA?AVhkBool@@PAX@Z",
+      "symbol": "?hasKey@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QBA?AVhkBool@@PAX@Z",
+      "rva": "0x83eee5e0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?reserve@?$hkMap@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@UhkDefaultMemoryTrackerAllocator@@@@QAAXH@Z",
+      "symbol": "?reserve@?$hkMap@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@UhkDefaultMemoryTrackerAllocator@@@@QAAXH@Z",
+      "rva": "0x83eee628",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??0?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAA@XZ",
+      "symbol": "??0?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAA@XZ",
+      "rva": "0x83eee688",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??1?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAA@XZ",
+      "symbol": "??1?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAA@XZ",
+      "rva": "0x83eee6b8",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?getValue@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QBAPAUClassAlloc@hkDefaultMemoryTracker@@PAVDummy@@@Z",
+      "symbol": "?getValue@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QBAPAUClassAlloc@hkDefaultMemoryTracker@@PAVDummy@@@Z",
+      "rva": "0x83eee798",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?isValid@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "symbol": "?isValid@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "rva": "0x83eee848",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?insert@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAAHAAVhkMemoryAllocator@@PAXPAUClassAlloc@hkDefaultMemoryTracker@@@Z",
+      "symbol": "?insert@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAAHAAVhkMemoryAllocator@@PAXPAUClassAlloc@hkDefaultMemoryTracker@@@Z",
+      "rva": "0x83eee920",
+      "size_bytes": 512,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?findKey@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QBAPAVDummy@@PAX@Z",
+      "symbol": "?findKey@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QBAPAVDummy@@PAX@Z",
+      "rva": "0x83eeeb20",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?remove@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAAXPAVDummy@@@Z",
+      "symbol": "?remove@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAAXPAVDummy@@@Z",
+      "rva": "0x83eeebe0",
+      "size_bytes": 980,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?clearAndDeallocate@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83eeefb8",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?reserve@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?reserve@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83eef040",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??0?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QAA@XZ",
+      "rva": "0x83eef128",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "??1?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QAA@XZ",
+      "rva": "0x83eef1c0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?getIterator@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QBAPAVDummy@@XZ",
+      "symbol": "?getIterator@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QBAPAVDummy@@XZ",
+      "rva": "0x83eef248",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?getValue@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QBAPBUClassEntry@hkDefaultMemoryTracker@@PAVDummy@@@Z",
+      "symbol": "?getValue@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QBAPBUClassEntry@hkDefaultMemoryTracker@@PAVDummy@@@Z",
+      "rva": "0x83eef2c0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?getNext@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QBAPAVDummy@@PAV2@K@Z",
+      "symbol": "?getNext@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QBAPAVDummy@@PAV2@K@Z",
+      "rva": "0x83eef370",
+      "size_bytes": 312,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?getNext@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QBAPAVDummy@@PAV2@@Z",
+      "symbol": "?getNext@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QBAPAVDummy@@PAV2@@Z",
+      "rva": "0x83eef4a8",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?isValid@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "symbol": "?isValid@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "rva": "0x83eef5a0",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?insert@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QAAXKPBUClassEntry@hkDefaultMemoryTracker@@@Z",
+      "symbol": "?insert@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QAAXKPBUClassEntry@hkDefaultMemoryTracker@@@Z",
+      "rva": "0x83eef678",
+      "size_bytes": 440,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?findKey@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QBAPAVDummy@@K@Z",
+      "symbol": "?findKey@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QBAPAVDummy@@K@Z",
+      "rva": "0x83eef830",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?getSize@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QBAHXZ",
+      "rva": "0x83eef8e0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?hash@?$hkMapOperations@PAX@@SAIPAXI@Z",
+      "symbol": "?hash@?$hkMapOperations@PAX@@SAIPAXI@Z",
+      "rva": "0x83eef8f8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?invalidate@?$hkMapOperations@PAX@@SAXAAPAX@Z",
+      "symbol": "?invalidate@?$hkMapOperations@PAX@@SAXAAPAX@Z",
+      "rva": "0x83eef920",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?isValid@?$hkMapOperations@PAX@@SAHPAX@Z",
+      "symbol": "?isValid@?$hkMapOperations@PAX@@SAHPAX@Z",
+      "rva": "0x83eef938",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?equal@?$hkMapOperations@PAX@@SAHPAX0@Z",
+      "symbol": "?equal@?$hkMapOperations@PAX@@SAHPAX0@Z",
+      "rva": "0x83eef958",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?clear@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAAXXZ",
+      "symbol": "?clear@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@QAAXXZ",
+      "rva": "0x83eef978",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?resizeTable@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@IAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?resizeTable@?$hkMapBase@PAXPAUClassAlloc@hkDefaultMemoryTracker@@U?$hkMapOperations@PAX@@@@IAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83eefa00",
+      "size_bytes": 744,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?clear@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QAAXXZ",
+      "symbol": "?clear@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@QAAXXZ",
+      "rva": "0x83eefce8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    },
+    {
+      "name": "?resizeTable@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@IAAXH@Z",
+      "symbol": "?resizeTable@?$hkMultiMap@KPBUClassEntry@hkDefaultMemoryTracker@@U?$hkMapOperations@K@@UhkDefaultMemoryTrackerAllocator@@@@IAAXH@Z",
+      "rva": "0x83eefd70",
+      "size_bytes": 756,
+      "tu_file": "src/havok/hkbase/hkDefaultMemoryTracker.cpp"
+    }
+  ]
+}

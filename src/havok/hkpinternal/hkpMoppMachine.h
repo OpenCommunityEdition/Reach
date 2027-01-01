@@ -12,6 +12,12 @@
 
 class hkpMoppPrimitiveInfo;
 
+class hkpMoppPrimitiveInfo
+{
+public:
+    unsigned int m_primitiveId;
+};
+
 class hkpMoppVirtualMachine
 {
 public:

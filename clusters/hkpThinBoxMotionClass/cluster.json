@@ -1,0 +1,141 @@
+{
+  "cluster": "hkpThinBoxMotionClass",
+  "description": "havok/hkpdynamics/hkpThinBoxMotionClass.cpp (18 functions, 1204 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpBoxMotion.h",
+    "src/havok/hkpdynamics/hkpMotion.h",
+    "src/havok/hkpdynamics/hkpThinBoxMotion.h",
+    "src/havok/hkpdynamics/hkpThinBoxMotionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpThinBoxMotion@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpThinBoxMotion@@SAABVhkClass@@XZ",
+      "rva": "0x84010690",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpThinBoxMotion@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpThinBoxMotion@@YAXPAXH@Z",
+      "rva": "0x840106a0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpThinBoxMotion@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpThinBoxMotion@@YAXPAX@Z",
+      "rva": "0x84010710",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpThinBoxMotion@@YAPBXXZ",
+      "symbol": "?getVtablehkpThinBoxMotion@@YAPBXXZ",
+      "rva": "0x84010750",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "??0hkpThinBoxMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpThinBoxMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x840107b0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "??0hkpBoxMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpBoxMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x840107f8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "merged_84010840",
+      "symbol": "merged_84010840",
+      "rva": "0x84010840",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "??1hkpBoxMotion@@UAA@XZ",
+      "symbol": "??1hkpBoxMotion@@UAA@XZ",
+      "rva": "0x84010888",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "merged_840108B0",
+      "symbol": "merged_840108B0",
+      "rva": "0x840108b0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "??1hkpThinBoxMotion@@UAA@XZ",
+      "symbol": "??1hkpThinBoxMotion@@UAA@XZ",
+      "rva": "0x840108f8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "??3hkpMotion@@SAXPAX@Z",
+      "symbol": "??3hkpMotion@@SAXPAX@Z",
+      "rva": "0x84010920",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "??2hkpMotion@@SAPAXIPAX@Z",
+      "symbol": "??2hkpMotion@@SAPAXIPAX@Z",
+      "rva": "0x84010978",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "??0hkpMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpMotion@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84010988",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "merged_84010A18",
+      "symbol": "merged_84010A18",
+      "rva": "0x84010a18",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "??1hkpMotion@@UAA@XZ",
+      "symbol": "??1hkpMotion@@UAA@XZ",
+      "rva": "0x84010a60",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4MotionType@hkpMotion@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4MotionType@hkpMotion@@E@@QAA@XZ",
+      "rva": "0x84010a88",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpThinBoxMotionClass@@YAXXZ",
+      "symbol": "??__EhkpThinBoxMotionClass@@YAXXZ",
+      "rva": "0x85024170",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    },
+    {
+      "name": "??__EhkpThinBoxMotionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpThinBoxMotionTypeInfo@@YAXXZ",
+      "rva": "0x850241f0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpThinBoxMotionClass.cpp"
+    }
+  ]
+}

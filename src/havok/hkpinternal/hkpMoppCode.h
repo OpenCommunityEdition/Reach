@@ -31,6 +31,8 @@ public:
         float getScale() const;
     };
 
+    void initialize(CodeInfo const & info, hkUint8 const * data, int size);
+
     static inline void * operator new(unsigned int, void * p)
     {
         return p;

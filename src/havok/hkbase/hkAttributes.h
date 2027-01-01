@@ -18,20 +18,19 @@ public:
         void const * object;
         hkClass const * klass;
     };
-
     hkVariant const * getAttribute(char const * name) const;
     Attribute const * m_attributes;
     int m_numAttributes;
 };
-
 class hkUiAttribute
 {
 public:
+    static hkClass const & staticClass();
     enum HideInModeler
     {
+        NONE = 0, MAX = 1, MAYA = 2,
         SHOW = 0
     };
-
     hkBool m_visible;
     hkEnum<HideInModeler, signed char> m_hideInModeler;
     char const * m_label;
@@ -41,10 +40,10 @@ public:
     hkBool m_enable;
     hkBool m_update;
 };
-
 class hkRangeRealAttribute
 {
 public:
+    static hkClass const & staticClass();
     hkRangeRealAttribute(float absmin, float absmax, float softmin, float softmax);
 
     float m_absmin;
@@ -56,6 +55,7 @@ public:
 class hkRangeInt32Attribute
 {
 public:
+    static hkClass const & staticClass();
     hkRangeInt32Attribute(int absmin, int absmax, int softmin, int softmax)
         : m_absmin(absmin), m_absmax(absmax), m_softmin(softmin), m_softmax(softmax)
     {
@@ -70,6 +70,111 @@ public:
     int m_absmax;
     int m_softmin;
     int m_softmax;
+};
+
+class hkGizmoAttribute
+{
+public:
+    static hkClass const & staticClass();
+
+    enum GizmoType
+    {
+        POINT = 0,
+        SPHERE = 1,
+        PLANE = 2,
+        ARROW = 3
+    };
+
+    hkBool m_visible;
+    char const * m_label;
+    hkEnum<GizmoType, signed char> m_type;
+};
+
+class hkModelerNodeTypeAttribute
+{
+public:
+    static hkClass const & staticClass();
+
+    enum ModelerType
+    {
+        DEFAULT = 0,
+        LOCATOR = 1
+    };
+
+    hkEnum<ModelerType, signed char> m_type;
+};
+
+class hkLinkAttribute
+{
+public:
+    static hkClass const & staticClass();
+
+    enum Link
+    {
+        NONE = 0,
+        DIRECT_LINK = 1,
+        CHILD = 2,
+        MESH = 3,
+        PARENT_NAME = 4
+    };
+
+    hkEnum<Link, signed char> m_type;
+};
+
+class hkSemanticsAttribute
+{
+public:
+    static hkClass const & staticClass();
+
+    enum Semantics
+    {
+        UNKNOWN = 0,
+        DISTANCE = 1,
+        ANGLE = 2,
+        NORMAL = 3,
+        POSITION = 4
+    };
+
+    hkEnum<Semantics, signed char> m_type;
+};
+
+class hkDescriptionAttribute
+{
+public:
+    static hkClass const & staticClass();
+
+    char const * m_string;
+};
+
+class hkArrayTypeAttribute
+{
+public:
+    static hkClass const & staticClass();
+
+    enum ArrayType
+    {
+        NONE = 0,
+        POINTSOUP = 1,
+        ENTITIES = 2
+    };
+
+    hkEnum<ArrayType, signed char> m_type;
+};
+
+class hkDataObjectTypeAttribute
+{
+public:
+    static hkClass const & staticClass();
+
+    char const * m_typeName;
+};
+
+class hkDocumentationAttribute
+{
+public:
+    static hkClass const & staticClass();
+
+    char const * m_docsSectionTag;
 };
 
 #endif // __HKATTRIBUTES_H__

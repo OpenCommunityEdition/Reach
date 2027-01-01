@@ -8,28 +8,133 @@
 
 /* ---------- definitions */
 
-class hkpPairLinearCastJob
+#include "havok/hkbase/hkJobQueue.h"
+#include "havok/hkbase/hkVector4.h"
+#include "havok/hkbase/hkAabb.h"
+
+class hkSemaphore;
+class hkpShapeCollectionFilter;
+class hkpBroadPhase;
+struct hkpProcessCollisionInput;
+struct hkpPairLinearCastCommand;
+struct hkpWorldLinearCastCommand;
+struct hkpMoppAabbCommand;
+struct hkpPairGetClosestPointsCommand;
+struct hkpWorldGetClosestPointsCommand;
+
+struct hkpCollisionQueryJobHeader
 {
-public:
-    void setRunsOnSpuOrPpu();
+    int m_openJobs;
 };
 
-class hkpWorldLinearCastJob
+struct hkpCollisionQueryJob : public hkJob
 {
-public:
-    void setRunsOnSpuOrPpu();
+    enum JobSubType
+    {
+        MOPP_AABB,
+        PAIR_GET_CLOSEST_POINTS,
+        WORLD_GET_CLOSEST_POINTS,
+        PAIR_LINEAR_CAST,
+        WORLD_LINEAR_CAST,
+        KD_TREE_AABB,
+        AABB_TREE_AABB,
+        NUM_JOB_TYPES
+    };
+
+    __declspec(align(16)) hkSemaphore * m_semaphore;
+    hkpCollisionQueryJobHeader * m_jobHeader;
+    hkpProcessCollisionInput const * m_collisionInput;
+    unsigned int * m_jobDoneFlag;
+
+    void atomicIncrementAndReleaseSemaphore() const;
 };
 
-class hkpPairGetClosestPointsJob
+class hkpMoppPrimitiveInfo;
+
+struct hkpMoppAabbCommand
+{
+    hkAabb m_aabb;
+    hkpMoppPrimitiveInfo * m_results;
+};
+
+struct hkpMoppAabbJob : public hkpCollisionQueryJob
+{
+    hkVector4 m_codeInfo;
+    unsigned char * m_code;
+    int m_numCommandsPerTask;
+    hkpMoppAabbCommand const * m_commandArray;
+    int m_numCommands;
+
+protected:
+    friend class hkpCollisionQueryJobQueueUtils;
+    hkJobQueue::JobPopFuncResult popJobTask(hkpMoppAabbJob & task);
+};
+
+struct hkpPairLinearCastJob
+    : public hkpCollisionQueryJob
 {
 public:
     void setRunsOnSpuOrPpu();
+
+    float m_tolerance;
+    hkpShapeCollectionFilter const * m_shapeCollectionFilter;
+    float m_iterativeLinearCastEarlyOutDistance;
+    int m_iterativeLinearCastMaxIterations;
+    int m_numCommandsPerTask;
+    hkpPairLinearCastCommand const * m_commandArray;
+    int m_numCommands;
+
+protected:
+    friend class hkpCollisionQueryJobQueueUtils;
+    hkJobQueue::JobPopFuncResult popJobTask(hkpPairLinearCastJob & task);
+};
+
+struct hkpWorldLinearCastJob
+    : public hkpCollisionQueryJob
+{
+public:
+    void setRunsOnSpuOrPpu();
+
+    int m_numCommandsPerTask;
+    hkpWorldLinearCastCommand const * m_commandArray;
+    int m_numCommands;
+    hkpBroadPhase const * m_broadPhase;
+
+protected:
+    friend class hkpCollisionQueryJobQueueUtils;
+    hkJobQueue::JobPopFuncResult popJobTask(hkpWorldLinearCastJob & task);
+};
+
+struct hkpPairGetClosestPointsJob
+    : public hkpCollisionQueryJob
+{
+public:
+    void setRunsOnSpuOrPpu();
+
+    float m_tolerance;
+    int m_numCommandsPerTask;
+    hkpPairGetClosestPointsCommand const * m_commandArray;
+    int m_numCommands;
+
+protected:
+    friend class hkpCollisionQueryJobQueueUtils;
+    hkJobQueue::JobPopFuncResult popJobTask(hkpPairGetClosestPointsJob & task);
 };
 
 class hkpWorldGetClosestPointsJob
+    : public hkpCollisionQueryJob
 {
 public:
     void setRunsOnSpuOrPpu();
+
+    enum { MAX_NUM_TASKS = 1000000 };
+    hkpBroadPhase const * m_broadPhase;
+    float m_tolerance;
+    hkpPairGetClosestPointsCommand * m_pairCommands;
+    int m_pairCommandsCapacity;
+    hkpWorldGetClosestPointsCommand const * m_commandArray;
+    int m_numCommands;
+    int m_numTasks;
 };
 
 /* ---------- prototypes */

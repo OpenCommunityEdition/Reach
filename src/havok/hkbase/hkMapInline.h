@@ -11,6 +11,30 @@ struct hkMapOperations
     static int equal(Key a, Key b) { return a == b; }
 };
 
+template<typename T>
+struct hkMapOperations<T *>
+{
+    static unsigned int hash(T * key, unsigned int mask)
+    {
+        return ((reinterpret_cast<hkUlong>(key) >> 4) * 0x9e3779b1u) & mask;
+    }
+
+    static void invalidate(T * & key)
+    {
+        key = reinterpret_cast<T *>(-1);
+    }
+
+    static int isValid(T * key)
+    {
+        return key != reinterpret_cast<T *>(-1);
+    }
+
+    static int equal(T * a, T * b)
+    {
+        return a == b;
+    }
+};
+
 template<typename Key, typename Value, typename Operations>
 struct hkMapBase<Key, Value, Operations>::Pair
 {
@@ -407,6 +431,200 @@ inline void hkMapBase<Key, Value, Operations>::resizeTable(hkMemoryAllocator & a
     if (!dontDeallocate)
         alloc.blockFree(oldelem, oldcap * sizeof(Pair));
 }
+
+#undef __FILE_HAVOK__
+
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/PointerMultiMap/hkMultiMap.h"
+
+template<typename Key, typename Value, typename OPS, typename Allocator>
+class hkMultiMap
+{
+public:
+    typedef Dummy * Iterator;
+
+    hkMultiMap()
+    {
+        const int capacity = 16;
+        hkMemoryAllocator & alloc = Allocator().get(this);
+        m_elem = static_cast<Pair *>(alloc.blockAlloc(capacity * sizeof(Pair)));
+        m_numElems = 0;
+        m_hashMod = capacity - 1;
+        clear();
+    }
+
+    ~hkMultiMap()
+    {
+        if (!(m_numElems & DONT_DEALLOCATE_FLAG))
+        {
+            hkMemoryAllocator & alloc = Allocator().get(this);
+            alloc.blockFree(m_elem, (m_hashMod + 1) * sizeof(Pair));
+        }
+    }
+
+    Iterator getIterator() const
+    {
+        int i;
+        for (i = 0; i <= m_hashMod; ++i)
+        {
+            if (OPS::isValid(m_elem[i].key))
+            {
+                break;
+            }
+        }
+        return reinterpret_cast<Iterator>(i);
+    }
+
+    Value getValue(Iterator it) const
+    {
+        int i = reinterpret_cast<int>(it);
+#line 214
+        HK_ASSERT(0x7f305156, i>=0 && i<=m_hashMod);
+        return m_elem[i].value;
+    }
+
+    Iterator getNext(Iterator it) const
+    {
+        int i = reinterpret_cast<int>(it);
+#line 230
+        HK_ASSERT(0x7f305156, i>=0 && i<=m_hashMod);
+        for (++i; i <= m_hashMod; ++i)
+        {
+            if (OPS::isValid(m_elem[i].key))
+            {
+                break;
+            }
+        }
+        return reinterpret_cast<Iterator>(i);
+    }
+
+    Iterator getNext(Iterator it, Key key) const
+    {
+        int i = reinterpret_cast<int>(it);
+#line 245
+        HK_ASSERT(0x7f305156, i>=0 && i<=m_hashMod);
+        ++i;
+        for (;;)
+        {
+            for (; i <= m_hashMod; ++i)
+            {
+                if (!OPS::isValid(m_elem[i].key))
+                {
+                    return reinterpret_cast<Iterator>(m_hashMod + 1);
+                }
+                if (OPS::equal(m_elem[i].key, key))
+                {
+                    return reinterpret_cast<Iterator>(i);
+                }
+            }
+            i = 0;
+        }
+    }
+
+    hkBool isValid(Iterator it) const
+    {
+        int i = reinterpret_cast<int>(it);
+#line 276
+        HK_ASSERT(0x7f305156, i>=0 && i<=m_hashMod+1);
+        return i <= m_hashMod;
+    }
+
+    Iterator findKey(Key key) const
+    {
+        for (int i = OPS::hash(key, m_hashMod); OPS::isValid(m_elem[i].key); i = (i + 1) & m_hashMod)
+        {
+            if (OPS::equal(m_elem[i].key, key))
+            {
+                return reinterpret_cast<Iterator>(i);
+            }
+        }
+        return reinterpret_cast<Iterator>(m_hashMod + 1);
+    }
+
+    void insert(Key key, Value value);
+    void clear();
+
+protected:
+    enum { NUM_ELEMS_MASK = 0x7fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+
+    void resizeTable(int newcap);
+
+    struct Pair
+    {
+        Key key;
+        Value value;
+    };
+
+    Pair * m_elem;
+    int m_numElems;
+    int m_hashMod;
+};
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/PointerMultiMap/hkMultiMap.cxx"
+
+template<typename Key, typename Value, typename OPS, typename Allocator>
+void hkMultiMap<Key, Value, OPS, Allocator>::insert(Key key, Value value)
+{
+#line 182
+    HK_ASSERT2(0x19291575, OPS::isValid(key), "pointer map keys must not be the empty value");
+    int size = m_numElems & NUM_ELEMS_MASK;
+    if (size + size > m_hashMod)
+    {
+        resizeTable(m_hashMod + m_hashMod + 2);
+    }
+
+    int i;
+    for (i = OPS::hash(key, m_hashMod); OPS::isValid(m_elem[i].key); i = (i + 1) & m_hashMod)
+    {
+        // Multiple values may share a key. Continue to the first empty slot.
+    }
+    ++m_numElems;
+    m_elem[i].key = key;
+    m_elem[i].value = value;
+}
+
+template<typename Key, typename Value, typename OPS, typename Allocator>
+void hkMultiMap<Key, Value, OPS, Allocator>::clear()
+{
+    int capacity = m_hashMod + 1;
+    for (int i = 0; i < capacity; ++i)
+    {
+        OPS::invalidate(m_elem[i].key);
+    }
+    m_numElems &= DONT_DEALLOCATE_FLAG;
+}
+
+template<typename Key, typename Value, typename OPS, typename Allocator>
+void hkMultiMap<Key, Value, OPS, Allocator>::resizeTable(int newcap)
+{
+#line 406
+    HK_ASSERT2(0x57c91b4a, m_numElems < newcap, "table size is not big enough");
+    HK_ASSERT2(0x6c8f2576, HK_NEXT_MULTIPLE_OF(2, newcap) == newcap, "table size should be a power of 2");
+    int dontDeallocate = m_numElems & DONT_DEALLOCATE_FLAG;
+    int oldCapacity = m_hashMod + 1;
+    Pair * oldElems = m_elem;
+    hkMemoryAllocator & alloc = Allocator().get(this);
+    m_elem = static_cast<Pair *>(alloc.blockAlloc(newcap * sizeof(Pair)));
+    for (int i = 0; i < newcap; ++i)
+    {
+        OPS::invalidate(m_elem[i].key);
+    }
+    m_numElems = 0;
+    m_hashMod = newcap - 1;
+    for (int i = 0; i < oldCapacity; ++i)
+    {
+        if (OPS::isValid(oldElems[i].key))
+        {
+            insert(oldElems[i].key, oldElems[i].value);
+        }
+    }
+    if (!dontDeallocate)
+    {
+        alloc.blockFree(oldElems, oldCapacity * sizeof(Pair));
+    }
+}
+
+#undef __FILE_HAVOK__
 
 #undef hkSizeOf
 #undef HK_NEXT_MULTIPLE_OF

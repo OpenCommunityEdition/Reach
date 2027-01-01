@@ -1,0 +1,51 @@
+{
+  "cluster": "hkpCpuMoppAabbJob",
+  "description": "havok/hkpcollide/hkpCpuMoppAabbJob.cpp (5 functions, 1136 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCpuMoppAabbJob.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkJobQueue.h",
+    "src/havok/hkpcollide/hkpCollisionQueryJobs.h",
+    "src/havok/hkpcollide/hkpCpuMoppAabbJob.h",
+    "src/havok/hkpinternal/hkpMoppCode.h",
+    "src/havok/hkpinternal/hkpMoppMachine.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkCpuMoppAabbQueryJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuMoppAabbQueryJob@@YA?AW4JobStatus@hkJobQueue@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x84ca5ce8",
+      "size_bytes": 396,
+      "tu_file": "src/havok/hkpcollide/hkpCpuMoppAabbJob.cpp"
+    },
+    {
+      "name": "?hkCpuMoppAabbJobProcessCommand@@YAXAAVhkpMoppObbVirtualMachine@@PAVhkpMoppCode@@ABUhkpMoppAabbCommand@@@Z",
+      "symbol": "?hkCpuMoppAabbJobProcessCommand@@YAXAAVhkpMoppObbVirtualMachine@@PAVhkpMoppCode@@ABUhkpMoppAabbCommand@@@Z",
+      "rva": "0x84ca5e78",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpcollide/hkpCpuMoppAabbJob.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@QAAXABVhkpMoppPrimitiveInfo@@@Z",
+      "symbol": "?pushBack@?$hkArray@VhkpMoppPrimitiveInfo@@UhkContainerHeapAllocator@@@@QAAXABVhkpMoppPrimitiveInfo@@@Z",
+      "rva": "0x84ca5ee8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpCpuMoppAabbJob.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@VhkpMoppPrimitiveInfo@@@@QAAXAAVhkMemoryAllocator@@ABVhkpMoppPrimitiveInfo@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@VhkpMoppPrimitiveInfo@@@@QAAXAAVhkMemoryAllocator@@ABVhkpMoppPrimitiveInfo@@@Z",
+      "rva": "0x84ca5f48",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpcollide/hkpCpuMoppAabbJob.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@VhkpMoppPrimitiveInfo@@@hkArrayUtil@@SAXPAVhkpMoppPrimitiveInfo@@HABV1@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithCopy@VhkpMoppPrimitiveInfo@@@hkArrayUtil@@SAXPAVhkpMoppPrimitiveInfo@@HABV1@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84ca60b8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpcollide/hkpCpuMoppAabbJob.cpp"
+    }
+  ]
+}

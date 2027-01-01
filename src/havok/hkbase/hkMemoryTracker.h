@@ -14,6 +14,8 @@ struct hkSubString;
 class hkMemoryTracker
 {
 public:
+    hkMemoryTracker();
+    static void operator delete(void * p);
     struct ClassDefinition;
 
     virtual void onNewReferencedObject(unsigned int size, void * object) = 0;
@@ -29,6 +31,11 @@ public:
 
 protected:
     static hkMemoryTracker * s_singleton;
+};
+
+struct hkMemoryTracker::ClassDefinition
+{
+    type_info const * m_type;
 };
 
 /* ---------- prototypes */

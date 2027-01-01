@@ -1,0 +1,55 @@
+{
+  "cluster": "hkpRigidBodyCinfo",
+  "description": "havok/hkpdynamics/hkpRigidBodyCinfo.cpp (6 functions, 764 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpRigidBodyCinfo.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpRigidBodyCinfo.h",
+    "src/havok/hkputilities/hkpInertiaTensorComputer.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpRigidBodyCinfo@@QAA@XZ",
+      "symbol": "??0hkpRigidBodyCinfo@@QAA@XZ",
+      "rva": "0x84646660",
+      "size_bytes": 552,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyCinfo.cpp"
+    },
+    {
+      "name": "?setMassProperties@hkpRigidBodyCinfo@@QAAXABUhkpMassProperties@@@Z",
+      "symbol": "?setMassProperties@hkpRigidBodyCinfo@@QAAXABUhkpMassProperties@@@Z",
+      "rva": "0x84646888",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyCinfo.cpp"
+    },
+    {
+      "name": "?setTransform@hkpRigidBodyCinfo@@QAAXABVhkTransform@@@Z",
+      "symbol": "?setTransform@hkpRigidBodyCinfo@@QAAXABVhkTransform@@@Z",
+      "rva": "0x846468e8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyCinfo.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4MotionType@hkpMotion@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4MotionType@hkpMotion@@C@@QAA@XZ",
+      "rva": "0x84646940",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyCinfo.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4SolverDeactivation@hkpRigidBodyCinfo@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4SolverDeactivation@hkpRigidBodyCinfo@@C@@QAA@XZ",
+      "rva": "0x84646950",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyCinfo.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4hkpCollidableQualityType@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4hkpCollidableQualityType@@C@@QAA@XZ",
+      "rva": "0x84646960",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBodyCinfo.cpp"
+    }
+  ]
+}

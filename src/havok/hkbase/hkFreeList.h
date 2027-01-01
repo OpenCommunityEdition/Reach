@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkBaseTypes.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -15,13 +17,27 @@ class hkFreeListAllocatorServer
 public:
     hkFreeListAllocatorServer();
     virtual ~hkFreeListAllocatorServer();
+    virtual void * alloc(unsigned int size) = 0;
+    virtual void free(void * ptr) = 0;
+    virtual hkBool isValidAlloc(void * ptr) = 0;
+    virtual unsigned int getAllocatedSize(void const * ptr, unsigned int size) = 0;
+    virtual unsigned int getAllocatedSizeWithOverhead(void * ptr, unsigned int size) = 0;
+    virtual void * criticalAlloc(unsigned int size) = 0;
+    virtual void criticalFree(void * ptr, unsigned int size) = 0;
 };
 
 class hkAllocatorFreeListMemoryServer : public hkFreeListAllocatorServer
 {
 public:
     explicit hkAllocatorFreeListMemoryServer(hkMemoryAllocator * allocator);
-    virtual ~hkAllocatorFreeListMemoryServer();
+    static void operator delete(void * p);
+    virtual void * alloc(unsigned int size);
+    virtual void free(void * ptr);
+    virtual hkBool isValidAlloc(void * ptr);
+    virtual unsigned int getAllocatedSize(void const * ptr, unsigned int size);
+    virtual unsigned int getAllocatedSizeWithOverhead(void * ptr, unsigned int size);
+    virtual void * criticalAlloc(unsigned int size);
+    virtual void criticalFree(void * ptr, unsigned int size);
 
 private:
     hkMemoryAllocator * m_allocator;
@@ -34,6 +50,7 @@ public:
         hkFreeListAllocatorServer * server);
     ~hkFreeList();
     void * alloc();
+    void free(void * ptr);
     void freeAll();
 
 protected:

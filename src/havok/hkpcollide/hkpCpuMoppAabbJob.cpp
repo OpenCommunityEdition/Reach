@@ -1,5 +1,8 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkbase/hkMonitorStream.h"
+
 #include "havok\hkpcollide\hkpCpuMoppAabbJob.h"
 
 /* ---------- constants */
@@ -11,6 +14,31 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkJobQueue::JobStatus hkCpuMoppAabbQueryJob(hkJobQueue & queue, hkJobQueue::JobQueueEntry & entry)
+{
+    HK_MONITOR_TIMER("TtCollQueryMoppAabbQuery");
+    const hkpMoppAabbJob & queryJob = reinterpret_cast<const hkpMoppAabbJob &>(entry);
+    hkpMoppObbVirtualMachine obb;
+    const int codeSize = sizeof(hkpMoppCode) + 16;
+    __declspec(align(16)) char storage[codeSize];
+    hkpMoppCode * codePtr = reinterpret_cast<hkpMoppCode *>((reinterpret_cast<unsigned int>(storage) + 15) & ~15u);
+    codePtr->initialize(reinterpret_cast<const hkpMoppCode::CodeInfo &>(queryJob.m_codeInfo), queryJob.m_code, 512);
+    for (int i = 0; i < queryJob.m_numCommands; ++i)
+        hkCpuMoppAabbJobProcessCommand(obb, codePtr, queryJob.m_commandArray[i]);
+    HK_MONITOR_TIMER("Et");
+    return queue.finishJobAndGetNextJob(&entry, entry, hkJobQueue::WAIT_FOR_NEXT_JOB);
+}
+
+void hkCpuMoppAabbJobProcessCommand(
+    hkpMoppObbVirtualMachine & machine, hkpMoppCode * codePtr, const hkpMoppAabbCommand & command)
+{
+    hkArray<hkpMoppPrimitiveInfo> results(command.m_results, 0, 4096);
+    machine.queryAabb(codePtr, command.m_aabb, &results);
+    hkpMoppPrimitiveInfo end;
+    end.m_primitiveId = 0xffffffff;
+    results.pushBack(end);
+}
 
 /* ---------- private code */
 

@@ -1,0 +1,89 @@
+{
+  "cluster": "hkSystemClock",
+  "description": "havok/hkbase/hkSystemClock.cpp (11 functions, 928 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkSystemClock.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkSystemClock.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkSystemClockcreate@@YAPAVhkReferencedObject@@XZ",
+      "symbol": "?hkSystemClockcreate@@YAPAVhkReferencedObject@@XZ",
+      "rva": "0x84c99f60",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkSystemClock.cpp"
+    },
+    {
+      "name": "??0hkWindowsSystemClock@@QAA@XZ",
+      "symbol": "??0hkWindowsSystemClock@@QAA@XZ",
+      "rva": "0x84c99fb0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkSystemClock.cpp"
+    },
+    {
+      "name": "?getTickCounter@hkWindowsSystemClock@@UAA_KXZ",
+      "symbol": "?getTickCounter@hkWindowsSystemClock@@UAA_KXZ",
+      "rva": "0x84c99ff0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkSystemClock.cpp"
+    },
+    {
+      "name": "?getTicksPerSecond@hkWindowsSystemClock@@UAA_KXZ",
+      "symbol": "?getTicksPerSecond@hkWindowsSystemClock@@UAA_KXZ",
+      "rva": "0x84c9a008",
+      "size_bytes": 396,
+      "tu_file": "src/havok/hkbase/hkSystemClock.cpp"
+    },
+    {
+      "name": "merged_84C9A198",
+      "symbol": "merged_84C9A198",
+      "rva": "0x84c9a198",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSystemClock.cpp"
+    },
+    {
+      "name": "??0hkSystemClock@@QAA@XZ",
+      "symbol": "??0hkSystemClock@@QAA@XZ",
+      "rva": "0x84c9a1e0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSystemClock.cpp"
+    },
+    {
+      "name": "??1hkWindowsSystemClock@@UAA@XZ",
+      "symbol": "??1hkWindowsSystemClock@@UAA@XZ",
+      "rva": "0x84c9a228",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkSystemClock.cpp"
+    },
+    {
+      "name": "??1hkSystemClock@@UAA@XZ",
+      "symbol": "??1hkSystemClock@@UAA@XZ",
+      "rva": "0x84c9a250",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkSystemClock.cpp"
+    },
+    {
+      "name": "merged_84C9A278",
+      "symbol": "merged_84C9A278",
+      "rva": "0x84c9a278",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkSystemClock.cpp"
+    },
+    {
+      "name": "??0?$hkSingleton@VhkSystemClock@@@@IAA@XZ",
+      "symbol": "??0?$hkSingleton@VhkSystemClock@@@@IAA@XZ",
+      "rva": "0x84c9a2c0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkSystemClock.cpp"
+    },
+    {
+      "name": "??__EhkSingletonRegisterhkSystemClock@@YAXXZ",
+      "symbol": "??__EhkSingletonRegisterhkSystemClock@@YAXXZ",
+      "rva": "0x85117710",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkSystemClock.cpp"
+    }
+  ]
+}

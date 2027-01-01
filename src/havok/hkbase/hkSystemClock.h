@@ -15,12 +15,18 @@ class hkSystemClock : public hkReferencedObject, public hkSingleton<hkSystemCloc
 {
 public:
     hkSystemClock();
-    virtual ~hkSystemClock();
     virtual unsigned __int64 getTickCounter() = 0;
     virtual unsigned __int64 getTicksPerSecond() = 0;
 };
 
 /* ---------- prototypes */
+class hkWindowsSystemClock : public hkSystemClock
+{
+public:
+    virtual unsigned __int64 getTickCounter();
+    virtual unsigned __int64 getTicksPerSecond();
+};
+
 
 /* ---------- globals */
 

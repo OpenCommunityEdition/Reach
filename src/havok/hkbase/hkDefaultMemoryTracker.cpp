@@ -2,6 +2,12 @@
 
 #include "havok\hkbase\hkDefaultMemoryTracker.h"
 
+#include "havok/hkbase/hkCppRttiInfoUtil.h"
+#include "havok/hkbase/hkString.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Memory\\Tracker\\hkDefaultMemoryTracker.cpp"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -11,6 +17,278 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkMemoryAllocator * hkDefaultMemoryTrackerAllocator::s_allocator;
+
+hkMemoryAllocator & hkDefaultMemoryTrackerAllocator::get(void *)
+{
+    return *s_allocator;
+}
+
+hkDefaultMemoryTracker::hkDefaultMemoryTracker(hkMemoryAllocator * allocator)
+    : m_server(allocator),
+      m_classAllocs(sizeof(ClassAlloc), __alignof(ClassAlloc), 4096, &m_server),
+      m_parser(allocator), m_allocator(allocator)
+{
+}
+
+hkDefaultMemoryTracker::~hkDefaultMemoryTracker()
+{
+    for (ClassMap::Iterator it = m_typeMap.getIterator(); m_typeMap.isValid(it); it = m_typeMap.getNext(it))
+    {
+        ClassEntry const * entry = m_typeMap.getValue(it);
+        m_allocator->blockFree(const_cast<ClassEntry *>(entry), sizeof(ClassEntry) + entry->m_name.length() + 1);
+    }
+}
+
+hkDefaultMemoryTracker::ClassAlloc * hkDefaultMemoryTracker::_addClassAlloc(type_info const * type, unsigned int size, void * ptr, int flags)
+{
+    m_lock.enter();
+#line 54
+    HK_ASSERT(0x023423a4, !m_classAllocMap.hasKey(ptr));
+    ClassAlloc * alloc = static_cast<ClassAlloc *>(m_classAllocs.alloc());
+    alloc->m_type = type;
+    alloc->m_size = size;
+    alloc->m_ptr = ptr;
+    alloc->m_flags = flags;
+    m_classAllocMap.insert(ptr, alloc);
+    m_lock.leave();
+    return alloc;
+}
+
+void hkDefaultMemoryTracker::_removeClassAlloc(void * ptr)
+{
+    m_lock.enter();
+    AllocationMap::Iterator it = m_classAllocMap.findKey(ptr);
+    if (m_classAllocMap.isValid(it))
+    {
+        ClassAlloc * alloc = m_classAllocMap.getValue(it);
+        m_classAllocs.free(alloc);
+        m_classAllocMap.remove(it);
+    }
+    else
+    {
+#line 81
+        HK_ASSERT(0x23434234, !"Pointer not found");
+    }
+    m_lock.leave();
+}
+
+void hkDefaultMemoryTracker::onNewReferencedObject(unsigned int size, void * object)
+{
+    _addClassAlloc(HK_NULL, size, object, 1);
+}
+
+void hkDefaultMemoryTracker::onDeleteReferencedObject(void * object)
+{
+    _removeClassAlloc(object);
+}
+
+void hkDefaultMemoryTracker::onNewObject(type_info const & type, unsigned int size, void * object)
+{
+    _addClassAlloc(&type, size, object, 0);
+}
+
+void hkDefaultMemoryTracker::onDeleteObject(void * object)
+{
+    _removeClassAlloc(object);
+}
+
+unsigned long _calcHash(char const * name, int length)
+{
+    unsigned long hash = 0;
+    for (int i = 0; i < length; ++i)
+    {
+        hash = hash * 31 + name[i];
+    }
+    return hash & 0x7fffffff;
+}
+
+void hkDefaultMemoryTracker::addClassDefinition(ClassDefinition const & definition)
+{
+    hkCriticalSectionLock lock(&m_lock);
+    char const * rawName = hkCppRttiInfoUtil::getRawName(*definition.m_type);
+    if (!rawName)
+    {
+        return;
+    }
+    if (getClassDefinition(*definition.m_type))
+    {
+        return;
+    }
+
+    m_parser.clear();
+    hkRttiParser::Node * node = hkRttiParser::parseType(*definition.m_type, m_parser);
+    if (!node)
+    {
+#line 129
+        HK_ASSERT(0x23423432, !"Unable to work out the type");
+        return;
+    }
+    // The shipping tracker tests both distinct type codes with an OR.
+    if (node->m_type != hkRttiParser::TYPE_CLASS || node->m_type != hkRttiParser::TYPE_NAMED)
+    {
+#line 134
+        HK_ASSERT(0x02432423, !"Not a class type");
+        return;
+    }
+
+    int nameLen = node->m_name.length();
+    int size = sizeof(ClassEntry) + nameLen + 1;
+    ClassEntry * entry = static_cast<ClassEntry *>(m_allocator->blockAlloc(size));
+    entry->m_definition = &definition;
+    char * name = reinterpret_cast<char *>(entry + 1);
+    hkString::strNcpy(name, node->m_name.m_start, nameLen);
+    name[nameLen] = 0;
+    entry->m_name.set(name, nameLen);
+    {
+        unsigned long hash = _calcHash(entry->m_name.m_start, nameLen);
+        m_nameMap.insert(hash, entry);
+    }
+    {
+        unsigned long hash = _calcHash(rawName, hkString::strLen(rawName));
+        m_typeMap.insert(hash, entry);
+    }
+}
+
+hkMemoryTracker::ClassDefinition const * hkDefaultMemoryTracker::getClassDefinition(type_info const & type)
+{
+    hkCriticalSectionLock lock(&m_lock);
+    char const * rawName = hkCppRttiInfoUtil::getRawName(type);
+    if (!rawName)
+    {
+        return HK_NULL;
+    }
+    unsigned long hash = _calcHash(rawName, hkString::strLen(rawName));
+    ClassMap::Iterator it;
+    for (it = m_typeMap.findKey(hash); m_typeMap.isValid(it); it = m_typeMap.getNext(it, hash))
+    {
+        ClassEntry const * entry = m_typeMap.getValue(it);
+        ClassDefinition const * typeDef = entry->m_definition;
+        char const * otherName = hkCppRttiInfoUtil::getRawName(*typeDef->m_type);
+        if (hkString::strCmp(rawName, otherName) == 0)
+        {
+            return typeDef;
+        }
+    }
+    return HK_NULL;
+}
+
+hkMemoryTracker::ClassDefinition const * hkDefaultMemoryTracker::findClassDefinition(hkSubString const & name)
+{
+    hkCriticalSectionLock lock(&m_lock);
+    unsigned long hash = _calcHash(name.m_start, name.length());
+    ClassMap::Iterator it;
+    for (it = m_nameMap.findKey(hash); m_nameMap.isValid(it); it = m_nameMap.getNext(it, hash))
+    {
+        ClassEntry const * entry = m_nameMap.getValue(it);
+        if (name == entry->m_name)
+        {
+            return entry->m_definition;
+        }
+    }
+    return HK_NULL;
+}
+
+void hkDefaultMemoryTracker::memorySizeToText(unsigned int size, hkStringBuf & text)
+{
+    if (size < 1024)
+    {
+        text.printf("%i Bytes", size);
+    }
+    else if (size < 10240)
+    {
+        text.printf("%.1f Kb", float(size) / 1024.f);
+    }
+    else if (size < 1024 * 1024)
+    {
+        text.printf("%i Kb", size / 1024);
+    }
+    else
+    {
+        text.printf("%.2f Mb", float(size) / (1024.f * 1024.f));
+    }
+}
+
+hkAllocatorFreeListMemoryServer::hkAllocatorFreeListMemoryServer(hkMemoryAllocator * allocator)
+    : m_allocator(allocator)
+{
+}
+
+hkFreeListAllocatorServer::hkFreeListAllocatorServer()
+{
+}
+
+hkFreeListAllocatorServer::~hkFreeListAllocatorServer()
+{
+}
+
+void * hkAllocatorFreeListMemoryServer::alloc(unsigned int size)
+{
+    return hkMemoryRouter::easyAlloc(*m_allocator, size);
+}
+
+void hkAllocatorFreeListMemoryServer::free(void * ptr)
+{
+    hkMemoryRouter::easyFree(*m_allocator, ptr);
+}
+
+hkBool hkAllocatorFreeListMemoryServer::isValidAlloc(void *)
+{
+    return true;
+}
+
+unsigned int hkAllocatorFreeListMemoryServer::getAllocatedSize(void const *, unsigned int size)
+{
+    return size;
+}
+
+unsigned int hkAllocatorFreeListMemoryServer::getAllocatedSizeWithOverhead(void *, unsigned int size)
+{
+    return size;
+}
+
+void * hkAllocatorFreeListMemoryServer::criticalAlloc(unsigned int size)
+{
+    return alloc(size);
+}
+
+void hkAllocatorFreeListMemoryServer::criticalFree(void * ptr, unsigned int)
+{
+    free(ptr);
+}
+
+hkMemoryTracker::hkMemoryTracker()
+{
+}
+
+hkMemoryTracker::~hkMemoryTracker()
+{
+}
+
+// These objects use storage owned by the memory system.
+void hkAllocatorFreeListMemoryServer::operator delete(void *)
+{
+}
+
+void hkDefaultMemoryTracker::operator delete(void *)
+{
+}
+
+void hkMemoryTracker::operator delete(void *)
+{
+}
+
+int hkSubString::length() const
+{
+    return m_end - m_start;
+}
+
+void hkSubString::set(char const * start, int length)
+{
+    m_start = start;
+    m_end = start + length;
+}
 
 /* ---------- private code */
 

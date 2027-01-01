@@ -8,6 +8,12 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpThinBoxMotion.h"
+#include "havok/hkpdynamics/hkpBoxMotionClass.h"
+
+extern hkClass const hkpThinBoxMotionClass;
+extern hkTypeInfo const hkpThinBoxMotionTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

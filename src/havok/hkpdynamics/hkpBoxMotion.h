@@ -29,7 +29,6 @@ public:
     virtual void applyForce(float deltaTime, hkVector4 const & force, hkVector4 const & point);
     virtual void applyTorque(float deltaTime, hkVector4 const & torque);
     virtual void getProjectedPointVelocity(hkVector4 const & point, hkVector4 const & normal, float & velocity, float & invVirtualMass) const;
-    virtual ~hkpBoxMotion();
 };
 
 /* ---------- prototypes */

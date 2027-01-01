@@ -4,6 +4,10 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+
 #include "havok\hkpVehicle\hkpVehicleDriverInputClass.h"
 #include "havok\hkpVehicle\hkpVehicleTransmissionClass.h"
 
@@ -19,6 +23,22 @@ protected:
     hkpVehicleEngine();
 
 public:
+    static void * operator new(unsigned int, void * storage)
+    {
+        return storage;
+    }
+
+    static void operator delete(void * p)
+    {
+        hkpVehicleEngine * object = static_cast<hkpVehicleEngine *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
+    explicit hkpVehicleEngine(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag)
+    {
+    }
+
     struct EngineOutput
     {
         float m_torque;
@@ -33,7 +53,14 @@ public:
 class hkpVehicleDefaultEngine : public hkpVehicleEngine
 {
 public:
+    static hkClass const & staticClass();
+
     hkpVehicleDefaultEngine();
+    explicit hkpVehicleDefaultEngine(hkFinishLoadedObjectFlag flag)
+        : hkpVehicleEngine(flag)
+    {
+    }
+
     virtual void calcEngineInfo(float deltaTime, hkpVehicleInstance const * vehicle,
         hkpVehicleDriverInput::FilteredDriverInputOutput const & filteredInput,
         hkpVehicleTransmission::TransmissionOutput const & transmissionInfo, EngineOutput & engineInfo);

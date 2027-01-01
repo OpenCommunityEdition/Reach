@@ -4,6 +4,12 @@
 
 /* ---------- headers */
 
+#include "havok/hkpVehicle/hkpVehicleDefaultAerodynamics.h"
+
+extern hkClass const hkpVehicleAerodynamicsClass;
+extern hkClass const hkpVehicleDefaultAerodynamicsClass;
+extern hkTypeInfo const hkpVehicleDefaultAerodynamicsTypeInfo;
+
 /* ---------- constants */
 
 /* ---------- definitions */

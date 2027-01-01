@@ -4,9 +4,17 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkMatrix3.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkRotation : public hkMatrix3
+{
+public:
+    hkRotation();
+};
 
 /* ---------- prototypes */
 

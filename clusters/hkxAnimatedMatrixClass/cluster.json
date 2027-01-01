@@ -1,0 +1,98 @@
+{
+  "cluster": "hkxAnimatedMatrixClass",
+  "description": "havok/hkSceneData/hkxAnimatedMatrixClass.cpp (12 functions, 920 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkxAnimatedMatrixClass.h",
+    "src/havok/hkSceneData/hkxAttribute.h",
+    "src/havok/hkSceneData/hkxAttributeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxAnimatedMatrix@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxAnimatedMatrix@@SAABVhkClass@@XZ",
+      "rva": "0x8484bda0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxAnimatedMatrix@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxAnimatedMatrix@@YAXPAXH@Z",
+      "rva": "0x8484bdb0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxAnimatedMatrix@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxAnimatedMatrix@@YAXPAX@Z",
+      "rva": "0x8484be20",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxAnimatedMatrix@@YAPBXXZ",
+      "symbol": "?getVtablehkxAnimatedMatrix@@YAPBXXZ",
+      "rva": "0x8484be60",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+    },
+    {
+      "name": "??2hkxAnimatedMatrix@@SAPAXIPAX@Z",
+      "symbol": "??2hkxAnimatedMatrix@@SAPAXIPAX@Z",
+      "rva": "0x8484bec0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+    },
+    {
+      "name": "??0hkxAnimatedMatrix@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxAnimatedMatrix@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8484bed0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+    },
+    {
+      "name": "merged_8484BF30",
+      "symbol": "merged_8484BF30",
+      "rva": "0x8484bf30",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+    },
+    {
+      "name": "??3hkxAnimatedMatrix@@SAXPAX@Z",
+      "symbol": "??3hkxAnimatedMatrix@@SAXPAX@Z",
+      "rva": "0x8484bf78",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+    },
+    {
+      "name": "??1hkxAnimatedMatrix@@UAA@XZ",
+      "symbol": "??1hkxAnimatedMatrix@@UAA@XZ",
+      "rva": "0x8484bfd0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+    },
+    {
+      "name": "??__EhkxAnimatedMatrixClass_Members@@YAXXZ",
+      "symbol": "??__EhkxAnimatedMatrixClass_Members@@YAXXZ",
+      "rva": "0x8502c200",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+    },
+    {
+      "name": "??__EhkxAnimatedMatrixClass@@YAXXZ",
+      "symbol": "??__EhkxAnimatedMatrixClass@@YAXXZ",
+      "rva": "0x8502c278",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+    },
+    {
+      "name": "??__EhkxAnimatedMatrixTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxAnimatedMatrixTypeInfo@@YAXXZ",
+      "rva": "0x8502c2f8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedMatrixClass.cpp"
+    }
+  ]
+}

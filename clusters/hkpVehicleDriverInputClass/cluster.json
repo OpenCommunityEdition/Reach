@@ -1,0 +1,26 @@
+{
+  "cluster": "hkpVehicleDriverInputClass",
+  "description": "havok/hkpVehicle/hkpVehicleDriverInputClass.cpp (2 functions, 248 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDriverInputClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpVehicleDriverInputClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??__EhkpVehicleDriverInputStatusClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleDriverInputStatusClass@@YAXXZ",
+      "rva": "0x85027bc8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDriverInputClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDriverInputClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleDriverInputClass@@YAXXZ",
+      "rva": "0x85027c48",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDriverInputClass.cpp"
+    }
+  ]
+}

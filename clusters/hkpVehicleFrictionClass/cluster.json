@@ -1,0 +1,138 @@
+{
+  "cluster": "hkpVehicleFrictionClass",
+  "description": "havok/hkpVehicle/hkpVehicleFrictionClass.cpp (18 functions, 1072 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpVehicleFrictionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@AxisDescription@hkpVehicleFrictionDescription@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@AxisDescription@hkpVehicleFrictionDescription@@SAABVhkClass@@XZ",
+      "rva": "0x8482dad0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpVehicleFrictionDescription@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpVehicleFrictionDescription@@SAABVhkClass@@XZ",
+      "rva": "0x8482dae0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "?staticClass@AxisStatus@hkpVehicleFrictionStatus@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@AxisStatus@hkpVehicleFrictionStatus@@SAABVhkClass@@XZ",
+      "rva": "0x8482daf0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpVehicleFrictionStatus@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpVehicleFrictionStatus@@SAABVhkClass@@XZ",
+      "rva": "0x8482db00",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleFrictionDescriptionAxisDescription@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleFrictionDescriptionAxisDescription@@YAXPAX@Z",
+      "rva": "0x8482db10",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleFrictionDescription@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleFrictionDescription@@YAXPAX@Z",
+      "rva": "0x8482db18",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleFrictionStatusAxisStatus@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleFrictionStatusAxisStatus@@YAXPAX@Z",
+      "rva": "0x8482db20",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpVehicleFrictionStatus@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpVehicleFrictionStatus@@YAXPAXH@Z",
+      "rva": "0x8482db28",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleFrictionStatus@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleFrictionStatus@@YAXPAX@Z",
+      "rva": "0x8482db98",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "??2hkpVehicleFrictionStatus@@SAPAXIPAX@Z",
+      "symbol": "??2hkpVehicleFrictionStatus@@SAPAXIPAX@Z",
+      "rva": "0x8482dba0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleFrictionDescriptionAxisDescriptionClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleFrictionDescriptionAxisDescriptionClass@@YAXXZ",
+      "rva": "0x85028158",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleFrictionDescriptionAxisDescriptionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleFrictionDescriptionAxisDescriptionTypeInfo@@YAXXZ",
+      "rva": "0x850281d8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleFrictionDescriptionClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleFrictionDescriptionClass@@YAXXZ",
+      "rva": "0x85028218",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleFrictionDescriptionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleFrictionDescriptionTypeInfo@@YAXXZ",
+      "rva": "0x85028298",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleFrictionStatusAxisStatusClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleFrictionStatusAxisStatusClass@@YAXXZ",
+      "rva": "0x850282d8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleFrictionStatusAxisStatusTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleFrictionStatusAxisStatusTypeInfo@@YAXXZ",
+      "rva": "0x85028358",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleFrictionStatusClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleFrictionStatusClass@@YAXXZ",
+      "rva": "0x85028398",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleFrictionStatusTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleFrictionStatusTypeInfo@@YAXXZ",
+      "rva": "0x85028418",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleFrictionClass.cpp"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "cluster": "hkpVehicleDefaultAerodynamicsClass",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp (14 functions, 940 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamics.h",
+    "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpVehicleDefaultAerodynamics@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpVehicleDefaultAerodynamics@@SAABVhkClass@@XZ",
+      "rva": "0x84831c58",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpVehicleDefaultAerodynamics@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpVehicleDefaultAerodynamics@@YAXPAXH@Z",
+      "rva": "0x84831c68",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleDefaultAerodynamics@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleDefaultAerodynamics@@YAXPAX@Z",
+      "rva": "0x84831cd8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpVehicleDefaultAerodynamics@@YAPBXXZ",
+      "symbol": "?getVtablehkpVehicleDefaultAerodynamics@@YAPBXXZ",
+      "rva": "0x84831d18",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleDefaultAerodynamics@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleDefaultAerodynamics@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84831d78",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "merged_84831DC0",
+      "symbol": "merged_84831DC0",
+      "rva": "0x84831dc0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleDefaultAerodynamics@@UAA@XZ",
+      "symbol": "??1hkpVehicleDefaultAerodynamics@@UAA@XZ",
+      "rva": "0x84831e08",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "??3hkpVehicleAerodynamics@@SAXPAX@Z",
+      "symbol": "??3hkpVehicleAerodynamics@@SAXPAX@Z",
+      "rva": "0x84831e30",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "??2hkpVehicleAerodynamics@@SAPAXIPAX@Z",
+      "symbol": "??2hkpVehicleAerodynamics@@SAPAXIPAX@Z",
+      "rva": "0x84831e88",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleAerodynamics@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleAerodynamics@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84831e98",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "merged_84831EE0",
+      "symbol": "merged_84831EE0",
+      "rva": "0x84831ee0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleAerodynamics@@UAA@XZ",
+      "symbol": "??1hkpVehicleAerodynamics@@UAA@XZ",
+      "rva": "0x84831f28",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultAerodynamicsClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultAerodynamicsClass@@YAXXZ",
+      "rva": "0x85029328",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultAerodynamicsTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultAerodynamicsTypeInfo@@YAXXZ",
+      "rva": "0x850293a8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamicsClass.cpp"
+    }
+  ]
+}

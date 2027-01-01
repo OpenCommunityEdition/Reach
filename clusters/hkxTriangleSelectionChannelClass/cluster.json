@@ -1,0 +1,90 @@
+{
+  "cluster": "hkxTriangleSelectionChannelClass",
+  "description": "havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp (11 functions, 788 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkxTriangleSelectionChannel.h",
+    "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxTriangleSelectionChannel@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxTriangleSelectionChannel@@SAABVhkClass@@XZ",
+      "rva": "0x848472a0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxTriangleSelectionChannel@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxTriangleSelectionChannel@@YAXPAXH@Z",
+      "rva": "0x848472b0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxTriangleSelectionChannel@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxTriangleSelectionChannel@@YAXPAX@Z",
+      "rva": "0x84847320",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxTriangleSelectionChannel@@YAPBXXZ",
+      "symbol": "?getVtablehkxTriangleSelectionChannel@@YAPBXXZ",
+      "rva": "0x84847360",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp"
+    },
+    {
+      "name": "??2hkxTriangleSelectionChannel@@SAPAXIPAX@Z",
+      "symbol": "??2hkxTriangleSelectionChannel@@SAPAXIPAX@Z",
+      "rva": "0x848473c0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp"
+    },
+    {
+      "name": "??0hkxTriangleSelectionChannel@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxTriangleSelectionChannel@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x848473d0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp"
+    },
+    {
+      "name": "merged_84847428",
+      "symbol": "merged_84847428",
+      "rva": "0x84847428",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp"
+    },
+    {
+      "name": "??3hkxTriangleSelectionChannel@@SAXPAX@Z",
+      "symbol": "??3hkxTriangleSelectionChannel@@SAXPAX@Z",
+      "rva": "0x84847470",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp"
+    },
+    {
+      "name": "??1hkxTriangleSelectionChannel@@UAA@XZ",
+      "symbol": "??1hkxTriangleSelectionChannel@@UAA@XZ",
+      "rva": "0x848474c8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp"
+    },
+    {
+      "name": "??__EhkxTriangleSelectionChannelClass@@YAXXZ",
+      "symbol": "??__EhkxTriangleSelectionChannelClass@@YAXXZ",
+      "rva": "0x8502a6c8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp"
+    },
+    {
+      "name": "??__EhkxTriangleSelectionChannelTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxTriangleSelectionChannelTypeInfo@@YAXXZ",
+      "rva": "0x8502a748",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxTriangleSelectionChannelClass.cpp"
+    }
+  ]
+}

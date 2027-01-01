@@ -12,6 +12,14 @@
 
 /* ---------- public code */
 
+hkClass const hkpVehicleDriverInputStatusClass(
+    "hkpVehicleDriverInputStatus", &hkReferencedObjectClass, sizeof(hkpVehicleDriverInputStatus),
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+
+hkClass const hkpVehicleDriverInputClass(
+    "hkpVehicleDriverInput", &hkReferencedObjectClass, sizeof(hkpVehicleDriverInput),
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

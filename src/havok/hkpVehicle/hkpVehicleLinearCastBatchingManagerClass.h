@@ -4,6 +4,12 @@
 
 /* ---------- headers */
 
+#include "havok/hkpVehicle/hkpVehicleLinearCastBatchingManager.h"
+
+extern hkClass const hkpVehicleCastBatchingManagerClass;
+extern hkClass const hkpVehicleLinearCastBatchingManagerClass;
+extern hkTypeInfo const hkpVehicleLinearCastBatchingManagerTypeInfo;
+
 /* ---------- constants */
 
 /* ---------- definitions */

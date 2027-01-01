@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkSceneData/hkxTextureFile.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkxTextureFileClass;
+extern hkTypeInfo const hkxTextureFileTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

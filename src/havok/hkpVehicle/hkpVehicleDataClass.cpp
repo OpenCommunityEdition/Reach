@@ -1,5 +1,6 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "d:\\build\\20090926_024535\\Source\\"
 #include "havok\hkpVehicle\hkpVehicleDataClass.h"
 
 /* ---------- constants */
@@ -11,6 +12,103 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember hkpVehicleDataWheelComponentParamsClass_Members[] =
+{
+    { "radius", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData::WheelComponentParams, m_radius), 0 },
+    { "mass", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData::WheelComponentParams, m_mass), 0 },
+    { "width", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData::WheelComponentParams, m_width), 0 },
+    { "friction", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData::WheelComponentParams, m_friction), 0 },
+    { "viscosityFriction", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData::WheelComponentParams, m_viscosityFriction), 0 },
+    { "maxFriction", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData::WheelComponentParams, m_maxFriction), 0 },
+    { "slipAngle", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData::WheelComponentParams, m_slipAngle), 0 },
+    { "forceFeedbackMultiplier", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData::WheelComponentParams, m_forceFeedbackMultiplier), 0 },
+    { "maxContactBodyAcceleration", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData::WheelComponentParams, m_maxContactBodyAcceleration), 0 },
+    { "axle", 0, 0, 3, 0, 0, 0, offsetof(hkpVehicleData::WheelComponentParams, m_axle), 0 },
+};
+
+hkClass const hkpVehicleDataWheelComponentParamsClass(
+    "hkpVehicleDataWheelComponentParams", 0, sizeof(hkpVehicleData::WheelComponentParams), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDataWheelComponentParamsClass_Members), 10, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleData::WheelComponentParams::staticClass()
+{
+    return hkpVehicleDataWheelComponentParamsClass;
+}
+
+void cleanupLoadedObjecthkpVehicleDataWheelComponentParams(void * object)
+{
+    static_cast<hkpVehicleData::WheelComponentParams *>(object)->~WheelComponentParams();
+}
+
+hkTypeInfo const hkpVehicleDataWheelComponentParamsTypeInfo("hkpVehicleDataWheelComponentParams", 0, cleanupLoadedObjecthkpVehicleDataWheelComponentParams, 0);
+
+static hkpVehicleDataDefaults const vehicleDataDefaults =
+{
+    { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+        offsetof(hkpVehicleDataDefaults, maxFrictionSolverMassRatio), -1, -1, -1, -1, -1 },
+    30.0f
+};
+
+static hkInternalClassMember hkpVehicleDataClass_Members[] =
+{
+    { "gravity", 0, 0, 12, 0, 0, 0, offsetof(hkpVehicleData, m_gravity), 0 },
+    { "numWheels", 0, 0, 3, 0, 0, 0, offsetof(hkpVehicleData, m_numWheels), 0 },
+    { "chassisOrientation", 0, 0, 15, 0, 0, 0, offsetof(hkpVehicleData, m_chassisOrientation), 0 },
+    { "torqueRollFactor", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData, m_torqueRollFactor), 0 },
+    { "torquePitchFactor", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData, m_torquePitchFactor), 0 },
+    { "torqueYawFactor", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData, m_torqueYawFactor), 0 },
+    { "extraTorqueFactor", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData, m_extraTorqueFactor), 0 },
+    { "maxVelocityForPositionalFriction", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData, m_maxVelocityForPositionalFriction), 0 },
+    { "chassisUnitInertiaYaw", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData, m_chassisUnitInertiaYaw), 0 },
+    { "chassisUnitInertiaRoll", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData, m_chassisUnitInertiaRoll), 0 },
+    { "chassisUnitInertiaPitch", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData, m_chassisUnitInertiaPitch), 0 },
+    { "frictionEqualizer", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData, m_frictionEqualizer), 0 },
+    { "normalClippingAngleCos", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData, m_normalClippingAngleCos), 0 },
+    { "maxFrictionSolverMassRatio", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleData, m_maxFrictionSolverMassRatio), 0 },
+    { "wheelParams", &hkpVehicleDataWheelComponentParamsClass, 0, 22, 25, 0, 0, offsetof(hkpVehicleData, m_wheelParams), 0 },
+    { "numWheelsPerAxle", 0, 0, 22, 3, 0, 0, offsetof(hkpVehicleData, m_numWheelsPerAxle), 0 },
+    { "frictionDescription", &hkpVehicleFrictionDescriptionClass, 0, 25, 0, 0, 0, offsetof(hkpVehicleData, m_frictionDescription), 0 },
+    { "chassisFrictionInertiaInvDiag", 0, 0, 12, 0, 0, 0, offsetof(hkpVehicleData, m_chassisFrictionInertiaInvDiag), 0 },
+    { "alreadyInitialised", 0, 0, 1, 0, 0, 0, offsetof(hkpVehicleData, m_alreadyInitialised), 0 },
+};
+
+hkClass const hkpVehicleDataClass(
+    "hkpVehicleData", &hkReferencedObjectClass, sizeof(hkpVehicleData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDataClass_Members), 19, &vehicleDataDefaults, 0, 0, 1);
+
+hkClass const & hkpVehicleData::staticClass()
+{
+    return hkpVehicleDataClass;
+}
+
+void finishLoadedObjecthkpVehicleData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleData(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleData(void * object)
+{
+    static_cast<hkpVehicleData *>(object)->~hkpVehicleData();
+}
+
+void const * getVtablehkpVehicleData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleData)];
+    } storage;
+    new (storage.bytes) hkpVehicleData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleDataTypeInfo("hkpVehicleData", finishLoadedObjecthkpVehicleData, cleanupLoadedObjecthkpVehicleData, getVtablehkpVehicleData());
 
 /* ---------- private code */
 

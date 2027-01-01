@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkSceneData/hkxVertexIntDataChannel.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkxVertexIntDataChannelClass;
+extern hkTypeInfo const hkxVertexIntDataChannelTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

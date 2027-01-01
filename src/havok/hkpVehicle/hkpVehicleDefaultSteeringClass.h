@@ -4,6 +4,12 @@
 
 /* ---------- headers */
 
+#include "havok/hkpVehicle/hkpVehicleDefaultSteering.h"
+
+extern hkClass const hkpVehicleSteeringClass;
+extern hkClass const hkpVehicleDefaultSteeringClass;
+extern hkTypeInfo const hkpVehicleDefaultSteeringTypeInfo;
+
 /* ---------- constants */
 
 /* ---------- definitions */

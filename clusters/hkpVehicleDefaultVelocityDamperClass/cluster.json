@@ -1,0 +1,111 @@
+{
+  "cluster": "hkpVehicleDefaultVelocityDamperClass",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp (14 functions, 940 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamper.h",
+    "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpVehicleDefaultVelocityDamper@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpVehicleDefaultVelocityDamper@@SAABVhkClass@@XZ",
+      "rva": "0x84831020",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpVehicleDefaultVelocityDamper@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpVehicleDefaultVelocityDamper@@YAXPAXH@Z",
+      "rva": "0x84831030",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleDefaultVelocityDamper@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleDefaultVelocityDamper@@YAXPAX@Z",
+      "rva": "0x848310a0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpVehicleDefaultVelocityDamper@@YAPBXXZ",
+      "symbol": "?getVtablehkpVehicleDefaultVelocityDamper@@YAPBXXZ",
+      "rva": "0x848310e0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleDefaultVelocityDamper@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleDefaultVelocityDamper@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84831140",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "merged_84831188",
+      "symbol": "merged_84831188",
+      "rva": "0x84831188",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleDefaultVelocityDamper@@UAA@XZ",
+      "symbol": "??1hkpVehicleDefaultVelocityDamper@@UAA@XZ",
+      "rva": "0x848311d0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "??3hkpVehicleVelocityDamper@@SAXPAX@Z",
+      "symbol": "??3hkpVehicleVelocityDamper@@SAXPAX@Z",
+      "rva": "0x848311f8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "??2hkpVehicleVelocityDamper@@SAPAXIPAX@Z",
+      "symbol": "??2hkpVehicleVelocityDamper@@SAPAXIPAX@Z",
+      "rva": "0x84831250",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleVelocityDamper@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleVelocityDamper@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84831260",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "merged_848312A8",
+      "symbol": "merged_848312A8",
+      "rva": "0x848312a8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleVelocityDamper@@UAA@XZ",
+      "symbol": "??1hkpVehicleVelocityDamper@@UAA@XZ",
+      "rva": "0x848312f0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultVelocityDamperClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultVelocityDamperClass@@YAXXZ",
+      "rva": "0x85029008",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultVelocityDamperTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultVelocityDamperTypeInfo@@YAXXZ",
+      "rva": "0x85029088",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamperClass.cpp"
+    }
+  ]
+}

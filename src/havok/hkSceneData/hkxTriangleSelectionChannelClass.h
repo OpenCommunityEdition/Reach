@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkSceneData/hkxTriangleSelectionChannel.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkxTriangleSelectionChannelClass;
+extern hkTypeInfo const hkxTriangleSelectionChannelTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

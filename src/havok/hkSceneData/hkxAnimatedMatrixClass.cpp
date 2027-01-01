@@ -1,81 +1,45 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkSceneData/hkxAnimatedMatrixClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxAnimatedMatrixClass.h"
+static hkInternalClassMember hkxAnimatedMatrixClass_Members[] =
+{
+    { "matrices", 0, 0, 22, 17, 0, 0, offsetof(hkxAnimatedMatrix, m_matrices), 0 },
+    { "hint", 0, hkxAttributeHintEnum, 24, 4, 0, 0, offsetof(hkxAnimatedMatrix, m_hint), 0 }
+};
 
-/* ---------- constants */
+hkClass const hkxAnimatedMatrixClass(
+    "hkxAnimatedMatrix", &hkReferencedObjectClass, sizeof(hkxAnimatedMatrix), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxAnimatedMatrixClass_Members), 2,
+    0, 0, 0, 1);
 
-/* ---------- definitions */
+hkClass const & hkxAnimatedMatrix::staticClass()
+{
+    return hkxAnimatedMatrixClass;
+}
 
-/* ---------- prototypes */
+void finishLoadedObjecthkxAnimatedMatrix(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxAnimatedMatrix(flag);
+}
 
-/* ---------- globals */
+void cleanupLoadedObjecthkxAnimatedMatrix(void * object)
+{
+    static_cast<hkxAnimatedMatrix *>(object)->~hkxAnimatedMatrix();
+}
 
-/* ---------- public code */
+void const * getVtablehkxAnimatedMatrix()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxAnimatedMatrix)];
+    } storage;
+    new (storage.bytes) hkxAnimatedMatrix(flag);
+    return storage.vtable;
+}
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkxAnimatedMatrix::`RTTI Complete Object Locator'; // "??_R4hkxAnimatedMatrix@@6B@"
-// hkxAnimatedMatrix::`RTTI Class Hierarchy Descriptor'; // "??_R3hkxAnimatedMatrix@@8"
-// hkxAnimatedMatrix::`RTTI Base Class Array'; // "??_R2hkxAnimatedMatrix@@8"
-// hkxAnimatedMatrix::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkxAnimatedMatrix@@8"
-// class hkxAnimatedMatrix::`RTTI Type Descriptor'; // "??_R0?AVhkxAnimatedMatrix@@@8"
-// class hkClass const hkxAnimatedMatrixClass; // "?hkxAnimatedMatrixClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxAnimatedMatrixTypeInfo; // "?hkxAnimatedMatrixTypeInfo@@3VhkTypeInfo@@B"
-
-// public: static class hkClass const & hkxAnimatedMatrix::staticClass(void);
-// void finishLoadedObjecthkxAnimatedMatrix(void *, int);
-// void cleanupLoadedObjecthkxAnimatedMatrix(void *);
-// void const * getVtablehkxAnimatedMatrix(void);
-// public: static void * hkxAnimatedMatrix::operator new(unsigned int, void *);
-// public: hkxAnimatedMatrix::hkxAnimatedMatrix(class hkFinishLoadedObjectFlag);
-// merged_8484BF30;
-// public: static void hkxAnimatedMatrix::operator delete(void *);
-// public: virtual hkxAnimatedMatrix::~hkxAnimatedMatrix(void);
-
-//public: static class hkClass const & hkxAnimatedMatrix::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxAnimatedMatrix@@SAABVhkClass@@XZ");
-//};
-
-//void finishLoadedObjecthkxAnimatedMatrix(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxAnimatedMatrix@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkxAnimatedMatrix(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxAnimatedMatrix@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkxAnimatedMatrix(void)
-//{
-//    mangled_ppc("?getVtablehkxAnimatedMatrix@@YAPBXXZ");
-//};
-
-//public: static void * hkxAnimatedMatrix::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxAnimatedMatrix@@SAPAXIPAX@Z");
-//};
-
-//public: hkxAnimatedMatrix::hkxAnimatedMatrix(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkxAnimatedMatrix@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//merged_8484BF30
-//{
-//    mangled_ppc("merged_8484BF30");
-//};
-
-//public: static void hkxAnimatedMatrix::operator delete(void *)
-//{
-//    mangled_ppc("??3hkxAnimatedMatrix@@SAXPAX@Z");
-//};
-
-//public: virtual hkxAnimatedMatrix::~hkxAnimatedMatrix(void)
-//{
-//    mangled_ppc("??1hkxAnimatedMatrix@@UAA@XZ");
-//};
-
+hkTypeInfo const hkxAnimatedMatrixTypeInfo("hkxAnimatedMatrix", finishLoadedObjecthkxAnimatedMatrix, cleanupLoadedObjecthkxAnimatedMatrix, getVtablehkxAnimatedMatrix());

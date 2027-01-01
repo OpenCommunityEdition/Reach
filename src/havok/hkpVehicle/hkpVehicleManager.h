@@ -18,6 +18,11 @@ class hkpVehicleManager : public hkReferencedObject
 {
 public:
     static hkClass const & staticClass();
+    static void * operator new(unsigned int, void * storage)
+    {
+        return storage;
+    }
+
     static void operator delete(void * p)
     {
         hkpVehicleManager * object = static_cast<hkpVehicleManager *>(p);

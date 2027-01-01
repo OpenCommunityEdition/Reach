@@ -12,6 +12,52 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember hkpVehicleDefaultAerodynamicsClass_Members[] =
+{
+    { "airDensity", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultAerodynamics, m_airDensity), 0 },
+    { "frontalArea", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultAerodynamics, m_frontalArea), 0 },
+    { "dragCoefficient", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultAerodynamics, m_dragCoefficient), 0 },
+    { "liftCoefficient", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultAerodynamics, m_liftCoefficient), 0 },
+    { "extraGravityws", 0, 0, 12, 0, 0, 0, offsetof(hkpVehicleDefaultAerodynamics, m_extraGravityws), 0 },
+};
+
+hkClass const hkpVehicleDefaultAerodynamicsClass(
+    "hkpVehicleDefaultAerodynamics", &hkpVehicleAerodynamicsClass, sizeof(hkpVehicleDefaultAerodynamics), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDefaultAerodynamicsClass_Members), 5, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleDefaultAerodynamics::staticClass()
+{
+    return hkpVehicleDefaultAerodynamicsClass;
+}
+
+void finishLoadedObjecthkpVehicleDefaultAerodynamics(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleDefaultAerodynamics(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleDefaultAerodynamics(void * object)
+{
+    static_cast<hkpVehicleDefaultAerodynamics *>(object)->~hkpVehicleDefaultAerodynamics();
+}
+
+void const * getVtablehkpVehicleDefaultAerodynamics()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleDefaultAerodynamics)];
+    } storage;
+    new (storage.bytes) hkpVehicleDefaultAerodynamics(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleDefaultAerodynamicsTypeInfo("hkpVehicleDefaultAerodynamics", finishLoadedObjecthkpVehicleDefaultAerodynamics, cleanupLoadedObjecthkpVehicleDefaultAerodynamics, getVtablehkpVehicleDefaultAerodynamics());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

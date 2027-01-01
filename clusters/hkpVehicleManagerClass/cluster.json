@@ -1,0 +1,63 @@
+{
+  "cluster": "hkpVehicleManagerClass",
+  "description": "havok/hkpVehicle/hkpVehicleManagerClass.cpp (7 functions, 492 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleManagerClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkpVehicle/hkpVehicleManager.h",
+    "src/havok/hkpVehicle/hkpVehicleManagerClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpVehicleManager@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpVehicleManager@@SAABVhkClass@@XZ",
+      "rva": "0x84830680",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleManagerClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpVehicleManager@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpVehicleManager@@YAXPAXH@Z",
+      "rva": "0x84830690",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleManagerClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleManager@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleManager@@YAXPAX@Z",
+      "rva": "0x84830700",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleManagerClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpVehicleManager@@YAPBXXZ",
+      "symbol": "?getVtablehkpVehicleManager@@YAPBXXZ",
+      "rva": "0x84830740",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleManagerClass.cpp"
+    },
+    {
+      "name": "??2hkpVehicleManager@@SAPAXIPAX@Z",
+      "symbol": "??2hkpVehicleManager@@SAPAXIPAX@Z",
+      "rva": "0x848307a0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleManagerClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleManagerClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleManagerClass@@YAXXZ",
+      "rva": "0x85028ce8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleManagerClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleManagerTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleManagerTypeInfo@@YAXXZ",
+      "rva": "0x85028d68",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleManagerClass.cpp"
+    }
+  ]
+}

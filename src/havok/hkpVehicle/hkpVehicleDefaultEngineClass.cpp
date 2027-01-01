@@ -12,6 +12,57 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember hkpVehicleDefaultEngineClass_Members[] =
+{
+    { "minRPM", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultEngine, m_minRPM), 0 },
+    { "optRPM", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultEngine, m_optRPM), 0 },
+    { "maxRPM", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultEngine, m_maxRPM), 0 },
+    { "maxTorque", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultEngine, m_maxTorque), 0 },
+    { "torqueFactorAtMinRPM", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultEngine, m_torqueFactorAtMinRPM), 0 },
+    { "torqueFactorAtMaxRPM", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultEngine, m_torqueFactorAtMaxRPM), 0 },
+    { "resistanceFactorAtMinRPM", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultEngine, m_resistanceFactorAtMinRPM), 0 },
+    { "resistanceFactorAtOptRPM", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultEngine, m_resistanceFactorAtOptRPM), 0 },
+    { "resistanceFactorAtMaxRPM", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultEngine, m_resistanceFactorAtMaxRPM), 0 },
+    { "clutchSlipRPM", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultEngine, m_clutchSlipRPM), 0 },
+};
+
+hkClass const hkpVehicleDefaultEngineClass(
+    "hkpVehicleDefaultEngine", &hkpVehicleEngineClass, sizeof(hkpVehicleDefaultEngine), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDefaultEngineClass_Members), 10, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleDefaultEngine::staticClass()
+{
+    return hkpVehicleDefaultEngineClass;
+}
+
+void finishLoadedObjecthkpVehicleDefaultEngine(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleDefaultEngine(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleDefaultEngine(void * object)
+{
+    static_cast<hkpVehicleDefaultEngine *>(object)->~hkpVehicleDefaultEngine();
+}
+
+void const * getVtablehkpVehicleDefaultEngine()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleDefaultEngine)];
+    } storage;
+    new (storage.bytes) hkpVehicleDefaultEngine(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleDefaultEngineTypeInfo("hkpVehicleDefaultEngine", finishLoadedObjecthkpVehicleDefaultEngine, cleanupLoadedObjecthkpVehicleDefaultEngine, getVtablehkpVehicleDefaultEngine());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

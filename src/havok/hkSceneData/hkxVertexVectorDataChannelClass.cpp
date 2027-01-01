@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkSceneData\hkxVertexVectorDataChannelClass.h"
@@ -11,6 +12,50 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember const hkxVertexVectorDataChannelClass_Members[] =
+{
+    { "perVertexVectors", 0, 0, 22, 12, 0, 0, offsetof(hkxVertexVectorDataChannel, m_perVertexVectors), 0 }
+};
+
+hkClass const hkxVertexVectorDataChannelClass(
+    "hkxVertexVectorDataChannel", &hkReferencedObjectClass, sizeof(hkxVertexVectorDataChannel), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxVertexVectorDataChannelClass_Members), 1,
+    0, 0, 0, 1);
+
+hkClass const & hkxVertexVectorDataChannel::staticClass()
+{
+    return hkxVertexVectorDataChannelClass;
+}
+
+void finishLoadedObjecthkxVertexVectorDataChannel(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxVertexVectorDataChannel(flag);
+}
+
+void cleanupLoadedObjecthkxVertexVectorDataChannel(void * object)
+{
+    static_cast<hkxVertexVectorDataChannel *>(object)->~hkxVertexVectorDataChannel();
+}
+
+void const * getVtablehkxVertexVectorDataChannel()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxVertexVectorDataChannel)];
+    } storage;
+    new (storage.bytes) hkxVertexVectorDataChannel(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkxVertexVectorDataChannelTypeInfo("hkxVertexVectorDataChannel", finishLoadedObjecthkxVertexVectorDataChannel, cleanupLoadedObjecthkxVertexVectorDataChannel, getVtablehkxVertexVectorDataChannel());
+
 
 /* ---------- private code */
 

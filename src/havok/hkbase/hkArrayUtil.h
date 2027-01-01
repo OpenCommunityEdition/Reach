@@ -27,6 +27,11 @@ struct hkIsPodType<int> : public hkTraitBool<true>
 };
 
 template<>
+struct hkIsPodType<signed char> : public hkTraitBool<true>
+{
+};
+
+template<>
 struct hkIsPodType<float> : public hkTraitBool<true>
 {
 };

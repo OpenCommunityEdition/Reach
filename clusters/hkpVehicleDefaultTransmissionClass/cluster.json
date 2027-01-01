@@ -1,0 +1,112 @@
+{
+  "cluster": "hkpVehicleDefaultTransmissionClass",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp (14 functions, 996 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultTransmission.h",
+    "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.h",
+    "src/havok/hkpVehicle/hkpVehicleTransmissionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpVehicleDefaultTransmission@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpVehicleDefaultTransmission@@SAABVhkClass@@XZ",
+      "rva": "0x84831318",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpVehicleDefaultTransmission@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpVehicleDefaultTransmission@@YAXPAXH@Z",
+      "rva": "0x84831328",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleDefaultTransmission@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleDefaultTransmission@@YAXPAX@Z",
+      "rva": "0x84831398",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpVehicleDefaultTransmission@@YAPBXXZ",
+      "symbol": "?getVtablehkpVehicleDefaultTransmission@@YAPBXXZ",
+      "rva": "0x848313d8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleDefaultTransmission@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleDefaultTransmission@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84831438",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "merged_848314A0",
+      "symbol": "merged_848314A0",
+      "rva": "0x848314a0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleDefaultTransmission@@UAA@XZ",
+      "symbol": "??1hkpVehicleDefaultTransmission@@UAA@XZ",
+      "rva": "0x848314e8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "??3hkpVehicleTransmission@@SAXPAX@Z",
+      "symbol": "??3hkpVehicleTransmission@@SAXPAX@Z",
+      "rva": "0x84831528",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "??2hkpVehicleTransmission@@SAPAXIPAX@Z",
+      "symbol": "??2hkpVehicleTransmission@@SAPAXIPAX@Z",
+      "rva": "0x84831580",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleTransmission@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleTransmission@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84831590",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "merged_848315D8",
+      "symbol": "merged_848315D8",
+      "rva": "0x848315d8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleTransmission@@UAA@XZ",
+      "symbol": "??1hkpVehicleTransmission@@UAA@XZ",
+      "rva": "0x84831620",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultTransmissionClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultTransmissionClass@@YAXXZ",
+      "rva": "0x850290d0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultTransmissionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultTransmissionTypeInfo@@YAXXZ",
+      "rva": "0x85029150",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultTransmissionClass.cpp"
+    }
+  ]
+}

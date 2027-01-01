@@ -1,0 +1,90 @@
+{
+  "cluster": "hkxTextureInplaceClass",
+  "description": "havok/hkSceneData/hkxTextureInplaceClass.cpp (11 functions, 844 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxTextureInplaceClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkxTextureInplace.h",
+    "src/havok/hkSceneData/hkxTextureInplaceClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxTextureInplace@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxTextureInplace@@SAABVhkClass@@XZ",
+      "rva": "0x84847500",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxTextureInplaceClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxTextureInplace@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxTextureInplace@@YAXPAXH@Z",
+      "rva": "0x84847510",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxTextureInplaceClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxTextureInplace@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxTextureInplace@@YAXPAX@Z",
+      "rva": "0x84847580",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxTextureInplaceClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxTextureInplace@@YAPBXXZ",
+      "symbol": "?getVtablehkxTextureInplace@@YAPBXXZ",
+      "rva": "0x848475c0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxTextureInplaceClass.cpp"
+    },
+    {
+      "name": "??2hkxTextureInplace@@SAPAXIPAX@Z",
+      "symbol": "??2hkxTextureInplace@@SAPAXIPAX@Z",
+      "rva": "0x84847620",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxTextureInplaceClass.cpp"
+    },
+    {
+      "name": "??0hkxTextureInplace@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxTextureInplace@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84847630",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkSceneData/hkxTextureInplaceClass.cpp"
+    },
+    {
+      "name": "merged_848476A8",
+      "symbol": "merged_848476A8",
+      "rva": "0x848476a8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxTextureInplaceClass.cpp"
+    },
+    {
+      "name": "??3hkxTextureInplace@@SAXPAX@Z",
+      "symbol": "??3hkxTextureInplace@@SAXPAX@Z",
+      "rva": "0x848476f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxTextureInplaceClass.cpp"
+    },
+    {
+      "name": "??1hkxTextureInplace@@UAA@XZ",
+      "symbol": "??1hkxTextureInplace@@UAA@XZ",
+      "rva": "0x84847748",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkSceneData/hkxTextureInplaceClass.cpp"
+    },
+    {
+      "name": "??__EhkxTextureInplaceClass@@YAXXZ",
+      "symbol": "??__EhkxTextureInplaceClass@@YAXXZ",
+      "rva": "0x8502a790",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxTextureInplaceClass.cpp"
+    },
+    {
+      "name": "??__EhkxTextureInplaceTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxTextureInplaceTypeInfo@@YAXXZ",
+      "rva": "0x8502a810",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxTextureInplaceClass.cpp"
+    }
+  ]
+}

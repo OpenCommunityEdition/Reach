@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkSceneData\hkxTriangleSelectionChannelClass.h"
@@ -11,6 +12,50 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember const hkxTriangleSelectionChannelClass_Members[] =
+{
+    { "selectedTriangles", 0, 0, 22, 7, 0, 0, offsetof(hkxTriangleSelectionChannel, m_selectedTriangles), 0 }
+};
+
+hkClass const hkxTriangleSelectionChannelClass(
+    "hkxTriangleSelectionChannel", &hkReferencedObjectClass, sizeof(hkxTriangleSelectionChannel), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxTriangleSelectionChannelClass_Members), 1,
+    0, 0, 0, 1);
+
+hkClass const & hkxTriangleSelectionChannel::staticClass()
+{
+    return hkxTriangleSelectionChannelClass;
+}
+
+void finishLoadedObjecthkxTriangleSelectionChannel(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxTriangleSelectionChannel(flag);
+}
+
+void cleanupLoadedObjecthkxTriangleSelectionChannel(void * object)
+{
+    static_cast<hkxTriangleSelectionChannel *>(object)->~hkxTriangleSelectionChannel();
+}
+
+void const * getVtablehkxTriangleSelectionChannel()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxTriangleSelectionChannel)];
+    } storage;
+    new (storage.bytes) hkxTriangleSelectionChannel(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkxTriangleSelectionChannelTypeInfo("hkxTriangleSelectionChannel", finishLoadedObjecthkxTriangleSelectionChannel, cleanupLoadedObjecthkxTriangleSelectionChannel, getVtablehkxTriangleSelectionChannel());
+
 
 /* ---------- private code */
 

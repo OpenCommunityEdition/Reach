@@ -4,6 +4,12 @@
 
 /* ---------- headers */
 
+#include "havok/hkpVehicle/hkpVehicleDefaultTransmission.h"
+
+extern hkClass const hkpVehicleTransmissionClass;
+extern hkClass const hkpVehicleDefaultTransmissionClass;
+extern hkTypeInfo const hkpVehicleDefaultTransmissionTypeInfo;
+
 /* ---------- constants */
 
 /* ---------- definitions */

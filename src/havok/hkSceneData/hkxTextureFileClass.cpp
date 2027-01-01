@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkSceneData\hkxTextureFileClass.h"
@@ -11,6 +12,52 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember const hkxTextureFileClass_Members[] =
+{
+    { "filename", 0, 0, 33, 0, 0, 0, offsetof(hkxTextureFile, m_filename), 0 },
+    { "name", 0, 0, 33, 0, 0, 0, offsetof(hkxTextureFile, m_name), 0 },
+    { "originalFilename", 0, 0, 33, 0, 0, 0, offsetof(hkxTextureFile, m_originalFilename), 0 }
+};
+
+hkClass const hkxTextureFileClass(
+    "hkxTextureFile", &hkReferencedObjectClass, sizeof(hkxTextureFile), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxTextureFileClass_Members), 3,
+    0, 0, 0, 1);
+
+hkClass const & hkxTextureFile::staticClass()
+{
+    return hkxTextureFileClass;
+}
+
+void finishLoadedObjecthkxTextureFile(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxTextureFile(flag);
+}
+
+void cleanupLoadedObjecthkxTextureFile(void * object)
+{
+    static_cast<hkxTextureFile *>(object)->~hkxTextureFile();
+}
+
+void const * getVtablehkxTextureFile()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxTextureFile)];
+    } storage;
+    new (storage.bytes) hkxTextureFile(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkxTextureFileTypeInfo("hkxTextureFile", finishLoadedObjecthkxTextureFile, cleanupLoadedObjecthkxTextureFile, getVtablehkxTextureFile());
+
 
 /* ---------- private code */
 

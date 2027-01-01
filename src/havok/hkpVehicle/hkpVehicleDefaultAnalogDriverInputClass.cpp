@@ -12,6 +12,94 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember hkpVehicleDriverInputAnalogStatusClass_Members[] =
+{
+    { "positionX", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDriverInputAnalogStatus, m_positionX), 0 },
+    { "positionY", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDriverInputAnalogStatus, m_positionY), 0 },
+    { "handbrakeButtonPressed", 0, 0, 1, 0, 0, 0, offsetof(hkpVehicleDriverInputAnalogStatus, m_handbrakeButtonPressed), 0 },
+    { "reverseButtonPressed", 0, 0, 1, 0, 0, 0, offsetof(hkpVehicleDriverInputAnalogStatus, m_reverseButtonPressed), 0 },
+};
+
+hkClass const hkpVehicleDriverInputAnalogStatusClass(
+    "hkpVehicleDriverInputAnalogStatus", &hkpVehicleDriverInputStatusClass, sizeof(hkpVehicleDriverInputAnalogStatus), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDriverInputAnalogStatusClass_Members), 4, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleDriverInputAnalogStatus::staticClass()
+{
+    return hkpVehicleDriverInputAnalogStatusClass;
+}
+
+void finishLoadedObjecthkpVehicleDriverInputAnalogStatus(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleDriverInputAnalogStatus(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleDriverInputAnalogStatus(void * object)
+{
+    static_cast<hkpVehicleDriverInputAnalogStatus *>(object)->~hkpVehicleDriverInputAnalogStatus();
+}
+
+void const * getVtablehkpVehicleDriverInputAnalogStatus()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleDriverInputAnalogStatus)];
+    } storage;
+    new (storage.bytes) hkpVehicleDriverInputAnalogStatus(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleDriverInputAnalogStatusTypeInfo("hkpVehicleDriverInputAnalogStatus", finishLoadedObjecthkpVehicleDriverInputAnalogStatus, cleanupLoadedObjecthkpVehicleDriverInputAnalogStatus, getVtablehkpVehicleDriverInputAnalogStatus());
+
+static hkInternalClassMember hkpVehicleDefaultAnalogDriverInputClass_Members[] =
+{
+    { "slopeChangePointX", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultAnalogDriverInput, m_slopeChangePointX), 0 },
+    { "initialSlope", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultAnalogDriverInput, m_initialSlope), 0 },
+    { "deadZone", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultAnalogDriverInput, m_deadZone), 0 },
+    { "autoReverse", 0, 0, 1, 0, 0, 0, offsetof(hkpVehicleDefaultAnalogDriverInput, m_autoReverse), 0 },
+};
+
+hkClass const hkpVehicleDefaultAnalogDriverInputClass(
+    "hkpVehicleDefaultAnalogDriverInput", &hkpVehicleDriverInputClass, sizeof(hkpVehicleDefaultAnalogDriverInput), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDefaultAnalogDriverInputClass_Members), 4, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleDefaultAnalogDriverInput::staticClass()
+{
+    return hkpVehicleDefaultAnalogDriverInputClass;
+}
+
+void finishLoadedObjecthkpVehicleDefaultAnalogDriverInput(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleDefaultAnalogDriverInput(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleDefaultAnalogDriverInput(void * object)
+{
+    static_cast<hkpVehicleDefaultAnalogDriverInput *>(object)->~hkpVehicleDefaultAnalogDriverInput();
+}
+
+void const * getVtablehkpVehicleDefaultAnalogDriverInput()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleDefaultAnalogDriverInput)];
+    } storage;
+    new (storage.bytes) hkpVehicleDefaultAnalogDriverInput(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleDefaultAnalogDriverInputTypeInfo("hkpVehicleDefaultAnalogDriverInput", finishLoadedObjecthkpVehicleDefaultAnalogDriverInput, cleanupLoadedObjecthkpVehicleDefaultAnalogDriverInput, getVtablehkpVehicleDefaultAnalogDriverInput());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

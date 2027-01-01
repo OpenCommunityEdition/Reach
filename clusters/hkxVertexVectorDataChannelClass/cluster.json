@@ -1,0 +1,90 @@
+{
+  "cluster": "hkxVertexVectorDataChannelClass",
+  "description": "havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp (11 functions, 788 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkxVertexVectorDataChannel.h",
+    "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxVertexVectorDataChannel@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxVertexVectorDataChannel@@SAABVhkClass@@XZ",
+      "rva": "0x84846908",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxVertexVectorDataChannel@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxVertexVectorDataChannel@@YAXPAXH@Z",
+      "rva": "0x84846918",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxVertexVectorDataChannel@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxVertexVectorDataChannel@@YAXPAX@Z",
+      "rva": "0x84846988",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxVertexVectorDataChannel@@YAPBXXZ",
+      "symbol": "?getVtablehkxVertexVectorDataChannel@@YAPBXXZ",
+      "rva": "0x848469c8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp"
+    },
+    {
+      "name": "??2hkxVertexVectorDataChannel@@SAPAXIPAX@Z",
+      "symbol": "??2hkxVertexVectorDataChannel@@SAPAXIPAX@Z",
+      "rva": "0x84846a28",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp"
+    },
+    {
+      "name": "??0hkxVertexVectorDataChannel@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxVertexVectorDataChannel@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84846a38",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp"
+    },
+    {
+      "name": "merged_84846A90",
+      "symbol": "merged_84846A90",
+      "rva": "0x84846a90",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp"
+    },
+    {
+      "name": "??3hkxVertexVectorDataChannel@@SAXPAX@Z",
+      "symbol": "??3hkxVertexVectorDataChannel@@SAXPAX@Z",
+      "rva": "0x84846ad8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp"
+    },
+    {
+      "name": "??1hkxVertexVectorDataChannel@@UAA@XZ",
+      "symbol": "??1hkxVertexVectorDataChannel@@UAA@XZ",
+      "rva": "0x84846b30",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp"
+    },
+    {
+      "name": "??__EhkxVertexVectorDataChannelClass@@YAXXZ",
+      "symbol": "??__EhkxVertexVectorDataChannelClass@@YAXXZ",
+      "rva": "0x8502a328",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp"
+    },
+    {
+      "name": "??__EhkxVertexVectorDataChannelTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxVertexVectorDataChannelTypeInfo@@YAXXZ",
+      "rva": "0x8502a3a8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxVertexVectorDataChannelClass.cpp"
+    }
+  ]
+}

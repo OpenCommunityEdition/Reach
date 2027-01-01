@@ -8,6 +8,13 @@
 
 /* ---------- definitions */
 
+#include "havok/hkSceneData/hkxVertexSelectionChannel.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkxVertexSelectionChannelClass;
+extern hkTypeInfo const hkxVertexSelectionChannelTypeInfo;
+
+
 /* ---------- prototypes */
 
 /* ---------- globals */

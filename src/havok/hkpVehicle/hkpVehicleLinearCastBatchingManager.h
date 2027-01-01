@@ -4,6 +4,35 @@
 
 /* ---------- headers */
 
+#include "havok/hkpVehicle/hkpVehicleCastBatchingManager.h"
+
+class hkpVehicleLinearCastBatchingManager : public hkpVehicleCastBatchingManager
+{
+public:
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int, void * storage)
+    {
+        return storage;
+    }
+
+    static void operator delete(void * p)
+    {
+        hkpVehicleLinearCastBatchingManager * object = static_cast<hkpVehicleLinearCastBatchingManager *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
+    explicit hkpVehicleLinearCastBatchingManager(hkFinishLoadedObjectFlag flag)
+        : hkpVehicleCastBatchingManager(flag)
+    {
+    }
+
+    int getTotalNumCommands() const;
+    virtual int getBufferSize(int numJobs);
+    virtual int buildAndAddCastJobs(hkpWorld const * world, int numJobs, int filterSize,
+        hkJobQueue * jobQueue, hkSemaphore * semaphore, void * buffer);
+    virtual void stepVehiclesUsingCastResults(hkStepInfo const & stepInfo, int numJobs, void * buffer);
+};
+
 /* ---------- constants */
 
 /* ---------- definitions */

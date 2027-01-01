@@ -1,0 +1,87 @@
+{
+  "cluster": "hkpVehicleRayCastWheelCollideClass",
+  "description": "havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.cpp (10 functions, 764 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpRejectChassisListener.h",
+    "src/havok/hkpVehicle/hkpVehicleFrictionClass.h",
+    "src/havok/hkpVehicle/hkpVehicleInstance.h",
+    "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollide.h",
+    "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.h",
+    "src/havok/hkpVehicle/hkpVehicleWheelCollideClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpVehicleRayCastWheelCollide@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpVehicleRayCastWheelCollide@@SAABVhkClass@@XZ",
+      "rva": "0x8482ffb0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpVehicleRayCastWheelCollide@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpVehicleRayCastWheelCollide@@YAXPAXH@Z",
+      "rva": "0x8482ffc0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleRayCastWheelCollide@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleRayCastWheelCollide@@YAXPAX@Z",
+      "rva": "0x84830030",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpVehicleRayCastWheelCollide@@YAPBXXZ",
+      "symbol": "?getVtablehkpVehicleRayCastWheelCollide@@YAPBXXZ",
+      "rva": "0x84830070",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.cpp"
+    },
+    {
+      "name": "??2hkpVehicleRayCastWheelCollide@@SAPAXIPAX@Z",
+      "symbol": "??2hkpVehicleRayCastWheelCollide@@SAPAXIPAX@Z",
+      "rva": "0x848300d0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleRayCastWheelCollide@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleRayCastWheelCollide@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x848300e0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.cpp"
+    },
+    {
+      "name": "merged_84830150",
+      "symbol": "merged_84830150",
+      "rva": "0x84830150",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.cpp"
+    },
+    {
+      "name": "??3hkpVehicleRayCastWheelCollide@@SAXPAX@Z",
+      "symbol": "??3hkpVehicleRayCastWheelCollide@@SAXPAX@Z",
+      "rva": "0x84830198",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleRayCastWheelCollideClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleRayCastWheelCollideClass@@YAXXZ",
+      "rva": "0x85028b58",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleRayCastWheelCollideTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleRayCastWheelCollideTypeInfo@@YAXXZ",
+      "rva": "0x85028bd8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleRayCastWheelCollideClass.cpp"
+    }
+  ]
+}

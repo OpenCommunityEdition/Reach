@@ -1,0 +1,98 @@
+{
+  "cluster": "hkxAnimatedFloatClass",
+  "description": "havok/hkSceneData/hkxAnimatedFloatClass.cpp (12 functions, 920 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkxAnimatedFloatClass.h",
+    "src/havok/hkSceneData/hkxAttribute.h",
+    "src/havok/hkSceneData/hkxAttributeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxAnimatedFloat@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxAnimatedFloat@@SAABVhkClass@@XZ",
+      "rva": "0x8484c008",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxAnimatedFloat@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxAnimatedFloat@@YAXPAXH@Z",
+      "rva": "0x8484c018",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxAnimatedFloat@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxAnimatedFloat@@YAXPAX@Z",
+      "rva": "0x8484c088",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxAnimatedFloat@@YAPBXXZ",
+      "symbol": "?getVtablehkxAnimatedFloat@@YAPBXXZ",
+      "rva": "0x8484c0c8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+    },
+    {
+      "name": "??2hkxAnimatedFloat@@SAPAXIPAX@Z",
+      "symbol": "??2hkxAnimatedFloat@@SAPAXIPAX@Z",
+      "rva": "0x8484c128",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+    },
+    {
+      "name": "??0hkxAnimatedFloat@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxAnimatedFloat@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8484c138",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+    },
+    {
+      "name": "merged_8484C198",
+      "symbol": "merged_8484C198",
+      "rva": "0x8484c198",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+    },
+    {
+      "name": "??3hkxAnimatedFloat@@SAXPAX@Z",
+      "symbol": "??3hkxAnimatedFloat@@SAXPAX@Z",
+      "rva": "0x8484c1e0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+    },
+    {
+      "name": "??1hkxAnimatedFloat@@UAA@XZ",
+      "symbol": "??1hkxAnimatedFloat@@UAA@XZ",
+      "rva": "0x8484c238",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+    },
+    {
+      "name": "??__EhkxAnimatedFloatClass_Members@@YAXXZ",
+      "symbol": "??__EhkxAnimatedFloatClass_Members@@YAXXZ",
+      "rva": "0x8502c340",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+    },
+    {
+      "name": "??__EhkxAnimatedFloatClass@@YAXXZ",
+      "symbol": "??__EhkxAnimatedFloatClass@@YAXXZ",
+      "rva": "0x8502c3b8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+    },
+    {
+      "name": "??__EhkxAnimatedFloatTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxAnimatedFloatTypeInfo@@YAXXZ",
+      "rva": "0x8502c438",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedFloatClass.cpp"
+    }
+  ]
+}

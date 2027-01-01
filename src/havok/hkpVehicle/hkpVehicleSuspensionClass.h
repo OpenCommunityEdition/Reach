@@ -57,6 +57,11 @@ public:
 
 /* ---------- globals */
 
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkpVehicleSuspensionClass;
+extern hkClass const hkpVehicleSuspensionSuspensionWheelParametersClass;
+extern hkTypeInfo const hkpVehicleSuspensionSuspensionWheelParametersTypeInfo;
+
 /* ---------- public code */
 
 #endif // __HKPVEHICLESUSPENSIONCLASS_H__

@@ -1,0 +1,103 @@
+{
+  "cluster": "hkxVertexFloatDataChannelClass",
+  "description": "havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp (13 functions, 936 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxVertexFloatDataChannel@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxVertexFloatDataChannel@@SAABVhkClass@@XZ",
+      "rva": "0x84847028",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxVertexFloatDataChannel@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxVertexFloatDataChannel@@YAXPAXH@Z",
+      "rva": "0x84847038",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxVertexFloatDataChannel@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxVertexFloatDataChannel@@YAXPAX@Z",
+      "rva": "0x848470a8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxVertexFloatDataChannel@@YAPBXXZ",
+      "symbol": "?getVtablehkxVertexFloatDataChannel@@YAPBXXZ",
+      "rva": "0x848470e8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    },
+    {
+      "name": "??2hkxVertexFloatDataChannel@@SAPAXIPAX@Z",
+      "symbol": "??2hkxVertexFloatDataChannel@@SAPAXIPAX@Z",
+      "rva": "0x84847148",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    },
+    {
+      "name": "??0hkxVertexFloatDataChannel@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxVertexFloatDataChannel@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84847158",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    },
+    {
+      "name": "merged_848471B8",
+      "symbol": "merged_848471B8",
+      "rva": "0x848471b8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    },
+    {
+      "name": "??3hkxVertexFloatDataChannel@@SAXPAX@Z",
+      "symbol": "??3hkxVertexFloatDataChannel@@SAXPAX@Z",
+      "rva": "0x84847200",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    },
+    {
+      "name": "??1hkxVertexFloatDataChannel@@UAA@XZ",
+      "symbol": "??1hkxVertexFloatDataChannel@@UAA@XZ",
+      "rva": "0x84847258",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4VertexFloatDimensions@hkxVertexFloatDataChannel@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4VertexFloatDimensions@hkxVertexFloatDataChannel@@E@@QAA@XZ",
+      "rva": "0x84847290",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    },
+    {
+      "name": "??__EhkxVertexFloatDataChannelClass_Members@@YAXXZ",
+      "symbol": "??__EhkxVertexFloatDataChannelClass_Members@@YAXXZ",
+      "rva": "0x8502a580",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    },
+    {
+      "name": "??__EhkxVertexFloatDataChannelClass@@YAXXZ",
+      "symbol": "??__EhkxVertexFloatDataChannelClass@@YAXXZ",
+      "rva": "0x8502a5f8",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    },
+    {
+      "name": "??__EhkxVertexFloatDataChannelTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxVertexFloatDataChannelTypeInfo@@YAXXZ",
+      "rva": "0x8502a680",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxVertexFloatDataChannelClass.cpp"
+    }
+  ]
+}

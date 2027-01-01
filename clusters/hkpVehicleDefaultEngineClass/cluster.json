@@ -1,0 +1,113 @@
+{
+  "cluster": "hkpVehicleDefaultEngineClass",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp (14 functions, 940 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultEngine.h",
+    "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.h",
+    "src/havok/hkpVehicle/hkpVehicleDriverInputClass.h",
+    "src/havok/hkpVehicle/hkpVehicleTransmissionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpVehicleDefaultEngine@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpVehicleDefaultEngine@@SAABVhkClass@@XZ",
+      "rva": "0x84831960",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpVehicleDefaultEngine@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpVehicleDefaultEngine@@YAXPAXH@Z",
+      "rva": "0x84831970",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleDefaultEngine@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleDefaultEngine@@YAXPAX@Z",
+      "rva": "0x848319e0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpVehicleDefaultEngine@@YAPBXXZ",
+      "symbol": "?getVtablehkpVehicleDefaultEngine@@YAPBXXZ",
+      "rva": "0x84831a20",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleDefaultEngine@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleDefaultEngine@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84831a80",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "merged_84831AC8",
+      "symbol": "merged_84831AC8",
+      "rva": "0x84831ac8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleDefaultEngine@@UAA@XZ",
+      "symbol": "??1hkpVehicleDefaultEngine@@UAA@XZ",
+      "rva": "0x84831b10",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "??3hkpVehicleEngine@@SAXPAX@Z",
+      "symbol": "??3hkpVehicleEngine@@SAXPAX@Z",
+      "rva": "0x84831b38",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "??2hkpVehicleEngine@@SAPAXIPAX@Z",
+      "symbol": "??2hkpVehicleEngine@@SAPAXIPAX@Z",
+      "rva": "0x84831b90",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleEngine@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleEngine@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84831ba0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "merged_84831BE8",
+      "symbol": "merged_84831BE8",
+      "rva": "0x84831be8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleEngine@@UAA@XZ",
+      "symbol": "??1hkpVehicleEngine@@UAA@XZ",
+      "rva": "0x84831c30",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultEngineClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultEngineClass@@YAXXZ",
+      "rva": "0x85029260",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultEngineTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultEngineTypeInfo@@YAXXZ",
+      "rva": "0x850292e0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngineClass.cpp"
+    }
+  ]
+}

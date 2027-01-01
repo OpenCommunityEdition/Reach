@@ -4,6 +4,12 @@
 
 /* ---------- headers */
 
+#include "havok/hkpVehicle/hkpVehicleDefaultVelocityDamper.h"
+
+extern hkClass const hkpVehicleVelocityDamperClass;
+extern hkClass const hkpVehicleDefaultVelocityDamperClass;
+extern hkTypeInfo const hkpVehicleDefaultVelocityDamperTypeInfo;
+
 /* ---------- constants */
 
 /* ---------- definitions */

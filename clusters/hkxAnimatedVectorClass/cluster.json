@@ -1,0 +1,105 @@
+{
+  "cluster": "hkxAnimatedVectorClass",
+  "description": "havok/hkSceneData/hkxAnimatedVectorClass.cpp (13 functions, 932 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkSceneData/hkxAnimatedVectorClass.h",
+    "src/havok/hkSceneData/hkxAttribute.h",
+    "src/havok/hkSceneData/hkxAttributeClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxAnimatedVector@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxAnimatedVector@@SAABVhkClass@@XZ",
+      "rva": "0x8484b588",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxAnimatedVector@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxAnimatedVector@@YAXPAXH@Z",
+      "rva": "0x8484b598",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxAnimatedVector@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxAnimatedVector@@YAXPAX@Z",
+      "rva": "0x8484b608",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxAnimatedVector@@YAPBXXZ",
+      "symbol": "?getVtablehkxAnimatedVector@@YAPBXXZ",
+      "rva": "0x8484b648",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    },
+    {
+      "name": "??2hkxAnimatedVector@@SAPAXIPAX@Z",
+      "symbol": "??2hkxAnimatedVector@@SAPAXIPAX@Z",
+      "rva": "0x8484b6a8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    },
+    {
+      "name": "??0hkxAnimatedVector@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxAnimatedVector@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8484b6b8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    },
+    {
+      "name": "merged_8484B718",
+      "symbol": "merged_8484B718",
+      "rva": "0x8484b718",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    },
+    {
+      "name": "??3hkxAnimatedVector@@SAXPAX@Z",
+      "symbol": "??3hkxAnimatedVector@@SAXPAX@Z",
+      "rva": "0x8484b760",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    },
+    {
+      "name": "??1hkxAnimatedVector@@UAA@XZ",
+      "symbol": "??1hkxAnimatedVector@@UAA@XZ",
+      "rva": "0x8484b7b8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4Hint@hkxAttribute@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4Hint@hkxAttribute@@E@@QAA@XZ",
+      "rva": "0x8484b7f0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    },
+    {
+      "name": "??__EhkxAnimatedVectorClass_Members@@YAXXZ",
+      "symbol": "??__EhkxAnimatedVectorClass_Members@@YAXXZ",
+      "rva": "0x8502bff8",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    },
+    {
+      "name": "??__EhkxAnimatedVectorClass@@YAXXZ",
+      "symbol": "??__EhkxAnimatedVectorClass@@YAXXZ",
+      "rva": "0x8502c070",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    },
+    {
+      "name": "??__EhkxAnimatedVectorTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxAnimatedVectorTypeInfo@@YAXXZ",
+      "rva": "0x8502c0f0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxAnimatedVectorClass.cpp"
+    }
+  ]
+}

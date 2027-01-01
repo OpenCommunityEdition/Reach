@@ -1,0 +1,49 @@
+{
+  "cluster": "hkpVehicleSuspensionClass",
+  "description": "havok/hkpVehicle/hkpVehicleSuspensionClass.cpp (5 functions, 336 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleSuspensionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkpVehicle/hkpVehicleSuspensionClass.h",
+    "src/havok/hkpVehicle/hkpVehicleWheelCollideClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@SuspensionWheelParameters@hkpVehicleSuspension@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@SuspensionWheelParameters@hkpVehicleSuspension@@SAABVhkClass@@XZ",
+      "rva": "0x8482d238",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleSuspensionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleSuspensionSuspensionWheelParameters@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleSuspensionSuspensionWheelParameters@@YAXPAX@Z",
+      "rva": "0x8482d248",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleSuspensionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleSuspensionSuspensionWheelParametersClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleSuspensionSuspensionWheelParametersClass@@YAXXZ",
+      "rva": "0x85027988",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleSuspensionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleSuspensionSuspensionWheelParametersTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleSuspensionSuspensionWheelParametersTypeInfo@@YAXXZ",
+      "rva": "0x85027a08",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleSuspensionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleSuspensionClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleSuspensionClass@@YAXXZ",
+      "rva": "0x85027a48",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleSuspensionClass.cpp"
+    }
+  ]
+}

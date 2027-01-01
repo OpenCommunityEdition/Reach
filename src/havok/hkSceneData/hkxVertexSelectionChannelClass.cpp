@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkSceneData\hkxVertexSelectionChannelClass.h"
@@ -11,6 +12,50 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember const hkxVertexSelectionChannelClass_Members[] =
+{
+    { "selectedVertices", 0, 0, 22, 7, 0, 0, offsetof(hkxVertexSelectionChannel, m_selectedVertices), 0 }
+};
+
+hkClass const hkxVertexSelectionChannelClass(
+    "hkxVertexSelectionChannel", &hkReferencedObjectClass, sizeof(hkxVertexSelectionChannel), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxVertexSelectionChannelClass_Members), 1,
+    0, 0, 0, 1);
+
+hkClass const & hkxVertexSelectionChannel::staticClass()
+{
+    return hkxVertexSelectionChannelClass;
+}
+
+void finishLoadedObjecthkxVertexSelectionChannel(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxVertexSelectionChannel(flag);
+}
+
+void cleanupLoadedObjecthkxVertexSelectionChannel(void * object)
+{
+    static_cast<hkxVertexSelectionChannel *>(object)->~hkxVertexSelectionChannel();
+}
+
+void const * getVtablehkxVertexSelectionChannel()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkxVertexSelectionChannel)];
+    } storage;
+    new (storage.bytes) hkxVertexSelectionChannel(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkxVertexSelectionChannelTypeInfo("hkxVertexSelectionChannel", finishLoadedObjecthkxVertexSelectionChannel, cleanupLoadedObjecthkxVertexSelectionChannel, getVtablehkxVertexSelectionChannel());
+
 
 /* ---------- private code */
 

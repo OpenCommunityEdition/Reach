@@ -12,6 +12,50 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember hkpVehicleRayCastWheelCollideClass_Members[] =
+{
+    { "wheelCollisionFilterInfo", 0, 0, 8, 0, 0, 0, offsetof(hkpVehicleRayCastWheelCollide, m_wheelCollisionFilterInfo), 0 },
+    { "phantom", &hkpAabbPhantomClass, 0, 20, 25, 0, 0, offsetof(hkpVehicleRayCastWheelCollide, m_phantom), 0 },
+    { "rejectRayChassisListener", &hkpRejectChassisListenerClass, 0, 25, 0, 0, 0, offsetof(hkpVehicleRayCastWheelCollide, m_rejectRayChassisListener), 0 },
+};
+
+hkClass const hkpVehicleRayCastWheelCollideClass(
+    "hkpVehicleRayCastWheelCollide", &hkpVehicleWheelCollideClass, sizeof(hkpVehicleRayCastWheelCollide), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleRayCastWheelCollideClass_Members), 3, 0, 0, 0, 1);
+
+hkClass const & hkpVehicleRayCastWheelCollide::staticClass()
+{
+    return hkpVehicleRayCastWheelCollideClass;
+}
+
+void finishLoadedObjecthkpVehicleRayCastWheelCollide(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleRayCastWheelCollide(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleRayCastWheelCollide(void * object)
+{
+    static_cast<hkpVehicleRayCastWheelCollide *>(object)->~hkpVehicleRayCastWheelCollide();
+}
+
+void const * getVtablehkpVehicleRayCastWheelCollide()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleRayCastWheelCollide)];
+    } storage;
+    new (storage.bytes) hkpVehicleRayCastWheelCollide(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleRayCastWheelCollideTypeInfo("hkpVehicleRayCastWheelCollide", finishLoadedObjecthkpVehicleRayCastWheelCollide, cleanupLoadedObjecthkpVehicleRayCastWheelCollide, getVtablehkpVehicleRayCastWheelCollide());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

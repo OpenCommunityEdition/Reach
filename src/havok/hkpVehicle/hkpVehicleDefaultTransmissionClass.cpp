@@ -1,5 +1,6 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "d:\\build\\20090926_024535\\Source\\"
 #include "havok\hkpVehicle\hkpVehicleDefaultTransmissionClass.h"
 
 /* ---------- constants */
@@ -11,6 +12,54 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember hkpVehicleDefaultTransmissionClass_Members[] =
+{
+    { "downshiftRPM", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultTransmission, m_downshiftRPM), 0 },
+    { "upshiftRPM", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultTransmission, m_upshiftRPM), 0 },
+    { "primaryTransmissionRatio", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultTransmission, m_primaryTransmissionRatio), 0 },
+    { "clutchDelayTime", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultTransmission, m_clutchDelayTime), 0 },
+    { "reverseGearRatio", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultTransmission, m_reverseGearRatio), 0 },
+    { "gearsRatio", 0, 0, 22, 11, 0, 0, offsetof(hkpVehicleDefaultTransmission, m_gearsRatio), 0 },
+    { "wheelsTorqueRatio", 0, 0, 22, 11, 0, 0, offsetof(hkpVehicleDefaultTransmission, m_wheelsTorqueRatio), 0 },
+};
+
+hkClass const hkpVehicleDefaultTransmissionClass(
+    "hkpVehicleDefaultTransmission", &hkpVehicleTransmissionClass, sizeof(hkpVehicleDefaultTransmission), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDefaultTransmissionClass_Members), 7, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleDefaultTransmission::staticClass()
+{
+    return hkpVehicleDefaultTransmissionClass;
+}
+
+void finishLoadedObjecthkpVehicleDefaultTransmission(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleDefaultTransmission(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleDefaultTransmission(void * object)
+{
+    static_cast<hkpVehicleDefaultTransmission *>(object)->~hkpVehicleDefaultTransmission();
+}
+
+void const * getVtablehkpVehicleDefaultTransmission()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleDefaultTransmission)];
+    } storage;
+    new (storage.bytes) hkpVehicleDefaultTransmission(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleDefaultTransmissionTypeInfo("hkpVehicleDefaultTransmission", finishLoadedObjecthkpVehicleDefaultTransmission, cleanupLoadedObjecthkpVehicleDefaultTransmission, getVtablehkpVehicleDefaultTransmission());
 
 /* ---------- private code */
 

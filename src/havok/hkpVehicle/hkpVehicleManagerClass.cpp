@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "d:\\build\\20090926_024535\\Source\\"
+
 #include "havok\hkpVehicle\hkpVehicleManagerClass.h"
+
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +15,48 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassMember hkpVehicleManagerClass_Members[] =
+{
+    { "registeredVehicles", &hkpVehicleInstanceClass, 0, 22, 20, 0, 0, offsetof(hkpVehicleManager, m_registeredVehicles), 0 },
+};
+
+hkClass const hkpVehicleManagerClass(
+    "hkpVehicleManager", &hkReferencedObjectClass, sizeof(hkpVehicleManager), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleManagerClass_Members), 1, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleManager::staticClass()
+{
+    return hkpVehicleManagerClass;
+}
+
+void finishLoadedObjecthkpVehicleManager(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleManager(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleManager(void * object)
+{
+    static_cast<hkpVehicleManager *>(object)->~hkpVehicleManager();
+}
+
+void const * getVtablehkpVehicleManager()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleManager)];
+    } storage;
+    new (storage.bytes) hkpVehicleManager(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleManagerTypeInfo(
+    "hkpVehicleManager", finishLoadedObjecthkpVehicleManager,
+    cleanupLoadedObjecthkpVehicleManager, getVtablehkpVehicleManager());
 
 /* ---------- private code */
 

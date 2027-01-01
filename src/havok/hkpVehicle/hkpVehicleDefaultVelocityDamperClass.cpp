@@ -12,6 +12,50 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember hkpVehicleDefaultVelocityDamperClass_Members[] =
+{
+    { "normalSpinDamping", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultVelocityDamper, m_normalSpinDamping), 0 },
+    { "collisionSpinDamping", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultVelocityDamper, m_collisionSpinDamping), 0 },
+    { "collisionThreshold", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultVelocityDamper, m_collisionThreshold), 0 },
+};
+
+hkClass const hkpVehicleDefaultVelocityDamperClass(
+    "hkpVehicleDefaultVelocityDamper", &hkpVehicleVelocityDamperClass, sizeof(hkpVehicleDefaultVelocityDamper), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDefaultVelocityDamperClass_Members), 3, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleDefaultVelocityDamper::staticClass()
+{
+    return hkpVehicleDefaultVelocityDamperClass;
+}
+
+void finishLoadedObjecthkpVehicleDefaultVelocityDamper(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleDefaultVelocityDamper(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleDefaultVelocityDamper(void * object)
+{
+    static_cast<hkpVehicleDefaultVelocityDamper *>(object)->~hkpVehicleDefaultVelocityDamper();
+}
+
+void const * getVtablehkpVehicleDefaultVelocityDamper()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleDefaultVelocityDamper)];
+    } storage;
+    new (storage.bytes) hkpVehicleDefaultVelocityDamper(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleDefaultVelocityDamperTypeInfo("hkpVehicleDefaultVelocityDamper", finishLoadedObjecthkpVehicleDefaultVelocityDamper, cleanupLoadedObjecthkpVehicleDefaultVelocityDamper, getVtablehkpVehicleDefaultVelocityDamper());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

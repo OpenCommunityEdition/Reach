@@ -1,5 +1,6 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "d:\\build\\20090926_024535\\Source\\"
 #include "havok\hkpVehicle\hkpVehicleDefaultSteeringClass.h"
 
 /* ---------- constants */
@@ -11,6 +12,50 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember hkpVehicleDefaultSteeringClass_Members[] =
+{
+    { "maxSteeringAngle", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultSteering, m_maxSteeringAngle), 0 },
+    { "maxSpeedFullSteeringAngle", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultSteering, m_maxSpeedFullSteeringAngle), 0 },
+    { "doesWheelSteer", 0, 0, 22, 1, 0, 0, offsetof(hkpVehicleDefaultSteering, m_doesWheelSteer), 0 },
+};
+
+hkClass const hkpVehicleDefaultSteeringClass(
+    "hkpVehicleDefaultSteering", &hkpVehicleSteeringClass, sizeof(hkpVehicleDefaultSteering), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDefaultSteeringClass_Members), 3, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleDefaultSteering::staticClass()
+{
+    return hkpVehicleDefaultSteeringClass;
+}
+
+void finishLoadedObjecthkpVehicleDefaultSteering(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleDefaultSteering(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleDefaultSteering(void * object)
+{
+    static_cast<hkpVehicleDefaultSteering *>(object)->~hkpVehicleDefaultSteering();
+}
+
+void const * getVtablehkpVehicleDefaultSteering()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleDefaultSteering)];
+    } storage;
+    new (storage.bytes) hkpVehicleDefaultSteering(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleDefaultSteeringTypeInfo("hkpVehicleDefaultSteering", finishLoadedObjecthkpVehicleDefaultSteering, cleanupLoadedObjecthkpVehicleDefaultSteering, getVtablehkpVehicleDefaultSteering());
 
 /* ---------- private code */
 

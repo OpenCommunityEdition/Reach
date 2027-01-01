@@ -4,6 +4,39 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkReferencedObject.h"
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+
+class hkpRigidBody;
+struct hkpCollidableAddedEvent;
+struct hkpCollidableRemovedEvent;
+
+class hkpPhantomOverlapListener
+{
+public:
+    hkpPhantomOverlapListener();
+    virtual ~hkpPhantomOverlapListener();
+    virtual void collidableAddedCallback(hkpCollidableAddedEvent const & event) = 0;
+    virtual void collidableRemovedCallback(hkpCollidableRemovedEvent const & event) = 0;
+};
+
+class hkpRejectChassisListener : public hkReferencedObject, public hkpPhantomOverlapListener
+{
+public:
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int, void * storage)
+    {
+        return storage;
+    }
+
+    explicit hkpRejectChassisListener(hkFinishLoadedObjectFlag flag);
+    virtual ~hkpRejectChassisListener();
+    virtual void collidableAddedCallback(hkpCollidableAddedEvent const & event);
+    virtual void collidableRemovedCallback(hkpCollidableRemovedEvent const & event);
+
+    hkpRigidBody const * m_chassis;
+};
+
 /* ---------- constants */
 
 /* ---------- definitions */

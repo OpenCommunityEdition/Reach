@@ -12,6 +12,43 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+hkClass const hkpVehicleLinearCastBatchingManagerClass(
+    "hkpVehicleLinearCastBatchingManager", &hkpVehicleCastBatchingManagerClass, sizeof(hkpVehicleLinearCastBatchingManager), 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleLinearCastBatchingManager::staticClass()
+{
+    return hkpVehicleLinearCastBatchingManagerClass;
+}
+
+void finishLoadedObjecthkpVehicleLinearCastBatchingManager(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleLinearCastBatchingManager(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleLinearCastBatchingManager(void * object)
+{
+    static_cast<hkpVehicleLinearCastBatchingManager *>(object)->~hkpVehicleLinearCastBatchingManager();
+}
+
+void const * getVtablehkpVehicleLinearCastBatchingManager()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleLinearCastBatchingManager)];
+    } storage;
+    new (storage.bytes) hkpVehicleLinearCastBatchingManager(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleLinearCastBatchingManagerTypeInfo("hkpVehicleLinearCastBatchingManager", finishLoadedObjecthkpVehicleLinearCastBatchingManager, cleanupLoadedObjecthkpVehicleLinearCastBatchingManager, getVtablehkpVehicleLinearCastBatchingManager());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

@@ -76,6 +76,8 @@ public:
 
     explicit hkxVertexDescription(hkFinishLoadedObjectFlag flag);
 
+    bool operator==(hkxVertexDescription const & other) const;
+
     hkArray<ElementDecl> m_decls;
 };
 

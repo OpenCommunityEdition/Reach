@@ -9,6 +9,14 @@
 
 /* ---------- constants */
 
+#define HK_ASSERT(id, cond) \
+    do { \
+        if (!(cond) && hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, id, #cond, __FILE_HAVOK__, __LINE__)) \
+        { \
+            __debugbreak(); \
+        } \
+    } while (0)
+
 #define HK_ASSERT2(id, cond, msg) \
     do { \
         if (!(cond)) \

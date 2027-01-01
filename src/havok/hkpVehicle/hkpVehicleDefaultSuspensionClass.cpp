@@ -1,5 +1,6 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "d:\\build\\20090926_024535\\Source\\"
 #include "havok\hkpVehicle\hkpVehicleDefaultSuspensionClass.h"
 
 /* ---------- constants */
@@ -11,6 +12,71 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass_Members[] =
+{
+    { "strength", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultSuspension::WheelSpringSuspensionParameters, m_strength), 0 },
+    { "dampingCompression", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultSuspension::WheelSpringSuspensionParameters, m_dampingCompression), 0 },
+    { "dampingRelaxation", 0, 0, 11, 0, 0, 0, offsetof(hkpVehicleDefaultSuspension::WheelSpringSuspensionParameters, m_dampingRelaxation), 0 },
+};
+
+hkClass const hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass(
+    "hkpVehicleDefaultSuspensionWheelSpringSuspensionParameters", 0, sizeof(hkpVehicleDefaultSuspension::WheelSpringSuspensionParameters), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass_Members), 3, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleDefaultSuspension::WheelSpringSuspensionParameters::staticClass()
+{
+    return hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass;
+}
+
+void cleanupLoadedObjecthkpVehicleDefaultSuspensionWheelSpringSuspensionParameters(void * object)
+{
+    static_cast<hkpVehicleDefaultSuspension::WheelSpringSuspensionParameters *>(object)->~WheelSpringSuspensionParameters();
+}
+
+hkTypeInfo const hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersTypeInfo("hkpVehicleDefaultSuspensionWheelSpringSuspensionParameters", 0, cleanupLoadedObjecthkpVehicleDefaultSuspensionWheelSpringSuspensionParameters, 0);
+
+static hkInternalClassMember hkpVehicleDefaultSuspensionClass_Members[] =
+{
+    { "wheelSpringParams", &hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass, 0, 22, 25, 0, 0, offsetof(hkpVehicleDefaultSuspension, m_wheelSpringParams), 0 },
+};
+
+hkClass const hkpVehicleDefaultSuspensionClass(
+    "hkpVehicleDefaultSuspension", &hkpVehicleSuspensionClass, sizeof(hkpVehicleDefaultSuspension), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpVehicleDefaultSuspensionClass_Members), 1, 0, 0, 0, 0);
+
+hkClass const & hkpVehicleDefaultSuspension::staticClass()
+{
+    return hkpVehicleDefaultSuspensionClass;
+}
+
+void finishLoadedObjecthkpVehicleDefaultSuspension(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpVehicleDefaultSuspension(flag);
+}
+
+void cleanupLoadedObjecthkpVehicleDefaultSuspension(void * object)
+{
+    static_cast<hkpVehicleDefaultSuspension *>(object)->~hkpVehicleDefaultSuspension();
+}
+
+void const * getVtablehkpVehicleDefaultSuspension()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpVehicleDefaultSuspension)];
+    } storage;
+    new (storage.bytes) hkpVehicleDefaultSuspension(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpVehicleDefaultSuspensionTypeInfo("hkpVehicleDefaultSuspension", finishLoadedObjecthkpVehicleDefaultSuspension, cleanupLoadedObjecthkpVehicleDefaultSuspension, getVtablehkpVehicleDefaultSuspension());
 
 /* ---------- private code */
 

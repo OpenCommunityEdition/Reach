@@ -1,0 +1,26 @@
+{
+  "cluster": "hkpConstraintMotorClass",
+  "description": "havok/hkpdynamics/hkpConstraintMotorClass.cpp (2 functions, 252 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpConstraintMotorClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintMotorClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??__EhkpConstraintMotorClass_Members@@YAXXZ",
+      "symbol": "??__EhkpConstraintMotorClass_Members@@YAXXZ",
+      "rva": "0x8501d7a8",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintMotorClass.cpp"
+    },
+    {
+      "name": "??__EhkpConstraintMotorClass@@YAXXZ",
+      "symbol": "??__EhkpConstraintMotorClass@@YAXXZ",
+      "rva": "0x8501d820",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintMotorClass.cpp"
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkbase\hkGeometryClass.h"
+
+#undef HK_SOURCE_ROOT
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +15,63 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassMember const hkGeometryTriangleClass_Members[] =
+{
+    { "a", 0, 0, 7, 0, 0, 0, offsetof(hkGeometry::Triangle, m_a), 0 },
+    { "b", 0, 0, 7, 0, 0, 0, offsetof(hkGeometry::Triangle, m_b), 0 },
+    { "c", 0, 0, 7, 0, 0, 0, offsetof(hkGeometry::Triangle, m_c), 0 },
+    { "material", 0, 0, 7, 0, 0, 0, offsetof(hkGeometry::Triangle, m_material), 0 },
+};
+
+hkClass const hkGeometryTriangleClass(
+    "hkGeometryTriangle", 0, sizeof(hkGeometry::Triangle), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkGeometryTriangleClass_Members), 4,
+    0, 0, 0, 0);
+
+hkClass const & hkGeometry::Triangle::staticClass()
+{
+    return hkGeometryTriangleClass;
+}
+
+void cleanupLoadedObjecthkGeometryTriangle(void * object)
+{
+    static_cast<hkGeometry::Triangle *>(object)->~Triangle();
+}
+
+hkTypeInfo const hkGeometryTriangleTypeInfo(
+    "hkGeometryTriangle", 0, cleanupLoadedObjecthkGeometryTriangle, 0);
+
+static hkInternalClassMember const hkGeometryClass_Members[] =
+{
+    { "vertices", 0, 0, 22, 12, 0, 0, offsetof(hkGeometry, m_vertices), 0 },
+    { "triangles", &hkGeometryTriangleClass, 0, 22, 25, 0, 0, offsetof(hkGeometry, m_triangles), 0 },
+};
+
+hkClass const hkGeometryClass(
+    "hkGeometry", 0, sizeof(hkGeometry), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkGeometryClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkGeometry::staticClass()
+{
+    return hkGeometryClass;
+}
+
+void finishLoadedObjecthkGeometry(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkGeometry(flag);
+}
+
+void cleanupLoadedObjecthkGeometry(void * object)
+{
+    static_cast<hkGeometry *>(object)->~hkGeometry();
+}
+
+hkTypeInfo const hkGeometryTypeInfo(
+    "hkGeometry", finishLoadedObjecthkGeometry, cleanupLoadedObjecthkGeometry, 0);
 
 /* ---------- private code */
 

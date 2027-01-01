@@ -12,6 +12,51 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpSerializedDisplayMarkerClass_Members[] =
+{
+    { "transform", 0, 0, 18, 0, 0, 0, offsetof(hkpSerializedDisplayMarker, m_transform), 0 }
+};
+
+hkClass const hkpSerializedDisplayMarkerClass(
+    "hkpSerializedDisplayMarker", &hkReferencedObjectClass, sizeof(hkpSerializedDisplayMarker), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpSerializedDisplayMarkerClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpSerializedDisplayMarker::staticClass()
+{
+    return hkpSerializedDisplayMarkerClass;
+}
+
+void finishLoadedObjecthkpSerializedDisplayMarker(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpSerializedDisplayMarker(flag);
+}
+
+void cleanupLoadedObjecthkpSerializedDisplayMarker(void * object)
+{
+    static_cast<hkpSerializedDisplayMarker *>(object)->~hkpSerializedDisplayMarker();
+}
+
+void const * getVtablehkpSerializedDisplayMarker()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpSerializedDisplayMarker)];
+    } storage;
+    new (storage.bytes) hkpSerializedDisplayMarker(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpSerializedDisplayMarkerTypeInfo(
+    "hkpSerializedDisplayMarker", finishLoadedObjecthkpSerializedDisplayMarker,
+    cleanupLoadedObjecthkpSerializedDisplayMarker, getVtablehkpSerializedDisplayMarker());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

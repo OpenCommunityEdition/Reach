@@ -1,5 +1,6 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "d:\\build\\20090926_024535\\Source\\"
 #include "havok\hkpVehicle\hkpTyremarksInfoClass.h"
 
 /* ---------- constants */
@@ -11,6 +12,121 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember hkpTyremarkPointClass_Members[] =
+{
+    { "pointLeft", 0, 0, 12, 0, 0, 0, offsetof(hkpTyremarkPoint, m_pointLeft), 0 },
+    { "pointRight", 0, 0, 12, 0, 0, 0, offsetof(hkpTyremarkPoint, m_pointRight), 0 },
+};
+
+hkClass const hkpTyremarkPointClass(
+    "hkpTyremarkPoint", 0, sizeof(hkpTyremarkPoint), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpTyremarkPointClass_Members), 2, 0, 0, 0, 0);
+
+hkClass const & hkpTyremarkPoint::staticClass()
+{
+    return hkpTyremarkPointClass;
+}
+
+void finishLoadedObjecthkpTyremarkPoint(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpTyremarkPoint(flag);
+}
+
+void cleanupLoadedObjecthkpTyremarkPoint(void * object)
+{
+    static_cast<hkpTyremarkPoint *>(object)->~hkpTyremarkPoint();
+}
+
+hkTypeInfo const hkpTyremarkPointTypeInfo("hkpTyremarkPoint", finishLoadedObjecthkpTyremarkPoint, cleanupLoadedObjecthkpTyremarkPoint, 0);
+
+static hkInternalClassMember hkpTyremarksWheelClass_Members[] =
+{
+    { "currentPosition", 0, 0, 7, 0, 0, 0, offsetof(hkpTyremarksWheel, m_currentPosition), 0 },
+    { "numPoints", 0, 0, 7, 0, 0, 0, offsetof(hkpTyremarksWheel, m_numPoints), 0 },
+    { "tyremarkPoints", &hkpTyremarkPointClass, 0, 22, 25, 0, 0, offsetof(hkpTyremarksWheel, m_tyremarkPoints), 0 },
+};
+
+hkClass const hkpTyremarksWheelClass(
+    "hkpTyremarksWheel", &hkReferencedObjectClass, sizeof(hkpTyremarksWheel), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpTyremarksWheelClass_Members), 3, 0, 0, 0, 0);
+
+hkClass const & hkpTyremarksWheel::staticClass()
+{
+    return hkpTyremarksWheelClass;
+}
+
+void finishLoadedObjecthkpTyremarksWheel(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpTyremarksWheel(flag);
+}
+
+void cleanupLoadedObjecthkpTyremarksWheel(void * object)
+{
+    static_cast<hkpTyremarksWheel *>(object)->~hkpTyremarksWheel();
+}
+
+void const * getVtablehkpTyremarksWheel()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpTyremarksWheel)];
+    } storage;
+    new (storage.bytes) hkpTyremarksWheel(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpTyremarksWheelTypeInfo("hkpTyremarksWheel", finishLoadedObjecthkpTyremarksWheel, cleanupLoadedObjecthkpTyremarksWheel, getVtablehkpTyremarksWheel());
+
+static hkInternalClassMember hkpTyremarksInfoClass_Members[] =
+{
+    { "minTyremarkEnergy", 0, 0, 11, 0, 0, 0, offsetof(hkpTyremarksInfo, m_minTyremarkEnergy), 0 },
+    { "maxTyremarkEnergy", 0, 0, 11, 0, 0, 0, offsetof(hkpTyremarksInfo, m_maxTyremarkEnergy), 0 },
+    { "tyremarksWheel", &hkpTyremarksWheelClass, 0, 22, 20, 0, 0, offsetof(hkpTyremarksInfo, m_tyremarksWheel), 0 },
+};
+
+hkClass const hkpTyremarksInfoClass(
+    "hkpTyremarksInfo", &hkReferencedObjectClass, sizeof(hkpTyremarksInfo), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpTyremarksInfoClass_Members), 3, 0, 0, 0, 0);
+
+hkClass const & hkpTyremarksInfo::staticClass()
+{
+    return hkpTyremarksInfoClass;
+}
+
+void finishLoadedObjecthkpTyremarksInfo(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpTyremarksInfo(flag);
+}
+
+void cleanupLoadedObjecthkpTyremarksInfo(void * object)
+{
+    static_cast<hkpTyremarksInfo *>(object)->~hkpTyremarksInfo();
+}
+
+void const * getVtablehkpTyremarksInfo()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpTyremarksInfo)];
+    } storage;
+    new (storage.bytes) hkpTyremarksInfo(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpTyremarksInfoTypeInfo("hkpTyremarksInfo", finishLoadedObjecthkpTyremarksInfo, cleanupLoadedObjecthkpTyremarksInfo, getVtablehkpTyremarksInfo());
 
 /* ---------- private code */
 

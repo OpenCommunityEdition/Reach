@@ -1,0 +1,205 @@
+{
+  "cluster": "hkxSkinBindingClass",
+  "description": "havok/hkSceneData/hkxSkinBindingClass.cpp (27 functions, 2420 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMatrix4.h",
+    "src/havok/hkbase/hkRefPtr.h",
+    "src/havok/hkSceneData/hkxSkinBindingClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkxSkinBinding@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxSkinBinding@@SAABVhkClass@@XZ",
+      "rva": "0x84848050",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxSkinBinding@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxSkinBinding@@YAXPAXH@Z",
+      "rva": "0x84848060",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxSkinBinding@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxSkinBinding@@YAXPAX@Z",
+      "rva": "0x848480d0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxSkinBinding@@YAPBXXZ",
+      "symbol": "?getVtablehkxSkinBinding@@YAPBXXZ",
+      "rva": "0x84848110",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??2hkxSkinBinding@@SAPAXIPAX@Z",
+      "symbol": "??2hkxSkinBinding@@SAPAXIPAX@Z",
+      "rva": "0x84848170",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??0hkxSkinBinding@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxSkinBinding@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848180",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "merged_84848200",
+      "symbol": "merged_84848200",
+      "rva": "0x84848200",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??3hkxSkinBinding@@SAXPAX@Z",
+      "symbol": "??3hkxSkinBinding@@SAXPAX@Z",
+      "rva": "0x84848248",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??1hkxSkinBinding@@UAA@XZ",
+      "symbol": "??1hkxSkinBinding@@UAA@XZ",
+      "rva": "0x848482a0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkxNode@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@PAVhkxNode@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x848482f0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkxNode@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@PAVhkxNode@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84848328",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@VhkMatrix4@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@VhkMatrix4@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84848338",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@VhkMatrix4@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@VhkMatrix4@@@@QAA@XZ",
+      "rva": "0x84848368",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkxNode@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkxNode@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x848484d8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkxNode@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkxNode@@@@QAA@XZ",
+      "rva": "0x84848508",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@VhkMatrix4@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@VhkMatrix4@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84848678",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkxNode@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkxNode@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x848486c8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@VhkMatrix4@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@VhkMatrix4@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84848718",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkxNode@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkxNode@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x848487a0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@VhkMatrix4@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@VhkMatrix4@@@@QBAHXZ",
+      "rva": "0x84848828",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@VhkMatrix4@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@VhkMatrix4@@@@QAAXXZ",
+      "rva": "0x84848840",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkxNode@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkxNode@@@@QBAHXZ",
+      "rva": "0x84848898",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkxNode@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkxNode@@@@QAAXXZ",
+      "rva": "0x848488b0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??$destruct@VhkMatrix4@@@hkArrayUtil@@SAXPAVhkMatrix4@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@VhkMatrix4@@@hkArrayUtil@@SAXPAVhkMatrix4@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84848908",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkxNode@@@hkArrayUtil@@SAXPAPAVhkxNode@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkxNode@@@hkArrayUtil@@SAXPAPAVhkxNode@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84848918",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??__EhkxSkinBindingClass@@YAXXZ",
+      "symbol": "??__EhkxSkinBindingClass@@YAXXZ",
+      "rva": "0x8502ab78",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    },
+    {
+      "name": "??__EhkxSkinBindingTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxSkinBindingTypeInfo@@YAXXZ",
+      "rva": "0x8502abf8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxSkinBindingClass.cpp"
+    }
+  ]
+}

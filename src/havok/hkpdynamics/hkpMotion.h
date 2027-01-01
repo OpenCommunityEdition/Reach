@@ -29,6 +29,38 @@ public:
         MOTION_MAX_ID
     };
 
+    hkpMotion(hkVector4 const & position, hkQuaternion const & rotation, bool wantDeactivation);
+    virtual ~hkpMotion();
+    hkTransform const & getTransform() const;
+    hkVector4 const & getCenterOfMassInWorld() const;
+    class hkSimdReal getMassInv() const;
+
+    virtual void setMass(float mass);
+    virtual void setMassInv(float massInv);
+    virtual void getInertiaLocal(class hkMatrix3 & inertia) const;
+    virtual void getInertiaWorld(hkMatrix3 & inertia) const;
+    virtual void setInertiaLocal(hkMatrix3 const & inertia);
+    virtual void setInertiaInvLocal(hkMatrix3 const & inertiaInv);
+    virtual void getInertiaInvLocal(hkMatrix3 & inertiaInv) const;
+    virtual void getInertiaInvWorld(hkMatrix3 & inertiaInv) const;
+    virtual void setCenterOfMassInLocal(hkVector4 const & center);
+    virtual void setPosition(hkVector4 const & position);
+    virtual void setRotation(hkQuaternion const & rotation);
+    virtual void setPositionAndRotation(hkVector4 const & position, hkQuaternion const & rotation);
+    virtual void setTransform(hkTransform const & transform);
+    virtual void setLinearVelocity(hkVector4 const & velocity);
+    virtual void setAngularVelocity(hkVector4 const & velocity);
+    virtual void getProjectedPointVelocity(hkVector4 const & point, hkVector4 const & normal, float & velocity, float & invVirtualMass) const;
+    virtual void applyLinearImpulse(hkVector4 const & impulse);
+    virtual void applyPointImpulse(hkVector4 const & impulse, hkVector4 const & point);
+    virtual void applyAngularImpulse(hkVector4 const & impulse);
+    virtual void applyForce(float deltaTime, hkVector4 const & force);
+    virtual void applyForce(float deltaTime, hkVector4 const & force, hkVector4 const & point);
+    virtual void applyTorque(float deltaTime, hkVector4 const & torque);
+    virtual void setStepPosition(float position, float deltaTime);
+    virtual void getPositionAndVelocities(hkpMotion * motion);
+    virtual void setStoredMotion(hkpMaxSizeMotion * motion);
+
     hkEnum<MotionType, hkUint8> m_type;
     hkUint8 m_deactivationIntegrateCounter;
     hkUint16 m_deactivationNumInactiveFrames[2];

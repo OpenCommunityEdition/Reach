@@ -12,6 +12,77 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpSerializedDisplayRbTransformsDisplayTransformPairClass_Members[] =
+{
+    { "rb", &hkpRigidBodyClass, 0, 20, 25, 0, 0, offsetof(hkpSerializedDisplayRbTransforms::DisplayTransformPair, m_rb), 0 },
+    { "localToDisplay", 0, 0, 18, 0, 0, 0, offsetof(hkpSerializedDisplayRbTransforms::DisplayTransformPair, m_localToDisplay), 0 }
+};
+
+hkClass const hkpSerializedDisplayRbTransformsDisplayTransformPairClass(
+    "hkpSerializedDisplayRbTransformsDisplayTransformPair", 0,
+    sizeof(hkpSerializedDisplayRbTransforms::DisplayTransformPair), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpSerializedDisplayRbTransformsDisplayTransformPairClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpSerializedDisplayRbTransforms::DisplayTransformPair::staticClass()
+{
+    return hkpSerializedDisplayRbTransformsDisplayTransformPairClass;
+}
+
+void cleanupLoadedObjecthkpSerializedDisplayRbTransformsDisplayTransformPair(void * object)
+{
+    static_cast<hkpSerializedDisplayRbTransforms::DisplayTransformPair *>(object)->~DisplayTransformPair();
+}
+
+hkTypeInfo const hkpSerializedDisplayRbTransformsDisplayTransformPairTypeInfo(
+    "hkpSerializedDisplayRbTransformsDisplayTransformPair", 0,
+    cleanupLoadedObjecthkpSerializedDisplayRbTransformsDisplayTransformPair, 0);
+
+static hkInternalClassMember const hkpSerializedDisplayRbTransformsClass_Members[] =
+{
+    { "transforms", &hkpSerializedDisplayRbTransformsDisplayTransformPairClass, 0, 22, 25, 0, 0, offsetof(hkpSerializedDisplayRbTransforms, m_transforms), 0 }
+};
+
+hkClass const hkpSerializedDisplayRbTransformsClass(
+    "hkpSerializedDisplayRbTransforms", &hkReferencedObjectClass, sizeof(hkpSerializedDisplayRbTransforms), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpSerializedDisplayRbTransformsClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpSerializedDisplayRbTransforms::staticClass()
+{
+    return hkpSerializedDisplayRbTransformsClass;
+}
+
+void finishLoadedObjecthkpSerializedDisplayRbTransforms(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpSerializedDisplayRbTransforms(flag);
+}
+
+void cleanupLoadedObjecthkpSerializedDisplayRbTransforms(void * object)
+{
+    static_cast<hkpSerializedDisplayRbTransforms *>(object)->~hkpSerializedDisplayRbTransforms();
+}
+
+void const * getVtablehkpSerializedDisplayRbTransforms()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpSerializedDisplayRbTransforms)];
+    } storage;
+    new (storage.bytes) hkpSerializedDisplayRbTransforms(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpSerializedDisplayRbTransformsTypeInfo(
+    "hkpSerializedDisplayRbTransforms", finishLoadedObjecthkpSerializedDisplayRbTransforms,
+    cleanupLoadedObjecthkpSerializedDisplayRbTransforms, getVtablehkpSerializedDisplayRbTransforms());
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

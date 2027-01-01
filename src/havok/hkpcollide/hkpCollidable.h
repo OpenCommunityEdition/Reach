@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpCdBodyClass.h"
+
+class hkpCollidable : public hkpCdBody
+{
+public:
+    void * getOwner() const;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

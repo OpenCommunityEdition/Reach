@@ -1,0 +1,54 @@
+{
+  "cluster": "hkpJacobianChainSchemas",
+  "description": "havok/hkpconstraintsolver/hkpJacobianChainSchemas.cpp (6 functions, 592 bytes of .text)",
+  "tus": [
+    "src/havok/hkpconstraintsolver/hkpJacobianChainSchemas.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpconstraintsolver/hkpJacobianChainSchemas.h"
+  ],
+  "functions": [
+    {
+      "name": "hkJacobianStiffSpringChainSchema_getJacobians",
+      "symbol": "hkJacobianStiffSpringChainSchema_getJacobians",
+      "rva": "0x846d2868",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpJacobianChainSchemas.cpp"
+    },
+    {
+      "name": "hkJacobianBallSocketChainSchema_getJacobians",
+      "symbol": "hkJacobianBallSocketChainSchema_getJacobians",
+      "rva": "0x846d2890",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpJacobianChainSchemas.cpp"
+    },
+    {
+      "name": "hkJacobianPoweredChainSchema_getLinearJacobians",
+      "symbol": "hkJacobianPoweredChainSchema_getLinearJacobians",
+      "rva": "0x846d28b8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpJacobianChainSchemas.cpp"
+    },
+    {
+      "name": "hkJacobianPoweredChainSchema_getAngularJacobians",
+      "symbol": "hkJacobianPoweredChainSchema_getAngularJacobians",
+      "rva": "0x846d28e0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpJacobianChainSchemas.cpp"
+    },
+    {
+      "name": "?getJacobians@hkpJacobianStiffSpringChainSchema@@SAPAVhkp1Lin2AngJacobian@@PAVhkpJacobianSchema@@@Z",
+      "symbol": "?getJacobians@hkpJacobianStiffSpringChainSchema@@SAPAVhkp1Lin2AngJacobian@@PAVhkpJacobianSchema@@@Z",
+      "rva": "0x846d2910",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpJacobianChainSchemas.cpp"
+    },
+    {
+      "name": "?getJacobians@hkpJacobianBallSocketChainSchema@@SAPAVhkp1Lin2AngJacobian@@PAVhkpJacobianSchema@@@Z",
+      "symbol": "?getJacobians@hkpJacobianBallSocketChainSchema@@SAPAVhkp1Lin2AngJacobian@@PAVhkpJacobianSchema@@@Z",
+      "rva": "0x846d29e8",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpJacobianChainSchemas.cpp"
+    }
+  ]
+}

@@ -8,6 +8,11 @@
 
 /* ---------- definitions */
 
+#include "havok/hkputilities/hkpReorientAction.h"
+
+extern hkClass const hkpReorientActionClass;
+extern hkTypeInfo const hkpReorientActionTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

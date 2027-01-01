@@ -8,6 +8,15 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpcollide/hkpShapeType.h"
+#include "havok/hkbase/hkReferencedObject.h"
+
+class hkpCollisionDispatcher : public hkReferencedObject
+{
+public:
+    void registerAlternateShapeType(hkpShapeType type, hkpShapeType alternate);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

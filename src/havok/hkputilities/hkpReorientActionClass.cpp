@@ -14,6 +14,52 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpReorientActionClass_Members[] =
+{
+    { "rotationAxis", 0, 0, 12, 0, 0, 0, offsetof(hkpReorientAction, m_rotationAxis), 0 },
+    { "upAxis", 0, 0, 12, 0, 0, 0, offsetof(hkpReorientAction, m_upAxis), 0 },
+    { "strength", 0, 0, 11, 0, 0, 0, offsetof(hkpReorientAction, m_strength), 0 },
+    { "damping", 0, 0, 11, 0, 0, 0, offsetof(hkpReorientAction, m_damping), 0 }
+};
+
+hkClass const hkpReorientActionClass(
+    "hkpReorientAction", &hkpUnaryActionClass, sizeof(hkpReorientAction), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpReorientActionClass_Members), 4,
+    0, 0, 0, 0);
+
+hkClass const & hkpReorientAction::staticClass()
+{
+    return hkpReorientActionClass;
+}
+
+void finishLoadedObjecthkpReorientAction(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpReorientAction(flag);
+}
+
+void cleanupLoadedObjecthkpReorientAction(void * object)
+{
+    static_cast<hkpReorientAction *>(object)->~hkpReorientAction();
+}
+
+void const * getVtablehkpReorientAction()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpReorientAction)];
+    } storage;
+    new (storage.bytes) hkpReorientAction(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpReorientActionTypeInfo("hkpReorientAction", finishLoadedObjecthkpReorientAction, cleanupLoadedObjecthkpReorientAction, getVtablehkpReorientAction());
+
 /* ---------- reverse engineering */
 
 // const hkpReorientAction::`RTTI Complete Object Locator'; // "??_R4hkpReorientAction@@6B@"

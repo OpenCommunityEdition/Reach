@@ -1,0 +1,27 @@
+{
+  "cluster": "hkpShapeType",
+  "description": "havok/hkpcollide/hkpShapeType.cpp (2 functions, 1076 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpShapeType.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h",
+    "src/havok/hkpcollide/hkpShapeType.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkRegisterAlternateShapeTypes@@YAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?hkRegisterAlternateShapeTypes@@YAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83f9fd08",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkpcollide/hkpShapeType.cpp"
+    },
+    {
+      "name": "?hkGetShapeTypeName@@YAPBDW4hkpShapeType@@@Z",
+      "symbol": "?hkGetShapeTypeName@@YAPBDW4hkpShapeType@@@Z",
+      "rva": "0x83f9fe38",
+      "size_bytes": 772,
+      "tu_file": "src/havok/hkpcollide/hkpShapeType.cpp"
+    }
+  ]
+}

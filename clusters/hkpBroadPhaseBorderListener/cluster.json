@@ -1,0 +1,30 @@
+{
+  "cluster": "hkpBroadPhaseBorderListener",
+  "description": "havok/hkpdynamics/hkpBroadPhaseBorderListener.cpp (2 functions, 528 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpBroadPhaseBorderListener.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCollidable.h",
+    "src/havok/hkpcollide/hkpTypedBroadPhaseHandleClass.h",
+    "src/havok/hkpdynamics/hkpBroadPhaseBorderListener.h",
+    "src/havok/hkpdynamics/hkpPhantom.h",
+    "src/havok/hkpdynamics/hkpWorldObject.h"
+  ],
+  "functions": [
+    {
+      "name": "?addCollisionPair@hkpBroadPhaseBorderListener@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z",
+      "symbol": "?addCollisionPair@hkpBroadPhaseBorderListener@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z",
+      "rva": "0x846a8dd0",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorderListener.cpp"
+    },
+    {
+      "name": "?removeCollisionPair@hkpBroadPhaseBorderListener@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z",
+      "symbol": "?removeCollisionPair@hkpBroadPhaseBorderListener@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z",
+      "rva": "0x846a8ed8",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorderListener.cpp"
+    }
+  ]
+}

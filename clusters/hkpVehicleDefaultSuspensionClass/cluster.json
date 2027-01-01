@@ -1,0 +1,269 @@
+{
+  "cluster": "hkpVehicleDefaultSuspensionClass",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp (36 functions, 2924 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkpVehicle/hkpVehicleDefaultSuspension.h",
+    "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.h",
+    "src/havok/hkpVehicle/hkpVehicleSuspensionClass.h",
+    "src/havok/hkpVehicle/hkpVehicleWheelCollideClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@WheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@WheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@SAABVhkClass@@XZ",
+      "rva": "0x8482dc20",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpVehicleDefaultSuspension@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpVehicleDefaultSuspension@@SAABVhkClass@@XZ",
+      "rva": "0x8482dc30",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleDefaultSuspensionWheelSpringSuspensionParameters@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleDefaultSuspensionWheelSpringSuspensionParameters@@YAXPAX@Z",
+      "rva": "0x8482dc40",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpVehicleDefaultSuspension@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpVehicleDefaultSuspension@@YAXPAXH@Z",
+      "rva": "0x8482dc48",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpVehicleDefaultSuspension@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpVehicleDefaultSuspension@@YAXPAX@Z",
+      "rva": "0x8482dcb8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpVehicleDefaultSuspension@@YAPBXXZ",
+      "symbol": "?getVtablehkpVehicleDefaultSuspension@@YAPBXXZ",
+      "rva": "0x8482dcf8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleDefaultSuspension@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleDefaultSuspension@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8482dd58",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "merged_8482DDB0",
+      "symbol": "merged_8482DDB0",
+      "rva": "0x8482ddb0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleDefaultSuspension@@UAA@XZ",
+      "symbol": "??1hkpVehicleDefaultSuspension@@UAA@XZ",
+      "rva": "0x8482ddf8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8482de30",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8482de68",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8482de78",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@@QAA@XZ",
+      "rva": "0x8482dea8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x8482e018",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x8482e068",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@@QBAHXZ",
+      "rva": "0x8482e0f0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@@QAAXXZ",
+      "rva": "0x8482e108",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??$destruct@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@hkArrayUtil@@SAXPAUWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@@hkArrayUtil@@SAXPAUWheelSpringSuspensionParameters@hkpVehicleDefaultSuspension@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x8482e160",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??3hkpVehicleSuspension@@SAXPAX@Z",
+      "symbol": "??3hkpVehicleSuspension@@SAXPAX@Z",
+      "rva": "0x8482e1a0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??2hkpVehicleSuspension@@SAPAXIPAX@Z",
+      "symbol": "??2hkpVehicleSuspension@@SAPAXIPAX@Z",
+      "rva": "0x8482e1f8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??0hkpVehicleSuspension@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpVehicleSuspension@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8482e208",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "merged_8482E260",
+      "symbol": "merged_8482E260",
+      "rva": "0x8482e260",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??1hkpVehicleSuspension@@UAA@XZ",
+      "symbol": "??1hkpVehicleSuspension@@UAA@XZ",
+      "rva": "0x8482e2a8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@USuspensionWheelParameters@hkpVehicleSuspension@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@USuspensionWheelParameters@hkpVehicleSuspension@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8482e2e0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@USuspensionWheelParameters@hkpVehicleSuspension@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@USuspensionWheelParameters@hkpVehicleSuspension@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8482e318",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@USuspensionWheelParameters@hkpVehicleSuspension@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@USuspensionWheelParameters@hkpVehicleSuspension@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8482e328",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@USuspensionWheelParameters@hkpVehicleSuspension@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@USuspensionWheelParameters@hkpVehicleSuspension@@@@QAA@XZ",
+      "rva": "0x8482e358",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@USuspensionWheelParameters@hkpVehicleSuspension@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@USuspensionWheelParameters@hkpVehicleSuspension@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x8482e4c8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@USuspensionWheelParameters@hkpVehicleSuspension@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@USuspensionWheelParameters@hkpVehicleSuspension@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x8482e518",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@USuspensionWheelParameters@hkpVehicleSuspension@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@USuspensionWheelParameters@hkpVehicleSuspension@@@@QBAHXZ",
+      "rva": "0x8482e5a0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@USuspensionWheelParameters@hkpVehicleSuspension@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@USuspensionWheelParameters@hkpVehicleSuspension@@@@QAAXXZ",
+      "rva": "0x8482e5b8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??$destruct@USuspensionWheelParameters@hkpVehicleSuspension@@@hkArrayUtil@@SAXPAUSuspensionWheelParameters@hkpVehicleSuspension@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@USuspensionWheelParameters@hkpVehicleSuspension@@@hkArrayUtil@@SAXPAUSuspensionWheelParameters@hkpVehicleSuspension@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x8482e610",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass@@YAXXZ",
+      "rva": "0x85028460",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultSuspensionWheelSpringSuspensionParametersTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultSuspensionWheelSpringSuspensionParametersTypeInfo@@YAXXZ",
+      "rva": "0x850284e0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultSuspensionClass@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultSuspensionClass@@YAXXZ",
+      "rva": "0x85028520",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    },
+    {
+      "name": "??__EhkpVehicleDefaultSuspensionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpVehicleDefaultSuspensionTypeInfo@@YAXXZ",
+      "rva": "0x850285a0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultSuspensionClass.cpp"
+    }
+  ]
+}

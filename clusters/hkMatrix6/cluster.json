@@ -1,0 +1,99 @@
+{
+  "cluster": "hkMatrix6",
+  "description": "havok/hkbase/hkMatrix6.cpp (12 functions, 2180 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMatrix6.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMathTypes.h",
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkMatrix6.h",
+    "src/havok/hkbase/hkVector4.h"
+  ],
+  "functions": [
+    {
+      "name": "hkMatrix6Add",
+      "symbol": "hkMatrix6Add",
+      "rva": "0x84c95740",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkMatrix6.cpp"
+    },
+    {
+      "name": "hkMatrix6Sub",
+      "symbol": "hkMatrix6Sub",
+      "rva": "0x84c95770",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkMatrix6.cpp"
+    },
+    {
+      "name": "hkMatrix6SetMul",
+      "symbol": "hkMatrix6SetMul",
+      "rva": "0x84c957a0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkMatrix6.cpp"
+    },
+    {
+      "name": "hkMatrix6SetMulV",
+      "symbol": "hkMatrix6SetMulV",
+      "rva": "0x84c957d8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkMatrix6.cpp"
+    },
+    {
+      "name": "hkMatrix6SetTranspose",
+      "symbol": "hkMatrix6SetTranspose",
+      "rva": "0x84c95810",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkMatrix6.cpp"
+    },
+    {
+      "name": "hkMatrix6SetInvert",
+      "symbol": "hkMatrix6SetInvert",
+      "rva": "0x84c95840",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkMatrix6.cpp"
+    },
+    {
+      "name": "?setInvert@hkMatrix6@@QAAXABV1@@Z",
+      "symbol": "?setInvert@hkMatrix6@@QAAXABV1@@Z",
+      "rva": "0x84c95870",
+      "size_bytes": 1124,
+      "tu_file": "src/havok/hkbase/hkMatrix6.cpp"
+    },
+    {
+      "name": "?add@hkMatrix6@@QAAXABV1@@Z",
+      "symbol": "?add@hkMatrix6@@QAAXABV1@@Z",
+      "rva": "0x84c95cd8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkMatrix6.cpp"
+    },
+    {
+      "name": "?sub@hkMatrix6@@QAAXABV1@@Z",
+      "symbol": "?sub@hkMatrix6@@QAAXABV1@@Z",
+      "rva": "0x84c95d48",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkMatrix6.cpp"
+    },
+    {
+      "name": "?setMul@hkMatrix6@@QAAXABV1@0@Z",
+      "symbol": "?setMul@hkMatrix6@@QAAXABV1@0@Z",
+      "rva": "0x84c95db8",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkbase/hkMatrix6.cpp"
+    },
+    {
+      "name": "?setTranspose@hkMatrix6@@QAAXABV1@@Z",
+      "symbol": "?setTranspose@hkMatrix6@@QAAXABV1@@Z",
+      "rva": "0x84c95ed0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkMatrix6.cpp"
+    },
+    {
+      "name": "?_add@hkMatrix3@@QAAXABV1@@Z",
+      "symbol": "?_add@hkMatrix3@@QAAXABV1@@Z",
+      "rva": "0x84c95f40",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkbase/hkMatrix6.cpp"
+    }
+  ]
+}

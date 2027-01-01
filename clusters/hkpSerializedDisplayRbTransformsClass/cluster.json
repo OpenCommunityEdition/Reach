@@ -1,0 +1,128 @@
+{
+  "cluster": "hkpSerializedDisplayRbTransformsClass",
+  "description": "havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp (16 functions, 1012 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkError.h",
+    "src/havok/hkputilities/hkpSerializedDisplayRbTransforms.h",
+    "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@DisplayTransformPair@hkpSerializedDisplayRbTransforms@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@DisplayTransformPair@hkpSerializedDisplayRbTransforms@@SAABVhkClass@@XZ",
+      "rva": "0x83f139f8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpSerializedDisplayRbTransforms@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpSerializedDisplayRbTransforms@@SAABVhkClass@@XZ",
+      "rva": "0x83f13a08",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpSerializedDisplayRbTransformsDisplayTransformPair@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpSerializedDisplayRbTransformsDisplayTransformPair@@YAXPAX@Z",
+      "rva": "0x83f13a18",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpSerializedDisplayRbTransforms@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpSerializedDisplayRbTransforms@@YAXPAXH@Z",
+      "rva": "0x83f13a20",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpSerializedDisplayRbTransforms@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpSerializedDisplayRbTransforms@@YAXPAX@Z",
+      "rva": "0x83f13a90",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpSerializedDisplayRbTransforms@@YAPBXXZ",
+      "symbol": "?getVtablehkpSerializedDisplayRbTransforms@@YAPBXXZ",
+      "rva": "0x83f13ad0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "??2hkpSerializedDisplayRbTransforms@@SAPAXIPAX@Z",
+      "symbol": "??2hkpSerializedDisplayRbTransforms@@SAPAXIPAX@Z",
+      "rva": "0x83f13b30",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "??0hkpSerializedDisplayRbTransforms@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpSerializedDisplayRbTransforms@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f13b40",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "merged_83F13B98",
+      "symbol": "merged_83F13B98",
+      "rva": "0x83f13b98",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "??3hkpSerializedDisplayRbTransforms@@SAXPAX@Z",
+      "symbol": "??3hkpSerializedDisplayRbTransforms@@SAXPAX@Z",
+      "rva": "0x83f13be0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f13c38",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@UDisplayTransformPair@hkpSerializedDisplayRbTransforms@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f13c70",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "??__EhkpSerializedDisplayRbTransformsDisplayTransformPairClass@@YAXXZ",
+      "symbol": "??__EhkpSerializedDisplayRbTransformsDisplayTransformPairClass@@YAXXZ",
+      "rva": "0x85013ce8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "??__EhkpSerializedDisplayRbTransformsDisplayTransformPairTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpSerializedDisplayRbTransformsDisplayTransformPairTypeInfo@@YAXXZ",
+      "rva": "0x85013d68",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "??__EhkpSerializedDisplayRbTransformsClass@@YAXXZ",
+      "symbol": "??__EhkpSerializedDisplayRbTransformsClass@@YAXXZ",
+      "rva": "0x85013da8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    },
+    {
+      "name": "??__EhkpSerializedDisplayRbTransformsTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpSerializedDisplayRbTransformsTypeInfo@@YAXXZ",
+      "rva": "0x85013e28",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayRbTransformsClass.cpp"
+    }
+  ]
+}

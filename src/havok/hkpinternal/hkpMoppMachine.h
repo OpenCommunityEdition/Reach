@@ -4,9 +4,20 @@
 
 /* ---------- headers */
 
+#include "havok\hkbase\hkArrayInline.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
+
+class hkpMoppPrimitiveInfo;
+
+class hkpMoppVirtualMachine
+{
+protected:
+    void addHit(unsigned int primitiveId, const unsigned int properties[]);
+    hkArray<hkpMoppPrimitiveInfo> * m_primitives;
+};
 
 /* ---------- prototypes */
 

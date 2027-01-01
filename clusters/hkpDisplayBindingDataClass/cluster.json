@@ -1,0 +1,415 @@
+{
+  "cluster": "hkpDisplayBindingDataClass",
+  "description": "havok/hkputilities/hkpDisplayBindingDataClass.cpp (57 functions, 4692 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkMatrix4.h",
+    "src/havok/hkbase/hkRefPtr.h",
+    "src/havok/hkputilities/hkpDisplayBindingDataClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@RigidBody@hkpDisplayBindingData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@RigidBody@hkpDisplayBindingData@@SAABVhkClass@@XZ",
+      "rva": "0x83f16c08",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?staticClass@PhysicsSystem@hkpDisplayBindingData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@PhysicsSystem@hkpDisplayBindingData@@SAABVhkClass@@XZ",
+      "rva": "0x83f16c18",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkpDisplayBindingData@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpDisplayBindingData@@SAABVhkClass@@XZ",
+      "rva": "0x83f16c28",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpDisplayBindingDataRigidBody@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpDisplayBindingDataRigidBody@@YAXPAXH@Z",
+      "rva": "0x83f16c38",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpDisplayBindingDataRigidBody@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpDisplayBindingDataRigidBody@@YAXPAX@Z",
+      "rva": "0x83f16ca8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpDisplayBindingDataRigidBody@@YAPBXXZ",
+      "symbol": "?getVtablehkpDisplayBindingDataRigidBody@@YAPBXXZ",
+      "rva": "0x83f16ce8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpDisplayBindingDataPhysicsSystem@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpDisplayBindingDataPhysicsSystem@@YAXPAXH@Z",
+      "rva": "0x83f16d48",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpDisplayBindingDataPhysicsSystem@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpDisplayBindingDataPhysicsSystem@@YAXPAX@Z",
+      "rva": "0x83f16db8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpDisplayBindingDataPhysicsSystem@@YAPBXXZ",
+      "symbol": "?getVtablehkpDisplayBindingDataPhysicsSystem@@YAPBXXZ",
+      "rva": "0x83f16df8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpDisplayBindingData@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpDisplayBindingData@@YAXPAXH@Z",
+      "rva": "0x83f16e58",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpDisplayBindingData@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpDisplayBindingData@@YAXPAX@Z",
+      "rva": "0x83f16ec8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpDisplayBindingData@@YAPBXXZ",
+      "symbol": "?getVtablehkpDisplayBindingData@@YAPBXXZ",
+      "rva": "0x83f16f08",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??0RigidBody@hkpDisplayBindingData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0RigidBody@hkpDisplayBindingData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f16f68",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "merged_83F16FD8",
+      "symbol": "merged_83F16FD8",
+      "rva": "0x83f16fd8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??1RigidBody@hkpDisplayBindingData@@UAA@XZ",
+      "symbol": "??1RigidBody@hkpDisplayBindingData@@UAA@XZ",
+      "rva": "0x83f17020",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??0?$hkRefPtr@VhkpRigidBody@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkRefPtr@VhkpRigidBody@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f17060",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??1?$hkRefPtr@VhkpRigidBody@@@@QAA@XZ",
+      "symbol": "??1?$hkRefPtr@VhkpRigidBody@@@@QAA@XZ",
+      "rva": "0x83f17070",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??0?$hkRefPtr@VhkxMesh@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkRefPtr@VhkxMesh@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f170b8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??1?$hkRefPtr@VhkxMesh@@@@QAA@XZ",
+      "symbol": "??1?$hkRefPtr@VhkxMesh@@@@QAA@XZ",
+      "rva": "0x83f170c8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??0PhysicsSystem@hkpDisplayBindingData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0PhysicsSystem@hkpDisplayBindingData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f17110",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "merged_83F17178",
+      "symbol": "merged_83F17178",
+      "rva": "0x83f17178",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??1PhysicsSystem@hkpDisplayBindingData@@UAA@XZ",
+      "symbol": "??1PhysicsSystem@hkpDisplayBindingData@@UAA@XZ",
+      "rva": "0x83f171c0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f17200",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f17238",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f17248",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@@@QAA@XZ",
+      "rva": "0x83f17278",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??0?$hkRefPtr@VhkpPhysicsSystem@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkRefPtr@VhkpPhysicsSystem@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f173e8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??1?$hkRefPtr@VhkpPhysicsSystem@@@@QAA@XZ",
+      "symbol": "??1?$hkRefPtr@VhkpPhysicsSystem@@@@QAA@XZ",
+      "rva": "0x83f173f8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f17440",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f17490",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@@@QBAHXZ",
+      "rva": "0x83f17518",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@@@QAAXXZ",
+      "rva": "0x83f17530",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??$destruct@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@@hkArrayUtil@@SAXPAV?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@V?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@@hkArrayUtil@@SAXPAV?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f17588",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??_G?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@QAAPAXI@Z",
+      "symbol": "??_G?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@QAAPAXI@Z",
+      "rva": "0x83f175f8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??3?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@SAXPAX@Z",
+      "symbol": "??3?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@SAXPAX@Z",
+      "rva": "0x83f17640",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??1?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@QAA@XZ",
+      "symbol": "??1?$hkRefPtr@URigidBody@hkpDisplayBindingData@@@@QAA@XZ",
+      "rva": "0x83f17698",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??0hkpDisplayBindingData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpDisplayBindingData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f176e0",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "merged_83F17748",
+      "symbol": "merged_83F17748",
+      "rva": "0x83f17748",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??1hkpDisplayBindingData@@UAA@XZ",
+      "symbol": "??1hkpDisplayBindingData@@UAA@XZ",
+      "rva": "0x83f17790",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f177d0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f17808",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f17818",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@@@QAA@XZ",
+      "rva": "0x83f17848",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f179b8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f17a08",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@@@QBAHXZ",
+      "rva": "0x83f17a90",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@@@QAAXXZ",
+      "rva": "0x83f17aa8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??$destruct@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@@hkArrayUtil@@SAXPAV?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@V?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@@hkArrayUtil@@SAXPAV?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f17b00",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??_G?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@QAAPAXI@Z",
+      "symbol": "??_G?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@QAAPAXI@Z",
+      "rva": "0x83f17b70",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??3?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@SAXPAX@Z",
+      "symbol": "??3?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@SAXPAX@Z",
+      "rva": "0x83f17bb8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??1?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@QAA@XZ",
+      "symbol": "??1?$hkRefPtr@UPhysicsSystem@hkpDisplayBindingData@@@@QAA@XZ",
+      "rva": "0x83f17c10",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpDisplayBindingDataRigidBodyClass@@YAXXZ",
+      "symbol": "??__EhkpDisplayBindingDataRigidBodyClass@@YAXXZ",
+      "rva": "0x850160b0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpDisplayBindingDataRigidBodyTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpDisplayBindingDataRigidBodyTypeInfo@@YAXXZ",
+      "rva": "0x85016130",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpDisplayBindingDataPhysicsSystemClass@@YAXXZ",
+      "symbol": "??__EhkpDisplayBindingDataPhysicsSystemClass@@YAXXZ",
+      "rva": "0x85016178",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpDisplayBindingDataPhysicsSystemTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpDisplayBindingDataPhysicsSystemTypeInfo@@YAXXZ",
+      "rva": "0x850161f8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpDisplayBindingDataClass@@YAXXZ",
+      "symbol": "??__EhkpDisplayBindingDataClass@@YAXXZ",
+      "rva": "0x85016240",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    },
+    {
+      "name": "??__EhkpDisplayBindingDataTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpDisplayBindingDataTypeInfo@@YAXXZ",
+      "rva": "0x850162c0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpDisplayBindingDataClass.cpp"
+    }
+  ]
+}

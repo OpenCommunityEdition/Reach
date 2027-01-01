@@ -8,6 +8,30 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpActionClass.h"
+
+extern hkClass const hkpUnaryActionClass;
+
+class hkpUnaryAction : public hkpAction
+{
+public:
+    explicit hkpUnaryAction(hkFinishLoadedObjectFlag flag)
+        : hkpAction(flag)
+    {
+    }
+
+    virtual ~hkpUnaryAction();
+    virtual hkClass const * getClassType() const
+    {
+        return &hkpUnaryActionClass;
+    }
+
+    virtual void getEntities(hkArray<hkpEntity *> & entities);
+    virtual void entityRemovedCallback(hkpEntity * entity);
+
+    hkpEntity * m_entity;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

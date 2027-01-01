@@ -1,0 +1,171 @@
+{
+  "cluster": "hkpSerializedDisplayMarkerListClass",
+  "description": "havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp (22 functions, 1876 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkError.h",
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkputilities/hkpSerializedDisplayMarkerClass.h",
+    "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpSerializedDisplayMarkerList@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpSerializedDisplayMarkerList@@SAABVhkClass@@XZ",
+      "rva": "0x83f14800",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpSerializedDisplayMarkerList@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpSerializedDisplayMarkerList@@YAXPAXH@Z",
+      "rva": "0x83f14810",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpSerializedDisplayMarkerList@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpSerializedDisplayMarkerList@@YAXPAX@Z",
+      "rva": "0x83f14880",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpSerializedDisplayMarkerList@@YAPBXXZ",
+      "symbol": "?getVtablehkpSerializedDisplayMarkerList@@YAPBXXZ",
+      "rva": "0x83f148c0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "??2hkpSerializedDisplayMarkerList@@SAPAXIPAX@Z",
+      "symbol": "??2hkpSerializedDisplayMarkerList@@SAPAXIPAX@Z",
+      "rva": "0x83f14920",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "??0hkpSerializedDisplayMarkerList@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpSerializedDisplayMarkerList@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f14930",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "merged_83F14988",
+      "symbol": "merged_83F14988",
+      "rva": "0x83f14988",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "??3hkpSerializedDisplayMarkerList@@SAXPAX@Z",
+      "symbol": "??3hkpSerializedDisplayMarkerList@@SAXPAX@Z",
+      "rva": "0x83f149d0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "??1hkpSerializedDisplayMarkerList@@UAA@XZ",
+      "symbol": "??1hkpSerializedDisplayMarkerList@@UAA@XZ",
+      "rva": "0x83f14a28",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpSerializedDisplayMarker@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@PAVhkpSerializedDisplayMarker@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f14ab8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f14af0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QAAAAPAVhkpSerializedDisplayMarker@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QAAAAPAVhkpSerializedDisplayMarker@@H@Z",
+      "rva": "0x83f14b00",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QBAHXZ",
+      "rva": "0x83f14ba8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpSerializedDisplayMarker@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpSerializedDisplayMarker@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f14bb8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QAA@XZ",
+      "rva": "0x83f14be8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpSerializedDisplayMarker@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpSerializedDisplayMarker@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f14d58",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f14da8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QBAHXZ",
+      "rva": "0x83f14e30",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpSerializedDisplayMarker@@@@QAAXXZ",
+      "rva": "0x83f14e48",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpSerializedDisplayMarker@@@hkArrayUtil@@SAXPAPAVhkpSerializedDisplayMarker@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpSerializedDisplayMarker@@@hkArrayUtil@@SAXPAPAVhkpSerializedDisplayMarker@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f14ea0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "??__EhkpSerializedDisplayMarkerListClass@@YAXXZ",
+      "symbol": "??__EhkpSerializedDisplayMarkerListClass@@YAXXZ",
+      "rva": "0x85014a10",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    },
+    {
+      "name": "??__EhkpSerializedDisplayMarkerListTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpSerializedDisplayMarkerListTypeInfo@@YAXXZ",
+      "rva": "0x85014a90",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSerializedDisplayMarkerListClass.cpp"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "cluster": "hkGeometryClass",
+  "description": "havok/hkbase/hkGeometryClass.cpp (30 functions, 2564 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkGeometryClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkGeometryClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@Triangle@hkGeometry@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@Triangle@hkGeometry@@SAABVhkClass@@XZ",
+      "rva": "0x83eb58b0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkGeometry@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkGeometry@@SAABVhkClass@@XZ",
+      "rva": "0x83eb58c0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkGeometryTriangle@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkGeometryTriangle@@YAXPAX@Z",
+      "rva": "0x83eb58d0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkGeometry@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkGeometry@@YAXPAXH@Z",
+      "rva": "0x83eb58d8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkGeometry@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkGeometry@@YAXPAX@Z",
+      "rva": "0x83eb5948",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??2hkGeometry@@SAPAXIPAX@Z",
+      "symbol": "??2hkGeometry@@SAPAXIPAX@Z",
+      "rva": "0x83eb5978",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??0hkGeometry@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkGeometry@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb59f8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??_GhkGeometry@@QAAPAXI@Z",
+      "symbol": "??_GhkGeometry@@QAAPAXI@Z",
+      "rva": "0x83eb5a40",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??3hkGeometry@@SAXPAX@Z",
+      "symbol": "??3hkGeometry@@SAXPAX@Z",
+      "rva": "0x83eb5a88",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??1hkGeometry@@QAA@XZ",
+      "symbol": "??1hkGeometry@@QAA@XZ",
+      "rva": "0x83eb5ae0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb5b18",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UTriangle@hkGeometry@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@UTriangle@hkGeometry@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb5b50",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@VhkVector4@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@VhkVector4@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb5b88",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UTriangle@hkGeometry@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@UTriangle@hkGeometry@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83eb5b98",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83eb5ba8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@VhkVector4@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@VhkVector4@@@@QAA@XZ",
+      "rva": "0x83eb5bd8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UTriangle@hkGeometry@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UTriangle@hkGeometry@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83eb5d48",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UTriangle@hkGeometry@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UTriangle@hkGeometry@@@@QAA@XZ",
+      "rva": "0x83eb5d78",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83eb5ee8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UTriangle@hkGeometry@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UTriangle@hkGeometry@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83eb5f38",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@VhkVector4@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@VhkVector4@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83eb5f88",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UTriangle@hkGeometry@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UTriangle@hkGeometry@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83eb6010",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@VhkVector4@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@VhkVector4@@@@QAAXXZ",
+      "rva": "0x83eb6098",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UTriangle@hkGeometry@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UTriangle@hkGeometry@@@@QAAXXZ",
+      "rva": "0x83eb60f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??$destruct@VhkVector4@@@hkArrayUtil@@SAXPAVhkVector4@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@VhkVector4@@@hkArrayUtil@@SAXPAVhkVector4@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83eb6148",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??$destruct@UTriangle@hkGeometry@@@hkArrayUtil@@SAXPAUTriangle@hkGeometry@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@UTriangle@hkGeometry@@@hkArrayUtil@@SAXPAUTriangle@hkGeometry@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83eb6158",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??__EhkGeometryTriangleClass@@YAXXZ",
+      "symbol": "??__EhkGeometryTriangleClass@@YAXXZ",
+      "rva": "0x85010f58",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??__EhkGeometryTriangleTypeInfo@@YAXXZ",
+      "symbol": "??__EhkGeometryTriangleTypeInfo@@YAXXZ",
+      "rva": "0x85010fd8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??__EhkGeometryClass@@YAXXZ",
+      "symbol": "??__EhkGeometryClass@@YAXXZ",
+      "rva": "0x85011018",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    },
+    {
+      "name": "??__EhkGeometryTypeInfo@@YAXXZ",
+      "symbol": "??__EhkGeometryTypeInfo@@YAXXZ",
+      "rva": "0x85011098",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkGeometryClass.cpp"
+    }
+  ]
+}

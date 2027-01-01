@@ -4,11 +4,55 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkError.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
+typedef unsigned long hkUlong;
+
+class hkpJacobianSchema;
+class hkp1Lin2AngJacobian;
+class hkp2AngJacobian;
+
+class hkpJacobianStiffSpringChainSchema
+{
+public:
+    static hkp1Lin2AngJacobian * getJacobians(hkpJacobianSchema * schema);
+
+    hkUint16 m_numConstraints;
+    hkUint16 m_typeAndFlags;
+    int m_size;
+    float m_tau;
+    float m_damping;
+};
+
+class hkpJacobianBallSocketChainSchema
+{
+public:
+    static hkp1Lin2AngJacobian * getJacobians(hkpJacobianSchema * schema);
+
+    hkUint16 m_numConstraints;
+    hkUint16 m_typeAndFlags;
+    int m_size;
+    float m_tau;
+    float m_damping;
+};
+
+class hkpJacobianPoweredChainSchema
+{
+public:
+    static hkp1Lin2AngJacobian * getLinearJacobians(hkpJacobianSchema * schema);
+    static hkp2AngJacobian * getAngularJacobians(hkpJacobianSchema * schema, int numConstraints);
+};
+
 /* ---------- prototypes */
+
+extern "C" hkp1Lin2AngJacobian * hkJacobianStiffSpringChainSchema_getJacobians(hkpJacobianSchema * schema);
+extern "C" hkp1Lin2AngJacobian * hkJacobianBallSocketChainSchema_getJacobians(hkpJacobianSchema * schema);
+extern "C" hkp1Lin2AngJacobian * hkJacobianPoweredChainSchema_getLinearJacobians(hkpJacobianSchema * schema);
+extern "C" hkp2AngJacobian * hkJacobianPoweredChainSchema_getAngularJacobians(hkpJacobianSchema * schema, int numConstraints);
 
 /* ---------- globals */
 

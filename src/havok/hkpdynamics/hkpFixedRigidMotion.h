@@ -8,6 +8,18 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpKeyframedRigidMotion.h"
+
+class hkpFixedRigidMotion : public hkpKeyframedRigidMotion
+{
+public:
+    hkpFixedRigidMotion(hkVector4 const & position, hkQuaternion const & rotation);
+    virtual void setStepPosition(float position, float deltaTime);
+    virtual void getPositionAndVelocities(hkpMotion * motion);
+    virtual void setLinearVelocity(hkVector4 const & velocity);
+    virtual void setAngularVelocity(hkVector4 const & velocity);
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

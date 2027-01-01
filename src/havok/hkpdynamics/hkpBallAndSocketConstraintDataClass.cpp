@@ -14,6 +14,79 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpBallAndSocketConstraintDataAtomsClass_Members[] =
+{
+    { "pivots", &hkpSetLocalTranslationsConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpBallAndSocketConstraintData::Atoms, m_pivots), 0 },
+    { "ballSocket", &hkpBallSocketConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpBallAndSocketConstraintData::Atoms, m_ballSocket), 0 }
+};
+
+hkClass const hkpBallAndSocketConstraintDataAtomsClass(
+    "hkpBallAndSocketConstraintDataAtoms", 0, sizeof(hkpBallAndSocketConstraintData::Atoms), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpBallAndSocketConstraintDataAtomsClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpBallAndSocketConstraintData::Atoms::staticClass()
+{
+    return hkpBallAndSocketConstraintDataAtomsClass;
+}
+
+void finishLoadedObjecthkpBallAndSocketConstraintDataAtoms(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpBallAndSocketConstraintData::Atoms(flag);
+}
+
+void cleanupLoadedObjecthkpBallAndSocketConstraintDataAtoms(void * object)
+{
+    static_cast<hkpBallAndSocketConstraintData::Atoms *>(object)->~Atoms();
+}
+
+hkTypeInfo const hkpBallAndSocketConstraintDataAtomsTypeInfo("hkpBallAndSocketConstraintDataAtoms", finishLoadedObjecthkpBallAndSocketConstraintDataAtoms, cleanupLoadedObjecthkpBallAndSocketConstraintDataAtoms, 0);
+
+static hkInternalClassMember const hkpBallAndSocketConstraintDataClass_Members[] =
+{
+    { "atoms", &hkpBallAndSocketConstraintDataAtomsClass, 0, 25, 0, 0, 256, offsetof(hkpBallAndSocketConstraintData, m_atoms), 0 }
+};
+
+hkClass const hkpBallAndSocketConstraintDataClass(
+    "hkpBallAndSocketConstraintData", &hkpConstraintDataClass, sizeof(hkpBallAndSocketConstraintData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpBallAndSocketConstraintDataClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpBallAndSocketConstraintData::staticClass()
+{
+    return hkpBallAndSocketConstraintDataClass;
+}
+
+void finishLoadedObjecthkpBallAndSocketConstraintData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpBallAndSocketConstraintData(flag);
+}
+
+void cleanupLoadedObjecthkpBallAndSocketConstraintData(void * object)
+{
+    static_cast<hkpBallAndSocketConstraintData *>(object)->~hkpBallAndSocketConstraintData();
+}
+
+void const * getVtablehkpBallAndSocketConstraintData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpBallAndSocketConstraintData)];
+    } storage;
+    new (storage.bytes) hkpBallAndSocketConstraintData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpBallAndSocketConstraintDataTypeInfo("hkpBallAndSocketConstraintData", finishLoadedObjecthkpBallAndSocketConstraintData, cleanupLoadedObjecthkpBallAndSocketConstraintData, getVtablehkpBallAndSocketConstraintData());
+
 /* ---------- reverse engineering */
 
 // const hkpBallAndSocketConstraintData::`RTTI Complete Object Locator'; // "??_R4hkpBallAndSocketConstraintData@@6B@"

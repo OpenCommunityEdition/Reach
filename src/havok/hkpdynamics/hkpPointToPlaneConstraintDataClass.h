@@ -8,6 +8,17 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpPointToPlaneConstraintData.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpConstraintDataClass;
+extern hkClass const hkpSetLocalTransformsConstraintAtomClass;
+extern hkClass const hkpLinConstraintAtomClass;
+extern hkClass const hkpPointToPlaneConstraintDataAtomsClass;
+extern hkTypeInfo const hkpPointToPlaneConstraintDataAtomsTypeInfo;
+extern hkClass const hkpPointToPlaneConstraintDataClass;
+extern hkTypeInfo const hkpPointToPlaneConstraintDataTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

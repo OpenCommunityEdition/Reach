@@ -14,12 +14,20 @@ public:
     struct MemoryStatistics;
     enum MemoryState;
 
+    static void operator delete(void * p);
+
     virtual ~hkMemoryAllocator() {}
     virtual void * blockAlloc(int numBytes) = 0;
     virtual void blockFree(void * p, int numBytes) = 0;
     virtual void * bufAlloc(int & reqNumElemInOut, int elemSize);
     virtual void bufFree(void * p, int currentNumBytes, int elemSize);
     virtual void * bufRealloc(void * p, int oldNumElem, int & reqNumElemInOut, int elemSize);
+    virtual void blockAllocBatch(void ** blocks, int numBlocks, int blockSize);
+    virtual void blockFreeBatch(void ** blocks, int numBlocks, int blockSize);
+    virtual bool canAllocSingleBlock(int numBytes);
+    virtual bool canAllocTotal(int numBytes);
+    virtual void getMemoryStatistics(MemoryStatistics & stats) = 0;
+    virtual int getAllocatedSize(void const * p, int numBytes) = 0;
 };
 
 // Only the library declaration supplies the nested statistics type.

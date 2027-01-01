@@ -4,6 +4,14 @@
 
 /* ---------- headers */
 
+#include "havok/hkpVehicle/hkpVehicleDefaultSuspension.h"
+
+extern hkClass const hkpVehicleSuspensionClass;
+extern hkClass const hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass;
+extern hkClass const hkpVehicleDefaultSuspensionClass;
+extern hkTypeInfo const hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersTypeInfo;
+extern hkTypeInfo const hkpVehicleDefaultSuspensionTypeInfo;
+
 /* ---------- constants */
 
 /* ---------- definitions */

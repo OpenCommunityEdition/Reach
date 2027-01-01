@@ -1,0 +1,101 @@
+{
+  "cluster": "hkpReorientActionClass",
+  "description": "havok/hkputilities/hkpReorientActionClass.cpp (12 functions, 836 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpReorientActionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpdynamics/hkpActionClass.h",
+    "src/havok/hkpdynamics/hkpUnaryAction.h",
+    "src/havok/hkputilities/hkpReorientAction.h",
+    "src/havok/hkputilities/hkpReorientActionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpReorientAction@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpReorientAction@@SAABVhkClass@@XZ",
+      "rva": "0x83f150f8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpReorientActionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpReorientAction@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpReorientAction@@YAXPAXH@Z",
+      "rva": "0x83f15108",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpReorientActionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpReorientAction@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpReorientAction@@YAXPAX@Z",
+      "rva": "0x83f15178",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpReorientActionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpReorientAction@@YAPBXXZ",
+      "symbol": "?getVtablehkpReorientAction@@YAPBXXZ",
+      "rva": "0x83f151b8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpReorientActionClass.cpp"
+    },
+    {
+      "name": "??0hkpReorientAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpReorientAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f15218",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkputilities/hkpReorientActionClass.cpp"
+    },
+    {
+      "name": "?getClassType@hkpUnaryAction@@UBAPBVhkClass@@XZ",
+      "symbol": "?getClassType@hkpUnaryAction@@UBAPBVhkClass@@XZ",
+      "rva": "0x83f15278",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpReorientActionClass.cpp"
+    },
+    {
+      "name": "??0hkpUnaryAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpUnaryAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f15288",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpReorientActionClass.cpp"
+    },
+    {
+      "name": "merged_83F152D0",
+      "symbol": "merged_83F152D0",
+      "rva": "0x83f152d0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpReorientActionClass.cpp"
+    },
+    {
+      "name": "merged_83F15318",
+      "symbol": "merged_83F15318",
+      "rva": "0x83f15318",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpReorientActionClass.cpp"
+    },
+    {
+      "name": "??1hkpReorientAction@@UAA@XZ",
+      "symbol": "??1hkpReorientAction@@UAA@XZ",
+      "rva": "0x83f15360",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpReorientActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpReorientActionClass@@YAXXZ",
+      "symbol": "??__EhkpReorientActionClass@@YAXXZ",
+      "rva": "0x85014ba0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpReorientActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpReorientActionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpReorientActionTypeInfo@@YAXXZ",
+      "rva": "0x85014c20",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpReorientActionClass.cpp"
+    }
+  ]
+}

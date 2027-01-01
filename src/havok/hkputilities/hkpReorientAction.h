@@ -8,6 +8,28 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpUnaryAction.h"
+#include "havok/hkbase/hkVector4.h"
+
+class hkpReorientAction : public hkpUnaryAction
+{
+public:
+    static hkClass const & staticClass();
+
+    explicit hkpReorientAction(hkFinishLoadedObjectFlag flag)
+        : hkpUnaryAction(flag)
+    {
+    }
+
+    virtual void applyAction(hkStepInfo const & step);
+    virtual hkpAction * clone(hkArray<hkpEntity *> const & entities, hkArray<hkpPhantom *> const & phantoms) const;
+
+    hkVector4 m_rotationAxis;
+    hkVector4 m_upAxis;
+    float m_strength;
+    float m_damping;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

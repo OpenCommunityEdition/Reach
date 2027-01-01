@@ -1,0 +1,346 @@
+{
+  "cluster": "hkxSparselyAnimatedEnumClass",
+  "description": "havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp (47 functions, 3640 bytes of .text)",
+  "tus": [
+    "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkRefPtr.h",
+    "src/havok/hkSceneData/hkxSparselyAnimatedEnum.h",
+    "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.h",
+    "src/havok/hkSceneData/hkxSparselyAnimatedIntClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@Item@hkxEnum@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@Item@hkxEnum@@SAABVhkClass@@XZ",
+      "rva": "0x848454d8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkxEnum@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxEnum@@SAABVhkClass@@XZ",
+      "rva": "0x848454e8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?staticClass@hkxSparselyAnimatedEnum@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkxSparselyAnimatedEnum@@SAABVhkClass@@XZ",
+      "rva": "0x848454f8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxEnumItem@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxEnumItem@@YAXPAXH@Z",
+      "rva": "0x84845508",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxEnumItem@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxEnumItem@@YAXPAX@Z",
+      "rva": "0x84845578",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxEnum@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxEnum@@YAXPAXH@Z",
+      "rva": "0x848455a8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxEnum@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxEnum@@YAXPAX@Z",
+      "rva": "0x84845618",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxEnum@@YAPBXXZ",
+      "symbol": "?getVtablehkxEnum@@YAPBXXZ",
+      "rva": "0x84845658",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkxSparselyAnimatedEnum@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkxSparselyAnimatedEnum@@YAXPAXH@Z",
+      "rva": "0x848456b8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkxSparselyAnimatedEnum@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkxSparselyAnimatedEnum@@YAXPAX@Z",
+      "rva": "0x84845728",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?getVtablehkxSparselyAnimatedEnum@@YAPBXXZ",
+      "symbol": "?getVtablehkxSparselyAnimatedEnum@@YAPBXXZ",
+      "rva": "0x84845768",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??2Item@hkxEnum@@SAPAXIPAX@Z",
+      "symbol": "??2Item@hkxEnum@@SAPAXIPAX@Z",
+      "rva": "0x848457c8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??0Item@hkxEnum@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0Item@hkxEnum@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84845848",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??_GItem@hkxEnum@@QAAPAXI@Z",
+      "symbol": "??_GItem@hkxEnum@@QAAPAXI@Z",
+      "rva": "0x84845880",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??3Item@hkxEnum@@SAXPAX@Z",
+      "symbol": "??3Item@hkxEnum@@SAXPAX@Z",
+      "rva": "0x848458c8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??1Item@hkxEnum@@QAA@XZ",
+      "symbol": "??1Item@hkxEnum@@QAA@XZ",
+      "rva": "0x84845920",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??2hkxEnum@@SAPAXIPAX@Z",
+      "symbol": "??2hkxEnum@@SAPAXIPAX@Z",
+      "rva": "0x84845950",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??0hkxEnum@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxEnum@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84845960",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "merged_848459B8",
+      "symbol": "merged_848459B8",
+      "rva": "0x848459b8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??3hkxEnum@@SAXPAX@Z",
+      "symbol": "??3hkxEnum@@SAXPAX@Z",
+      "rva": "0x84845a00",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??1hkxEnum@@UAA@XZ",
+      "symbol": "??1hkxEnum@@UAA@XZ",
+      "rva": "0x84845a58",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UItem@hkxEnum@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@UItem@hkxEnum@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84845a90",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UItem@hkxEnum@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@UItem@hkxEnum@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84845ac8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UItem@hkxEnum@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UItem@hkxEnum@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84845ad8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UItem@hkxEnum@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UItem@hkxEnum@@@@QAA@XZ",
+      "rva": "0x84845b08",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UItem@hkxEnum@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UItem@hkxEnum@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84845c78",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UItem@hkxEnum@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UItem@hkxEnum@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84845cc8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UItem@hkxEnum@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UItem@hkxEnum@@@@QBAHXZ",
+      "rva": "0x84845d50",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UItem@hkxEnum@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UItem@hkxEnum@@@@QAAXXZ",
+      "rva": "0x84845d68",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??$destruct@UItem@hkxEnum@@@hkArrayUtil@@SAXPAUItem@hkxEnum@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UItem@hkxEnum@@@hkArrayUtil@@SAXPAUItem@hkxEnum@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84845dc0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??2hkxSparselyAnimatedEnum@@SAPAXIPAX@Z",
+      "symbol": "??2hkxSparselyAnimatedEnum@@SAPAXIPAX@Z",
+      "rva": "0x84845e30",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??0hkxSparselyAnimatedEnum@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxSparselyAnimatedEnum@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84845e40",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??0hkxSparselyAnimatedInt@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkxSparselyAnimatedInt@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84845e98",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "merged_84845F00",
+      "symbol": "merged_84845F00",
+      "rva": "0x84845f00",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??3hkxSparselyAnimatedInt@@SAXPAX@Z",
+      "symbol": "??3hkxSparselyAnimatedInt@@SAXPAX@Z",
+      "rva": "0x84845f48",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??1hkxSparselyAnimatedInt@@UAA@XZ",
+      "symbol": "??1hkxSparselyAnimatedInt@@UAA@XZ",
+      "rva": "0x84845fa0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "merged_84845FE0",
+      "symbol": "merged_84845FE0",
+      "rva": "0x84845fe0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??3hkxSparselyAnimatedEnum@@SAXPAX@Z",
+      "symbol": "??3hkxSparselyAnimatedEnum@@SAXPAX@Z",
+      "rva": "0x84846028",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??1hkxSparselyAnimatedEnum@@UAA@XZ",
+      "symbol": "??1hkxSparselyAnimatedEnum@@UAA@XZ",
+      "rva": "0x84846080",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??0?$hkRefPtr@VhkxEnum@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkRefPtr@VhkxEnum@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x848460b8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??1?$hkRefPtr@VhkxEnum@@@@QAA@XZ",
+      "symbol": "??1?$hkRefPtr@VhkxEnum@@@@QAA@XZ",
+      "rva": "0x848460c8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??__EhkxEnumItemClass@@YAXXZ",
+      "symbol": "??__EhkxEnumItemClass@@YAXXZ",
+      "rva": "0x85029f40",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??__EhkxEnumItemTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxEnumItemTypeInfo@@YAXXZ",
+      "rva": "0x85029fc0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??__EhkxEnumClass@@YAXXZ",
+      "symbol": "??__EhkxEnumClass@@YAXXZ",
+      "rva": "0x8502a008",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??__EhkxEnumTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxEnumTypeInfo@@YAXXZ",
+      "rva": "0x8502a088",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??__EhkxSparselyAnimatedEnumClass@@YAXXZ",
+      "symbol": "??__EhkxSparselyAnimatedEnumClass@@YAXXZ",
+      "rva": "0x8502a0d0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    },
+    {
+      "name": "??__EhkxSparselyAnimatedEnumTypeInfo@@YAXXZ",
+      "symbol": "??__EhkxSparselyAnimatedEnumTypeInfo@@YAXXZ",
+      "rva": "0x8502a150",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkSceneData/hkxSparselyAnimatedEnumClass.cpp"
+    }
+  ]
+}

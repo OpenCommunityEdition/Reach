@@ -1,0 +1,35 @@
+{
+  "cluster": "hkpMoppFindAllVirtualMachine",
+  "description": "havok/hkpinternal/hkpMoppFindAllVirtualMachine.cpp (3 functions, 6028 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpMoppFindAllVirtualMachine.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkpinternal/hkpMoppFindAllVirtualMachine.h",
+    "src/havok/hkpinternal/hkpMoppMachine.h"
+  ],
+  "functions": [
+    {
+      "name": "?queryOnTree@hkpMoppFindAllVirtualMachine@@QAAXPBUhkpMoppFindAllVirtualMachineQuery@1@PBE@Z",
+      "symbol": "?queryOnTree@hkpMoppFindAllVirtualMachine@@QAAXPBUhkpMoppFindAllVirtualMachineQuery@1@PBE@Z",
+      "rva": "0x847fe500",
+      "size_bytes": 2084,
+      "tu_file": "src/havok/hkpinternal/hkpMoppFindAllVirtualMachine.cpp"
+    },
+    {
+      "name": "?queryOnTreeRight@hkpMoppFindAllVirtualMachine@@QAAXPBUhkpMoppFindAllVirtualMachineQuery@1@PBE@Z",
+      "symbol": "?queryOnTreeRight@hkpMoppFindAllVirtualMachine@@QAAXPBUhkpMoppFindAllVirtualMachineQuery@1@PBE@Z",
+      "rva": "0x847fed28",
+      "size_bytes": 2000,
+      "tu_file": "src/havok/hkpinternal/hkpMoppFindAllVirtualMachine.cpp"
+    },
+    {
+      "name": "?queryOnTreeLeft@hkpMoppFindAllVirtualMachine@@QAAXPBUhkpMoppFindAllVirtualMachineQuery@1@PBE@Z",
+      "symbol": "?queryOnTreeLeft@hkpMoppFindAllVirtualMachine@@QAAXPBUhkpMoppFindAllVirtualMachineQuery@1@PBE@Z",
+      "rva": "0x847ff4f8",
+      "size_bytes": 1944,
+      "tu_file": "src/havok/hkpinternal/hkpMoppFindAllVirtualMachine.cpp"
+    }
+  ]
+}

@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkMemoryRouter.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -16,6 +18,14 @@ class hkReferencedObject;
 class hkRefVariant
 {
 public:
+    static void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkRefVariant));
+        }
+    }
+
     hkRefVariant();
     explicit hkRefVariant(hkFinishLoadedObjectFlag flag);
     ~hkRefVariant();

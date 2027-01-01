@@ -1,3 +1,4 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkputilities\hkpSerializedDisplayMarkerListClass.h"
@@ -11,6 +12,51 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#include <stddef.h>
+
+static hkInternalClassMember const hkpSerializedDisplayMarkerListClass_Members[] =
+{
+    { "markers", &hkpSerializedDisplayMarkerClass, 0, 22, 20, 0, 0, offsetof(hkpSerializedDisplayMarkerList, m_markers), 0 }
+};
+
+hkClass const hkpSerializedDisplayMarkerListClass(
+    "hkpSerializedDisplayMarkerList", &hkReferencedObjectClass, sizeof(hkpSerializedDisplayMarkerList), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpSerializedDisplayMarkerListClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpSerializedDisplayMarkerList::staticClass()
+{
+    return hkpSerializedDisplayMarkerListClass;
+}
+
+void finishLoadedObjecthkpSerializedDisplayMarkerList(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpSerializedDisplayMarkerList(flag);
+}
+
+void cleanupLoadedObjecthkpSerializedDisplayMarkerList(void * object)
+{
+    static_cast<hkpSerializedDisplayMarkerList *>(object)->~hkpSerializedDisplayMarkerList();
+}
+
+void const * getVtablehkpSerializedDisplayMarkerList()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpSerializedDisplayMarkerList)];
+    } storage;
+    new (storage.bytes) hkpSerializedDisplayMarkerList(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpSerializedDisplayMarkerListTypeInfo(
+    "hkpSerializedDisplayMarkerList", finishLoadedObjecthkpSerializedDisplayMarkerList,
+    cleanupLoadedObjecthkpSerializedDisplayMarkerList, getVtablehkpSerializedDisplayMarkerList());
 
 /* ---------- private code */
 

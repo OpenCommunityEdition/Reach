@@ -8,6 +8,23 @@
 
 /* ---------- definitions */
 
+class hkpTypedBroadPhaseHandle
+{
+public:
+    int getType() const;
+    void * getOwner() const;
+};
+
+class hkpTypedBroadPhaseHandlePair
+{
+public:
+    hkpTypedBroadPhaseHandle * getElementA() const;
+    hkpTypedBroadPhaseHandle * getElementB() const;
+
+    hkpTypedBroadPhaseHandle * m_a;
+    hkpTypedBroadPhaseHandle * m_b;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

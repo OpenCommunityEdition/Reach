@@ -14,7 +14,23 @@ typedef unsigned char hkUint8;
 typedef signed char hkInt8;
 typedef unsigned short hkUint16;
 typedef short hkInt16;
+#if defined(__HAVOK_BASE_H__)
 typedef int hkBool;
+#else
+class hkBool
+{
+public:
+    hkBool();
+    hkBool(bool value);
+    operator bool() const;
+    hkBool & operator=(bool value);
+    hkBool operator==(bool value) const;
+    hkBool operator!=(bool value) const;
+
+private:
+    char m_bool;
+};
+#endif
 
 template<bool N>
 struct hkTraitBool
@@ -52,6 +68,12 @@ public:
 private:
     STORAGE m_storage;
 };
+
+template<typename T>
+inline T * hkAddByteOffset(T * ptr, long offset)
+{
+    return reinterpret_cast<T *>(reinterpret_cast<char *>(ptr) + offset);
+}
 
 /* ---------- prototypes */
 

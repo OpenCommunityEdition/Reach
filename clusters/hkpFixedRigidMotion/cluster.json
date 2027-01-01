@@ -1,0 +1,49 @@
+{
+  "cluster": "hkpFixedRigidMotion",
+  "description": "havok/hkpdynamics/hkpFixedRigidMotion.cpp (5 functions, 460 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpFixedRigidMotion.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpFixedRigidMotion.h",
+    "src/havok/hkpdynamics/hkpKeyframedRigidMotion.h",
+    "src/havok/hkpdynamics/hkpMotion.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpFixedRigidMotion@@QAA@ABVhkVector4@@ABVhkQuaternion@@@Z",
+      "symbol": "??0hkpFixedRigidMotion@@QAA@ABVhkVector4@@ABVhkQuaternion@@@Z",
+      "rva": "0x84677a38",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotion.cpp"
+    },
+    {
+      "name": "?setStepPosition@hkpFixedRigidMotion@@UAAXMM@Z",
+      "symbol": "?setStepPosition@hkpFixedRigidMotion@@UAAXMM@Z",
+      "rva": "0x84677a98",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotion.cpp"
+    },
+    {
+      "name": "?getPositionAndVelocities@hkpFixedRigidMotion@@UAAXPAVhkpMotion@@@Z",
+      "symbol": "?getPositionAndVelocities@hkpFixedRigidMotion@@UAAXPAVhkpMotion@@@Z",
+      "rva": "0x84677aa8",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotion.cpp"
+    },
+    {
+      "name": "?setLinearVelocity@hkpFixedRigidMotion@@UAAXABVhkVector4@@@Z",
+      "symbol": "?setLinearVelocity@hkpFixedRigidMotion@@UAAXABVhkVector4@@@Z",
+      "rva": "0x84677af8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotion.cpp"
+    },
+    {
+      "name": "?setAngularVelocity@hkpFixedRigidMotion@@UAAXABVhkVector4@@@Z",
+      "symbol": "?setAngularVelocity@hkpFixedRigidMotion@@UAAXABVhkVector4@@@Z",
+      "rva": "0x84677b80",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpFixedRigidMotion.cpp"
+    }
+  ]
+}

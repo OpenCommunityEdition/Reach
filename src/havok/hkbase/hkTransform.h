@@ -13,6 +13,12 @@
 class hkTransform
 {
 public:
+    hkTransform();
+    hkTransform & operator=(hkTransform const & other);
+    hkVector4 & getTranslation();
+    hkVector4 const & getTranslation() const;
+    void setMul(hkTransform const & a, hkTransform const & b);
+
     hkVector4 m_rotation[3];
     hkVector4 m_translation;
 };

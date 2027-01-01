@@ -8,6 +8,11 @@
 
 /* ---------- definitions */
 
+#include "havok/hkputilities/hkpMouseSpringAction.h"
+
+extern hkClass const hkpMouseSpringActionClass;
+extern hkTypeInfo const hkpMouseSpringActionTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

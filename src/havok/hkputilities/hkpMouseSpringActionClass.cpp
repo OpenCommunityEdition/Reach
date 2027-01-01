@@ -1,6 +1,9 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkputilities\hkpMouseSpringActionClass.h"
+
+#undef HK_SOURCE_ROOT
 
 /* ---------- constants */
 
@@ -13,6 +16,56 @@
 /* ---------- public code */
 
 /* ---------- private code */
+
+#include <stddef.h>
+
+static hkInternalClassMember const hkpMouseSpringActionClass_Members[] =
+{
+    { "positionInRbLocal", 0, 0, 12, 0, 0, 0, offsetof(hkpMouseSpringAction, m_positionInRbLocal), 0 },
+    { "mousePositionInWorld", 0, 0, 12, 0, 0, 0, offsetof(hkpMouseSpringAction, m_mousePositionInWorld), 0 },
+    { "springDamping", 0, 0, 11, 0, 0, 0, offsetof(hkpMouseSpringAction, m_springDamping), 0 },
+    { "springElasticity", 0, 0, 11, 0, 0, 0, offsetof(hkpMouseSpringAction, m_springElasticity), 0 },
+    { "maxRelativeForce", 0, 0, 11, 0, 0, 0, offsetof(hkpMouseSpringAction, m_maxRelativeForce), 0 },
+    { "objectDamping", 0, 0, 11, 0, 0, 0, offsetof(hkpMouseSpringAction, m_objectDamping), 0 },
+    { "shapeKey", 0, 0, 8, 0, 0, 0, offsetof(hkpMouseSpringAction, m_shapeKey), 0 },
+    { "applyCallbacks", 0, 0, 22, 0, 0, 1024, offsetof(hkpMouseSpringAction, m_applyCallbacks), 0 }
+};
+
+hkClass const hkpMouseSpringActionClass(
+    "hkpMouseSpringAction", &hkpUnaryActionClass, sizeof(hkpMouseSpringAction), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpMouseSpringActionClass_Members), 8,
+    0, 0, 0, 0);
+
+hkClass const & hkpMouseSpringAction::staticClass()
+{
+    return hkpMouseSpringActionClass;
+}
+
+void finishLoadedObjecthkpMouseSpringAction(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpMouseSpringAction(flag);
+}
+
+void cleanupLoadedObjecthkpMouseSpringAction(void * object)
+{
+    static_cast<hkpMouseSpringAction *>(object)->~hkpMouseSpringAction();
+}
+
+void const * getVtablehkpMouseSpringAction()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpMouseSpringAction)];
+    } storage;
+    new (storage.bytes) hkpMouseSpringAction(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpMouseSpringActionTypeInfo("hkpMouseSpringAction", finishLoadedObjecthkpMouseSpringAction, cleanupLoadedObjecthkpMouseSpringAction, getVtablehkpMouseSpringAction());
 
 /* ---------- reverse engineering */
 

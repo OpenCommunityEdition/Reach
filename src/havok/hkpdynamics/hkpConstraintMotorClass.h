@@ -8,6 +8,14 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpConstraintMotor.h"
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkClassEnum.h"
+
+extern hkClass const hkReferencedObjectClass;
+extern hkClass const hkpConstraintMotorClass;
+extern hkClassEnum const * hkpConstraintMotorMotorTypeEnum;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -12,6 +12,115 @@
 
 /* ---------- public code */
 
+void hkLocalFrame::getTransformToRoot(hkTransform & transform) const
+{
+    hkLocalFrame const * parent = getParentFrame();
+    if (parent)
+    {
+        hkTransform parentTransform;
+        getParentFrame()->getTransformToRoot(parentTransform);
+        hkTransform local;
+        getLocalTransform(local);
+        transform.setMul(parentTransform, local);
+    }
+    else
+    {
+        getLocalTransform(transform);
+    }
+}
+
+void hkLocalFrame::getPositionInRoot(hkVector4 & position) const
+{
+    getLocalPosition(position);
+    hkLocalFrame const * parent = getParentFrame();
+    while (parent)
+    {
+        hkTransform local;
+        parent->getLocalTransform(local);
+        position.setTransformedPos(local, position);
+        parent = parent->getParentFrame();
+    }
+}
+
+void hkLocalFrame::getLocalPosition(hkVector4 & position) const
+{
+    hkTransform local;
+    getLocalTransform(local);
+    position = local.getTranslation();
+}
+
+hkSimpleLocalFrame::~hkSimpleLocalFrame()
+{
+    int numChildren = m_children.getSize();
+    for (int i = 0; i < numChildren; ++i)
+    {
+        m_children[i]->removeReference();
+    }
+    if (m_group)
+    {
+        m_group->removeReference();
+    }
+}
+
+void hkSimpleLocalFrame::getLocalTransform(hkTransform & transform) const
+{
+    transform = m_transform;
+}
+
+void hkSimpleLocalFrame::setLocalTransform(hkTransform const & transform)
+{
+    m_transform = transform;
+}
+
+void hkSimpleLocalFrame::getLocalPosition(hkVector4 & position) const
+{
+    position = m_transform.getTranslation();
+}
+
+void hkSimpleLocalFrame::getNearbyFrames(hkVector4 const & position, float maxDistance, hkLocalFrameCollector & collector) const
+{
+    float distance = position.distanceTo3(m_transform.getTranslation());
+    if (distance <= maxDistance)
+    {
+        collector.addFrame(this, distance);
+    }
+
+    int numChildren = m_children.getSize();
+    if (numChildren > 0)
+    {
+        hkVector4 localPosition;
+        localPosition.setTransformedInversePos(m_transform, position);
+        for (int i = 0; i < m_children.getSize(); ++i)
+        {
+            m_children[i]->getNearbyFrames(localPosition, maxDistance, collector);
+        }
+    }
+}
+
+void hkSimpleLocalFrame::setGroup(hkLocalFrameGroup const * group)
+{
+    if (group)
+    {
+        group->addReference();
+    }
+    if (m_group)
+    {
+        m_group->removeReference();
+    }
+    m_group = group;
+}
+
+int hkSimpleLocalFrame::getNumChildFrames() const
+{
+    return m_children.getSize();
+}
+
+hkLocalFrame * hkSimpleLocalFrame::getChildFrame(int index) const
+{
+    return m_children[index];
+}
+
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

@@ -1,122 +1,92 @@
-/* ---------- headers */
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkSceneData/hkxVertexDescriptionClass.h"
+#include <stddef.h>
 
-#include "havok\hkSceneData\hkxVertexDescriptionClass.h"
+static hkInternalClassEnumItem const DataTypeItems[] =
+{
+    { hkxVertexDescription::HKX_DT_NONE, "HKX_DT_NONE" },
+    { hkxVertexDescription::HKX_DT_UINT8, "HKX_DT_UINT8" },
+    { hkxVertexDescription::HKX_DT_INT16, "HKX_DT_INT16" },
+    { hkxVertexDescription::HKX_DT_UINT32, "HKX_DT_UINT32" },
+    { hkxVertexDescription::HKX_DT_FLOAT, "HKX_DT_FLOAT" },
+    { hkxVertexDescription::HKX_DT_FLOAT2, "HKX_DT_FLOAT2" },
+    { hkxVertexDescription::HKX_DT_FLOAT3, "HKX_DT_FLOAT3" },
+    { hkxVertexDescription::HKX_DT_FLOAT4, "HKX_DT_FLOAT4" }
+};
 
-/* ---------- constants */
+static hkInternalClassEnumItem const DataUsageItems[] =
+{
+    { hkxVertexDescription::HKX_DU_NONE, "HKX_DU_NONE" },
+    { hkxVertexDescription::HKX_DU_POSITION, "HKX_DU_POSITION" },
+    { hkxVertexDescription::HKX_DU_COLOR, "HKX_DU_COLOR" },
+    { hkxVertexDescription::HKX_DU_NORMAL, "HKX_DU_NORMAL" },
+    { hkxVertexDescription::HKX_DU_TANGENT, "HKX_DU_TANGENT" },
+    { hkxVertexDescription::HKX_DU_BINORMAL, "HKX_DU_BINORMAL" },
+    { hkxVertexDescription::HKX_DU_TEXCOORD, "HKX_DU_TEXCOORD" },
+    { hkxVertexDescription::HKX_DU_BLENDWEIGHTS, "HKX_DU_BLENDWEIGHTS" },
+    { hkxVertexDescription::HKX_DU_BLENDINDICES, "HKX_DU_BLENDINDICES" },
+    { hkxVertexDescription::HKX_DU_USERDATA, "HKX_DU_USERDATA" }
+};
 
-/* ---------- definitions */
+static hkInternalClassEnum const hkxVertexDescriptionEnums[] =
+{
+    { "DataType", DataTypeItems, 8, 0, 0 },
+    { "DataUsage", DataUsageItems, 10, 0, 0 }
+};
 
-/* ---------- prototypes */
+hkClassEnum const * hkxVertexDescriptionDataTypeEnum = reinterpret_cast<hkClassEnum const *>(hkxVertexDescriptionEnums);
+hkClassEnum const * hkxVertexDescriptionDataUsageEnum = reinterpret_cast<hkClassEnum const *>(hkxVertexDescriptionEnums + 1);
 
-/* ---------- globals */
+static hkInternalClassMember hkxVertexDescription_ElementDeclClass_Members[] =
+{
+    { "byteOffset", 0, 0, 8, 0, 0, 0, offsetof(hkxVertexDescription::ElementDecl, m_byteOffset), 0 },
+    { "type", 0, hkxVertexDescriptionDataTypeEnum, 24, 6, 0, 0, offsetof(hkxVertexDescription::ElementDecl, m_type), 0 },
+    { "usage", 0, hkxVertexDescriptionDataUsageEnum, 24, 6, 0, 0, offsetof(hkxVertexDescription::ElementDecl, m_usage), 0 },
+    { "byteStride", 0, 0, 8, 0, 0, 0, offsetof(hkxVertexDescription::ElementDecl, m_byteStride), 0 }
+};
 
-/* ---------- public code */
+hkClass const hkxVertexDescriptionElementDeclClass(
+    "hkxVertexDescriptionElementDecl", 0, sizeof(hkxVertexDescription::ElementDecl), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkxVertexDescription_ElementDeclClass_Members), 4,
+    0, 0, 0, 1);
 
-/* ---------- private code */
+hkClass const & hkxVertexDescription::ElementDecl::staticClass()
+{
+    return hkxVertexDescriptionElementDeclClass;
+}
 
-/* ---------- reverse engineering */
+void cleanupLoadedObjecthkxVertexDescriptionElementDecl(void * object)
+{
+    static_cast<hkxVertexDescription::ElementDecl *>(object)->~ElementDecl();
+}
 
-// class hkClassEnum const *const hkxVertexDescriptionDataTypeEnum; // "?hkxVertexDescriptionDataTypeEnum@@3PBVhkClassEnum@@B"
-// class hkClassEnum const *const hkxVertexDescriptionDataUsageEnum; // "?hkxVertexDescriptionDataUsageEnum@@3PBVhkClassEnum@@B"
-// class hkClass const hkxVertexDescriptionElementDeclClass; // "?hkxVertexDescriptionElementDeclClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxVertexDescriptionElementDeclTypeInfo; // "?hkxVertexDescriptionElementDeclTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkxVertexDescriptionClass; // "?hkxVertexDescriptionClass@@3VhkClass@@B"
-// class hkTypeInfo const hkxVertexDescriptionTypeInfo; // "?hkxVertexDescriptionTypeInfo@@3VhkTypeInfo@@B"
+hkTypeInfo const hkxVertexDescriptionElementDeclTypeInfo("hkxVertexDescriptionElementDecl", 0, cleanupLoadedObjecthkxVertexDescriptionElementDecl, 0);
 
-// public: static class hkClass const & hkxVertexDescription::ElementDecl::staticClass(void);
-// public: static class hkClass const & hkxVertexDescription::staticClass(void);
-// void cleanupLoadedObjecthkxVertexDescriptionElementDecl(void *);
-// void finishLoadedObjecthkxVertexDescription(void *, int);
-// void cleanupLoadedObjecthkxVertexDescription(void *);
-// public: static void * hkxVertexDescription::operator new(unsigned int, void *);
-// public: void * hkxVertexDescription::`scalar deleting destructor'(unsigned int);
-// public: static void hkxVertexDescription::operator delete(void *);
-// public: hkxVertexDescription::~hkxVertexDescription(void);
-// public: hkArray<struct hkxVertexDescription::ElementDecl, struct hkContainerHeapAllocator>::~hkArray<struct hkxVertexDescription::ElementDecl, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkxVertexDescription::ElementDecl>::~hkArrayBase<struct hkxVertexDescription::ElementDecl>(void);
-// public: void hkArray<struct hkxVertexDescription::ElementDecl, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArrayBase<struct hkxVertexDescription::ElementDecl>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: int hkArrayBase<struct hkxVertexDescription::ElementDecl>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkxVertexDescription::ElementDecl>::clear(void);
-// public: static void hkArrayUtil::destruct<struct hkxVertexDescription::ElementDecl>(struct hkxVertexDescription::ElementDecl *, int, struct hkTraitBool<0>);
+static hkInternalClassMember const hkxVertexDescriptionClass_Members[] =
+{
+    { "decls", &hkxVertexDescriptionElementDeclClass, 0, 22, 25, 0, 0, offsetof(hkxVertexDescription, m_decls), 0 }
+};
 
-//public: static class hkClass const & hkxVertexDescription::ElementDecl::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@ElementDecl@hkxVertexDescription@@SAABVhkClass@@XZ");
-//};
+hkClass const hkxVertexDescriptionClass(
+    "hkxVertexDescription", 0, sizeof(hkxVertexDescription), 0, 0, reinterpret_cast<hkClassEnum const *>(hkxVertexDescriptionEnums), 2,
+    reinterpret_cast<hkClassMember const *>(hkxVertexDescriptionClass_Members), 1,
+    0, 0, 0, 1);
 
-//public: static class hkClass const & hkxVertexDescription::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkxVertexDescription@@SAABVhkClass@@XZ");
-//};
+hkClass const & hkxVertexDescription::staticClass()
+{
+    return hkxVertexDescriptionClass;
+}
 
-//void cleanupLoadedObjecthkxVertexDescriptionElementDecl(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxVertexDescriptionElementDecl@@YAXPAX@Z");
-//};
+void finishLoadedObjecthkxVertexDescription(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkxVertexDescription(flag);
+}
 
-//void finishLoadedObjecthkxVertexDescription(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkxVertexDescription@@YAXPAXH@Z");
-//};
+void cleanupLoadedObjecthkxVertexDescription(void * object)
+{
+    static_cast<hkxVertexDescription *>(object)->~hkxVertexDescription();
+}
 
-//void cleanupLoadedObjecthkxVertexDescription(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkxVertexDescription@@YAXPAX@Z");
-//};
-
-//public: static void * hkxVertexDescription::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkxVertexDescription@@SAPAXIPAX@Z");
-//};
-
-//public: void * hkxVertexDescription::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_GhkxVertexDescription@@QAAPAXI@Z");
-//};
-
-//public: static void hkxVertexDescription::operator delete(void *)
-//{
-//    mangled_ppc("??3hkxVertexDescription@@SAXPAX@Z");
-//};
-
-//public: hkxVertexDescription::~hkxVertexDescription(void)
-//{
-//    mangled_ppc("??1hkxVertexDescription@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkxVertexDescription::ElementDecl, struct hkContainerHeapAllocator>::~hkArray<struct hkxVertexDescription::ElementDecl, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UElementDecl@hkxVertexDescription@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkxVertexDescription::ElementDecl>::~hkArrayBase<struct hkxVertexDescription::ElementDecl>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UElementDecl@hkxVertexDescription@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct hkxVertexDescription::ElementDecl, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UElementDecl@hkxVertexDescription@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct hkxVertexDescription::ElementDecl>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UElementDecl@hkxVertexDescription@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: int hkArrayBase<struct hkxVertexDescription::ElementDecl>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UElementDecl@hkxVertexDescription@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkxVertexDescription::ElementDecl>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UElementDecl@hkxVertexDescription@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkxVertexDescription::ElementDecl>(struct hkxVertexDescription::ElementDecl *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UElementDecl@hkxVertexDescription@@@hkArrayUtil@@SAXPAUElementDecl@hkxVertexDescription@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
+hkTypeInfo const hkxVertexDescriptionTypeInfo("hkxVertexDescription", finishLoadedObjecthkxVertexDescription, cleanupLoadedObjecthkxVertexDescription, 0);

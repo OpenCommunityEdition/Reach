@@ -14,6 +14,79 @@
 
 /* ---------- private code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpPointToPlaneConstraintDataAtomsClass_Members[] =
+{
+    { "transforms", &hkpSetLocalTransformsConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpPointToPlaneConstraintData::Atoms, m_transforms), 0 },
+    { "lin", &hkpLinConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpPointToPlaneConstraintData::Atoms, m_lin), 0 }
+};
+
+hkClass const hkpPointToPlaneConstraintDataAtomsClass(
+    "hkpPointToPlaneConstraintDataAtoms", 0, sizeof(hkpPointToPlaneConstraintData::Atoms), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpPointToPlaneConstraintDataAtomsClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpPointToPlaneConstraintData::Atoms::staticClass()
+{
+    return hkpPointToPlaneConstraintDataAtomsClass;
+}
+
+void finishLoadedObjecthkpPointToPlaneConstraintDataAtoms(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpPointToPlaneConstraintData::Atoms(flag);
+}
+
+void cleanupLoadedObjecthkpPointToPlaneConstraintDataAtoms(void * object)
+{
+    static_cast<hkpPointToPlaneConstraintData::Atoms *>(object)->~Atoms();
+}
+
+hkTypeInfo const hkpPointToPlaneConstraintDataAtomsTypeInfo("hkpPointToPlaneConstraintDataAtoms", finishLoadedObjecthkpPointToPlaneConstraintDataAtoms, cleanupLoadedObjecthkpPointToPlaneConstraintDataAtoms, 0);
+
+static hkInternalClassMember const hkpPointToPlaneConstraintDataClass_Members[] =
+{
+    { "atoms", &hkpPointToPlaneConstraintDataAtomsClass, 0, 25, 0, 0, 256, offsetof(hkpPointToPlaneConstraintData, m_atoms), 0 }
+};
+
+hkClass const hkpPointToPlaneConstraintDataClass(
+    "hkpPointToPlaneConstraintData", &hkpConstraintDataClass, sizeof(hkpPointToPlaneConstraintData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpPointToPlaneConstraintDataClass_Members), 1,
+    0, 0, 0, 0);
+
+hkClass const & hkpPointToPlaneConstraintData::staticClass()
+{
+    return hkpPointToPlaneConstraintDataClass;
+}
+
+void finishLoadedObjecthkpPointToPlaneConstraintData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpPointToPlaneConstraintData(flag);
+}
+
+void cleanupLoadedObjecthkpPointToPlaneConstraintData(void * object)
+{
+    static_cast<hkpPointToPlaneConstraintData *>(object)->~hkpPointToPlaneConstraintData();
+}
+
+void const * getVtablehkpPointToPlaneConstraintData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpPointToPlaneConstraintData)];
+    } storage;
+    new (storage.bytes) hkpPointToPlaneConstraintData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpPointToPlaneConstraintDataTypeInfo("hkpPointToPlaneConstraintData", finishLoadedObjecthkpPointToPlaneConstraintData, cleanupLoadedObjecthkpPointToPlaneConstraintData, getVtablehkpPointToPlaneConstraintData());
+
 /* ---------- reverse engineering */
 
 // const hkpPointToPlaneConstraintData::`RTTI Complete Object Locator'; // "??_R4hkpPointToPlaneConstraintData@@6B@"

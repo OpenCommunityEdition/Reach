@@ -1,6 +1,10 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkputilities\hkpDisplayBindingDataClass.h"
+
+#undef HK_SOURCE_ROOT
+#include <stddef.h>
 
 /* ---------- constants */
 
@@ -11,6 +15,136 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+static hkInternalClassMember const hkpDisplayBindingDataRigidBodyClass_Members[] =
+{
+    { "rigidBody", &hkpRigidBodyClass, 0, 20, 25, 0, 0, offsetof(hkpDisplayBindingData::RigidBody, m_rigidBody), 0 },
+    { "displayObject", &hkxMeshClass, 0, 20, 25, 0, 0, offsetof(hkpDisplayBindingData::RigidBody, m_displayObject), 0 },
+    { "rigidBodyFromDisplayObjectTransform", 0, 0, 17, 0, 0, 0, offsetof(hkpDisplayBindingData::RigidBody, m_rigidBodyFromDisplayObjectTransform), 0 },
+};
+
+hkClass const hkpDisplayBindingDataRigidBodyClass(
+    "hkpDisplayBindingDataRigidBody", &hkReferencedObjectClass, sizeof(hkpDisplayBindingData::RigidBody), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpDisplayBindingDataRigidBodyClass_Members), 3,
+    0, 0, 0, 1);
+
+hkClass const & hkpDisplayBindingData::RigidBody::staticClass()
+{
+    return hkpDisplayBindingDataRigidBodyClass;
+}
+
+void finishLoadedObjecthkpDisplayBindingDataRigidBody(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpDisplayBindingData::RigidBody(flag);
+}
+
+void cleanupLoadedObjecthkpDisplayBindingDataRigidBody(void * object)
+{
+    static_cast<hkpDisplayBindingData::RigidBody *>(object)->~RigidBody();
+}
+
+void const * getVtablehkpDisplayBindingDataRigidBody()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpDisplayBindingData::RigidBody)];
+    } storage;
+    new (storage.bytes) hkpDisplayBindingData::RigidBody(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpDisplayBindingDataRigidBodyTypeInfo(
+    "hkpDisplayBindingDataRigidBody", finishLoadedObjecthkpDisplayBindingDataRigidBody, cleanupLoadedObjecthkpDisplayBindingDataRigidBody, getVtablehkpDisplayBindingDataRigidBody());
+
+static hkInternalClassMember const hkpDisplayBindingDataPhysicsSystemClass_Members[] =
+{
+    { "bindings", &hkpDisplayBindingDataRigidBodyClass, 0, 22, 20, 0, 0, offsetof(hkpDisplayBindingData::PhysicsSystem, m_bindings), 0 },
+    { "system", &hkpPhysicsSystemClass, 0, 20, 25, 0, 0, offsetof(hkpDisplayBindingData::PhysicsSystem, m_system), 0 },
+};
+
+hkClass const hkpDisplayBindingDataPhysicsSystemClass(
+    "hkpDisplayBindingDataPhysicsSystem", &hkReferencedObjectClass, sizeof(hkpDisplayBindingData::PhysicsSystem), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpDisplayBindingDataPhysicsSystemClass_Members), 2,
+    0, 0, 0, 1);
+
+hkClass const & hkpDisplayBindingData::PhysicsSystem::staticClass()
+{
+    return hkpDisplayBindingDataPhysicsSystemClass;
+}
+
+void finishLoadedObjecthkpDisplayBindingDataPhysicsSystem(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpDisplayBindingData::PhysicsSystem(flag);
+}
+
+void cleanupLoadedObjecthkpDisplayBindingDataPhysicsSystem(void * object)
+{
+    static_cast<hkpDisplayBindingData::PhysicsSystem *>(object)->~PhysicsSystem();
+}
+
+void const * getVtablehkpDisplayBindingDataPhysicsSystem()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpDisplayBindingData::PhysicsSystem)];
+    } storage;
+    new (storage.bytes) hkpDisplayBindingData::PhysicsSystem(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpDisplayBindingDataPhysicsSystemTypeInfo(
+    "hkpDisplayBindingDataPhysicsSystem", finishLoadedObjecthkpDisplayBindingDataPhysicsSystem, cleanupLoadedObjecthkpDisplayBindingDataPhysicsSystem, getVtablehkpDisplayBindingDataPhysicsSystem());
+
+static hkInternalClassMember const hkpDisplayBindingDataClass_Members[] =
+{
+    { "rigidBodyBindings", &hkpDisplayBindingDataRigidBodyClass, 0, 22, 20, 0, 0, offsetof(hkpDisplayBindingData, m_rigidBodyBindings), 0 },
+    { "physicsSystemBindings", &hkpDisplayBindingDataPhysicsSystemClass, 0, 22, 20, 0, 0, offsetof(hkpDisplayBindingData, m_physicsSystemBindings), 0 },
+};
+
+hkClass const hkpDisplayBindingDataClass(
+    "hkpDisplayBindingData", &hkReferencedObjectClass, sizeof(hkpDisplayBindingData), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpDisplayBindingDataClass_Members), 2,
+    0, 0, 0, 1);
+
+hkClass const & hkpDisplayBindingData::staticClass()
+{
+    return hkpDisplayBindingDataClass;
+}
+
+void finishLoadedObjecthkpDisplayBindingData(void * object, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (object) hkpDisplayBindingData(flag);
+}
+
+void cleanupLoadedObjecthkpDisplayBindingData(void * object)
+{
+    static_cast<hkpDisplayBindingData *>(object)->~hkpDisplayBindingData();
+}
+
+void const * getVtablehkpDisplayBindingData()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpDisplayBindingData)];
+    } storage;
+    new (storage.bytes) hkpDisplayBindingData(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpDisplayBindingDataTypeInfo(
+    "hkpDisplayBindingData", finishLoadedObjecthkpDisplayBindingData, cleanupLoadedObjecthkpDisplayBindingData, getVtablehkpDisplayBindingData());
 
 /* ---------- private code */
 

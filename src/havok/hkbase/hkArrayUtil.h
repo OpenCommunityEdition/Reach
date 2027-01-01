@@ -8,14 +8,26 @@
 #include "havok\hkbase\hkError.h"
 #include "havok\hkbase\hkMemoryAllocator.h"
 
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 // The Omaha forward declarations use a different hkTraitBool template.
 #ifndef __HAVOK_BASE_H__
+template<typename T>
+struct hkIsPodType<T *> : public hkTraitBool<true>
+{
+};
+
 template<>
 struct hkIsPodType<int> : public hkTraitBool<true>
+{
+};
+
+template<>
+struct hkIsPodType<float> : public hkTraitBool<true>
 {
 };
 
@@ -33,6 +45,15 @@ struct hkArrayUtil
     static void _reduce(hkMemoryAllocator & alloc, void * array, int sizeElem, char * inplaceMem, int requestedCapacity);
 
     template<typename T>
+    static inline void destruct(T * p, int numElem, hkTraitBool<false>)
+    {
+        for (int i = 0; i < numElem; ++i)
+        {
+            p[i].~T();
+        }
+    }
+
+    template<typename T>
     static inline void destruct(T * p, int numElem, hkTraitBool<true>)
     {
     }
@@ -40,7 +61,11 @@ struct hkArrayUtil
 
 #pragma push_macro("__FILE_HAVOK__")
 #undef __FILE_HAVOK__
+#if defined(HK_SOURCE_ROOT)
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Common/Base/Container/Array/hkArray.inl"
+#else
 #define __FILE_HAVOK__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\libraries\\havok\\source\\Common/Base/Container/Array/hkArray.inl"
+#endif
 
 template<typename T>
 class hkArrayBase
@@ -52,6 +77,15 @@ public:
         FLAG_MASK = 0xC0000000,
         DONT_DEALLOCATE_FLAG = 0x80000000
     };
+
+    inline hkArrayBase()
+        : m_data(HK_NULL), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG)
+    {
+    }
+
+    explicit hkArrayBase(hkFinishLoadedObjectFlag)
+    {
+    }
 
     inline hkArrayBase(T * buffer, int size, int capacity)
         : m_data(buffer)
@@ -121,6 +155,10 @@ template<typename T, typename Allocator = hkContainerHeapAllocator>
 class hkArray : public hkArrayBase<T>
 {
 public:
+    inline hkArray()
+    {
+    }
+
     explicit hkArray(int size);
 
     explicit hkArray(class hkFinishLoadedObjectFlag flag);

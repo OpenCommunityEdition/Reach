@@ -8,6 +8,16 @@
 
 /* ---------- definitions */
 
+__declspec(align(16)) class hkSimdReal
+{
+public:
+    hkSimdReal(float const & value);
+    operator float() const;
+
+private:
+    float m_real[4];
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

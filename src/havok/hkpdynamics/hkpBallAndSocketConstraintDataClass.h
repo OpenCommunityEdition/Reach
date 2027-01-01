@@ -8,6 +8,17 @@
 
 /* ---------- definitions */
 
+#include "havok/hkpdynamics/hkpBallAndSocketConstraintData.h"
+#include "havok/hkbase/hkClass.h"
+
+extern hkClass const hkpConstraintDataClass;
+extern hkClass const hkpSetLocalTranslationsConstraintAtomClass;
+extern hkClass const hkpBallSocketConstraintAtomClass;
+extern hkClass const hkpBallAndSocketConstraintDataAtomsClass;
+extern hkTypeInfo const hkpBallAndSocketConstraintDataAtomsTypeInfo;
+extern hkClass const hkpBallAndSocketConstraintDataClass;
+extern hkTypeInfo const hkpBallAndSocketConstraintDataTypeInfo;
+
 /* ---------- prototypes */
 
 /* ---------- globals */

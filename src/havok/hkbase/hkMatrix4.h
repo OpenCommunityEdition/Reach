@@ -8,6 +8,25 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkBaseTypes.h"
+#include "havok/hkbase/hkVector4.h"
+
+class hkMatrix4
+{
+public:
+    hkMatrix4();
+
+    hkVector4 m_col0;
+    hkVector4 m_col1;
+    hkVector4 m_col2;
+    hkVector4 m_col3;
+};
+
+template<>
+struct hkIsPodType<hkMatrix4> : public hkTraitBool<true>
+{
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -1,0 +1,35 @@
+{
+  "cluster": "hkpVehicleDefaultEngine",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultEngine.cpp (3 functions, 1332 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultEngine.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultEngine.h",
+    "src/havok/hkpVehicle/hkpVehicleDriverInputClass.h",
+    "src/havok/hkpVehicle/hkpVehicleTransmissionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpVehicleDefaultEngine@@QAA@XZ",
+      "symbol": "??0hkpVehicleDefaultEngine@@QAA@XZ",
+      "rva": "0x848433f8",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngine.cpp"
+    },
+    {
+      "name": "?calcEngineInfo@hkpVehicleDefaultEngine@@UAAXMPBVhkpVehicleInstance@@ABUFilteredDriverInputOutput@hkpVehicleDriverInput@@ABUTransmissionOutput@hkpVehicleTransmission@@AAUEngineOutput@hkpVehicleEngine@@@Z",
+      "symbol": "?calcEngineInfo@hkpVehicleDefaultEngine@@UAAXMPBVhkpVehicleInstance@@ABUFilteredDriverInputOutput@hkpVehicleDriverInput@@ABUTransmissionOutput@hkpVehicleTransmission@@AAUEngineOutput@hkpVehicleEngine@@@Z",
+      "rva": "0x848434d8",
+      "size_bytes": 1052,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngine.cpp"
+    },
+    {
+      "name": "??0hkpVehicleEngine@@IAA@XZ",
+      "symbol": "??0hkpVehicleEngine@@IAA@XZ",
+      "rva": "0x848438f8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultEngine.cpp"
+    }
+  ]
+}

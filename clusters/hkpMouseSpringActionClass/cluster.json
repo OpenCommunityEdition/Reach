@@ -1,0 +1,144 @@
+{
+  "cluster": "hkpMouseSpringActionClass",
+  "description": "havok/hkputilities/hkpMouseSpringActionClass.cpp (18 functions, 1544 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayInline.h",
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpdynamics/hkpActionClass.h",
+    "src/havok/hkpdynamics/hkpUnaryAction.h",
+    "src/havok/hkputilities/hkpMouseSpringAction.h",
+    "src/havok/hkputilities/hkpMouseSpringActionClass.h"
+  ],
+  "functions": [
+    {
+      "name": "?staticClass@hkpMouseSpringAction@@SAABVhkClass@@XZ",
+      "symbol": "?staticClass@hkpMouseSpringAction@@SAABVhkClass@@XZ",
+      "rva": "0x83f15ee8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "?finishLoadedObjecthkpMouseSpringAction@@YAXPAXH@Z",
+      "symbol": "?finishLoadedObjecthkpMouseSpringAction@@YAXPAXH@Z",
+      "rva": "0x83f15ef8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "?cleanupLoadedObjecthkpMouseSpringAction@@YAXPAX@Z",
+      "symbol": "?cleanupLoadedObjecthkpMouseSpringAction@@YAXPAX@Z",
+      "rva": "0x83f15f68",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "?getVtablehkpMouseSpringAction@@YAPBXXZ",
+      "symbol": "?getVtablehkpMouseSpringAction@@YAPBXXZ",
+      "rva": "0x83f15fa8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "??0hkpMouseSpringAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpMouseSpringAction@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x83f16008",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "merged_83F16070",
+      "symbol": "merged_83F16070",
+      "rva": "0x83f16070",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "??1hkpMouseSpringAction@@UAA@XZ",
+      "symbol": "??1hkpMouseSpringAction@@UAA@XZ",
+      "rva": "0x83f160b8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "??0?$hkArray@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f160f0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@QAA@XZ",
+      "rva": "0x83f16120",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "??1?$hkArray@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f16150",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@QAA@XZ",
+      "rva": "0x83f16180",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZUhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZUhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f162f0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f16340",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@QBAHXZ",
+      "rva": "0x83f163c8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@@QAAXXZ",
+      "rva": "0x83f163e0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "??$destruct@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@hkArrayUtil@@SAXPAP6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZHU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@P6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@Z@hkArrayUtil@@SAXPAP6AXPAVhkpMouseSpringAction@@ABVhkStepInfo@@ABVhkVector4@@@ZHU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f16438",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpMouseSpringActionClass@@YAXXZ",
+      "symbol": "??__EhkpMouseSpringActionClass@@YAXXZ",
+      "rva": "0x850150b8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    },
+    {
+      "name": "??__EhkpMouseSpringActionTypeInfo@@YAXXZ",
+      "symbol": "??__EhkpMouseSpringActionTypeInfo@@YAXXZ",
+      "rva": "0x85015138",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpMouseSpringActionClass.cpp"
+    }
+  ]
+}

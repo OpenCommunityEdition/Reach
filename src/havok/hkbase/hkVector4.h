@@ -8,13 +8,27 @@
 
 /* ---------- definitions */
 
+class hkTransform;
+
+class hkSimdReal;
+
 __declspec(align(16)) class hkVector4
 {
 public:
     hkVector4(hkVector4 const & other);
+    hkVector4();
+    hkSimdReal length3() const;
+    hkSimdReal distanceTo3(hkVector4 const & v) const;
+    void setSub4(hkVector4 const & a, hkVector4 const & b);
+    void setTransformedPos(hkTransform const & transform, hkVector4 const & position);
+    void setTransformedInversePos(hkTransform const & transform, hkVector4 const & position);
     void setXYZ0(hkVector4 const & value);
     void setZero4();
     void operator=(hkVector4 const & other);
+
+    void add4(hkVector4 const & other);
+    void mul4(class hkSimdReal const & scale);
+    void addMul4(hkSimdReal const & scale, hkVector4 const & value);
 
 private:
     float m_quad[4];

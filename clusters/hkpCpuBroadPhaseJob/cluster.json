@@ -1,0 +1,171 @@
+{
+  "cluster": "hkpCpuBroadPhaseJob",
+  "description": "havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp (21 functions, 4728 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkJobQueue.h",
+    "src/havok/hkbase/hkMemoryRouter.h",
+    "src/havok/hkpdynamics/hkpConstraintSolverSetup.h",
+    "src/havok/hkpdynamics/hkpContinuousSimulation.h",
+    "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.h",
+    "src/havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.h",
+    "src/havok/hkpdynamics/hkpDynamicsJobQueueUtils.h",
+    "src/havok/hkpdynamics/hkpDynamicsJobs.h",
+    "src/havok/hkpdynamics/hkpMultithreadedSimulation.h",
+    "src/havok/hkpdynamics/hkpSimulationIsland.h",
+    "src/havok/hkpdynamics/hkpWorldCallbackUtil.h",
+    "src/havok/hkpdynamics/hkpWorldObject.h",
+    "src/havok/hkpdynamics/hkpWorldOperationUtil.h"
+  ],
+  "functions": [
+    {
+      "name": "?cpuBroadPhaseJob@hkpSingleThreadedJobsOnIsland@@SA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV3@AAUJobQueueEntry@3@@Z",
+      "symbol": "?cpuBroadPhaseJob@hkpSingleThreadedJobsOnIsland@@SA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV3@AAUJobQueueEntry@3@@Z",
+      "rva": "0x846b8b28",
+      "size_bytes": 2956,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "?deleteTaskHeaderResources@@YAXPAUhkpBuildJacobianTaskHeader@@@Z",
+      "symbol": "?deleteTaskHeaderResources@@YAXPAUhkpBuildJacobianTaskHeader@@@Z",
+      "rva": "0x846b96b8",
+      "size_bytes": 312,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "?atomicExchangeAdd@hkCriticalSection@@SAIPAIH@Z",
+      "symbol": "?atomicExchangeAdd@hkCriticalSection@@SAIPAIH@Z",
+      "rva": "0x846b97f0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??2hkpAgentSectorJob@@SAPAXIPAX@Z",
+      "symbol": "??2hkpAgentSectorJob@@SAPAXIPAX@Z",
+      "rva": "0x846b9830",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??0hkpAgentSectorJob@@QAA@ABVhkpBroadPhaseJob@@ABVhkStepInfo@@PBQAUhkpAgentNnSector@@HHH@Z",
+      "symbol": "??0hkpAgentSectorJob@@QAA@ABVhkpBroadPhaseJob@@ABVhkStepInfo@@PBQAUhkpAgentNnSector@@HHH@Z",
+      "rva": "0x846b98b0",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??0hkpAgentBaseJob@@QAA@ABVhkpDynamicsJob@@GABVhkStepInfo@@PBQAXHHW4JobSubType@1@@Z",
+      "symbol": "??0hkpAgentBaseJob@@QAA@ABVhkpDynamicsJob@@GABVhkStepInfo@@PBQAXHHW4JobSubType@1@@Z",
+      "rva": "0x846b9940",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??3hkpBuildJacobianTask@@SAXPAX@Z",
+      "symbol": "??3hkpBuildJacobianTask@@SAXPAX@Z",
+      "rva": "0x846b9a40",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??3hkpSolveConstraintBatchTask@@SAXPAX@Z",
+      "symbol": "??3hkpSolveConstraintBatchTask@@SAXPAX@Z",
+      "rva": "0x846b9a98",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??_GhkpBuildJacobianTaskHeader@@QAAPAXI@Z",
+      "symbol": "??_GhkpBuildJacobianTaskHeader@@QAAPAXI@Z",
+      "rva": "0x846b9af0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??3hkpBuildJacobianTaskHeader@@SAXPAX@Z",
+      "symbol": "??3hkpBuildJacobianTaskHeader@@SAXPAX@Z",
+      "rva": "0x846b9b38",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??$hkMemHeapBufFree@PAX@@YAXPAPAXH@Z",
+      "symbol": "??$hkMemHeapBufFree@PAX@@YAXPAPAXH@Z",
+      "rva": "0x846b9b90",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "?begin@?$hkFixedArray@VhkpContactImpulseLimitBreachedListenerInfo@@@@QAAPAVhkpContactImpulseLimitBreachedListenerInfo@@XZ",
+      "symbol": "?begin@?$hkFixedArray@VhkpContactImpulseLimitBreachedListenerInfo@@@@QAAPAVhkpContactImpulseLimitBreachedListenerInfo@@XZ",
+      "rva": "0x846b9be8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??0?$hkLocalBuffer@VhkpContactImpulseLimitBreachedListenerInfo@@@@QAA@HPBD@Z",
+      "symbol": "??0?$hkLocalBuffer@VhkpContactImpulseLimitBreachedListenerInfo@@@@QAA@HPBD@Z",
+      "rva": "0x846b9c10",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??1?$hkLocalBuffer@VhkpContactImpulseLimitBreachedListenerInfo@@@@QAA@XZ",
+      "symbol": "??1?$hkLocalBuffer@VhkpContactImpulseLimitBreachedListenerInfo@@@@QAA@XZ",
+      "rva": "0x846b9c68",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??0?$hkFixedArray@VhkpContactImpulseLimitBreachedListenerInfo@@@@IAA@XZ",
+      "symbol": "??0?$hkFixedArray@VhkpContactImpulseLimitBreachedListenerInfo@@@@IAA@XZ",
+      "rva": "0x846b9c98",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PAVhkpContactImpulseLimitBreachedListenerInfo@@@@QAAXPAVhkpContactImpulseLimitBreachedListenerInfo@@@Z",
+      "symbol": "??4?$hkPadSpu@PAVhkpContactImpulseLimitBreachedListenerInfo@@@@QAAXPAVhkpContactImpulseLimitBreachedListenerInfo@@@Z",
+      "rva": "0x846b9cc8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAVhkpContactImpulseLimitBreachedListenerInfo@@@@QBAPAVhkpContactImpulseLimitBreachedListenerInfo@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAVhkpContactImpulseLimitBreachedListenerInfo@@@@QBAPAVhkpContactImpulseLimitBreachedListenerInfo@@XZ",
+      "rva": "0x846b9ce0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAVhkpContactImpulseLimitBreachedListenerInfo@@@@QBAPAVhkpContactImpulseLimitBreachedListenerInfo@@XZ",
+      "symbol": "??B?$hkPadSpu@PAVhkpContactImpulseLimitBreachedListenerInfo@@@@QBAPAVhkpContactImpulseLimitBreachedListenerInfo@@XZ",
+      "rva": "0x846b9cf0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAVhkpContactImpulseLimitBreachedListenerInfo@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAVhkpContactImpulseLimitBreachedListenerInfo@@@@QAA@XZ",
+      "rva": "0x846b9d18",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??$hkAllocateStack@VhkpContactImpulseLimitBreachedListenerInfo@@@@YAPAVhkpContactImpulseLimitBreachedListenerInfo@@HPBD@Z",
+      "symbol": "??$hkAllocateStack@VhkpContactImpulseLimitBreachedListenerInfo@@@@YAPAVhkpContactImpulseLimitBreachedListenerInfo@@HPBD@Z",
+      "rva": "0x846b9d28",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    },
+    {
+      "name": "??$hkDeallocateStack@VhkpContactImpulseLimitBreachedListenerInfo@@@@YAXPAVhkpContactImpulseLimitBreachedListenerInfo@@@Z",
+      "symbol": "??$hkDeallocateStack@VhkpContactImpulseLimitBreachedListenerInfo@@@@YAXPAVhkpContactImpulseLimitBreachedListenerInfo@@@Z",
+      "rva": "0x846b9d80",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBroadPhaseJob.cpp"
+    }
+  ]
+}

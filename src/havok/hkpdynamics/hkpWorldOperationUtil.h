@@ -25,6 +25,7 @@ public:
     static void splitSimulationIsland(hkpSimulationIsland * island, hkpWorld * world, hkArray<hkpSimulationIsland *, hkContainerHeapAllocator> & newSplitIslands, hkArray<hkpEntity *, hkContainerHeapAllocator> * entitiesToReadd);
     static void addConstraintToCriticalLockedIsland(hkpWorld * world, hkpConstraintInstance * constraint);
     static void removeConstraintFromCriticalLockedIsland(hkpWorld * world, hkpConstraintInstance * instance);
+    static void markIslandInactiveMt(hkpWorld * world, hkpSimulationIsland * island);
 };
 
 /* ---------- prototypes */

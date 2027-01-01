@@ -189,6 +189,12 @@ template<typename T>
 void hkMemSolverBufFree(T * buffer, int size);
 
 template<typename T>
+inline void hkMemHeapBufFree(T * buffer, int count)
+{
+    hkMemoryRouter::getInstance().heap().bufFree(buffer, count, sizeof(T));
+}
+
+template<typename T>
 inline T * hkAllocateChunk(int count, int memoryClass)
 {
     return static_cast<T *>(hkMemoryRouter::getInstance().heap().blockAlloc(count * sizeof(T)));

@@ -14,6 +14,10 @@ struct hkpImpulseLimitBreachedHeader
 {
     int m_numBreached;
     hkpImpulseLimitBreachedHeader * m_next;
+    int m_pad0;
+    int m_pad1;
+
+    struct hkpImpulseLimitBreachedElem & getElem(int index);
 };
 
 class hkpJobQueueUtils

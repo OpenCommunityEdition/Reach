@@ -6,6 +6,7 @@
 
 #include "havok/hkbase/hkArrayUtil.h"
 #include "havok/hkbase/hkBaseTypes.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 
 /* ---------- constants */
 
@@ -20,6 +21,11 @@ struct hkpSolveConstraintBatchTask;
 struct hkpSolverElemTemp;
 struct hkpSolverResults;
 struct hkpImpulseLimitBreachedHeader;
+
+struct hkpImpulseLimitBreachedElem
+{
+    unsigned int m_data[4];
+};
 
 struct hkpBuildJacobianTaskCollection
 {
@@ -36,6 +42,14 @@ struct hkpBuildJacobianTaskCollection
 struct __declspec(align(16)) hkpSolveConstraintBatchTask
 {
     hkpSolveConstraintBatchTask();
+
+    static void operator delete(void * p)
+    {
+        if (p != HK_NULL)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpSolveConstraintBatchTask));
+        }
+    }
 
     hkpSolveConstraintBatchTask * m_nextTask;
     int m_numSchemas;
@@ -61,6 +75,14 @@ struct __declspec(align(16)) hkpBuildJacobianTaskHeader
 {
     hkpBuildJacobianTaskHeader();
     ~hkpBuildJacobianTaskHeader();
+
+    static void operator delete(void * p)
+    {
+        if (p != HK_NULL)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpBuildJacobianTaskHeader));
+        }
+    }
 
     int m_openJobs;
     int m_numUnfinishedJobsForBroadphase;

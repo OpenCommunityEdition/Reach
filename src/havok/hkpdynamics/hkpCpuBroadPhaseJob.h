@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include "havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
@@ -15,4 +17,3 @@
 /* ---------- public code */
 
 #endif // __HKPCPUBROADPHASEJOB_H__
-

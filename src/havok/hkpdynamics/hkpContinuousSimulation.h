@@ -23,6 +23,8 @@ struct hkpToiEvent
     hkContactPoint m_contactPoint;
 };
 
+#include "havok/hkpdynamics/hkpDynamicsJobs.h"
+
 /* ---------- prototypes */
 
 /* ---------- globals */
@@ -30,4 +32,3 @@ struct hkpToiEvent
 /* ---------- public code */
 
 #endif // __HKPCONTINUOUSSIMULATION_H__
-

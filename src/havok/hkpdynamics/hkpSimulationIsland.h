@@ -95,8 +95,8 @@ public:
     hkUint8 m_allowIslandLocking : 2;
     hkUint8 m_isInActiveIslandsArray : 2;
     hkUint8 m_activeMark : 2;
-    hkUint8 m_inIntegrateJob : 2;
     hkUint8 m_inPostCollideJob : 2;
+    hkUint8 m_inIntegrateJob : 2;
     hkMultiThreadCheck m_multiThreadCheck;
     float m_timeSinceLastHighFrequencyCheck;
     float m_timeSinceLastLowFrequencyCheck;

@@ -8,6 +8,7 @@
 #include "havok/hkbase/hkJobQueue.h"
 #include "havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h"
 #include "havok/hkpdynamics/hkpConstraintInstance.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkpdynamics/hkpDynamicsJobs.h"
 
 /* ---------- constants */
@@ -29,6 +30,8 @@ struct hkpMtThreadStructure
     int m_reserved2;
     int m_reserved3;
     hkpConstraintQueryIn m_constraintQueryIn;
+    unsigned char m_reservedQueryIn[240 - 16 - sizeof(hkpConstraintQueryIn)];
+    hkPadSpu<class hkpMultiThreadedSimulation *> m_simulation;
 };
 
 class hkpSingleThreadedJobsOnIsland
@@ -38,6 +41,10 @@ public:
         hkpMtThreadStructure & tlStruct,
         hkJobQueue & jobQueue,
         hkJobQueue::JobQueueEntry & nextJobOut);
+    static hkJobQueue::JobStatus cpuBroadPhaseJob(
+        hkpMtThreadStructure & tl,
+        hkJobQueue & jobQueue,
+        hkJobQueue::JobQueueEntry & jobQueueEntry);
 };
 
 /* ---------- prototypes */

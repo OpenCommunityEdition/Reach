@@ -60,6 +60,8 @@ public:
     void setTreeData(void * data);
     hkpPropertyValue removeProperty(unsigned int key);
 
+    void markForRead();
+    void unmarkForRead();
     void markForWrite();
     void unmarkForWrite();
     hkBool isAddedToWorld() const;

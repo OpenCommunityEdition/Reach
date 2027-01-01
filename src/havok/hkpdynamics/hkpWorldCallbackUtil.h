@@ -14,6 +14,11 @@
 
 class hkStepInfo;
 class hkpContactImpulseLimitBreachedListenerInfo;
+class hkpContactImpulseLimitBreachedListenerInfo
+{
+public:
+    unsigned int m_data[4];
+};
 
 class hkpEntityActivationListener
 {

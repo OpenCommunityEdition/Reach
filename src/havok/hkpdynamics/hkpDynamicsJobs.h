@@ -22,7 +22,16 @@
 /* ---------- definitions */
 
 class hkpWorld;
-class hkpMultiThreadedSimulation
+class hkpEntity;
+class hkpBroadPhaseHandlePair;
+class hkpContinuousSimulation
+{
+public:
+    void collideEntitiesBroadPhaseContinuousFindPairs(hkpEntity ** entities, int numEntities, hkpWorld * world, hkArray<hkpBroadPhaseHandlePair> & newPairs, hkArray<hkpBroadPhaseHandlePair> & deletedPairs);
+    void waitForSolverExport(signed char * state);
+    void removeAndAddPairs(hkpWorld * world, hkpEntity ** entities, hkArray<hkpBroadPhaseHandlePair> & deletedPairs, hkArray<hkpBroadPhaseHandlePair> & newPairs);
+};
+class hkpMultiThreadedSimulation : public hkpContinuousSimulation
 {
 public:
     hkpWorld * m_world;
@@ -96,6 +105,14 @@ struct hkpBuildJacobianTask
     int m_numConstraints;
     int m_numSchemas;
     int m_numSolverElemTemp;
+
+    static void operator delete(void * p)
+    {
+        if (p != HK_NULL)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, 4096);
+        }
+    }
 };
 
 class hkpDynamicsJob : public hkJob
@@ -376,12 +393,32 @@ struct hkpAgentSectorHeader
     int m_sizeOfJobInfoInBytes;
 };
 
+enum { HK_AGENT3_AGENTS_PER_SECTOR = 3 };
+
 class __declspec(align(16)) hkpAgentBaseJob : public hkpDynamicsJob
 {
 public:
+    enum
+    {
+        MAX_AGENT_NN_ENTRIES_PER_TASK = 16
+    };
+
+    hkpAgentBaseJob(hkpDynamicsJob const & other, unsigned short size, hkStepInfo const & stepInfo, void *const * elements, int numElements, int maxElementsPerTask, hkpDynamicsJob::JobSubType subType)
+        : hkpDynamicsJob(subType, size, other, HK_JOB_SPU_TYPE_ENABLED)
+        , m_stepInfo(stepInfo)
+    {
+        m_islandIndex = other.m_islandIndex;
+        m_sectorIndex = 0;
+        m_entries = elements;
+        m_numEntries = static_cast<hkUint16>(numElements);
+        m_maxEntriesPerJob = static_cast<hkUint16>(maxElementsPerTask);
+        m_sectorHeader = HK_NULL;
+    }
+
     hkpAgentSectorHeader * m_sectorHeader;
     unsigned short m_sectorIndex;
-    __declspec(align(4)) unsigned short m_numEntries;
+    unsigned short m_numAgentSectorHeaders;
+    unsigned short m_numEntries;
     unsigned short m_maxEntriesPerJob;
     void const * const * m_entries;
     hkStepInfo m_stepInfo;
@@ -390,6 +427,25 @@ public:
 class __declspec(align(16)) hkpAgentSectorJob : public hkpAgentBaseJob
 {
 public:
+    static void * operator new(unsigned int n, void * ptr)
+    {
+        if (n != sizeof(hkpAgentSectorJob) && hkSingleton<hkError>::getInstance().message(
+            hkError::MESSAGE_ASSERT, 0x77bb90a1, "n == sizeof(hkpAgentSectorJob)",
+            "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/World/Simulation/Multithreaded/hkpDynamicsJobs.h", 395))
+        {
+            __debugbreak();
+        }
+        return ptr;
+    }
+
+    hkpAgentSectorJob(hkpBroadPhaseJob const & other, hkStepInfo const & stepInfo, hkpAgentNnSector *const * sectors, int numSectors, int maxSectorsPerTask, int bytesUsedInLastSector)
+        : hkpAgentBaseJob(other, sizeof(hkpAgentSectorJob), stepInfo, reinterpret_cast<void *const *>(sectors), numSectors, maxSectorsPerTask, hkpDynamicsJob::DYNAMICS_JOB_AGENT_SECTOR)
+    {
+        m_jobType = HK_JOB_TYPE_COLLIDE;
+        m_numEntriesProcessed = 0;
+        m_maxNumEntries = static_cast<hkUint16>(bytesUsedInLastSector);
+    }
+
     hkJobQueue::JobPopFuncResult popJobTask(hkpAgentSectorJob & out);
 
     int m_numEntriesProcessed;

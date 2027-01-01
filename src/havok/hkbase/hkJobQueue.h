@@ -15,6 +15,8 @@
 
 enum hkJobType
 {
+    HK_JOB_TYPE_DYNAMICS = 0,
+    HK_JOB_TYPE_COLLIDE = 1,
     HK_JOB_TYPE_COLLISION_QUERY = 2,
     HK_JOB_TYPE_ALL = 11
 };
@@ -67,6 +69,7 @@ public:
     void addJob(hkJob & job, JobPriority priority);
     void addJobQueueLocked(DynamicData * data, JobQueueEntry const & job, JobPriority priority);
     JobStatus finishJobAndGetNextJob(const JobQueueEntry * oldJob, JobQueueEntry & nextJob, WaitStatus wait);
+    JobStatus finishAddAndGetNextJob(hkJobType jobType, JobPriority priority, JobQueueEntry & job, WaitStatus wait);
     enum JobPopFuncResult { POP_QUEUE_ENTRY, DO_NOT_POP_QUEUE_ENTRY };
     enum JobCreationStatus { JOB_CREATED, NO_JOB_CREATED };
 

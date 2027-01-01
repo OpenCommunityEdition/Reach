@@ -1,0 +1,124 @@
+{
+  "cluster": "hkpWingedEdge",
+  "description": "havok/hkpinternal/hkpWingedEdge.cpp (16 functions, 5236 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpWingedEdge.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpinternal/hkpWingedEdge.h"
+  ],
+  "functions": [
+    {
+      "name": "?codeBegin@hkpWingedEdge@@SAXXZ",
+      "symbol": "?codeBegin@hkpWingedEdge@@SAXXZ",
+      "rva": "0x84810440",
+      "size_bytes": 4,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "?findVisibleTriangles@hkpWingedEdge@@IAA?AW4WingedEdgeStatus@1@PAUTriangle@1@ABVhkVector4@@AAV?$hkPadSpu@H@@AAV?$hkPadSpu@PAUEdge@hkpWingedEdge@@@@@Z",
+      "symbol": "?findVisibleTriangles@hkpWingedEdge@@IAA?AW4WingedEdgeStatus@1@PAUTriangle@1@ABVhkVector4@@AAV?$hkPadSpu@H@@AAV?$hkPadSpu@PAUEdge@hkpWingedEdge@@@@@Z",
+      "rva": "0x84810448",
+      "size_bytes": 664,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "?patchInBoundaryToPointOfViewExpansion@hkpWingedEdge@@QAA?AW4WingedEdgeStatus@1@HPAUEdge@1@PAUVertex@1@@Z",
+      "symbol": "?patchInBoundaryToPointOfViewExpansion@hkpWingedEdge@@QAA?AW4WingedEdgeStatus@1@HPAUEdge@1@PAUVertex@1@@Z",
+      "rva": "0x848106e0",
+      "size_bytes": 208,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "?addTetrahedron@hkpWingedEdge@@IAAXXZ",
+      "symbol": "?addTetrahedron@hkpWingedEdge@@IAAXXZ",
+      "rva": "0x848107b0",
+      "size_bytes": 696,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "?calculateTriangleData@Triangle@hkpWingedEdge@@QAAXXZ",
+      "symbol": "?calculateTriangleData@Triangle@hkpWingedEdge@@QAAXXZ",
+      "rva": "0x84810a68",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "?codeEnd@hkpWingedEdge@@SAXXZ",
+      "symbol": "?codeEnd@hkpWingedEdge@@SAXXZ",
+      "rva": "0x84810b18",
+      "size_bytes": 4,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "?findTriangleNearestOrigin@hkpWingedEdge@@QAAPAUTriangle@1@PAU21@@Z",
+      "symbol": "?findTriangleNearestOrigin@hkpWingedEdge@@QAAPAUTriangle@1@PAU21@@Z",
+      "rva": "0x84810b20",
+      "size_bytes": 600,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "?find2ClosestMultiTriangles@hkpWingedEdge@@SAXAAV1@0AAVhkVector4@@AAPAUTriangle@1@2@Z",
+      "symbol": "?find2ClosestMultiTriangles@hkpWingedEdge@@SAXAAV1@0AAVhkVector4@@AAPAUTriangle@1@2@Z",
+      "rva": "0x84810d78",
+      "size_bytes": 1228,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "?validate@hkpWingedEdge@@IAAXXZ",
+      "symbol": "?validate@hkpWingedEdge@@IAAXXZ",
+      "rva": "0x84811248",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "?allocateTriangles@hkpWingedEdge@@IAAXHPAPAUTriangle@1@@Z",
+      "symbol": "?allocateTriangles@hkpWingedEdge@@IAAXHPAPAUTriangle@1@@Z",
+      "rva": "0x84811250",
+      "size_bytes": 436,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "?initializePolytopeExpansion@hkpWingedEdge@@IAA?AW4WingedEdgeStatus@1@PAPAUTriangle@1@HPAUEdge@1@AAPAUVertex@1@@Z",
+      "symbol": "?initializePolytopeExpansion@hkpWingedEdge@@IAA?AW4WingedEdgeStatus@1@PAPAUTriangle@1@HPAUEdge@1@AAPAUVertex@1@@Z",
+      "rva": "0x84811408",
+      "size_bytes": 756,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "?resetTriangleAndVertexStates@hkpWingedEdge@@IAAXXZ",
+      "symbol": "?resetTriangleAndVertexStates@hkpWingedEdge@@IAAXXZ",
+      "rva": "0x84811700",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "?calculateTriangleDataWithCheck@Triangle@hkpWingedEdge@@QAA?AW4hkResult@@ABVhkVector4@@00@Z",
+      "symbol": "?calculateTriangleDataWithCheck@Triangle@hkpWingedEdge@@QAA?AW4hkResult@@ABVhkVector4@@00@Z",
+      "rva": "0x848117c8",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@UVertex@hkpWingedEdge@@@@YAPAUVertex@hkpWingedEdge@@PAU01@J@Z",
+      "symbol": "??$hkAddByteOffset@UVertex@hkpWingedEdge@@@@YAPAUVertex@hkpWingedEdge@@PAU01@J@Z",
+      "rva": "0x84811888",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@UTriangle@hkpWingedEdge@@@@YAPAUTriangle@hkpWingedEdge@@PAU01@J@Z",
+      "symbol": "??$hkAddByteOffset@UTriangle@hkpWingedEdge@@@@YAPAUTriangle@hkpWingedEdge@@PAU01@J@Z",
+      "rva": "0x848118a0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@UEdge@hkpWingedEdge@@@@YAPAUEdge@hkpWingedEdge@@PAU01@J@Z",
+      "symbol": "??$hkAddByteOffset@UEdge@hkpWingedEdge@@@@YAPAUEdge@hkpWingedEdge@@PAU01@J@Z",
+      "rva": "0x848118b8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpinternal/hkpWingedEdge.cpp"
+    }
+  ]
+}

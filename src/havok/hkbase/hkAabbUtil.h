@@ -17,6 +17,9 @@ class hkAabbUtil
 {
 public:
     struct OffsetAabbInput;
+    static void calcAabb(float const * vertices, int numVertices, int stride, hkAabb & bounds);
+    static void calcAabb(hkVector4 const * vertices, int numVertices, hkAabb & bounds);
+    static void calcAabb(hkVector4 const * const * vertices, int numVertices, hkAabb & bounds);
     static void initOffsetAabbInput(hkMotionState const * motionState, OffsetAabbInput & input);
     static void sweepOffsetAabb(OffsetAabbInput const & input, hkAabb const & aabbIn, hkAabb & aabbOut);
     static void sweepAabb(hkMotionState const * motionState, float tolerance, hkAabb const & aabbIn, hkAabb & aabbOut);

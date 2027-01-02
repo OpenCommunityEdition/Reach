@@ -12,6 +12,187 @@
 
 /* ---------- public code */
 
+#include <ppcintrinsics.h>
+#include "havok/hkbase/hkVector4.h"
+#include "havok/hkbase/hkAabbUtilInline.h"
+#include "havok/hkbase/hkRotation.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkRadixSort.h"
+#include "havok/hkbase/hkError.h"
+
+#define __FILE_HAVOK__ ".\\Types\\Geometry\\Aabb\\hkAabbUtil.cpp"
+
+extern __vector4 const hkQuadReal1111;
+
+template<typename T>
+inline void hkPadSpu<T>::operator=(T value)
+{
+    m_value = value;
+}
+
+void hkAabbUtil::calcAabb(float const * vertices, int numVertices, int stride, hkAabb & bounds)
+{
+    hkVector4 minimum;
+    minimum.load3(vertices);
+    hkVector4 maximum;
+    maximum = minimum;
+    for (int i = 1; i < numVertices; ++i)
+    {
+        hkVector4 v;
+        v.load3(hkAddByteOffsetConst(vertices, i * stride));
+        minimum.setMin4(minimum, v);
+        maximum.setMax4(maximum, v);
+    }
+    bounds.m_min.setXYZ0(minimum);
+    bounds.m_max.setXYZ0(maximum);
+}
+
+void hkAabbUtil::calcAabb(hkVector4 const * vertices, int numVertices, hkAabb & bounds)
+{
+    if (numVertices == 0)
+    {
+        bounds.setEmpty();
+        return;
+    }
+    hkVector4 minimum;
+    minimum = vertices[0];
+    hkVector4 maximum;
+    maximum = minimum;
+    for (int i = 1; i < numVertices; ++i)
+    {
+        hkVector4 v = vertices[i];
+        minimum.setMin4(minimum, v);
+        maximum.setMax4(maximum, v);
+    }
+    bounds.m_min.setXYZ0(minimum);
+    bounds.m_max.setXYZ0(maximum);
+}
+
+void hkAabbUtil::calcAabb(hkVector4 const * const * vertices, int numVertices, hkAabb & bounds)
+{
+    if (numVertices == 0)
+    {
+        bounds.setEmpty();
+        return;
+    }
+    bounds.m_min = *vertices[0];
+    bounds.m_max = *vertices[0];
+    for (int i = 1; i < numVertices; ++i)
+    {
+        bounds.m_min.setMin4(*vertices[i], bounds.m_min);
+        bounds.m_max.setMax4(*vertices[i], bounds.m_max);
+    }
+    bounds.m_min(3) = 0.0f;
+    bounds.m_max(3) = 0.0f;
+}
+
+void hkAabbUtil::initOffsetAabbInput(hkMotionState const * motionState, OffsetAabbInput & input)
+{
+    input.m_motionState = motionState;
+    input.m_endTransform.setInverse(motionState->getTransform());
+    hkSweptTransform const & sweptTransform = motionState->getSweptTransform();
+    sweptTransform._approxTransformAt(sweptTransform.getBaseTime(), input.m_startTransform);
+    if (sweptTransform.getInvDeltaTime() != 0.0f)
+    {
+        float dt = 1.0f / sweptTransform.getInvDeltaTime();
+        float angle = motionState->m_deltaAngle(3);
+        if (angle <= 0.392699093f)
+        {
+            float cosAngle = 1.0f - angle * angle * 0.5f;
+            input.m_transforms[0] = input.m_startTransform;
+            input.m_transforms[0].getTranslation()(3) = 1.0f / cosAngle;
+            input.m_numTransforms = 1;
+            return;
+        }
+        if (angle <= 0.785398185f)
+        {
+            float time = sweptTransform.getBaseTime() + 0.5f * dt;
+            motionState->getSweptTransform()._approxTransformAt(time, input.m_transforms[0]);
+            float cosHalfAngle = 1.0f - angle * angle * 0.25f * 0.5f;
+            input.m_transforms[0].getTranslation()(3) = 1.0f / cosHalfAngle;
+            input.m_numTransforms = 1;
+            return;
+        }
+
+        {
+            float numSteps = (angle + 0.392699093f) / 0.392699093f;
+            float invNumSteps = 1.0f / numSteps;
+            input.m_numTransforms = 0;
+            for (float i = 1.0f; i < numSteps; i += 2.0f)
+            {
+                float time = sweptTransform.getBaseTime() + i * invNumSteps * dt;
+#line 117
+                HK_ASSERT2(0xad7644aa, input.m_numTransforms < 4, "The fixed-capacity Transforms array to small. Make it larger.");
+                hkTransform & transform = input.m_transforms[input.m_numTransforms];
+                input.m_numTransforms = input.m_numTransforms + 1;
+                motionState->getSweptTransform()._approxTransformAt(time, transform);
+                transform.getTranslation()(3) = 1.0824f;
+            }
+        }
+    }
+    else
+    {
+        input.m_numTransforms = 0;
+    }
+}
+
+inline void hkVector4::load3(float const * values)
+{
+    hkVector4 & v = *this;
+    v(0) = values[0];
+    v(1) = values[1];
+    v(2) = values[2];
+}
+
+inline float hkSweptTransform::getBaseTime() const
+{
+    return m_centerOfMass0(3);
+}
+
+inline float hkSweptTransform::getInvDeltaTime() const
+{
+    return m_centerOfMass1(3);
+}
+
+inline void hkSweptTransform::_approxTransformAt(float time, hkTransform & result) const
+{
+    hkSimdReal t = hkSimdReal::create((time - getBaseTime()) * getInvDeltaTime());
+    hkQuaternion rotation;
+    rotation.m_vec.setInterpolate4(m_rotation0.m_vec, m_rotation1.m_vec, t);
+    rotation.m_vec.normalize4();
+    result.setRotation(rotation);
+    result.getTranslation().setInterpolate4(m_centerOfMass0, m_centerOfMass1, t);
+    hkVector4 offset;
+    offset._setRotatedDir(result.getRotation(), m_centerOfMassLocal);
+    result.getTranslation().sub4(offset);
+}
+
+inline hkSimdReal hkSimdReal::create(float value)
+{
+    hkSimdReal result;
+    result.set(value);
+    return result;
+}
+
+inline void hkSimdReal::set(float const & value)
+{
+    *reinterpret_cast<__vector4 *>(m_real) = __lvlx(&value, 0);
+    *reinterpret_cast<__vector4 *>(m_real) = __vspltw(*reinterpret_cast<__vector4 *>(m_real), 0);
+}
+
+inline void hkVector4::setInterpolate4(hkVector4 const & a, hkVector4 const & b, hkSimdReal const & t)
+{
+    __vector4 tVec = __vspltw(t.getQuad(), 0);
+    __vector4 sVec = __vsubfp(hkQuadReal1111, tVec);
+    __vector4 pVec = __vmulfp(sVec, *reinterpret_cast<__vector4 const *>(a.m_quad));
+    *reinterpret_cast<__vector4 *>(m_quad) = __vmaddfp(tVec, *reinterpret_cast<__vector4 const *>(b.m_quad), pVec);
+}
+
+inline void hkTransform::setRotation(hkQuaternion const & rotation)
+{
+    m_rotation.set(rotation);
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */

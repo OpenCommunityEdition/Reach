@@ -1251,10 +1251,27 @@ namespace {
     if not ok28:
         failures.append(f"Test 28: hk={ok28_pos_hk} eh={ok28_pos_eh} src={ok28_neg_src} src2={ok28_neg_src2} hkom={ok28_neg_hkomaha} glob={ok28_neg_global} low={ok28_neg_lower} lowg={ok28_neg_lower_g} o2={ok28_neg_o2}")
 
+    # Test 29: (ac) op=31 xop=519 (lvlx) in bounded_leaf_extent pos/neg
+    lvlx_raw, _ = pe.read_span(".text", 0x83EC3978, 0x83EC39C8)
+    ok29_pos = (
+        struct.unpack_from(">I", lvlx_raw, 0x0C)[0] == 0x7C005C0E
+        and bounded_leaf_extent(lvlx_raw, 0, len(lvlx_raw)) == 80
+    )
+    lvlx_neg_bl = bytearray(lvlx_raw)
+    struct.pack_into(">I", lvlx_neg_bl, 0x0C, 0x48000005)
+    ok29_neg_bl = bounded_leaf_extent(bytes(lvlx_neg_bl), 0, len(lvlx_neg_bl)) is None
+    lvlx_neg_xop = bytearray(lvlx_raw)
+    struct.pack_into(">I", lvlx_neg_xop, 0x0C, (31 << 26) | (520 << 1))
+    ok29_neg_xop = bounded_leaf_extent(bytes(lvlx_neg_xop), 0, len(lvlx_neg_xop)) is None
+    ok29 = ok29_pos and ok29_neg_bl and ok29_neg_xop
+    print(f"[TEST 29: (ac) lvlx (op31/519) pos/neg   ] {'PASS' if ok29 else 'FAIL'} -> pos={ok29_pos}, bl={ok29_neg_bl}, xop={ok29_neg_xop}")
+    if not ok29:
+        failures.append(f"Test 29: pos={ok29_pos} bl={ok29_neg_bl} xop={ok29_neg_xop}")
+
     if failures:
         print(f"\nOVERALL PPC ORACLE TEST SUITE: FAIL ({len(failures)} failures)")
         return 1
-    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (30/30 positive & negative-control assertions verified)")
+    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (31/31 positive & negative-control assertions verified)")
     return 0
 
 

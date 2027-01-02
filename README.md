@@ -20,20 +20,31 @@ Supported versions:
 
 ## Progress
 
-<!-- progress: updated from clusters/*/cluster.json + symbols.txt + reach.json -->
+<!-- progress: updated from clusters/*/cluster.json + symbols.txt + reach.json + profiles/*.json -->
 ### In progress
 
-| Version | Program | Code matched | Functions | TUs complete |
-|---|---|---|--:|--:|
-| **tag_debug_jul11** | `halo3_tag_debug.exe`, Jul 11 2011 (game `source/`) | `█████████░░░░░░░░░░░` **46.7%** | 64,798 / 124,842 | 1,526 / 2,063 |
-| **tag_debug_jul11** | `halo3_tag_debug.exe`, Jul 11 2011 (whole exe) | `████████░░░░░░░░░░░░` **41.7%** | 83,087 / 168,924 | 2,235 / 3,807 |
+| Profile | Build / Scope | Code matched | Functions / RVAs | TUs complete | Exact bytes |
+|---|---|---|--:|--:|--:|
+| **tag_debug** (default) | `halo3_tag_debug.exe`, Jul 11 2011 (game `source/`) | `█████████░░░░░░░░░░░` **46.6%** | 64,573 / 124,842 | 1,526 / 2,063 | 11,681,700 |
+| **tag_debug** (default) | `halo3_tag_debug.exe`, Jul 11 2011 (whole exe) | `████████░░░░░░░░░░░░` **42.4%** | 84,100 / 168,728 | 2,247 / 3,807 | 15,009,936 |
+| **cache_debug** | Cache Debug (Jun 24 2010) (`Od_DEBUG`) | `██░░░░░░░░░░░░░░░░░░` **10.8%** | 18,961 / 140,473 | 472 / 811 TUs | 3,126,912 |
+| **cache_play** | Cache Play (Oct 25 2010) (`O2_NDEBUG`) | `░░░░░░░░░░░░░░░░░░░░` **0.8%** | 2,360 / 72,501 | 43 / 793 TUs | 128,352 |
+| **cache_profile** | Cache Profile (Oct 25 2010) (`O2_NDEBUG`) | `░░░░░░░░░░░░░░░░░░░░` **0.5%** | 908 / 60,016 | 15 / 392 TUs | 52,268 |
+| **cache_release** | Cache Release (Jun 24 2010) (`O2_NDEBUG`) | `░░░░░░░░░░░░░░░░░░░░` **0.6%** | 862 / 43,547 | 11 / 365 TUs | 50,752 |
+| **cache_test** | Cache Test (Oct 25 2010) (`O2_NDEBUG`) | `░░░░░░░░░░░░░░░░░░░░` **0.8%** | 2,500 / 73,650 | 49 / 805 TUs | 141,660 |
+| **tag_play** | Tag Play (Jul 07 2011) (`O2_NDEBUG`) | `░░░░░░░░░░░░░░░░░░░░` **1.2%** | 7,365 / 153,662 | 43 / 806 TUs | 254,812 |
+| **tag_test** | Tag Test (Oct 25 2010) (`O2_NDEBUG`) | `░░░░░░░░░░░░░░░░░░░░` **1.2%** | 7,725 / 154,968 | 47 / 816 TUs | 280,432 |
 
-- **Committed progress (`2,235` TUs + `22` upstream baseline TUs):**
-  - **Game code (`source/`):** `11,708,076 / 25,052,184` exact `symbols.txt` sized bytes (**46.7%**, `11.17 MiB`) · `64,798 / 124,842` functions (**51.9%**: `51,793` sized + `13,005` leaf) · `1,526 / 2,063` TUs (**74.0%**).
-  - **Havok (`havok/`):** `3,061,820` exact `symbols.txt` sized bytes · `18,289` functions (`14,262` sized + `4,027` leaf) · `709 / 812` TUs (**87.3%**).
-  - **Whole executable (incl. Havok, XDK, CRT, third-party):** `14,769,896 / 35,429,960` exact `symbols.txt` sized bytes (**41.7%**, `14.09 MiB`) · `83,087 / 168,924` functions (**49.2%**) · `2,235 / 3,807` TUs (**58.7%**).
-- **Remaining:** `537` game `source/` TUs (`12.73 MiB` sized `.text` / `60,044` functions) plus `1,035` Havok/XDK/CRT/third-party TUs (`6.98 MiB` sized `.text`).
-- **Verification:** Compiler-oracle `BYTE_MATCH` verified with XDK 9328 (`cl.exe` v15.00.8153 `/Od`) against `halo3_tag_debug.exe` at commit `c5c17ad4` (zero padding/alignment bytes counted; `symbols.txt` sizes used directly for exact sized totals). Per-cluster `cluster-status.json` files are generated locally rather than tracked in git.
+- **Committed `tag_debug` progress (`2,247` clusters = `1,526` `source/` + `721` `havok/` + `0` other, plus `22` upstream baseline TUs):**
+  - **Manifest vs measured bytes:** `15,657,716` manifest bytes / `15,627,236` measured bytes (inherited `-30,480 B` legacy offset; zero new manifest inflation).
+  - **Game code (`source/`):** `11,681,700 / 25,052,184` exact `symbols.txt` sized bytes (**46.6%**, `11.14 MiB`) · `64,573 / 124,842` RVAs · `1,526 / 2,063` TUs.
+  - **Havok (`havok/`):** `3,328,236` exact `symbols.txt` sized bytes (`3,486,320` manifest B) · `19,527` RVAs · `721` TUs.
+  - **Whole executable (`tag_debug`):** `15,009,936 / 35,359,380` exact `symbols.txt` sized bytes (**42.4%**, `14.31 MiB`) · `84,100 / 168,728` RVAs · `2,247 / 3,807` TUs.
+- **Multi-profile verification:**
+  - Default (`tag_debug`): `py tools/verify_all.py` (or `--profile tag_debug`)
+  - Specific profile: `py tools/verify_all.py --profile tag_play` (`tag_play`, `tag_test`, `cache_debug`, `cache_play`, `cache_profile`, `cache_test`, `cache_release`)
+  - All profiles: `py tools/verify_all.py --profiles all` (non-default profiles write strictly isolated outputs under `build/profiles/<profile>/` and never touch `tag_debug` status files)
+- **Verification:** Compiler-oracle `BYTE_MATCH` verified with XDK 9328 (`cl.exe` v15.00.8153 `/Od` on debug, calibrated `/O2 /Ob2` on play/test/profile/release) at commit `wave64a` (zero padding/alignment bytes counted). Per-cluster `cluster-status.json` files are generated locally rather than tracked in git.
 <!-- /progress -->
 
 ## License

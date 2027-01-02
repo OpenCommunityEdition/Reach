@@ -1,0 +1,63 @@
+{
+  "profile": "cache_debug",
+  "label": "Cache Debug (Jun 24 2010)",
+  "mode": "binary_verified",
+  "source_archive": "2010-06-24/halo3_cache_debug.xex",
+  "asset_dir": "F:\\Halo Reach-matching\\orig_profiles\\cache_debug",
+  "target_pe": "F:\\Halo Reach-matching\\orig_profiles\\cache_debug\\halo3_cache_debug.exe",
+  "target_pe_sha256": "83682bae26020db18badc00a426a4f44b5f253d59e830c4d6b28d1d1bacf52b0",
+  "target_map": "F:\\Halo Reach-matching\\orig_profiles\\cache_debug\\halo3_cache_debug.map",
+  "target_map_sha256": "918d908c80e6eb713ad9ebf90e51097e17a070dade287e190ac5ad7d6bfdeb51",
+  "splits_txt": "F:\\Halo Reach-matching\\orig_profiles\\cache_debug\\splits.txt",
+  "splits_txt_sha256": "233e00b8d7080a5370759b1f43c24c407bb2a50293f3a181cd5630b4ca976e54",
+  "symbols_txt": "F:\\Halo Reach-matching\\orig_profiles\\cache_debug\\symbols.txt",
+  "symbols_txt_sha256": "9a4f16e5f70be52e31e43b53e58c9fcdae9cf08bad27573491884aa3c7c895a9",
+  "pe_timestamp": "0x4c4aaea3",
+  "pe_date_utc": "2010-07-24 09:13:07 UTC",
+  "build_string": null,
+  "rich_compiler_builds": {
+    "10224": 25,
+    "8153": 3489
+  },
+  "total_text_functions": 140473,
+  "total_text_sized_bytes": 29074968,
+  "split_units": 1750,
+  "locked_compile_flags": [
+    "/Isrc",
+    "/Isrc\\source",
+    "/D_XBOX",
+    "/nologo",
+    "/c",
+    "/DWIN32",
+    "/D_CONSOLE",
+    "/D_MBCS",
+    "/DNULL=0",
+    "/DNOT_IMPLEMENTED=__assume(0)",
+    "/Dmangled_ppc=(void)",
+    "/GF",
+    "/Od",
+    "/D_DEBUG"
+  ],
+  "calibrated": true,
+  "baseline_summary": {
+    "profile": "cache_debug",
+    "exact_tus": 472,
+    "partial_tus": 335,
+    "zero_tus": 4,
+    "checked_tus": 811,
+    "matched_rvas": 18961,
+    "matched_bytes": 3126912,
+    "present_funcs": 21022,
+    "seen_funcs": 21023,
+    "elapsed_s": 210.0
+  },
+  "calibration_flagset": "Od_DEBUG",
+  "calibration_summary": {
+    "matched_funcs": 18,
+    "present_funcs": 22,
+    "total_funcs": 22,
+    "matched_bytes": 2700,
+    "exact_tus": 9,
+    "seen_tus": 11
+  }
+}

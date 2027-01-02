@@ -495,19 +495,21 @@ def check_verifier_gate(
     baseline_verified_bytes: int,
     *,
     require_full_cluster_match: bool = True,
+    profile: str = "tag_debug",
 ) -> tuple[bool, dict[str, Any], str]:
     """Gate 3: Run `main`'s immutable XDK 9328 compiler-oracle verifier on the worktree."""
     target_list = [target_cluster] if isinstance(target_cluster, str) else list(target_cluster)
     if not target_list:
         raise ValueError("check_verifier_gate requires at least one target cluster.")
 
-    ctx = load_verified_context(MAIN_ROOT)
+    ctx = load_verified_context(MAIN_ROOT, profile=profile)
     ledger = verify_workspace(
         worktree_root=worktree_path,
         main_root=MAIN_ROOT,
         ctx=ctx,
         write_outputs=True,
         extra_lint_paths=touched_files,
+        profile=profile,
     )
     if ledger["anti_cheat_violations"]:
         return False, ledger, f"Verifier anti-cheat failure: {ledger['anti_cheat_violations'][0]}"
@@ -847,9 +849,12 @@ def main() -> int:
     parser.add_argument("--effort", default=None, help="Optional reasoning effort passed to `agy`.")
     parser.add_argument("--dry-run", action="store_true", help="Run worker and all 4 gates without merging onto main.")
     parser.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER_PATH, help="Director ledger JSON path.")
+    parser.add_argument("--profile", default="tag_debug", help="Verification profile name (default: tag_debug).")
     args = parser.parse_args()
 
     ticket = json.loads(args.ticket_json.read_text(encoding="utf-8"))
+    if args.profile and args.profile != "tag_debug":
+        ticket["profile"] = args.profile
     if args.model is not None:
         ticket["model"] = args.model
     if args.effort is not None:

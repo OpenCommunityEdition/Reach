@@ -14,6 +14,7 @@ public:
     struct __vector4 & getQuad();
     hkSimdReal();
     hkSimdReal(struct __vector4 const & value);
+    void set(float const & value);
     struct __vector4 const & getQuad() const;
     static hkSimdReal create(float value);
     hkSimdReal(float const & value);

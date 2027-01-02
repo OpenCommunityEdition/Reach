@@ -32,31 +32,101 @@ from ppc_coff_oracle import (  # noqa: E402
 )
 
 
-def load_verified_context(main_root: Path) -> dict[str, Any]:
-    """Load and SHA-256-verify reach.json, PE, map, symbols, splits, and cl.exe."""
-    main_root = main_root.resolve()
-    cfg = json.loads((main_root / "reach.json").read_text(encoding="utf-8"))
+def list_profiles(main_root: Path) -> list[str]:
+    """Return available verification profiles, with tag_debug always first."""
+    names = ["tag_debug"]
+    pdir = main_root / "profiles"
+    if pdir.is_dir():
+        for pj in sorted(pdir.glob("*.json")):
+            if pj.stem != "tag_debug" and pj.stem not in names:
+                names.append(pj.stem)
+    return names
 
-    cl_exe = (main_root / cfg["toolchain"]["cl_exe"]).resolve()
+
+def load_verified_context(
+    main_root: Path,
+    profile: str = "tag_debug",
+    asset_root: Path | None = None,
+) -> dict[str, Any]:
+    """Load and SHA-256-verify profile config, PE, map, symbols, splits, and cl.exe."""
+    main_root = main_root.resolve()
+    aroot = asset_root.resolve() if asset_root is not None else main_root
+    base_cfg = json.loads((main_root / "reach.json").read_text(encoding="utf-8"))
+
+    cl_exe = (aroot / base_cfg["toolchain"]["cl_exe"]).resolve()
     if not cl_exe.is_file():
         raise FileNotFoundError(f"Pinned XDK compiler missing: {cl_exe}")
     cl_sha = sha256_file(cl_exe)
-    if cl_sha.lower() != cfg["toolchain"]["cl_exe_sha256"].lower():
-        raise ValueError(f"cl.exe SHA-256 mismatch: {cl_sha} != {cfg['toolchain']['cl_exe_sha256']}")
+    if cl_sha.lower() != base_cfg["toolchain"]["cl_exe_sha256"].lower():
+        raise ValueError(f"cl.exe SHA-256 mismatch: {cl_sha} != {base_cfg['toolchain']['cl_exe_sha256']}")
 
-    map_path = (main_root / cfg["target_map"]).resolve()
-    map_sha = sha256_file(map_path)
-    if map_sha.lower() != cfg["target_map_sha256"].lower():
-        raise ValueError(f"map SHA-256 mismatch: {map_sha} != {cfg['target_map_sha256']}")
-
-    pe = PPCPEImage(main_root / cfg["target_pe"], cfg["target_pe_sha256"])
-    splits = parse_splits(main_root / cfg["splits_txt"], cfg["splits_txt_sha256"])
-    anchors, sorted_func_vas = parse_symbols(main_root / cfg["symbols_txt"], cfg["symbols_txt_sha256"])
-    xdk_include = (main_root / cfg["toolchain"]["xdk_include_rel"]).resolve()
+    xdk_include = (aroot / base_cfg["toolchain"]["xdk_include_rel"]).resolve()
     if not xdk_include.is_dir():
         raise FileNotFoundError(f"Pinned XDK include directory missing: {xdk_include}")
 
+    if profile == "tag_debug":
+        cfg = base_cfg
+        map_path = (aroot / cfg["target_map"]).resolve()
+        map_sha = sha256_file(map_path)
+        if map_sha.lower() != cfg["target_map_sha256"].lower():
+            raise ValueError(f"map SHA-256 mismatch: {map_sha} != {cfg['target_map_sha256']}")
+
+        pe = PPCPEImage(aroot / cfg["target_pe"], cfg["target_pe_sha256"])
+        splits = parse_splits(main_root / cfg["splits_txt"], cfg["splits_txt_sha256"])
+        anchors, sorted_func_vas = parse_symbols(main_root / cfg["symbols_txt"], cfg["symbols_txt_sha256"])
+        return {
+            "profile": "tag_debug",
+            "mode": "binary_verified",
+            "main_root": main_root,
+            "cfg": cfg,
+            "cl_exe": cl_exe,
+            "xdk_include": xdk_include,
+            "pe": pe,
+            "splits": splits,
+            "anchors": anchors,
+            "sorted_func_vas": sorted_func_vas,
+        }
+
+    prof_path = main_root / "profiles" / f"{profile}.json"
+    if not prof_path.is_file():
+        raise FileNotFoundError(f"Unknown profile '{profile}' (missing {prof_path})")
+    pcfg = json.loads(prof_path.read_text(encoding="utf-8"))
+    mode = pcfg.get("mode", "binary_verified")
+    cfg = dict(base_cfg)
+    cfg["profile"] = profile
+    cfg["version"] = profile
+    cfg["locked_compile_flags"] = list(pcfg["locked_compile_flags"])
+    cfg["upstream_baseline"] = pcfg.get(
+        "upstream_baseline",
+        {"source": profile, "matched_functions": 0, "unique_bodies": 0, "matched_text_bytes": 0},
+    )
+
+    pe_path = Path(pcfg["target_pe"]) if pcfg.get("target_pe") else None
+    if mode == "compile_only" or pe_path is None or not pe_path.is_file():
+        return {
+            "profile": profile,
+            "mode": "compile_only",
+            "main_root": main_root,
+            "cfg": cfg,
+            "cl_exe": cl_exe,
+            "xdk_include": xdk_include,
+            "pe": None,
+            "splits": {},
+            "anchors": {},
+            "sorted_func_vas": [],
+        }
+
+    map_path = Path(pcfg["target_map"])
+    map_sha = sha256_file(map_path)
+    if map_sha.lower() != pcfg["target_map_sha256"].lower():
+        raise ValueError(f"[{profile}] map SHA-256 mismatch: {map_sha} != {pcfg['target_map_sha256']}")
+
+    pe = PPCPEImage(pe_path, pcfg["target_pe_sha256"])
+    splits = parse_splits(Path(pcfg["splits_txt"]), pcfg["splits_txt_sha256"])
+    anchors, sorted_func_vas = parse_symbols(Path(pcfg["symbols_txt"]), pcfg["symbols_txt_sha256"])
     return {
+        "profile": profile,
+        "mode": "binary_verified",
         "main_root": main_root,
         "cfg": cfg,
         "cl_exe": cl_exe,
@@ -135,17 +205,44 @@ def verify_workspace(
     write_outputs: bool = True,
     extra_lint_paths: list[str] | None = None,
     target_clusters: set[str] | None = None,
+    profile: str = "tag_debug",
+    asset_root: Path | None = None,
 ) -> dict[str, Any]:
     """Run anti-cheat + XDK 9328 compile + PPC COFF oracle across all clusters."""
     worktree_root = worktree_root.resolve()
     if ctx is None:
-        ctx = load_verified_context(main_root or Path(__file__).resolve().parent.parent)
+        ctx = load_verified_context(
+            main_root or Path(__file__).resolve().parent.parent,
+            profile=profile,
+            asset_root=asset_root,
+        )
+    active_profile = ctx.get("profile", profile)
+    is_default_profile = active_profile == "tag_debug"
     cfg = ctx["cfg"]
-    pe: PPCPEImage = ctx["pe"]
+    pe: PPCPEImage | None = ctx["pe"]
     splits = ctx["splits"]
     anchors = ctx["anchors"]
     sorted_func_vas = ctx["sorted_func_vas"]
     near_pct = float(cfg.get("near_match_threshold_pct", 90.0))
+    if pe is None or ctx.get("mode") == "compile_only":
+        violations = lint_tree(worktree_root, extra_paths=extra_lint_paths)
+        return {
+            "status": "FAIL" if violations else "PASS",
+            "profile": active_profile,
+            "mode": "compile_only",
+            "anti_cheat_violations": violations,
+            "clusters": [],
+            "updated_status_paths": [],
+            "upstream_baseline": cfg["upstream_baseline"],
+            "net_new": {
+                "total_functions": 0,
+                "byte_match_functions": 0,
+                "unique_bodies": 0,
+                "byte_match_text_bytes": 0,
+                "near_match_functions": 0,
+                "unmatched_functions": 0,
+            },
+        }
 
     # 1. Anti-cheat gate
     violations = lint_tree(worktree_root, extra_paths=extra_lint_paths)
@@ -167,7 +264,11 @@ def verify_workspace(
         }
 
     clusters_dir = worktree_root / "clusters"
-    obj_cache_dir = worktree_root / "build" / "verify_objs"
+    obj_cache_dir = (
+        worktree_root / "build" / "verify_objs"
+        if is_default_profile
+        else worktree_root / "build" / "profiles" / active_profile / "verify_objs"
+    )
     compiled_objs: dict[str, tuple[bool, list[str], str, Path]] = {}
 
     seen_matched_vas: dict[int, int] = {}
@@ -294,7 +395,7 @@ def verify_workspace(
                 "compile_errors": sorted(set(c_compile_errors)),
                 "functions": func_entries,
             }
-            if write_outputs:
+            if write_outputs and is_default_profile:
                 st_path = cdir / "cluster-status.json"
                 st_path.write_text(json.dumps(cluster_status, indent=2) + "\n", encoding="utf-8")
                 updated_status_paths.append(st_path.relative_to(worktree_root).as_posix())
@@ -304,6 +405,8 @@ def verify_workspace(
     baseline = cfg["upstream_baseline"]
     ledger = {
         "status": "FAIL" if hard_fail else "PASS",
+        "profile": active_profile,
+        "mode": ctx.get("mode", "binary_verified"),
         "target_pe_sha256": pe.sha256,
         "compiler_version": cfg["toolchain"]["compiler_version"],
         "anti_cheat_violations": [],
@@ -327,7 +430,11 @@ def verify_workspace(
         "updated_status_paths": updated_status_paths,
     }
     if write_outputs:
-        out_ledger = worktree_root / "build" / "verification-ledger.json"
+        out_ledger = (
+            worktree_root / "build" / "verification-ledger.json"
+            if is_default_profile
+            else worktree_root / "build" / "profiles" / active_profile / "verification-ledger.json"
+        )
         out_ledger.parent.mkdir(parents=True, exist_ok=True)
         out_ledger.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
     return ledger
@@ -337,41 +444,73 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Halo Reach strict XDK 9328 compiler-oracle verifier.")
     parser.add_argument("--worktree", type=Path, default=None, help="Optional worktree root to verify.")
     parser.add_argument("--cluster", action="append", default=None, help="Verify only specific cluster(s).")
+    parser.add_argument("--profile", default="tag_debug", help="Profile to verify (default: tag_debug).")
+    parser.add_argument("--profiles", default=None, help="Set to 'all' or comma-separated profile names.")
+    parser.add_argument("--asset-root", type=Path, default=None, help="Optional root containing orig/ and XDK/.")
     args = parser.parse_args()
 
     main_root = Path(__file__).resolve().parent.parent
     wt_root = args.worktree.resolve() if args.worktree else main_root
     target_set = set(args.cluster) if args.cluster else None
 
-    ledger = verify_workspace(wt_root, main_root, target_clusters=target_set)
-    if ledger["anti_cheat_violations"]:
-        print(f"[ANTI-CHEAT] FAIL ({len(ledger['anti_cheat_violations'])} violations):")
-        for v in ledger["anti_cheat_violations"]:
-            print("  ", v)
-        return 1
+    if args.profiles:
+        if args.profiles.strip().lower() == "all":
+            prof_list = list_profiles(main_root)
+        else:
+            prof_list = [x.strip() for x in args.profiles.split(",") if x.strip()]
+    else:
+        prof_list = [args.profile]
 
-    print(f"[ANTI-CHEAT] PASS (0 violations)")
-    for cl in ledger["clusters"]:
-        print(
-            f"\n=== Cluster: {cl['cluster']} ({cl['byte_match_functions']}/{cl['total_functions']} BYTE_MATCH, "
-            f"{cl['unique_bodies']} unique bodies, {cl['byte_match_text_bytes']:,}B) ==="
+    overall_rc = 0
+    for prof in prof_list:
+        ledger = verify_workspace(
+            wt_root,
+            main_root,
+            target_clusters=target_set,
+            profile=prof,
+            asset_root=args.asset_root,
         )
-        for fn in cl["functions"]:
-            print(
-                f"  [{fn['match_status']:14s}] {fn['name']:44s} @ {fn['rva']} | "
-                f"{fn['compiled_bytes']:4d}B/{fn['size_bytes']:4d}B | {fn['match_pct']:5.1f}% | "
-                f"relocs={fn['relocations_verified']:2d} | {fn['reason']}"
-            )
+        if ledger["anti_cheat_violations"]:
+            print(f"[{prof}] [ANTI-CHEAT] FAIL ({len(ledger['anti_cheat_violations'])} violations):")
+            for v in ledger["anti_cheat_violations"]:
+                print("  ", v)
+            return 1
 
-    bl = ledger["upstream_baseline"]
-    nn = ledger["net_new"]
-    print("\n================ HALO REACH COMPILER-ORACLE VERIFICATION LEDGER ================")
-    print(f"  Upstream Baseline ({bl['source']}) : {bl['matched_functions']:4d} funcs ({bl['unique_bodies']:4d} unique) | {bl['matched_text_bytes']:7,d} .text bytes")
-    print(f"  Net-New BYTE_MATCH                    : {nn['byte_match_functions']:4d}/{nn['total_functions']:<4d} ({nn['unique_bodies']:4d} unique) | {nn['byte_match_text_bytes']:7,d} .text bytes")
-    print(f"  Net-New NEAR_MATCH (0B credited)      : {nn['near_match_functions']:4d} funcs |       0 .text bytes")
-    print(f"  Net-New UNMATCHED  (0B credited)      : {nn['unmatched_functions']:4d} funcs |       0 .text bytes")
-    print(f"  Padding / .pdata / .reloc inflated    :       0 bytes (STRICTLY BANNED)")
-    return 0 if ledger["status"] == "PASS" and nn["unmatched_functions"] == 0 and nn["near_match_functions"] == 0 else 1
+        if len(prof_list) > 1:
+            nn = ledger["net_new"]
+            print(
+                f"[{prof:14s}] mode={ledger.get('mode','?'):15s} status={ledger['status']:4s} | "
+                f"BYTE_MATCH={nn['byte_match_functions']}/{nn['total_functions']} | "
+                f"bytes={nn['byte_match_text_bytes']:,} | near={nn['near_match_functions']} unm={nn['unmatched_functions']}"
+            )
+            if ledger["status"] != "PASS" or nn["unmatched_functions"] > 0 or nn["near_match_functions"] > 0:
+                overall_rc = 1
+            continue
+
+        print(f"[ANTI-CHEAT] PASS (0 violations)")
+        for cl in ledger["clusters"]:
+            print(
+                f"\n=== Cluster: {cl['cluster']} ({cl['byte_match_functions']}/{cl['total_functions']} BYTE_MATCH, "
+                f"{cl['unique_bodies']} unique bodies, {cl['byte_match_text_bytes']:,}B) ==="
+            )
+            for fn in cl["functions"]:
+                print(
+                    f"  [{fn['match_status']:14s}] {fn['name']:44s} @ {fn['rva']} | "
+                    f"{fn['compiled_bytes']:4d}B/{fn['size_bytes']:4d}B | {fn['match_pct']:5.1f}% | "
+                    f"relocs={fn['relocations_verified']:2d} | {fn['reason']}"
+                )
+
+        bl = ledger["upstream_baseline"]
+        nn = ledger["net_new"]
+        print(f"\n================ HALO REACH COMPILER-ORACLE VERIFICATION LEDGER ({prof}) ================")
+        print(f"  Upstream Baseline ({bl['source']}) : {bl['matched_functions']:4d} funcs ({bl['unique_bodies']:4d} unique) | {bl['matched_text_bytes']:7,d} .text bytes")
+        print(f"  Net-New BYTE_MATCH                    : {nn['byte_match_functions']:4d}/{nn['total_functions']:<4d} ({nn['unique_bodies']:4d} unique) | {nn['byte_match_text_bytes']:7,d} .text bytes")
+        print(f"  Net-New NEAR_MATCH (0B credited)      : {nn['near_match_functions']:4d} funcs |       0 .text bytes")
+        print(f"  Net-New UNMATCHED  (0B credited)      : {nn['unmatched_functions']:4d} funcs |       0 .text bytes")
+        print(f"  Padding / .pdata / .reloc inflated    :       0 bytes (STRICTLY BANNED)")
+        if ledger["status"] != "PASS" or nn["unmatched_functions"] > 0 or nn["near_match_functions"] > 0:
+            overall_rc = 1
+    return overall_rc
 
 
 if __name__ == "__main__":

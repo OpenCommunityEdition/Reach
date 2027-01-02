@@ -123,6 +123,7 @@ public:
     void mul4(class hkSimdReal const & scale);
     void addMul4(hkSimdReal const & scale, hkVector4 const & value);
     void storeUncached(void * dest) const;
+    void load3(float const * values);
     class hkBool isOk4() const;
     class hkBool isNormalized3(float epsilon) const;
     class hkBool isNormalized4(float epsilon) const;

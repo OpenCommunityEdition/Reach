@@ -27,11 +27,18 @@ class hkpBvTreeAgent
 public:
     explicit hkpBvTreeAgent(hkpContactMgr * manager);
 
+    static hkBool getUseAabbCaching();
+    static void setUseAabbCaching(hkBool useIt);
+    static hkBool m_useFastUpdate;
+
     struct hkpBvAgentEntryInfo
     {
         unsigned int m_key;
         int m_userInfo;
         hkpCollisionAgent * m_collisionAgent;
+
+        unsigned int & getKey() { return m_key; }
+        void setKey(unsigned int & key) { m_key = key; }
     };
 
     virtual void getPenetrations(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdBodyPairCollector &);
@@ -54,11 +61,19 @@ public:
 protected:
     virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
     virtual ~hkpBvTreeAgent();
+    static hkpCollisionAgent * defaultAgentCreate(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & env, hkpContactMgr * mgr);
+    void prepareCollisionPartners(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpConstraintOwner & constraintOwner);
+    void prepareCollisionPartnersProcess(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpProcessCollisionInput const & input, hkpConstraintOwner & constraintOwner);
+    static void calcAabbLinearCast(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpLinearCastCollisionInput const & input, hkAabb & aabbOut);
+    static void staticCalcAabb(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkAabb & aabbOut);
     static hkpCollisionAgent * createBvTreeShapeAgent(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpContactMgr * mgr);
     static hkpCollisionAgent * createShapeBvAgent(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpContactMgr * mgr);
+    static hkpCollisionAgent * createBvBvAgent(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpContactMgr * mgr);
 
     hkArray<hkpBvAgentEntryInfo> m_collisionPartners;
     hkAabb m_cachedAabb;
+
+    static hkBool m_useAabbCaching;
 };
 
 /* ---------- prototypes */

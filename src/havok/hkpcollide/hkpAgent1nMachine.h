@@ -14,6 +14,7 @@ class hkShapeKeyPair
 {
 public:
     bool operator==(hkShapeKeyPair const & pair) const;
+    bool operator<(hkShapeKeyPair const & pair) const;
     unsigned int m_keyA;
     unsigned int m_keyB;
 };
@@ -59,6 +60,11 @@ enum hkContactPairCompare { CONTACT_ACCEPT, CONTACT_REJECT, CONTACT_CONFLICT };
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline bool hkShapeKeyPair::operator<(hkShapeKeyPair const & pair) const
+{
+    return (m_keyA < pair.m_keyA) || ((m_keyA == pair.m_keyA) && (m_keyB < pair.m_keyB));
+}
 
 #endif // __HKPAGENT1NMACHINE_H__
 

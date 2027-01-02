@@ -10,6 +10,13 @@
 #include "havok/hkbase/hkQuaternion.h"
 #include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkpVehicle/hkpVehicleFrictionClass.h"
+#include "havok/hkpVehicle/hkpVehicleDriverInputClass.h"
+#include "havok/hkpVehicle/hkpVehicleSteeringClass.h"
+#include "havok/hkpVehicle/hkpVehicleTransmissionClass.h"
+#include "havok/hkpVehicle/hkpVehicleBrakeClass.h"
+#include "havok/hkpVehicle/hkpVehicleDefaultAerodynamics.h"
+struct hkpVehicleFrictionSolverParams;
+struct hkpVehicleFrictionSolverAxleParams;
 
 class hkpRigidBody;
 class hkpVelocityAccumulator;
@@ -51,9 +58,18 @@ public:
         float m_sideForce;
         float m_forwardSlipVelocity;
         float m_sideSlipVelocity;
+
+        void init();
     };
 
     static hkClass const & staticClass();
+    static void * operator new(unsigned int size)
+    {
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+        hkpVehicleInstance * object = static_cast<hkpVehicleInstance *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+        object->m_memSizeAndFlags = static_cast<hkUint16>(size);
+        return object;
+    }
     static void * operator new(unsigned int, void * storage)
     {
         return storage;
@@ -66,9 +82,11 @@ public:
     }
 
     explicit hkpVehicleInstance(hkpRigidBody * chassis);
+    void setChassis(hkpRigidBody * chassis);
     hkpRigidBody * getChassis() const;
     hkUint8 getNumWheels() const;
     void updateBeforeCollisionDetection();
+    void stepVehicle(hkStepInfo const & stepInfo);
     void stepVehicleUsingWheelCollideOutput(hkStepInfo const & stepInfo,
         hkpVehicleWheelCollide::CollisionDetectionWheelOutput const * output);
     explicit hkpVehicleInstance(hkFinishLoadedObjectFlag flag)
@@ -91,6 +109,31 @@ public:
     virtual float calcMPH() const;
     virtual void handleFixedGroundAccum(hkpRigidBody * body, hkpVelocityAccumulator & accumulator);
 
+    enum { s_maxNumLocalWheels = 16 };
+
+protected:
+    void updateWheels(float deltaTime, hkpVehicleWheelCollide::CollisionDetectionWheelOutput const * cdInfo);
+    void updateDriverInput(float deltaTime, hkpVehicleDriverInput::FilteredDriverInputOutput & filteredDriverInputInfo);
+    void updateSteering(float deltaTime, hkpVehicleDriverInput::FilteredDriverInputOutput const & filteredDriverInputInfo);
+    void updateTransmission(float deltaTime, hkpVehicleTransmission::TransmissionOutput & transmissionInfo);
+    void updateEngine(float deltaTime, hkpVehicleDriverInput::FilteredDriverInputOutput const & filteredDriverInputInfo, hkpVehicleTransmission::TransmissionOutput const & transmissionInfo);
+    void updateBrake(float deltaTime, hkpVehicleDriverInput::FilteredDriverInputOutput const & filteredDriverInputInfo, hkpVehicleBrake::WheelBreakingOutput & wheelBreakingInfo);
+    void updateSuspension(float deltaTime, hkpVehicleWheelCollide::CollisionDetectionWheelOutput const * cdInfo, hkArray<float> & suspensionForces);
+    void updateAerodynamics(float deltaTime, hkpVehicleAerodynamics::AerodynamicsDragOutput & aerodynamicsDragInfo);
+    void applySuspensionForcesAtWheel(float deltaTime, int w_it, float suspensionForceAtWheel);
+    void getAxleParamsFromWheel(int w_it, float linearForceAtWheel, float suspensionForceAtWheel, float estimatedCarSpeed, hkpVehicleFrictionSolverAxleParams & axle_params);
+    void getAxleParams(hkStepInfo const & stepInfo, hkpRigidBody * groundBody[], hkpVelocityAccumulator groundAccum[], hkpVelocityAccumulator groundAccumAtIntegration[], hkpVehicleFrictionSolverAxleParams axleParams[]);
+    void getExtraTorqueFactor(float deltaTime, hkpVelocityAccumulator & accumulatorForChassis) const;
+    void applyFrictionSolver(hkStepInfo const & stepInfo, hkpVehicleFrictionSolverParams & frictionParams);
+    void prepareFrictionSolverParams(hkStepInfo const & stepInfo, hkpVehicleFrictionSolverParams & frictionParams);
+    void perWheelBehavior(float deltaTime, hkArray<float> const & suspensionForceAtWheel, hkArray<float> const & totalLinearForceAtWheel, hkpRigidBody * groundBody[], hkpVehicleFrictionSolverAxleParams axleParams[]);
+    void applyResultsToChassis(hkpVelocityAccumulator const & accumulatorForChassis);
+    void applyResultsToGround(float deltaTime, hkpVehicleFrictionSolverAxleParams const axleParams[], hkpRigidBody * groundBody[]);
+    void applyResultsToWheelInfo(float deltaTime, hkpRigidBody const * const groundBody[], hkpVehicleFrictionSolverParams const & frictionParams);
+    void updateComponents(hkStepInfo const & stepInfo, hkpVehicleWheelCollide::CollisionDetectionWheelOutput const * cdInfo, hkpVehicleAerodynamics::AerodynamicsDragOutput & aerodynamicsDragInfo, hkArray<float> & suspensionForceAtWheel, hkArray<float> & totalLinearForceAtWheel);
+    void simulateVehicle(hkStepInfo const & stepInfo, hkpVehicleAerodynamics::AerodynamicsDragOutput const & aerodynamicsDragInfo, hkArray<float> const & suspensionForceAtWheel, hkArray<float> const & totalLinearForceAtWheel);
+
+public:
     hkpVehicleData * m_data;
     hkpVehicleDriverInput * m_driverInput;
     hkpVehicleSteering * m_steering;
@@ -127,6 +170,13 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+#ifdef HK_VEHICLE_INSTANCE_INTERNAL
+inline hkpRigidBody * hkpVehicleInstance::getChassis() const
+{
+    return static_cast<hkpRigidBody *>(m_entity);
+}
+#endif
 
 #endif // __HKPVEHICLEINSTANCE_H__
 

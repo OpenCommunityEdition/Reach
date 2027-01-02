@@ -24,6 +24,7 @@ public:
     static void calcAabb(hkTransform const & transform, hkVector4 const & halfExtents,
         hkVector4 const & center, float tolerance, hkAabb & bounds);
     static float distanceSquared(hkAabb const & aabb, hkVector4 const & point);
+    static void calcAabb(hkVector4 const & center, float radius, hkAabb & bounds);
 };
 
 /* ---------- prototypes */

@@ -1,0 +1,288 @@
+{
+  "cluster": "hkGeometryProcessing",
+  "description": "havok/hkinternal/hkGeometryProcessing.cpp (38 functions, 9708 bytes of .text)",
+  "tus": [
+    "src/havok/hkinternal/hkGeometryProcessing.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkAabbUtil.h",
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkinternal/hkGeometryProcessing.h",
+    "src/havok/hkinternal/hkGeometryProcessingInternal.h",
+    "src/havok/hkinternal/hkgpMesh.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkinternal/hkGeometryProcessing.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?intersectPlanes@hkGeometryProcessing@@SA_NABVhkVector4@@00AAV2@@Z",
+      "symbol": "?intersectPlanes@hkGeometryProcessing@@SA_NABVhkVector4@@00AAV2@@Z",
+      "rva": "0x847b07e0",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?intersectLineWithPlane@hkGeometryProcessing@@SA_NABVhkVector4@@00AAM@Z",
+      "symbol": "?intersectLineWithPlane@hkGeometryProcessing@@SA_NABVhkVector4@@00AAM@Z",
+      "rva": "0x847b0908",
+      "size_bytes": 332,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?squaredDistanceFromPointToLine@hkGeometryProcessing@@SAMABVhkVector4@@00AAM@Z",
+      "symbol": "?squaredDistanceFromPointToLine@hkGeometryProcessing@@SAMABVhkVector4@@00AAM@Z",
+      "rva": "0x847b0a58",
+      "size_bytes": 332,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?squaredDistanceFromPointToLine@hkGeometryProcessing@@SAMABVhkVector4@@00AAV2@PAM@Z",
+      "symbol": "?squaredDistanceFromPointToLine@hkGeometryProcessing@@SAMABVhkVector4@@00AAV2@PAM@Z",
+      "rva": "0x847b0ba8",
+      "size_bytes": 356,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?squaredDistanceFromPointToTriangle@hkGeometryProcessing@@SAMABVhkVector4@@000AAV2@PAV2@@Z",
+      "symbol": "?squaredDistanceFromPointToTriangle@hkGeometryProcessing@@SAMABVhkVector4@@000AAV2@PAV2@@Z",
+      "rva": "0x847b0d10",
+      "size_bytes": 1040,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?nearestDistanceBetweenLines@hkGeometryProcessing@@SAMABVhkVector4@@000AAM1@Z",
+      "symbol": "?nearestDistanceBetweenLines@hkGeometryProcessing@@SAMABVhkVector4@@000AAM1@Z",
+      "rva": "0x847b1120",
+      "size_bytes": 668,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?checkPointInsideTriangle@hkGeometryProcessing@@SA_NABVhkVector4@@000M@Z",
+      "symbol": "?checkPointInsideTriangle@hkGeometryProcessing@@SA_NABVhkVector4@@000M@Z",
+      "rva": "0x847b13c0",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?buildTransposedArray@hkGeometryProcessing@@SAXABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAV?$hkArray@UTransposedVectors@hkGeometryProcessing@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?buildTransposedArray@hkGeometryProcessing@@SAXABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAV?$hkArray@UTransposedVectors@hkGeometryProcessing@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x847b14e8",
+      "size_bytes": 964,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?getSupportingVertex@hkGeometryProcessing@@SAXABV?$hkArray@UTransposedVectors@hkGeometryProcessing@@UhkContainerHeapAllocator@@@@ABVhkVector4@@AAV3@@Z",
+      "symbol": "?getSupportingVertex@hkGeometryProcessing@@SAXABV?$hkArray@UTransposedVectors@hkGeometryProcessing@@UhkContainerHeapAllocator@@@@ABVhkVector4@@AAV3@@Z",
+      "rva": "0x847b18b0",
+      "size_bytes": 820,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?generateRandomDistribution@hkGeometryProcessingInternals@@SA_NABVhkgpMesh@@HAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAVhkPseudoRandomGenerator@@@Z",
+      "symbol": "?generateRandomDistribution@hkGeometryProcessingInternals@@SA_NABVhkgpMesh@@HAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAVhkPseudoRandomGenerator@@@Z",
+      "rva": "0x847b1be8",
+      "size_bytes": 320,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?generateRandomDistribution@hkGeometryProcessing@@SA_NABUhkGeometry@@HAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@H@Z",
+      "symbol": "?generateRandomDistribution@hkGeometryProcessing@@SA_NABUhkGeometry@@HAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@H@Z",
+      "rva": "0x847b1d28",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?generateUniformDistribution@hkGeometryProcessing@@SA_NABUhkGeometry@@HAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@HHPBU?$IFunction@VhkVector4@@M@1@@Z",
+      "symbol": "?generateUniformDistribution@hkGeometryProcessing@@SA_NABUhkGeometry@@HAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@HHPBU?$IFunction@VhkVector4@@M@1@@Z",
+      "rva": "0x847b1d70",
+      "size_bytes": 1484,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?normalizeAspectRatio@hkGeometryProcessing@@SAXAAVhkAabb@@@Z",
+      "symbol": "?normalizeAspectRatio@hkGeometryProcessing@@SAXAAVhkAabb@@@Z",
+      "rva": "0x847b2340",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?calcAabb@hkAabbUtil@@SAXABVhkVector4@@MAAVhkAabb@@@Z",
+      "symbol": "?calcAabb@hkAabbUtil@@SAXABVhkVector4@@MAAVhkAabb@@@Z",
+      "rva": "0x847b23d8",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??0NearestFeaturePolicy@hkGeometryProcessingInternals@@QAA@ABVhkVector4@@M@Z",
+      "symbol": "??0NearestFeaturePolicy@hkGeometryProcessingInternals@@QAA@ABVhkVector4@@M@Z",
+      "rva": "0x847b2468",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?addLeaf@NearestFeaturePolicy@hkGeometryProcessingInternals@@UAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z",
+      "symbol": "?addLeaf@NearestFeaturePolicy@hkGeometryProcessingInternals@@UAAMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z",
+      "rva": "0x847b24c0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "merged_847B2540",
+      "symbol": "merged_847B2540",
+      "rva": "0x847b2540",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??3NearestFeaturePolicy@hkGeometryProcessingInternals@@SAXPAX@Z",
+      "symbol": "??3NearestFeaturePolicy@hkGeometryProcessingInternals@@SAXPAX@Z",
+      "rva": "0x847b2588",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??1NearestFeaturePolicy@hkGeometryProcessingInternals@@UAA@XZ",
+      "symbol": "??1NearestFeaturePolicy@hkGeometryProcessingInternals@@UAA@XZ",
+      "rva": "0x847b25e0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??1?$ConstFunction@U?$IFunction@VhkVector4@@M@hkGeometryProcessing@@@hkGeometryProcessing@@UAA@XZ",
+      "symbol": "??1?$ConstFunction@U?$IFunction@VhkVector4@@M@hkGeometryProcessing@@@hkGeometryProcessing@@UAA@XZ",
+      "rva": "0x847b2608",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?expandBy@?$hkArray@UTransposedVectors@hkGeometryProcessing@@UhkContainerHeapAllocator@@@@QAAPAUTransposedVectors@hkGeometryProcessing@@H@Z",
+      "symbol": "?expandBy@?$hkArray@UTransposedVectors@hkGeometryProcessing@@UhkContainerHeapAllocator@@@@QAAPAUTransposedVectors@hkGeometryProcessing@@H@Z",
+      "rva": "0x847b2630",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??0?$ConstFunction@U?$IFunction@VhkVector4@@M@hkGeometryProcessing@@@hkGeometryProcessing@@QAA@ABM@Z",
+      "symbol": "??0?$ConstFunction@U?$IFunction@VhkVector4@@M@hkGeometryProcessing@@@hkGeometryProcessing@@QAA@ABM@Z",
+      "rva": "0x847b2690",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?evaluate@?$ConstFunction@U?$IFunction@VhkVector4@@M@hkGeometryProcessing@@@hkGeometryProcessing@@UBAMABVhkVector4@@@Z",
+      "symbol": "?evaluate@?$ConstFunction@U?$IFunction@VhkVector4@@M@hkGeometryProcessing@@@hkGeometryProcessing@@UBAMABVhkVector4@@@Z",
+      "rva": "0x847b26e0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??1?$IFunction@VhkVector4@@M@hkGeometryProcessing@@UAA@XZ",
+      "symbol": "??1?$IFunction@VhkVector4@@M@hkGeometryProcessing@@UAA@XZ",
+      "rva": "0x847b26f8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@VhkAabb@@UhkContainerHeapAllocator@@@@QAAXABVhkAabb@@@Z",
+      "symbol": "?pushBack@?$hkArray@VhkAabb@@UhkContainerHeapAllocator@@@@QAAXABVhkAabb@@@Z",
+      "rva": "0x847b2710",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "merged_847B2770",
+      "symbol": "merged_847B2770",
+      "rva": "0x847b2770",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??0?$IFunction@VhkVector4@@M@hkGeometryProcessing@@QAA@XZ",
+      "symbol": "??0?$IFunction@VhkVector4@@M@hkGeometryProcessing@@QAA@XZ",
+      "rva": "0x847b27b8",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "merged_847B27D8",
+      "symbol": "merged_847B27D8",
+      "rva": "0x847b27d8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UTransposedVectors@hkGeometryProcessing@@@@QBAABUTransposedVectors@hkGeometryProcessing@@H@Z",
+      "symbol": "??A?$hkArrayBase@UTransposedVectors@hkGeometryProcessing@@@@QBAABUTransposedVectors@hkGeometryProcessing@@H@Z",
+      "rva": "0x847b2820",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?_expandBy@?$hkArrayBase@UTransposedVectors@hkGeometryProcessing@@@@QAAPAUTransposedVectors@hkGeometryProcessing@@AAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_expandBy@?$hkArrayBase@UTransposedVectors@hkGeometryProcessing@@@@QAAPAUTransposedVectors@hkGeometryProcessing@@AAVhkMemoryAllocator@@H@Z",
+      "rva": "0x847b28c8",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??$clamp@M@hkMath@@YAMMMM@Z",
+      "symbol": "??$clamp@M@hkMath@@YAMMMM@Z",
+      "rva": "0x847b2980",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@VhkAabb@@@@QAAXAAVhkMemoryAllocator@@ABVhkAabb@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@VhkAabb@@@@QAAXAAVhkMemoryAllocator@@ABVhkAabb@@@Z",
+      "rva": "0x847b29c8",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??$clamp@H@hkMath@@YAHHHH@Z",
+      "symbol": "??$clamp@H@hkMath@@YAHHHH@Z",
+      "rva": "0x847b2b38",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??$getLeafData@PAVhkVector4@@@Node@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@QBAPAVhkVector4@@XZ",
+      "symbol": "??$getLeafData@PAVhkVector4@@@Node@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@QBAPAVhkVector4@@XZ",
+      "rva": "0x847b2b80",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@UTransposedVectors@hkGeometryProcessing@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@UTransposedVectors@hkGeometryProcessing@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x847b2c08",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??$construct@UTransposedVectors@hkGeometryProcessing@@@hkArrayUtil@@SAXPAUTransposedVectors@hkGeometryProcessing@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UTransposedVectors@hkGeometryProcessing@@@hkArrayUtil@@SAXPAUTransposedVectors@hkGeometryProcessing@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x847b2c98",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@VhkAabb@@@hkArrayUtil@@SAXPAVhkAabb@@HABV1@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithCopy@VhkAabb@@@hkArrayUtil@@SAXPAVhkAabb@@HABV1@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x847b2d08",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    },
+    {
+      "name": "??__FunityFunction@?1??generateUniformDistribution@hkGeometryProcessing@@SA_NABUhkGeometry@@HAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@HHPBU?$IFunction@VhkVector4@@M@1@@Z@YAXXZ",
+      "symbol": "??__FunityFunction@?1??generateUniformDistribution@hkGeometryProcessing@@SA_NABUhkGeometry@@HAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@HHPBU?$IFunction@VhkVector4@@M@1@@Z@YAXXZ",
+      "rva": "0x85181270",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkinternal/hkGeometryProcessing.cpp"
+    }
+  ]
+}

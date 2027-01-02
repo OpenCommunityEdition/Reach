@@ -29,6 +29,7 @@ public:
         hkUint32 const & getKey() const;
         hkUint32 & getKey();
         void operator=(AabbInt const & other);
+        bool operator<(AabbInt const & other) const;
         static hkUint32 yzDisjoint(AabbInt const & a, AabbInt const & b);
 
         hkUint32 m_min[4];
@@ -46,6 +47,25 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+
+inline hkUint32 & hk1AxisSweep::AabbInt::getKey()
+{
+    hkUint32 * values = m_min;
+    return values[3];
+}
+
+#ifdef HK_COLLECTION_COLLECTION_AGENT3_INTERNAL
+inline void hk1AxisSweep::AabbInt::operator=(AabbInt const & other)
+{
+    hkString::memCpy16<32>(this, &other);
+}
+#endif
+
+inline bool hk1AxisSweep::AabbInt::operator<(AabbInt const & other) const
+{
+    return m_min[0] < other.m_min[0];
+}
 
 #endif // __HK1AXISSWEEP_H__
 

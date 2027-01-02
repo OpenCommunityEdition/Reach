@@ -183,5 +183,10 @@ inline hkpCollidable::~hkpCollidable()
 {
 }
 
+inline bool hkpCollidable::BoundingVolumeData::isValid() const
+{
+    return m_min[0] <= m_max[0];
+}
+
 #endif // __HKPCOLLIDABLE_H__
 

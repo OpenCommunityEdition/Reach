@@ -24,6 +24,7 @@ public:
 
     void init(class hkpConvexShape const *, class hkpConvexShape const *, class hkTransform const &);
     void initTriangle(hkpConvexShape const *, class hkpTriangleShape const *, hkTransform const &);
+    void flip();
 
     unsigned short m_vertices[4];
     unsigned char m_dimA;

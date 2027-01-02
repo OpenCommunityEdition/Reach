@@ -99,5 +99,25 @@ extern "C" void hkVehicleFrictionApplyVehicleFriction(hkpVehicleFrictionSolverSt
 
 /* ---------- public code */
 
+inline void hkpVehicleFrictionSolverAxleParams::initialize()
+{
+    m_contactPoint.setZero4();
+    m_constraintNormal.setZero4();
+    m_forwardDir.setZero4();
+    m_friction = 0.0f;
+    m_viscosityFriction = 0.0f;
+    m_maxFriction = 0.0f;
+    m_wheelDownForce = 0.0f;
+    m_forwardForce = 0.0f;
+    m_wheelFixed = false;
+    m_ground = 0;
+    m_groundAtLastIntegration = 0;
+    m_slipVelocity = 0.0f;
+}
+
+inline hkpVehicleFrictionSolverParams::hkpVehicleFrictionSolverParams()
+{
+}
+
 #endif // __HKPVEHICLEFRICTIONSOLVER_H__
 

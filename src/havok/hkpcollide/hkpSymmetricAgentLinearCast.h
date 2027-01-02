@@ -16,8 +16,11 @@ struct hkpLinearCastCollisionInput;
 class hkpSymmetricAgentFlipBodyCollector : public hkpCdBodyPairCollector
 {
 public:
+    static void operator delete(void * p);
     explicit hkpSymmetricAgentFlipBodyCollector(hkpCdBodyPairCollector & collector);
+#ifndef HK_HKPBVTREEAGENT_INTERNAL
     virtual ~hkpSymmetricAgentFlipBodyCollector();
+#endif
     virtual void addCdBodyPair(const hkpCdBody & bodyA, const hkpCdBody & bodyB);
 
 private:
@@ -27,8 +30,11 @@ private:
 class hkpSymmetricAgentFlipCollector : public hkpCdPointCollector
 {
 public:
+    static void operator delete(void * p);
     explicit hkpSymmetricAgentFlipCollector(hkpCdPointCollector & collector);
+#ifndef HK_HKPBVTREEAGENT_INTERNAL
     virtual ~hkpSymmetricAgentFlipCollector();
+#endif
     virtual void addCdPoint(const hkpCdPoint & point);
     virtual void add_phantom_callback_shape(const hkpCdBody & body);
 
@@ -39,8 +45,11 @@ private:
 class hkpSymmetricAgentFlipCastCollector : public hkpCdPointCollector
 {
 public:
+    static void operator delete(void * p);
     hkpSymmetricAgentFlipCastCollector(const hkVector4 & path, hkpCdPointCollector & collector);
+#ifndef HK_HKPBVTREEAGENT_INTERNAL
     virtual ~hkpSymmetricAgentFlipCastCollector();
+#endif
     virtual void addCdPoint(const hkpCdPoint & point);
 
 private:

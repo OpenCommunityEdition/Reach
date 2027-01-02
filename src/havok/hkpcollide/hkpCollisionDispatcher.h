@@ -8,6 +8,9 @@
 
 /* ---------- definitions */
 
+class hkpCollisionDispatcher;
+namespace hkpCollectionCollectionAgent3 { void registerAgent3(hkpCollisionDispatcher *); }
+
 #include "havok/hkpcollide/hkpShapeType.h"
 #include "havok/hkbase/hkReferencedObject.h"
 #include "havok/hkbase/hkError.h"
@@ -84,6 +87,7 @@ struct hkpCollisionQualityInfo
 
 class hkpCollisionDispatcher : public hkReferencedObject
 {
+    friend void hkpCollectionCollectionAgent3::registerAgent3(hkpCollisionDispatcher *);
 public:
     friend class hkpWorld;
     typedef void (*GetClosestPointsFunc)(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdPointCollector &);
@@ -172,6 +176,12 @@ public:
         hkpCollisionInput const & input, hkpContactMgr * manager) const;
 
     typedef hkpCollisionAgent * (*CreateAgentFunc)(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpContactMgr *);
+    enum IsAgentPredictive
+    {
+        IS_NOT_PREDICTIVE = 0,
+        IS_PREDICTIVE = 1
+    };
+    CreateAgentFunc getCollisionAgentCreationFunction(hkpShapeType typeA, hkpShapeType typeB, IsAgentPredictive predictive) const;
     enum { HK_FIRST_SHAPE_TYPE = 1, HK_MAX_SHAPE_TYPE = 32, HK_MAX_AGENT2_TYPES = 64, HK_MAX_AGENT3_TYPES = 16,
         HK_MAX_RESPONSE_TYPE = 8, HK_AGENT_TYPE_BRIDGE = 1 };
 
@@ -411,4 +421,65 @@ struct hkpProcessCollisionInput : public hkpCollisionInput
 /* ---------- public code */
 
 #endif // __HKPCOLLISIONDISPATCHER_H__
+
+#ifdef HK_HKPBVTREEAGENT_INTERNAL
+#include "havok/hkpcollide/hkpShape.h"
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Dispatch/hkpCollisionDispatcher.inl"
+
+inline hkpCollisionDispatcher::AgentFuncs::AgentFuncs()
+    : m_isFlipped(false), m_isPredictive(false)
+{
+}
+
+inline hkpCollisionDispatcher::CreateAgentFunc hkpCollisionDispatcher::getCollisionAgentCreationFunction(
+    hkpShapeType typeA, hkpShapeType typeB, IsAgentPredictive predictive) const
+{
+#line 21
+    HK_ASSERT2(0x632d17d0, unsigned(typeA) < HK_MAX_SHAPE_TYPE, "You can only access types between [0.." << HK_MAX_SHAPE_TYPE - 1 << "]");
+#line 22
+    HK_ASSERT2(0x40304d2d, unsigned(typeB) < HK_MAX_SHAPE_TYPE, "You can only access types between [0.." << HK_MAX_SHAPE_TYPE - 1 << "]");
+    int agentType = (predictive ? m_agent2TypesPredictive : m_agent2Types)[typeA][typeB];
+    return m_agentFuncs[agentType].m_createFunc;
+}
+
+inline hkpCollisionDispatcher::GetPenetrationsFunc hkpCollisionDispatcher::getGetPenetrationsFunc(
+    hkpShapeType typeA, hkpShapeType typeB) const
+{
+#line 30
+    HK_ASSERT2(0x3bb42402, unsigned(typeA) < HK_MAX_SHAPE_TYPE, "You can only access types between [0.." << HK_MAX_SHAPE_TYPE - 1 << "]");
+#line 31
+    HK_ASSERT2(0x5f31c19f, unsigned(typeB) < HK_MAX_SHAPE_TYPE, "You can only access types between [0.." << HK_MAX_SHAPE_TYPE - 1 << "]");
+    int agentType = m_agent2Types[typeA][typeB];
+    return m_agentFuncs[agentType].m_getPenetrationsFunc;
+}
+
+inline hkpCollisionDispatcher::LinearCastFunc hkpCollisionDispatcher::getLinearCastFunc(
+    hkpShapeType typeA, hkpShapeType typeB) const
+{
+#line 46
+    HK_ASSERT2(0x76474747, unsigned(typeA) < HK_MAX_SHAPE_TYPE, "You can only access types between [0.." << HK_MAX_SHAPE_TYPE - 1 << "]");
+#line 47
+    HK_ASSERT2(0x1921f43f, unsigned(typeB) < HK_MAX_SHAPE_TYPE, "You can only access types between [0.." << HK_MAX_SHAPE_TYPE - 1 << "]");
+    int agentType = m_agent2Types[typeA][typeB];
+    return m_agentFuncs[agentType].m_linearCastFunc;
+}
+
+inline hkpCollisionAgent * hkpCollisionDispatcher::getNewCollisionAgent(
+    hkpCdBody const & collA, hkpCdBody const & collB, hkpCollisionInput const & environment, hkpContactMgr * mgr) const
+{
+    const hkpShapeType typeA = collA.getShape()->getType();
+    const hkpShapeType typeB = collB.getShape()->getType();
+#line 168
+    HK_ASSERT2(0x7f1a216c, unsigned(typeA) < HK_MAX_SHAPE_TYPE, "You can only access types between [0.." << HK_MAX_SHAPE_TYPE - 1 << "]");
+#line 169
+    HK_ASSERT2(0x6ecac429, unsigned(typeB) < HK_MAX_SHAPE_TYPE, "You can only access types between [0.." << HK_MAX_SHAPE_TYPE - 1 << "]");
+    IsAgentPredictive predictive = static_cast<IsAgentPredictive>((int)environment.m_createPredictiveAgents.val());
+    CreateAgentFunc f = getCollisionAgentCreationFunction(typeA, typeB, predictive);
+    return f(collA, collB, environment, mgr);
+}
+
+#pragma pop_macro("__FILE_HAVOK__")
+#endif
 

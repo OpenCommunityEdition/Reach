@@ -56,6 +56,7 @@ public:
     hkSimdReal getDeterminant();
     hkResult diagonalizeSymmetric(hkMatrix3 & vectors, hkVector4 & values, int maxIterations, float epsilon) const;
     void getRows(hkVector4 & row0, hkVector4 & row1, hkVector4 & row2) const;
+    void multiplyVector(hkVector4 const & v, hkVector4 & out) const;
     void getCols(hkVector4 & x, hkVector4 & y, hkVector4 & z) const;
     void getRow(int row, hkVector4 & r) const;
 

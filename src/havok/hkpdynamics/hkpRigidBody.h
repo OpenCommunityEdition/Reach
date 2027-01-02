@@ -120,6 +120,7 @@ inline void hkpRigidBody::applyForce(float deltaTime, hkVector4 const & force)
 #line 189
     HK_ASSERT2(0x5caf01a5, force.isOk3(), "Force passed to hkpRigidBody::applyForce is invalid.");
 #pragma pop_macro("__FILE_HAVOK__")
+    activate();
     getRigidMotion()->applyForce(deltaTime, force);
 }
 

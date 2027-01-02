@@ -54,6 +54,16 @@ namespace hkMath
         return a > b ? a : b;
     }
     __vector4 quadReciprocalSquareRoot(__vector4 value);
+
+    template<typename T>
+    inline T clamp(T x, T minVal, T maxVal)
+    {
+        if (x < minVal)
+            return minVal;
+        if (x > maxVal)
+            return maxVal;
+        return x;
+    }
 }
 
 /* ---------- prototypes */

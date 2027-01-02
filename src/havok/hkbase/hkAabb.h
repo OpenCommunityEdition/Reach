@@ -91,6 +91,15 @@ public:
 
 /* ---------- public code */
 
+
+#ifdef HK_COLLECTION_COLLECTION_AGENT3_INTERNAL
+#include "havok/hkbase/hkString.h"
+inline void hkAabbUint32::operator=(hkAabbUint32 const & other)
+{
+    hkString::memCpy16<32>(this, &other);
+}
+#endif
+
 #endif // __HKAABB_H__
 
 

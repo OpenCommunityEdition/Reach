@@ -29,6 +29,7 @@ struct hkStackMemory
 {
     static hkStackMemory & getInstance();
     hkStackMemory();
+    void shrinkAllocatedStack(void * p, int newSize);
     ~hkStackMemory();
     void initMemory(void * p, int size);
     void const * getStackNext();
@@ -215,6 +216,22 @@ inline void * hkAllocateChunk<void>(int count, int memoryClass)
     return hkMemoryRouter::getInstance().heap().blockAlloc(count);
 }
 #endif
+
+
+template<typename T> T * hkAddByteOffset(T * ptr, long offset);
+
+inline void hkStackMemory::shrinkAllocatedStack(void * p, int newSize)
+{
+    m_next = hkAddByteOffset(p, newSize);
+}
+
+
+template<typename T>
+inline void hkShrinkAllocatedStack(T * p, int newSize)
+{
+    hkMemoryRouter & router = hkMemoryRouter::getInstance();
+    router.stack().shrinkAllocatedStack(p, (newSize * sizeof(T) + 127) & ~127);
+}
 
 #endif // __HKMEMORYROUTER_H__
 

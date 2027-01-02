@@ -69,6 +69,8 @@ struct hkpVehicleFrictionStatus
         float m_forwardRhs;
         float m_relativeSideForce;
         float m_relativeForwardForce;
+
+        void init();
     };
 
     static hkClass const & staticClass();
@@ -109,6 +111,25 @@ extern hkClass const hkpVehicleFrictionStatusClass;
 extern hkTypeInfo const hkpVehicleFrictionStatusTypeInfo;
 
 /* ---------- public code */
+
+inline void hkpVehicleFrictionStatus::AxisStatus::init()
+{
+    m_forward_slip_velocity = 0.0f;
+    m_side_slip_velocity = 0.0f;
+    m_skid_energy_density = 0.0f;
+    m_side_force = 0.0f;
+    m_delayed_forward_impulse = 0.0f;
+    m_sideRhs = 0.0f;
+    m_forwardRhs = 0.0f;
+    m_relativeSideForce = 0.0f;
+    m_relativeForwardForce = 0.0f;
+}
+
+inline hkpVehicleFrictionStatus::hkpVehicleFrictionStatus()
+{
+    m_axis[0].init();
+    m_axis[1].init();
+}
 
 #endif // __HKPVEHICLEFRICTIONCLASS_H__
 

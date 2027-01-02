@@ -67,7 +67,7 @@ public:
         float m_brakePedalInput;
         float m_steeringWheelInput;
         hkBool m_handbrakeOn;
-        hkUint8 m_tryingToReverse;
+        hkBool m_tryingToReverse;
     };
 
     virtual void calcDriverInput(float deltaTime, hkpVehicleInstance const * vehicle,

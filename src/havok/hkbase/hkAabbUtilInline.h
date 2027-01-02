@@ -70,3 +70,61 @@ inline void hkAabbUtil::sweepAabb(hkMotionState const * motionState, float toler
 }
 #undef __FILE_HAVOK__
 #pragma pop_macro("__FILE_HAVOK__")
+
+inline hkAabbUtil::OffsetAabbInput::OffsetAabbInput()
+{
+}
+
+inline void hkAabbUtil::sweepOffsetAabb(OffsetAabbInput const & input, hkAabb const & aabbIn, hkAabb & aabbOut)
+{
+    hkSimdReal half(0.5f);
+    hkVector4 aabbHalfSize;
+    aabbHalfSize.setSub4(aabbIn.m_max, aabbIn.m_min);
+    aabbHalfSize.mul4(half);
+    hkVector4 aabbCenter;
+    aabbCenter.setInterpolate4(aabbIn.m_max, aabbIn.m_min, half);
+    hkVector4 arm;
+    arm._setTransformedPos(input.m_endTransform, aabbCenter);
+
+    hkVector4 min;
+    reinterpret_cast<__vector4 &>(min) = reinterpret_cast<__vector4 const &>(aabbCenter);
+    hkVector4 max;
+    reinterpret_cast<__vector4 &>(max) = reinterpret_cast<__vector4 const &>(aabbCenter);
+    {
+        hkVector4 p;
+        p._setTransformedPos(input.m_startTransform, arm);
+        min.setMin4(min, p);
+        max.setMax4(max, p);
+    }
+
+    hkVector4 centerOfMassLocal;
+    reinterpret_cast<__vector4 &>(centerOfMassLocal) = reinterpret_cast<__vector4 const &>(input.m_motionState->getSweptTransform().m_centerOfMassLocal);
+
+    for (int i = 0; i < input.m_numTransforms; ++i)
+    {
+        hkVector4 extendedArm;
+        extendedArm.setSub4(arm, centerOfMassLocal);
+        extendedArm.mul4(input.m_transforms[i].getTranslation().getSimdAt(3));
+        extendedArm.add4(centerOfMassLocal);
+
+        hkVector4 p;
+        p._setTransformedPos(input.m_transforms[i], extendedArm);
+        min.setMin4(min, p);
+        max.setMax4(max, p);
+    }
+
+    {
+        hkSimdReal r = aabbHalfSize.length3();
+        hkVector4 radius;
+        radius.setAll(r);
+
+        aabbHalfSize.addMul4(input.m_motionState->m_deltaAngle.getSimdAt(3), radius);
+        aabbHalfSize.setMin4(radius, aabbHalfSize);
+    }
+
+    aabbOut.m_min.setSub4(min, aabbHalfSize);
+    aabbOut.m_max.setAdd4(max, aabbHalfSize);
+
+    aabbOut.m_min.setMin4(aabbIn.m_min, aabbOut.m_min);
+    aabbOut.m_max.setMax4(aabbIn.m_max, aabbOut.m_max);
+}

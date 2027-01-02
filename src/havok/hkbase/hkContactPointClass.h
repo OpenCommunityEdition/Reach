@@ -22,6 +22,7 @@ public:
 
     void setSeparatingNormal(hkVector4 const & normal);
     void setSeparatingNormal(hkVector4 const & normal, float distance);
+    void set(hkVector4 const & position, hkVector4 const & normal, float distance);
     void setDistance(float distance);
     hkContactPoint & operator=(hkContactPoint const & other);
     float getDistance() const;
@@ -59,6 +60,13 @@ extern hkTypeInfo const hkContactPointTypeInfo;
 
 inline void hkContactPoint::setDistance(float distance)
 {
+    m_separatingNormal(3) = distance;
+}
+
+inline void hkContactPoint::set(hkVector4 const & position, hkVector4 const & normal, float distance)
+{
+    m_position = position;
+    m_separatingNormal = normal;
     m_separatingNormal(3) = distance;
 }
 

@@ -11,6 +11,8 @@
 
 /* ---------- definitions */
 
+class hkpConvexShape;
+
 class hkpMoppCachedShapeMediator : public hkpMoppMediator
 {
 public:
@@ -26,7 +28,16 @@ public:
     virtual void splitPrimitive(hkpMoppCompilerPrimitive const &, hkVector4 const &, float, int, hkpMoppCompilerPrimitive *);
     virtual int getNumPrimitives();
 
+    static void operator delete(void * p)
+    {
+        hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
 private:
+    void addConvexShape(hkpConvexShape const * shape, unsigned int key, hkpMoppSplittingPlaneDirection const * directions, int numDirections);
+    void projectPrimitive(hkpMoppCompilerPrimitive const & primitive, int dirIndex, float * minOut, float * maxOut);
+
     hkArray<hkpConvexShapeData> m_shapes;
     hkpShapeContainer const * m_container;
     int m_numPrimitives;

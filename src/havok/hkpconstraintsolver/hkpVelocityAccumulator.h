@@ -9,11 +9,14 @@ class hkpVelocityAccumulator
 public:
     hkVector4 const & getCenterOfMassInWorld() const;
     hkVector4 const & getScratch0() const;
+    hkVector4 const & getScratch1() const;
+    void setFixed();
     hkVector4 & getCenterOfMassInWorld();
     hkRotation & getCoreFromWorldMatrix();
     hkpVelocityAccumulator();
     hkpVelocityAccumulator & operator=(hkpVelocityAccumulator const & other);
     hkVector4 const & getSumAngularVel() const;
+    hkVector4 const & getSumLinearVel() const;
     hkVector4 & getSumLinearVel();
 
     enum hkpAccumulatorType

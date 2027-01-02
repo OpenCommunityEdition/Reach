@@ -1,8 +1,24 @@
 /* ---------- headers */
 
-#include "havok\hkpcollide\hkpCollidableMediator.h"
+#define HK_LIBRARY_BUILD
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkIntVector.h"
+#include "havok/hkbase/hkVector4Util.h"
+#include "havok/hkpcollide/hkpCollidable.h"
+#include "havok/hkpcollide/hkpCollidableMediator.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpcollide/hkpShape.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#include "havok/hkpdynamics/hkpEntityAabbUtil.h"
+#include "havok/hkpdynamics/hkpPhantom.h"
+#include "havok/hkpdynamics/hkpWorld.h"
 
 /* ---------- constants */
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Util\\KdTree\\Mediator\\hkpCollidableMediator.cpp"
 
 /* ---------- definitions */
 
@@ -12,103 +28,94 @@
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkpCollidableMediator::hkpCollidableMediator(hkArray<hkpCollidable const *> & collidables, hkpWorld const * world)
+    : m_collidables(&collidables)
+{
+    if (!world)
+    {
+        return;
+    }
+    for (int i = 0; i < m_collidables->getSize(); ++i)
+    {
+        if (!(*m_collidables)[i]->m_boundingVolumeData.isValid())
+        {
+            if ((*m_collidables)[i]->m_broadPhaseHandle.getType() == hkpWorldObject::BROAD_PHASE_ENTITY)
+            {
+                hkpEntity * entity = static_cast<hkpEntity *>((*m_collidables)[i]->getOwner());
+                hkpEntityAabbUtil::entityBatchRecalcAabb(world->getCollisionInput(), &entity, 1);
+            }
+            else
+            {
+#line 42
+                HK_ASSERT2(0xad908101, false, "Internal warning. This assert is safe to ignore. We should never need to recalc aabb in the hkpCollidableMediator.");
+                hkpPhantom * phantom = static_cast<hkpPhantom *>((*m_collidables)[i]->getOwner());
+#line 45
+                HK_ASSERT2(0xad908102, phantom->getWorld(), "The hkpPhantom must be in a hkpWorld.");
+                hkAabb aabb;
+                phantom->calcAabb(aabb);
+                phantom->setBoundingVolumeData(aabb);
+            }
+        }
+    }
+}
 
-/* ---------- reverse engineering */
+int hkpCollidableMediator::getNumPrimitives() const
+{
+    return m_collidables->getSize();
+}
 
-// const hkpCollidableMediator::`RTTI Complete Object Locator'; // "??_R4hkpCollidableMediator@@6B@"
-// hkpCollidableMediator::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpCollidableMediator@@8"
-// hkpCollidableMediator::`RTTI Base Class Array'; // "??_R2hkpCollidableMediator@@8"
-// hkpCollidableMediator::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpCollidableMediator@@8"
-// hkKdTreeBuildInput::Mediator::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@Mediator@hkKdTreeBuildInput@@8"
-// hkKdTreeBuildInput::Mediator::`RTTI Class Hierarchy Descriptor'; // "??_R3Mediator@hkKdTreeBuildInput@@8"
-// hkKdTreeBuildInput::Mediator::`RTTI Base Class Array'; // "??_R2Mediator@hkKdTreeBuildInput@@8"
-// const hkKdTreeBuildInput::Mediator::`RTTI Complete Object Locator'; // "??_R4Mediator@hkKdTreeBuildInput@@6B@"
-// class hkpCollidableMediator::`RTTI Type Descriptor'; // "??_R0?AVhkpCollidableMediator@@@8"
-// class hkKdTreeBuildInput::Mediator::`RTTI Type Descriptor'; // "??_R0?AVMediator@hkKdTreeBuildInput@@@8"
+void hkpCollidableMediator::projectPrimitive(unsigned long primitiveId, hkKdTreeProjectedEntry & bounds)
+{
+    hkpCollidable const * collidable = reinterpret_cast<hkpCollidable const *>(primitiveId);
+    hkAabbUint32 bvd;
 
-// public: hkpCollidableMediator::hkpCollidableMediator(class hkArray<class hkpCollidable const *, struct hkContainerHeapAllocator> &, class hkpWorld const *);
-// public: virtual int hkpCollidableMediator::getNumPrimitives(void) const;
-// public: virtual void hkpCollidableMediator::projectPrimitive(unsigned long, struct hkKdTreeProjectedEntry &);
-// public: virtual unsigned long hkpCollidableMediator::getPrimitiveId(int) const;
-// merged_84CA1010;
-// public: static void hkKdTreeBuildInput::Mediator::operator delete(void *);
-// public: hkKdTreeBuildInput::Mediator::Mediator(void);
-// merged_84CA10F0;
-// public: void hkIntVector::setAddSaturateU16(class hkIntVector, class hkIntVector);
-// public: void hkIntVector::setPackModuloU32(class hkIntVector, class hkIntVector);
-// public: void hkIntVector::setShiftRight32<15>(class hkIntVector);
-// public: void hkIntVector::setShiftLeft32<1>(class hkIntVector);
-// public: void hkIntVector::splatImmediate16<1>(void);
-// public: void hkIntVector::splatImmediate32<15>(void);
+    if (collidable->m_boundingVolumeData.isValid())
+    {
+        bvd = *reinterpret_cast<hkAabbUint32 const *>(&collidable->m_boundingVolumeData);
+    }
+    else
+    {
+        hkAabb aabb;
+        hkpWorld * world = hkGetWorldObject(collidable)->getWorld();
+        collidable->m_shape->getAabb(collidable->getTransform(), 0.0f, aabb);
+        hkpProcessCollisionInput const * pInput = world->getCollisionInput();
+        hkVector4Util::convertAabbToUint32(aabb, pInput->m_aabb32Info.m_bitOffsetLow, pInput->m_aabb32Info.m_bitOffsetHigh, pInput->m_aabb32Info.m_bitScale, bvd);
+        hkVector4Util::compressExpandedAabbUint32(bvd, bvd);
+    }
 
-//public: hkpCollidableMediator::hkpCollidableMediator(class hkArray<class hkpCollidable const *, struct hkContainerHeapAllocator> &, class hkpWorld const *)
-//{
-//    mangled_ppc("??0hkpCollidableMediator@@QAA@AAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@PBVhkpWorld@@@Z");
-//};
+    hkIntVector const * aabbAsInt = reinterpret_cast<hkIntVector const *>(&bvd);
+    hkIntVector aabbMin;
+    hkIntVector maxInt;
 
-//public: virtual int hkpCollidableMediator::getNumPrimitives(void) const
-//{
-//    mangled_ppc("?getNumPrimitives@hkpCollidableMediator@@UBAHXZ");
-//};
+    enum { SHIFT_BITS = 15 };
+    if (SHIFT_BITS > 0)
+    {
+        aabbMin.setShiftRight32<15>(aabbAsInt[0]);
+        maxInt.setShiftRight32<15>(aabbAsInt[1]);
+    }
+    else
+    {
+        aabbMin.setShiftLeft32<1>(aabbAsInt[0]);
+        maxInt.setShiftLeft32<1>(aabbAsInt[1]);
+    }
 
-//public: virtual void hkpCollidableMediator::projectPrimitive(unsigned long, struct hkKdTreeProjectedEntry &)
-//{
-//    mangled_ppc("?projectPrimitive@hkpCollidableMediator@@UAAXKAAUhkKdTreeProjectedEntry@@@Z");
-//};
+    hkIntVector vOne;
+    vOne.splatImmediate16<1>();
+    maxInt.setAddSaturateU16(maxInt, vOne);
 
-//public: virtual unsigned long hkpCollidableMediator::getPrimitiveId(int) const
-//{
-//    mangled_ppc("?getPrimitiveId@hkpCollidableMediator@@UBAKH@Z");
-//};
+    hkIntVector result;
+    result.setPackModuloU32(aabbMin, maxInt);
+    bounds = *reinterpret_cast<hkKdTreeProjectedEntry const *>(&result);
 
-//merged_84CA1010
-//{
-//    mangled_ppc("merged_84CA1010");
-//};
+#line 134
+    HK_ASSERT(0x6f703263, bounds.m_min[0] <= bounds.m_max[0]);
+#line 135
+    HK_ASSERT(0x6f703264, bounds.m_min[1] <= bounds.m_max[1]);
+#line 136
+    HK_ASSERT(0x6f703265, bounds.m_min[2] <= bounds.m_max[2]);
+}
 
-//public: static void hkKdTreeBuildInput::Mediator::operator delete(void *)
-//{
-//    mangled_ppc("??3Mediator@hkKdTreeBuildInput@@SAXPAX@Z");
-//};
-
-//public: hkKdTreeBuildInput::Mediator::Mediator(void)
-//{
-//    mangled_ppc("??0Mediator@hkKdTreeBuildInput@@QAA@XZ");
-//};
-
-//merged_84CA10F0
-//{
-//    mangled_ppc("merged_84CA10F0");
-//};
-
-//public: void hkIntVector::setAddSaturateU16(class hkIntVector, class hkIntVector)
-//{
-//    mangled_ppc("?setAddSaturateU16@hkIntVector@@QAAXV1@0@Z");
-//};
-
-//public: void hkIntVector::setPackModuloU32(class hkIntVector, class hkIntVector)
-//{
-//    mangled_ppc("?setPackModuloU32@hkIntVector@@QAAXV1@0@Z");
-//};
-
-//public: void hkIntVector::setShiftRight32<15>(class hkIntVector)
-//{
-//    mangled_ppc("??$setShiftRight32@$0P@@hkIntVector@@QAAXV0@@Z");
-//};
-
-//public: void hkIntVector::setShiftLeft32<1>(class hkIntVector)
-//{
-//    mangled_ppc("??$setShiftLeft32@$00@hkIntVector@@QAAXV0@@Z");
-//};
-
-//public: void hkIntVector::splatImmediate16<1>(void)
-//{
-//    mangled_ppc("??$splatImmediate16@$00@hkIntVector@@QAAXXZ");
-//};
-
-//public: void hkIntVector::splatImmediate32<15>(void)
-//{
-//    mangled_ppc("??$splatImmediate32@$0P@@hkIntVector@@QAAXXZ");
-//};
-
+unsigned long hkpCollidableMediator::getPrimitiveId(int primitiveIdx) const
+{
+    return reinterpret_cast<unsigned long>((*m_collidables)[primitiveIdx]);
+}

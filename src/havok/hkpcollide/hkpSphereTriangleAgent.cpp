@@ -1,6 +1,23 @@
+#define HK_LIBRARY_BUILD
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
 #include "havok\hkpcollide\hkpSphereTriangleAgent.h"
+
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkbase/hkVector4Util.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkpcollide/hkpAgentNnMachine.h"
+#include "havok/hkpcollide/hkpCdPointCollector.h"
+#include "havok/hkpcollide/hkpSymmetricAgentLinearCastInline.h"
+#include "havok/hkpcollide/hkpSphereShapeClass.h"
+#include "havok/hkpcollide/hkpTriangleShape.h"
+
+#define __FILE_HAVOK__ ".\\Agent\\ConvexAgent\\SphereTriangle\\hkpSphereTriangleAgent.cpp"
 
 /* ---------- constants */
 
@@ -12,181 +29,257 @@
 
 /* ---------- public code */
 
+hkpSphereTriangleAgent::hkpSphereTriangleAgent(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpContactMgr * mgr)
+    : hkpIterativeLinearCastAgent(mgr), m_contactPointId(0xffff)
+{
+    hkpTriangleShape const * triangle = static_cast<hkpTriangleShape const *>(bodyB.getShape());
+    hkpCollideTriangleUtil::setupClosestPointTriangleCache(triangle->getVertices(), m_closestPointTriangleCache);
+}
+
+void hkpSphereTriangleAgent::initAgentFunc(hkpCollisionDispatcher::AgentFuncs & f)
+{
+    f.m_createFunc = createSphereTriangleAgent;
+    f.m_getPenetrationsFunc = staticGetPenetrations;
+    f.m_getClosestPointFunc = staticGetClosestPoints;
+    f.m_linearCastFunc = staticLinearCast;
+    f.m_isFlipped = false;
+    f.m_isPredictive = false;
+}
+
+void hkpSphereTriangleAgent::initAgentFuncInverse(hkpCollisionDispatcher::AgentFuncs & f)
+{
+    f.m_createFunc = createTriangleSphereAgent;
+    f.m_getPenetrationsFunc = hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::staticGetPenetrations;
+    f.m_getClosestPointFunc = hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::staticGetClosestPoints;
+    f.m_linearCastFunc = hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::staticLinearCast;
+    f.m_isFlipped = true;
+    f.m_isPredictive = false;
+}
+
+void hkpSphereTriangleAgent::registerAgent(hkpCollisionDispatcher * dispatcher)
+{
+    hkpCollisionDispatcher::AgentFuncs f;
+    initAgentFuncInverse(f);
+    dispatcher->registerCollisionAgent(f, HK_SHAPE_TRIANGLE, HK_SHAPE_SPHERE);
+
+    hkpCollisionDispatcher::AgentFuncs f2;
+    initAgentFunc(f2);
+    dispatcher->registerCollisionAgent(f2, HK_SHAPE_SPHERE, HK_SHAPE_TRIANGLE);
+}
+
+void hkpSphereTriangleAgent::registerAgent2(hkpCollisionDispatcher * dispatcher)
+{
+    hkpCollisionDispatcher::AgentFuncs f;
+    initAgentFuncInverse(f);
+    dispatcher->registerCollisionAgent2(f, HK_SHAPE_TRIANGLE, HK_SHAPE_SPHERE);
+
+    hkpCollisionDispatcher::AgentFuncs f2;
+    initAgentFunc(f2);
+    dispatcher->registerCollisionAgent2(f2, HK_SHAPE_SPHERE, HK_SHAPE_TRIANGLE);
+}
+
+hkpCollisionAgent * hkpSphereTriangleAgent::createTriangleSphereAgent(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpContactMgr * mgr)
+{
+    hkpCollisionAgent * agent = new hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>(bodyA, bodyB, input, mgr);
+    return agent;
+}
+
+hkpCollisionAgent * hkpSphereTriangleAgent::createSphereTriangleAgent(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpContactMgr * mgr)
+{
+    return new hkpSphereTriangleAgent(bodyA, bodyB, input, mgr);
+}
+
+void hkpSphereTriangleAgent::cleanup(hkpConstraintOwner & info)
+{
+    if (m_contactPointId != 0xffff)
+    {
+        m_contactMgr->removeContactPoint(m_contactPointId, info);
+    }
+    delete this;
+}
+
+hkpSphereTriangleAgent::ClosestPointResult hkpSphereTriangleAgent::getClosestPointInl(
+    hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input,
+    hkpCollideTriangleUtil::ClosestPointTriangleCache & cache, hkContactPoint & cpoint,
+    hkpFeatureOutput * featureOutput)
+{
+    hkpSphereShape const * sphereA = static_cast<hkpSphereShape const *>(bodyA.getShape());
+    hkpTriangleShape const * triB = static_cast<hkpTriangleShape const *>(bodyB.getShape());
+    hkVector4 const & spherePos = bodyA.getTransform().getTranslation();
+    hkVector4 vertices[3];
+    hkVector4Util::transformPoints(bodyB.getTransform(), triB->getVertices(), 3, vertices);
+    hkpCollideTriangleUtil::ClosestPointTriangleResult cpResult;
+    hkpCollideTriangleUtil::ClosestPointTriangleStatus stat = hkpCollideTriangleUtil::closestPointTriangle(spherePos, vertices, cache, cpResult, featureOutput);
+    float radiusSum = sphereA->getRadius() + triB->getRadius();
+    if (cpResult.m_distance < radiusSum + input.getTolerance())
+    {
+        cpoint.getPosition().setAddMul4(spherePos, cpResult.m_hitDirection, triB->getRadius() - cpResult.m_distance);
+        cpoint.setSeparatingNormal(cpResult.m_hitDirection, cpResult.m_distance - radiusSum);
+        if (stat == hkpCollideTriangleUtil::HIT_TRIANGLE_FACE)
+        {
+            return ST_CP_FACE;
+        }
+        else
+        {
+            return ST_CP_EDGE;
+        }
+    }
+    return ST_CP_MISS;
+}
+
+hkpSphereTriangleAgent::ClosestPointResult hkpSphereTriangleAgent::getClosestPoint(
+    hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input,
+    hkpCollideTriangleUtil::ClosestPointTriangleCache & cache, hkContactPoint & cpoint)
+{
+    return getClosestPointInl(bodyA, bodyB, input, cache, cpoint, HK_NULL);
+}
+
+void hkpSphereTriangleAgent::processCollision(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpProcessCollisionInput const & input, hkpProcessCollisionOutput & output)
+{
+    {
+#line 178
+        HK_ASSERT2(0x611dfe18, m_contactMgr, "No contact manager defined: You probably called processCollision on an Agent which is created without a valid hkpContactMgr (e.g. like hkpShapePhantom)");
+        HK_MONITOR_TIMER("TtSphereTri");
+        hkpProcessCdPoint * point = output.reserveContactPoints(1);
+        hkpFeatureOutput feature;
+        if (getClosestPointInl(bodyA, bodyB, input, m_closestPointTriangleCache, point->m_contact, &feature))
+        {
+            unsigned char numFeaturePoints = feature.numFeatures;
+            if (numFeaturePoints > 0)
+            {
+                hkpSphereShape const * sphereA = static_cast<hkpSphereShape const *>(bodyA.getShape());
+                hkpTriangleShape const * tri = static_cast<hkpTriangleShape const *>(bodyB.getShape());
+                hkVector4 normal;
+                reinterpret_cast<__vector4 &>(normal) = reinterpret_cast<__vector4 const &>(point->m_contact.getSeparatingNormal());
+                hkVector4 contactPosition;
+                reinterpret_cast<__vector4 &>(contactPosition) = reinterpret_cast<__vector4 const &>(point->m_contact.getPosition());
+                hkpConvexShape::WeldResult weldResult = tri->weldContactPoint(
+                    feature.featureIds, numFeaturePoints, contactPosition, &bodyB.getTransform(),
+                    sphereA, &bodyA.getTransform(), normal);
+                if (weldResult == hkpConvexShape::WELD_RESULT_REJECT_CONTACT_POINT)
+                {
+                    output.abortContactPoints(1);
+                    if (m_contactPointId != 0xffff)
+                    {
+                        m_contactMgr->removeContactPoint(m_contactPointId, *output.m_constraintOwner.val());
+                        m_contactPointId = 0xffff;
+                    }
+                    return;
+                }
+                else if (weldResult == hkpConvexShape::WELD_RESULT_ACCEPT_CONTACT_POINT_MODIFIED)
+                {
+                    point->m_contact.setNormal(normal);
+                }
+            }
+            if (m_contactPointId == 0xffff)
+            {
+                m_contactPointId = m_contactMgr->addContactPoint(bodyA, bodyB, input, output, HK_NULL, point->m_contact);
+            }
+            if (m_contactPointId != 0xffff)
+            {
+                point->m_contactPointId = m_contactPointId;
+                output.commitContactPoints(1);
+            }
+            else
+            {
+                output.abortContactPoints(1);
+            }
+        }
+        else
+        {
+            output.abortContactPoints(1);
+            if (m_contactPointId != 0xffff)
+            {
+                m_contactMgr->removeContactPoint(m_contactPointId, *output.m_constraintOwner.val());
+                m_contactPointId = 0xffff;
+            }
+        }
+        HK_MONITOR_TIMER("Et");
+    }
+}
+
+void hkpSphereTriangleAgent::getClosestPoints(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpCdPointCollector & collector)
+{
+    HK_MONITOR_TIMER("TtSphereTri");
+    hkpCdPoint point(bodyA, bodyB);
+    if (getClosestPointInl(bodyA, bodyB, input, m_closestPointTriangleCache, point.m_contact, HK_NULL))
+    {
+        collector.addCdPoint(point);
+    }
+    HK_MONITOR_TIMER("Et");
+}
+
+void hkpSphereTriangleAgent::staticGetClosestPoints(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpCdPointCollector & collector)
+{
+    HK_MONITOR_TIMER("TtSphereTri");
+    hkTimeFunctionHelper timing;
+    hkpTriangleShape const * tri = static_cast<hkpTriangleShape const *>(bodyB.getShape());
+    hkpCollideTriangleUtil::ClosestPointTriangleCache triCache;
+    hkpCollideTriangleUtil::setupClosestPointTriangleCache(tri->getVertices(), triCache);
+    hkpCdPoint cdPoint(bodyA, bodyB);
+    hkpFeatureOutput feature;
+    if (getClosestPointInl(bodyA, bodyB, input, triCache, cdPoint.m_contact, &feature))
+    {
+        unsigned char numFeaturePoints = feature.numFeatures;
+        if (input.m_weldClosestPoints.val() == true && numFeaturePoints > 0)
+        {
+            hkpSphereShape const * sphereA = static_cast<hkpSphereShape const *>(bodyA.getShape());
+            hkVector4 normal;
+            reinterpret_cast<__vector4 &>(normal) = reinterpret_cast<__vector4 const &>(cdPoint.m_contact.getSeparatingNormal());
+            hkVector4 contactPosition;
+            reinterpret_cast<__vector4 &>(contactPosition) = reinterpret_cast<__vector4 const &>(cdPoint.m_contact.getPosition());
+            hkpConvexShape::WeldResult weldResult = tri->weldContactPoint(
+                feature.featureIds, numFeaturePoints, contactPosition, &bodyB.getTransform(),
+                sphereA, &bodyA.getTransform(), normal);
+            if (weldResult == hkpConvexShape::WELD_RESULT_REJECT_CONTACT_POINT)
+            {
+                return;
+            }
+            else if (weldResult == hkpConvexShape::WELD_RESULT_ACCEPT_CONTACT_POINT_MODIFIED)
+            {
+                cdPoint.m_contact.setNormal(normal);
+            }
+        }
+        collector.addCdPoint(cdPoint);
+    }
+}
+
+void hkpSphereTriangleAgent::getPenetrations(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpCdBodyPairCollector & collector)
+{
+    HK_MONITOR_TIMER("TtSphereTri");
+    hkpSphereShape const * sphereA = static_cast<hkpSphereShape const *>(bodyA.getShape());
+    hkpTriangleShape const * triB = static_cast<hkpTriangleShape const *>(bodyB.getShape());
+    hkVector4 const & spherePos = bodyA.getTransform().getTranslation();
+    hkVector4 localSpherePos;
+    localSpherePos._setTransformedInversePos(bodyB.getTransform(), spherePos);
+    hkpCollideTriangleUtil::ClosestPointTriangleResult result;
+    hkpCollideTriangleUtil::closestPointTriangle(localSpherePos, &triB->getVertex(0), m_closestPointTriangleCache, result, HK_NULL);
+    float radiusSum = sphereA->getRadius() + triB->getRadius();
+    if (result.m_distance < radiusSum)
+    {
+        collector.addCdBodyPair(bodyA, bodyB);
+    }
+    HK_MONITOR_TIMER("Et");
+}
+
+void hkpSphereTriangleAgent::staticGetPenetrations(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpCollisionInput const & input, hkpCdBodyPairCollector & collector)
+{
+    HK_MONITOR_TIMER("TtSphereTri");
+    hkpSphereShape const * sphereA = static_cast<hkpSphereShape const *>(bodyA.getShape());
+    hkpTriangleShape const * triB = static_cast<hkpTriangleShape const *>(bodyB.getShape());
+    hkpCollideTriangleUtil::ClosestPointTriangleCache c;
+    hkpCollideTriangleUtil::setupClosestPointTriangleCache(triB->getVertices(), c);
+    hkVector4 const & spherePos = bodyA.getTransform().getTranslation();
+    hkVector4 localSpherePos;
+    localSpherePos._setTransformedInversePos(bodyB.getTransform(), spherePos);
+    hkpCollideTriangleUtil::ClosestPointTriangleResult result;
+    hkpCollideTriangleUtil::closestPointTriangle(localSpherePos, &triB->getVertex(0), c, result, HK_NULL);
+    float radiusSum = sphereA->getRadius() + triB->getRadius();
+    if (result.m_distance < radiusSum)
+    {
+        collector.addCdBodyPair(bodyA, bodyB);
+    }
+    HK_MONITOR_TIMER("Et");
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkpSphereTriangleAgent::`RTTI Complete Object Locator'; // "??_R4hkpSphereTriangleAgent@@6B@"
-// hkpSphereTriangleAgent::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpSphereTriangleAgent@@8"
-// hkpSphereTriangleAgent::`RTTI Base Class Array'; // "??_R2hkpSphereTriangleAgent@@8"
-// hkpSphereTriangleAgent::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpSphereTriangleAgent@@8"
-// const hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::`RTTI Complete Object Locator'; // "??_R4?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@6B@"
-// hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::`RTTI Class Hierarchy Descriptor'; // "??_R3?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@8"
-// hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::`RTTI Base Class Array'; // "??_R2?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@8"
-// hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@8"
-// class hkpSphereTriangleAgent::`RTTI Type Descriptor'; // "??_R0?AVhkpSphereTriangleAgent@@@8"
-// class hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::`RTTI Type Descriptor'; // "??_R0?AV?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@@8"
-
-// public: static void hkpSphereTriangleAgent::initAgentFunc(struct hkpCollisionDispatcher::AgentFuncs &);
-// public: static void hkpSphereTriangleAgent::initAgentFuncInverse(struct hkpCollisionDispatcher::AgentFuncs &);
-// public: static void hkpSphereTriangleAgent::registerAgent(class hkpCollisionDispatcher *);
-// public: static void hkpSphereTriangleAgent::registerAgent2(class hkpCollisionDispatcher *);
-// protected: static class hkpCollisionAgent * hkpSphereTriangleAgent::createTriangleSphereAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// protected: static class hkpCollisionAgent * hkpSphereTriangleAgent::createSphereTriangleAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// public: virtual void hkpSphereTriangleAgent::cleanup(class hkpConstraintOwner &);
-// public: static enum hkpSphereTriangleAgent::ClosestPointResult hkpSphereTriangleAgent::getClosestPoint(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, struct hkpCollideTriangleUtil::ClosestPointTriangleCache &, class hkContactPoint &);
-// public: virtual void hkpSphereTriangleAgent::getClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &);
-// public: static void hkpSphereTriangleAgent::staticGetClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &);
-// public: virtual void hkpSphereTriangleAgent::getPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &);
-// public: static void hkpSphereTriangleAgent::staticGetPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &);
-// protected: hkpSphereTriangleAgent::hkpSphereTriangleAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// merged_83FEA0F8;
-// public: virtual hkpSphereTriangleAgent::~hkpSphereTriangleAgent(void);
-// public: static enum hkpSphereTriangleAgent::ClosestPointResult hkpSphereTriangleAgent::getClosestPointInl(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, struct hkpCollideTriangleUtil::ClosestPointTriangleCache &, class hkContactPoint &, struct hkpFeatureOutput *);
-// public: virtual void hkpSphereTriangleAgent::processCollision(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &);
-// public: hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *);
-// public: virtual void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::getPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &);
-// public: static void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::staticGetPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &);
-// public: virtual void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::getClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &);
-// public: static void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::staticGetClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &);
-// public: static void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::staticLinearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *);
-// public: virtual void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::processCollision(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &);
-// public: virtual void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::updateShapeCollectionFilter(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpConstraintOwner &);
-// merged_83FEAA58;
-// public: virtual hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::~hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>(void);
-
-//public: static void hkpSphereTriangleAgent::initAgentFunc(struct hkpCollisionDispatcher::AgentFuncs &)
-//{
-//    mangled_ppc("?initAgentFunc@hkpSphereTriangleAgent@@SAXAAUAgentFuncs@hkpCollisionDispatcher@@@Z");
-//};
-
-//public: static void hkpSphereTriangleAgent::initAgentFuncInverse(struct hkpCollisionDispatcher::AgentFuncs &)
-//{
-//    mangled_ppc("?initAgentFuncInverse@hkpSphereTriangleAgent@@SAXAAUAgentFuncs@hkpCollisionDispatcher@@@Z");
-//};
-
-//public: static void hkpSphereTriangleAgent::registerAgent(class hkpCollisionDispatcher *)
-//{
-//    mangled_ppc("?registerAgent@hkpSphereTriangleAgent@@SAXPAVhkpCollisionDispatcher@@@Z");
-//};
-
-//public: static void hkpSphereTriangleAgent::registerAgent2(class hkpCollisionDispatcher *)
-//{
-//    mangled_ppc("?registerAgent2@hkpSphereTriangleAgent@@SAXPAVhkpCollisionDispatcher@@@Z");
-//};
-
-//protected: static class hkpCollisionAgent * hkpSphereTriangleAgent::createTriangleSphereAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("?createTriangleSphereAgent@hkpSphereTriangleAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//protected: static class hkpCollisionAgent * hkpSphereTriangleAgent::createSphereTriangleAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("?createSphereTriangleAgent@hkpSphereTriangleAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//public: virtual void hkpSphereTriangleAgent::cleanup(class hkpConstraintOwner &)
-//{
-//    mangled_ppc("?cleanup@hkpSphereTriangleAgent@@UAAXAAVhkpConstraintOwner@@@Z");
-//};
-
-//public: static enum hkpSphereTriangleAgent::ClosestPointResult hkpSphereTriangleAgent::getClosestPoint(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, struct hkpCollideTriangleUtil::ClosestPointTriangleCache &, class hkContactPoint &)
-//{
-//    mangled_ppc("?getClosestPoint@hkpSphereTriangleAgent@@SA?AW4ClosestPointResult@1@ABVhkpCdBody@@0ABUhkpCollisionInput@@AAUClosestPointTriangleCache@hkpCollideTriangleUtil@@AAVhkContactPoint@@@Z");
-//};
-
-//public: virtual void hkpSphereTriangleAgent::getClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &)
-//{
-//    mangled_ppc("?getClosestPoints@hkpSphereTriangleAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z");
-//};
-
-//public: static void hkpSphereTriangleAgent::staticGetClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &)
-//{
-//    mangled_ppc("?staticGetClosestPoints@hkpSphereTriangleAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z");
-//};
-
-//public: virtual void hkpSphereTriangleAgent::getPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &)
-//{
-//    mangled_ppc("?getPenetrations@hkpSphereTriangleAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z");
-//};
-
-//public: static void hkpSphereTriangleAgent::staticGetPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &)
-//{
-//    mangled_ppc("?staticGetPenetrations@hkpSphereTriangleAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z");
-//};
-
-//protected: hkpSphereTriangleAgent::hkpSphereTriangleAgent(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("??0hkpSphereTriangleAgent@@IAA@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//merged_83FEA0F8
-//{
-//    mangled_ppc("merged_83FEA0F8");
-//};
-
-//public: virtual hkpSphereTriangleAgent::~hkpSphereTriangleAgent(void)
-//{
-//    mangled_ppc("??1hkpSphereTriangleAgent@@UAA@XZ");
-//};
-
-//public: static enum hkpSphereTriangleAgent::ClosestPointResult hkpSphereTriangleAgent::getClosestPointInl(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, struct hkpCollideTriangleUtil::ClosestPointTriangleCache &, class hkContactPoint &, struct hkpFeatureOutput *)
-//{
-//    mangled_ppc("?getClosestPointInl@hkpSphereTriangleAgent@@SA?AW4ClosestPointResult@1@ABVhkpCdBody@@0ABUhkpCollisionInput@@AAUClosestPointTriangleCache@hkpCollideTriangleUtil@@AAVhkContactPoint@@PAUhkpFeatureOutput@@@Z");
-//};
-
-//public: virtual void hkpSphereTriangleAgent::processCollision(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &)
-//{
-//    mangled_ppc("?processCollision@hkpSphereTriangleAgent@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z");
-//};
-
-//public: hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpContactMgr *)
-//{
-//    mangled_ppc("??0?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@QAA@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::getPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &)
-//{
-//    mangled_ppc("?getPenetrations@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z");
-//};
-
-//public: static void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::staticGetPenetrations(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdBodyPairCollector &)
-//{
-//    mangled_ppc("?staticGetPenetrations@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::getClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &)
-//{
-//    mangled_ppc("?getClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z");
-//};
-
-//public: static void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::staticGetClosestPoints(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpCdPointCollector &)
-//{
-//    mangled_ppc("?staticGetClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z");
-//};
-
-//public: static void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::staticLinearCast(class hkpCdBody const &, class hkpCdBody const &, struct hkpLinearCastCollisionInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *)
-//{
-//    mangled_ppc("?staticLinearCast@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::processCollision(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &)
-//{
-//    mangled_ppc("?processCollision@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z");
-//};
-
-//public: virtual void hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::updateShapeCollectionFilter(class hkpCdBody const &, class hkpCdBody const &, struct hkpCollisionInput const &, class hkpConstraintOwner &)
-//{
-//    mangled_ppc("?updateShapeCollectionFilter@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpConstraintOwner@@@Z");
-//};
-
-//merged_83FEAA58
-//{
-//    mangled_ppc("merged_83FEAA58");
-//};
-
-//public: virtual hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>::~hkpSymmetricAgentLinearCast<class hkpSphereTriangleAgent>(void)
-//{
-//    mangled_ppc("??1?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAA@XZ");
-//};
-

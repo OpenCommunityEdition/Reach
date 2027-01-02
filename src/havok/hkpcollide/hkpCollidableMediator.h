@@ -19,6 +19,8 @@ class hkpCollidableMediator : public hkKdTreeBuildInput::Mediator
 public:
     hkpCollidableMediator(hkArray<hkpCollidable const *> & collidables, hkpWorld const * world);
     virtual int getNumPrimitives() const;
+    virtual void projectPrimitive(unsigned long primitiveId, hkKdTreeProjectedEntry & bounds);
+    virtual unsigned long getPrimitiveId(int primitiveIdx) const;
 
 private:
     hkArray<hkpCollidable const *> * m_collidables;

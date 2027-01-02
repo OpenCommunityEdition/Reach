@@ -1,0 +1,200 @@
+{
+  "cluster": "hkpMoppCachedShapeMediator",
+  "description": "havok/hkpinternal/hkpMoppCachedShapeMediator.cpp (26 functions, 4076 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpinternal/hkpMoppCachedShapeMediator.h",
+    "src/havok/hkpinternal/hkpMoppCachedShapeMediatorInternal.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkpMoppCachedShapeMediator@@QAA@PBVhkpShapeContainer@@@Z",
+      "symbol": "??0hkpMoppCachedShapeMediator@@QAA@PBVhkpShapeContainer@@@Z",
+      "rva": "0x847e9440",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "??1hkpMoppCachedShapeMediator@@UAA@XZ",
+      "symbol": "??1hkpMoppCachedShapeMediator@@UAA@XZ",
+      "rva": "0x847e94c0",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?setSplittingPlaneDirections@hkpMoppCachedShapeMediator@@UAAXPBUhkpMoppSplittingPlaneDirection@@H@Z",
+      "symbol": "?setSplittingPlaneDirections@hkpMoppCachedShapeMediator@@UAAXPBUhkpMoppSplittingPlaneDirection@@H@Z",
+      "rva": "0x847e9510",
+      "size_bytes": 464,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?addConvexShape@hkpMoppCachedShapeMediator@@AAAXPBVhkpConvexShape@@IPBUhkpMoppSplittingPlaneDirection@@H@Z",
+      "symbol": "?addConvexShape@hkpMoppCachedShapeMediator@@AAAXPBVhkpConvexShape@@IPBUhkpMoppSplittingPlaneDirection@@H@Z",
+      "rva": "0x847e96e0",
+      "size_bytes": 600,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?getPrimitiveProperties@hkpMoppCachedShapeMediator@@UAAHABUhkpMoppCompilerPrimitive@@QAI@Z",
+      "symbol": "?getPrimitiveProperties@hkpMoppCachedShapeMediator@@UAAHABUhkpMoppCompilerPrimitive@@QAI@Z",
+      "rva": "0x847e9938",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?projectPrimitives@hkpMoppCachedShapeMediator@@UAAXABVhkVector4@@HPAUhkpMoppCompilerPrimitive@@HPAM2@Z",
+      "symbol": "?projectPrimitives@hkpMoppCachedShapeMediator@@UAAXABVhkVector4@@HPAUhkpMoppCompilerPrimitive@@HPAM2@Z",
+      "rva": "0x847e9958",
+      "size_bytes": 392,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?findExtents@hkpMoppCachedShapeMediator@@UAAXABVhkVector4@@HPBUhkpMoppCompilerPrimitive@@HPAM2@Z",
+      "symbol": "?findExtents@hkpMoppCachedShapeMediator@@UAAXABVhkVector4@@HPBUhkpMoppCompilerPrimitive@@HPAM2@Z",
+      "rva": "0x847e9ae0",
+      "size_bytes": 320,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?getPrimitives@hkpMoppCachedShapeMediator@@UAAXPAUhkpMoppCompilerPrimitive@@@Z",
+      "symbol": "?getPrimitives@hkpMoppCachedShapeMediator@@UAAXPAUhkpMoppCompilerPrimitive@@@Z",
+      "rva": "0x847e9c20",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?splitPrimitive@hkpMoppCachedShapeMediator@@UAAXABUhkpMoppCompilerPrimitive@@ABVhkVector4@@MHPAU2@@Z",
+      "symbol": "?splitPrimitive@hkpMoppCachedShapeMediator@@UAAXABUhkpMoppCompilerPrimitive@@ABVhkVector4@@MHPAU2@@Z",
+      "rva": "0x847e9cf0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?getNumPrimitives@hkpMoppCachedShapeMediator@@UAAHXZ",
+      "symbol": "?getNumPrimitives@hkpMoppCachedShapeMediator@@UAAHXZ",
+      "rva": "0x847e9d60",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "merged_847E9D70",
+      "symbol": "merged_847E9D70",
+      "rva": "0x847e9d70",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "??3hkpMoppCachedShapeMediator@@SAXPAX@Z",
+      "symbol": "??3hkpMoppCachedShapeMediator@@SAXPAX@Z",
+      "rva": "0x847e9db8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?projectPrimitive@hkpMoppCachedShapeMediator@@AAAXABUhkpMoppCompilerPrimitive@@HPAM1@Z",
+      "symbol": "?projectPrimitive@hkpMoppCachedShapeMediator@@AAAXABUhkpMoppCompilerPrimitive@@HPAM1@Z",
+      "rva": "0x847e9e10",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x847e9ea0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?expandOne@?$hkArray@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@UhkContainerHeapAllocator@@@@QAAAAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@XZ",
+      "symbol": "?expandOne@?$hkArray@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@UhkContainerHeapAllocator@@@@QAAAAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@XZ",
+      "rva": "0x847e9ed0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAA@XZ",
+      "rva": "0x847e9f20",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAAAAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@H@Z",
+      "symbol": "??A?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAAAAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@H@Z",
+      "rva": "0x847e9f50",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?_expandOne@?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAAAAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@AAVhkMemoryAllocator@@@Z",
+      "symbol": "?_expandOne@?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAAAAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@AAVhkMemoryAllocator@@@Z",
+      "rva": "0x847e9ff8",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x847ea0b8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAA@XZ",
+      "rva": "0x847ea0e8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x847ea258",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QBAHXZ",
+      "rva": "0x847ea2a8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x847ea2c0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "??$construct@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@hkArrayUtil@@SAXPAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@hkArrayUtil@@SAXPAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x847ea348",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAAXXZ",
+      "rva": "0x847ea3b8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    },
+    {
+      "name": "??$destruct@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@hkArrayUtil@@SAXPAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@hkArrayUtil@@SAXPAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x847ea410",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpinternal/hkpMoppCachedShapeMediator.cpp"
+    }
+  ]
+}

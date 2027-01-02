@@ -1,0 +1,60 @@
+{
+  "cluster": "hkpCollideTriangleUtil",
+  "description": "havok/hkpcollide/hkpCollideTriangleUtil.cpp (6 functions, 5224 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCollideTriangleUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4Util.h",
+    "src/havok/hkpcollide/hkpCollideTriangleUtil.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpCollideTriangleUtil.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?calcBarycentricCoordinates@hkpCollideTriangleUtil@@SAXABVhkVector4@@000QAV?$hkPadSpu@M@@@Z",
+      "symbol": "?calcBarycentricCoordinates@hkpCollideTriangleUtil@@SAXABVhkVector4@@000QAV?$hkPadSpu@M@@@Z",
+      "rva": "0x83ffda70",
+      "size_bytes": 1068,
+      "tu_file": "src/havok/hkpcollide/hkpCollideTriangleUtil.cpp"
+    },
+    {
+      "name": "?setupClosestPointTriangleCache@hkpCollideTriangleUtil@@SAXPBVhkVector4@@AAUClosestPointTriangleCache@1@@Z",
+      "symbol": "?setupClosestPointTriangleCache@hkpCollideTriangleUtil@@SAXPBVhkVector4@@AAUClosestPointTriangleCache@1@@Z",
+      "rva": "0x83ffdea0",
+      "size_bytes": 668,
+      "tu_file": "src/havok/hkpcollide/hkpCollideTriangleUtil.cpp"
+    },
+    {
+      "name": "?setupPointTriangleDistanceCache@hkpCollideTriangleUtil@@SAXPBVhkVector4@@AAUPointTriangleDistanceCache@1@@Z",
+      "symbol": "?setupPointTriangleDistanceCache@hkpCollideTriangleUtil@@SAXPBVhkVector4@@AAUPointTriangleDistanceCache@1@@Z",
+      "rva": "0x83ffe140",
+      "size_bytes": 324,
+      "tu_file": "src/havok/hkpcollide/hkpCollideTriangleUtil.cpp"
+    },
+    {
+      "name": "?calcTrianglePlaneDirections@hkpCollideTriangleUtil@@SAXPBVhkVector4@@ABUPointTriangleDistanceCache@1@AAVhkTransform@@AAV2@@Z",
+      "symbol": "?calcTrianglePlaneDirections@hkpCollideTriangleUtil@@SAXPBVhkVector4@@ABUPointTriangleDistanceCache@1@AAVhkTransform@@AAV2@@Z",
+      "rva": "0x83ffe288",
+      "size_bytes": 684,
+      "tu_file": "src/havok/hkpcollide/hkpCollideTriangleUtil.cpp"
+    },
+    {
+      "name": "?closestPointTriangle@hkpCollideTriangleUtil@@SA?AW4ClosestPointTriangleStatus@1@ABVhkVector4@@PBV3@ABUClosestPointTriangleCache@1@AAUClosestPointTriangleResult@1@PAUhkpFeatureOutput@@@Z",
+      "symbol": "?closestPointTriangle@hkpCollideTriangleUtil@@SA?AW4ClosestPointTriangleStatus@1@ABVhkVector4@@PBV3@ABUClosestPointTriangleCache@1@AAUClosestPointTriangleResult@1@PAUhkpFeatureOutput@@@Z",
+      "rva": "0x83ffe538",
+      "size_bytes": 2076,
+      "tu_file": "src/havok/hkpcollide/hkpCollideTriangleUtil.cpp"
+    },
+    {
+      "name": "?dot3_4vs4@hkVector4Util@@YAXABVhkVector4@@0000000AAV2@@Z",
+      "symbol": "?dot3_4vs4@hkVector4Util@@YAXABVhkVector4@@0000000AAV2@@Z",
+      "rva": "0x83ffed58",
+      "size_bytes": 404,
+      "tu_file": "src/havok/hkpcollide/hkpCollideTriangleUtil.cpp"
+    }
+  ]
+}

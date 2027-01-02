@@ -44,6 +44,9 @@ public:
     hkVector4 const & getCenterOfMassLocal() const;
     hkQuaternion const & getRotation() const;
     hkVector4 const & getPosition() const;
+    int getDeactivationClass();
+    void incrementNumInactiveFramesMt(int select, int worldDeactivationNumInactiveFramesSelectFlag);
+    void zeroNumInactiveFramesMt(int select, int worldDeactivationNumInactiveFramesSelectFlag);
     int getNumInactiveFrames(int index);
     int getNumInactiveFramesMt(int index, int worldDeactivationNumInactiveFramesSelectFlag);
     void setWorldSelectFlagsNeg(int index0, int index1, int flag);

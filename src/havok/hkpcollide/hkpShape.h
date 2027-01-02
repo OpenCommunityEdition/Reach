@@ -41,6 +41,8 @@ public:
     void getAabb(hkTransform const & transform, float tolerance, hkAabb & bounds) const;
     hkBool castRay(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const;
     void castRayWithCollector(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
+    hkVector4Comparison castRayBundle(hkpShapeRayBundleCastInput const & input,
+        hkpShapeRayBundleCastOutput & output, hkVector4Comparison const & mask) const;
     static void operator delete(void * p);
     static void resetShapeFunctions();
     struct CalcSizeForSpuInput;

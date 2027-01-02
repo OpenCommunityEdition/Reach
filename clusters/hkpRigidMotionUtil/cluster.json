@@ -1,0 +1,153 @@
+{
+  "cluster": "hkpRigidMotionUtil",
+  "description": "havok/hkpdynamics/hkpRigidMotionUtil.cpp (19 functions, 10020 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkSweptTransformUtil.h",
+    "src/havok/hkbase/hkVector4Util.h",
+    "src/havok/hkpconstraintsolver/hkpVelocityAccumulator.h",
+    "src/havok/hkpdynamics/hkpMotion.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "hkRigidMotionUtilCanDeactivateFinal",
+      "symbol": "hkRigidMotionUtilCanDeactivateFinal",
+      "rva": "0x846abc68",
+      "size_bytes": 592,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "?calcVelocityForDeactivation@@YAMABVhkpMotion@@M@Z",
+      "symbol": "?calcVelocityForDeactivation@@YAMABVhkpMotion@@M@Z",
+      "rva": "0x846abeb8",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "hkRigidMotionUtilStep",
+      "symbol": "hkRigidMotionUtilStep",
+      "rva": "0x846abf30",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "hkRigidMotionUtilApplyForcesAndStep",
+      "symbol": "hkRigidMotionUtilApplyForcesAndStep",
+      "rva": "0x846abff0",
+      "size_bytes": 940,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "hkRigidMotionUtilApplyForcesAndBuildAccumulators",
+      "symbol": "hkRigidMotionUtilApplyForcesAndBuildAccumulators",
+      "rva": "0x846ac3a0",
+      "size_bytes": 1612,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "hkRigidMotionUtilApplyAccumulators",
+      "symbol": "hkRigidMotionUtilApplyAccumulators",
+      "rva": "0x846ac9f0",
+      "size_bytes": 1048,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "?_stepMotionState@hkSweptTransformUtil@@YAXABVhkStepInfo@@AAVhkVector4@@1AAVhkMotionState@@@Z",
+      "symbol": "?_stepMotionState@hkSweptTransformUtil@@YAXABVhkStepInfo@@AAVhkVector4@@1AAVhkMotionState@@@Z",
+      "rva": "0x846ace08",
+      "size_bytes": 1632,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "?_clipVelocities@hkSweptTransformUtil@@YAXABVhkMotionState@@AAVhkVector4@@1@Z",
+      "symbol": "?_clipVelocities@hkSweptTransformUtil@@YAXABVhkMotionState@@AAVhkVector4@@1@Z",
+      "rva": "0x846ad468",
+      "size_bytes": 616,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "?hkRigidMotionUtilCheckDeactivation@@YAHABUhkpSolverInfo@@AAVhkpMotion@@@Z",
+      "symbol": "?hkRigidMotionUtilCheckDeactivation@@YAHABUhkpSolverInfo@@AAVhkpMotion@@@Z",
+      "rva": "0x846ad6d0",
+      "size_bytes": 1072,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "?calcCenterOfMassAt@hkSweptTransformUtil@@YAXABVhkMotionState@@MAAVhkVector4@@@Z",
+      "symbol": "?calcCenterOfMassAt@hkSweptTransformUtil@@YAXABVhkMotionState@@MAAVhkVector4@@@Z",
+      "rva": "0x846adb00",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "?getSumLinearVel@hkpVelocityAccumulator@@QBAABVhkVector4@@XZ",
+      "symbol": "?getSumLinearVel@hkpVelocityAccumulator@@QBAABVhkVector4@@XZ",
+      "rva": "0x846adb90",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "?getSumAngularVel@hkpVelocityAccumulator@@QBAABVhkVector4@@XZ",
+      "symbol": "?getSumAngularVel@hkpVelocityAccumulator@@QBAABVhkVector4@@XZ",
+      "rva": "0x846adbb8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "?getScratch0@hkpVelocityAccumulator@@QBAABVhkVector4@@XZ",
+      "symbol": "?getScratch0@hkpVelocityAccumulator@@QBAABVhkVector4@@XZ",
+      "rva": "0x846adbe0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "?getScratch1@hkpVelocityAccumulator@@QBAABVhkVector4@@XZ",
+      "symbol": "?getScratch1@hkpVelocityAccumulator@@QBAABVhkVector4@@XZ",
+      "rva": "0x846adbf0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "??9?$hkEnum@W4MotionType@hkpMotion@@E@@QBA?AVhkBool@@W4MotionType@hkpMotion@@@Z",
+      "symbol": "??9?$hkEnum@W4MotionType@hkpMotion@@E@@QBA?AVhkBool@@W4MotionType@hkpMotion@@@Z",
+      "rva": "0x846adc20",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@VhkpMotion@@@@YAPAVhkpMotion@@PAV0@J@Z",
+      "symbol": "??$hkAddByteOffset@VhkpMotion@@@@YAPAVhkpMotion@@PAV0@J@Z",
+      "rva": "0x846adc78",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "?getInterpolationValue@hkSweptTransform@@QBAMM@Z",
+      "symbol": "?getInterpolationValue@hkSweptTransform@@QBAMM@Z",
+      "rva": "0x846adc90",
+      "size_bytes": 608,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "?incrementNumInactiveFramesMt@hkpMotion@@QAAXHH@Z",
+      "symbol": "?incrementNumInactiveFramesMt@hkpMotion@@QAAXHH@Z",
+      "rva": "0x846adef0",
+      "size_bytes": 692,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    },
+    {
+      "name": "?zeroNumInactiveFramesMt@hkpMotion@@QAAXHH@Z",
+      "symbol": "?zeroNumInactiveFramesMt@hkpMotion@@QAAXHH@Z",
+      "rva": "0x846ae1a8",
+      "size_bytes": 500,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidMotionUtil.cpp"
+    }
+  ]
+}

@@ -13,6 +13,12 @@
 
 struct hkpFeatureOutput;
 
+struct hkpFeatureOutput
+{
+    unsigned char numFeatures;
+    unsigned short featureIds[3];
+};
+
 class hkpCollideTriangleUtil
 {
 public:
@@ -48,6 +54,13 @@ public:
         ClosestPointTriangleCache const & cache, ClosestPointTriangleResult & result, hkpFeatureOutput * feature);
     static void calcBarycentricCoordinates(hkVector4 const & p, hkVector4 const & t0, hkVector4 const & t1,
         hkVector4 const & t2, hkPadSpu<float> result[3]);
+    static void setupPointTriangleDistanceCache(hkVector4 const * vertices, PointTriangleDistanceCache & cache);
+    static void calcTrianglePlaneDirections(hkVector4 const * vertices, PointTriangleDistanceCache const & cache,
+        hkTransform & planeEquationsOut, hkVector4 & normalOut);
+    static signed char const maskToIndex[];
+    static signed char const vertexToEdgeLut[];
+    static inline int getNextModulo3(int i) { return vertexToEdgeLut[i + 2]; }
+    static inline int getPrevModulo3(int i) { return vertexToEdgeLut[i]; }
 };
 
 /* ---------- prototypes */

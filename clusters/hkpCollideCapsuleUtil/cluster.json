@@ -1,0 +1,83 @@
+{
+  "cluster": "hkpCollideCapsuleUtil",
+  "description": "havok/hkpcollide/hkpCollideCapsuleUtil.cpp (9 functions, 8368 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCollideCapsuleUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkVector4Util.h",
+    "src/havok/hkpcollide/hkpCollideCapsuleUtil.h",
+    "src/havok/hkpcollide/hkpCollideTriangleUtil.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpCollideCapsuleUtil.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "hkCollideCapsuleUtilManifoldCapsVsCaps",
+      "symbol": "hkCollideCapsuleUtilManifoldCapsVsCaps",
+      "rva": "0x83ffeef0",
+      "size_bytes": 2376,
+      "tu_file": "src/havok/hkpcollide/hkpCollideCapsuleUtil.cpp"
+    },
+    {
+      "name": "hkCollideCapsuleUtilClostestPointCapsVsCaps",
+      "symbol": "hkCollideCapsuleUtilClostestPointCapsVsCaps",
+      "rva": "0x83fff838",
+      "size_bytes": 532,
+      "tu_file": "src/havok/hkpcollide/hkpCollideCapsuleUtil.cpp"
+    },
+    {
+      "name": "hkCollideCapsuleUtilCapsVsTri",
+      "symbol": "hkCollideCapsuleUtilCapsVsTri",
+      "rva": "0x83fffa50",
+      "size_bytes": 4172,
+      "tu_file": "src/havok/hkpcollide/hkpCollideCapsuleUtil.cpp"
+    },
+    {
+      "name": "?hkCollideCapsuleUtil_calcTrianglePlaneDirections@@YAXPBVhkVector4@@ABUPointTriangleDistanceCache@hkpCollideTriangleUtil@@AAVhkTransform@@AAV1@@Z",
+      "symbol": "?hkCollideCapsuleUtil_calcTrianglePlaneDirections@@YAXPBVhkVector4@@ABUPointTriangleDistanceCache@hkpCollideTriangleUtil@@AAVhkTransform@@AAV1@@Z",
+      "rva": "0x84000aa0",
+      "size_bytes": 684,
+      "tu_file": "src/havok/hkpcollide/hkpCollideCapsuleUtil.cpp"
+    },
+    {
+      "name": "?mul4xyz1Points@hkVector4Util@@YAXABVhkTransform@@PBVhkVector4@@HPAV3@@Z",
+      "symbol": "?mul4xyz1Points@hkVector4Util@@YAXABVhkTransform@@PBVhkVector4@@HPAV3@@Z",
+      "rva": "0x84000d50",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkpcollide/hkpCollideCapsuleUtil.cpp"
+    },
+    {
+      "name": "?getNextModulo3@hkpCollideTriangleUtil@@SAHH@Z",
+      "symbol": "?getNextModulo3@hkpCollideTriangleUtil@@SAHH@Z",
+      "rva": "0x84000e80",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpcollide/hkpCollideCapsuleUtil.cpp"
+    },
+    {
+      "name": "?getPrevModulo3@hkpCollideTriangleUtil@@SAHH@Z",
+      "symbol": "?getPrevModulo3@hkpCollideTriangleUtil@@SAHH@Z",
+      "rva": "0x84000ea0",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpcollide/hkpCollideCapsuleUtil.cpp"
+    },
+    {
+      "name": "?_setMul4xyz1@hkVector4@@QAAXABVhkTransform@@ABV1@@Z",
+      "symbol": "?_setMul4xyz1@hkVector4@@QAAXABVhkTransform@@ABV1@@Z",
+      "rva": "0x84000ec0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpcollide/hkpCollideCapsuleUtil.cpp"
+    },
+    {
+      "name": "?getRow@hkMatrix3@@QBAXHAAVhkVector4@@@Z",
+      "symbol": "?getRow@hkMatrix3@@QBAXHAAVhkVector4@@@Z",
+      "rva": "0x84000ef8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkpcollide/hkpCollideCapsuleUtil.cpp"
+    }
+  ]
+}

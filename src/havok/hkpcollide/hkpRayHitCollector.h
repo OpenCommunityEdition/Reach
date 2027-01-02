@@ -14,6 +14,7 @@
 
 struct hkpShapeRayCastCollectorOutput
 {
+    hkBool hasHit() const;
     void reset();
     hkVector4 m_normal;
     float m_hitFraction;

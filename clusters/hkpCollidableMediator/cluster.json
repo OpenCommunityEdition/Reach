@@ -1,0 +1,117 @@
+{
+  "cluster": "hkpCollidableMediator",
+  "description": "havok/hkpcollide/hkpCollidableMediator.cpp (14 functions, 2220 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkIntVector.h",
+    "src/havok/hkinternal/hkKdTreeBuildingUtils.h",
+    "src/havok/hkpcollide/hkpCollidableMediator.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpCollidableMediator.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkpCollidableMediator@@QAA@AAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@PBVhkpWorld@@@Z",
+      "symbol": "??0hkpCollidableMediator@@QAA@AAV?$hkArray@PBVhkpCollidable@@UhkContainerHeapAllocator@@@@PBVhkpWorld@@@Z",
+      "rva": "0x84ca0a48",
+      "size_bytes": 668,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "?getNumPrimitives@hkpCollidableMediator@@UBAHXZ",
+      "symbol": "?getNumPrimitives@hkpCollidableMediator@@UBAHXZ",
+      "rva": "0x84ca0ce8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "?projectPrimitive@hkpCollidableMediator@@UAAXKAAUhkKdTreeProjectedEntry@@@Z",
+      "symbol": "?projectPrimitive@hkpCollidableMediator@@UAAXKAAUhkKdTreeProjectedEntry@@@Z",
+      "rva": "0x84ca0d18",
+      "size_bytes": 704,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "?getPrimitiveId@hkpCollidableMediator@@UBAKH@Z",
+      "symbol": "?getPrimitiveId@hkpCollidableMediator@@UBAKH@Z",
+      "rva": "0x84ca0fd8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "merged_84CA1010",
+      "symbol": "merged_84CA1010",
+      "rva": "0x84ca1010",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "??3Mediator@hkKdTreeBuildInput@@SAXPAX@Z",
+      "symbol": "??3Mediator@hkKdTreeBuildInput@@SAXPAX@Z",
+      "rva": "0x84ca1058",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "??0Mediator@hkKdTreeBuildInput@@QAA@XZ",
+      "symbol": "??0Mediator@hkKdTreeBuildInput@@QAA@XZ",
+      "rva": "0x84ca10b0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "merged_84CA10F0",
+      "symbol": "merged_84CA10F0",
+      "rva": "0x84ca10f0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "?setAddSaturateU16@hkIntVector@@QAAXV1@0@Z",
+      "symbol": "?setAddSaturateU16@hkIntVector@@QAAXV1@0@Z",
+      "rva": "0x84ca1138",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "?setPackModuloU32@hkIntVector@@QAAXV1@0@Z",
+      "symbol": "?setPackModuloU32@hkIntVector@@QAAXV1@0@Z",
+      "rva": "0x84ca1180",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "??$setShiftRight32@$0P@@hkIntVector@@QAAXV0@@Z",
+      "symbol": "??$setShiftRight32@$0P@@hkIntVector@@QAAXV0@@Z",
+      "rva": "0x84ca11c8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "??$setShiftLeft32@$00@hkIntVector@@QAAXV0@@Z",
+      "symbol": "??$setShiftLeft32@$00@hkIntVector@@QAAXV0@@Z",
+      "rva": "0x84ca1248",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "??$splatImmediate16@$00@hkIntVector@@QAAXXZ",
+      "symbol": "??$splatImmediate16@$00@hkIntVector@@QAAXXZ",
+      "rva": "0x84ca12c8",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    },
+    {
+      "name": "??$splatImmediate32@$0P@@hkIntVector@@QAAXXZ",
+      "symbol": "??$splatImmediate32@$0P@@hkIntVector@@QAAXXZ",
+      "rva": "0x84ca12f0",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkpcollide/hkpCollidableMediator.cpp"
+    }
+  ]
+}

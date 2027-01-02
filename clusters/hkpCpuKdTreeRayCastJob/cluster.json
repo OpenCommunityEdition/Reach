@@ -1,0 +1,54 @@
+{
+  "cluster": "hkpCpuKdTreeRayCastJob",
+  "description": "havok/hkpcollide/hkpCpuKdTreeRayCastJob.cpp (5 functions, 2252 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCpuKdTreeRayCastJob.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCpuKdTreeRayCastJob.h",
+    "src/havok/hkpcollide/hkpRayHitCollector.h",
+    "src/havok/hkpcollide/hkpShape.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpCpuKdTreeRayCastJob.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkKdTreeCpuBroadphaseBundleCastCollector@@QAA@XZ",
+      "symbol": "??0hkKdTreeCpuBroadphaseBundleCastCollector@@QAA@XZ",
+      "rva": "0x84cb0c98",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeRayCastJob.cpp"
+    },
+    {
+      "name": "?addMidPhaseHit@hkKdTreeCpuBroadphaseBundleCastCollector@@UAAXKABVhkVector4Comparison@@@Z",
+      "symbol": "?addMidPhaseHit@hkKdTreeCpuBroadphaseBundleCastCollector@@UAAXKABVhkVector4Comparison@@@Z",
+      "rva": "0x84cb0d20",
+      "size_bytes": 1772,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeRayCastJob.cpp"
+    },
+    {
+      "name": "?getHitFractions@hkKdTreeCpuBroadphaseBundleCastCollector@@UBAXAAVhkVector4@@@Z",
+      "symbol": "?getHitFractions@hkKdTreeCpuBroadphaseBundleCastCollector@@UBAXAAVhkVector4@@@Z",
+      "rva": "0x84cb1410",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeRayCastJob.cpp"
+    },
+    {
+      "name": "merged_84CB14D0",
+      "symbol": "merged_84CB14D0",
+      "rva": "0x84cb14d0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeRayCastJob.cpp"
+    },
+    {
+      "name": "??3hkKdTreeCpuBroadphaseBundleCastCollector@@SAXPAX@Z",
+      "symbol": "??3hkKdTreeCpuBroadphaseBundleCastCollector@@SAXPAX@Z",
+      "rva": "0x84cb1518",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpcollide/hkpCpuKdTreeRayCastJob.cpp"
+    }
+  ]
+}

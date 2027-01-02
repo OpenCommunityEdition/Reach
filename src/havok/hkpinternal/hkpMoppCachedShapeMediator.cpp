@@ -1,8 +1,22 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "r:\\depot\\Other\\DevRel\\Clients\\Bungie\\Reach\\700\\700_Release\\Source\\"
+#define HK_HKPMOPPCACHEDSHAPEMEDIATOR_INTERNAL
+
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkSphereClass.h"
+#include "havok/hkpcollide/hkpConvexShape.h"
+
 #include "havok\hkpinternal\hkpMoppCachedShapeMediator.h"
+#include "havok/hkpinternal/hkpMoppCachedShapeMediatorInternal.h"
 
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Collide\\Mopp\\Builder\\Mediator\\CachedShape\\hkpMoppCachedShapeMediator.cpp"
 
 /* ---------- definitions */
 
@@ -12,170 +26,183 @@
 
 /* ---------- public code */
 
+hkpMoppCachedShapeMediator::hkpMoppCachedShapeMediator(hkpShapeContainer const * container)
+{
+    m_container = container;
+    m_numPrimitives = m_container->getNumChildShapes();
+}
+
+hkpMoppCachedShapeMediator::~hkpMoppCachedShapeMediator()
+{
+    m_container = HK_NULL;
+}
+
+void hkpMoppCachedShapeMediator::setSplittingPlaneDirections(
+    hkpMoppSplittingPlaneDirection const * directions, int numDirections)
+{
+    int numShapes = m_container->getNumChildShapes();
+    hkpShapeKey shapeKey = m_container->getFirstKey();
+    for (int i = 0; i < numShapes; ++i)
+    {
+        __declspec(align(16)) hkpShapeBuffer buffer;
+        hkpShape const * shape = m_container->getChildShape(shapeKey, buffer);
+        if (shape->isConvex())
+        {
+            hkpConvexShape const * convexShape = static_cast<hkpConvexShape const *>(shape);
+            addConvexShape(convexShape, shapeKey, directions, numDirections);
+        }
+        else
+        {
+#line 52
+            HK_ASSERT2(0xaf2132ef, false,
+                "This function requires a shape collection made of only convex objects. "
+                "As a workaround you can disable hkpMoppCompilerInput::m_cachePrimitiveExtents");
+        }
+        shapeKey = m_container->getNextKey(shapeKey);
+    }
+}
+
+void hkpMoppCachedShapeMediator::addConvexShape(
+    hkpConvexShape const * shape,
+    unsigned int key,
+    hkpMoppSplittingPlaneDirection const * directions,
+    int numDirections)
+{
+    int numSpheres = shape->getNumCollisionSpheres();
+    hkSphere * buffer = hkAllocateStack<hkSphere>(numSpheres, HK_NULL);
+    shape->getCollisionSpheres(buffer);
+    hkpConvexShapeData & data = m_shapes.expandOne();
+    data.m_key = key;
+    {
+        float minValue, maxValue;
+        for (int i = 0; i < numDirections; ++i)
+        {
+            if (numSpheres > 0)
+            {
+                hkVector4 dir;
+                reinterpret_cast<__vector4 &>(dir) = reinterpret_cast<__vector4 const &>(directions[i].m_direction);
+                float radius = buffer[0].getRadius();
+                float proj = buffer[0].getPosition().dot3(dir);
+                {
+                    float minVal = proj - radius;
+                    float maxVal = proj + radius;
+                    minValue = minVal;
+                    maxValue = maxVal;
+                    for (int j = 1; j < numSpheres; ++j)
+                    {
+                        proj = buffer[j].getPosition().dot3(dir);
+                        radius = buffer[j].getRadius();
+                        minVal = proj - radius;
+                        maxVal = proj + radius;
+                        if (minVal < minValue)
+                            minValue = minVal;
+                        if (maxVal > maxValue)
+                            maxValue = maxVal;
+                    }
+                }
+            }
+            else
+            {
+                minValue = 0.0f;
+                maxValue = 0.0f;
+            }
+            data.m_extents[i].m_min = minValue;
+            data.m_extents[i].m_max = maxValue;
+        }
+    }
+    hkDeallocateStack(buffer);
+}
+
+int hkpMoppCachedShapeMediator::getPrimitiveProperties(
+    hkpMoppCompilerPrimitive const & primitive, unsigned int properties[])
+{
+    properties[0] = 0;
+    return 1;
+}
+
+void hkpMoppCachedShapeMediator::projectPrimitives(
+    hkVector4 const & direction, int index,
+    hkpMoppCompilerPrimitive * primitives, int numPrimitives,
+    float * minOut, float * maxOut)
+{
+#line 172
+    HK_ASSERT(0xaf539457, numPrimitives > 0);
+
+    float min, max;
+    projectPrimitive(primitives[0], index, &min, &max);
+    primitives[0].m_min = min;
+    primitives[0].m_max = max;
+    {
+        float minValue = min;
+        float maxValue = max;
+        for (int i = 1; i < numPrimitives; ++i)
+        {
+            projectPrimitive(primitives[i], index, &min, &max);
+            primitives[i].m_min = min;
+            primitives[i].m_max = max;
+            minValue = hkMath::min2(minValue, min);
+            maxValue = hkMath::max2(maxValue, max);
+        }
+        *minOut = minValue;
+        *maxOut = maxValue;
+    }
+}
+
+void hkpMoppCachedShapeMediator::findExtents(
+    hkVector4 const & direction, int index,
+    hkpMoppCompilerPrimitive const * primitives, int numPrimitives,
+    float * minOut, float * maxOut)
+{
+#line 210
+    HK_ASSERT(0xaf539456, numPrimitives > 0);
+
+    float min, max;
+    projectPrimitive(primitives[0], index, &min, &max);
+    {
+        float minValue = min;
+        float maxValue = max;
+        for (int i = 1; i < numPrimitives; ++i)
+        {
+            projectPrimitive(primitives[i], index, &min, &max);
+            minValue = hkMath::min2(minValue, min);
+            maxValue = hkMath::max2(maxValue, max);
+        }
+        *minOut = minValue;
+        *maxOut = maxValue;
+    }
+}
+
+void hkpMoppCachedShapeMediator::getPrimitives(hkpMoppCompilerPrimitive * primitives)
+{
+    int numPrimitives = m_numPrimitives;
+    hkpShapeKey key = m_container->getFirstKey();
+    for (int i = 0; i < numPrimitives; ++i)
+    {
+        primitives->m_id = key;
+        primitives->m_property = i;
+        ++primitives;
+        key = m_container->getNextKey(key);
+    }
+}
+
+void hkpMoppCachedShapeMediator::splitPrimitive(
+    hkpMoppCompilerPrimitive const & primitive, hkVector4 const &,
+    float, int, hkpMoppCompilerPrimitive * output)
+{
+    *output = primitive;
+}
+
+int hkpMoppCachedShapeMediator::getNumPrimitives()
+{
+    return m_numPrimitives;
+}
+
 /* ---------- private code */
 
-/* ---------- reverse engineering */
-
-// const hkpMoppCachedShapeMediator::`RTTI Complete Object Locator'; // "??_R4hkpMoppCachedShapeMediator@@6B@"
-// hkpMoppCachedShapeMediator::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpMoppCachedShapeMediator@@8"
-// hkpMoppCachedShapeMediator::`RTTI Base Class Array'; // "??_R2hkpMoppCachedShapeMediator@@8"
-// hkpMoppCachedShapeMediator::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpMoppCachedShapeMediator@@8"
-// class hkpMoppCachedShapeMediator::`RTTI Type Descriptor'; // "??_R0?AVhkpMoppCachedShapeMediator@@@8"
-
-// public: hkpMoppCachedShapeMediator::hkpMoppCachedShapeMediator(class hkpShapeContainer const *);
-// public: virtual hkpMoppCachedShapeMediator::~hkpMoppCachedShapeMediator(void);
-// public: virtual void hkpMoppCachedShapeMediator::setSplittingPlaneDirections(struct hkpMoppSplittingPlaneDirection const *, int);
-// private: void hkpMoppCachedShapeMediator::addConvexShape(class hkpConvexShape const *, unsigned int, struct hkpMoppSplittingPlaneDirection const *, int);
-// public: virtual int hkpMoppCachedShapeMediator::getPrimitiveProperties(struct hkpMoppCompilerPrimitive const &, unsigned int *const);
-// public: virtual void hkpMoppCachedShapeMediator::projectPrimitives(class hkVector4const &, int, struct hkpMoppCompilerPrimitive *, int, float *, float *);
-// public: virtual void hkpMoppCachedShapeMediator::findExtents(class hkVector4const &, int, struct hkpMoppCompilerPrimitive const *, int, float *, float *);
-// public: virtual void hkpMoppCachedShapeMediator::getPrimitives(struct hkpMoppCompilerPrimitive *);
-// public: virtual void hkpMoppCachedShapeMediator::splitPrimitive(struct hkpMoppCompilerPrimitive const &, class hkVector4const &, float, int, struct hkpMoppCompilerPrimitive *);
-// public: virtual int hkpMoppCachedShapeMediator::getNumPrimitives(void);
-// merged_847E9D70;
-// public: static void hkpMoppCachedShapeMediator::operator delete(void *);
-// private: void hkpMoppCachedShapeMediator::projectPrimitive(struct hkpMoppCompilerPrimitive const &, int, float *, float *);
-// public: hkArray<struct hkpMoppCachedShapeMediator::hkpConvexShapeData, struct hkContainerHeapAllocator>::hkArray<struct hkpMoppCachedShapeMediator::hkpConvexShapeData, struct hkContainerHeapAllocator>(void);
-// public: struct hkpMoppCachedShapeMediator::hkpConvexShapeData & hkArray<struct hkpMoppCachedShapeMediator::hkpConvexShapeData, struct hkContainerHeapAllocator>::expandOne(void);
-// public: hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>(void);
-// public: struct hkpMoppCachedShapeMediator::hkpConvexShapeData & hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::operator[](int);
-// public: struct hkpMoppCachedShapeMediator::hkpConvexShapeData & hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::_expandOne(class hkMemoryAllocator &);
-// public: hkArray<struct hkpMoppCachedShapeMediator::hkpConvexShapeData, struct hkContainerHeapAllocator>::~hkArray<struct hkpMoppCachedShapeMediator::hkpConvexShapeData, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::~hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>(void);
-// public: void hkArray<struct hkpMoppCachedShapeMediator::hkpConvexShapeData, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: int hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::construct<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>(struct hkpMoppCachedShapeMediator::hkpConvexShapeData *, int, struct hkTraitBool<0>);
-// public: void hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::clear(void);
-// public: static void hkArrayUtil::destruct<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>(struct hkpMoppCachedShapeMediator::hkpConvexShapeData *, int, struct hkTraitBool<0>);
-
-//public: hkpMoppCachedShapeMediator::hkpMoppCachedShapeMediator(class hkpShapeContainer const *)
-//{
-//    mangled_ppc("??0hkpMoppCachedShapeMediator@@QAA@PBVhkpShapeContainer@@@Z");
-//};
-
-//public: virtual hkpMoppCachedShapeMediator::~hkpMoppCachedShapeMediator(void)
-//{
-//    mangled_ppc("??1hkpMoppCachedShapeMediator@@UAA@XZ");
-//};
-
-//public: virtual void hkpMoppCachedShapeMediator::setSplittingPlaneDirections(struct hkpMoppSplittingPlaneDirection const *, int)
-//{
-//    mangled_ppc("?setSplittingPlaneDirections@hkpMoppCachedShapeMediator@@UAAXPBUhkpMoppSplittingPlaneDirection@@H@Z");
-//};
-
-//private: void hkpMoppCachedShapeMediator::addConvexShape(class hkpConvexShape const *, unsigned int, struct hkpMoppSplittingPlaneDirection const *, int)
-//{
-//    mangled_ppc("?addConvexShape@hkpMoppCachedShapeMediator@@AAAXPBVhkpConvexShape@@IPBUhkpMoppSplittingPlaneDirection@@H@Z");
-//};
-
-//public: virtual int hkpMoppCachedShapeMediator::getPrimitiveProperties(struct hkpMoppCompilerPrimitive const &, unsigned int *const)
-//{
-//    mangled_ppc("?getPrimitiveProperties@hkpMoppCachedShapeMediator@@UAAHABUhkpMoppCompilerPrimitive@@QAI@Z");
-//};
-
-//public: virtual void hkpMoppCachedShapeMediator::projectPrimitives(class hkVector4const &, int, struct hkpMoppCompilerPrimitive *, int, float *, float *)
-//{
-//    mangled_ppc("?projectPrimitives@hkpMoppCachedShapeMediator@@UAAXABVhkVector4@@HPAUhkpMoppCompilerPrimitive@@HPAM2@Z");
-//};
-
-//public: virtual void hkpMoppCachedShapeMediator::findExtents(class hkVector4const &, int, struct hkpMoppCompilerPrimitive const *, int, float *, float *)
-//{
-//    mangled_ppc("?findExtents@hkpMoppCachedShapeMediator@@UAAXABVhkVector4@@HPBUhkpMoppCompilerPrimitive@@HPAM2@Z");
-//};
-
-//public: virtual void hkpMoppCachedShapeMediator::getPrimitives(struct hkpMoppCompilerPrimitive *)
-//{
-//    mangled_ppc("?getPrimitives@hkpMoppCachedShapeMediator@@UAAXPAUhkpMoppCompilerPrimitive@@@Z");
-//};
-
-//public: virtual void hkpMoppCachedShapeMediator::splitPrimitive(struct hkpMoppCompilerPrimitive const &, class hkVector4const &, float, int, struct hkpMoppCompilerPrimitive *)
-//{
-//    mangled_ppc("?splitPrimitive@hkpMoppCachedShapeMediator@@UAAXABUhkpMoppCompilerPrimitive@@ABVhkVector4@@MHPAU2@@Z");
-//};
-
-//public: virtual int hkpMoppCachedShapeMediator::getNumPrimitives(void)
-//{
-//    mangled_ppc("?getNumPrimitives@hkpMoppCachedShapeMediator@@UAAHXZ");
-//};
-
-//merged_847E9D70
-//{
-//    mangled_ppc("merged_847E9D70");
-//};
-
-//public: static void hkpMoppCachedShapeMediator::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpMoppCachedShapeMediator@@SAXPAX@Z");
-//};
-
-//private: void hkpMoppCachedShapeMediator::projectPrimitive(struct hkpMoppCompilerPrimitive const &, int, float *, float *)
-//{
-//    mangled_ppc("?projectPrimitive@hkpMoppCachedShapeMediator@@AAAXABUhkpMoppCompilerPrimitive@@HPAM1@Z");
-//};
-
-//public: hkArray<struct hkpMoppCachedShapeMediator::hkpConvexShapeData, struct hkContainerHeapAllocator>::hkArray<struct hkpMoppCachedShapeMediator::hkpConvexShapeData, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: struct hkpMoppCachedShapeMediator::hkpConvexShapeData & hkArray<struct hkpMoppCachedShapeMediator::hkpConvexShapeData, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@UhkContainerHeapAllocator@@@@QAAAAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@XZ");
-//};
-
-//public: hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAA@XZ");
-//};
-
-//public: struct hkpMoppCachedShapeMediator::hkpConvexShapeData & hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAAAAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@H@Z");
-//};
-
-//public: struct hkpMoppCachedShapeMediator::hkpConvexShapeData & hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAAAAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: hkArray<struct hkpMoppCachedShapeMediator::hkpConvexShapeData, struct hkContainerHeapAllocator>::~hkArray<struct hkpMoppCachedShapeMediator::hkpConvexShapeData, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::~hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct hkpMoppCachedShapeMediator::hkpConvexShapeData, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: int hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>(struct hkpMoppCachedShapeMediator::hkpConvexShapeData *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@hkArrayUtil@@SAXPAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkpMoppCachedShapeMediator::hkpConvexShapeData>(struct hkpMoppCachedShapeMediator::hkpConvexShapeData *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UhkpConvexShapeData@hkpMoppCachedShapeMediator@@@hkArrayUtil@@SAXPAUhkpConvexShapeData@hkpMoppCachedShapeMediator@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
+void hkpMoppCachedShapeMediator::projectPrimitive(
+    hkpMoppCompilerPrimitive const & primitive, int dirIndex,
+    float * minOut, float * maxOut)
+{
+    *minOut = m_shapes[primitive.m_property].m_extents[dirIndex].m_min;
+    *maxOut = m_shapes[primitive.m_property].m_extents[dirIndex].m_max;
+}

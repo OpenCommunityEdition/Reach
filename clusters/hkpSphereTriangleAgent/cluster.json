@@ -1,0 +1,208 @@
+{
+  "cluster": "hkpSphereTriangleAgent",
+  "description": "havok/hkpcollide/hkpSphereTriangleAgent.cpp (27 functions, 5244 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCollideTriangleUtil.h",
+    "src/havok/hkpcollide/hkpConvexShape.h",
+    "src/havok/hkpcollide/hkpSphereTriangleAgent.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?initAgentFunc@hkpSphereTriangleAgent@@SAXAAUAgentFuncs@hkpCollisionDispatcher@@@Z",
+      "symbol": "?initAgentFunc@hkpSphereTriangleAgent@@SAXAAUAgentFuncs@hkpCollisionDispatcher@@@Z",
+      "rva": "0x83fe9618",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?initAgentFuncInverse@hkpSphereTriangleAgent@@SAXAAUAgentFuncs@hkpCollisionDispatcher@@@Z",
+      "symbol": "?initAgentFuncInverse@hkpSphereTriangleAgent@@SAXAAUAgentFuncs@hkpCollisionDispatcher@@@Z",
+      "rva": "0x83fe9698",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?registerAgent@hkpSphereTriangleAgent@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?registerAgent@hkpSphereTriangleAgent@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fe9718",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?registerAgent2@hkpSphereTriangleAgent@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?registerAgent2@hkpSphereTriangleAgent@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fe9780",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?createTriangleSphereAgent@hkpSphereTriangleAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "symbol": "?createTriangleSphereAgent@hkpSphereTriangleAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "rva": "0x83fe97e8",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?createSphereTriangleAgent@hkpSphereTriangleAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "symbol": "?createSphereTriangleAgent@hkpSphereTriangleAgent@@KAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "rva": "0x83fe9860",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?cleanup@hkpSphereTriangleAgent@@UAAXAAVhkpConstraintOwner@@@Z",
+      "symbol": "?cleanup@hkpSphereTriangleAgent@@UAAXAAVhkpConstraintOwner@@@Z",
+      "rva": "0x83fe98d0",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?getClosestPoint@hkpSphereTriangleAgent@@SA?AW4ClosestPointResult@1@ABVhkpCdBody@@0ABUhkpCollisionInput@@AAUClosestPointTriangleCache@hkpCollideTriangleUtil@@AAVhkContactPoint@@@Z",
+      "symbol": "?getClosestPoint@hkpSphereTriangleAgent@@SA?AW4ClosestPointResult@1@ABVhkpCdBody@@0ABUhkpCollisionInput@@AAUClosestPointTriangleCache@hkpCollideTriangleUtil@@AAVhkContactPoint@@@Z",
+      "rva": "0x83fe9968",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?getClosestPoints@hkpSphereTriangleAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "symbol": "?getClosestPoints@hkpSphereTriangleAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "rva": "0x83fe99b8",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?staticGetClosestPoints@hkpSphereTriangleAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "symbol": "?staticGetClosestPoints@hkpSphereTriangleAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "rva": "0x83fe9af0",
+      "size_bytes": 488,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?getPenetrations@hkpSphereTriangleAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "symbol": "?getPenetrations@hkpSphereTriangleAgent@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "rva": "0x83fe9cd8",
+      "size_bytes": 452,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?staticGetPenetrations@hkpSphereTriangleAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "symbol": "?staticGetPenetrations@hkpSphereTriangleAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "rva": "0x83fe9ea0",
+      "size_bytes": 464,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "??0hkpSphereTriangleAgent@@IAA@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "symbol": "??0hkpSphereTriangleAgent@@IAA@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "rva": "0x83fea070",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "merged_83FEA0F8",
+      "symbol": "merged_83FEA0F8",
+      "rva": "0x83fea0f8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "??1hkpSphereTriangleAgent@@UAA@XZ",
+      "symbol": "??1hkpSphereTriangleAgent@@UAA@XZ",
+      "rva": "0x83fea140",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?getClosestPointInl@hkpSphereTriangleAgent@@SA?AW4ClosestPointResult@1@ABVhkpCdBody@@0ABUhkpCollisionInput@@AAUClosestPointTriangleCache@hkpCollideTriangleUtil@@AAVhkContactPoint@@PAUhkpFeatureOutput@@@Z",
+      "symbol": "?getClosestPointInl@hkpSphereTriangleAgent@@SA?AW4ClosestPointResult@1@ABVhkpCdBody@@0ABUhkpCollisionInput@@AAUClosestPointTriangleCache@hkpCollideTriangleUtil@@AAVhkContactPoint@@PAUhkpFeatureOutput@@@Z",
+      "rva": "0x83fea168",
+      "size_bytes": 372,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?processCollision@hkpSphereTriangleAgent@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?processCollision@hkpSphereTriangleAgent@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x83fea2e0",
+      "size_bytes": 908,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "??0?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@QAA@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "symbol": "??0?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@QAA@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "rva": "0x83fea670",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?getPenetrations@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "symbol": "?getPenetrations@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "rva": "0x83fea6d0",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?staticGetPenetrations@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "symbol": "?staticGetPenetrations@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "rva": "0x83fea730",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?getClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "symbol": "?getClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "rva": "0x83fea788",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?staticGetClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "symbol": "?staticGetClosestPoints@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "rva": "0x83fea7e8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?staticLinearCast@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "symbol": "?staticLinearCast@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@SAXABVhkpCdBody@@0ABUhkpLinearCastCollisionInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "rva": "0x83fea840",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?processCollision@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?processCollision@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x83fea950",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "?updateShapeCollectionFilter@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpConstraintOwner@@@Z",
+      "symbol": "?updateShapeCollectionFilter@?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpConstraintOwner@@@Z",
+      "rva": "0x83feaa10",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "merged_83FEAA58",
+      "symbol": "merged_83FEAA58",
+      "rva": "0x83feaa58",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    },
+    {
+      "name": "??1?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAA@XZ",
+      "symbol": "??1?$hkpSymmetricAgentLinearCast@VhkpSphereTriangleAgent@@@@UAA@XZ",
+      "rva": "0x83feaaa0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpSphereTriangleAgent.cpp"
+    }
+  ]
+}

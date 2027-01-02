@@ -44,6 +44,9 @@ public:
     void getSupportingVertex(hkVector4 const & direction, hkpCdVertex & vertex) const;
     void convertVertexIdsToVertices(unsigned short const * ids, int count, hkpCdVertex * vertices) const;
     void getCentre(hkVector4 & centre) const;
+    WeldResult weldContactPoint(unsigned short * ids, unsigned char & count, hkVector4 & point,
+        hkTransform const * transform, hkpConvexShape const * other, hkTransform const * otherTransform,
+        hkVector4 & normal) const;
     virtual ~hkpConvexShape();
     virtual void castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
     explicit hkpConvexShape(hkFinishLoadedObjectFlag flag);

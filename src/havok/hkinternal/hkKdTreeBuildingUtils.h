@@ -21,7 +21,15 @@ struct hkKdTreeBuildInput
     class Mediator : public hkReferencedObject
     {
     public:
+        static void operator delete(void * p)
+        {
+            hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+            hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+        }
+
         virtual int getNumPrimitives() const = 0;
+        virtual unsigned long getPrimitiveId(int primitiveIdx) const = 0;
+        virtual void projectPrimitive(unsigned long primitiveId, hkKdTreeProjectedEntry & bounds) = 0;
     };
 
     struct WorkingSet

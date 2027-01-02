@@ -17,6 +17,8 @@ public:
         MASK_XYZ = MASK_X | MASK_Y | MASK_Z
     };
 
+    static Mask const s_components[4];
+
     void set(Mask mask);
     int anyIsSet(Mask mask) const;
     int allAreSet(Mask mask) const;

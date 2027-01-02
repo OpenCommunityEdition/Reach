@@ -1,204 +1,267 @@
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
 /* ---------- headers */
 
 #include "havok\hkpcollide\hkpMoppBvTreeShape.h"
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkpcollide/hkpShapeCollection.h"
+#include "havok/hkpinternal/hkpMoppCode.h"
+#include "havok/hkpinternal/hkpMoppObbVirtualMachine.h"
+#include "havok/hkpinternal/hkpMoppLongRayVirtualMachine.h"
+#include "havok/hkpinternal/hkpMoppRayBundleVirtualMachine.h"
+
+#define __FILE_HAVOK__ ".\\Shape\\Compound\\Tree\\Mopp\\hkpMoppBvTreeShape.cpp"
 
 /* ---------- constants */
 
+static const int HK_SPU_MAXIMUM_SHAPE_SIZE = 256;
+
 /* ---------- definitions */
 
-/* ---------- prototypes */
+inline hkpBvTreeShape::hkpBvTreeShape(hkpShapeType type, BvTreeType treeType)
+    : hkpShape(type)
+    , m_bvTreeType(treeType)
+{
+}
+
+inline hkpMoppObbVirtualMachine::hkpMoppObbVirtualMachine()
+{
+}
+
+inline hkpMoppObbVirtualMachine::~hkpMoppObbVirtualMachine()
+{
+}
+
+inline float hkpMoppCode::CodeInfo::getScale() const
+{
+    return m_offset(3);
+}
+
+inline void hkpMoppCode::initialize(CodeInfo const & info, hkUint8 const * data, int size)
+{
+    m_info = info;
+    m_data.setOwnedData(const_cast<hkUint8 *>(data), size, size);
+}
+
+inline int hkpMoppVirtualMachine::getNumHits() const
+{
+    return m_primitives->getSize();
+}
+
+inline hkpMoppLongRayVirtualMachine::hkpMoppLongRayVirtualMachine()
+{
+}
+
+inline hkpMoppLongRayVirtualMachine::~hkpMoppLongRayVirtualMachine()
+{
+}
+
+inline hkpMoppRayBundleVirtualMachine::hkpMoppRayBundleVirtualMachine()
+{
+}
+
+inline hkpMoppRayBundleVirtualMachine::~hkpMoppRayBundleVirtualMachine()
+{
+}
+
+inline hkpCdBody::hkpCdBody(hkpCdBody const * parent)
+{
+    m_parent = parent;
+    m_motion = parent->m_motion;
+}
 
 /* ---------- globals */
 
+extern char const * const HK_MOPP_CODE_ERROR = "You can not supply a null MoppCode. Was the Mopp setup correctly?.";
+
 /* ---------- public code */
 
-/* ---------- private code */
+#line 32
+hkMoppBvTreeShapeBase::hkMoppBvTreeShapeBase(hkpShapeType type, hkpMoppCode const * code)
+    : hkpBvTreeShape(type, BVTREE_MOPP)
+    , m_code(code)
+{
+    HK_ASSERT2(0xcf45fedb, m_code, HK_MOPP_CODE_ERROR);
+    m_code->addReference();
+    m_codeInfoCopy = code->m_info.m_offset;
+    m_moppData = code->m_data.begin();
+    m_moppDataSize = code->getCodeSize();
+}
 
-/* ---------- reverse engineering */
+#line 46
+void hkMoppBvTreeShapeBase::queryObb(hkTransform const & obbToMopp, hkVector4 const & extent, float tolerance, hkArray<unsigned int> & hits) const
+{
+    hkpMoppObbVirtualMachine vm;
+    HK_ASSERT2(0xcf45fedd, m_code, HK_MOPP_CODE_ERROR);
+    vm.queryObb(m_code, obbToMopp, extent, tolerance, reinterpret_cast<hkArray<hkpMoppPrimitiveInfo> *>(&hits));
+}
 
-// const hkMoppBvTreeShapeBase::`RTTI Complete Object Locator'; // "??_R4hkMoppBvTreeShapeBase@@6B@"
-// hkMoppBvTreeShapeBase::`RTTI Class Hierarchy Descriptor'; // "??_R3hkMoppBvTreeShapeBase@@8"
-// hkMoppBvTreeShapeBase::`RTTI Base Class Array'; // "??_R2hkMoppBvTreeShapeBase@@8"
-// hkMoppBvTreeShapeBase::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkMoppBvTreeShapeBase@@8"
-// hkpBvTreeShape::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpBvTreeShape@@8"
-// hkpBvTreeShape::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpBvTreeShape@@8"
-// hkpBvTreeShape::`RTTI Base Class Array'; // "??_R2hkpBvTreeShape@@8"
-// const hkpBvTreeShape::`RTTI Complete Object Locator'; // "??_R4hkpBvTreeShape@@6B@"
-// const hkpMoppBvTreeShape::`RTTI Complete Object Locator'; // "??_R4hkpMoppBvTreeShape@@6B@"
-// hkpMoppBvTreeShape::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpMoppBvTreeShape@@8"
-// hkpMoppBvTreeShape::`RTTI Base Class Array'; // "??_R2hkpMoppBvTreeShape@@8"
-// hkpMoppBvTreeShape::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpMoppBvTreeShape@@8"
-// char const *const HK_MOPP_CODE_ERROR; // "?HK_MOPP_CODE_ERROR@@3PBDB"
-// class hkMoppBvTreeShapeBase::`RTTI Type Descriptor'; // "??_R0?AVhkMoppBvTreeShapeBase@@@8"
-// class hkpBvTreeShape::`RTTI Type Descriptor'; // "??_R0?AVhkpBvTreeShape@@@8"
-// class hkpMoppBvTreeShape::`RTTI Type Descriptor'; // "??_R0?AVhkpMoppBvTreeShape@@@8"
+#line 53
+void hkMoppBvTreeShapeBase::queryAabb(hkAabb const & aabb, hkArray<unsigned int> & hits) const
+{
+    hkpMoppCode::CodeInfo const * codeInfo = reinterpret_cast<hkpMoppCode::CodeInfo const *>(&m_codeInfoCopy);
+    float moppScale = static_cast<float>(1 << 24) / codeInfo->getScale();
+    hkVector4 maxSize;
+    maxSize.setAll(moppScale);
+    hkVector4 scaleVec;
+    scaleVec.setAdd4(codeInfo->m_offset, maxSize);
+    hkAabb clippedAabb;
+    clippedAabb.m_min.setMax4(codeInfo->m_offset, aabb.m_min);
+    clippedAabb.m_max.setMin4(scaleVec, aabb.m_max);
 
-// public: hkMoppBvTreeShapeBase::hkMoppBvTreeShapeBase(enum hkpShapeType, class hkpMoppCode const *);
-// public: virtual void hkMoppBvTreeShapeBase::queryObb(class hkTransform const &, class hkVector4const &, float, class hkArray<unsigned int, struct hkContainerHeapAllocator> &) const;
-// public: virtual void hkMoppBvTreeShapeBase::queryAabb(class hkAabb const &, class hkArray<unsigned int, struct hkContainerHeapAllocator> &) const;
-// public: virtual unsigned int hkMoppBvTreeShapeBase::queryAabbImpl(class hkAabb const &, unsigned int *, int) const;
-// public: hkpMoppBvTreeShape::hkpMoppBvTreeShape(class hkpShapeCollection const *, class hkpMoppCode const *);
-// public: virtual hkpMoppBvTreeShape::~hkpMoppBvTreeShape(void);
-// public: virtual void hkpMoppBvTreeShape::getAabbImpl(class hkTransform const &, float, class hkAabb &) const;
-// public: virtual class hkBool hkpMoppBvTreeShape::castRayImpl(struct hkpShapeRayCastInput const &, struct hkpShapeRayCastOutput &) const;
-// public: virtual class hkVector4Comparison hkpMoppBvTreeShape::castRayBundleImpl(struct hkpShapeRayBundleCastInput const &, struct hkpShapeRayBundleCastOutput &, class hkVector4Comparison const &) const;
-// public: virtual void hkpMoppBvTreeShape::castRayWithCollectorImpl(struct hkpShapeRayCastInput const &, class hkpCdBody const &, class hkpRayHitCollector &) const;
-// public: virtual void hkpMoppBvTreeShape::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const;
-// public: virtual int hkpMoppBvTreeShape::calcSizeForSpu(struct hkpShape::CalcSizeForSpuInput const &, int) const;
-// public: hkpBvTreeShape::hkpBvTreeShape(enum hkpShapeType, enum hkpBvTreeShape::BvTreeType);
-// public: hkpMoppObbVirtualMachine::hkpMoppObbVirtualMachine(void);
-// public: hkpMoppObbVirtualMachine::~hkpMoppObbVirtualMachine(void);
-// public: float hkpMoppCode::CodeInfo::getScale(void) const;
-// public: void hkpMoppCode::initialize(struct hkpMoppCode::CodeInfo const &, unsigned char const *, int);
-// public: struct hkpMoppCode::CodeInfo & hkpMoppCode::CodeInfo::operator=(struct hkpMoppCode::CodeInfo const &);
-// public: int hkpMoppVirtualMachine::getNumHits(void) const;
-// public: hkpMoppLongRayVirtualMachine::hkpMoppLongRayVirtualMachine(void);
-// public: hkpMoppLongRayVirtualMachine::~hkpMoppLongRayVirtualMachine(void);
-// public: hkpMoppRayBundleVirtualMachine::hkpMoppRayBundleVirtualMachine(void);
-// public: hkpMoppRayBundleVirtualMachine::~hkpMoppRayBundleVirtualMachine(void);
-// public: class hkBool hkEnum<enum hkpMoppCode::BuildType, signed char>::operator==(enum hkpMoppCode::BuildType) const;
-// public: hkEnum<enum hkpBvTreeShape::BvTreeType, unsigned char>::hkEnum<enum hkpBvTreeShape::BvTreeType, unsigned char>(enum hkpBvTreeShape::BvTreeType);
-// public: hkPadSpu<class hkpMoppCode const *>::hkPadSpu<class hkpMoppCode const *>(void);
-// public: void hkArrayBase<unsigned char>::setOwnedData(unsigned char *, int, int);
-// public: hkpCdBody::hkpCdBody(class hkpCdBody const *);
+    hkpMoppObbVirtualMachine vm;
+    HK_ASSERT2(0xcf45fede, m_code, HK_MOPP_CODE_ERROR);
+    vm.queryAabb(m_code, clippedAabb, reinterpret_cast<hkArray<hkpMoppPrimitiveInfo> *>(&hits));
+}
 
-//public: hkMoppBvTreeShapeBase::hkMoppBvTreeShapeBase(enum hkpShapeType, class hkpMoppCode const *)
-//{
-//    mangled_ppc("??0hkMoppBvTreeShapeBase@@QAA@W4hkpShapeType@@PBVhkpMoppCode@@@Z");
-//};
+#line 72
+unsigned int hkMoppBvTreeShapeBase::queryAabbImpl(hkAabb const & aabb, unsigned int * hits, int maxNumKeys) const
+{
+    hkMoppBvTreeShapeBase const * shape = this;
+    int codeBufSize = 64;
+    char buffer[64];
+    hkpMoppCode * code = reinterpret_cast<hkpMoppCode *>((reinterpret_cast<unsigned int>(buffer) + 15) & ~15);
+    hkpMoppCode::CodeInfo const * codeInfo = reinterpret_cast<hkpMoppCode::CodeInfo const *>(&shape->m_codeInfoCopy);
+    code->initialize(*codeInfo, shape->m_moppData, shape->m_moppDataSize);
 
-//public: virtual void hkMoppBvTreeShapeBase::queryObb(class hkTransform const &, class hkVector4const &, float, class hkArray<unsigned int, struct hkContainerHeapAllocator> &) const
-//{
-//    mangled_ppc("?queryObb@hkMoppBvTreeShapeBase@@UBAXABVhkTransform@@ABVhkVector4@@MAAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z");
-//};
+    float maxExtent = static_cast<float>(1 << 24) / codeInfo->getScale();
+    hkVector4 maxSize;
+    maxSize.setAll(maxExtent);
+    hkVector4 scaleVec;
+    scaleVec.setAdd4(codeInfo->m_offset, maxSize);
+    hkAabb clippedAabb;
+    clippedAabb.m_min.setMax4(codeInfo->m_offset, aabb.m_min);
+    clippedAabb.m_max.setMin4(scaleVec, aabb.m_max);
 
-//public: virtual void hkMoppBvTreeShapeBase::queryAabb(class hkAabb const &, class hkArray<unsigned int, struct hkContainerHeapAllocator> &) const
-//{
-//    mangled_ppc("?queryAabb@hkMoppBvTreeShapeBase@@UBAXABVhkAabb@@AAV?$hkArray@IUhkContainerHeapAllocator@@@@@Z");
-//};
+    hkpMoppObbVirtualMachine moppAabbVm;
+    hkArray<unsigned int> hitArray(hits, 0, maxNumKeys);
+    moppAabbVm.queryAabb(code, clippedAabb, reinterpret_cast<hkArray<hkpMoppPrimitiveInfo> *>(&hitArray));
+    if (moppAabbVm.getNumHits() > maxNumKeys)
+    {
+        HK_WARN(0x67756543, "Hit array is too small and some hkpShapeKeys have been ignored.");
+    }
+    return moppAabbVm.getNumHits();
+}
 
-//public: virtual unsigned int hkMoppBvTreeShapeBase::queryAabbImpl(class hkAabb const &, unsigned int *, int) const
-//{
-//    mangled_ppc("?queryAabbImpl@hkMoppBvTreeShapeBase@@UBAIABVhkAabb@@PAIH@Z");
-//};
+hkpMoppBvTreeShape::hkpMoppBvTreeShape(hkpShapeCollection const * collection, hkpMoppCode const * code)
+    : hkMoppBvTreeShapeBase(HK_SHAPE_MOPP, code)
+    , m_child(collection, hkpShapeContainer::REFERENCE_POLICY_INCREMENT)
+{
+}
 
-//public: hkpMoppBvTreeShape::hkpMoppBvTreeShape(class hkpShapeCollection const *, class hkpMoppCode const *)
-//{
-//    mangled_ppc("??0hkpMoppBvTreeShape@@QAA@PBVhkpShapeCollection@@PBVhkpMoppCode@@@Z");
-//};
+hkpMoppBvTreeShape::~hkpMoppBvTreeShape()
+{
+}
 
-//public: virtual hkpMoppBvTreeShape::~hkpMoppBvTreeShape(void)
-//{
-//    mangled_ppc("??1hkpMoppBvTreeShape@@UAA@XZ");
-//};
+void hkpMoppBvTreeShape::getAabbImpl(hkTransform const & localToWorld, float tolerance, hkAabb & out) const
+{
+    hkpMoppBvTreeShape const * shape = this;
+    shape->getShapeCollection()->getAabb(localToWorld, tolerance, out);
+}
 
-//public: virtual void hkpMoppBvTreeShape::getAabbImpl(class hkTransform const &, float, class hkAabb &) const
-//{
-//    mangled_ppc("?getAabbImpl@hkpMoppBvTreeShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z");
-//};
+hkBool hkpMoppBvTreeShape::castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & results) const
+{
+    hkpMoppBvTreeShape const * shape = this;
+    HK_MONITOR_TIMER("TtrcMopp");
+    hkpMoppLongRayVirtualMachine rayVm;
+    results.changeLevel(1);
 
-//public: virtual class hkBool hkpMoppBvTreeShape::castRayImpl(struct hkpShapeRayCastInput const &, struct hkpShapeRayCastOutput &) const
-//{
-//    mangled_ppc("?castRayImpl@hkpMoppBvTreeShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z");
-//};
+    int codeBufSize = 64;
+    char buffer[64];
+    hkpMoppCode * code = reinterpret_cast<hkpMoppCode *>((reinterpret_cast<unsigned int>(buffer) + 15) & ~15);
+    hkpMoppCode::CodeInfo const * codeInfo = reinterpret_cast<hkpMoppCode::CodeInfo const *>(&shape->m_codeInfoCopy);
+    code->initialize(*codeInfo, shape->m_moppData, shape->m_moppDataSize);
 
-//public: virtual class hkVector4Comparison hkpMoppBvTreeShape::castRayBundleImpl(struct hkpShapeRayBundleCastInput const &, struct hkpShapeRayBundleCastOutput &, class hkVector4Comparison const &) const
-//{
-//    mangled_ppc("?castRayBundleImpl@hkpMoppBvTreeShape@@UBA?AVhkVector4Comparison@@ABUhkpShapeRayBundleCastInput@@AAUhkpShapeRayBundleCastOutput@@ABV2@@Z");
-//};
+    hkBool cmp = rayVm.queryLongRay(shape->getShapeCollection(), code, input, results);
+    results.changeLevel(-1);
+    if (cmp)
+    {
+        results.setKey(0);
+    }
+    HK_MONITOR_TIMER("Et");
+    return cmp;
+}
 
-//public: virtual void hkpMoppBvTreeShape::castRayWithCollectorImpl(struct hkpShapeRayCastInput const &, class hkpCdBody const &, class hkpRayHitCollector &) const
-//{
-//    mangled_ppc("?castRayWithCollectorImpl@hkpMoppBvTreeShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z");
-//};
+hkVector4Comparison hkpMoppBvTreeShape::castRayBundleImpl(hkpShapeRayBundleCastInput const & input, hkpShapeRayBundleCastOutput & results, hkVector4Comparison const & mask) const
+{
+    hkpMoppBvTreeShape const * shape = this;
+    HK_MONITOR_TIMER("TtrcBundleMopp");
+    hkpMoppRayBundleVirtualMachine rayBundleVm;
+    for (int i = 0; i < 4; ++i)
+    {
+        results.m_outputs[i].changeLevel(1);
+    }
 
-//public: virtual void hkpMoppBvTreeShape::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const
-//{
-//    mangled_ppc("?calcContentStatistics@hkpMoppBvTreeShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z");
-//};
+    int codeBufSize = 64;
+    char buffer[64];
+    hkpMoppCode * code = reinterpret_cast<hkpMoppCode *>((reinterpret_cast<unsigned int>(buffer) + 15) & ~15);
+    hkpMoppCode::CodeInfo const * codeInfo = reinterpret_cast<hkpMoppCode::CodeInfo const *>(&shape->m_codeInfoCopy);
+    code->initialize(*codeInfo, shape->m_moppData, shape->m_moppDataSize);
 
-//public: virtual int hkpMoppBvTreeShape::calcSizeForSpu(struct hkpShape::CalcSizeForSpuInput const &, int) const
-//{
-//    mangled_ppc("?calcSizeForSpu@hkpMoppBvTreeShape@@UBAHABUCalcSizeForSpuInput@hkpShape@@H@Z");
-//};
+    hkVector4Comparison resMask = rayBundleVm.queryRayBundle(shape->getShapeCollection(), code, input, results, mask);
+    for (int i = 0; i < 4; ++i)
+    {
+        results.m_outputs[i].changeLevel(-1);
+        if (resMask.anyIsSet(hkVector4Comparison::s_components[i]))
+        {
+            results.m_outputs[i].setKey(0);
+        }
+    }
+    HK_MONITOR_TIMER("Et");
+    return resMask;
+}
 
-//public: hkpBvTreeShape::hkpBvTreeShape(enum hkpShapeType, enum hkpBvTreeShape::BvTreeType)
-//{
-//    mangled_ppc("??0hkpBvTreeShape@@QAA@W4hkpShapeType@@W4BvTreeType@0@@Z");
-//};
+void hkpMoppBvTreeShape::castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & cdBody, hkpRayHitCollector & collector) const
+{
+    hkpMoppBvTreeShape const * shape = this;
+    HK_MONITOR_TIMER("TtrcMopp");
+    hkpMoppLongRayVirtualMachine rayVm;
+    hkpCdBody tmpBody(&cdBody);
 
-//public: hkpMoppObbVirtualMachine::hkpMoppObbVirtualMachine(void)
-//{
-//    mangled_ppc("??0hkpMoppObbVirtualMachine@@QAA@XZ");
-//};
+    int codeBufSize = 64;
+    char buffer[64];
+    hkpMoppCode * code = reinterpret_cast<hkpMoppCode *>((reinterpret_cast<unsigned int>(buffer) + 15) & ~15);
+    hkpMoppCode::CodeInfo const * codeInfo = reinterpret_cast<hkpMoppCode::CodeInfo const *>(&shape->m_codeInfoCopy);
+    code->initialize(*codeInfo, shape->m_moppData, shape->m_moppDataSize);
 
-//public: hkpMoppObbVirtualMachine::~hkpMoppObbVirtualMachine(void)
-//{
-//    mangled_ppc("??1hkpMoppObbVirtualMachine@@QAA@XZ");
-//};
+    tmpBody.setShape(getShapeCollection(), 0);
+    rayVm.queryLongRay(getShapeCollection(), code, input, tmpBody, collector);
+    HK_MONITOR_TIMER("Et");
+}
 
-//public: float hkpMoppCode::CodeInfo::getScale(void) const
-//{
-//    mangled_ppc("?getScale@CodeInfo@hkpMoppCode@@QBAMXZ");
-//};
+void hkpMoppBvTreeShape::calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const
+{
+    collector->addReferencedObject("Mesh", m_child.getChild(), 0);
+    collector->addReferencedObject("Mopp", m_code, 0);
+    hkpBvTreeShape::calcContentStatistics(collector, &hkpBvTreeShapeClass);
+}
 
-//public: void hkpMoppCode::initialize(struct hkpMoppCode::CodeInfo const &, unsigned char const *, int)
-//{
-//    mangled_ppc("?initialize@hkpMoppCode@@QAAXABUCodeInfo@1@PBEH@Z");
-//};
+#line 274
+int hkpMoppBvTreeShape::calcSizeForSpu(CalcSizeForSpuInput const & input, int spuBufferSizeLeft) const
+{
+    if (m_code->m_buildType == hkpMoppCode::BUILT_WITHOUT_CHUNK_SUBDIVISION)
+    {
+        HK_WARN(0xdafe5c0d, "Can't put this shape onto the SPU. You should build the Mopp with hkpMoppCompilerInput::m_enableChunkSubdivision = true.");
+        return -1;
+    }
 
-//public: struct hkpMoppCode::CodeInfo & hkpMoppCode::CodeInfo::operator=(struct hkpMoppCode::CodeInfo const &)
-//{
-//    mangled_ppc("??4CodeInfo@hkpMoppCode@@QAAAAU01@ABU01@@Z");
-//};
-
-//public: int hkpMoppVirtualMachine::getNumHits(void) const
-//{
-//    mangled_ppc("?getNumHits@hkpMoppVirtualMachine@@QBAHXZ");
-//};
-
-//public: hkpMoppLongRayVirtualMachine::hkpMoppLongRayVirtualMachine(void)
-//{
-//    mangled_ppc("??0hkpMoppLongRayVirtualMachine@@QAA@XZ");
-//};
-
-//public: hkpMoppLongRayVirtualMachine::~hkpMoppLongRayVirtualMachine(void)
-//{
-//    mangled_ppc("??1hkpMoppLongRayVirtualMachine@@QAA@XZ");
-//};
-
-//public: hkpMoppRayBundleVirtualMachine::hkpMoppRayBundleVirtualMachine(void)
-//{
-//    mangled_ppc("??0hkpMoppRayBundleVirtualMachine@@QAA@XZ");
-//};
-
-//public: hkpMoppRayBundleVirtualMachine::~hkpMoppRayBundleVirtualMachine(void)
-//{
-//    mangled_ppc("??1hkpMoppRayBundleVirtualMachine@@QAA@XZ");
-//};
-
-//public: class hkBool hkEnum<enum hkpMoppCode::BuildType, signed char>::operator==(enum hkpMoppCode::BuildType) const
-//{
-//    mangled_ppc("??8?$hkEnum@W4BuildType@hkpMoppCode@@C@@QBA?AVhkBool@@W4BuildType@hkpMoppCode@@@Z");
-//};
-
-//public: hkEnum<enum hkpBvTreeShape::BvTreeType, unsigned char>::hkEnum<enum hkpBvTreeShape::BvTreeType, unsigned char>(enum hkpBvTreeShape::BvTreeType)
-//{
-//    mangled_ppc("??0?$hkEnum@W4BvTreeType@hkpBvTreeShape@@E@@QAA@W4BvTreeType@hkpBvTreeShape@@@Z");
-//};
-
-//public: hkPadSpu<class hkpMoppCode const *>::hkPadSpu<class hkpMoppCode const *>(void)
-//{
-//    mangled_ppc("??0?$hkPadSpu@PBVhkpMoppCode@@@@QAA@XZ");
-//};
-
-//public: void hkArrayBase<unsigned char>::setOwnedData(unsigned char *, int, int)
-//{
-//    mangled_ppc("?setOwnedData@?$hkArrayBase@E@@QAAXPAEHH@Z");
-//};
-
-//public: hkpCdBody::hkpCdBody(class hkpCdBody const *)
-//{
-//    mangled_ppc("??0hkpCdBody@@QAA@PBV0@@Z");
-//};
-
+    int childSize = m_child.getChild()->calcSizeForSpu(input, HK_SPU_MAXIMUM_SHAPE_SIZE);
+    if (childSize < 0)
+    {
+#line 286
+        HK_WARN(0xdbc05911, "hkpMoppBvTreeShape child cannot be processed on SPU.");
+        return -1;
+    }
+    if (childSize > HK_SPU_MAXIMUM_SHAPE_SIZE)
+    {
+#line 293
+        HK_WARN(0xdbc05912, "hkpMoppBvTreeShape child will not fit on SPU.");
+        return -1;
+    }
+    const_cast<hkpMoppBvTreeShape *>(this)->m_childSize = childSize;
+    return sizeof(hkpMoppBvTreeShape);
+}

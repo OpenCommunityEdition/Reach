@@ -26,6 +26,7 @@ class hkHalf
 public:
     operator float() const;
     hkHalf();
+    hkHalf(float const & value);
     hkHalf & operator=(float const & value);
 
 private:

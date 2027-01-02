@@ -89,8 +89,11 @@ public:
         void operator=(char const * value);
         void setVec(float const * value, int size);
 
+        Value(hkDataObjectImpl * impl, char const * name) : m_impl(impl), m_name(name) {}
+
     private:
         friend class hkDataObjectImpl;
+        friend class hkDataObjectNative;
         friend class Reader;
         hkDataObjectImpl * m_impl;
         char const * m_name;
@@ -228,6 +231,9 @@ private:
 class hkDataRefCounted
 {
 public:
+    static void * operator new(unsigned int nbytes);
+    static void operator delete(void * p);
+    hkDataRefCounted();
     virtual ~hkDataRefCounted();
     void addReference() const;
     void removeReference() const;

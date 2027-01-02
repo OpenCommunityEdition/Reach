@@ -23,6 +23,7 @@ class hkpMoppVirtualMachine
 public:
     hkpMoppVirtualMachine();
     ~hkpMoppVirtualMachine();
+    int getNumHits() const;
 
 protected:
 

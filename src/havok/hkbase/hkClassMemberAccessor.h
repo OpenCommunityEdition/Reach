@@ -19,6 +19,8 @@ public:
     hkClassAccessor(void * object, hkClass const * klass);
     explicit hkClassAccessor(hkVariant & v);
     hkClassMemberAccessor member(char const * name) const;
+    hkClass const & getClass() const { return *m_variant.m_class; }
+    void * getAddress() const { return m_variant.m_object; }
 
 private:
     hkVariant m_variant;
@@ -79,6 +81,11 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline hkClassMemberAccessor hkClassAccessor::member(char const * name) const
+{
+    return hkClassMemberAccessor(m_variant, name);
+}
 
 #endif // __HKCLASSMEMBERACCESSOR_H__
 

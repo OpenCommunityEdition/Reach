@@ -1,971 +1,864 @@
 /* ---------- headers */
 
-#include "havok\hkserialize\hkDataObjectNative.h"
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
+#define HK_DATA_OBJECT_NATIVE_INTERNAL
+#include "havok/hkserialize/hkDataObjectNative.h"
+
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkBaseTypes.h"
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkClassMember.h"
+#include "havok/hkbase/hkClassMemberAccessor.h"
+#include "havok/hkbase/hkDefaultClassNameRegistry.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkRadixSort.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkTypeInfoRegistry.h"
+#include "havok/hkbase/hkVtableClassRegistry.h"
+#include "havok/hkserialize/hkBuiltinTypeRegistry.h"
+#include "havok/hkserialize/hkDataObject.h"
+#include "havok/hkserialize/hkDataObjectUtil.h"
 
 /* ---------- constants */
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Data\\Native\\hkDataObjectNative.cpp"
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+static hkClass const * findMostDerivedClass(void const * object, hkVtableClassRegistry const * vtable, hkClassNameRegistry const * reg);
+static hkVariant getVariantWithMostDerivedClass(hkClass const * klass, void const * object, hkVtableClassRegistry const * vtable, hkClassNameRegistry const * reg);
+static hkDataObjectImpl * hkNativeDataObjectImplCreate(hkVariant & v, hkDataWorldNative const * world);
+
 /* ---------- globals */
+
+static char const * s_dataObjectTypeAttr = "hk.DataObjectType";
 
 /* ---------- public code */
 
+static hkVariant getVariantWithMostDerivedClass(hkClass const * klass, void const * object, hkVtableClassRegistry const * vtable, hkClassNameRegistry const * reg)
+{
+#line 40
+    HK_ASSERT(0x1b908859, vtable);
+    hkVariant v = { HK_NULL, HK_NULL };
+    if (klass && object)
+    {
+        if (klass->hasVtable())
+        {
+            hkClass const * derivedClass = findMostDerivedClass(object, vtable, reg);
+            if (derivedClass)
+            {
+                v.m_class = derivedClass;
+                v.m_object = const_cast<void *>(object);
+            }
+            else
+            {
+#line 56
+                HK_WARN(0x3476d70f, "Could not find the most derived class for virtual object " << klass->getName() << " at " << object << ". The object is replaced with HK_NULL.");
+                return v;
+            }
+        }
+        else
+        {
+            v.m_class = klass;
+            v.m_object = const_cast<void *>(object);
+        }
+    }
+    return v;
+}
+
+static hkClass const * findMostDerivedClass(void const * object, hkVtableClassRegistry const * vtable, hkClassNameRegistry const * reg)
+{
+    hkClass const * k = vtable->getClassFromVirtualInstance(object);
+    if (k)
+    {
+        k = reg->getClassByName(k->getName());
+    }
+    return k;
+}
+
+hkDataClassNative::hkDataClassNative(hkClass const * k, hkDataWorldNative const * world)
+    : m_class(k)
+    , m_world(world)
+{
+#line 77
+    HK_ASSERT(0x5a8f1a88, hkUlong(k) > 0x1000);
+}
+
+hkDataWorld const * hkDataClassNative::getWorld() const
+{
+    return m_world;
+}
+
+char const * hkDataClassNative::getName() const
+{
+    return m_class->getName();
+}
+
+int hkDataClassNative::getVersion() const
+{
+    return m_class->getDescribedVersion();
+}
+
+hkDataClassImpl * hkDataClassNative::getParent() const
+{
+    hkClass const * parent = m_class->getParent();
+    return parent ? m_world->findClass(parent->getName()) : HK_NULL;
+}
+
+hkBool hkDataClassNative::isSuperClass(hkDataClassImpl const * k) const
+{
+    hkDataClassImpl const * cur = k;
+    while (cur)
+    {
+        if (hkString::strCmp(cur->getName(), getName()) == 0)
+        {
+            return true;
+        }
+        cur = cur->getParent();
+    }
+    return false;
+}
+
+int hkDataClassNative::getNumDeclaredMembers() const
+{
+    return m_class->getNumDeclaredMembers();
+}
+
+int hkDataClassNative::getDeclaredMemberIndexByName(char const * name) const
+{
+    return m_class->getDeclaredMemberIndexByName(name);
+}
+
+int hkDataClassNative::getNumMembers() const
+{
+    return m_class->getNumMembers();
+}
+
+int hkDataClassNative::getMemberIndexByName(char const * name) const
+{
+    return m_class->getMemberIndexByName(name);
+}
+
+void hkDataClassNative::getDeclaredMemberInfo(int i, hkDataClass::MemberInfo & info) const
+{
+    fillMemberInfo(m_class->getDeclaredMember(i), info);
+}
+
+void hkDataClassNative::fillMemberInfo(hkClassMember const & member, hkDataClass::MemberInfo & info) const
+{
+    info.m_name = member.getName();
+    info.m_owner = this;
+    if (member.getFlags().allAreSet(hkClassMember::SERIALIZE_IGNORED))
+    {
+        info.m_type = hkDataObject::TYPE_VOID;
+        info.m_class = HK_NULL;
+        info.m_tupleSize = 0;
+        return;
+    }
+    info.m_type = hkDataObjectUtil::getTypeFromMemberType(member.getType(), member.getSubType(), member.getClass(), member.getCstyleArraySize());
+    if (member.getClass())
+    {
+        hkVariant const * attr = member.getAttribute(s_dataObjectTypeAttr);
+        if (attr)
+        {
+            hkClassMemberAccessor acc(*attr, "typeName");
+            info.m_class = m_world->findClass(acc.asCstring());
+        }
+        else
+        {
+            info.m_class = m_world->findClass(member.getClass()->getName());
+        }
+#line 155
+        HK_ASSERT(0x4f4811f8, info.m_class);
+    }
+    else
+    {
+        info.m_class = HK_NULL;
+    }
+    info.m_tupleSize = member.getCstyleArraySize();
+}
+
+void hkDataClassNative::getMemberInfo(int i, hkDataClass::MemberInfo & info) const
+{
+    fillMemberInfo(m_class->getMember(i), info);
+}
+
+hkDataArrayNative::hkDataArrayNative(hkDataWorldNative const * world, void const * data, int arraySize, int elementStride, hkClassMember::Type nativeType, hkClass const * klass, int numTuples)
+    : m_world(world)
+    , m_data(data)
+    , m_arraySize(arraySize)
+    , m_elementStride(elementStride)
+    , m_nativeType(nativeType)
+    , m_class(klass)
+    , m_numTuples(numTuples)
+{
+#line 191
+    HK_ASSERT(0x26fa9216, m_arraySize >= 0);
+    hkDataObject::Type dt = hkDataObjectUtil::getTypeFromMemberType(hkClassMember::TYPE_ARRAY, nativeType, klass, numTuples);
+#line 193
+    HK_ASSERT(0x5248c155, dt >= hkDataObject::TYPE_ARRAY);
+    m_type = (dt > hkDataObject::TYPE_ARRAY) ? static_cast<hkDataObject::Type>(dt - hkDataObject::TYPE_ARRAY) : hkDataObject::TYPE_ARRAY;
+#line 197
+    HK_ASSERT(0x34aa99ea, m_elementStride != -1);
+}
+
+hkDataObject::Type hkDataArrayNative::getType() const
+{
+    return m_type;
+}
+
+void hkDataArrayNative::clear()
+{
+#line 206
+    HK_ASSERT(0x251e2aeb, 0);
+}
+
+void hkDataArrayNative::reserve(int n)
+{
+#line 210
+    HK_ASSERT(0x389b64bf, 0);
+}
+
+void hkDataArrayNative::setSize(int size)
+{
+#line 214
+    HK_ASSERT(0x7c6d9b60, 0);
+}
+
+int hkDataArrayNative::getSize() const
+{
+    return m_arraySize;
+}
+
+hkDataClassImpl const * hkDataArrayNative::getClass() const
+{
+    return m_class ? m_world->findClass(m_class->getName()) : HK_NULL;
+}
+
+float const * hkDataArrayNative::asVec(int index) const
+{
+    return static_cast<float const *>(hkAddByteOffsetConst(m_data, index * m_elementStride));
+}
+
+char const * hkDataArrayNative::asString(int index) const
+{
+    char const * ret;
+    switch (m_nativeType)
+    {
+    case hkClassMember::TYPE_CSTRING:
+        ret = *static_cast<char const * const *>(hkAddByteOffsetConst(m_data, index * m_elementStride));
+        break;
+    case hkClassMember::TYPE_STRINGPTR:
+        ret = static_cast<hkStringPtr const *>(hkAddByteOffsetConst(m_data, index * m_elementStride))->cString();
+        break;
+    default:
+#line 246
+        HK_ASSERT2(0x3889159c, false, "Unsupported string type.");
+        ret = HK_NULL;
+        break;
+    }
+    return ret;
+}
+
+float hkDataArrayNative::asReal(int index) const
+{
+    float ret;
+    switch (m_nativeType)
+    {
+    case hkClassMember::TYPE_HALF:
+        ret = *static_cast<hkHalf const *>(hkAddByteOffsetConst(m_data, index * m_elementStride));
+        break;
+    case hkClassMember::TYPE_REAL:
+        ret = *static_cast<float const *>(hkAddByteOffsetConst(m_data, index * m_elementStride));
+        break;
+    default:
+#line 269
+        HK_ASSERT2(0x5479928a, false, "Unsupported float type.");
+        ret = 0.0f;
+        break;
+    }
+    return ret;
+}
+
+int hkDataArrayNative::asInt(int index) const
+{
+    void const * p = hkAddByteOffsetConst(m_data, index * m_elementStride);
+    switch (m_nativeType)
+    {
+    case hkClassMember::TYPE_CHAR:
+        return *static_cast<char const *>(p);
+    case hkClassMember::TYPE_BOOL:
+    case hkClassMember::TYPE_INT8:
+        return *static_cast<signed char const *>(p);
+    case hkClassMember::TYPE_UINT8:
+        return *static_cast<unsigned char const *>(p);
+    case hkClassMember::TYPE_INT16:
+        return *static_cast<short const *>(p);
+    case hkClassMember::TYPE_UINT16:
+        return *static_cast<unsigned short const *>(p);
+    case hkClassMember::TYPE_INT32:
+    case hkClassMember::TYPE_UINT32:
+        return *static_cast<int const *>(p);
+    case hkClassMember::TYPE_INT64:
+    case hkClassMember::TYPE_UINT64:
+        return static_cast<int>(*static_cast<__int64 const *>(p));
+    case hkClassMember::TYPE_ULONG:
+        return static_cast<int>(*static_cast<unsigned long const *>(p));
+    default:
+#line 300
+        HK_ASSERT(0x12fa61e0, 0);
+        return 0;
+    }
+}
+
+__int64 hkDataArrayNative::asInt64(int index) const
+{
+    return *static_cast<__int64 const *>(hkAddByteOffsetConst(m_data, index * m_elementStride));
+}
+
+hkDataObjectImpl * hkDataArrayNative::asObject(int index) const
+{
+    hkVariant v = { HK_NULL, HK_NULL };
+    switch (m_nativeType)
+    {
+    case hkClassMember::TYPE_POINTER:
+        v = getVariantWithMostDerivedClass(m_class, *static_cast<void const * const *>(hkAddByteOffsetConst(m_data, index * m_elementStride)), m_world->m_vtable, m_world->m_reg);
+        break;
+    case hkClassMember::TYPE_STRUCT:
+        v = getVariantWithMostDerivedClass(m_class, hkAddByteOffsetConst(m_data, index * m_elementStride), m_world->m_vtable, m_world->m_reg);
+        break;
+    case hkClassMember::TYPE_VARIANT:
+        v = *static_cast<hkVariant const *>(hkAddByteOffsetConst(m_data, index * m_elementStride));
+        break;
+    default:
+#line 331
+        HK_ASSERT(0x13d40804, 0);
+        break;
+    }
+    return (v.m_object && v.m_class) ? hkNativeDataObjectImplCreate(v, m_world) : HK_NULL;
+}
+
+hkDataArrayImpl * hkDataArrayNative::asArray(int index) const
+{
+    void const * p = hkAddByteOffsetConst(m_data, m_elementStride * index);
+    if (m_numTuples)
+    {
+        int stride = hkClassMember::getClassMemberTypeProperties(m_nativeType).m_size;
+#line 344
+        HK_ASSERT(0x2d7ae772, stride > 0);
+        return new hkDataArrayNative(m_world, p, m_numTuples, stride, m_nativeType, m_class, 0);
+    }
+    else
+    {
+        hkClassMemberAccessor::SimpleArray const * arr = static_cast<hkClassMemberAccessor::SimpleArray const *>(p);
+        return new hkDataArrayNative(m_world, arr->m_data, arr->m_size, 0, hkClassMember::TYPE_VOID, HK_NULL, 0);
+    }
+}
+
+hkDataArrayImpl * hkDataArrayNative::swizzleObjectMember(char const * name) const
+{
+#line 357
+    HK_ASSERT(0x2e6fbb77, m_nativeType == hkClassMember::TYPE_STRUCT);
+    hkClassMember const * mem = m_class->getMemberByName(name);
+    void const * data = hkAddByteOffsetConst(m_data, mem->getOffset());
+    hkClassMember::Type type = (mem->getType() == hkClassMember::TYPE_ENUM || mem->getType() == hkClassMember::TYPE_FLAGS)
+        ? mem->getSubType()
+        : mem->getType();
+    return new hkDataArrayNative(m_world, data, m_arraySize, m_elementStride, type, mem->getClass(), mem->getCstyleArraySize());
+}
+
+hkDataObjectNative::hkDataObjectNative(hkVariant const & v, hkDataWorldNative const * world)
+    : m_object(const_cast<hkVariant &>(v))
+    , m_world(world)
+{
+#line 385
+    HK_ASSERT(0x683aef98, m_world);
+#line 386
+    HK_ASSERT(0x438a6ee7, (!v.m_object && !v.m_class) || (v.m_object && v.m_class));
+    if (v.m_class)
+    {
+        hkDataClassNative const * classFromWorld = static_cast<hkDataClassNative const *>(world->findClass(v.m_class->getName()));
+#line 391
+        HK_ASSERT(0x777a9c19, classFromWorld && v.m_class == classFromWorld->m_class);
+    }
+}
+
+hkDataObjectNative::hkDataObjectNative(hkDataObject::Handle const & handle, hkDataWorldNative const * world)
+    : m_object(const_cast<void *>(handle.p0), handle.p1 ? static_cast<hkClass const *>(handle.p1) : world->m_vtable->getClassFromVirtualInstance(handle.p0))
+    , m_world(world)
+{
+}
+
+hkDataObject::Handle hkDataObjectNative::getHandle() const
+{
+    hkDataObject::Handle h;
+    h.p0 = m_object.getAddress();
+    hkClass const & klass = m_object.getClass();
+    h.p1 = klass.hasVtable() ? HK_NULL : &klass;
+    return h;
+}
+
+hkDataClassImpl const * hkDataObjectNative::getClass() const
+{
+    hkClass const * klass = &m_object.getClass();
+    return klass ? m_world->findClass(klass->getName()) : HK_NULL;
+}
+
+hkDataObject::Value hkDataObjectNative::accessByName(char const * name)
+{
+    hkClassMemberAccessor mem = m_object.member(name);
+#line 423
+    HK_ASSERT(0x3a641146, mem.isOk());
+    return hkDataObject::Value(this, name);
+}
+
+int hkDataObjectNative::hasMember(char const * name) const
+{
+    hkClassMemberAccessor acc = m_object.member(name);
+    return acc.isOk();
+}
+
+int hkDataObjectNative::getMemberIterator() const
+{
+    return 0;
+}
+
+int hkDataObjectNative::isValid(int it) const
+{
+    return it < m_object.getClass().getNumMembers() ? 1 : 0;
+}
+
+int hkDataObjectNative::getNextMember(int it) const
+{
+    return it + 1;
+}
+
+char const * hkDataObjectNative::getMemberName(int it) const
+{
+    return m_object.getClass().getMember(it).getName();
+}
+
+hkDataObject::Value const hkDataObjectNative::getMemberValue(int it) const
+{
+    return hkDataObject::Value(const_cast<hkDataObjectNative *>(this), getMemberName(it));
+}
+
+hkDataArrayImpl * hkDataObjectNative::asArray(char const * name)
+{
+    int elementSize;
+    hkDataObjectNative::Array arr;
+    hkClassMemberAccessor acc = m_object.member(name);
+#line 456
+    HK_ASSERT(0x1bec7e5b, acc.isOk());
+    hkClassMember::Type subType;
+    hkClass const * aclass;
+    hkClassMember const & member = acc.getClassMember();
+    switch (member.getType())
+    {
+    case hkClassMember::TYPE_HOMOGENEOUSARRAY:
+        {
+            arr = *static_cast<hkDataObjectNative::Array const *>(hkAddByteOffset(acc.getAddress(), 4));
+            aclass = *static_cast<hkClass const * const *>(acc.getAddress());
+            if (aclass)
+            {
+                elementSize = aclass->getObjectSize();
+                subType = hkClassMember::TYPE_STRUCT;
+            }
+            else
+            {
+#line 476
+                HK_ASSERT(0x571f1bd9, arr.p == HK_NULL && arr.s == 0);
+                elementSize = 0;
+                subType = hkClassMember::TYPE_VOID;
+            }
+            break;
+        }
+    case hkClassMember::TYPE_ARRAY:
+    case hkClassMember::TYPE_SIMPLEARRAY:
+        {
+            arr = *static_cast<hkDataObjectNative::Array const *>(acc.getAddress());
+            aclass = member.getClass();
+            subType = member.getSubType();
+            elementSize = hkClassMember::getClassMemberTypeProperties(subType).m_size;
+            if (subType == hkClassMember::TYPE_VOID)
+            {
+                return new hkDataArrayNative(m_world, HK_NULL, 0, 0, hkClassMember::TYPE_VOID, HK_NULL, 0);
+            }
+            if (elementSize == -1)
+            {
+#line 496
+                HK_ASSERT(0x3a225521, subType == hkClassMember::TYPE_STRUCT);
+                elementSize = aclass->getObjectSize();
+            }
+            break;
+        }
+    case hkClassMember::TYPE_BOOL:
+    case hkClassMember::TYPE_CHAR:
+    case hkClassMember::TYPE_INT8:
+    case hkClassMember::TYPE_UINT8:
+    case hkClassMember::TYPE_INT16:
+    case hkClassMember::TYPE_UINT16:
+    case hkClassMember::TYPE_INT32:
+    case hkClassMember::TYPE_UINT32:
+    case hkClassMember::TYPE_INT64:
+    case hkClassMember::TYPE_UINT64:
+    case hkClassMember::TYPE_REAL:
+    case hkClassMember::TYPE_VECTOR4:
+    case hkClassMember::TYPE_QUATERNION:
+    case hkClassMember::TYPE_MATRIX3:
+    case hkClassMember::TYPE_ROTATION:
+    case hkClassMember::TYPE_QSTRANSFORM:
+    case hkClassMember::TYPE_MATRIX4:
+    case hkClassMember::TYPE_TRANSFORM:
+    case hkClassMember::TYPE_POINTER:
+    case hkClassMember::TYPE_STRUCT:
+    case hkClassMember::TYPE_ULONG:
+    case hkClassMember::TYPE_HALF:
+        {
+            arr.p = acc.getAddress();
+            arr.s = acc.getClassMember().getCstyleArraySize();
+#line 526
+            HK_ASSERT(0x2101cb65, arr.s > 0);
+            subType = member.getType();
+            aclass = member.getClass();
+#line 529
+            HK_ASSERT(0x3c14d084, (subType != hkClassMember::TYPE_POINTER && subType != hkClassMember::TYPE_STRUCT) || aclass);
+            elementSize = (subType == hkClassMember::TYPE_STRUCT) ? aclass->getObjectSize() : hkClassMember::getClassMemberTypeProperties(subType).m_size;
+            break;
+        }
+    default:
+#line 535
+        HK_ASSERT(0x7a39a4bb, 0);
+        arr.p = HK_NULL;
+        arr.s = 0;
+        aclass = HK_NULL;
+        subType = hkClassMember::TYPE_VOID;
+        elementSize = 0;
+        break;
+    }
+    return new hkDataArrayNative(m_world, arr.p, arr.s, elementSize, subType, aclass, 0);
+}
+
+char const * hkDataObjectNative::asString(char const * name)
+{
+    char const * res;
+    hkClassMemberAccessor acc = m_object.member(name);
+    switch (acc.getClassMember().getType())
+    {
+    case hkClassMember::TYPE_CSTRING:
+        res = acc.asCstring();
+        break;
+    case hkClassMember::TYPE_STRINGPTR:
+        res = acc.asStringPtr().cString();
+        break;
+    default:
+#line 563
+        HK_ASSERT2(0x4421fb04, false, "Unsupported string type.");
+        res = HK_NULL;
+        break;
+    }
+    return res;
+}
+
+__int64 hkDataObjectNative::asInt(char const * name)
+{
+    hkClassMemberAccessor acc = m_object.member(name);
+    hkClassMember const & mem = acc.getClassMember();
+    hkClassMember::Type type = mem.getType();
+retry:
+    switch (type)
+    {
+    case hkClassMember::TYPE_BOOL:
+    case hkClassMember::TYPE_CHAR:
+    case hkClassMember::TYPE_INT8:
+        return acc.asInt8();
+    case hkClassMember::TYPE_UINT8:
+        return acc.asUint8();
+    case hkClassMember::TYPE_INT16:
+        return acc.asInt16();
+    case hkClassMember::TYPE_UINT16:
+        return acc.asUint16();
+    case hkClassMember::TYPE_INT32:
+        return acc.asInt32();
+    case hkClassMember::TYPE_UINT32:
+        return acc.asUint32();
+    case hkClassMember::TYPE_INT64:
+        return acc.asInt64();
+    case hkClassMember::TYPE_UINT64:
+        return acc.asUint64();
+    case hkClassMember::TYPE_ULONG:
+        return acc.asUlong();
+    case hkClassMember::TYPE_ENUM:
+    case hkClassMember::TYPE_FLAGS:
+        type = mem.getSubType();
+        goto retry;
+    default:
+#line 602
+        HK_ASSERT(0x35d68b15, 0);
+        return 0;
+    }
+}
+
+hkDataObjectImpl * hkDataObjectNative::asObject(char const * name)
+{
+    hkClassMemberAccessor acc = m_object.member(name);
+    hkClassMember const & mem = acc.getClassMember();
+    hkVariant v = { HK_NULL, HK_NULL };
+    switch (mem.getType())
+    {
+    case hkClassMember::TYPE_POINTER:
+        v = getVariantWithMostDerivedClass(mem.getClass(), acc.asPointer(), m_world->m_vtable, m_world->m_reg);
+        break;
+    case hkClassMember::TYPE_STRUCT:
+        v = getVariantWithMostDerivedClass(mem.getClass(), acc.getAddress(), m_world->m_vtable, m_world->m_reg);
+        break;
+    case hkClassMember::TYPE_VARIANT:
+        v = acc.asVariant();
+        break;
+    default:
+#line 630
+        HK_ASSERT(0x4c75f586, 0);
+        break;
+    }
+    return (v.m_object && v.m_class) ? hkNativeDataObjectImplCreate(v, m_world) : HK_NULL;
+}
+
+float const * hkDataObjectNative::asVec(char const * name, int nreal)
+{
+    hkClassMemberAccessor acc = m_object.member(name);
+    return static_cast<float const *>(acc.getAddress());
+}
+
+float hkDataObjectNative::asReal(char const * name)
+{
+    float res;
+    hkClassMemberAccessor acc = m_object.member(name);
+    switch (acc.getClassMember().getType())
+    {
+    case hkClassMember::TYPE_HALF:
+        res = acc.asHalf();
+        break;
+    case hkClassMember::TYPE_REAL:
+        res = acc.asReal();
+        break;
+    default:
+#line 658
+        HK_ASSERT2(0x56396e26, false, "Unsupported float type.");
+        res = 0.0f;
+        break;
+    }
+    return res;
+}
+
+void hkDataObjectNative::assign(char const * name, hkDataObject::Value const & valueIn)
+{
+#line 667
+    HK_ASSERT2(0x793b0262, false, "Not implemented. Assign object to 'native' data object member.");
+}
+
+void hkDataObjectNative::assign(char const * name, hkDataObjectImpl * value)
+{
+#line 671
+    HK_ASSERT2(0x793b0263, false, "Not implemented. Assign object to 'native' data object member.");
+}
+
+void hkDataObjectNative::assign(char const * name, hkDataArrayImpl * value)
+{
+#line 675
+    HK_ASSERT2(0x793b0264, false, "Not implemented. Assign array to 'native' data object member.");
+}
+
+void hkDataObjectNative::assign(char const * name, char const * value)
+{
+#line 679
+    HK_ASSERT2(0x793b0265, false, "Not implemented. Assign string to 'native' data object member.");
+}
+
+void hkDataObjectNative::assign(char const * name, float r)
+{
+#line 683
+    HK_ASSERT2(0x793b0266, false, "Not implemented. Assign hkReal to 'native' data object member.");
+}
+
+void hkDataObjectNative::assign(char const * name, hkHalf r)
+{
+#line 687
+    HK_ASSERT2(0x793b0267, false, "Not implemented. Assign hkHalf to 'native' data object member.");
+}
+
+void hkDataObjectNative::assign(char const * name, float const * r, int nreal)
+{
+#line 691
+    HK_ASSERT2(0x793b0268, false, "Not implemented. Assign vector to 'native' data object member.");
+}
+
+void hkDataObjectNative::assign(char const * name, __int64 valueIn)
+{
+#line 695
+    HK_ASSERT2(0x793b0269, false, "Not implemented. Assign hkInt64 to 'native' data object member.");
+}
+
+static hkDataObjectImpl * hkNativeDataObjectImplCreate(hkVariant & v, hkDataWorldNative const * world)
+{
+    if (v.m_class)
+    {
+        hkDataClassNative const * k = static_cast<hkDataClassNative const *>(world->findClass(v.m_class->getName()));
+        if (k)
+        {
+            v.m_class = k->m_class;
+        }
+        else
+        {
+#line 712
+            HK_WARN(0x1800473a, "Ignore object at 0x" << v.m_object << ". Class '" << v.m_class->getName() << "' is not registered in the provided hkDataWorldNative.");
+            v.m_object = HK_NULL;
+            v.m_class = HK_NULL;
+        }
+    }
+    return new hkDataObjectNative(v, world);
+}
+
+hkDataWorldNative::hkDataWorldNative()
+{
+    m_contents.m_class = HK_NULL;
+    m_contents.m_object = HK_NULL;
+    m_vtable = hkSingleton<hkBuiltinTypeRegistry>::getInstance().getVtableClassRegistry();
+    m_reg = hkSingleton<hkBuiltinTypeRegistry>::getInstance().getClassNameRegistry();
+}
+
+hkDataWorldNative::~hkDataWorldNative()
+{
+    for (hkStringMap<hkDataClassNative *>::Iterator it = m_classes.getIterator(); m_classes.isValid(it); it = m_classes.getNext(it))
+    {
+        delete m_classes.getValue(it);
+    }
+}
+
+void hkDataWorldNative::setClassRegistry(hkClassNameRegistry const * r)
+{
+    m_reg = r;
+}
+
+void hkDataWorldNative::setVtableRegistry(hkVtableClassRegistry const * vt)
+{
+    m_vtable = vt;
+}
+
+hkDataObjectImpl * hkDataWorldNative::wrapObject(void * object, hkClass const & klass) const
+{
+#line 753
+    HK_ASSERT(0x225571c0, object);
+    hkVariant v = { object, &klass };
+    return hkNativeDataObjectImplCreate(v, this);
+}
+
+void hkDataWorldNative::setContents(void * object, hkClass const & klass)
+{
+#line 760
+    HK_ASSERT(0x1d5f821a, m_vtable && m_reg);
+    m_contents.m_object = object;
+    m_contents.m_class = klass.hasVtable()
+        ? findMostDerivedClass(object, m_vtable, m_reg)
+        : m_reg->getClassByName(klass.getName());
+    if (!m_contents.m_class)
+    {
+#line 765
+        HK_WARN(0x1800473b, "Cannot set contents with object at 0x" << object << ". Class '" << klass.getName() << "' is not registered in the hkDataWorldNative. Ignore it.");
+        m_contents.m_object = HK_NULL;
+    }
+}
+
+hkDataClassImpl * hkDataWorldNative::findClass(char const * name) const
+{
+    hkDataClassNative * c = name ? m_classes.getWithDefault(name, HK_NULL) : HK_NULL;
+    if (c)
+    {
+        return c;
+    }
+    hkClass const * k = name ? m_reg->getClassByName(name) : HK_NULL;
+#line 777
+    HK_ASSERT2(0xf0df3423, k, "Cannot find class with name: " << name);
+    hkDataClassNative * dc = new hkDataClassNative(k, this);
+    m_classes.insert(name, dc);
+    return dc;
+}
+
+void hkDataWorldNative::findAllClasses(hkArray<hkDataClassImpl *, hkContainerHeapAllocator> & classesOut) const
+{
+    if (!m_reg)
+    {
+        return;
+    }
+    hkArray<hkClass const *> classes;
+    m_reg->getClasses(classes);
+    for (int i = 0; i < classes.getSize(); ++i)
+    {
+        if (!classes[i]->getFlags().allAreSet(hkClass::FLAGS_NOT_SERIALIZABLE))
+        {
+            hkDataClassImpl * c = findClass(classes[i]->getName());
+#line 797
+            HK_ASSERT(0x4e227ff7, c);
+            classesOut.pushBack(c);
+        }
+    }
+}
+
+hkDataObject hkDataWorldNative::findObject(hkDataObject::Handle const & handle) const
+{
+    return new hkDataObjectNative(handle, this);
+}
+
+hkEnum<hkDataWorld::DataWorldType, int> hkDataWorldNative::getType() const
+{
+    return hkDataWorld::TYPE_NATIVE;
+}
+
+hkDataObject hkDataWorldNative::getContents() const
+{
+    return new hkDataObjectNative(m_contents, this);
+}
+
+hkDataObjectImpl * hkDataWorldNative::newObject(hkDataClass const & klass) const
+{
+#line 820
+    HK_ASSERT(0x10ce8c0e, m_reg);
+    hkClass const * k = m_reg->getClassByName(klass.getName());
+#line 822
+    HK_ASSERT(0x2699fdd2, k);
+    hkVariant v;
+    v.m_object = hkAllocateChunk<char>(k->getObjectSize(), 6);
+    v.m_class = k;
+    if (v.m_object)
+    {
+        hkString::memSet(v.m_object, 0, k->getObjectSize());
+        hkTypeInfo const * ti = hkSingleton<hkBuiltinTypeRegistry>::getInstance().getLoadedObjectRegistry()->getTypeInfo(klass.getName());
+        if (ti)
+        {
+            hkTypeInfo::FinishFunction fn = ti->getFinishFunction();
+            if (fn)
+            {
+                fn(v.m_object, 0);
+            }
+        }
+    }
+    return hkNativeDataObjectImplCreate(v, this);
+}
+
+hkDataClassImpl * hkDataWorldNative::newClass(hkDataWorld::ClassCinfo const & cinfo)
+{
+    return HK_NULL;
+}
+
+hkDataArrayImpl * hkDataWorldNative::newArray(hkDataObject & obj, hkDataClass::MemberInfo const & minfo) const
+{
+#line 847
+    HK_ASSERT(0x21724e3f, 0);
+    return HK_NULL;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkDataWorldNative::`RTTI Complete Object Locator'; // "??_R4hkDataWorldNative@@6B@"
-// hkDataWorldNative::`RTTI Class Hierarchy Descriptor'; // "??_R3hkDataWorldNative@@8"
-// hkDataWorldNative::`RTTI Base Class Array'; // "??_R2hkDataWorldNative@@8"
-// hkDataWorldNative::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkDataWorldNative@@8"
-// hkDataWorld::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkDataWorld@@8"
-// hkDataWorld::`RTTI Class Hierarchy Descriptor'; // "??_R3hkDataWorld@@8"
-// hkDataWorld::`RTTI Base Class Array'; // "??_R2hkDataWorld@@8"
-// const hkDataWorld::`RTTI Complete Object Locator'; // "??_R4hkDataWorld@@6B@"
-// const hkDataObjectNative::`RTTI Complete Object Locator'; // "??_R4hkDataObjectNative@@6B@"
-// hkDataObjectNative::`RTTI Class Hierarchy Descriptor'; // "??_R3hkDataObjectNative@@8"
-// hkDataObjectNative::`RTTI Base Class Array'; // "??_R2hkDataObjectNative@@8"
-// hkDataObjectNative::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkDataObjectNative@@8"
-// hkDataObjectImpl::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkDataObjectImpl@@8"
-// hkDataObjectImpl::`RTTI Class Hierarchy Descriptor'; // "??_R3hkDataObjectImpl@@8"
-// hkDataObjectImpl::`RTTI Base Class Array'; // "??_R2hkDataObjectImpl@@8"
-// hkDataRefCounted::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkDataRefCounted@@8"
-// hkDataRefCounted::`RTTI Class Hierarchy Descriptor'; // "??_R3hkDataRefCounted@@8"
-// hkDataRefCounted::`RTTI Base Class Array'; // "??_R2hkDataRefCounted@@8"
-// const hkDataArrayNative::`RTTI Complete Object Locator'; // "??_R4hkDataArrayNative@@6B@"
-// hkDataArrayNative::`RTTI Class Hierarchy Descriptor'; // "??_R3hkDataArrayNative@@8"
-// hkDataArrayNative::`RTTI Base Class Array'; // "??_R2hkDataArrayNative@@8"
-// hkDataArrayNative::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkDataArrayNative@@8"
-// hkDataArrayImpl::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkDataArrayImpl@@8"
-// hkDataArrayImpl::`RTTI Class Hierarchy Descriptor'; // "??_R3hkDataArrayImpl@@8"
-// hkDataArrayImpl::`RTTI Base Class Array'; // "??_R2hkDataArrayImpl@@8"
-// const hkDataArrayImpl::`RTTI Complete Object Locator'; // "??_R4hkDataArrayImpl@@6B@"
-// const hkDataRefCounted::`RTTI Complete Object Locator'; // "??_R4hkDataRefCounted@@6B@"
-// const hkDataObjectImpl::`RTTI Complete Object Locator'; // "??_R4hkDataObjectImpl@@6B@"
-// const hkDataClassNative::`RTTI Complete Object Locator'; // "??_R4hkDataClassNative@@6B@"
-// hkDataClassNative::`RTTI Class Hierarchy Descriptor'; // "??_R3hkDataClassNative@@8"
-// hkDataClassNative::`RTTI Base Class Array'; // "??_R2hkDataClassNative@@8"
-// hkDataClassNative::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkDataClassNative@@8"
-// hkDataClassImpl::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkDataClassImpl@@8"
-// hkDataClassImpl::`RTTI Class Hierarchy Descriptor'; // "??_R3hkDataClassImpl@@8"
-// hkDataClassImpl::`RTTI Base Class Array'; // "??_R2hkDataClassImpl@@8"
-// const hkDataClassImpl::`RTTI Complete Object Locator'; // "??_R4hkDataClassImpl@@6B@"
-// class hkDataWorldNative::`RTTI Type Descriptor'; // "??_R0?AVhkDataWorldNative@@@8"
-// class hkDataWorld::`RTTI Type Descriptor'; // "??_R0?AVhkDataWorld@@@8"
-// class hkDataObjectNative::`RTTI Type Descriptor'; // "??_R0?AVhkDataObjectNative@@@8"
-// class hkDataObjectImpl::`RTTI Type Descriptor'; // "??_R0?AVhkDataObjectImpl@@@8"
-// class hkDataRefCounted::`RTTI Type Descriptor'; // "??_R0?AVhkDataRefCounted@@@8"
-// class hkDataArrayNative::`RTTI Type Descriptor'; // "??_R0?AVhkDataArrayNative@@@8"
-// class hkDataArrayImpl::`RTTI Type Descriptor'; // "??_R0?AVhkDataArrayImpl@@@8"
-// class hkDataClassNative::`RTTI Type Descriptor'; // "??_R0?AVhkDataClassNative@@@8"
-// class hkDataClassImpl::`RTTI Type Descriptor'; // "??_R0?AVhkDataClassImpl@@@8"
-
-// public: hkDataWorldNative::hkDataWorldNative(void);
-// public: virtual hkDataWorldNative::~hkDataWorldNative(void);
-// public: void hkDataWorldNative::setClassRegistry(class hkClassNameRegistry const *);
-// public: void hkDataWorldNative::setVtableRegistry(class hkVtableClassRegistry const *);
-// public: class hkDataObjectImpl * hkDataWorldNative::wrapObject(void *, class hkClass const &) const;
-// class hkDataObjectImpl * hkNativeDataObjectImplCreate(struct hkVariant &, class hkDataWorldNative const *);
-// struct hkVariant getVariantWithMostDerivedClass(class hkClass const *, void const *, class hkVtableClassRegistry const *, class hkClassNameRegistry const *);
-// class hkClass const * findMostDerivedClass(void const *, class hkVtableClassRegistry const *, class hkClassNameRegistry const *);
-// public: void hkDataWorldNative::setContents(void *, class hkClass const &);
-// public: virtual class hkDataClassImpl * hkDataWorldNative::findClass(char const *) const;
-// public: virtual void hkDataWorldNative::findAllClasses(class hkArray<class hkDataClassImpl *, struct hkContainerHeapAllocator> &) const;
-// public: virtual class hkDataObject hkDataWorldNative::findObject(struct hkDataObject::Handle const &) const;
-// public: virtual class hkEnum<enum hkDataWorld::DataWorldType, int> hkDataWorldNative::getType(void) const;
-// public: virtual class hkDataObject hkDataWorldNative::getContents(void) const;
-// public: virtual class hkDataObjectImpl * hkDataWorldNative::newObject(class hkDataClass const &) const;
-// public: virtual class hkDataClassImpl * hkDataWorldNative::newClass(struct hkDataWorld::ClassCinfo const &);
-// public: virtual class hkDataArrayImpl * hkDataWorldNative::newArray(class hkDataObject &, struct hkDataClass::MemberInfo const &) const;
-// merged_84705C30;
-// public: hkDataWorld::hkDataWorld(void);
-// merged_84705CB8;
-// public: virtual hkDataWorld::~hkDataWorld(void);
-// public: hkStringMap<class hkDataClassNative *>::~hkStringMap<class hkDataClassNative *>(void);
-// public: static void * hkDataRefCounted::operator new(unsigned int);
-// public: hkDataObjectNative::hkDataObjectNative(struct hkVariant const &, class hkDataWorldNative const *);
-// public: virtual struct hkDataObject::Handle hkDataObjectNative::getHandle(void) const;
-// public: class hkClass const & hkClassAccessor::getClass(void) const;
-// public: void * hkClassAccessor::getAddress(void) const;
-// public: virtual class hkDataClassImpl const * hkDataObjectNative::getClass(void) const;
-// public: virtual class hkDataObject::Value hkDataObjectNative::accessByName(char const *);
-// public: hkDataObject::Value::Value(class hkDataObjectImpl *, char const *);
-// public: class hkClassMemberAccessor hkClassAccessor::member(char const *) const;
-// public: virtual int hkDataObjectNative::hasMember(char const *) const;
-// public: virtual int hkDataObjectNative::getMemberIterator(void) const;
-// public: virtual int hkDataObjectNative::isValid(int) const;
-// public: virtual int hkDataObjectNative::getNextMember(int) const;
-// public: virtual char const * hkDataObjectNative::getMemberName(int) const;
-// public: virtual class hkDataObject::Value const hkDataObjectNative::getMemberValue(int) const;
-// public: virtual class hkDataArrayImpl * hkDataObjectNative::asArray(char const *);
-// public: hkDataArrayNative::hkDataArrayNative(class hkDataWorldNative const *, void const *, int, int, enum hkClassMember::Type, class hkClass const *, int);
-// public: virtual void hkDataArrayImpl::setVec(int, float const *);
-// public: virtual void hkDataArrayImpl::setString(int, char const *);
-// public: virtual void hkDataArrayImpl::setReal(int, float);
-// public: virtual class hkHalf hkDataArrayImpl::asHalf(int) const;
-// public: virtual void hkDataArrayImpl::setHalf(int, class hkHalf);
-// public: virtual void hkDataArrayImpl::setInt(int, int);
-// public: virtual void hkDataArrayImpl::setInt64(int, __int64);
-// public: virtual void hkDataArrayImpl::setObject(int, class hkDataObjectImpl *);
-// public: virtual void hkDataArrayImpl::setArray(int, class hkDataArrayImpl *);
-// public: virtual void hkDataArrayImpl::setAll(class hkBool const *, int);
-// public: virtual void hkDataArrayImpl::setAll(char const *, int);
-// public: virtual void hkDataArrayImpl::setAll(signed char const *, int);
-// public: virtual void hkDataArrayImpl::setAll(unsigned char const *, int);
-// public: virtual void hkDataArrayImpl::setAll(short const *, int);
-// public: virtual void hkDataArrayImpl::setAll(unsigned short const *, int);
-// public: virtual void hkDataArrayImpl::setAll(int const *, int);
-// public: virtual void hkDataArrayImpl::setAll(unsigned int const *, int);
-// public: virtual void hkDataArrayImpl::setAll(__int64const *, int);
-// public: virtual void hkDataArrayImpl::setAll(unsigned __int64const *, int);
-// public: virtual void hkDataArrayImpl::setAll(float const *, int);
-// public: virtual void hkDataArrayImpl::setAll(class hkHalf const *, int);
-// public: virtual enum hkDataObject::Type hkDataArrayNative::getType(void) const;
-// public: virtual void hkDataArrayNative::clear(void);
-// public: virtual void hkDataArrayNative::reserve(int);
-// public: virtual void hkDataArrayNative::setSize(int);
-// public: virtual int hkDataArrayNative::getSize(void) const;
-// public: virtual class hkDataClassImpl const * hkDataArrayNative::getClass(void) const;
-// public: virtual float const * hkDataArrayNative::asVec(int) const;
-// public: virtual char const * hkDataArrayNative::asString(int) const;
-// public: virtual float hkDataArrayNative::asReal(int) const;
-// public: virtual int hkDataArrayNative::asInt(int) const;
-// public: virtual __int64 hkDataArrayNative::asInt64(int) const;
-// public: virtual class hkDataObjectImpl * hkDataArrayNative::asObject(int) const;
-// public: virtual class hkDataArrayImpl * hkDataArrayNative::asArray(int) const;
-// public: virtual class hkDataArrayImpl * hkDataArrayNative::swizzleObjectMember(char const *) const;
-// merged_84708088;
-// public: static void hkDataRefCounted::operator delete(void *);
-// public: hkDataArrayImpl::hkDataArrayImpl(void);
-// public: hkDataRefCounted::hkDataRefCounted(void);
-// merged_847081A0;
-// public: virtual hkDataRefCounted::~hkDataRefCounted(void);
-// public: virtual class hkDataArrayImpl * hkDataArrayImpl::swizzleObjectMember(char const *) const;
-// public: virtual float const * hkDataArrayImpl::asVec(int) const;
-// public: virtual char const * hkDataArrayImpl::asString(int) const;
-// public: virtual float hkDataArrayImpl::asReal(int) const;
-// public: virtual int hkDataArrayImpl::asInt(int) const;
-// public: virtual __int64 hkDataArrayImpl::asInt64(int) const;
-// public: virtual class hkDataObjectImpl * hkDataArrayImpl::asObject(int) const;
-// public: virtual class hkDataArrayImpl * hkDataArrayImpl::asArray(int) const;
-// public: virtual hkDataArrayNative::~hkDataArrayNative(void);
-// public: virtual hkDataArrayImpl::~hkDataArrayImpl(void);
-// merged_84708688;
-// public: virtual char const * hkDataObjectNative::asString(char const *);
-// public: virtual __int64 hkDataObjectNative::asInt(char const *);
-// public: virtual class hkDataObjectImpl * hkDataObjectNative::asObject(char const *);
-// public: virtual float const * hkDataObjectNative::asVec(char const *, int);
-// public: virtual float hkDataObjectNative::asReal(char const *);
-// public: virtual void hkDataObjectNative::assign(char const *, class hkDataObject::Value const &);
-// public: virtual void hkDataObjectNative::assign(char const *, class hkDataObjectImpl *);
-// public: virtual void hkDataObjectNative::assign(char const *, class hkDataArrayImpl *);
-// public: virtual void hkDataObjectNative::assign(char const *, char const *);
-// public: virtual void hkDataObjectNative::assign(char const *, float);
-// public: virtual void hkDataObjectNative::assign(char const *, class hkHalf);
-// public: virtual void hkDataObjectNative::assign(char const *, float const *, int);
-// public: virtual void hkDataObjectNative::assign(char const *, __int64);
-// merged_847093C0;
-// public: hkDataObjectImpl::hkDataObjectImpl(void);
-// public: virtual hkDataObjectNative::~hkDataObjectNative(void);
-// public: virtual hkDataObjectImpl::~hkDataObjectImpl(void);
-// merged_84709498;
-// public: hkDataClassNative::hkDataClassNative(class hkClass const *, class hkDataWorldNative const *);
-// public: virtual class hkDataWorld const * hkDataClassNative::getWorld(void) const;
-// public: virtual char const * hkDataClassNative::getName(void) const;
-// public: virtual int hkDataClassNative::getVersion(void) const;
-// public: virtual class hkDataClassImpl * hkDataClassNative::getParent(void) const;
-// public: virtual class hkBool hkDataClassNative::isSuperClass(class hkDataClassImpl const *) const;
-// public: virtual int hkDataClassNative::getNumDeclaredMembers(void) const;
-// public: virtual int hkDataClassNative::getDeclaredMemberIndexByName(char const *) const;
-// public: virtual int hkDataClassNative::getNumMembers(void) const;
-// public: virtual int hkDataClassNative::getMemberIndexByName(char const *) const;
-// public: virtual void hkDataClassNative::getDeclaredMemberInfo(int, struct hkDataClass::MemberInfo &) const;
-// public: void hkDataClassNative::fillMemberInfo(class hkClassMember const &, struct hkDataClass::MemberInfo &) const;
-// public: virtual void hkDataClassNative::getMemberInfo(int, struct hkDataClass::MemberInfo &) const;
-// merged_84709AD0;
-// public: hkDataClassImpl::hkDataClassImpl(void);
-// public: virtual hkDataClassNative::~hkDataClassNative(void);
-// public: virtual hkDataClassImpl::~hkDataClassImpl(void);
-// merged_84709BA8;
-// public: hkDataObjectNative::hkDataObjectNative(struct hkDataObject::Handle const &, class hkDataWorldNative const *);
-// public: hkStringMap<class hkDataClassNative *>::hkStringMap<class hkDataClassNative *>(void);
-// public: void hkStringMap<class hkDataClassNative *>::insert(char const *, class hkDataClassNative *);
-// public: class hkDataClassNative * hkStringMap<class hkDataClassNative *>::getWithDefault(char const *, class hkDataClassNative *) const;
-// public: class Dummy * hkStringMap<class hkDataClassNative *>::getIterator(void) const;
-// public: class hkDataClassNative * hkStringMap<class hkDataClassNative *>::getValue(class Dummy *) const;
-// public: class Dummy * hkStringMap<class hkDataClassNative *>::getNext(class Dummy *) const;
-// public: class hkBool hkStringMap<class hkDataClassNative *>::isValid(class Dummy *) const;
-// public: void hkArray<class hkDataClassImpl *, struct hkContainerHeapAllocator>::pushBack(class hkDataClassImpl *const &);
-// public: hkEnum<enum hkDataWorld::DataWorldType, int>::hkEnum<enum hkDataWorld::DataWorldType, int>(enum hkDataWorld::DataWorldType);
-// public: hkRefPtr<class hkClassNameRegistry const>::hkRefPtr<class hkClassNameRegistry const>(void);
-// public: hkRefPtr<class hkClassNameRegistry const>::~hkRefPtr<class hkClassNameRegistry const>(void);
-// public: void hkRefPtr<class hkClassNameRegistry const>::operator=(class hkClassNameRegistry const *);
-// public: class hkClassNameRegistry const * hkRefPtr<class hkClassNameRegistry const>::operator->(void) const;
-// public: class hkClassNameRegistry const * hkRefPtr<class hkClassNameRegistry const>::operator class hkClassNameRegistry const *(void) const;
-// public: hkRefPtr<class hkVtableClassRegistry const>::hkRefPtr<class hkVtableClassRegistry const>(void);
-// public: hkRefPtr<class hkVtableClassRegistry const>::~hkRefPtr<class hkVtableClassRegistry const>(void);
-// public: void hkRefPtr<class hkVtableClassRegistry const>::operator=(class hkVtableClassRegistry const *);
-// public: class hkVtableClassRegistry const * hkRefPtr<class hkVtableClassRegistry const>::operator->(void) const;
-// public: class hkVtableClassRegistry const * hkRefPtr<class hkVtableClassRegistry const>::operator class hkVtableClassRegistry const *(void) const;
-// public: void hkArrayBase<class hkDataClassImpl *>::_pushBack(class hkMemoryAllocator &, class hkDataClassImpl *const &);
-// public: class hkClassNameRegistry const * hkRefPtr<class hkClassNameRegistry const>::val(void) const;
-// public: class hkVtableClassRegistry const * hkRefPtr<class hkVtableClassRegistry const>::val(void) const;
-// public: static void hkArrayUtil::constructWithCopy<class hkDataClassImpl *>(class hkDataClassImpl **, int, class hkDataClassImpl *const &, struct hkTraitBool<1>);
-
-//public: hkDataWorldNative::hkDataWorldNative(void)
-//{
-//    mangled_ppc("??0hkDataWorldNative@@QAA@XZ");
-//};
-
-//public: virtual hkDataWorldNative::~hkDataWorldNative(void)
-//{
-//    mangled_ppc("??1hkDataWorldNative@@UAA@XZ");
-//};
-
-//public: void hkDataWorldNative::setClassRegistry(class hkClassNameRegistry const *)
-//{
-//    mangled_ppc("?setClassRegistry@hkDataWorldNative@@QAAXPBVhkClassNameRegistry@@@Z");
-//};
-
-//public: void hkDataWorldNative::setVtableRegistry(class hkVtableClassRegistry const *)
-//{
-//    mangled_ppc("?setVtableRegistry@hkDataWorldNative@@QAAXPBVhkVtableClassRegistry@@@Z");
-//};
-
-//public: class hkDataObjectImpl * hkDataWorldNative::wrapObject(void *, class hkClass const &) const
-//{
-//    mangled_ppc("?wrapObject@hkDataWorldNative@@QBAPAVhkDataObjectImpl@@PAXABVhkClass@@@Z");
-//};
-
-//class hkDataObjectImpl * hkNativeDataObjectImplCreate(struct hkVariant &, class hkDataWorldNative const *)
-//{
-//    mangled_ppc("?hkNativeDataObjectImplCreate@@YAPAVhkDataObjectImpl@@AAUhkVariant@@PBVhkDataWorldNative@@@Z");
-//};
-
-//struct hkVariant getVariantWithMostDerivedClass(class hkClass const *, void const *, class hkVtableClassRegistry const *, class hkClassNameRegistry const *)
-//{
-//    mangled_ppc("?getVariantWithMostDerivedClass@@YA?AUhkVariant@@PBVhkClass@@PBXPBVhkVtableClassRegistry@@PBVhkClassNameRegistry@@@Z");
-//};
-
-//class hkClass const * findMostDerivedClass(void const *, class hkVtableClassRegistry const *, class hkClassNameRegistry const *)
-//{
-//    mangled_ppc("?findMostDerivedClass@@YAPBVhkClass@@PBXPBVhkVtableClassRegistry@@PBVhkClassNameRegistry@@@Z");
-//};
-
-//public: void hkDataWorldNative::setContents(void *, class hkClass const &)
-//{
-//    mangled_ppc("?setContents@hkDataWorldNative@@QAAXPAXABVhkClass@@@Z");
-//};
-
-//public: virtual class hkDataClassImpl * hkDataWorldNative::findClass(char const *) const
-//{
-//    mangled_ppc("?findClass@hkDataWorldNative@@UBAPAVhkDataClassImpl@@PBD@Z");
-//};
-
-//public: virtual void hkDataWorldNative::findAllClasses(class hkArray<class hkDataClassImpl *, struct hkContainerHeapAllocator> &) const
-//{
-//    mangled_ppc("?findAllClasses@hkDataWorldNative@@UBAXAAV?$hkArray@PAVhkDataClassImpl@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//public: virtual class hkDataObject hkDataWorldNative::findObject(struct hkDataObject::Handle const &) const
-//{
-//    mangled_ppc("?findObject@hkDataWorldNative@@UBA?AVhkDataObject@@ABUHandle@2@@Z");
-//};
-
-//public: virtual class hkEnum<enum hkDataWorld::DataWorldType, int> hkDataWorldNative::getType(void) const
-//{
-//    mangled_ppc("?getType@hkDataWorldNative@@UBA?AV?$hkEnum@W4DataWorldType@hkDataWorld@@H@@XZ");
-//};
-
-//public: virtual class hkDataObject hkDataWorldNative::getContents(void) const
-//{
-//    mangled_ppc("?getContents@hkDataWorldNative@@UBA?AVhkDataObject@@XZ");
-//};
-
-//public: virtual class hkDataObjectImpl * hkDataWorldNative::newObject(class hkDataClass const &) const
-//{
-//    mangled_ppc("?newObject@hkDataWorldNative@@UBAPAVhkDataObjectImpl@@ABVhkDataClass@@@Z");
-//};
-
-//public: virtual class hkDataClassImpl * hkDataWorldNative::newClass(struct hkDataWorld::ClassCinfo const &)
-//{
-//    mangled_ppc("?newClass@hkDataWorldNative@@UAAPAVhkDataClassImpl@@ABUClassCinfo@hkDataWorld@@@Z");
-//};
-
-//public: virtual class hkDataArrayImpl * hkDataWorldNative::newArray(class hkDataObject &, struct hkDataClass::MemberInfo const &) const
-//{
-//    mangled_ppc("?newArray@hkDataWorldNative@@UBAPAVhkDataArrayImpl@@AAVhkDataObject@@ABUMemberInfo@hkDataClass@@@Z");
-//};
-
-//merged_84705C30
-//{
-//    mangled_ppc("merged_84705C30");
-//};
-
-//public: hkDataWorld::hkDataWorld(void)
-//{
-//    mangled_ppc("??0hkDataWorld@@QAA@XZ");
-//};
-
-//merged_84705CB8
-//{
-//    mangled_ppc("merged_84705CB8");
-//};
-
-//public: virtual hkDataWorld::~hkDataWorld(void)
-//{
-//    mangled_ppc("??1hkDataWorld@@UAA@XZ");
-//};
-
-//public: hkStringMap<class hkDataClassNative *>::~hkStringMap<class hkDataClassNative *>(void)
-//{
-//    mangled_ppc("??1?$hkStringMap@PAVhkDataClassNative@@@@QAA@XZ");
-//};
-
-//public: static void * hkDataRefCounted::operator new(unsigned int)
-//{
-//    mangled_ppc("??2hkDataRefCounted@@SAPAXI@Z");
-//};
-
-//public: hkDataObjectNative::hkDataObjectNative(struct hkVariant const &, class hkDataWorldNative const *)
-//{
-//    mangled_ppc("??0hkDataObjectNative@@QAA@ABUhkVariant@@PBVhkDataWorldNative@@@Z");
-//};
-
-//public: virtual struct hkDataObject::Handle hkDataObjectNative::getHandle(void) const
-//{
-//    mangled_ppc("?getHandle@hkDataObjectNative@@UBA?AUHandle@hkDataObject@@XZ");
-//};
-
-//public: class hkClass const & hkClassAccessor::getClass(void) const
-//{
-//    mangled_ppc("?getClass@hkClassAccessor@@QBAABVhkClass@@XZ");
-//};
-
-//public: void * hkClassAccessor::getAddress(void) const
-//{
-//    mangled_ppc("?getAddress@hkClassAccessor@@QBAPAXXZ");
-//};
-
-//public: virtual class hkDataClassImpl const * hkDataObjectNative::getClass(void) const
-//{
-//    mangled_ppc("?getClass@hkDataObjectNative@@UBAPBVhkDataClassImpl@@XZ");
-//};
-
-//public: virtual class hkDataObject::Value hkDataObjectNative::accessByName(char const *)
-//{
-//    mangled_ppc("?accessByName@hkDataObjectNative@@UAA?AVValue@hkDataObject@@PBD@Z");
-//};
-
-//public: hkDataObject::Value::Value(class hkDataObjectImpl *, char const *)
-//{
-//    mangled_ppc("??0Value@hkDataObject@@QAA@PAVhkDataObjectImpl@@PBD@Z");
-//};
-
-//public: class hkClassMemberAccessor hkClassAccessor::member(char const *) const
-//{
-//    mangled_ppc("?member@hkClassAccessor@@QBA?AVhkClassMemberAccessor@@PBD@Z");
-//};
-
-//public: virtual int hkDataObjectNative::hasMember(char const *) const
-//{
-//    mangled_ppc("?hasMember@hkDataObjectNative@@UBAHPBD@Z");
-//};
-
-//public: virtual int hkDataObjectNative::getMemberIterator(void) const
-//{
-//    mangled_ppc("?getMemberIterator@hkDataObjectNative@@UBAHXZ");
-//};
-
-//public: virtual int hkDataObjectNative::isValid(int) const
-//{
-//    mangled_ppc("?isValid@hkDataObjectNative@@UBAHH@Z");
-//};
-
-//public: virtual int hkDataObjectNative::getNextMember(int) const
-//{
-//    mangled_ppc("?getNextMember@hkDataObjectNative@@UBAHH@Z");
-//};
-
-//public: virtual char const * hkDataObjectNative::getMemberName(int) const
-//{
-//    mangled_ppc("?getMemberName@hkDataObjectNative@@UBAPBDH@Z");
-//};
-
-//public: virtual class hkDataObject::Value const hkDataObjectNative::getMemberValue(int) const
-//{
-//    mangled_ppc("?getMemberValue@hkDataObjectNative@@UBA?BVValue@hkDataObject@@H@Z");
-//};
-
-//public: virtual class hkDataArrayImpl * hkDataObjectNative::asArray(char const *)
-//{
-//    mangled_ppc("?asArray@hkDataObjectNative@@UAAPAVhkDataArrayImpl@@PBD@Z");
-//};
-
-//public: hkDataArrayNative::hkDataArrayNative(class hkDataWorldNative const *, void const *, int, int, enum hkClassMember::Type, class hkClass const *, int)
-//{
-//    mangled_ppc("??0hkDataArrayNative@@QAA@PBVhkDataWorldNative@@PBXHHW4Type@hkClassMember@@PBVhkClass@@H@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setVec(int, float const *)
-//{
-//    mangled_ppc("?setVec@hkDataArrayImpl@@UAAXHPBM@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setString(int, char const *)
-//{
-//    mangled_ppc("?setString@hkDataArrayImpl@@UAAXHPBD@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setReal(int, float)
-//{
-//    mangled_ppc("?setReal@hkDataArrayImpl@@UAAXHM@Z");
-//};
-
-//public: virtual class hkHalf hkDataArrayImpl::asHalf(int) const
-//{
-//    mangled_ppc("?asHalf@hkDataArrayImpl@@UBA?AVhkHalf@@H@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setHalf(int, class hkHalf)
-//{
-//    mangled_ppc("?setHalf@hkDataArrayImpl@@UAAXHVhkHalf@@@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setInt(int, int)
-//{
-//    mangled_ppc("?setInt@hkDataArrayImpl@@UAAXHH@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setInt64(int, __int64)
-//{
-//    mangled_ppc("?setInt64@hkDataArrayImpl@@UAAXH_J@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setObject(int, class hkDataObjectImpl *)
-//{
-//    mangled_ppc("?setObject@hkDataArrayImpl@@UAAXHPAVhkDataObjectImpl@@@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setArray(int, class hkDataArrayImpl *)
-//{
-//    mangled_ppc("?setArray@hkDataArrayImpl@@UAAXHPAV1@@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setAll(class hkBool const *, int)
-//{
-//    mangled_ppc("?setAll@hkDataArrayImpl@@UAAXPBVhkBool@@H@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setAll(char const *, int)
-//{
-//    mangled_ppc("?setAll@hkDataArrayImpl@@UAAXPBDH@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setAll(signed char const *, int)
-//{
-//    mangled_ppc("?setAll@hkDataArrayImpl@@UAAXPBCH@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setAll(unsigned char const *, int)
-//{
-//    mangled_ppc("?setAll@hkDataArrayImpl@@UAAXPBEH@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setAll(short const *, int)
-//{
-//    mangled_ppc("?setAll@hkDataArrayImpl@@UAAXPBFH@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setAll(unsigned short const *, int)
-//{
-//    mangled_ppc("?setAll@hkDataArrayImpl@@UAAXPBGH@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setAll(int const *, int)
-//{
-//    mangled_ppc("?setAll@hkDataArrayImpl@@UAAXPBHH@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setAll(unsigned int const *, int)
-//{
-//    mangled_ppc("?setAll@hkDataArrayImpl@@UAAXPBIH@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setAll(__int64const *, int)
-//{
-//    mangled_ppc("?setAll@hkDataArrayImpl@@UAAXPB_JH@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setAll(unsigned __int64const *, int)
-//{
-//    mangled_ppc("?setAll@hkDataArrayImpl@@UAAXPB_KH@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setAll(float const *, int)
-//{
-//    mangled_ppc("?setAll@hkDataArrayImpl@@UAAXPBMH@Z");
-//};
-
-//public: virtual void hkDataArrayImpl::setAll(class hkHalf const *, int)
-//{
-//    mangled_ppc("?setAll@hkDataArrayImpl@@UAAXPBVhkHalf@@H@Z");
-//};
-
-//public: virtual enum hkDataObject::Type hkDataArrayNative::getType(void) const
-//{
-//    mangled_ppc("?getType@hkDataArrayNative@@UBA?AW4Type@hkDataObject@@XZ");
-//};
-
-//public: virtual void hkDataArrayNative::clear(void)
-//{
-//    mangled_ppc("?clear@hkDataArrayNative@@UAAXXZ");
-//};
-
-//public: virtual void hkDataArrayNative::reserve(int)
-//{
-//    mangled_ppc("?reserve@hkDataArrayNative@@UAAXH@Z");
-//};
-
-//public: virtual void hkDataArrayNative::setSize(int)
-//{
-//    mangled_ppc("?setSize@hkDataArrayNative@@UAAXH@Z");
-//};
-
-//public: virtual int hkDataArrayNative::getSize(void) const
-//{
-//    mangled_ppc("?getSize@hkDataArrayNative@@UBAHXZ");
-//};
-
-//public: virtual class hkDataClassImpl const * hkDataArrayNative::getClass(void) const
-//{
-//    mangled_ppc("?getClass@hkDataArrayNative@@UBAPBVhkDataClassImpl@@XZ");
-//};
-
-//public: virtual float const * hkDataArrayNative::asVec(int) const
-//{
-//    mangled_ppc("?asVec@hkDataArrayNative@@UBAPBMH@Z");
-//};
-
-//public: virtual char const * hkDataArrayNative::asString(int) const
-//{
-//    mangled_ppc("?asString@hkDataArrayNative@@UBAPBDH@Z");
-//};
-
-//public: virtual float hkDataArrayNative::asReal(int) const
-//{
-//    mangled_ppc("?asReal@hkDataArrayNative@@UBAMH@Z");
-//};
-
-//public: virtual int hkDataArrayNative::asInt(int) const
-//{
-//    mangled_ppc("?asInt@hkDataArrayNative@@UBAHH@Z");
-//};
-
-//public: virtual __int64 hkDataArrayNative::asInt64(int) const
-//{
-//    mangled_ppc("?asInt64@hkDataArrayNative@@UBA_JH@Z");
-//};
-
-//public: virtual class hkDataObjectImpl * hkDataArrayNative::asObject(int) const
-//{
-//    mangled_ppc("?asObject@hkDataArrayNative@@UBAPAVhkDataObjectImpl@@H@Z");
-//};
-
-//public: virtual class hkDataArrayImpl * hkDataArrayNative::asArray(int) const
-//{
-//    mangled_ppc("?asArray@hkDataArrayNative@@UBAPAVhkDataArrayImpl@@H@Z");
-//};
-
-//public: virtual class hkDataArrayImpl * hkDataArrayNative::swizzleObjectMember(char const *) const
-//{
-//    mangled_ppc("?swizzleObjectMember@hkDataArrayNative@@UBAPAVhkDataArrayImpl@@PBD@Z");
-//};
-
-//merged_84708088
-//{
-//    mangled_ppc("merged_84708088");
-//};
-
-//public: static void hkDataRefCounted::operator delete(void *)
-//{
-//    mangled_ppc("??3hkDataRefCounted@@SAXPAX@Z");
-//};
-
-//public: hkDataArrayImpl::hkDataArrayImpl(void)
-//{
-//    mangled_ppc("??0hkDataArrayImpl@@QAA@XZ");
-//};
-
-//public: hkDataRefCounted::hkDataRefCounted(void)
-//{
-//    mangled_ppc("??0hkDataRefCounted@@QAA@XZ");
-//};
-
-//merged_847081A0
-//{
-//    mangled_ppc("merged_847081A0");
-//};
-
-//public: virtual hkDataRefCounted::~hkDataRefCounted(void)
-//{
-//    mangled_ppc("??1hkDataRefCounted@@UAA@XZ");
-//};
-
-//public: virtual class hkDataArrayImpl * hkDataArrayImpl::swizzleObjectMember(char const *) const
-//{
-//    mangled_ppc("?swizzleObjectMember@hkDataArrayImpl@@UBAPAV1@PBD@Z");
-//};
-
-//public: virtual float const * hkDataArrayImpl::asVec(int) const
-//{
-//    mangled_ppc("?asVec@hkDataArrayImpl@@UBAPBMH@Z");
-//};
-
-//public: virtual char const * hkDataArrayImpl::asString(int) const
-//{
-//    mangled_ppc("?asString@hkDataArrayImpl@@UBAPBDH@Z");
-//};
-
-//public: virtual float hkDataArrayImpl::asReal(int) const
-//{
-//    mangled_ppc("?asReal@hkDataArrayImpl@@UBAMH@Z");
-//};
-
-//public: virtual int hkDataArrayImpl::asInt(int) const
-//{
-//    mangled_ppc("?asInt@hkDataArrayImpl@@UBAHH@Z");
-//};
-
-//public: virtual __int64 hkDataArrayImpl::asInt64(int) const
-//{
-//    mangled_ppc("?asInt64@hkDataArrayImpl@@UBA_JH@Z");
-//};
-
-//public: virtual class hkDataObjectImpl * hkDataArrayImpl::asObject(int) const
-//{
-//    mangled_ppc("?asObject@hkDataArrayImpl@@UBAPAVhkDataObjectImpl@@H@Z");
-//};
-
-//public: virtual class hkDataArrayImpl * hkDataArrayImpl::asArray(int) const
-//{
-//    mangled_ppc("?asArray@hkDataArrayImpl@@UBAPAV1@H@Z");
-//};
-
-//public: virtual hkDataArrayNative::~hkDataArrayNative(void)
-//{
-//    mangled_ppc("??1hkDataArrayNative@@UAA@XZ");
-//};
-
-//public: virtual hkDataArrayImpl::~hkDataArrayImpl(void)
-//{
-//    mangled_ppc("??1hkDataArrayImpl@@UAA@XZ");
-//};
-
-//merged_84708688
-//{
-//    mangled_ppc("merged_84708688");
-//};
-
-//public: virtual char const * hkDataObjectNative::asString(char const *)
-//{
-//    mangled_ppc("?asString@hkDataObjectNative@@UAAPBDPBD@Z");
-//};
-
-//public: virtual __int64 hkDataObjectNative::asInt(char const *)
-//{
-//    mangled_ppc("?asInt@hkDataObjectNative@@UAA_JPBD@Z");
-//};
-
-//public: virtual class hkDataObjectImpl * hkDataObjectNative::asObject(char const *)
-//{
-//    mangled_ppc("?asObject@hkDataObjectNative@@UAAPAVhkDataObjectImpl@@PBD@Z");
-//};
-
-//public: virtual float const * hkDataObjectNative::asVec(char const *, int)
-//{
-//    mangled_ppc("?asVec@hkDataObjectNative@@UAAPBMPBDH@Z");
-//};
-
-//public: virtual float hkDataObjectNative::asReal(char const *)
-//{
-//    mangled_ppc("?asReal@hkDataObjectNative@@UAAMPBD@Z");
-//};
-
-//public: virtual void hkDataObjectNative::assign(char const *, class hkDataObject::Value const &)
-//{
-//    mangled_ppc("?assign@hkDataObjectNative@@UAAXPBDABVValue@hkDataObject@@@Z");
-//};
-
-//public: virtual void hkDataObjectNative::assign(char const *, class hkDataObjectImpl *)
-//{
-//    mangled_ppc("?assign@hkDataObjectNative@@UAAXPBDPAVhkDataObjectImpl@@@Z");
-//};
-
-//public: virtual void hkDataObjectNative::assign(char const *, class hkDataArrayImpl *)
-//{
-//    mangled_ppc("?assign@hkDataObjectNative@@UAAXPBDPAVhkDataArrayImpl@@@Z");
-//};
-
-//public: virtual void hkDataObjectNative::assign(char const *, char const *)
-//{
-//    mangled_ppc("?assign@hkDataObjectNative@@UAAXPBD0@Z");
-//};
-
-//public: virtual void hkDataObjectNative::assign(char const *, float)
-//{
-//    mangled_ppc("?assign@hkDataObjectNative@@UAAXPBDM@Z");
-//};
-
-//public: virtual void hkDataObjectNative::assign(char const *, class hkHalf)
-//{
-//    mangled_ppc("?assign@hkDataObjectNative@@UAAXPBDVhkHalf@@@Z");
-//};
-
-//public: virtual void hkDataObjectNative::assign(char const *, float const *, int)
-//{
-//    mangled_ppc("?assign@hkDataObjectNative@@UAAXPBDPBMH@Z");
-//};
-
-//public: virtual void hkDataObjectNative::assign(char const *, __int64)
-//{
-//    mangled_ppc("?assign@hkDataObjectNative@@UAAXPBD_J@Z");
-//};
-
-//merged_847093C0
-//{
-//    mangled_ppc("merged_847093C0");
-//};
-
-//public: hkDataObjectImpl::hkDataObjectImpl(void)
-//{
-//    mangled_ppc("??0hkDataObjectImpl@@QAA@XZ");
-//};
-
-//public: virtual hkDataObjectNative::~hkDataObjectNative(void)
-//{
-//    mangled_ppc("??1hkDataObjectNative@@UAA@XZ");
-//};
-
-//public: virtual hkDataObjectImpl::~hkDataObjectImpl(void)
-//{
-//    mangled_ppc("??1hkDataObjectImpl@@UAA@XZ");
-//};
-
-//merged_84709498
-//{
-//    mangled_ppc("merged_84709498");
-//};
-
-//public: hkDataClassNative::hkDataClassNative(class hkClass const *, class hkDataWorldNative const *)
-//{
-//    mangled_ppc("??0hkDataClassNative@@QAA@PBVhkClass@@PBVhkDataWorldNative@@@Z");
-//};
-
-//public: virtual class hkDataWorld const * hkDataClassNative::getWorld(void) const
-//{
-//    mangled_ppc("?getWorld@hkDataClassNative@@UBAPBVhkDataWorld@@XZ");
-//};
-
-//public: virtual char const * hkDataClassNative::getName(void) const
-//{
-//    mangled_ppc("?getName@hkDataClassNative@@UBAPBDXZ");
-//};
-
-//public: virtual int hkDataClassNative::getVersion(void) const
-//{
-//    mangled_ppc("?getVersion@hkDataClassNative@@UBAHXZ");
-//};
-
-//public: virtual class hkDataClassImpl * hkDataClassNative::getParent(void) const
-//{
-//    mangled_ppc("?getParent@hkDataClassNative@@UBAPAVhkDataClassImpl@@XZ");
-//};
-
-//public: virtual class hkBool hkDataClassNative::isSuperClass(class hkDataClassImpl const *) const
-//{
-//    mangled_ppc("?isSuperClass@hkDataClassNative@@UBA?AVhkBool@@PBVhkDataClassImpl@@@Z");
-//};
-
-//public: virtual int hkDataClassNative::getNumDeclaredMembers(void) const
-//{
-//    mangled_ppc("?getNumDeclaredMembers@hkDataClassNative@@UBAHXZ");
-//};
-
-//public: virtual int hkDataClassNative::getDeclaredMemberIndexByName(char const *) const
-//{
-//    mangled_ppc("?getDeclaredMemberIndexByName@hkDataClassNative@@UBAHPBD@Z");
-//};
-
-//public: virtual int hkDataClassNative::getNumMembers(void) const
-//{
-//    mangled_ppc("?getNumMembers@hkDataClassNative@@UBAHXZ");
-//};
-
-//public: virtual int hkDataClassNative::getMemberIndexByName(char const *) const
-//{
-//    mangled_ppc("?getMemberIndexByName@hkDataClassNative@@UBAHPBD@Z");
-//};
-
-//public: virtual void hkDataClassNative::getDeclaredMemberInfo(int, struct hkDataClass::MemberInfo &) const
-//{
-//    mangled_ppc("?getDeclaredMemberInfo@hkDataClassNative@@UBAXHAAUMemberInfo@hkDataClass@@@Z");
-//};
-
-//public: void hkDataClassNative::fillMemberInfo(class hkClassMember const &, struct hkDataClass::MemberInfo &) const
-//{
-//    mangled_ppc("?fillMemberInfo@hkDataClassNative@@QBAXABVhkClassMember@@AAUMemberInfo@hkDataClass@@@Z");
-//};
-
-//public: virtual void hkDataClassNative::getMemberInfo(int, struct hkDataClass::MemberInfo &) const
-//{
-//    mangled_ppc("?getMemberInfo@hkDataClassNative@@UBAXHAAUMemberInfo@hkDataClass@@@Z");
-//};
-
-//merged_84709AD0
-//{
-//    mangled_ppc("merged_84709AD0");
-//};
-
-//public: hkDataClassImpl::hkDataClassImpl(void)
-//{
-//    mangled_ppc("??0hkDataClassImpl@@QAA@XZ");
-//};
-
-//public: virtual hkDataClassNative::~hkDataClassNative(void)
-//{
-//    mangled_ppc("??1hkDataClassNative@@UAA@XZ");
-//};
-
-//public: virtual hkDataClassImpl::~hkDataClassImpl(void)
-//{
-//    mangled_ppc("??1hkDataClassImpl@@UAA@XZ");
-//};
-
-//merged_84709BA8
-//{
-//    mangled_ppc("merged_84709BA8");
-//};
-
-//public: hkDataObjectNative::hkDataObjectNative(struct hkDataObject::Handle const &, class hkDataWorldNative const *)
-//{
-//    mangled_ppc("??0hkDataObjectNative@@QAA@ABUHandle@hkDataObject@@PBVhkDataWorldNative@@@Z");
-//};
-
-//public: hkStringMap<class hkDataClassNative *>::hkStringMap<class hkDataClassNative *>(void)
-//{
-//    mangled_ppc("??0?$hkStringMap@PAVhkDataClassNative@@@@QAA@XZ");
-//};
-
-//public: void hkStringMap<class hkDataClassNative *>::insert(char const *, class hkDataClassNative *)
-//{
-//    mangled_ppc("?insert@?$hkStringMap@PAVhkDataClassNative@@@@QAAXPBDPAVhkDataClassNative@@@Z");
-//};
-
-//public: class hkDataClassNative * hkStringMap<class hkDataClassNative *>::getWithDefault(char const *, class hkDataClassNative *) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkStringMap@PAVhkDataClassNative@@@@QBAPAVhkDataClassNative@@PBDPAV2@@Z");
-//};
-
-//public: class Dummy * hkStringMap<class hkDataClassNative *>::getIterator(void) const
-//{
-//    mangled_ppc("?getIterator@?$hkStringMap@PAVhkDataClassNative@@@@QBAPAVDummy@@XZ");
-//};
-
-//public: class hkDataClassNative * hkStringMap<class hkDataClassNative *>::getValue(class Dummy *) const
-//{
-//    mangled_ppc("?getValue@?$hkStringMap@PAVhkDataClassNative@@@@QBAPAVhkDataClassNative@@PAVDummy@@@Z");
-//};
-
-//public: class Dummy * hkStringMap<class hkDataClassNative *>::getNext(class Dummy *) const
-//{
-//    mangled_ppc("?getNext@?$hkStringMap@PAVhkDataClassNative@@@@QBAPAVDummy@@PAV2@@Z");
-//};
-
-//public: class hkBool hkStringMap<class hkDataClassNative *>::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkStringMap@PAVhkDataClassNative@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
-
-//public: void hkArray<class hkDataClassImpl *, struct hkContainerHeapAllocator>::pushBack(class hkDataClassImpl *const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@PAVhkDataClassImpl@@UhkContainerHeapAllocator@@@@QAAXABQAVhkDataClassImpl@@@Z");
-//};
-
-//public: hkEnum<enum hkDataWorld::DataWorldType, int>::hkEnum<enum hkDataWorld::DataWorldType, int>(enum hkDataWorld::DataWorldType)
-//{
-//    mangled_ppc("??0?$hkEnum@W4DataWorldType@hkDataWorld@@H@@QAA@W4DataWorldType@hkDataWorld@@@Z");
-//};
-
-//public: hkRefPtr<class hkClassNameRegistry const>::hkRefPtr<class hkClassNameRegistry const>(void)
-//{
-//    mangled_ppc("??0?$hkRefPtr@$$CBVhkClassNameRegistry@@@@QAA@XZ");
-//};
-
-//public: hkRefPtr<class hkClassNameRegistry const>::~hkRefPtr<class hkClassNameRegistry const>(void)
-//{
-//    mangled_ppc("??1?$hkRefPtr@$$CBVhkClassNameRegistry@@@@QAA@XZ");
-//};
-
-//public: void hkRefPtr<class hkClassNameRegistry const>::operator=(class hkClassNameRegistry const *)
-//{
-//    mangled_ppc("??4?$hkRefPtr@$$CBVhkClassNameRegistry@@@@QAAXPBVhkClassNameRegistry@@@Z");
-//};
-
-//public: class hkClassNameRegistry const * hkRefPtr<class hkClassNameRegistry const>::operator->(void) const
-//{
-//    mangled_ppc("??C?$hkRefPtr@$$CBVhkClassNameRegistry@@@@QBAPBVhkClassNameRegistry@@XZ");
-//};
-
-//public: class hkClassNameRegistry const * hkRefPtr<class hkClassNameRegistry const>::operator class hkClassNameRegistry const *(void) const
-//{
-//    mangled_ppc("??B?$hkRefPtr@$$CBVhkClassNameRegistry@@@@QBAPBVhkClassNameRegistry@@XZ");
-//};
-
-//public: hkRefPtr<class hkVtableClassRegistry const>::hkRefPtr<class hkVtableClassRegistry const>(void)
-//{
-//    mangled_ppc("??0?$hkRefPtr@$$CBVhkVtableClassRegistry@@@@QAA@XZ");
-//};
-
-//public: hkRefPtr<class hkVtableClassRegistry const>::~hkRefPtr<class hkVtableClassRegistry const>(void)
-//{
-//    mangled_ppc("??1?$hkRefPtr@$$CBVhkVtableClassRegistry@@@@QAA@XZ");
-//};
-
-//public: void hkRefPtr<class hkVtableClassRegistry const>::operator=(class hkVtableClassRegistry const *)
-//{
-//    mangled_ppc("??4?$hkRefPtr@$$CBVhkVtableClassRegistry@@@@QAAXPBVhkVtableClassRegistry@@@Z");
-//};
-
-//public: class hkVtableClassRegistry const * hkRefPtr<class hkVtableClassRegistry const>::operator->(void) const
-//{
-//    mangled_ppc("??C?$hkRefPtr@$$CBVhkVtableClassRegistry@@@@QBAPBVhkVtableClassRegistry@@XZ");
-//};
-
-//public: class hkVtableClassRegistry const * hkRefPtr<class hkVtableClassRegistry const>::operator class hkVtableClassRegistry const *(void) const
-//{
-//    mangled_ppc("??B?$hkRefPtr@$$CBVhkVtableClassRegistry@@@@QBAPBVhkVtableClassRegistry@@XZ");
-//};
-
-//public: void hkArrayBase<class hkDataClassImpl *>::_pushBack(class hkMemoryAllocator &, class hkDataClassImpl *const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@PAVhkDataClassImpl@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkDataClassImpl@@@Z");
-//};
-
-//public: class hkClassNameRegistry const * hkRefPtr<class hkClassNameRegistry const>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkRefPtr@$$CBVhkClassNameRegistry@@@@QBAPBVhkClassNameRegistry@@XZ");
-//};
-
-//public: class hkVtableClassRegistry const * hkRefPtr<class hkVtableClassRegistry const>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkRefPtr@$$CBVhkVtableClassRegistry@@@@QBAPBVhkVtableClassRegistry@@XZ");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<class hkDataClassImpl *>(class hkDataClassImpl **, int, class hkDataClassImpl *const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@PAVhkDataClassImpl@@@hkArrayUtil@@SAXPAPAVhkDataClassImpl@@HABQAV1@U?$hkTraitBool@$00@@@Z");
-//};
-

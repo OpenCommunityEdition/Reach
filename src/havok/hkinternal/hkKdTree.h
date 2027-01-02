@@ -19,6 +19,19 @@ struct hkKdTreeProjectedEntry;
 class hkKdTreeNode
 {
 public:
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "d:\\build\\20090926_024535\\Source\\Common/Internal/KdTree/hkKdTree.h"
+#line 37
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkKdTreeNode)
+#undef __FILE_HAVOK__
+#pragma pop_macro("__FILE_HAVOK__")
+
+    hkKdTreeNode();
+    ~hkKdTreeNode() {}
+
+    void setEmpty();
+
     hkUint32 m_data;
     hkUint32 m_data2;
 };
@@ -27,6 +40,8 @@ struct __declspec(align(16)) hkKdTreeProjectedEntry
 {
     void reset();
     void operator=(hkKdTreeProjectedEntry const & other);
+    unsigned long getPrimitiveId() const;
+    void invalidate();
 
     hkUint16 m_min[4];
     hkUint16 m_max[4];
@@ -52,6 +67,7 @@ struct hkKdTreeCinfo
 class hkKdTree
 {
 public:
+    hkKdTree(int prealloc);
     hkKdTree(hkKdTreeCinfo const & info);
     ~hkKdTree();
 
@@ -72,6 +88,15 @@ public:
     int getTotalNumNodes() const { return m_numReservedEmptyNodes + m_numNodes; }
     hkKdTreeProjectedEntry * getProjectedEntries() { return m_projectedEntries.begin(); }
 
+    enum
+    {
+        DISTRIBUTED_BUILD_SUBTREE_OFFSET = 8,
+    };
+
+    static int getSizeForFastBuild(int numPrimitives);
+    static int getSizeForDistributedBuild(int numPrimitives);
+    static int getNumExtraNodesForFastBuild(int numPrimitives, hkKdTreeCinfo::EmptyNodeAllocation ena);
+
 private:
     hkArray<hkKdTreeNode> m_nodes;
     int m_treeFlags;
@@ -80,7 +105,73 @@ private:
     int m_numReservedEmptyNodes;
     hkArray<hkKdTreeProjectedEntry> m_projectedEntries;
     hkAabb m_aabb;
+
+protected:
+    void initNodeArray(int numNodes);
+    void setNumPrimitives(int n);
 };
+
+inline hkKdTreeNode::hkKdTreeNode()
+{
+    m_data = 0x7FFFFFFF;
+    m_data2 = 0;
+}
+
+inline void hkKdTreeNode::setEmpty()
+{
+    m_data = 0x7FFFFFFF;
+}
+
+inline unsigned long hkKdTreeProjectedEntry::getPrimitiveId() const
+{
+    union PointerHalfUnion
+    {
+        unsigned long m_ulong;
+        hkUint16 m_halfPointer[2];
+    };
+    PointerHalfUnion u;
+    u.m_halfPointer[0] = m_min[3];
+    u.m_halfPointer[1] = m_max[3];
+    return u.m_ulong;
+}
+
+inline void hkKdTreeProjectedEntry::invalidate()
+{
+    m_min[0] = m_min[1] = m_min[2] = hkUint16(-1);
+    m_max[0] = m_max[1] = m_max[2] = hkUint16(0);
+}
+
+inline void hkKdTree::setNumPrimitives(int n)
+{
+    m_numPrimitives = n;
+    m_projectedEntries.setSize(n);
+}
+
+inline int hkKdTree::getSizeForFastBuild(int numPrimitives)
+{
+    return 2 * numPrimitives;
+}
+
+inline int hkKdTree::getSizeForDistributedBuild(int numPrimitives)
+{
+    int const smallSubTreeSize = getSizeForFastBuild(1);
+    int const bigSubTreeSize = getSizeForFastBuild(numPrimitives - 3);
+    int const singleThreadedOverhead = DISTRIBUTED_BUILD_SUBTREE_OFFSET;
+
+    return singleThreadedOverhead + bigSubTreeSize + 3 * smallSubTreeSize;
+}
+
+inline int hkKdTree::getNumExtraNodesForFastBuild(int numPrimitives, hkKdTreeCinfo::EmptyNodeAllocation ena)
+{
+    if (ena == hkKdTreeCinfo::NO_EMPTY_NODES)
+    {
+        return 0;
+    }
+    else
+    {
+        return numPrimitives / static_cast<int>(ena);
+    }
+}
 
 /* ---------- prototypes */
 
@@ -89,4 +180,5 @@ private:
 /* ---------- public code */
 
 #endif // __HKKDTREE_H__
+
 

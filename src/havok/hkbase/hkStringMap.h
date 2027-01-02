@@ -212,5 +212,13 @@ public:
 
 /* ---------- public code */
 
+template<>
+inline int hkStringMap<int>::getWithDefault(char const * key, int fallback) const
+{
+    return static_cast<int>(m_map.getWithDefault(reinterpret_cast<unsigned long>(key),
+        static_cast<unsigned long>(fallback)));
+}
+
+
 #endif // __HKSTRINGMAP_H__
 

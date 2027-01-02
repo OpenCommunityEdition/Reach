@@ -1,6 +1,11 @@
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkserialize\hkBinaryTagfileWriter.h"
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Tagfile\\Binary\\hkBinaryTagfileWriter.cpp"
 
 /* ---------- constants */
 
@@ -8,9 +13,615 @@
 
 /* ---------- prototypes */
 
+template class hkMapBase<hkDataObject::Handle, int, Writer::HandleOps>;
+template class hkMap<hkDataObject::Handle, int, Writer::HandleOps>;
+
 /* ---------- globals */
 
+
 /* ---------- public code */
+
+hkResult hkBinaryTagfileWriter::save(hkDataObject const & obj, hkStreamWriter * stream, AddDataObjectListener * listener)
+{
+    Writer writer(stream, listener);
+    writer.writeObjectTree(obj);
+    return HK_SUCCESS;
+}
+
+Writer::Writer(hkStreamWriter * stream, hkTagfileWriter::AddDataObjectListener * listener)
+    : m_archive(stream, true), m_numWritten(0), m_cache(listener)
+{
+    m_classes.insert("", 0);
+    m_strings.insert("", 0);
+}
+
+hkResult Writer::writeObjectTree(hkDataObject const & root)
+{
+    writeHeader();
+    scanObject(root, 0);
+    writeObject(root);
+    return HK_SUCCESS;
+}
+
+void Writer::writeHeader()
+{
+    m_archive.write32(0xcab00d1e);
+    m_archive.write32(0xd011face);
+    writeInt(1);
+    writeInt(0);
+}
+
+void Writer::writeInt(__int64 value)
+{
+    unsigned __int64 bits;
+    if (value < 0)
+        bits = ((-value) << 1) | 1;
+    else
+        bits = value << 1;
+    while (1)
+    {
+        int const mask = 127;
+        hkUint8 b = hkUint8(bits & mask);
+        bits >>= 7;
+        if (bits)
+            m_archive.write8u(hkUint8(b | 128));
+        else
+        {
+            m_archive.write8u(b);
+            break;
+        }
+    }
+}
+
+void Writer::writeFloat(float value)
+{
+    m_archive.writeFloat32(value);
+}
+
+void Writer::writeFloatArray(float const * values, int n)
+{
+    m_archive.writeArrayFloat32(values, n);
+}
+
+void Writer::writeString(char const * s)
+{
+    if (s)
+    {
+        int id = m_strings.getWithDefault(s, -1);
+        if (id == -1)
+        {
+            int len = hkString::strLen(s);
+            writeInt(len);
+            m_archive.writeRaw(s, len);
+            m_strings.insert(s, m_strings.getSize() + 1);
+        }
+        else
+        {
+            writeInt(-id);
+        }
+    }
+    else
+    {
+        writeInt(-1);
+    }
+}
+
+Writer::MemberWriteFlags::MemberWriteFlags(int n)
+{
+    m_flags.setSize((n + 7) & ~7, 0);
+    m_flags.setSize(n);
+}
+
+hkUint8 & Writer::MemberWriteFlags::memberInteresting(int i)
+{
+    return m_flags[i];
+}
+
+int Writer::MemberWriteFlags::getNumBytes() const
+{
+    return ((m_flags.getSize() + 7) & ~7) / 8;
+}
+
+void Writer::MemberWriteFlags::toBytes(hkUint8 * dst)
+{
+    int size = m_flags.getSize();
+    m_flags.setSize((size + 7) & ~7, 0);
+    for (int i = 0; i < m_flags.getSize(); i += 8)
+    {
+        *dst++ = hkUint8(m_flags[i] | (m_flags[i + 1] << 1) | (m_flags[i + 2] << 2) |
+            (m_flags[i + 3] << 3) | (m_flags[i + 4] << 4) | (m_flags[i + 5] << 5) |
+            (m_flags[i + 6] << 6) | (m_flags[i + 7] << 7));
+    }
+    m_flags.setSize(size);
+}
+
+void Writer::MemberWriteFlags::fromBytes(hkUint8 const * src, int n)
+{
+    int numMembers = m_flags.getSize();
+    m_flags.setSize((numMembers + 7) & ~7, 0);
+    int bit = 0;
+    for (int i = 0; i < n; ++i)
+    {
+        hkUint8 b = src[i];
+        for (int j = 0; j < 8; ++j)
+        {
+            m_flags[bit++] = hkUint8(b & 1);
+            b >>= 1;
+        }
+    }
+    m_flags.setSize(numMembers);
+}
+
+Writer::ListenerCache::ListenerCache(hkTagfileWriter::AddDataObjectListener * listener)
+    : m_listener(listener)
+{
+}
+
+Writer::ListenerCache::~ListenerCache()
+{
+    for (int i = 0; i < m_objects.getSize(); ++i)
+    {
+        delete m_objects[i];
+    }
+}
+
+hkDataObject Writer::ListenerCache::getCachedDataObject(hkDataObject const & obj)
+{
+    if (m_listener && !obj.isNull())
+    {
+        hkDataObject::Handle h = obj.getHandle();
+        int index = m_index.getWithDefault(h, -1);
+        if (index != -1)
+            return hkDataObject(m_objects[index]->getImplementation());
+    }
+    return obj;
+}
+
+hkDataObject Writer::ListenerCache::callListenerAndCache(hkDataObject const & obj)
+{
+    if (m_listener && !obj.isNull())
+    {
+        hkDataObject::Handle h = obj.getHandle();
+#line 767
+        HK_ASSERT(0x36ed57e1, h.p0);
+        int index = m_index.getWithDefault(h, -1);
+        if (index == -1)
+        {
+            hkDataObject result = m_listener->addDataObject(obj);
+            if (result != obj)
+            {
+                m_index.insert(h, m_objects.getSize());
+                m_objects.expandOne() = new hkDataObject(result);
+                return result;
+            }
+        }
+        else
+        {
+            return hkDataObject(m_objects[index]->getImplementation());
+        }
+    }
+    return obj;
+}
+
+template<typename T>
+int Writer::worthWriting(T const & value)
+{
+    if (value.getType() >= hkDataObject::TYPE_ARRAY)
+        return value.asArray().getSize();
+
+    switch (value.getType())
+    {
+    case hkDataObject::TYPE_BYTE:
+    case hkDataObject::TYPE_INT:
+        return value.asInt() != 0;
+    case hkDataObject::TYPE_REAL:
+        return value.asReal() != 0.0f;
+    case hkDataObject::TYPE_VEC_4:
+    case hkDataObject::TYPE_VEC_12:
+    case hkDataObject::TYPE_VEC_16:
+        return 1;
+    case hkDataObject::TYPE_OBJECT:
+    case hkDataObject::TYPE_STRUCT:
+        return !value.asObject().isNull();
+    case hkDataObject::TYPE_ARRAY:
+        return value.asArray().getSize() != 0;
+    case hkDataObject::TYPE_CSTRING:
+    {
+        char const * s = value.asString();
+        return s != HK_NULL;
+    }
+    case hkDataObject::TYPE_VOID:
+        return 0;
+    default:
+#line 266
+        HK_ASSERT(0x43e4b8f8, 0);
+    }
+    return 0;
+}
+
+int Writer::writeClass(hkDataClass const & klass)
+{
+    if (!klass.getImplementation())
+        return 0;
+    int classIndex = m_classes.getWithDefault(klass.getName(), -1);
+    if (classIndex >= 0)
+        return classIndex;
+    int parentIndex = writeClass(klass.getParent());
+    classIndex = m_classes.getWithDefault(klass.getName(), -1);
+    if (classIndex == -1)
+    {
+        classIndex = m_classes.getSize();
+        m_classes.insert(klass.getName(), classIndex);
+        int numMembers = klass.getNumDeclaredMembers();
+        hkArray<hkDataClass::MemberInfo, hkContainerTempAllocator> minfos(numMembers);
+        klass.getAllDeclaredMemberInfo(minfos);
+        writeInt(2);
+        writeString(klass.getName());
+        writeInt(klass.getVersion());
+        writeInt(parentIndex);
+        writeInt(numMembers);
+        for (int i = 0; i < numMembers; ++i)
+        {
+            hkDataClass::MemberInfo const & mi = minfos[i];
+            writeString(mi.m_name);
+            writeInt(mi.m_type);
+            if (mi.m_type & hkDataObject::TYPE_TUPLE)
+            {
+#line 180
+                HK_ASSERT(0x6449be65, mi.m_tupleCount);
+                writeInt(minfos[i].m_tupleCount);
+            }
+            else
+            {
+#line 185
+                HK_ASSERT(0x3fec8c18, mi.m_tupleCount == 0);
+            }
+            int type = mi.m_type & hkDataObject::TYPE_BASIC_MASK;
+            if (type == hkDataObject::TYPE_STRUCT || type == hkDataObject::TYPE_OBJECT)
+            {
+                if (mi.m_class)
+                {
+                    hkDataClass cls(const_cast<hkDataClassImpl *>(mi.m_class));
+                    writeString(cls.getName());
+                }
+                else
+                {
+                    writeString(HK_NULL);
+                }
+            }
+            else
+            {
+#line 203
+                HK_ASSERT(0x4a743631, mi.m_class == HK_NULL);
+            }
+        }
+        for (int i = 0; i < numMembers; ++i)
+        {
+            hkDataClassImpl const * memberClass = minfos[i].m_class;
+            if (memberClass)
+            {
+                hkDataClass cls(const_cast<hkDataClassImpl *>(memberClass));
+                writeClass(cls);
+            }
+        }
+    }
+    return classIndex;
+}
+
+void Writer::scanObject(hkDataObject const & input, int isStruct)
+{
+    hkDataObject const objectToWrite = m_cache.callListenerAndCache(input);
+    if (objectToWrite.isNull())
+    {
+        return;
+    }
+    int objectDetailIndex = m_detailIndexFromObject.getWithDefault(objectToWrite.getHandle(), -1);
+    if (objectDetailIndex != -1)
+    {
+        ++m_details[objectDetailIndex].refCount;
+        return;
+    }
+    if (!isStruct)
+    {
+        objectDetailIndex = m_detailIndexFromObject.getSize();
+        m_detailIndexFromObject.insert(objectToWrite.getHandle(), objectDetailIndex);
+        static ObjectDetails const detailsInitialValue = { 0, -1, -1, 1, { HK_NULL, HK_NULL } };
+        m_details.expandOne() = detailsInitialValue;
+        m_details.back().handle = objectToWrite.getHandle();
+#line 353
+        HK_ASSERT(0x1a33ddaf, m_details.getSize() == m_detailIndexFromObject.getSize());
+    }
+    hkDataClass const objectClass = objectToWrite.getClass();
+    writeClass(objectClass);
+    MemberWriteFlags memberFlags(objectClass.getNumMembers());
+    for (int it = objectToWrite.getMemberIterator(); objectToWrite.isValid(it); it = objectToWrite.getNextMember(it))
+    {
+        hkDataObject::Value const value = objectToWrite.getMemberValue(it);
+        if (!worthWriting(value))
+            continue;
+        char const * memberName = objectToWrite.getMemberName(it);
+        int memberIndex = objectClass.getMemberIndexByName(memberName);
+        memberFlags.memberInteresting(memberIndex) = 1;
+        int basicType = value.getType() & hkDataObject::TYPE_BASIC_MASK;
+        if (basicType == hkDataObject::TYPE_OBJECT || basicType == hkDataObject::TYPE_STRUCT)
+        {
+            switch (value.getType())
+            {
+            case hkDataObject::TYPE_OBJECT:
+            case hkDataObject::TYPE_STRUCT:
+                scanObject(value.asObject(), 0);
+                break;
+            case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_STRUCT:
+            case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_STRUCT:
+            {
+                hkDataClass cls = value.asArray().getClass();
+                writeClass(cls);
+                for (int i = 0; i < cls.getNumMembers(); ++i)
+                {
+                    hkDataClass::MemberInfo mi;
+                    cls.getMemberInfo(i, mi);
+                    if (mi.m_type == hkDataObject::TYPE_OBJECT)
+                    {
+                        hkDataArray array = value.asArray().swizzleObjectMember(mi.m_name);
+                        int size = array.getSize();
+                        for (int j = 0; j < size; ++j)
+                        {
+                            scanObject(array[j].asObject(), 0);
+                        }
+                    }
+                }
+                break;
+            }
+            case hkDataObject::TYPE_ARRAY | hkDataObject::TYPE_OBJECT:
+            case hkDataObject::TYPE_TUPLE | hkDataObject::TYPE_OBJECT:
+            {
+                int size = value.asArray().getSize();
+                for (int j = 0; j < size; ++j)
+                {
+                    scanObject(value.asArray()[j].asObject(), 0);
+                }
+                break;
+            }
+            default:
+#line 422
+                HK_ASSERT(0x4e628c85, 0);
+            }
+        }
+    }
+    if (!isStruct)
+    {
+        ObjectDetails & d = m_details[objectDetailIndex];
+        d.offset = m_bytes.getSize();
+        hkUint8 * bytes = m_bytes.expandBy(memberFlags.getNumBytes());
+        memberFlags.toBytes(bytes);
+    }
+}
+
+void Writer::writeObject(hkDataObject const & input)
+{
+    hkDataObject const objCached = m_cache.getCachedDataObject(input);
+    if (objCached.isNull())
+    {
+        writeInt(6);
+        return;
+    }
+    int detailIndex = m_detailIndexFromObject.getWithDefault(objCached.getHandle(), -1);
+#line 659
+    HK_ASSERT2(0x5bd3ee80, detailIndex != -1, "Expect object " << objCached.getClass().getName() << ", handle = (" << objCached.getHandle().p0 << " | " << objCached.getHandle().p1 << ").");
+    ObjectDetails & details = m_details[detailIndex];
+    if (details.index >= 0)
+    {
+#line 663
+        HK_ASSERT(0x2f8cc2c5, details.wasWritten);
+        HK_ASSERT(0x4651a816, details.refCount > 1);
+        writeInt(5);
+        writeInt(details.index);
+        return;
+    }
+#line 669
+    HK_ASSERT(0x58ec0892, details.wasWritten == false);
+    hkDataClass const klass = objCached.getClass();
+    int classIndex = writeClass(klass);
+    if (details.refCount > 1)
+    {
+        writeInt(4);
+        details.index = m_numWritten++;
+    }
+    else
+    {
+        writeInt(3);
+    }
+    details.wasWritten = true;
+    writeInt(classIndex);
+    int numMembers = klass.getNumMembers();
+    MemberWriteFlags flags(numMembers);
+    {
+        int numBytes = flags.getNumBytes();
+        hkArray<hkUint8, hkContainerTempAllocator> bytes(&m_bytes[details.offset], numBytes, numBytes);
+        m_archive.writeRaw(bytes.begin(), bytes.getSize());
+        flags.fromBytes(bytes.begin(), bytes.getSize());
+    }
+    hkArray<hkDataClass::MemberInfo, hkContainerTempAllocator> memberInfos(numMembers);
+    klass.getAllMemberInfo(memberInfos);
+    for (int i = 0; i < numMembers; ++i)
+    {
+        if (!flags.memberInteresting(i))
+            continue;
+        hkDataClass::MemberInfo const & mi = memberInfos[i];
+        hkDataObject::Value const value = objCached[mi.m_name];
+        writeBinaryValue(value, mi);
+    }
+}
+
+void Writer::writeBinaryValue(hkDataObject::Value const & value, hkDataClass::MemberInfo const & mi)
+{
+    if (value.getType() & hkDataObject::TYPE_TUPLE)
+    {
+        hkDataArray a = value.asArray();
+        _writeArrayItems(a, a.getSize());
+        return;
+    }
+    else if (value.getType() & hkDataObject::TYPE_ARRAY)
+    {
+        hkDataArray a = value.asArray();
+        int size = a.getSize();
+        writeInt(size);
+        if (a.getType() == hkDataObject::TYPE_STRUCT && !mi.m_class)
+        {
+            hkDataClass cls = a.getClass();
+            int clsId = m_classes.getWithDefault(cls.getName(), 0);
+#line 592
+            HK_ASSERT(0x18d0df77, clsId > 0);
+            writeInt(clsId);
+        }
+        _writeArrayItems(a, size);
+    }
+    else switch (value.getType())
+    {
+    case hkDataObject::TYPE_BYTE:
+        m_archive.write8u(hkUint8(value.asInt()));
+        break;
+    case hkDataObject::TYPE_INT:
+        writeInt(value.asInt());
+        break;
+    case hkDataObject::TYPE_REAL:
+        writeFloat(value.asReal());
+        break;
+    case hkDataObject::TYPE_VEC_4:
+    case hkDataObject::TYPE_VEC_12:
+    case hkDataObject::TYPE_VEC_16:
+    {
+        int n = hkDataObject::getNumRealsFromType(value.getType());
+        writeFloatArray(value.asVec(n), n);
+        break;
+    }
+    case hkDataObject::TYPE_OBJECT:
+    case hkDataObject::TYPE_STRUCT:
+        writeObject(value.asObject());
+        break;
+    case hkDataObject::TYPE_CSTRING:
+        writeString(value.asString());
+        break;
+    case hkDataObject::TYPE_ARRAY:
+#line 637
+        HK_ASSERT(0x226fe155, 0);
+        break;
+    default:
+#line 642
+        HK_ASSERT(0x4e628c85, 0);
+    }
+}
+
+void Writer::_writeArrayItems(hkDataArray const & array, int count)
+{
+    if (array.getType() & hkDataObject::TYPE_TUPLE)
+    {
+        for (int i = 0; i < count; ++i)
+        {
+            hkDataArray tuple = array[i].asArray();
+            _writeArrayItems(tuple, tuple.getSize());
+        }
+        return;
+    }
+    switch (array.getType())
+    {
+    case hkDataObject::TYPE_VOID:
+        break;
+    case hkDataObject::TYPE_BYTE:
+        for (int i = 0; i < count; ++i)
+            m_archive.write8u(hkUint8(array[i].asInt()));
+        break;
+    case hkDataObject::TYPE_INT:
+        for (int i = 0; i < count; ++i)
+            writeInt(array[i].asInt());
+        break;
+    case hkDataObject::TYPE_REAL:
+        for (int i = 0; i < count; ++i)
+            writeFloat(array[i].asReal());
+        break;
+    case hkDataObject::TYPE_VEC_4:
+    {
+        int fullSize = 4;
+        int size = 3;
+        for (int i = 0; i < count; ++i)
+        {
+            float const * vec = array[i].asVec(fullSize);
+            if (vec[3] != 0.0f)
+            {
+                size = 4;
+                break;
+            }
+        }
+        writeInt(size);
+        for (int i = 0; i < count; ++i)
+        {
+            float const * vec = array[i].asVec(fullSize);
+            writeFloatArray(vec, size);
+        }
+        break;
+    }
+    case hkDataObject::TYPE_VEC_12:
+    case hkDataObject::TYPE_VEC_16:
+    {
+        int size = hkDataObject::getNumRealsFromType(array.getType());
+        for (int i = 0; i < count; ++i)
+        {
+            float const * vec = array[i].asVec(size);
+            writeFloatArray(vec, size);
+        }
+        break;
+    }
+    case hkDataObject::TYPE_STRUCT:
+    {
+        int numMembers = array.getClass().getNumMembers();
+        hkArray<hkDataClass::MemberInfo, hkContainerTempAllocator> minfos(numMembers);
+        array.getClass().getAllMemberInfo(minfos);
+        MemberWriteFlags flags(numMembers);
+        {
+            for (int i = 0; i < numMembers; ++i)
+            {
+                hkDataClass::MemberInfo const & memberInfo = minfos[i];
+                if (memberInfo.m_type == hkDataObject::TYPE_VOID)
+                    continue;
+                hkDataArray memberArray = array.swizzleObjectMember(memberInfo.m_name);
+                for (int j = 0; j < memberArray.getSize(); ++j)
+                {
+                    if (worthWriting(memberArray[j]))
+                    {
+                        flags.memberInteresting(i) = 1;
+                        break;
+                    }
+                }
+            }
+            hkArray<hkUint8, hkContainerTempAllocator> bytes;
+            bytes.setSize(flags.getNumBytes());
+            flags.toBytes(bytes.begin());
+            m_archive.writeRaw(bytes.begin(), bytes.getSize());
+        }
+        for (int i = 0; i < numMembers; ++i)
+        {
+            if (flags.memberInteresting(i))
+            {
+                hkDataArray memberArray = array.swizzleObjectMember(minfos[i].m_name);
+                _writeArrayItems(memberArray, count);
+            }
+        }
+        break;
+    }
+    case hkDataObject::TYPE_OBJECT:
+        for (int i = 0; i < count; ++i)
+            writeObject(array[i].asObject());
+        break;
+    case hkDataObject::TYPE_CSTRING:
+        for (int i = 0; i < count; ++i)
+            writeString(array[i].asString());
+        break;
+    default:
+#line 569
+        HK_ASSERT(0x4e628c86, 0);
+    }
+}
+
 
 /* ---------- private code */
 

@@ -54,6 +54,9 @@ public:
     hkAabb(hkVector4 const & min, hkVector4 const & max);
     hkAabb & operator=(hkAabb const & other);
     class hkBool isEmpty() const;
+#ifndef __HAVOK_BASE_H__
+    class hkBool isValid() const;
+#endif
     void setEmpty();
     class hkBool contains(hkAabb const & other) const;
     void includeAabb(hkAabb const & other);
@@ -87,4 +90,5 @@ public:
 /* ---------- public code */
 
 #endif // __HKAABB_H__
+
 

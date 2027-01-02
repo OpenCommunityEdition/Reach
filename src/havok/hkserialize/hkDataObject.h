@@ -131,7 +131,11 @@ public:
         hkDataClassImpl const * m_owner;
         hkDataObject::Type m_type;
         hkDataClassImpl const * m_class;
-        int m_tupleSize;
+        union
+        {
+            int m_tupleSize;
+            int m_tupleCount;
+        };
     };
 
     hkDataClass(hkDataClassImpl * impl);

@@ -1,0 +1,159 @@
+{
+  "cluster": "hkpBroadphaseViewer",
+  "description": "havok/hkputilities/hkpBroadphaseViewer.cpp (21 functions, 2848 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkputilities/hkpBroadphaseViewer.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerViewer@hkpBroadphaseViewer@@SAXXZ",
+      "symbol": "?registerViewer@hkpBroadphaseViewer@@SAXXZ",
+      "rva": "0x83f508c0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "?create@hkpBroadphaseViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?create@hkpBroadphaseViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f50918",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "??0hkpBroadphaseViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkpBroadphaseViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f50998",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "?worldAddedCallback@hkpBroadphaseViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldAddedCallback@hkpBroadphaseViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f50ac0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "?worldRemovedCallback@hkpBroadphaseViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldRemovedCallback@hkpBroadphaseViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f50b28",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "?postSimulationCallback@hkpBroadphaseViewer@@MAAXPAVhkpWorld@@@Z",
+      "symbol": "?postSimulationCallback@hkpBroadphaseViewer@@MAAXPAVhkpWorld@@@Z",
+      "rva": "0x83f50b90",
+      "size_bytes": 612,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "??1hkpBroadphaseViewer@@MAA@XZ",
+      "symbol": "??1hkpBroadphaseViewer@@MAA@XZ",
+      "rva": "0x83f50df8",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "?getName@hkpBroadphaseViewer@@SAPBDXZ",
+      "symbol": "?getName@hkpBroadphaseViewer@@SAPBDXZ",
+      "rva": "0x83f50f10",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "??2hkpBroadphaseViewer@@SAPAXI@Z",
+      "symbol": "??2hkpBroadphaseViewer@@SAPAXI@Z",
+      "rva": "0x83f50f20",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "?getProcessTag@hkpBroadphaseViewer@@UAAHXZ",
+      "symbol": "?getProcessTag@hkpBroadphaseViewer@@UAAHXZ",
+      "rva": "0x83f50f88",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "merged_83F50F98",
+      "symbol": "merged_83F50F98",
+      "rva": "0x83f50f98",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "??3hkpBroadphaseViewer@@SAXPAX@Z",
+      "symbol": "??3hkpBroadphaseViewer@@SAXPAX@Z",
+      "rva": "0x83f50fe0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@VhkAabb@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@VhkAabb@@@@QBAHXZ",
+      "rva": "0x83f51038",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "?setSizeUnchecked@?$hkArrayBase@VhkAabb@@@@QAAXH@Z",
+      "symbol": "?setSizeUnchecked@?$hkArrayBase@VhkAabb@@@@QAAXH@Z",
+      "rva": "0x83f51048",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@VhkAabb@@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkArray@VhkAabb@@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x83f51160",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "??1?$hkArray@VhkAabb@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@VhkAabb@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f51260",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@VhkAabb@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@VhkAabb@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f51290",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "?setOwnedData@?$hkArrayBase@VhkAabb@@@@QAAXPAVhkAabb@@HH@Z",
+      "symbol": "?setOwnedData@?$hkArrayBase@VhkAabb@@@@QAAXPAVhkAabb@@HH@Z",
+      "rva": "0x83f512e0",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "??_EhkpBroadphaseViewer@@OCA@AAPAXI@Z",
+      "symbol": "??_EhkpBroadphaseViewer@@OCA@AAPAXI@Z",
+      "rva": "0x83f513e8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "??_EhkpBroadphaseViewer@@O7AAPAXI@Z",
+      "symbol": "??_EhkpBroadphaseViewer@@O7AAPAXI@Z",
+      "rva": "0x83f513f0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    },
+    {
+      "name": "??_EhkpBroadphaseViewer@@OCI@AAPAXI@Z",
+      "symbol": "??_EhkpBroadphaseViewer@@OCI@AAPAXI@Z",
+      "rva": "0x83f513f8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkputilities/hkpBroadphaseViewer.cpp"
+    }
+  ]
+}

@@ -38,6 +38,7 @@ public:
     T const & operator[](int index) const;
     void removeAt(int index);
     void removeAtAndCopy(int index);
+    void clearAndDeallocate();
     void pushBack(T const & t);
 
     int indexOf(T const & value) const
@@ -101,6 +102,16 @@ template<typename T>
 inline int hkSmallArray<T>::getSize() const
 {
     return m_size;
+}
+
+
+template<typename T>
+inline void hkSmallArray<T>::clearAndDeallocate()
+{
+    releaseMemory();
+    m_data = HK_NULL;
+    m_size = 0;
+    m_capacityAndFlags = hkUint16(DONT_DEALLOCATE_FLAG | (m_capacityAndFlags & LOCKED_FLAG));
 }
 
 template<typename T>

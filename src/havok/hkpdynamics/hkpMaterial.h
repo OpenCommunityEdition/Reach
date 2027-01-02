@@ -37,6 +37,12 @@ public:
         return storage;
     }
 
+    hkpMaterial()
+        : m_friction(0.5f)
+        , m_restitution(0.4f)
+    {
+    }
+
     explicit hkpMaterial(hkFinishLoadedObjectFlag flag)
     {
     }

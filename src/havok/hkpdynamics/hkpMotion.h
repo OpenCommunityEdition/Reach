@@ -101,5 +101,10 @@ public:
 
 /* ---------- public code */
 
+inline int hkpMotion::getNumInactiveFrames(int index)
+{
+    return m_deactivationNumInactiveFrames[index] & 0x7f;
+}
+
 #endif // __HKPMOTION_H__
 

@@ -63,7 +63,11 @@ public:
     struct PendingWrite
     {
         void const * m_object;
-        hkClass const * m_class;
+        union
+        {
+            hkClass const * m_class;
+            hkClass const * m_klass;
+        };
         void const * m_originalObject;
         hkClass const * m_originalClass;
         int m_sectionIndex;
@@ -90,7 +94,11 @@ protected:
     hkStringMap<int> m_sectionIndices;
     hkArray<hkVariant> m_skippedObjects;
     int m_contentsIndex;
-    int m_contentsClassIndex;
+    union
+    {
+        int m_contentsClassIndex;
+        int m_contentsClassPWIndex;
+    };
     int m_numObjects;
     int m_numClasses;
     hkPointerMap<void const *, unsigned int> m_sectionForPointer;

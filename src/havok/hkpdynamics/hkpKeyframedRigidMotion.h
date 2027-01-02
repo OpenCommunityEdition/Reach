@@ -34,6 +34,11 @@ public:
     virtual void setStepPosition(float position, float deltaTime);
     virtual void setStoredMotion(hkpMaxSizeMotion * motion);
     virtual void getProjectedPointVelocity(hkVector4 const & point, hkVector4 const & normal, float & velocity, float & invVirtualMass) const;
+protected:
+    hkpKeyframedRigidMotion() : hkpMotion(hkFinishLoadedObjectFlag())
+    {
+        m_savedMotion = HK_NULL;
+    }
 };
 
 class hkpMaxSizeMotion : public hkpKeyframedRigidMotion
@@ -49,6 +54,11 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline hkpMaxSizeMotion::hkpMaxSizeMotion()
+    : hkpKeyframedRigidMotion()
+{
+}
 
 #endif // __HKPKEYFRAMEDRIGIDMOTION_H__
 

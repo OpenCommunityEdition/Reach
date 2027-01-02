@@ -22,6 +22,7 @@ class hkpAction;
 class hkpSimulationIsland;
 class hkLocalFrame;
 class hkpLimitContactImpulseUtil;
+class hkpDynamicsContactMgr;
 class hkdBreakableBody;
 struct hkConstraintInternal;
 
@@ -65,6 +66,14 @@ public:
                 __debugbreak();
             }
             return storage;
+        }
+
+        SpuCollisionCallback()
+            : m_util(HK_NULL)
+            , m_capacity(0)
+            , m_eventFilter(SPU_SEND_CONTACT_POINT_ADDED_OR_PROCESS)
+            , m_userFilter(0x01)
+        {
         }
 
         explicit SpuCollisionCallback(hkFinishLoadedObjectFlag flag)
@@ -123,6 +132,9 @@ public:
     void removeContactListener(hkpContactListener * listener);
     void addEntityListener(hkpEntityListener * listener);
     void removeEntityListener(hkpEntityListener * listener);
+    void addEntityActivationListener(hkpEntityActivationListener * listener);
+    void removeEntityActivationListener(hkpEntityActivationListener * listener);
+    hkpDynamicsContactMgr * findContactMgrTo(hkpEntity const * entity) const;
 
     hkSmallArray<hkpEntityListener *> const & getEntityListeners() const
     {
@@ -140,6 +152,8 @@ public:
     hkBool isFixed() const;
     void activate();
     void deactivate();
+    void activateAsCriticalOperation();
+    void deactivateAsCriticalOperation();
     class hkpSimulationIsland * getSimulationIsland() const;
     int getNumConstraints() const;
     class hkpConstraintInstance const * getConstraint(int index) const;
@@ -148,14 +162,24 @@ public:
     unsigned int getUid() const;
     void sortConstraintsSlavesDeterministically();
     class hkpConstraintInstance * getConstraint(int index);
+    void getAllConstraints(hkArray<hkpConstraintInstance *> & constraints);
     hkSmallArray<hkConstraintInternal> const & getConstraintMasters() const
     {
         return getConstraintMastersImpl();
+    }
+    hkSmallArray<hkConstraintInternal> & getConstraintMastersRw()
+    {
+        return getConstraintMastersRwImpl();
+    }
+    hkArray<hkpConstraintInstance *> const & getConstraintSlaves() const
+    {
+        return getConstraintSlavesImpl();
     }
     virtual void deallocateInternalArrays();
     virtual hkMotionState * getMotionState();
     hkpMotion * getMotion();
     void setCachedShapeData(class hkpWorld const * world, hkpShape const * shape);
+    void updateCachedAabb();
 
     hkpMaterial m_material;
     hkpLimitContactImpulseUtil * m_limitContactImpulseUtil;
@@ -182,6 +206,8 @@ public:
 protected:
     explicit hkpEntity(hkpShape const * shape);
     hkSmallArray<hkConstraintInternal> const & getConstraintMastersImpl() const;
+    hkSmallArray<hkConstraintInternal> & getConstraintMastersRwImpl();
+    hkArray<hkpConstraintInstance *> const & getConstraintSlavesImpl() const;
 };
 
 class hkpEntityListener
@@ -207,6 +233,11 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline unsigned int hkpEntity::getUid() const
+{
+    return m_uid;
+}
 
 #endif // __HKPENTITY_H__
 

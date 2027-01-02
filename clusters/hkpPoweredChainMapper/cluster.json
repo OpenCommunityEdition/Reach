@@ -1,0 +1,791 @@
+{
+  "cluster": "hkpPoweredChainMapper",
+  "description": "havok/hkputilities/hkpPoweredChainMapper.cpp (111 functions, 15416 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintChainInstance.h",
+    "src/havok/hkpdynamics/hkpConstraintMotor.h",
+    "src/havok/hkputilities/hkpPoweredChainMapper.h"
+  ],
+  "functions": [
+    {
+      "name": "?buildChainMapper@hkpPoweredChainMapper@@SAPAV1@UConfig@1@ABV?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@ABV?$hkArray@UChainEndpoints@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@PAV3@@Z",
+      "symbol": "?buildChainMapper@hkpPoweredChainMapper@@SAPAV1@UConfig@1@ABV?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@ABV?$hkArray@UChainEndpoints@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@PAV3@@Z",
+      "rva": "0x83f2b580",
+      "size_bytes": 2440,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1hkpPoweredChainMapper@@UAA@XZ",
+      "symbol": "??1hkpPoweredChainMapper@@UAA@XZ",
+      "rva": "0x83f2bf08",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?setForceLimits@hkpPoweredChainMapper@@QAAXHHMM@Z",
+      "symbol": "?setForceLimits@hkpPoweredChainMapper@@QAAXHHMM@Z",
+      "rva": "0x83f2c018",
+      "size_bytes": 484,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getMotors@hkpPoweredChainMapper@@QAAXHHAAV?$hkArray@PAVhkpConstraintMotor@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getMotors@hkpPoweredChainMapper@@QAAXHHAAV?$hkArray@PAVhkpConstraintMotor@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f2c200",
+      "size_bytes": 516,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?setMotors@hkpPoweredChainMapper@@QAAXHHPAVhkpConstraintMotor@@@Z",
+      "symbol": "?setMotors@hkpPoweredChainMapper@@QAAXHHPAVhkpConstraintMotor@@@Z",
+      "rva": "0x83f2c408",
+      "size_bytes": 468,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?setTargetOrientation@hkpPoweredChainMapper@@QAAXHABVhkQuaternion@@@Z",
+      "symbol": "?setTargetOrientation@hkpPoweredChainMapper@@QAAXHABVhkQuaternion@@@Z",
+      "rva": "0x83f2c5e0",
+      "size_bytes": 380,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??2hkpPoweredChainMapper@@SAPAXI@Z",
+      "symbol": "??2hkpPoweredChainMapper@@SAPAXI@Z",
+      "rva": "0x83f2c760",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0hkpPoweredChainMapper@@AAA@XZ",
+      "symbol": "??0hkpPoweredChainMapper@@AAA@XZ",
+      "rva": "0x83f2c7c8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getData@hkpConstraintChainInstance@@QBAPAVhkpConstraintChainData@@XZ",
+      "symbol": "?getData@hkpConstraintChainInstance@@QBAPAVhkpConstraintChainData@@XZ",
+      "rva": "0x83f2c828",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkPointerMap@PAVhkpConstraintInstance@@HUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkPointerMap@PAVhkpConstraintInstance@@HUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2c838",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getType@hkpConstraintMotor@@QBA?AW4MotorType@1@XZ",
+      "symbol": "?getType@hkpConstraintMotor@@QBA?AW4MotorType@1@XZ",
+      "rva": "0x83f2c860",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkArray@ULinkInfo@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@ULinkInfo@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2c890",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@ULinkInfo@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@ULinkInfo@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f2c8c0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UTarget@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UTarget@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2c920",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@UTarget@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@UTarget@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f2c950",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpConstraintChainInstance@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpConstraintChainInstance@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2c9b0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpConstraintChainInstance@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpConstraintChainInstance@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpConstraintChainInstance@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpConstraintChainInstance@@@Z",
+      "rva": "0x83f2c9e0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2ca40",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpConstraintInstance@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpConstraintInstance@@@Z",
+      "rva": "0x83f2ca70",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4MotorType@hkpConstraintMotor@@C@@QBA?AW4MotorType@hkpConstraintMotor@@XZ",
+      "symbol": "??B?$hkEnum@W4MotorType@hkpConstraintMotor@@C@@QBA?AW4MotorType@hkpConstraintMotor@@XZ",
+      "rva": "0x83f2cad0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UhkMapperTargetInfo@?A0x2bfa340c@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UhkMapperTargetInfo@?A0x2bfa340c@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2cae8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?expandOne@?$hkArray@UhkMapperTargetInfo@?A0x2bfa340c@@UhkContainerHeapAllocator@@@@QAAAAUhkMapperTargetInfo@?A0x2bfa340c@@XZ",
+      "symbol": "?expandOne@?$hkArray@UhkMapperTargetInfo@?A0x2bfa340c@@UhkContainerHeapAllocator@@@@QAAAAUhkMapperTargetInfo@?A0x2bfa340c@@XZ",
+      "rva": "0x83f2cb18",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@HUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@HUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f2cb68",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkPointerMap@PAVhkpConstraintInstance@@HUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkPointerMap@PAVhkpConstraintInstance@@HUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2cbc8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?insert@?$hkPointerMap@PAVhkpConstraintInstance@@HUhkContainerHeapAllocator@@@@QAAHPAVhkpConstraintInstance@@H@Z",
+      "symbol": "?insert@?$hkPointerMap@PAVhkpConstraintInstance@@HUhkContainerHeapAllocator@@@@QAAHPAVhkpConstraintInstance@@H@Z",
+      "rva": "0x83f2cbf8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?findKey@?$hkPointerMap@PAVhkpConstraintInstance@@HUhkContainerHeapAllocator@@@@QBAPAVDummy@@PAVhkpConstraintInstance@@@Z",
+      "symbol": "?findKey@?$hkPointerMap@PAVhkpConstraintInstance@@HUhkContainerHeapAllocator@@@@QBAPAVDummy@@PAVhkpConstraintInstance@@@Z",
+      "rva": "0x83f2cc30",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getValue@?$hkPointerMap@PAVhkpConstraintInstance@@HUhkContainerHeapAllocator@@@@QBAHPAVDummy@@@Z",
+      "symbol": "?getValue@?$hkPointerMap@PAVhkpConstraintInstance@@HUhkContainerHeapAllocator@@@@QBAHPAVDummy@@@Z",
+      "rva": "0x83f2cc60",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?isValid@?$hkPointerMap@PAVhkpConstraintInstance@@HUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "symbol": "?isValid@?$hkPointerMap@PAVhkpConstraintInstance@@HUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z",
+      "rva": "0x83f2cc90",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpConstraintMotor@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpConstraintMotor@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2ccd0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpConstraintMotor@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpConstraintMotor@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpConstraintMotor@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpConstraintMotor@@@Z",
+      "rva": "0x83f2cd00",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAA@XZ",
+      "rva": "0x83f2cd60",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAAAAULinkInfo@hkpPoweredChainMapper@@H@Z",
+      "symbol": "??A?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAAAAULinkInfo@hkpPoweredChainMapper@@H@Z",
+      "rva": "0x83f2cd90",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QBAHXZ",
+      "rva": "0x83f2ce38",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f2ce48",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAAPAULinkInfo@hkpPoweredChainMapper@@XZ",
+      "symbol": "?begin@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAAPAULinkInfo@hkpPoweredChainMapper@@XZ",
+      "rva": "0x83f2cf10",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkArray@ULinkInfo@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@ULinkInfo@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2cf20",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAA@XZ",
+      "rva": "0x83f2cf50",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAA@XZ",
+      "rva": "0x83f2d0c0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAAAAUTarget@hkpPoweredChainMapper@@H@Z",
+      "symbol": "??A?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAAAAUTarget@hkpPoweredChainMapper@@H@Z",
+      "rva": "0x83f2d0f0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f2d198",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UTarget@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UTarget@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2d260",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAA@XZ",
+      "rva": "0x83f2d290",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QAA@XZ",
+      "rva": "0x83f2d400",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QAAAAPAVhkpConstraintChainInstance@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QAAAAPAVhkpConstraintChainInstance@@H@Z",
+      "rva": "0x83f2d430",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QBAHXZ",
+      "rva": "0x83f2d4d8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpConstraintChainInstance@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpConstraintChainInstance@@@Z",
+      "rva": "0x83f2d4e8",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpConstraintChainInstance@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpConstraintChainInstance@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2d658",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QAA@XZ",
+      "rva": "0x83f2d688",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpConstraintInstance@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpConstraintInstance@@@@QAA@XZ",
+      "rva": "0x83f2d7f8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAAAPAVhkpConstraintInstance@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAAAPAVhkpConstraintInstance@@H@Z",
+      "rva": "0x83f2d828",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpConstraintInstance@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpConstraintInstance@@@Z",
+      "rva": "0x83f2d8d0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2da40",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpConstraintInstance@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpConstraintInstance@@@@QAA@XZ",
+      "rva": "0x83f2da70",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QAA@XZ",
+      "rva": "0x83f2dbe0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QAAAAUhkMapperTargetInfo@?A0x2bfa340c@@H@Z",
+      "symbol": "??A?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QAAAAUhkMapperTargetInfo@?A0x2bfa340c@@H@Z",
+      "rva": "0x83f2dc10",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QBAHXZ",
+      "rva": "0x83f2dcb8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_expandOne@?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QAAAAUhkMapperTargetInfo@?A0x2bfa340c@@AAVhkMemoryAllocator@@@Z",
+      "symbol": "?_expandOne@?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QAAAAUhkMapperTargetInfo@?A0x2bfa340c@@AAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f2dcc8",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UhkMapperTargetInfo@?A0x2bfa340c@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UhkMapperTargetInfo@?A0x2bfa340c@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2dd88",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QAA@XZ",
+      "rva": "0x83f2ddb8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@H@@QAAAAHH@Z",
+      "symbol": "??A?$hkArrayBase@H@@QAAAAHH@Z",
+      "rva": "0x83f2df28",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@H@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@H@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f2dfd0",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@H@@QAAPAHXZ",
+      "symbol": "?begin@?$hkArrayBase@H@@QAAPAHXZ",
+      "rva": "0x83f2e098",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UChainEndpoints@hkpPoweredChainMapper@@@@QBAABUChainEndpoints@hkpPoweredChainMapper@@H@Z",
+      "symbol": "??A?$hkArrayBase@UChainEndpoints@hkpPoweredChainMapper@@@@QBAABUChainEndpoints@hkpPoweredChainMapper@@H@Z",
+      "rva": "0x83f2e0a8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UChainEndpoints@hkpPoweredChainMapper@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UChainEndpoints@hkpPoweredChainMapper@@@@QBAHXZ",
+      "rva": "0x83f2e150",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpConstraintMotor@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpConstraintMotor@@@@QAA@XZ",
+      "rva": "0x83f2e160",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpConstraintMotor@@@@QAAAAPAVhkpConstraintMotor@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpConstraintMotor@@@@QAAAAPAVhkpConstraintMotor@@H@Z",
+      "rva": "0x83f2e190",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpConstraintMotor@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpConstraintMotor@@@@QBAHXZ",
+      "rva": "0x83f2e238",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpConstraintMotor@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpConstraintMotor@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpConstraintMotor@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpConstraintMotor@@@Z",
+      "rva": "0x83f2e248",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpConstraintMotor@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpConstraintMotor@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f2e3b8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpConstraintMotor@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpConstraintMotor@@@@QAA@XZ",
+      "rva": "0x83f2e3e8",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@ULinkInfo@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@ULinkInfo@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f2e558",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UTarget@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UTarget@hkpPoweredChainMapper@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f2e5a8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpConstraintChainInstance@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpConstraintChainInstance@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f2e5f8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f2e648",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UhkMapperTargetInfo@?A0x2bfa340c@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UhkMapperTargetInfo@?A0x2bfa340c@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f2e698",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpConstraintMotor@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpConstraintMotor@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f2e6e8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f2e738",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f2e7c0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$destruct@ULinkInfo@hkpPoweredChainMapper@@@hkArrayUtil@@SAXPAULinkInfo@hkpPoweredChainMapper@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@ULinkInfo@hkpPoweredChainMapper@@@hkArrayUtil@@SAXPAULinkInfo@hkpPoweredChainMapper@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f2e850",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$construct@ULinkInfo@hkpPoweredChainMapper@@@hkArrayUtil@@SAXPAULinkInfo@hkpPoweredChainMapper@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@ULinkInfo@hkpPoweredChainMapper@@@hkArrayUtil@@SAXPAULinkInfo@hkpPoweredChainMapper@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f2e890",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??0LinkInfo@hkpPoweredChainMapper@@QAA@XZ",
+      "symbol": "??0LinkInfo@hkpPoweredChainMapper@@QAA@XZ",
+      "rva": "0x83f2e928",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f2e958",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f2e9e0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$destruct@UTarget@hkpPoweredChainMapper@@@hkArrayUtil@@SAXPAUTarget@hkpPoweredChainMapper@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UTarget@hkpPoweredChainMapper@@@hkArrayUtil@@SAXPAUTarget@hkpPoweredChainMapper@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f2ea70",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$construct@UTarget@hkpPoweredChainMapper@@@hkArrayUtil@@SAXPAUTarget@hkpPoweredChainMapper@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UTarget@hkpPoweredChainMapper@@@hkArrayUtil@@SAXPAUTarget@hkpPoweredChainMapper@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f2eab0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QBAHXZ",
+      "rva": "0x83f2eb20",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f2eb38",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpConstraintChainInstance@@@hkArrayUtil@@SAXPAPAVhkpConstraintChainInstance@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpConstraintChainInstance@@@hkArrayUtil@@SAXPAPAVhkpConstraintChainInstance@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f2ebc0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpConstraintInstance@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpConstraintInstance@@@@QBAHXZ",
+      "rva": "0x83f2ec18",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f2ec30",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpConstraintInstance@@@hkArrayUtil@@SAXPAPAVhkpConstraintInstance@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpConstraintInstance@@@hkArrayUtil@@SAXPAPAVhkpConstraintInstance@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f2ecb8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QBAHXZ",
+      "rva": "0x83f2ed10",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f2ed28",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$construct@UhkMapperTargetInfo@?A0x2bfa340c@@@hkArrayUtil@@SAXPAUhkMapperTargetInfo@?A0x2bfa340c@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UhkMapperTargetInfo@?A0x2bfa340c@@@hkArrayUtil@@SAXPAUhkMapperTargetInfo@?A0x2bfa340c@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f2edb0",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@H@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@H@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f2ee20",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$construct@H@hkArrayUtil@@SAXPAHHU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@H@hkArrayUtil@@SAXPAHHU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f2eeb0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpConstraintMotor@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpConstraintMotor@@@@QBAHXZ",
+      "rva": "0x83f2eec0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpConstraintMotor@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpConstraintMotor@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f2eed8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpConstraintMotor@@@hkArrayUtil@@SAXPAPAVhkpConstraintMotor@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpConstraintMotor@@@hkArrayUtil@@SAXPAPAVhkpConstraintMotor@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f2ef60",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QBAHXZ",
+      "rva": "0x83f2efb8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@ULinkInfo@hkpPoweredChainMapper@@@@QAAXXZ",
+      "rva": "0x83f2efd0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QBAHXZ",
+      "rva": "0x83f2f028",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UTarget@hkpPoweredChainMapper@@@@QAAXXZ",
+      "rva": "0x83f2f040",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpConstraintChainInstance@@@@QAAXXZ",
+      "rva": "0x83f2f098",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAXXZ",
+      "rva": "0x83f2f0f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UhkMapperTargetInfo@?A0x2bfa340c@@@@QAAXXZ",
+      "rva": "0x83f2f148",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpConstraintMotor@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpConstraintMotor@@@@QAAXXZ",
+      "rva": "0x83f2f1a0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpConstraintChainInstance@@@hkArrayUtil@@SAXPAPAVhkpConstraintChainInstance@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpConstraintChainInstance@@@hkArrayUtil@@SAXPAPAVhkpConstraintChainInstance@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f2f1f8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpConstraintInstance@@@hkArrayUtil@@SAXPAPAVhkpConstraintInstance@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpConstraintInstance@@@hkArrayUtil@@SAXPAPAVhkpConstraintInstance@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f2f208",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$destruct@UhkMapperTargetInfo@?A0x2bfa340c@@@hkArrayUtil@@SAXPAUhkMapperTargetInfo@?A0x2bfa340c@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UhkMapperTargetInfo@?A0x2bfa340c@@@hkArrayUtil@@SAXPAUhkMapperTargetInfo@?A0x2bfa340c@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f2f218",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpConstraintMotor@@@hkArrayUtil@@SAXPAPAVhkpConstraintMotor@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpConstraintMotor@@@hkArrayUtil@@SAXPAPAVhkpConstraintMotor@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f2f258",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpPoweredChainMapper.cpp"
+    }
+  ]
+}

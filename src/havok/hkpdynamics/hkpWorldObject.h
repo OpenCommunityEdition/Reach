@@ -111,5 +111,26 @@ hkpWorldObject * hkGetWorldObject(hkpCollidable const * collidable);
 
 /* ---------- public code */
 
+#include "havok/hkpdynamics/hkpPropertyClass.h"
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/World/hkpWorldObject.inl"
+inline hkpWorldObject::~hkpWorldObject()
+{
+#line 20
+    HK_ASSERT2(0x3933b5a9, getWorld() == HK_NULL, "hkpWorldObject is in an hkpWorld and cannot be deleted.");
+    if (m_collidable.getShape())
+    {
+        reinterpret_cast<hkReferencedObject const *>(m_collidable.getShape())->removeReference();
+    }
+    if (m_aiData)
+    {
+        reinterpret_cast<hkReferencedObject *>(m_aiData)->removeReference();
+    }
+}
+#pragma pop_macro("__FILE_HAVOK__")
+
 #endif // __HKPWORLDOBJECT_H__
+
+
 

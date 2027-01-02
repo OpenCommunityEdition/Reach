@@ -43,7 +43,10 @@ public:
     }
 
     explicit hkpConstraintChainInstance(hkpConstraintChainData * data);
-    hkpConstraintChainData * getData() const;
+    inline hkpConstraintChainData * getData() const
+    {
+        return static_cast<hkpConstraintChainData *>(m_data);
+    }
     void addEntity(hkpEntity * entity);
 
     inline void insertEntityAtFront(hkpEntity * entity)

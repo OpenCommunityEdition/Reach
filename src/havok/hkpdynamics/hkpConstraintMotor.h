@@ -23,6 +23,7 @@ public:
     explicit hkpConstraintMotor(hkFinishLoadedObjectFlag flag);
     static void operator delete(void * p);
     virtual hkpConstraintMotor * clone() const = 0;
+    inline MotorType getType() const { return m_type; }
 
     hkEnum<MotorType, hkInt8> m_type;
 };

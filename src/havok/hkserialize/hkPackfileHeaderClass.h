@@ -31,6 +31,17 @@ public:
     int m_pad[2];
 };
 
+#ifdef HK_LIBRARY_BUILD
+#include "havok/hkbase/hkString.h"
+inline hkPackfileHeader::hkPackfileHeader()
+{
+    hkString::memSet(this, -1, sizeof(*this));
+    m_magic[0] = 0x57e0e057;
+    m_magic[1] = 0x10c0c010;
+    m_contentsVersion[0] = 0;
+}
+#endif
+
 extern hkClass const hkPackfileHeaderClass;
 extern hkTypeInfo const hkPackfileHeaderTypeInfo;
 

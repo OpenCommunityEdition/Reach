@@ -1,0 +1,38 @@
+{
+  "cluster": "tif_warning",
+  "description": "libtiff/tif_warning.cpp (4 functions, 416 bytes of .text)",
+  "tus": [
+    "src/libtiff/tif_warning.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "TIFFSetWarningHandler",
+      "symbol": "TIFFSetWarningHandler",
+      "rva": "0x848d6518",
+      "size_bytes": 36,
+      "tu_file": "src/libtiff/tif_warning.cpp"
+    },
+    {
+      "name": "TIFFSetWarningHandlerExt",
+      "symbol": "TIFFSetWarningHandlerExt",
+      "rva": "0x848d6540",
+      "size_bytes": 36,
+      "tu_file": "src/libtiff/tif_warning.cpp"
+    },
+    {
+      "name": "TIFFWarning",
+      "symbol": "TIFFWarning",
+      "rva": "0x848d6568",
+      "size_bytes": 172,
+      "tu_file": "src/libtiff/tif_warning.cpp"
+    },
+    {
+      "name": "TIFFWarningExt",
+      "symbol": "TIFFWarningExt",
+      "rva": "0x848d6618",
+      "size_bytes": 172,
+      "tu_file": "src/libtiff/tif_warning.cpp"
+    }
+  ]
+}

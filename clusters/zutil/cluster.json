@@ -1,0 +1,38 @@
+{
+  "cluster": "zutil",
+  "description": "zlib/zutil.c (4 functions, 176 bytes of .text)",
+  "tus": [
+    "src/zlib/zutil.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "blam_zlibVersion",
+      "symbol": "blam_zlibVersion",
+      "rva": "0x82b11500",
+      "size_bytes": 12,
+      "tu_file": "src/zlib/zutil.c"
+    },
+    {
+      "name": "blam_zError",
+      "symbol": "blam_zError",
+      "rva": "0x82b11510",
+      "size_bytes": 32,
+      "tu_file": "src/zlib/zutil.c"
+    },
+    {
+      "name": "zcalloc",
+      "symbol": "zcalloc",
+      "rva": "0x82b11530",
+      "size_bytes": 88,
+      "tu_file": "src/zlib/zutil.c"
+    },
+    {
+      "name": "zcfree",
+      "symbol": "zcfree",
+      "rva": "0x82b11588",
+      "size_bytes": 44,
+      "tu_file": "src/zlib/zutil.c"
+    }
+  ]
+}

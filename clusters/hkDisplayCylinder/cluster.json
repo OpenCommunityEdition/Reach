@@ -1,0 +1,50 @@
+{
+  "cluster": "hkDisplayCylinder",
+  "description": "havok/hkvisualize/hkDisplayCylinder.cpp (5 functions, 1952 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkDisplayCylinder.cpp"
+  ],
+  "headers": [],
+  "tu_compile_flags": {
+    "src/havok/hkvisualize/hkDisplayCylinder.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkDisplayCylinder@@QAA@ABVhkVector4@@0MHH@Z",
+      "symbol": "??0hkDisplayCylinder@@QAA@ABVhkVector4@@0MHH@Z",
+      "rva": "0x84819b98",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkvisualize/hkDisplayCylinder.cpp"
+    },
+    {
+      "name": "?buildGeometry@hkDisplayCylinder@@UAAXXZ",
+      "symbol": "?buildGeometry@hkDisplayCylinder@@UAAXXZ",
+      "rva": "0x84819c30",
+      "size_bytes": 1676,
+      "tu_file": "src/havok/hkvisualize/hkDisplayCylinder.cpp"
+    },
+    {
+      "name": "?getWireframeGeometry@hkDisplayCylinder@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getWireframeGeometry@hkDisplayCylinder@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8481a2c0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkvisualize/hkDisplayCylinder.cpp"
+    },
+    {
+      "name": "merged_8481A2D0",
+      "symbol": "merged_8481A2D0",
+      "rva": "0x8481a2d0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDisplayCylinder.cpp"
+    },
+    {
+      "name": "??1hkDisplayCylinder@@UAA@XZ",
+      "symbol": "??1hkDisplayCylinder@@UAA@XZ",
+      "rva": "0x8481a318",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkvisualize/hkDisplayCylinder.cpp"
+    }
+  ]
+}

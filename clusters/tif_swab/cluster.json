@@ -1,0 +1,73 @@
+{
+  "cluster": "tif_swab",
+  "description": "libtiff/tif_swab.cpp (9 functions, 1128 bytes of .text)",
+  "tus": [
+    "src/libtiff/tif_swab.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "TIFFSwabShort",
+      "symbol": "TIFFSwabShort",
+      "rva": "0x848d6878",
+      "size_bytes": 56,
+      "tu_file": "src/libtiff/tif_swab.cpp"
+    },
+    {
+      "name": "TIFFSwabLong",
+      "symbol": "TIFFSwabLong",
+      "rva": "0x848d68b0",
+      "size_bytes": 96,
+      "tu_file": "src/libtiff/tif_swab.cpp"
+    },
+    {
+      "name": "TIFFSwabArrayOfShort",
+      "symbol": "TIFFSwabArrayOfShort",
+      "rva": "0x848d6910",
+      "size_bytes": 100,
+      "tu_file": "src/libtiff/tif_swab.cpp"
+    },
+    {
+      "name": "TIFFSwabArrayOfTriples",
+      "symbol": "TIFFSwabArrayOfTriples",
+      "rva": "0x848d6978",
+      "size_bytes": 100,
+      "tu_file": "src/libtiff/tif_swab.cpp"
+    },
+    {
+      "name": "TIFFSwabArrayOfLong",
+      "symbol": "TIFFSwabArrayOfLong",
+      "rva": "0x848d69e0",
+      "size_bytes": 140,
+      "tu_file": "src/libtiff/tif_swab.cpp"
+    },
+    {
+      "name": "TIFFSwabDouble",
+      "symbol": "TIFFSwabDouble",
+      "rva": "0x848d6a70",
+      "size_bytes": 92,
+      "tu_file": "src/libtiff/tif_swab.cpp"
+    },
+    {
+      "name": "TIFFSwabArrayOfDouble",
+      "symbol": "TIFFSwabArrayOfDouble",
+      "rva": "0x848d6ad0",
+      "size_bytes": 144,
+      "tu_file": "src/libtiff/tif_swab.cpp"
+    },
+    {
+      "name": "TIFFGetBitRevTable",
+      "symbol": "TIFFGetBitRevTable",
+      "rva": "0x848d6b60",
+      "size_bytes": 52,
+      "tu_file": "src/libtiff/tif_swab.cpp"
+    },
+    {
+      "name": "TIFFReverseBits",
+      "symbol": "TIFFReverseBits",
+      "rva": "0x848d6b98",
+      "size_bytes": 348,
+      "tu_file": "src/libtiff/tif_swab.cpp"
+    }
+  ]
+}

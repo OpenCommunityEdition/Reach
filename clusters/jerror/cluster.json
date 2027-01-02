@@ -1,0 +1,52 @@
+{
+  "cluster": "jerror",
+  "description": "libjpeg/libjpeg/jerror.c (6 functions, 1064 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jerror.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jpeg_std_error",
+      "symbol": "jpeg_std_error",
+      "rva": "0x84cb9f88",
+      "size_bytes": 192,
+      "tu_file": "src/libjpeg/libjpeg/jerror.c"
+    },
+    {
+      "name": "error_exit",
+      "symbol": "error_exit",
+      "rva": "0x84cba048",
+      "size_bytes": 72,
+      "tu_file": "src/libjpeg/libjpeg/jerror.c"
+    },
+    {
+      "name": "output_message",
+      "symbol": "output_message",
+      "rva": "0x84cba090",
+      "size_bytes": 108,
+      "tu_file": "src/libjpeg/libjpeg/jerror.c"
+    },
+    {
+      "name": "emit_message",
+      "symbol": "emit_message",
+      "rva": "0x84cba100",
+      "size_bytes": 176,
+      "tu_file": "src/libjpeg/libjpeg/jerror.c"
+    },
+    {
+      "name": "format_message",
+      "symbol": "format_message",
+      "rva": "0x84cba1b0",
+      "size_bytes": 476,
+      "tu_file": "src/libjpeg/libjpeg/jerror.c"
+    },
+    {
+      "name": "reset_error_mgr",
+      "symbol": "reset_error_mgr",
+      "rva": "0x84cba390",
+      "size_bytes": 40,
+      "tu_file": "src/libjpeg/libjpeg/jerror.c"
+    }
+  ]
+}

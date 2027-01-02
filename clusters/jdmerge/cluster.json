@@ -1,0 +1,59 @@
+{
+  "cluster": "jdmerge",
+  "description": "libjpeg/libjpeg/jdmerge.c (7 functions, 3416 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdmerge.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_merged_upsampler",
+      "symbol": "jinit_merged_upsampler",
+      "rva": "0x84ccbaa8",
+      "size_bytes": 284,
+      "tu_file": "src/libjpeg/libjpeg/jdmerge.c"
+    },
+    {
+      "name": "build_ycc_rgb_table",
+      "symbol": "build_ycc_rgb_table",
+      "rva": "0x84ccbbc8",
+      "size_bytes": 444,
+      "tu_file": "src/libjpeg/libjpeg/jdmerge.c"
+    },
+    {
+      "name": "start_pass_merged_upsample",
+      "symbol": "start_pass_merged_upsample",
+      "rva": "0x84ccbd88",
+      "size_bytes": 48,
+      "tu_file": "src/libjpeg/libjpeg/jdmerge.c"
+    },
+    {
+      "name": "merged_2v_upsample",
+      "symbol": "merged_2v_upsample",
+      "rva": "0x84ccbdb8",
+      "size_bytes": 456,
+      "tu_file": "src/libjpeg/libjpeg/jdmerge.c"
+    },
+    {
+      "name": "merged_1v_upsample",
+      "symbol": "merged_1v_upsample",
+      "rva": "0x84ccbf80",
+      "size_bytes": 160,
+      "tu_file": "src/libjpeg/libjpeg/jdmerge.c"
+    },
+    {
+      "name": "h2v1_merged_upsample",
+      "symbol": "h2v1_merged_upsample",
+      "rva": "0x84ccc020",
+      "size_bytes": 820,
+      "tu_file": "src/libjpeg/libjpeg/jdmerge.c"
+    },
+    {
+      "name": "h2v2_merged_upsample",
+      "symbol": "h2v2_merged_upsample",
+      "rva": "0x84ccc358",
+      "size_bytes": 1204,
+      "tu_file": "src/libjpeg/libjpeg/jdmerge.c"
+    }
+  ]
+}

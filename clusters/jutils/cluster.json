@@ -1,0 +1,45 @@
+{
+  "cluster": "jutils",
+  "description": "libjpeg/libjpeg/jutils.c (5 functions, 452 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jutils.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jdiv_round_up",
+      "symbol": "jdiv_round_up",
+      "rva": "0x84cc1508",
+      "size_bytes": 56,
+      "tu_file": "src/libjpeg/libjpeg/jutils.c"
+    },
+    {
+      "name": "jround_up",
+      "symbol": "jround_up",
+      "rva": "0x84cc1540",
+      "size_bytes": 80,
+      "tu_file": "src/libjpeg/libjpeg/jutils.c"
+    },
+    {
+      "name": "jcopy_sample_rows",
+      "symbol": "jcopy_sample_rows",
+      "rva": "0x84cc1590",
+      "size_bytes": 204,
+      "tu_file": "src/libjpeg/libjpeg/jutils.c"
+    },
+    {
+      "name": "jcopy_block_row",
+      "symbol": "jcopy_block_row",
+      "rva": "0x84cc1660",
+      "size_bytes": 60,
+      "tu_file": "src/libjpeg/libjpeg/jutils.c"
+    },
+    {
+      "name": "jzero_far",
+      "symbol": "jzero_far",
+      "rva": "0x84cc16a0",
+      "size_bytes": 52,
+      "tu_file": "src/libjpeg/libjpeg/jutils.c"
+    }
+  ]
+}

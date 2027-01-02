@@ -1,0 +1,31 @@
+{
+  "cluster": "compress",
+  "description": "zlib/compress.c (3 functions, 452 bytes of .text)",
+  "tus": [
+    "src/zlib/compress.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "compress3",
+      "symbol": "compress3",
+      "rva": "0x84c1b1a0",
+      "size_bytes": 300,
+      "tu_file": "src/zlib/compress.c"
+    },
+    {
+      "name": "z_compress2",
+      "symbol": "z_compress2",
+      "rva": "0x84c1b2d0",
+      "size_bytes": 84,
+      "tu_file": "src/zlib/compress.c"
+    },
+    {
+      "name": "z_compress",
+      "symbol": "z_compress",
+      "rva": "0x84c1b328",
+      "size_bytes": 68,
+      "tu_file": "src/zlib/compress.c"
+    }
+  ]
+}

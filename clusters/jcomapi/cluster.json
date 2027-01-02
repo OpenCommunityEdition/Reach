@@ -1,0 +1,38 @@
+{
+  "cluster": "jcomapi",
+  "description": "libjpeg/libjpeg/jcomapi.c (4 functions, 440 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jcomapi.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jpeg_abort",
+      "symbol": "jpeg_abort",
+      "rva": "0x84cba3b8",
+      "size_bytes": 176,
+      "tu_file": "src/libjpeg/libjpeg/jcomapi.c"
+    },
+    {
+      "name": "jpeg_destroy",
+      "symbol": "jpeg_destroy",
+      "rva": "0x84cba468",
+      "size_bytes": 96,
+      "tu_file": "src/libjpeg/libjpeg/jcomapi.c"
+    },
+    {
+      "name": "jpeg_alloc_quant_table",
+      "symbol": "jpeg_alloc_quant_table",
+      "rva": "0x84cba4c8",
+      "size_bytes": 84,
+      "tu_file": "src/libjpeg/libjpeg/jcomapi.c"
+    },
+    {
+      "name": "jpeg_alloc_huff_table",
+      "symbol": "jpeg_alloc_huff_table",
+      "rva": "0x84cba520",
+      "size_bytes": 84,
+      "tu_file": "src/libjpeg/libjpeg/jcomapi.c"
+    }
+  ]
+}

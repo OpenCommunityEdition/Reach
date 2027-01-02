@@ -1,0 +1,24 @@
+{
+  "cluster": "crc32",
+  "description": "zlib/crc32.c (2 functions, 716 bytes of .text)",
+  "tus": [
+    "src/zlib/crc32.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "z_get_crc_table",
+      "symbol": "z_get_crc_table",
+      "rva": "0x82b11230",
+      "size_bytes": 12,
+      "tu_file": "src/zlib/crc32.c"
+    },
+    {
+      "name": "z_crc32",
+      "symbol": "z_crc32",
+      "rva": "0x82b11240",
+      "size_bytes": 704,
+      "tu_file": "src/zlib/crc32.c"
+    }
+  ]
+}

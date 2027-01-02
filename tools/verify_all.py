@@ -68,7 +68,37 @@ def load_verified_context(main_root: Path) -> dict[str, Any]:
     }
 
 
-ALLOWED_TU_EXTRA_FLAGS = frozenset({"/EHsc", "/EHs", "/EHa"})
+ALLOWED_TU_EXTRA_FLAGS = frozenset({"/EHsc", "/EHs", "/EHa", "/QVMXReserve"})
+
+
+def is_havok_library_tu(tu_rel: str) -> bool:
+    """Return True iff tu_rel is a non-Omaha static-library Havok TU under src/havok/."""
+    tu_norm = Path(tu_rel).as_posix().lower()
+    return tu_norm.startswith("src/havok/") and not tu_norm.startswith("src/havok/omaha/")
+
+
+def validate_tu_extra_flags(
+    tu_rel: str,
+    locked_flags: list[str],
+    extra_flags: list[str] | None,
+) -> list[str]:
+    """Validate locked + per-TU extra flags, restricting /QVMXReserve strictly to non-Omaha src/havok/*."""
+    if any(f.lower() == "/qvmxreserve" for f in locked_flags):
+        raise ValueError("Forbidden: /QVMXReserve must never appear in global locked_compile_flags")
+    out = list(locked_flags)
+    if extra_flags:
+        for f in extra_flags:
+            if f.lower() == "/qvmxreserve":
+                if f != "/QVMXReserve":
+                    raise ValueError(f"Disallowed per-TU compile flag spelling for {tu_rel}: {f}")
+                if not is_havok_library_tu(tu_rel):
+                    raise ValueError(
+                        f"Disallowed per-TU /QVMXReserve for non-Havok-library TU: {tu_rel}"
+                    )
+            elif f not in ALLOWED_TU_EXTRA_FLAGS:
+                raise ValueError(f"Disallowed per-TU compile flag(s) for {tu_rel}: {[f]}")
+        out.extend(extra_flags)
+    return out
 
 
 def compile_tu(
@@ -78,7 +108,7 @@ def compile_tu(
     obj_out: Path,
     extra_flags: list[str] | None = None,
 ) -> tuple[bool, list[str], str]:
-    """Compile one TU under locked flags (plus strictly whitelisted per-TU EH flags) with read-only XDK include."""
+    """Compile one TU under locked flags (plus strictly whitelisted per-TU flags) with read-only XDK include."""
     cfg = ctx["cfg"]
     cl_exe: Path = ctx["cl_exe"]
     xdk_include: Path = ctx["xdk_include"]
@@ -87,12 +117,7 @@ def compile_tu(
     if obj_out.exists():
         obj_out.unlink()
 
-    locked_flags = list(cfg["locked_compile_flags"])
-    if extra_flags:
-        bad = [f for f in extra_flags if f not in ALLOWED_TU_EXTRA_FLAGS]
-        if bad:
-            raise ValueError(f"Disallowed per-TU compile flag(s) for {tu_rel}: {bad}")
-        locked_flags.extend(extra_flags)
+    locked_flags = validate_tu_extra_flags(tu_rel, list(cfg["locked_compile_flags"]), extra_flags)
     flags_with_xdk = [*locked_flags, f"/I{xdk_include}"]
     tu_win = str(Path(tu_rel))
     cmd = [str(cl_exe), *flags_with_xdk, f"/Fo{obj_out}", tu_win]

@@ -1,6 +1,13 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkpcollide\hkpStorageSampledHeightFieldShape.h"
+
+#include "havok/hkpcollide/hkpStorageSampledHeightFieldShapeClass.h"
+#include "havok/hkpcollide/hkpSampledHeightFieldShape.h"
+#include "havok/hkbase/hkVector4Util.h"
+#undef HK_SOURCE_ROOT
 
 /* ---------- constants */
 
@@ -12,88 +19,78 @@
 
 /* ---------- public code */
 
+hkpHeightFieldShape::hkpHeightFieldShape(hkpShapeType type)
+    : hkpShape(type)
+{
+}
+
+hkpSampledHeightFieldShape::hkpSampledHeightFieldShape()
+    : hkpHeightFieldShape(HK_SHAPE_SAMPLED_HEIGHT_FIELD)
+{
+}
+
+float hkSphere::getRadius() const
+{
+    return m_pos(3);
+}
+
+void hkVector4Util::convertToUint16(hkVector4 const & in, hkVector4 const & offset, hkVector4 const & scale, hkIntUnion64 & out)
+{
+    static __vector4 magicQuad = { 196608.0f, 196608.0f, 196608.0f, 196608.0f };
+    hkVector4 x, magic;
+    x.setAdd4(in, offset);
+    x.mul4(scale);
+    magic.getQuad() = magicQuad;
+    x.add4(magic);
+    union { __vector4 q; unsigned int i[4]; } u;
+    u.q = x.getQuad();
+    out.m_uint16[0] = static_cast<unsigned short>(u.i[0] >> 6);
+    out.m_uint16[1] = static_cast<unsigned short>(u.i[1] >> 6);
+    out.m_uint16[2] = static_cast<unsigned short>(u.i[2] >> 6);
+    out.m_uint16[3] = static_cast<unsigned short>(u.i[3] >> 6);
+}
+
+hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape(
+    hkpSampledHeightFieldBaseCinfo const & info, hkArray<float> & samples)
+    : hkpSampledHeightFieldShape(info, HEIGHTFIELD_STORAGE), m_triangleFlip(false)
+{
+    m_storage = samples;
+}
+
+hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape(hkpSampledHeightFieldShape const * original)
+{
+    m_heightfieldType = HEIGHTFIELD_STORAGE;
+    m_xRes = original->m_xRes;
+    m_zRes = original->m_zRes;
+    m_triangleFlip = original->getTriangleFlip();
+    m_heightCenter = original->m_heightCenter;
+    m_intToFloatScale = original->m_intToFloatScale;
+    m_floatToIntScale = original->m_floatToIntScale;
+    m_floatToIntOffsetFloorCorrected = original->m_floatToIntOffsetFloorCorrected;
+    m_extents = original->m_extents;
+    m_storage.setSize(m_xRes * m_zRes);
+    for (int z = 0; z < m_zRes; ++z)
+    {
+        for (int x = 0; x < m_xRes; ++x)
+        {
+            m_storage[z * m_xRes + x] = original->getHeightAt(x, z);
+        }
+    }
+}
+
+int hkpStorageSampledHeightFieldShape::calcSizeForSpu(CalcSizeForSpuInput const & input, int spuBufferSizeLeft) const
+{
+    int size = sizeof(hkpStorageSampledHeightFieldShape);
+    if (size > spuBufferSizeLeft)
+    {
+        return -1;
+    }
+    return size;
+}
+
+void hkpStorageSampledHeightFieldShape::collideSpheres(CollideSpheresInput const & input, hkVector4 * output) const
+{
+    hkSampledHeightFieldShape_collideSpheres(*this, input, output);
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// struct __vector4`void __cdecl hkVector4Util::convertToUint16(class hkVector4const &, class hkVector4const &, class hkVector4const &, union hkIntUnion64&)'::`2'::magicQuad; // "?magicQuad@?1??convertToUint16@hkVector4Util@@YAXABVhkVector4@@00AAThkIntUnion64@@@Z@4U__vector4@@A"
-
-// public: hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape(class hkpSampledHeightFieldBaseCinfo const &, class hkArray<float, struct hkContainerHeapAllocator> &);
-// public: hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape(class hkpSampledHeightFieldShape const *);
-// public: virtual int hkpStorageSampledHeightFieldShape::calcSizeForSpu(struct hkpShape::CalcSizeForSpuInput const &, int) const;
-// public: virtual void hkpStorageSampledHeightFieldShape::collideSpheres(struct hkpHeightFieldShape::CollideSpheresInput const &, class hkVector4*) const;
-// public: hkpSampledHeightFieldShape::hkpSampledHeightFieldShape(void);
-// public: hkpHeightFieldShape::hkpHeightFieldShape(enum hkpShapeType);
-// public: class hkArray<float, struct hkContainerHeapAllocator> & hkArray<float, struct hkContainerHeapAllocator>::operator=(class hkArray<float, struct hkContainerHeapAllocator> const &);
-// void hkSampledHeightFieldShape_collideSpheres<class hkpStorageSampledHeightFieldShape>(class hkpStorageSampledHeightFieldShape const &, struct hkpHeightFieldShape::CollideSpheresInput const &, class hkVector4*);
-// void hkVector4Util::convertToUint16(class hkVector4const &, class hkVector4const &, class hkVector4const &, union hkIntUnion64&);
-// protected: class hkArrayBase<float> & hkArrayBase<float>::copyFromArray(class hkMemoryAllocator &, class hkArrayBase<float> const &, struct hkTraitBool<1>);
-// public: int hkArrayBase<float>::getSize(void) const;
-// public: static void hkArrayBase<float>::copy(float *, float const *, int);
-// public: float hkSphere::getRadius(void) const;
-
-//public: hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape(class hkpSampledHeightFieldBaseCinfo const &, class hkArray<float, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("??0hkpStorageSampledHeightFieldShape@@QAA@ABVhkpSampledHeightFieldBaseCinfo@@AAV?$hkArray@MUhkContainerHeapAllocator@@@@@Z");
-//};
-
-//public: hkpStorageSampledHeightFieldShape::hkpStorageSampledHeightFieldShape(class hkpSampledHeightFieldShape const *)
-//{
-//    mangled_ppc("??0hkpStorageSampledHeightFieldShape@@QAA@PBVhkpSampledHeightFieldShape@@@Z");
-//};
-
-//public: virtual int hkpStorageSampledHeightFieldShape::calcSizeForSpu(struct hkpShape::CalcSizeForSpuInput const &, int) const
-//{
-//    mangled_ppc("?calcSizeForSpu@hkpStorageSampledHeightFieldShape@@UBAHABUCalcSizeForSpuInput@hkpShape@@H@Z");
-//};
-
-//public: virtual void hkpStorageSampledHeightFieldShape::collideSpheres(struct hkpHeightFieldShape::CollideSpheresInput const &, class hkVector4*) const
-//{
-//    mangled_ppc("?collideSpheres@hkpStorageSampledHeightFieldShape@@UBAXABUCollideSpheresInput@hkpHeightFieldShape@@PAVhkVector4@@@Z");
-//};
-
-//public: hkpSampledHeightFieldShape::hkpSampledHeightFieldShape(void)
-//{
-//    mangled_ppc("??0hkpSampledHeightFieldShape@@QAA@XZ");
-//};
-
-//public: hkpHeightFieldShape::hkpHeightFieldShape(enum hkpShapeType)
-//{
-//    mangled_ppc("??0hkpHeightFieldShape@@QAA@W4hkpShapeType@@@Z");
-//};
-
-//public: class hkArray<float, struct hkContainerHeapAllocator> & hkArray<float, struct hkContainerHeapAllocator>::operator=(class hkArray<float, struct hkContainerHeapAllocator> const &)
-//{
-//    mangled_ppc("??4?$hkArray@MUhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z");
-//};
-
-//void hkSampledHeightFieldShape_collideSpheres<class hkpStorageSampledHeightFieldShape>(class hkpStorageSampledHeightFieldShape const &, struct hkpHeightFieldShape::CollideSpheresInput const &, class hkVector4*)
-//{
-//    mangled_ppc("??$hkSampledHeightFieldShape_collideSpheres@VhkpStorageSampledHeightFieldShape@@@@YAXABVhkpStorageSampledHeightFieldShape@@ABUCollideSpheresInput@hkpHeightFieldShape@@PAVhkVector4@@@Z");
-//};
-
-//void hkVector4Util::convertToUint16(class hkVector4const &, class hkVector4const &, class hkVector4const &, union hkIntUnion64&)
-//{
-//    mangled_ppc("?convertToUint16@hkVector4Util@@YAXABVhkVector4@@00AAThkIntUnion64@@@Z");
-//};
-
-//protected: class hkArrayBase<float> & hkArrayBase<float>::copyFromArray(class hkMemoryAllocator &, class hkArrayBase<float> const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("?copyFromArray@?$hkArrayBase@M@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z");
-//};
-
-//public: int hkArrayBase<float>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@M@@QBAHXZ");
-//};
-
-//public: static void hkArrayBase<float>::copy(float *, float const *, int)
-//{
-//    mangled_ppc("?copy@?$hkArrayBase@M@@SAXPAMPBMH@Z");
-//};
-
-//public: float hkSphere::getRadius(void) const
-//{
-//    mangled_ppc("?getRadius@hkSphere@@QBAMXZ");
-//};
-

@@ -1221,10 +1221,40 @@ namespace {
         if not ok27:
             failures.append(f"Test 27: pos={ok27_pos} name={ok27_neg_name} sig={ok27_neg_sig} col={ok27_neg_collide} amb={ok27_neg_amb} fgn={ok27_neg_foreign} ext={ok27_neg_ext}")
 
+    # Test 28: (ab) Per-TU /QVMXReserve policy (non-Omaha src/havok/* ONLY, forbidden globally & on source/* / src/havok/omaha/*)
+    from verify_all import validate_tu_extra_flags
+    def _rejects(tu_p: str, lflags: list[str], eflags: list[str] | None) -> bool:
+        try:
+            validate_tu_extra_flags(tu_p, lflags, eflags)
+            return False
+        except ValueError:
+            return True
+    base_lflags = list(ctx["cfg"]["locked_compile_flags"])
+    ok28_pos_hk = "/QVMXReserve" in validate_tu_extra_flags(
+        "src/havok/hkpcollide/hkpStorageSampledHeightFieldShape.cpp", base_lflags, ["/QVMXReserve"]
+    )
+    ok28_pos_eh = "/EHsc" in validate_tu_extra_flags(
+        "src/source/omaha/ai/ai_dialogue.cpp", base_lflags, ["/EHsc"]
+    )
+    ok28_neg_src = _rejects("src/source/omaha/physics/havok_proxies.cpp", base_lflags, ["/QVMXReserve"])
+    ok28_neg_src2 = _rejects("source/omaha/physics/havok_proxies.cpp", base_lflags, ["/QVMXReserve"])
+    ok28_neg_hkomaha = _rejects("src/havok/omaha/hk_omaha_glue.cpp", base_lflags, ["/QVMXReserve"])
+    ok28_neg_global = _rejects("src/havok/hkbase/hkFreeList.cpp", base_lflags + ["/QVMXReserve"], None)
+    ok28_neg_lower = _rejects("src/havok/hkbase/hkFreeList.cpp", base_lflags, ["/qvmxreserve"])
+    ok28_neg_lower_g = _rejects("src/havok/hkbase/hkFreeList.cpp", base_lflags + ["/qvmxreserve"], None)
+    ok28_neg_o2 = _rejects("src/havok/hkbase/hkFreeList.cpp", base_lflags, ["/O2"])
+    ok28 = (
+        ok28_pos_hk and ok28_pos_eh and ok28_neg_src and ok28_neg_src2
+        and ok28_neg_hkomaha and ok28_neg_global and ok28_neg_lower and ok28_neg_lower_g and ok28_neg_o2
+    )
+    print(f"[TEST 28: (ab) /QVMXReserve policy pos/neg] {'PASS' if ok28 else 'FAIL'} -> hk={ok28_pos_hk}, eh={ok28_pos_eh}, src={ok28_neg_src}, hkom={ok28_neg_hkomaha}, glob={ok28_neg_global}, low={ok28_neg_lower}, o2={ok28_neg_o2}")
+    if not ok28:
+        failures.append(f"Test 28: hk={ok28_pos_hk} eh={ok28_pos_eh} src={ok28_neg_src} src2={ok28_neg_src2} hkom={ok28_neg_hkomaha} glob={ok28_neg_global} low={ok28_neg_lower} lowg={ok28_neg_lower_g} o2={ok28_neg_o2}")
+
     if failures:
         print(f"\nOVERALL PPC ORACLE TEST SUITE: FAIL ({len(failures)} failures)")
         return 1
-    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (29/29 positive & negative-control assertions verified)")
+    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (30/30 positive & negative-control assertions verified)")
     return 0
 
 

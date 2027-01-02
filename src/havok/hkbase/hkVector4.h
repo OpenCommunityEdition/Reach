@@ -111,6 +111,16 @@ public:
     void mul4(class hkSimdReal const & scale);
     void addMul4(hkSimdReal const & scale, hkVector4 const & value);
     void storeUncached(void * dest) const;
+    class hkBool isOk4() const;
+    class hkBool isNormalized3(float epsilon) const;
+    class hkBool isNormalized4(float epsilon) const;
+    void setTransformedPos(class hkQsTransform const & transform, hkVector4 const & position);
+    void setTransformedInversePos(class hkQsTransform const & transform, hkVector4 const & position);
+    void _setTransformedPos(class hkQsTransform const & transform, hkVector4 const & position);
+    void _setTransformedInversePos(class hkQsTransform const & transform, hkVector4 const & position);
+    void setRotatedInverseDir(class hkQuaternion const & rotation, hkVector4 const & dir);
+    void setAddMul4(hkVector4 const & a, hkVector4 const & b, hkVector4 const & c);
+    void broadcast(int component);
 
 private:
     float m_quad[4];

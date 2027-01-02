@@ -1,0 +1,78 @@
+{
+  "cluster": "hkDisplayAABB",
+  "description": "havok/hkvisualize/hkDisplayAABB.cpp (9 functions, 4300 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkDisplayAABB.cpp"
+  ],
+  "headers": [],
+  "tu_compile_flags": {
+    "src/havok/hkvisualize/hkDisplayAABB.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkDisplayAABB@@QAA@ABVhkVector4@@0@Z",
+      "symbol": "??0hkDisplayAABB@@QAA@ABVhkVector4@@0@Z",
+      "rva": "0x8481c878",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkvisualize/hkDisplayAABB.cpp"
+    },
+    {
+      "name": "??0hkDisplayAABB@@QAA@XZ",
+      "symbol": "??0hkDisplayAABB@@QAA@XZ",
+      "rva": "0x8481c8e8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkvisualize/hkDisplayAABB.cpp"
+    },
+    {
+      "name": "?setExtents@hkDisplayAABB@@QAAXABVhkVector4@@0@Z",
+      "symbol": "?setExtents@hkDisplayAABB@@QAAXABVhkVector4@@0@Z",
+      "rva": "0x8481c940",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDisplayAABB.cpp"
+    },
+    {
+      "name": "?buildGeometry@hkDisplayAABB@@UAAXXZ",
+      "symbol": "?buildGeometry@hkDisplayAABB@@UAAXXZ",
+      "rva": "0x8481c988",
+      "size_bytes": 1420,
+      "tu_file": "src/havok/hkvisualize/hkDisplayAABB.cpp"
+    },
+    {
+      "name": "?getMinExtent@hkDisplayAABB@@QAAABVhkVector4@@XZ",
+      "symbol": "?getMinExtent@hkDisplayAABB@@QAAABVhkVector4@@XZ",
+      "rva": "0x8481cf18",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkDisplayAABB.cpp"
+    },
+    {
+      "name": "?getMaxExtent@hkDisplayAABB@@QAAABVhkVector4@@XZ",
+      "symbol": "?getMaxExtent@hkDisplayAABB@@QAAABVhkVector4@@XZ",
+      "rva": "0x8481cf28",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkDisplayAABB.cpp"
+    },
+    {
+      "name": "?getWireframeGeometry@hkDisplayAABB@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getWireframeGeometry@hkDisplayAABB@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8481cf38",
+      "size_bytes": 2464,
+      "tu_file": "src/havok/hkvisualize/hkDisplayAABB.cpp"
+    },
+    {
+      "name": "merged_8481D8D8",
+      "symbol": "merged_8481D8D8",
+      "rva": "0x8481d8d8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDisplayAABB.cpp"
+    },
+    {
+      "name": "??1hkDisplayAABB@@UAA@XZ",
+      "symbol": "??1hkDisplayAABB@@UAA@XZ",
+      "rva": "0x8481d920",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkvisualize/hkDisplayAABB.cpp"
+    }
+  ]
+}

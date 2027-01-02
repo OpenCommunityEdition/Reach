@@ -713,6 +713,25 @@ struct hkpBodyVelocity;
 
 struct hkpSoftContactModifierConstraintAtom : public hkpModifierConstraintAtom
 {
+    static void * operator new(unsigned int nbytes)
+    {
+        if (nbytes != sizeof(hkpSoftContactModifierConstraintAtom) && hkSingleton<hkError>::getInstance().message(
+            hkError::MESSAGE_ASSERT, 0x6c787b7f, "nbytes == sizeof(hkpSoftContactModifierConstraintAtom)",
+            "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 874))
+        {
+            __debugbreak();
+        }
+        void * p = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return p;
+    }
+
+    hkpSoftContactModifierConstraintAtom()
+        : hkpModifierConstraintAtom(TYPE_MODIFIER_SOFT_CONTACT, sizeof(hkpSoftContactModifierConstraintAtom))
+    {
+        m_tau = 0.1f;
+        m_maxAcceleration = 20.0f;
+    }
+
     static hkClass const & staticClass();
     static void * operator new(unsigned int n, void * storage)
     {
@@ -738,6 +757,9 @@ struct hkpSoftContactModifierConstraintAtom : public hkpModifierConstraintAtom
 
 struct hkpMassChangerModifierConstraintAtom : public hkpModifierConstraintAtom
 {
+    static void * operator new(unsigned int nbytes);
+    hkpMassChangerModifierConstraintAtom();
+
     static hkClass const & staticClass();
     static void * operator new(unsigned int n, void * storage)
     {
@@ -763,6 +785,23 @@ struct hkpMassChangerModifierConstraintAtom : public hkpModifierConstraintAtom
 
 struct hkpCenterOfMassChangerModifierConstraintAtom : public hkpModifierConstraintAtom
 {
+    static void * operator new(unsigned int nbytes)
+    {
+        if (nbytes != sizeof(hkpCenterOfMassChangerModifierConstraintAtom) && hkSingleton<hkError>::getInstance().message(
+            hkError::MESSAGE_ASSERT, 0x6c787b7f, "nbytes == sizeof(hkpMassChangerModifierConstraintAtom)",
+            "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 940))
+        {
+            __debugbreak();
+        }
+        void * p = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return p;
+    }
+
+    hkpCenterOfMassChangerModifierConstraintAtom()
+        : hkpModifierConstraintAtom(TYPE_MODIFIER_CENTER_OF_MASS_CHANGER, sizeof(hkpCenterOfMassChangerModifierConstraintAtom))
+    {
+    }
+
     static hkClass const & staticClass();
     static void * operator new(unsigned int n, void * storage)
     {
@@ -788,6 +827,25 @@ struct hkpCenterOfMassChangerModifierConstraintAtom : public hkpModifierConstrai
 
 struct hkpMovingSurfaceModifierConstraintAtom : public hkpModifierConstraintAtom
 {
+    static void * operator new(unsigned int nbytes)
+    {
+        if (nbytes != sizeof(hkpMovingSurfaceModifierConstraintAtom) && hkSingleton<hkError>::getInstance().message(
+            hkError::MESSAGE_ASSERT, 0x6c787b7f, "nbytes == sizeof(hkpMovingSurfaceModifierConstraintAtom)",
+            "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 1001))
+        {
+            __debugbreak();
+        }
+        void * p = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return p;
+    }
+
+    hkpMovingSurfaceModifierConstraintAtom()
+        : hkpModifierConstraintAtom(TYPE_MODIFIER_MOVING_SURFACE, sizeof(hkpMovingSurfaceModifierConstraintAtom))
+    {
+    }
+
+    hkVector4 & getVelocity();
+
     static hkClass const & staticClass();
     static void * operator new(unsigned int n, void * storage)
     {
@@ -834,6 +892,23 @@ struct hkpOverwritePivotConstraintAtom : public hkpConstraintAtom
 
 struct hkpViscousSurfaceModifierConstraintAtom : public hkpModifierConstraintAtom
 {
+    static void * operator new(unsigned int nbytes)
+    {
+        if (nbytes != sizeof(hkpViscousSurfaceModifierConstraintAtom) && hkSingleton<hkError>::getInstance().message(
+            hkError::MESSAGE_ASSERT, 0x6c787b7f, "nbytes == sizeof(hkpViscousSurfaceModifierConstraintAtom)",
+            "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 976))
+        {
+            __debugbreak();
+        }
+        void * p = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return p;
+    }
+
+    hkpViscousSurfaceModifierConstraintAtom()
+        : hkpModifierConstraintAtom(TYPE_MODIFIER_VISCOUS_SURFACE, sizeof(hkpViscousSurfaceModifierConstraintAtom))
+    {
+    }
+
     static hkClass const & staticClass();
     static void * operator new(unsigned int n, void * storage)
     {
@@ -853,6 +928,23 @@ struct hkpViscousSurfaceModifierConstraintAtom : public hkpModifierConstraintAto
 
 struct hkpIgnoreModifierConstraintAtom : public hkpModifierConstraintAtom
 {
+    static void * operator new(unsigned int nbytes)
+    {
+        if (nbytes != sizeof(hkpIgnoreModifierConstraintAtom) && hkSingleton<hkError>::getInstance().message(
+            hkError::MESSAGE_ASSERT, 0x6c787b7f, "nbytes == sizeof(hkpIgnoreModifierConstraintAtom)",
+            "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 1037))
+        {
+            __debugbreak();
+        }
+        void * p = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return p;
+    }
+
+    hkpIgnoreModifierConstraintAtom()
+        : hkpModifierConstraintAtom(TYPE_MODIFIER_IGNORE, sizeof(hkpIgnoreModifierConstraintAtom))
+    {
+    }
+
     static hkClass const & staticClass();
     static void * operator new(unsigned int n, void * storage)
     {

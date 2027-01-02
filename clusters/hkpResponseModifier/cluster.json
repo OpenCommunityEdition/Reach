@@ -1,0 +1,151 @@
+{
+  "cluster": "hkpResponseModifier",
+  "description": "havok/hkpdynamics/hkpResponseModifier.cpp (19 functions, 5672 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpResponseModifier.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpdynamics/hkpResponseModifier.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?setInvMassScalingForContact@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@PAVhkpRigidBody@@1AAVhkpConstraintOwner@@ABVhkVector4@@3@Z",
+      "symbol": "?setInvMassScalingForContact@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@PAVhkpRigidBody@@1AAVhkpConstraintOwner@@ABVhkVector4@@3@Z",
+      "rva": "0x846b0960",
+      "size_bytes": 884,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "?setInvMassScalingForContact@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@PAVhkpRigidBody@@AAVhkpConstraintOwner@@ABVhkVector4@@@Z",
+      "symbol": "?setInvMassScalingForContact@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@PAVhkpRigidBody@@AAVhkpConstraintOwner@@ABVhkVector4@@@Z",
+      "rva": "0x846b0cd8",
+      "size_bytes": 680,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "?setCenterOfMassDisplacementForContact@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@PAVhkpRigidBody@@1AAVhkpConstraintOwner@@ABVhkVector4@@3@Z",
+      "symbol": "?setCenterOfMassDisplacementForContact@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@PAVhkpRigidBody@@1AAVhkpConstraintOwner@@ABVhkVector4@@3@Z",
+      "rva": "0x846b0f80",
+      "size_bytes": 492,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "?setImpulseScalingForContact@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@PAVhkpRigidBody@@1AAVhkpConstraintOwner@@MM@Z",
+      "symbol": "?setImpulseScalingForContact@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@PAVhkpRigidBody@@1AAVhkpConstraintOwner@@MM@Z",
+      "rva": "0x846b1170",
+      "size_bytes": 460,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "?setSurfaceVelocity@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@PAVhkpRigidBody@@AAVhkpConstraintOwner@@ABVhkVector4@@@Z",
+      "symbol": "?setSurfaceVelocity@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@PAVhkpRigidBody@@AAVhkpConstraintOwner@@ABVhkVector4@@@Z",
+      "rva": "0x846b1340",
+      "size_bytes": 500,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "?clearSurfaceVelocity@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@AAVhkpConstraintOwner@@PAVhkpRigidBody@@@Z",
+      "symbol": "?clearSurfaceVelocity@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@AAVhkpConstraintOwner@@PAVhkpRigidBody@@@Z",
+      "rva": "0x846b1538",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "?setLowSurfaceViscosity@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@AAVhkpConstraintOwner@@@Z",
+      "symbol": "?setLowSurfaceViscosity@hkpResponseModifier@@SAXPAVhkpDynamicsContactMgr@@AAVhkpConstraintOwner@@@Z",
+      "rva": "0x846b1668",
+      "size_bytes": 388,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "?disableConstraint@hkpResponseModifier@@SAXPAVhkpConstraintInstance@@AAVhkpConstraintOwner@@@Z",
+      "symbol": "?disableConstraint@hkpResponseModifier@@SAXPAVhkpConstraintInstance@@AAVhkpConstraintOwner@@@Z",
+      "rva": "0x846b17f0",
+      "size_bytes": 440,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "?enableConstraint@hkpResponseModifier@@SAXPAVhkpConstraintInstance@@AAVhkpConstraintOwner@@@Z",
+      "symbol": "?enableConstraint@hkpResponseModifier@@SAXPAVhkpConstraintInstance@@AAVhkpConstraintOwner@@@Z",
+      "rva": "0x846b19a8",
+      "size_bytes": 396,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "??2hkpCenterOfMassChangerModifierConstraintAtom@@SAPAXI@Z",
+      "symbol": "??2hkpCenterOfMassChangerModifierConstraintAtom@@SAPAXI@Z",
+      "rva": "0x846b1b38",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "??0hkpCenterOfMassChangerModifierConstraintAtom@@QAA@XZ",
+      "symbol": "??0hkpCenterOfMassChangerModifierConstraintAtom@@QAA@XZ",
+      "rva": "0x846b1be0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "??2hkpSoftContactModifierConstraintAtom@@SAPAXI@Z",
+      "symbol": "??2hkpSoftContactModifierConstraintAtom@@SAPAXI@Z",
+      "rva": "0x846b1c18",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "??0hkpSoftContactModifierConstraintAtom@@QAA@XZ",
+      "symbol": "??0hkpSoftContactModifierConstraintAtom@@QAA@XZ",
+      "rva": "0x846b1cc0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "??2hkpMovingSurfaceModifierConstraintAtom@@SAPAXI@Z",
+      "symbol": "??2hkpMovingSurfaceModifierConstraintAtom@@SAPAXI@Z",
+      "rva": "0x846b1d18",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "??0hkpMovingSurfaceModifierConstraintAtom@@QAA@XZ",
+      "symbol": "??0hkpMovingSurfaceModifierConstraintAtom@@QAA@XZ",
+      "rva": "0x846b1dc0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "??2hkpViscousSurfaceModifierConstraintAtom@@SAPAXI@Z",
+      "symbol": "??2hkpViscousSurfaceModifierConstraintAtom@@SAPAXI@Z",
+      "rva": "0x846b1df8",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "??0hkpViscousSurfaceModifierConstraintAtom@@QAA@XZ",
+      "symbol": "??0hkpViscousSurfaceModifierConstraintAtom@@QAA@XZ",
+      "rva": "0x846b1ea0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "??2hkpIgnoreModifierConstraintAtom@@SAPAXI@Z",
+      "symbol": "??2hkpIgnoreModifierConstraintAtom@@SAPAXI@Z",
+      "rva": "0x846b1ed8",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    },
+    {
+      "name": "??0hkpIgnoreModifierConstraintAtom@@QAA@XZ",
+      "symbol": "??0hkpIgnoreModifierConstraintAtom@@QAA@XZ",
+      "rva": "0x846b1f80",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpResponseModifier.cpp"
+    }
+  ]
+}

@@ -11,10 +11,26 @@
 #include "havok/hkbase/hkBaseTypes.h"
 #include "havok/hkbase/hkError.h"
 
+class hkpDynamicsContactMgr;
+class hkpRigidBody;
+class hkpConstraintOwner;
+class hkpConstraintInstance;
+class hkVector4;
+
 class hkpResponseModifier
 {
 public:
     static unsigned short const tableOfAdditionalSchemaSizes[];
+
+    static void setInvMassScalingForContact(hkpDynamicsContactMgr * manager, hkpRigidBody * bodyA, hkpRigidBody * bodyB, hkpConstraintOwner & constraintOwner, hkVector4 const & factorA, hkVector4 const & factorB);
+    static void setInvMassScalingForContact(hkpDynamicsContactMgr * manager, hkpRigidBody * body, hkpConstraintOwner & constraintOwner, hkVector4 const & factor);
+    static void setCenterOfMassDisplacementForContact(hkpDynamicsContactMgr * manager, hkpRigidBody * bodyA, hkpRigidBody * bodyB, hkpConstraintOwner & constraintOwner, hkVector4 const & displacementA, hkVector4 const & displacementB);
+    static void setImpulseScalingForContact(hkpDynamicsContactMgr * manager, hkpRigidBody * bodyA, hkpRigidBody * bodyB, hkpConstraintOwner & constraintOwner, float impulseScaling, float maxImpulse);
+    static void setSurfaceVelocity(hkpDynamicsContactMgr * manager, hkpRigidBody * body, hkpConstraintOwner & constraintOwner, hkVector4 const & velWorld);
+    static void clearSurfaceVelocity(hkpDynamicsContactMgr * manager, hkpConstraintOwner & constraintOwner, hkpRigidBody * body);
+    static void setLowSurfaceViscosity(hkpDynamicsContactMgr * manager, hkpConstraintOwner & constraintOwner);
+    static void disableConstraint(hkpConstraintInstance * instance, hkpConstraintOwner & constraintOwner);
+    static void enableConstraint(hkpConstraintInstance * instance, hkpConstraintOwner & constraintOwner);
 
     static inline unsigned short getAdditionalSchemaSize(unsigned char flags)
     {

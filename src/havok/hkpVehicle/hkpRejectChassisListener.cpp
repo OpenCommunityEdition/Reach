@@ -1,6 +1,7 @@
 /* ---------- headers */
 
 #include "havok\hkpVehicle\hkpRejectChassisListener.h"
+#include "havok/hkpcollide/hkpCollidable.h"
 
 /* ---------- constants */
 
@@ -11,6 +12,25 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+hkpRejectChassisListener::~hkpRejectChassisListener()
+{
+    if (m_chassis)
+    {
+    }
+}
+
+void hkpRejectChassisListener::collidableAddedCallback(hkpCollidableAddedEvent const & event)
+{
+    if (event.m_collidable == m_chassis || event.m_collidable->getType() != 1)
+    {
+        event.m_collidableAccept = HK_COLLIDABLE_REJECT;
+    }
+}
+
+void hkpRejectChassisListener::collidableRemovedCallback(hkpCollidableRemovedEvent const &)
+{
+}
 
 /* ---------- private code */
 
@@ -34,4 +54,3 @@
 //{
 //    mangled_ppc("?collidableRemovedCallback@hkpRejectChassisListener@@UAAXABUhkpCollidableRemovedEvent@@@Z");
 //};
-

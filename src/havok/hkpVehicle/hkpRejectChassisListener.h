@@ -7,11 +7,19 @@
 #include "havok/hkbase/hkReferencedObject.h"
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
 #include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkpdynamics/hkpPhantom.h"
 
 class hkpRigidBody;
 class hkpCollidable;
 struct hkpCollidableAddedEvent;
 struct hkpCollidableRemovedEvent;
+
+struct hkpCollidableAddedEvent
+{
+    hkpPhantom const * m_phantom;
+    hkpCollidable const * m_collidable;
+    mutable hkpCollidableAccept m_collidableAccept;
+};
 
 class hkpPhantomOverlapListener
 {

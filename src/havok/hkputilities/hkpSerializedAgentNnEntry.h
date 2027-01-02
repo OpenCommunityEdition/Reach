@@ -10,14 +10,43 @@
 
 #include "havok/hkbase/hkArrayInline.h"
 #include "havok/hkbase/hkContactPointClass.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkpcollide/hkpAgent1nTrack.h"
 #include "havok/hkpdynamics/hkpSimpleContactConstraintData.h"
 #include "havok/hkpdynamics/hkpEntity.h"
+
+class hkClass;
+#define HK_SERIALIZED_AGENT_NN_ENTRY_VERSION 1
+
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#if defined(HK_SOURCE_ROOT)
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntry.h"
+#else
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Utilities/Dynamics/SaveContactPoints/hkpSerializedAgentNnEntry.h"
+#endif
 
 struct hkpSerializedSubTrack1nInfo;
 
 struct hkpSerializedTrack1nInfo
 {
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * p)
+    {
+#line 35
+        HK_ASSERT(0x77bb90a1, n == sizeof(hkpSerializedTrack1nInfo));
+        return p;
+    }
+    static void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpSerializedTrack1nInfo));
+        }
+    }
+    hkpSerializedTrack1nInfo(hkFinishLoadedObjectFlag f) : m_sectors(f), m_subTracks(f) {}
     ~hkpSerializedTrack1nInfo();
 
     hkArray<hkpAgent1nSector *> m_sectors;
@@ -26,12 +55,45 @@ struct hkpSerializedTrack1nInfo
 
 struct hkpSerializedSubTrack1nInfo : public hkpSerializedTrack1nInfo
 {
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * p)
+    {
+#line 52
+        HK_ASSERT(0x77bb90a1, n == sizeof(hkpSerializedSubTrack1nInfo));
+        return p;
+    }
+    static void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpSerializedSubTrack1nInfo));
+        }
+    }
+    hkpSerializedSubTrack1nInfo(hkFinishLoadedObjectFlag f) : hkpSerializedTrack1nInfo(f) {}
     int m_sectorIndex;
     int m_offsetInSector;
 };
 
 struct hkpSerializedAgentNnEntry : public hkReferencedObject
 {
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int, void * p)
+    {
+        return p;
+    }
+    static void operator delete(void * p)
+    {
+        hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+    hkpSerializedAgentNnEntry(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_atom(f), m_propertiesStream(f), m_contactPoints(f), m_cpIdMgr(f), m_trackInfo(f)
+    {
+        if (f.m_finishing)
+        {
+#line 80
+            HK_ASSERT2(0xad8755cc, m_version == HK_SERIALIZED_AGENT_NN_ENTRY_VERSION, "You're trying to load an older version of hkpSerializedAgentNnEntry, which may be not compatible with this build.");
+        }
+    }
     enum SerializedAgentType
     {
         INVALID_AGENT_TYPE,
@@ -64,6 +126,9 @@ struct hkpSerializedAgentNnEntry : public hkReferencedObject
     unsigned char m_endianCheckBuffer[4];
     unsigned int m_version;
 };
+
+#pragma pop_macro("__FILE_HAVOK__")
+#undef HK_SERIALIZED_AGENT_NN_ENTRY_VERSION
 
 /* ---------- prototypes */
 

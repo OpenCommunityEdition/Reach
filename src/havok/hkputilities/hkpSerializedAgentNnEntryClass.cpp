@@ -12,213 +12,149 @@
 
 /* ---------- public code */
 
+#include <stddef.h>
+
+static hkInternalClassMember const hkpSerializedTrack1nInfoClass_Members[] =
+{
+    { "sectors", &hkpAgent1nSectorClass, 0, 22, 20, 0, 0, offsetof(hkpSerializedTrack1nInfo, m_sectors), 0 },
+    { "subTracks", &hkpSerializedSubTrack1nInfoClass, 0, 22, 20, 0, 0, offsetof(hkpSerializedTrack1nInfo, m_subTracks), 0 }
+};
+
+hkClass const hkpSerializedTrack1nInfoClass(
+    "hkpSerializedTrack1nInfo", 0, sizeof(hkpSerializedTrack1nInfo), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpSerializedTrack1nInfoClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpSerializedTrack1nInfo::staticClass()
+{
+    return hkpSerializedTrack1nInfoClass;
+}
+
+static hkInternalClassMember const hkpSerializedSubTrack1nInfoClass_Members[] =
+{
+    { "sectorIndex", 0, 0, 7, 0, 0, 0, offsetof(hkpSerializedSubTrack1nInfo, m_sectorIndex), 0 },
+    { "offsetInSector", 0, 0, 7, 0, 0, 0, offsetof(hkpSerializedSubTrack1nInfo, m_offsetInSector), 0 }
+};
+
+hkClass const hkpSerializedSubTrack1nInfoClass(
+    "hkpSerializedSubTrack1nInfo", &hkpSerializedTrack1nInfoClass, sizeof(hkpSerializedSubTrack1nInfo), 0, 0, 0, 0,
+    reinterpret_cast<hkClassMember const *>(hkpSerializedSubTrack1nInfoClass_Members), 2,
+    0, 0, 0, 0);
+
+hkClass const & hkpSerializedSubTrack1nInfo::staticClass()
+{
+    return hkpSerializedSubTrack1nInfoClass;
+}
+
+static hkInternalClassEnumItem const hkpSerializedAgentNnEntrySerializedAgentTypeEnumItems[] =
+{
+    { 0, "INVALID_AGENT_TYPE" },
+    { 1, "BOX_BOX_AGENT3" },
+    { 2, "CAPSULE_TRIANGLE_AGENT3" },
+    { 3, "PRED_GSK_AGENT3" },
+    { 4, "PRED_GSK_CYLINDER_AGENT3" },
+    { 5, "CONVEX_LIST_AGENT3" },
+    { 6, "LIST_AGENT3" },
+    { 7, "BV_TREE_AGENT3" },
+    { 8, "COLLECTION_COLLECTION_AGENT3" },
+    { 9, "COLLECTION_AGENT3" }
+};
+
+static hkInternalClassEnum const hkpSerializedAgentNnEntry_Enums[] =
+{
+    { "SerializedAgentType", hkpSerializedAgentNnEntrySerializedAgentTypeEnumItems, 10, 0, 0 }
+};
+
+extern hkClassEnum const * const hkpSerializedAgentNnEntrySerializedAgentTypeEnum =
+    reinterpret_cast<hkClassEnum const *>(&hkpSerializedAgentNnEntry_Enums[0]);
+
+static hkInternalClassMember const hkpSerializedAgentNnEntryClass_Members[] =
+{
+    { "bodyA", &hkpEntityClass, 0, 20, 25, 0, 0, offsetof(hkpSerializedAgentNnEntry, m_bodyA), 0 },
+    { "bodyB", &hkpEntityClass, 0, 20, 25, 0, 0, offsetof(hkpSerializedAgentNnEntry, m_bodyB), 0 },
+    { "bodyAId", 0, 0, 30, 0, 0, 0, offsetof(hkpSerializedAgentNnEntry, m_bodyAId), 0 },
+    { "bodyBId", 0, 0, 30, 0, 0, 0, offsetof(hkpSerializedAgentNnEntry, m_bodyBId), 0 },
+    { "useEntityIds", 0, 0, 1, 0, 0, 0, offsetof(hkpSerializedAgentNnEntry, m_useEntityIds), 0 },
+    { "agentType", 0, hkpSerializedAgentNnEntrySerializedAgentTypeEnum, 24, 3, 0, 0, offsetof(hkpSerializedAgentNnEntry, m_agentType), 0 },
+    { "atom", &hkpSimpleContactConstraintAtomClass, 0, 25, 0, 0, 0, offsetof(hkpSerializedAgentNnEntry, m_atom), 0 },
+    { "propertiesStream", 0, 0, 22, 4, 0, 0, offsetof(hkpSerializedAgentNnEntry, m_propertiesStream), 0 },
+    { "contactPoints", &hkContactPointClass, 0, 22, 25, 0, 0, offsetof(hkpSerializedAgentNnEntry, m_contactPoints), 0 },
+    { "cpIdMgr", 0, 0, 22, 4, 0, 0, offsetof(hkpSerializedAgentNnEntry, m_cpIdMgr), 0 },
+    { "nnEntryData", 0, 0, 4, 0, 128, 0, offsetof(hkpSerializedAgentNnEntry, m_nnEntryData), 0 },
+    { "trackInfo", &hkpSerializedTrack1nInfoClass, 0, 25, 0, 0, 0, offsetof(hkpSerializedAgentNnEntry, m_trackInfo), 0 },
+    { "endianCheckBuffer", 0, 0, 4, 0, 4, 0, offsetof(hkpSerializedAgentNnEntry, m_endianCheckBuffer), 0 },
+    { "version", 0, 0, 8, 0, 0, 0, offsetof(hkpSerializedAgentNnEntry, m_version), 0 }
+};
+
+hkClass const hkpSerializedAgentNnEntryClass(
+    "hkpSerializedAgentNnEntry", &hkReferencedObjectClass, sizeof(hkpSerializedAgentNnEntry), 0, 0,
+    reinterpret_cast<hkClassEnum const *>(hkpSerializedAgentNnEntry_Enums), 1,
+    reinterpret_cast<hkClassMember const *>(hkpSerializedAgentNnEntryClass_Members), 14,
+    0, 0, 0, 0);
+
+hkClass const & hkpSerializedAgentNnEntry::staticClass()
+{
+    return hkpSerializedAgentNnEntryClass;
+}
+
+void finishLoadedObjecthkpSerializedTrack1nInfo(void * p, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (p) hkpSerializedTrack1nInfo(flag);
+}
+
+void cleanupLoadedObjecthkpSerializedTrack1nInfo(void * p)
+{
+    static_cast<hkpSerializedTrack1nInfo *>(p)->~hkpSerializedTrack1nInfo();
+}
+
+hkTypeInfo const hkpSerializedTrack1nInfoTypeInfo(
+    "hkpSerializedTrack1nInfo", finishLoadedObjecthkpSerializedTrack1nInfo,
+    cleanupLoadedObjecthkpSerializedTrack1nInfo, 0);
+
+void finishLoadedObjecthkpSerializedSubTrack1nInfo(void * p, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (p) hkpSerializedSubTrack1nInfo(flag);
+}
+
+void cleanupLoadedObjecthkpSerializedSubTrack1nInfo(void * p)
+{
+    static_cast<hkpSerializedSubTrack1nInfo *>(p)->~hkpSerializedSubTrack1nInfo();
+}
+
+hkTypeInfo const hkpSerializedSubTrack1nInfoTypeInfo(
+    "hkpSerializedSubTrack1nInfo", finishLoadedObjecthkpSerializedSubTrack1nInfo,
+    cleanupLoadedObjecthkpSerializedSubTrack1nInfo, 0);
+
+void finishLoadedObjecthkpSerializedAgentNnEntry(void * p, int finishing)
+{
+    hkFinishLoadedObjectFlag flag;
+    flag.m_finishing = finishing;
+    new (p) hkpSerializedAgentNnEntry(flag);
+}
+
+void cleanupLoadedObjecthkpSerializedAgentNnEntry(void * p)
+{
+    static_cast<hkpSerializedAgentNnEntry *>(p)->~hkpSerializedAgentNnEntry();
+}
+
+void const * getVtablehkpSerializedAgentNnEntry()
+{
+    hkFinishLoadedObjectFlag flag;
+    __declspec(align(16)) union
+    {
+        void const * vtable;
+        char bytes[sizeof(hkpSerializedAgentNnEntry)];
+    } storage;
+    new (storage.bytes) hkpSerializedAgentNnEntry(flag);
+    return storage.vtable;
+}
+
+hkTypeInfo const hkpSerializedAgentNnEntryTypeInfo(
+    "hkpSerializedAgentNnEntry", finishLoadedObjecthkpSerializedAgentNnEntry,
+    cleanupLoadedObjecthkpSerializedAgentNnEntry, getVtablehkpSerializedAgentNnEntry());
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkpSerializedAgentNnEntry::`RTTI Complete Object Locator'; // "??_R4hkpSerializedAgentNnEntry@@6B@"
-// hkpSerializedAgentNnEntry::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpSerializedAgentNnEntry@@8"
-// hkpSerializedAgentNnEntry::`RTTI Base Class Array'; // "??_R2hkpSerializedAgentNnEntry@@8"
-// hkpSerializedAgentNnEntry::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpSerializedAgentNnEntry@@8"
-// class hkClassEnum const *const hkpSerializedAgentNnEntrySerializedAgentTypeEnum; // "?hkpSerializedAgentNnEntrySerializedAgentTypeEnum@@3PBVhkClassEnum@@B"
-// struct hkpSerializedAgentNnEntry::`RTTI Type Descriptor'; // "??_R0?AUhkpSerializedAgentNnEntry@@@8"
-// class hkClass const hkpSerializedSubTrack1nInfoClass; // "?hkpSerializedSubTrack1nInfoClass@@3VhkClass@@B"
-// class hkTypeInfo const hkpSerializedTrack1nInfoTypeInfo; // "?hkpSerializedTrack1nInfoTypeInfo@@3VhkTypeInfo@@B"
-// class hkTypeInfo const hkpSerializedAgentNnEntryTypeInfo; // "?hkpSerializedAgentNnEntryTypeInfo@@3VhkTypeInfo@@B"
-// class hkTypeInfo const hkpSerializedSubTrack1nInfoTypeInfo; // "?hkpSerializedSubTrack1nInfoTypeInfo@@3VhkTypeInfo@@B"
-// class hkClass const hkpSerializedTrack1nInfoClass; // "?hkpSerializedTrack1nInfoClass@@3VhkClass@@B"
-// class hkClass const hkpSerializedAgentNnEntryClass; // "?hkpSerializedAgentNnEntryClass@@3VhkClass@@B"
-
-// public: static class hkClass const & hkpSerializedTrack1nInfo::staticClass(void);
-// public: static class hkClass const & hkpSerializedSubTrack1nInfo::staticClass(void);
-// public: static class hkClass const & hkpSerializedAgentNnEntry::staticClass(void);
-// void finishLoadedObjecthkpSerializedTrack1nInfo(void *, int);
-// void cleanupLoadedObjecthkpSerializedTrack1nInfo(void *);
-// void finishLoadedObjecthkpSerializedSubTrack1nInfo(void *, int);
-// void cleanupLoadedObjecthkpSerializedSubTrack1nInfo(void *);
-// void finishLoadedObjecthkpSerializedAgentNnEntry(void *, int);
-// void cleanupLoadedObjecthkpSerializedAgentNnEntry(void *);
-// void const * getVtablehkpSerializedAgentNnEntry(void);
-// public: static void * hkpSerializedTrack1nInfo::operator new(unsigned int, void *);
-// public: hkpSerializedTrack1nInfo::hkpSerializedTrack1nInfo(class hkFinishLoadedObjectFlag);
-// public: void * hkpSerializedTrack1nInfo::`scalar deleting destructor'(unsigned int);
-// public: static void hkpSerializedTrack1nInfo::operator delete(void *);
-// public: hkArray<struct hkpAgent1nSector *, struct hkContainerHeapAllocator>::hkArray<struct hkpAgent1nSector *, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: hkArray<struct hkpSerializedSubTrack1nInfo *, struct hkContainerHeapAllocator>::hkArray<struct hkpSerializedSubTrack1nInfo *, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: hkArrayBase<struct hkpAgent1nSector *>::hkArrayBase<struct hkpAgent1nSector *>(class hkFinishLoadedObjectFlag);
-// public: hkArrayBase<struct hkpSerializedSubTrack1nInfo *>::hkArrayBase<struct hkpSerializedSubTrack1nInfo *>(class hkFinishLoadedObjectFlag);
-// public: static void * hkpSerializedSubTrack1nInfo::operator new(unsigned int, void *);
-// public: hkpSerializedSubTrack1nInfo::hkpSerializedSubTrack1nInfo(class hkFinishLoadedObjectFlag);
-// public: void * hkpSerializedSubTrack1nInfo::`scalar deleting destructor'(unsigned int);
-// public: static void hkpSerializedSubTrack1nInfo::operator delete(void *);
-// public: hkpSerializedSubTrack1nInfo::~hkpSerializedSubTrack1nInfo(void);
-// public: static void * hkpSerializedAgentNnEntry::operator new(unsigned int, void *);
-// public: hkpSerializedAgentNnEntry::hkpSerializedAgentNnEntry(class hkFinishLoadedObjectFlag);
-// merged_83F138B8;
-// public: static void hkpSerializedAgentNnEntry::operator delete(void *);
-// public: hkArray<unsigned char, struct hkContainerHeapAllocator>::hkArray<unsigned char, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: hkEnum<enum hkpSerializedAgentNnEntry::SerializedAgentType, signed char>::hkEnum<enum hkpSerializedAgentNnEntry::SerializedAgentType, signed char>(void);
-// public: hkArray<class hkContactPoint, struct hkContainerHeapAllocator>::hkArray<class hkContactPoint, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: hkArrayBase<unsigned char>::hkArrayBase<unsigned char>(class hkFinishLoadedObjectFlag);
-// public: hkArrayBase<class hkContactPoint>::hkArrayBase<class hkContactPoint>(class hkFinishLoadedObjectFlag);
-
-//public: static class hkClass const & hkpSerializedTrack1nInfo::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkpSerializedTrack1nInfo@@SAABVhkClass@@XZ");
-//};
-
-//public: static class hkClass const & hkpSerializedSubTrack1nInfo::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkpSerializedSubTrack1nInfo@@SAABVhkClass@@XZ");
-//};
-
-//public: static class hkClass const & hkpSerializedAgentNnEntry::staticClass(void)
-//{
-//    mangled_ppc("?staticClass@hkpSerializedAgentNnEntry@@SAABVhkClass@@XZ");
-//};
-
-//void finishLoadedObjecthkpSerializedTrack1nInfo(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkpSerializedTrack1nInfo@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkpSerializedTrack1nInfo(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpSerializedTrack1nInfo@@YAXPAX@Z");
-//};
-
-//void finishLoadedObjecthkpSerializedSubTrack1nInfo(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkpSerializedSubTrack1nInfo@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkpSerializedSubTrack1nInfo(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpSerializedSubTrack1nInfo@@YAXPAX@Z");
-//};
-
-//void finishLoadedObjecthkpSerializedAgentNnEntry(void *, int)
-//{
-//    mangled_ppc("?finishLoadedObjecthkpSerializedAgentNnEntry@@YAXPAXH@Z");
-//};
-
-//void cleanupLoadedObjecthkpSerializedAgentNnEntry(void *)
-//{
-//    mangled_ppc("?cleanupLoadedObjecthkpSerializedAgentNnEntry@@YAXPAX@Z");
-//};
-
-//void const * getVtablehkpSerializedAgentNnEntry(void)
-//{
-//    mangled_ppc("?getVtablehkpSerializedAgentNnEntry@@YAPBXXZ");
-//};
-
-//public: static void * hkpSerializedTrack1nInfo::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkpSerializedTrack1nInfo@@SAPAXIPAX@Z");
-//};
-
-//public: hkpSerializedTrack1nInfo::hkpSerializedTrack1nInfo(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpSerializedTrack1nInfo@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: void * hkpSerializedTrack1nInfo::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_GhkpSerializedTrack1nInfo@@QAAPAXI@Z");
-//};
-
-//public: static void hkpSerializedTrack1nInfo::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpSerializedTrack1nInfo@@SAXPAX@Z");
-//};
-
-//public: hkArray<struct hkpAgent1nSector *, struct hkContainerHeapAllocator>::hkArray<struct hkpAgent1nSector *, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkArray<struct hkpSerializedSubTrack1nInfo *, struct hkContainerHeapAllocator>::hkArray<struct hkpSerializedSubTrack1nInfo *, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@PAUhkpSerializedSubTrack1nInfo@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkArrayBase<struct hkpAgent1nSector *>::hkArrayBase<struct hkpAgent1nSector *>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAUhkpAgent1nSector@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkArrayBase<struct hkpSerializedSubTrack1nInfo *>::hkArrayBase<struct hkpSerializedSubTrack1nInfo *>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAUhkpSerializedSubTrack1nInfo@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: static void * hkpSerializedSubTrack1nInfo::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkpSerializedSubTrack1nInfo@@SAPAXIPAX@Z");
-//};
-
-//public: hkpSerializedSubTrack1nInfo::hkpSerializedSubTrack1nInfo(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpSerializedSubTrack1nInfo@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: void * hkpSerializedSubTrack1nInfo::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_GhkpSerializedSubTrack1nInfo@@QAAPAXI@Z");
-//};
-
-//public: static void hkpSerializedSubTrack1nInfo::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpSerializedSubTrack1nInfo@@SAXPAX@Z");
-//};
-
-//public: hkpSerializedSubTrack1nInfo::~hkpSerializedSubTrack1nInfo(void)
-//{
-//    mangled_ppc("??1hkpSerializedSubTrack1nInfo@@QAA@XZ");
-//};
-
-//public: static void * hkpSerializedAgentNnEntry::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkpSerializedAgentNnEntry@@SAPAXIPAX@Z");
-//};
-
-//public: hkpSerializedAgentNnEntry::hkpSerializedAgentNnEntry(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpSerializedAgentNnEntry@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//merged_83F138B8
-//{
-//    mangled_ppc("merged_83F138B8");
-//};
-
-//public: static void hkpSerializedAgentNnEntry::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpSerializedAgentNnEntry@@SAXPAX@Z");
-//};
-
-//public: hkArray<unsigned char, struct hkContainerHeapAllocator>::hkArray<unsigned char, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@EUhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkEnum<enum hkpSerializedAgentNnEntry::SerializedAgentType, signed char>::hkEnum<enum hkpSerializedAgentNnEntry::SerializedAgentType, signed char>(void)
-//{
-//    mangled_ppc("??0?$hkEnum@W4SerializedAgentType@hkpSerializedAgentNnEntry@@C@@QAA@XZ");
-//};
-
-//public: hkArray<class hkContactPoint, struct hkContainerHeapAllocator>::hkArray<class hkContactPoint, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@VhkContactPoint@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkArrayBase<unsigned char>::hkArrayBase<unsigned char>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@E@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkArrayBase<class hkContactPoint>::hkArrayBase<class hkContactPoint>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@VhkContactPoint@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-

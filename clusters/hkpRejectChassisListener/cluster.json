@@ -1,0 +1,33 @@
+{
+  "cluster": "hkpRejectChassisListener",
+  "description": "havok/hkpVehicle/hkpRejectChassisListener.cpp (3 functions, 188 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpRejectChassisListener.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpRejectChassisListener.h"
+  ],
+  "functions": [
+    {
+      "name": "??1hkpRejectChassisListener@@UAA@XZ",
+      "symbol": "??1hkpRejectChassisListener@@UAA@XZ",
+      "rva": "0x84834850",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpVehicle/hkpRejectChassisListener.cpp"
+    },
+    {
+      "name": "?collidableAddedCallback@hkpRejectChassisListener@@UAAXABUhkpCollidableAddedEvent@@@Z",
+      "symbol": "?collidableAddedCallback@hkpRejectChassisListener@@UAAXABUhkpCollidableAddedEvent@@@Z",
+      "rva": "0x848348a8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpVehicle/hkpRejectChassisListener.cpp"
+    },
+    {
+      "name": "?collidableRemovedCallback@hkpRejectChassisListener@@UAAXABUhkpCollidableRemovedEvent@@@Z",
+      "symbol": "?collidableRemovedCallback@hkpRejectChassisListener@@UAAXABUhkpCollidableRemovedEvent@@@Z",
+      "rva": "0x84834908",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpVehicle/hkpRejectChassisListener.cpp"
+    }
+  ]
+}

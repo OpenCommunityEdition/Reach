@@ -77,8 +77,11 @@ public:
 
 class hkpContactPointPropertiesStream;
 
+class hkFinishLoadedObjectFlag;
+
 struct hkpSimpleContactConstraintAtom : public hkpConstraintAtom
 {
+    explicit hkpSimpleContactConstraintAtom(hkFinishLoadedObjectFlag flag);
     hkContactPoint * getContactPoints() const;
     hkpContactPointPropertiesStream * getContactPointPropertiesStream() const;
     hkpContactPointPropertiesStream * getContactPointPropertiesStream(int index) const;

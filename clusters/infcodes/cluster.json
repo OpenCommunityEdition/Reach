@@ -1,0 +1,40 @@
+{
+  "cluster": "infcodes",
+  "description": "zlib/infcodes.c (3 functions, 4968 bytes of .text)",
+  "tus": [
+    "src/zlib/infcodes.c"
+  ],
+  "headers": [
+    "src/zlib/infblock.h",
+    "src/zlib/infcodes.h",
+    "src/zlib/inffast.h",
+    "src/zlib/inftrees.h",
+    "src/zlib/infutil.h",
+    "src/zlib/zconf.h",
+    "src/zlib/zlib.h",
+    "src/zlib/zutil.h"
+  ],
+  "functions": [
+    {
+      "name": "inflate_codes_new",
+      "symbol": "inflate_codes_new",
+      "rva": "0x84c1e3a0",
+      "size_bytes": 168,
+      "tu_file": "src/zlib/infcodes.c"
+    },
+    {
+      "name": "inflate_codes",
+      "symbol": "inflate_codes",
+      "rva": "0x84c1e448",
+      "size_bytes": 4736,
+      "tu_file": "src/zlib/infcodes.c"
+    },
+    {
+      "name": "inflate_codes_free",
+      "symbol": "inflate_codes_free",
+      "rva": "0x84c1f6c8",
+      "size_bytes": 64,
+      "tu_file": "src/zlib/infcodes.c"
+    }
+  ]
+}

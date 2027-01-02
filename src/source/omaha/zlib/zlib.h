@@ -15,6 +15,7 @@
 #define Z_OK            0
 #define Z_STREAM_END    1
 #define Z_NEED_DICT     2
+#define Z_BUF_ERROR     (-5)
 
 #define Z_NO_COMPRESSION       0
 #define Z_BEST_SPEED           1

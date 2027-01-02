@@ -1,0 +1,44 @@
+{
+  "cluster": "inftrees",
+  "description": "zlib/inftrees.c (4 functions, 3648 bytes of .text)",
+  "tus": [
+    "src/zlib/inftrees.c"
+  ],
+  "headers": [
+    "src/zlib/inffixed.h",
+    "src/zlib/inftrees.h",
+    "src/zlib/zconf.h",
+    "src/zlib/zlib.h",
+    "src/zlib/zutil.h"
+  ],
+  "functions": [
+    {
+      "name": "inflate_trees_bits",
+      "symbol": "inflate_trees_bits",
+      "rva": "0x84c1f708",
+      "size_bytes": 284,
+      "tu_file": "src/zlib/inftrees.c"
+    },
+    {
+      "name": "huft_build",
+      "symbol": "huft_build",
+      "rva": "0x84c1f828",
+      "size_bytes": 2660,
+      "tu_file": "src/zlib/inftrees.c"
+    },
+    {
+      "name": "inflate_trees_dynamic",
+      "symbol": "inflate_trees_dynamic",
+      "rva": "0x84c20290",
+      "size_bytes": 612,
+      "tu_file": "src/zlib/inftrees.c"
+    },
+    {
+      "name": "inflate_trees_fixed",
+      "symbol": "inflate_trees_fixed",
+      "rva": "0x84c204f8",
+      "size_bytes": 92,
+      "tu_file": "src/zlib/inftrees.c"
+    }
+  ]
+}

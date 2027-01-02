@@ -1,0 +1,26 @@
+{
+  "cluster": "uncompr",
+  "description": "zlib/uncompr.c (2 functions, 392 bytes of .text)",
+  "tus": [
+    "src/zlib/uncompr.c"
+  ],
+  "headers": [
+    "src/source/omaha/zlib/zlib.h"
+  ],
+  "functions": [
+    {
+      "name": "uncompress2",
+      "symbol": "uncompress2",
+      "rva": "0x84c1b370",
+      "size_bytes": 316,
+      "tu_file": "src/zlib/uncompr.c"
+    },
+    {
+      "name": "z_uncompress",
+      "symbol": "z_uncompress",
+      "rva": "0x84c1b4b0",
+      "size_bytes": 76,
+      "tu_file": "src/zlib/uncompr.c"
+    }
+  ]
+}

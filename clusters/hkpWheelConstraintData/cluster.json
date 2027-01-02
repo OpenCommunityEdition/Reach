@@ -1,0 +1,109 @@
+{
+  "cluster": "hkpWheelConstraintData",
+  "description": "havok/hkpdynamics/hkpWheelConstraintData.cpp (13 functions, 3348 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpWheelConstraintData.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpdynamics/hkpWheelConstraintData.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkpWheelConstraintData@@QAA@XZ",
+      "symbol": "??0hkpWheelConstraintData@@QAA@XZ",
+      "rva": "0x84669460",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    },
+    {
+      "name": "?setInWorldSpace@hkpWheelConstraintData@@QAAXABVhkTransform@@0ABVhkVector4@@111@Z",
+      "symbol": "?setInWorldSpace@hkpWheelConstraintData@@QAAXABVhkTransform@@0ABVhkVector4@@111@Z",
+      "rva": "0x84669558",
+      "size_bytes": 1100,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    },
+    {
+      "name": "?setInBodySpace@hkpWheelConstraintData@@QAAXABVhkVector4@@00000@Z",
+      "symbol": "?setInBodySpace@hkpWheelConstraintData@@QAAXABVhkVector4@@00000@Z",
+      "rva": "0x846699a8",
+      "size_bytes": 852,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    },
+    {
+      "name": "?setSteeringAngle@hkpWheelConstraintData@@QAAXM@Z",
+      "symbol": "?setSteeringAngle@hkpWheelConstraintData@@QAAXM@Z",
+      "rva": "0x84669d00",
+      "size_bytes": 248,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpWheelConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "symbol": "?getConstraintInfo@hkpWheelConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "rva": "0x84669df8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    },
+    {
+      "name": "?getRuntimeInfo@hkpWheelConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "symbol": "?getRuntimeInfo@hkpWheelConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "rva": "0x84669e58",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    },
+    {
+      "name": "?isValid@hkpWheelConstraintData@@UBA?AVhkBool@@XZ",
+      "symbol": "?isValid@hkpWheelConstraintData@@UBA?AVhkBool@@XZ",
+      "rva": "0x84669ec8",
+      "size_bytes": 376,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    },
+    {
+      "name": "?getType@hkpWheelConstraintData@@UBAHXZ",
+      "symbol": "?getType@hkpWheelConstraintData@@UBAHXZ",
+      "rva": "0x8466a040",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    },
+    {
+      "name": "??0Atoms@hkpWheelConstraintData@@QAA@XZ",
+      "symbol": "??0Atoms@hkpWheelConstraintData@@QAA@XZ",
+      "rva": "0x8466a050",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    },
+    {
+      "name": "?next@hkpLinConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "symbol": "?next@hkpLinConstraintAtom@@QBAPAUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a108",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    },
+    {
+      "name": "??0hkpLinSoftConstraintAtom@@QAA@XZ",
+      "symbol": "??0hkpLinSoftConstraintAtom@@QAA@XZ",
+      "rva": "0x8466a118",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    },
+    {
+      "name": "?getAtoms@Atoms@hkpWheelConstraintData@@QBAPBUhkpConstraintAtom@@XZ",
+      "symbol": "?getAtoms@Atoms@hkpWheelConstraintData@@QBAPBUhkpConstraintAtom@@XZ",
+      "rva": "0x8466a148",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    },
+    {
+      "name": "?getSizeOfAllAtoms@Atoms@hkpWheelConstraintData@@QBAHXZ",
+      "symbol": "?getSizeOfAllAtoms@Atoms@hkpWheelConstraintData@@QBAHXZ",
+      "rva": "0x8466a158",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWheelConstraintData.cpp"
+    }
+  ]
+}

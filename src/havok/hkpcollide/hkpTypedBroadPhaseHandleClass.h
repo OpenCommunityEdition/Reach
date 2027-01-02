@@ -20,6 +20,10 @@ public:
     explicit hkpTypedBroadPhaseHandle(int type);
 
     void setOwner(void * owner);
+    friend class hkpBroadPhaseBorder;
+protected:
+    void setType(int type) { m_type = static_cast<signed char>(type); }
+public:
     int getType() const;
     void * getOwner() const;
 

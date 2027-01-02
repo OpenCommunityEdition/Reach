@@ -13,6 +13,7 @@ __declspec(align(16)) class hkSimdReal
 public:
     struct __vector4 & getQuad();
     hkSimdReal(struct __vector4 const & value);
+    struct __vector4 const & getQuad() const;
     static hkSimdReal create(float value);
     hkSimdReal(float const & value);
     operator float() const;

@@ -10,6 +10,8 @@
 
 /* ---------- definitions */
 
+#ifndef __HKP_PHANTOM_OVERLAP_LISTENER_DEFINED__
+#define __HKP_PHANTOM_OVERLAP_LISTENER_DEFINED__
 struct hkpCollidableAddedEvent
 {
     hkpPhantom * m_phantom;
@@ -31,6 +33,7 @@ public:
     virtual void collidableRemovedCallback(hkpCollidableRemovedEvent const & event) = 0;
     virtual ~hkpPhantomOverlapListener() {}
 };
+#endif // __HKP_PHANTOM_OVERLAP_LISTENER_DEFINED__
 
 inline hkBool hkpSimpleShapePhantom::OrderByUid::operator()(CollisionDetail const & a, CollisionDetail const & b)
 {

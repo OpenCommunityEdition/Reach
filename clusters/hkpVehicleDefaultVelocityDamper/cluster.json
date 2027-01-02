@@ -1,0 +1,36 @@
+{
+  "cluster": "hkpVehicleDefaultVelocityDamper",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultVelocityDamper.cpp (3 functions, 424 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamper.cpp"
+  ],
+  "headers": [],
+  "tu_compile_flags": {
+    "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamper.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkpVehicleDefaultVelocityDamper@@QAA@XZ",
+      "symbol": "??0hkpVehicleDefaultVelocityDamper@@QAA@XZ",
+      "rva": "0x848424b8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamper.cpp"
+    },
+    {
+      "name": "?applyVelocityDamping@hkpVehicleDefaultVelocityDamper@@UAAXMAAVhkpVehicleInstance@@@Z",
+      "symbol": "?applyVelocityDamping@hkpVehicleDefaultVelocityDamper@@UAAXMAAVhkpVehicleInstance@@@Z",
+      "rva": "0x84842528",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamper.cpp"
+    },
+    {
+      "name": "??0hkpVehicleVelocityDamper@@IAA@XZ",
+      "symbol": "??0hkpVehicleVelocityDamper@@IAA@XZ",
+      "rva": "0x84842628",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultVelocityDamper.cpp"
+    }
+  ]
+}

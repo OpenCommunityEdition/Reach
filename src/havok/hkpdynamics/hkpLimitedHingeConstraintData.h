@@ -16,6 +16,24 @@ class hkpLimitedHingeConstraintData : public hkpConstraintData
 {
 public:
     hkpLimitedHingeConstraintData();
+    void setInWorldSpace(hkTransform const & bodyA, hkTransform const & bodyB, hkVector4 const & pivot, hkVector4 const & axis);
+    void setInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB, hkVector4 const & axisA, hkVector4 const & axisB, hkVector4 const & perpA, hkVector4 const & perpB);
+    struct Runtime
+    {
+        struct SolverResult
+        {
+            float m_impulse;
+            float m_internalSolverData;
+        };
+
+        SolverResult m_solverResults[8];
+        hkBool m_initialized;
+        float m_previousTargetAngle;
+        float m_lastAngle;
+        float m_revolutions;
+    };
+
+    static Runtime * getRuntime(void * runtime);
     void setMotor(hkpConstraintMotor * motor);
     void setMotorActive(hkpConstraintInstance * instance, hkBool active);
     hkpConstraintMotor * getMotor() const;
@@ -28,6 +46,7 @@ public:
 
     struct Atoms
     {
+        Atoms();
         hkpConstraintAtom const * getAtoms() const;
         int getSizeOfAllAtoms() const;
 

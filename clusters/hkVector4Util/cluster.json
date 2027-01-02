@@ -1,0 +1,59 @@
+{
+  "cluster": "hkVector4Util",
+  "description": "havok/hkbase/hkVector4Util.cpp (6 functions, 1440 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkVector4Util.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4Util.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkbase/hkVector4Util.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?getFloatToInt16FloorCorrection@hkVector4Util@@YAMXZ",
+      "symbol": "?getFloatToInt16FloorCorrection@hkVector4Util@@YAMXZ",
+      "rva": "0x84c86978",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkbase/hkVector4Util.cpp"
+    },
+    {
+      "name": "?getFloatToInt32FloorCorrection@hkVector4Util@@YAMXZ",
+      "symbol": "?getFloatToInt32FloorCorrection@hkVector4Util@@YAMXZ",
+      "rva": "0x84c86a90",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkbase/hkVector4Util.cpp"
+    },
+    {
+      "name": "?packQuaternionIntoInt32@hkVector4Util@@YAIABVhkVector4@@@Z",
+      "symbol": "?packQuaternionIntoInt32@hkVector4Util@@YAIABVhkVector4@@@Z",
+      "rva": "0x84c86ba8",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkbase/hkVector4Util.cpp"
+    },
+    {
+      "name": "?toString3@hkVector4Util@@YAPBDABVhkVector4@@AAVhkStringBuf@@D@Z",
+      "symbol": "?toString3@hkVector4Util@@YAPBDABVhkVector4@@AAVhkStringBuf@@D@Z",
+      "rva": "0x84c86cb8",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkbase/hkVector4Util.cpp"
+    },
+    {
+      "name": "?toString4@hkVector4Util@@YAPBDABVhkVector4@@AAVhkStringBuf@@D@Z",
+      "symbol": "?toString4@hkVector4Util@@YAPBDABVhkVector4@@AAVhkStringBuf@@D@Z",
+      "rva": "0x84c86d80",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkbase/hkVector4Util.cpp"
+    },
+    {
+      "name": "?convertToUint32@hkVector4Util@@YAXABVhkVector4@@00PAI@Z",
+      "symbol": "?convertToUint32@hkVector4Util@@YAXABVhkVector4@@00PAI@Z",
+      "rva": "0x84c86e60",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkVector4Util.cpp"
+    }
+  ]
+}

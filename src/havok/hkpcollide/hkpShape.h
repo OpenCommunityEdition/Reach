@@ -29,6 +29,11 @@ enum hkpShapeType;
 class hkpShape : public hkReferencedObject
 {
 public:
+    hkReferencedObject const * iMustBeDerivedFromReferencedObject() const
+    {
+        return this;
+    }
+
     hkpShapeType getType() const;
     static void * operator new(unsigned int size);
     static void * operator new(unsigned int size, void * storage);
@@ -62,9 +67,20 @@ public:
 
 /* ---------- prototypes */
 
+struct hkpShape::CalcSizeForSpuInput
+{
+    bool m_useCollectionCollectionAgent;
+};
+
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline void hkpShape::castRayWithCollector(hkpShapeRayCastInput const & input,
+    hkpCdBody const & body, hkpRayHitCollector & collector) const
+{
+    castRayWithCollectorImpl(input, body, collector);
+}
 
 #endif // __HKPSHAPE_H__
 

@@ -16,6 +16,10 @@ public:
     hkDisplayPlane();
     hkDisplayPlane(hkVector4 const & normal, hkVector4 const & perpToNormal, hkVector4 const & center, hkVector4 const & extents);
     void setParameters(hkVector4 const & normal, hkVector4 const & perpToNormal, hkVector4 const & center, hkVector4 const & extents);
+    hkVector4 & getCenter();
+    hkVector4 & getNormal();
+    hkVector4 & getPerpToNormal();
+    hkVector4 & getExtents();
     virtual void getWireframeGeometry(hkArray<hkVector4> & lines);
     virtual void buildGeometry();
 

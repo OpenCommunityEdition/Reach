@@ -1,6 +1,15 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "havok\hkpcollide\hkpTransformShape.h"
+
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkpcollide/hkpCollisionFilter.h"
+#include "havok/hkpcollide/hkpRayHitCollector.h"
 
 /* ---------- constants */
 
@@ -11,6 +20,122 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#define __FILE_HAVOK__ ".\\Shape\\Misc\\Transform\\hkpTransformShape.cpp"
+
+void hkpTransformShape::setTransform(hkTransform const & transform)
+{
+    m_transform = transform;
+    m_rotation.set(m_transform.getRotation());
+}
+
+hkpTransformShape::hkpTransformShape(hkpShape const * childShape, hkTransform const & transform)
+    : hkpShape(HK_SHAPE_TRANSFORM), m_childShape(childShape, hkpShapeContainer::REFERENCE_POLICY_INCREMENT)
+{
+#line 57
+    HK_ASSERT2(0x6acf0520, childShape != HK_NULL, "Child shape cannot be NULL");
+    setTransform(transform);
+}
+
+void hkpTransformShape::getAabbImpl(hkTransform const & transform, float tolerance, hkAabb & bounds) const
+{
+    hkpTransformShape const * shape = this;
+    hkTransform childTransform;
+    childTransform.setMul(transform, shape->m_transform);
+    shape->getChildShape()->getAabb(childTransform, tolerance, bounds);
+}
+
+float hkpTransformShape::getMaximumProjection(hkVector4 const & direction) const
+{
+    hkVector4 localDir;
+    localDir._setRotatedInverseDir(m_transform.getRotation(), direction);
+    float len = getChildShape()->getMaximumProjection(localDir);
+    hkVector4 localPos;
+    localPos.setMul4(len, localDir);
+    hkVector4 worldPos;
+    worldPos._setTransformedPos(m_transform, localPos);
+    return worldPos.dot3(direction);
+}
+
+hkBool hkpTransformShape::castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const
+{
+    hkpTransformShape const * shape = this;
+    HK_MONITOR_TIMER("TtrcTransform");
+    hkpShapeRayCastInput newInput = input;
+    newInput.m_from._setTransformedInversePos(shape->m_transform, input.m_from);
+    newInput.m_to._setTransformedInversePos(shape->m_transform, input.m_to);
+    output.changeLevel(1);
+    hkBool hit = shape->getChildShape()->castRay(newInput, output);
+    output.changeLevel(-1);
+    if (hit)
+    {
+        hkVector4 normal;
+        *reinterpret_cast<__vector4 *>(&normal) = *reinterpret_cast<__vector4 const *>(&output.m_normal);
+        output.m_normal.setRotatedDir(shape->m_transform.getRotation(), normal);
+        output.setKey(0);
+    }
+    HK_MONITOR_TIMER("Et");
+    return hit;
+}
+
+void hkpTransformShape::castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const
+{
+    hkpTransformShape const * obj = this;
+    HK_MONITOR_TIMER("TtrcTransform");
+    hkpShapeRayCastInput newInput = input;
+    newInput.m_from._setTransformedInversePos(obj->m_transform, input.m_from);
+    newInput.m_to._setTransformedInversePos(obj->m_transform, input.m_to);
+    hkTransform childToWorld;
+    childToWorld.setMul(body.getTransform(), obj->m_transform);
+    __declspec(align(16)) hkpCdBody newCdBody(&body, &childToWorld);
+    hkpShape const * childShape = obj->getChildShape();
+    newCdBody.setShape(childShape, 0);
+    childShape->castRayWithCollector(newInput, newCdBody, collector);
+    HK_MONITOR_TIMER("Et");
+}
+
+void hkpTransformShape::calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const
+{
+    collector->addReferencedObject("ChildShape", getChildShape(), 0);
+    hkReferencedObject::calcContentStatistics(collector, &hkpShapeClass);
+}
+
+hkpShapeContainer const * hkpTransformShape::getContainer() const
+{
+    return &m_childShape;
+}
+
+int hkpTransformShape::calcSizeForSpu(CalcSizeForSpuInput const & input, int spuBufferSizeLeft) const
+{
+    int remaining = spuBufferSizeLeft - sizeof(hkpTransformShape);
+    int childSize = m_childShape.getChild()->calcSizeForSpu(input, remaining);
+    if (childSize < 0)
+    {
+#line 151
+        HK_WARN(0xad23432a, "hkpTransformShape child (" << hkGetShapeTypeName(getChildShape()->getType()) << ") cannot be processed on SPU.");
+        return -1;
+    }
+    if (childSize > remaining)
+    {
+#line 158
+        HK_WARN(0xad23432a, "hkpTransformShape child (" << hkGetShapeTypeName(getChildShape()->getType()) << ") will not fit on SPU.");
+        return -1;
+    }
+
+    if (m_childShape.getChild() == this + 1)
+    {
+        const_cast<hkpTransformShape *>(this)->m_childShapeSize = 0;
+        return childSize + sizeof(hkpTransformShape);
+    }
+    const_cast<hkpTransformShape *>(this)->m_childShapeSize = childSize;
+    return sizeof(hkpTransformShape);
+}
+
+void hkpTransformShape::operator delete(void * p)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+}
 
 /* ---------- private code */
 
@@ -122,4 +247,3 @@
 //{
 //    mangled_ppc("?setShape@hkpCdBody@@QAAXPBVhkpShape@@I@Z");
 //};
-

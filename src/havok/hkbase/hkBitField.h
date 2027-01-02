@@ -48,6 +48,20 @@ public:
     hkArray<unsigned int> m_words;
     int m_numBits;
 
+    int getNumWords() const { return m_words.getSize(); }
+    unsigned int const * getWords() const { return m_words.begin(); }
+    unsigned int getWord(int wordIndex) const
+    {
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/BitField/hkBitField.inl"
+#line 16
+        HK_ASSERT(0x38a87b3b, wordIndex >= 0 && wordIndex < getNumWords());
+#undef __FILE_HAVOK__
+#pragma pop_macro("__FILE_HAVOK__")
+        return m_words[wordIndex];
+    }
+
     int getSize() const;
     int get(int index) const;
 
@@ -58,6 +72,11 @@ private:
     void fillUnusedBits(int fillValue);
 };
 
+
+inline int hkBitField::getSize() const
+{
+    return m_numBits;
+}
 
 /* ---------- prototypes */
 

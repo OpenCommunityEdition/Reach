@@ -14,6 +14,7 @@ struct hkAabbUint32;
 class hkTransform;
 class hkRotation;
 class hkVector4;
+class hkStringBuf;
 
 __declspec(align(16)) union hkIntUnion64
 {
@@ -39,6 +40,11 @@ namespace hkVector4Util
     void dot3_1vs4(hkVector4 const & v, hkVector4 const & a0, hkVector4 const & a1, hkVector4 const & a2, hkVector4 const & a3, hkVector4 & dotsOut);
     void dot3_2vs2(hkVector4 const & a0, hkVector4 const & a1, hkVector4 const & b0, hkVector4 const & b1, hkVector4 & dotsOut);
     char const * toString3(hkVector4 const & v, class hkStringBuf & buf, char sep = ',');
+    char const * toString4(hkVector4 const & v, class hkStringBuf & buf, char sep = ',');
+    float getFloatToInt16FloorCorrection();
+    float getFloatToInt32FloorCorrection();
+    unsigned int packQuaternionIntoInt32(hkVector4 const & quaternion);
+    void convertToUint32(hkVector4 const & v, hkVector4 const & offset, hkVector4 const & scale, unsigned int * result);
     void dot3_3vs3(hkVector4 const & a0, hkVector4 const & a1, hkVector4 const & a2, hkVector4 const & b0, hkVector4 const & b1, hkVector4 const & b2, hkVector4 & dotsOut);
 }
 

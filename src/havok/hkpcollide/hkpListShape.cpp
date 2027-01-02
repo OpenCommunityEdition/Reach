@@ -1,6 +1,18 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkpcollide\hkpListShape.h"
+
+#include "havok/hkbase/hkBitField.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkbase/hkVector4Comparison.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkpcollide/hkpCollisionFilter.h"
+#include "havok/hkpcollide/hkpRayHitCollector.h"
+#undef HK_SOURCE_ROOT
 
 /* ---------- constants */
 
@@ -11,6 +23,278 @@
 /* ---------- globals */
 
 /* ---------- public code */
+
+#define __FILE_HAVOK__ ".\\Shape\\Compound\\Collection\\List\\hkpListShape.cpp"
+
+hkpListShape::hkpListShape(hkpShape const * const * shapes, int numShapes, ReferencePolicy policy)
+    : hkpShapeCollection(HK_SHAPE_LIST, COLLECTION_LIST)
+{
+    m_childInfo.reserve(4);
+    setShapes(shapes, numShapes, HK_NULL, policy);
+    for (int i = 0; i < 8; ++i)
+    {
+        m_enabledChildren[i] = 0xffffffff;
+    }
+    m_numDisabledChildren = 0;
+    m_flags = ALL_FLAGS_CLEAR;
+}
+
+hkpListShape::hkpListShape(hkFinishLoadedObjectFlag flag)
+    : hkpShapeCollection(flag), m_childInfo(flag)
+{
+    if (flag.m_finishing)
+    {
+        m_type = HK_SHAPE_LIST;
+        m_collectionType = COLLECTION_LIST;
+    }
+}
+
+hkpListShape::~hkpListShape()
+{
+    for (int i = 0; i < m_childInfo.getSize(); ++i)
+    {
+        m_childInfo[i].m_shape->removeReference();
+    }
+}
+
+void hkpListShape::setShapes(hkpShape const * const * shapes, int numShapes, unsigned int const * filterInfo, ReferencePolicy policy)
+{
+#line 121
+    HK_ASSERT2(0x282822c7, m_childInfo.getSize()==0, "You can only call setShapes once during construction.");
+    HK_ASSERT2(0x221e5b17, numShapes, "You cannot create a hkpListShape with no child shapes");
+    m_childInfo.setSize(numShapes);
+    for (int i = 0; i < numShapes; ++i)
+    {
+        if (shapes[i])
+        {
+            m_childInfo[i].m_shape = shapes[i];
+            m_childInfo[i].m_collisionFilterInfo = filterInfo ? filterInfo[i] : 0;
+            m_childInfo[i].m_numChildShapes = numShapes;
+            m_childInfo[i].m_shapeSize = 0;
+        }
+    }
+    if (policy == REFERENCE_POLICY_INCREMENT)
+    {
+        hkReferencedObject::addReferences(&m_childInfo[0].m_shape, m_childInfo.getSize(), sizeof(ChildInfo));
+    }
+    recalcAabbExtents();
+}
+
+void hkpListShape::disableChild(hkpShapeKey index)
+{
+#line 147
+    HK_ASSERT2(0xf0f34fe5, index < MAX_DISABLED_CHILDREN && int(index) < m_childInfo.getSize(), "You can only disable the first 256 children");
+    int const bitMask = ~(1 << (index & 31));
+    int const wordIndex = index >> 5;
+    int const oldVal = m_enabledChildren[wordIndex];
+    int const newVal = oldVal & bitMask;
+    if (oldVal != newVal)
+    {
+        m_enabledChildren[wordIndex] = newVal;
+        ++m_numDisabledChildren;
+    }
+}
+
+void hkpListShape::enableChild(hkpShapeKey index)
+{
+#line 162
+    HK_ASSERT2(0xf0f34fe6, index < MAX_DISABLED_CHILDREN && int(index) < m_childInfo.getSize(), "You can only disable the first 256 children");
+    int const bitMask = 1 << (index & 31);
+    int const wordIndex = index >> 5;
+    int const oldVal = m_enabledChildren[wordIndex];
+    int const newVal = oldVal | bitMask;
+    if (oldVal != newVal)
+    {
+        m_enabledChildren[wordIndex] = newVal;
+        --m_numDisabledChildren;
+    }
+}
+
+void hkpListShape::setEnabledChildren(hkBitField const & enabledChildren)
+{
+#line 177
+    HK_ASSERT2(0xf03465fe, enabledChildren.getSize() == m_childInfo.getSize(), "Your bitfield does not match the list shape");
+    HK_ASSERT2(0xf03465fe, enabledChildren.getSize() <= 256, "Your bitfield is too large, you can only disable 256 children");
+    for (int i = 0; i < enabledChildren.getNumWords(); ++i)
+    {
+        m_enabledChildren[i] = enabledChildren.getWord(i);
+    }
+    m_numDisabledChildren = static_cast<unsigned short>(m_childInfo.getSize() - hkBitField::countBits(enabledChildren.getWords(), enabledChildren.getNumWords()));
+}
+
+hkBool hkpListShape::castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const
+{
+    hkpListShape const * list = this;
+    HK_MONITOR_TIMER("TtrcList");
+    output.changeLevel(1);
+    hkpShapeKey hitKey = HK_INVALID_SHAPE_KEY;
+    if (!input.m_rayShapeCollectionFilter)
+    {
+        for (int i = 0; i < list->m_childInfo.getSize(); ++i)
+        {
+            if (list->isChildEnabled(i))
+            {
+                hkpShape const * shape = list->m_childInfo[i].m_shape;
+                if (shape->castRay(input, output))
+                {
+                    hitKey = i;
+                }
+            }
+        }
+    }
+    else
+    {
+        for (int i = 0; i < list->m_childInfo.getSize(); ++i)
+        {
+            if (list->isChildEnabled(i) &&
+                input.m_rayShapeCollectionFilter->isCollisionEnabled(input, *list, *list, i))
+            {
+                hkpShape const * shape = list->m_childInfo[i].m_shape;
+                if (shape->castRay(input, output))
+                {
+                    hitKey = i;
+                }
+            }
+        }
+    }
+    output.changeLevel(-1);
+    if (hitKey != HK_INVALID_SHAPE_KEY)
+    {
+        output.setKey(hitKey);
+    }
+    HK_MONITOR_TIMER("Et");
+    return hitKey != HK_INVALID_SHAPE_KEY;
+}
+
+void hkpListShape::castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const
+{
+    hkpListShape const * list = this;
+    HK_MONITOR_TIMER("TtrcList");
+    if (!input.m_rayShapeCollectionFilter)
+    {
+        for (int i = 0; i < list->m_childInfo.getSize(); ++i)
+        {
+            if (list->isChildEnabled(i))
+            {
+                hkpShape const * shape = list->m_childInfo[i].m_shape;
+                __declspec(align(16)) hkpCdBody child(&body);
+                child.setShape(shape, i);
+                shape->castRayWithCollector(input, child, collector);
+            }
+        }
+    }
+    else
+    {
+        for (int i = 0; i < list->m_childInfo.getSize(); ++i)
+        {
+            if (list->isChildEnabled(i) &&
+                input.m_rayShapeCollectionFilter->isCollisionEnabled(input, *list, *list, i))
+            {
+                hkpShape const * shape = list->m_childInfo[i].m_shape;
+                __declspec(align(16)) hkpCdBody child(&body);
+                child.setShape(shape, i);
+                shape->castRayWithCollector(input, child, collector);
+            }
+        }
+    }
+    HK_MONITOR_TIMER("Et");
+}
+
+void hkpListShape::getAabbImpl(hkTransform const & transform, float tolerance, hkAabb & bounds) const
+{
+    hkpListShape const * list = this;
+    if (list->m_aabbHalfExtents.compareLessThanEqual4(hkVector4::getZero()).allAreSet())
+    {
+        const_cast<hkpListShape *>(list)->recalcAabbExtents();
+    }
+    bounds.m_min.setAll(1.70141e+38f);
+    bounds.m_max.setNeg4(bounds.m_min);
+    {
+        hkAabb child;
+        for (int i = 0; i < list->m_childInfo.getSize(); ++i)
+        {
+            hkpShape const * shape = list->m_childInfo[i].m_shape;
+            shape->getAabb(transform, tolerance, child);
+            bounds.m_min.setMin4(bounds.m_min, child.m_min);
+            bounds.m_max.setMax4(bounds.m_max, child.m_max);
+        }
+    }
+}
+
+void hkpListShape::recalcAabbExtents()
+{
+    hkAabb bounds;
+    recalcAabbExtents(bounds);
+}
+
+void hkpListShape::recalcAabbExtents(hkAabb & bounds)
+{
+    m_childInfo[0].m_shape->getAabb(hkTransform::getIdentity(), 0.0f, bounds);
+    hkAabb child;
+    for (int i = 1; i < m_childInfo.getSize(); ++i)
+    {
+        m_childInfo[i].m_shape->getAabb(hkTransform::getIdentity(), 0.0f, child);
+        bounds.m_min.setMin4(bounds.m_min, child.m_min);
+        bounds.m_max.setMax4(bounds.m_max, child.m_max);
+    }
+    bounds.getCenter(m_aabbCenter);
+    bounds.getHalfExtents(m_aabbHalfExtents);
+}
+
+hkpShape const * hkpListShape::getChildShape(hkpShapeKey key, hkpShapeBuffer & buffer) const
+{
+    hkpListShape const * list = this;
+    return list->m_childInfo[key].m_shape;
+}
+
+unsigned int hkpListShape::getCollisionFilterInfo(hkpShapeKey key) const
+{
+    hkpListShape const * list = this;
+    return list->m_childInfo[key].m_collisionFilterInfo;
+}
+
+void hkpListShape::setCollisionFilterInfo(hkpShapeKey key, unsigned int info)
+{
+    m_childInfo[key].m_collisionFilterInfo = info;
+}
+
+void hkpListShape::calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const
+{
+    collector->addArray("ChildPtrs", m_childInfo);
+    for (int i = 0; i < m_childInfo.getSize(); ++i)
+    {
+        collector->addReferencedObject("Child", m_childInfo[i].m_shape, 0);
+    }
+    hkpShapeCollection::calcContentStatistics(collector, &hkpShapeCollectionClass);
+}
+
+int hkpListShape::calcSizeForSpu(CalcSizeForSpuInput const & input, int spuBufferSizeLeft) const
+{
+    if (input.m_useCollectionCollectionAgent && m_childInfo.getSize() > 252)
+    {
+#line 885
+        HK_WARN(0x0f0345d7, "This ListShape has too many children to be processed on the SPU using the collection collection agent");
+        return -1;
+    }
+    if (m_childInfo.getSize() >= 4095)
+    {
+#line 891
+        HK_WARN(0x0f0345d1, "This ListShape has too many children to be processed on the SPU");
+        return -1;
+    }
+    for (int i = 0; i < m_childInfo.getSize(); ++i)
+    {
+        const_cast<ChildInfo &>(m_childInfo[i]).m_shapeSize = m_childInfo[i].m_shape->calcSizeForSpu(input, 256);
+        const_cast<ChildInfo &>(m_childInfo[i]).m_numChildShapes = m_childInfo.getSize();
+        if (m_childInfo[i].m_shapeSize == -1)
+        {
+#line 902
+            HK_WARN(0xdbc05911, "Listshape child " << i << " cannot be processed on SPU.");
+            return -1;
+        }
+    }
+    return sizeof(hkpListShape);
+}
 
 /* ---------- private code */
 

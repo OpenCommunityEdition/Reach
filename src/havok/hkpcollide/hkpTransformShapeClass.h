@@ -24,6 +24,9 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
     static void * operator new(unsigned int size, void * storage);
+    static void operator delete(void * p);
+    hkpTransformShape(hkpShape const * childShape, hkTransform const & transform);
+    void setTransform(hkTransform const & transform);
 
     explicit hkpTransformShape(hkFinishLoadedObjectFlag flag)
         : hkpShape(flag), m_childShape(flag)

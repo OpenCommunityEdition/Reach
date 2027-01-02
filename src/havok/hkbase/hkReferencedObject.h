@@ -58,6 +58,15 @@ public:
     static void unlockAll();
     static hkCriticalSection * getLockCriticalSection();
     static void addReferences(hkReferencedObject const * const * objects, int count, int stride);
+    template<typename T>
+    static void addReferences(T const * const * objects, int count, int stride)
+    {
+        addReferences(reinterpret_cast<hkReferencedObject const * const *>(objects), count, stride);
+        if (count > 0)
+        {
+            objects[0]->iMustBeDerivedFromReferencedObject();
+        }
+    }
     static void removeReferences(hkReferencedObject const * const * objects, int count, int stride);
     template<typename T>
     static inline void removeReferences(T const * const * objects, int numObjects, int pointerStriding = sizeof(T *))

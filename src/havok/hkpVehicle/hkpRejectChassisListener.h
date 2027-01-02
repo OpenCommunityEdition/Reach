@@ -14,6 +14,8 @@ class hkpCollidable;
 struct hkpCollidableAddedEvent;
 struct hkpCollidableRemovedEvent;
 
+#ifndef __HKP_PHANTOM_OVERLAP_LISTENER_DEFINED__
+#define __HKP_PHANTOM_OVERLAP_LISTENER_DEFINED__
 struct hkpCollidableAddedEvent
 {
     hkpPhantom const * m_phantom;
@@ -29,6 +31,13 @@ public:
     virtual void collidableRemovedCallback(hkpCollidableRemovedEvent const & event) = 0;
     virtual ~hkpPhantomOverlapListener();
 };
+struct hkpCollidableRemovedEvent
+{
+    hkpPhantom const * m_phantom;
+    hkpCollidable const * m_collidable;
+    hkBool m_collidableWasAdded;
+};
+#endif // __HKP_PHANTOM_OVERLAP_LISTENER_DEFINED__
 
 class hkpRejectChassisListener : public hkReferencedObject, public hkpPhantomOverlapListener
 {

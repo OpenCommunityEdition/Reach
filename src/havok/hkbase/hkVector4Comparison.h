@@ -22,6 +22,12 @@ public:
     void set(Mask mask);
     int anyIsSet(Mask mask) const;
     int allAreSet(Mask mask) const;
+    int allAreSet() const
+    {
+        unsigned int condition;
+        __vcmpequwR(m_mask, __vspltisw(-1), &condition);
+        return condition & 0x80;
+    }
     void setAnd(hkVector4Comparison const & a, hkVector4Comparison const & b);
     int getMask() const;
 

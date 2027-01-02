@@ -8,6 +8,7 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkError.h"
 #include "havok/hkbase/hkVector4.h"
 #include "havok/hkpcollide/hkpCdBodyClass.h"
 
@@ -69,6 +70,18 @@ protected:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline void hkpShapeRayCastOutput::changeLevel(int delta)
+{
+    if (!(unsigned(m_shapeKeyIndex + delta) < MAX_HIERARCHY_DEPTH) &&
+        hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+            0x7ee30341, "unsigned(m_shapeKeyIndex+delta) < MAX_HIERARCHY_DEPTH",
+            "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Shape/Query/hkpShapeRayCastOutput.inl", 29))
+    {
+        __debugbreak();
+    }
+    m_shapeKeyIndex += delta;
+}
 
 #endif // __HKPRAYHITCOLLECTOR_H__
 

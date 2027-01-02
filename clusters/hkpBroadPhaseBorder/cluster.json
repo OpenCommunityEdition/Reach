@@ -1,0 +1,167 @@
+{
+  "cluster": "hkpBroadPhaseBorder",
+  "description": "havok/hkpdynamics/hkpBroadPhaseBorder.cpp (21 functions, 4928 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpVehicle/hkpRejectChassisListener.h",
+    "src/havok/hkpcollide/hkpTypedBroadPhaseHandleClass.h",
+    "src/havok/hkpdynamics/hkpBroadPhaseBorder.h",
+    "src/havok/hkpdynamics/hkpSimpleShapePhantom.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkpBroadPhaseBorder@@QAA@PAVhkpWorld@@W4BroadPhaseBorderBehaviour@hkpWorldCinfo@@VhkBool@@@Z",
+      "symbol": "??0hkpBroadPhaseBorder@@QAA@PAVhkpWorld@@W4BroadPhaseBorderBehaviour@hkpWorldCinfo@@VhkBool@@@Z",
+      "rva": "0x84658050",
+      "size_bytes": 2256,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "??1hkpBroadPhaseBorder@@UAA@XZ",
+      "symbol": "??1hkpBroadPhaseBorder@@UAA@XZ",
+      "rva": "0x84658920",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "?collidableAddedCallback@hkpBroadPhaseBorder@@UAAXABUhkpCollidableAddedEvent@@@Z",
+      "symbol": "?collidableAddedCallback@hkpBroadPhaseBorder@@UAAXABUhkpCollidableAddedEvent@@@Z",
+      "rva": "0x84658a30",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "?collidableRemovedCallback@hkpBroadPhaseBorder@@UAAXABUhkpCollidableRemovedEvent@@@Z",
+      "symbol": "?collidableRemovedCallback@hkpBroadPhaseBorder@@UAAXABUhkpCollidableRemovedEvent@@@Z",
+      "rva": "0x84658ad8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "?postSimulationCallback@hkpBroadPhaseBorder@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?postSimulationCallback@hkpBroadPhaseBorder@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x84658ae8",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "?hkpBroadPhaseBorder_EntityCmpLess@@YA_NPBVhkpEntity@@0@Z",
+      "symbol": "?hkpBroadPhaseBorder_EntityCmpLess@@YA_NPBVhkpEntity@@0@Z",
+      "rva": "0x84658c18",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "?maxPositionExceededCallback@hkpBroadPhaseBorder@@UAAXPAVhkpEntity@@@Z",
+      "symbol": "?maxPositionExceededCallback@hkpBroadPhaseBorder@@UAAXPAVhkpEntity@@@Z",
+      "rva": "0x84658c68",
+      "size_bytes": 548,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "?worldDeletedCallback@hkpBroadPhaseBorder@@UAAXPAVhkpWorld@@@Z",
+      "symbol": "?worldDeletedCallback@hkpBroadPhaseBorder@@UAAXPAVhkpWorld@@@Z",
+      "rva": "0x84658e90",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "?deactivate@hkpBroadPhaseBorder@@UAAXXZ",
+      "symbol": "?deactivate@hkpBroadPhaseBorder@@UAAXXZ",
+      "rva": "0x84658f30",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "merged_84659048",
+      "symbol": "merged_84659048",
+      "rva": "0x84659048",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "??0hkpPhantomOverlapListener@@QAA@XZ",
+      "symbol": "??0hkpPhantomOverlapListener@@QAA@XZ",
+      "rva": "0x84659090",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "merged_846590B0",
+      "symbol": "merged_846590B0",
+      "rva": "0x846590b0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "??1hkpPhantomOverlapListener@@UAA@XZ",
+      "symbol": "??1hkpPhantomOverlapListener@@UAA@XZ",
+      "rva": "0x846590f8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "??$quickSort@PAVhkpEntity@@P6A_NPBV1@0@Z@hkAlgorithm@@YAXPAPAVhkpEntity@@HP6A_NPBV1@1@Z@Z",
+      "symbol": "??$quickSort@PAVhkpEntity@@P6A_NPBV1@0@Z@hkAlgorithm@@YAXPAPAVhkpEntity@@HP6A_NPBV1@1@Z@Z",
+      "rva": "0x84659110",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "??$removeReferences@VhkpEntity@@@hkReferencedObject@@SAXPBQBVhkpEntity@@HH@Z",
+      "symbol": "??$removeReferences@VhkpEntity@@@hkReferencedObject@@SAXPBQBVhkpEntity@@HH@Z",
+      "rva": "0x84659170",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "??$quickSortRecursive@PAVhkpEntity@@P6A_NPBV1@0@Z@hkAlgorithm@@YAXPAPAVhkpEntity@@HHP6A_NPBV1@1@Z@Z",
+      "symbol": "??$quickSortRecursive@PAVhkpEntity@@P6A_NPBV1@0@Z@hkAlgorithm@@YAXPAPAVhkpEntity@@HHP6A_NPBV1@1@Z@Z",
+      "rva": "0x846591c0",
+      "size_bytes": 428,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "??_EhkpBroadPhaseBorder@@W7AAPAXI@Z",
+      "symbol": "??_EhkpBroadPhaseBorder@@W7AAPAXI@Z",
+      "rva": "0x84659370",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "??_EhkpBroadPhaseBorder@@WM@AAPAXI@Z",
+      "symbol": "??_EhkpBroadPhaseBorder@@WM@AAPAXI@Z",
+      "rva": "0x84659378",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "??_EhkpBroadPhaseBorder@@WBA@AAPAXI@Z",
+      "symbol": "??_EhkpBroadPhaseBorder@@WBA@AAPAXI@Z",
+      "rva": "0x84659380",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "?setType@hkpTypedBroadPhaseHandle@@IAAXH@Z",
+      "symbol": "?setType@hkpTypedBroadPhaseHandle@@IAAXH@Z",
+      "rva": "0x84659388",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    },
+    {
+      "name": "?iMustBeDerivedFromReferencedObject@hkpEntity@@QBAPBVhkReferencedObject@@XZ",
+      "symbol": "?iMustBeDerivedFromReferencedObject@hkpEntity@@QBAPBVhkReferencedObject@@XZ",
+      "rva": "0x846593a8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpBroadPhaseBorder.cpp"
+    }
+  ]
+}

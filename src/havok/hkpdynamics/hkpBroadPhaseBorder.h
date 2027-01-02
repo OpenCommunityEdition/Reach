@@ -12,6 +12,7 @@
 #include "havok/hkbase/hkReferencedObject.h"
 #include "havok/hkpdynamics/hkpWorldCinfo.h"
 #include "havok/hkpdynamics/hkpWorldCallbackUtil.h"
+#include "havok/hkpVehicle/hkpRejectChassisListener.h"
 #include "havok/hkpdynamics/hkpSimpleShapePhantom.h"
 #include "havok/hkputilities/hkpContactPointViewer.h"
 #include "havok/hkpdynamics/hkpPhantom.h"
@@ -26,6 +27,11 @@ class hkpBroadPhaseBorder
     , public hkpWorldPostSimulationListener
 {
 public:
+    static void operator delete(void * p)
+    {
+        hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
     static void * operator new(unsigned int nbytes)
     {
         extern void HK_ASSERT_OBJECT_SIZE_OK_FUNC(unsigned int size);

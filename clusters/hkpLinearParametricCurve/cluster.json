@@ -1,0 +1,158 @@
+{
+  "cluster": "hkpLinearParametricCurve",
+  "description": "havok/hkpdynamics/hkpLinearParametricCurve.cpp (20 functions, 4604 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpLinearParametricCurve.h",
+    "src/havok/hkpdynamics/hkpParametricCurve.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkpLinearParametricCurve@@QAA@XZ",
+      "symbol": "??0hkpLinearParametricCurve@@QAA@XZ",
+      "rva": "0x84674838",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?getPoint@hkpLinearParametricCurve@@UBAXMAAVhkVector4@@@Z",
+      "symbol": "?getPoint@hkpLinearParametricCurve@@UBAXMAAVhkVector4@@@Z",
+      "rva": "0x846748d8",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?setClosedLoop@hkpLinearParametricCurve@@QAAXVhkBool@@@Z",
+      "symbol": "?setClosedLoop@hkpLinearParametricCurve@@QAAXVhkBool@@@Z",
+      "rva": "0x846749f0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?isClosedLoop@hkpLinearParametricCurve@@UBA?AVhkBool@@XZ",
+      "symbol": "?isClosedLoop@hkpLinearParametricCurve@@UBA?AVhkBool@@XZ",
+      "rva": "0x84674a08",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?getNearestPoint@hkpLinearParametricCurve@@UBAMMABVhkVector4@@AAV2@@Z",
+      "symbol": "?getNearestPoint@hkpLinearParametricCurve@@UBAMMABVhkVector4@@AAV2@@Z",
+      "rva": "0x84674a28",
+      "size_bytes": 1264,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?getTangent@hkpLinearParametricCurve@@UBAXMAAVhkVector4@@@Z",
+      "symbol": "?getTangent@hkpLinearParametricCurve@@UBAXMAAVhkVector4@@@Z",
+      "rva": "0x84674f18",
+      "size_bytes": 716,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?getStart@hkpLinearParametricCurve@@UBAMXZ",
+      "symbol": "?getStart@hkpLinearParametricCurve@@UBAMXZ",
+      "rva": "0x846751e8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?getEnd@hkpLinearParametricCurve@@UBAMXZ",
+      "symbol": "?getEnd@hkpLinearParametricCurve@@UBAMXZ",
+      "rva": "0x846751f8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?getLengthFromStart@hkpLinearParametricCurve@@UBAMM@Z",
+      "symbol": "?getLengthFromStart@hkpLinearParametricCurve@@UBAMM@Z",
+      "rva": "0x84675240",
+      "size_bytes": 324,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?getBinormal@hkpLinearParametricCurve@@UBAXMAAVhkVector4@@@Z",
+      "symbol": "?getBinormal@hkpLinearParametricCurve@@UBAXMAAVhkVector4@@@Z",
+      "rva": "0x84675388",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?addPoint@hkpLinearParametricCurve@@QAAXABVhkVector4@@@Z",
+      "symbol": "?addPoint@hkpLinearParametricCurve@@QAAXABVhkVector4@@@Z",
+      "rva": "0x84675430",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?getSmoothingFactor@hkpLinearParametricCurve@@QBAMXZ",
+      "symbol": "?getSmoothingFactor@hkpLinearParametricCurve@@QBAMXZ",
+      "rva": "0x84675568",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?setSmoothingFactor@hkpLinearParametricCurve@@QAAXM@Z",
+      "symbol": "?setSmoothingFactor@hkpLinearParametricCurve@@QAAXM@Z",
+      "rva": "0x84675578",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?getPointsToDraw@hkpLinearParametricCurve@@UBAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getPointsToDraw@hkpLinearParametricCurve@@UBAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84675590",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?transformPoints@hkpLinearParametricCurve@@UAAXABVhkTransform@@@Z",
+      "symbol": "?transformPoints@hkpLinearParametricCurve@@UAAXABVhkTransform@@@Z",
+      "rva": "0x846755c8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?clone@hkpLinearParametricCurve@@UAAPAVhkpParametricCurve@@XZ",
+      "symbol": "?clone@hkpLinearParametricCurve@@UAAPAVhkpParametricCurve@@XZ",
+      "rva": "0x84675670",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "??0hkpParametricCurve@@IAA@XZ",
+      "symbol": "??0hkpParametricCurve@@IAA@XZ",
+      "rva": "0x846757e0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "??2hkpParametricCurve@@SAPAXI@Z",
+      "symbol": "??2hkpParametricCurve@@SAPAXI@Z",
+      "rva": "0x84675820",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@MUhkContainerHeapAllocator@@@@QAAXABM@Z",
+      "symbol": "?pushBack@?$hkArray@MUhkContainerHeapAllocator@@@@QAAXABM@Z",
+      "rva": "0x84675888",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@M@@QAAXAAVhkMemoryAllocator@@ABM@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@M@@QAAXAAVhkMemoryAllocator@@ABM@Z",
+      "rva": "0x846758e8",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpLinearParametricCurve.cpp"
+    }
+  ]
+}

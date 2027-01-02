@@ -9,7 +9,12 @@ struct hkContainerHeapAllocator;
 
 class hkpParametricCurve : public hkReferencedObject
 {
+protected:
+    hkpParametricCurve();
+
 public:
+    static void * operator new(unsigned int size);
+
     static hkClass const & staticClass();
 
     static void * operator new(unsigned int, void * storage)

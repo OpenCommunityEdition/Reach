@@ -22,6 +22,12 @@ public:
     {
     }
 
+    hkpLinearParametricCurve();
+    void setClosedLoop(hkBool closed);
+    void addPoint(hkVector4 const & point);
+    float getSmoothingFactor() const;
+    void setSmoothingFactor(float factor);
+
     virtual void getPoint(float t, hkVector4 & pointOnCurve) const;
     virtual float getNearestPoint(float t, hkVector4 const & nearPoint, hkVector4 & pointOnCurve) const;
     virtual void getTangent(float t, hkVector4 & tangent) const;
@@ -44,6 +50,11 @@ public:
 
 
 /* ---------- prototypes */
+
+namespace hkVector4Util
+{
+    void calculatePerpendicularVector(hkVector4 const & vector, hkVector4 & perpendicular);
+}
 
 /* ---------- globals */
 

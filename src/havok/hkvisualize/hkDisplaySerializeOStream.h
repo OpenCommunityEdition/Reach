@@ -10,6 +10,7 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkGeometryClass.h"
 #include "havok/hkbase/hkArrayUtil.h"
 #include "havok/hkbase/hkOArchive.h"
 
@@ -31,6 +32,10 @@ public:
     }
 
 
+    static void operator delete(void * pointer);
+    static unsigned int computeBytesRequired(hkGeometry const & geometry);
+    void writeTriangle(hkGeometry::Triangle const & triangle);
+    void writeGeometry(hkGeometry const & geometry);
     static unsigned int computeBytesRequired(hkDisplayGeometry * geometry);
     void writeDisplayGeometry(hkDisplayGeometry * geometry);
     void writeQuadVector4(hkVector4 const & vector);

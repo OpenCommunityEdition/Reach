@@ -61,5 +61,17 @@ inline hkpCdBody::hkpCdBody(hkpShape const * shape, hkTransform const * transfor
     m_shapeKey = 0xffffffff;
 }
 
+inline hkpCdBody::hkpCdBody(hkpCdBody const * parent, hkTransform const * transform)
+    : m_parent(parent)
+{
+    m_motion = transform;
+}
+
+inline void hkpCdBody::setShape(hkpShape const * shape, unsigned int key)
+{
+    m_shape = shape;
+    m_shapeKey = key;
+}
+
 #endif // __HKPCDBODYCLASS_H__
 

@@ -15,6 +15,9 @@ class hkDisplaySphere : public hkDisplayGeometry
 {
 public:
     hkDisplaySphere(hkSphere const & sphere, int thetaRes, int phiRes);
+    void getSphere(hkSphere & sphere) { sphere = m_sphere; }
+    int getXRes() { return m_thetaRes; }
+    int getYRes() { return m_phiRes; }
     virtual void buildGeometry();
     virtual void getWireframeGeometry(hkArray<hkVector4> & lines);
 

@@ -11,14 +11,31 @@
 #include "havok/hkpdynamics/hkpConstraintData.h"
 #include "havok/hkpdynamics/hkpConstraintAtom.h"
 #include "havok/hkbase/hkError.h"
+#include "havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h"
 
 class hkpWheelConstraintData : public hkpConstraintData
 {
 public:
     hkpWheelConstraintData();
+    void setInWorldSpace(hkTransform const & bodyA, hkTransform const & bodyB, hkVector4 const & pivot, hkVector4 const & axleW, hkVector4 const & suspensionAxisW, hkVector4 const & steeringAxisW);
+    void setInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB, hkVector4 const & axleA, hkVector4 const & axleB, hkVector4 const & suspensionAxisB, hkVector4 const & steeringAxisB);
+    void setSteeringAngle(float angle);
+
+    struct Runtime
+    {
+        hkpSolverResults m_solverResults[6];
+    };
 
     struct Atoms
     {
+        Atoms()
+        {
+            for (hkUint8 * ptr = reinterpret_cast<hkUint8 *>(m_lin2.next());
+                ptr < reinterpret_cast<hkUint8 *>(&m_steeringBase); *(ptr++) = 0)
+            {
+            }
+        }
+
         hkpConstraintAtom const * getAtoms() const;
         int getSizeOfAllAtoms() const;
 

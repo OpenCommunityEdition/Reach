@@ -380,6 +380,7 @@ struct hkpAngMotorConstraintAtom : public hkpConstraintAtom
         }
         return storage;
     }
+    hkpAngMotorConstraintAtom();
     explicit hkpAngMotorConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     hkBool m_isEnabled;
@@ -655,6 +656,8 @@ struct hkpLinSoftConstraintAtom : public hkpConstraintAtom
 {
     hkpConstraintAtom * next() const { return const_cast<hkpLinSoftConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
+
+    hkpLinSoftConstraintAtom();
 
     static hkClass const & staticClass();
     static void * operator new(unsigned int n, void * storage)

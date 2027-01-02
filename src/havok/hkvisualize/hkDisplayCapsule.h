@@ -14,6 +14,11 @@ class hkDisplayCapsule : public hkDisplayGeometry
 {
 public:
     hkDisplayCapsule(hkVector4 const & a, hkVector4 const & b, float radius, int heightSegments, int sides);
+    hkVector4 const & getTop() { return m_a; }
+    hkVector4 const & getBottom() { return m_b; }
+    float getRadius() { return m_radius; }
+    int getNumHeightSamples() { return m_sides; }
+    int getNumSides() { return m_heightSegments; }
     virtual void getWireframeGeometry(hkArray<hkVector4> & lines);
     virtual void buildGeometry();
 

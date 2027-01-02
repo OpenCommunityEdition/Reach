@@ -21,7 +21,7 @@ public:
     }
     operator float() const;
 
-private:
+public:
     unsigned char m_value;
 };
 

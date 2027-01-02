@@ -33,6 +33,7 @@ struct hkpSerializedSubTrack1nInfo;
 struct hkpSerializedTrack1nInfo
 {
     static hkClass const & staticClass();
+    static void * operator new(unsigned int size);
     static void * operator new(unsigned int n, void * p)
     {
 #line 35
@@ -46,7 +47,9 @@ struct hkpSerializedTrack1nInfo
             hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpSerializedTrack1nInfo));
         }
     }
+    hkpSerializedTrack1nInfo() {}
     hkpSerializedTrack1nInfo(hkFinishLoadedObjectFlag f) : m_sectors(f), m_subTracks(f) {}
+    hkBool isEmpty() const;
     ~hkpSerializedTrack1nInfo();
 
     hkArray<hkpAgent1nSector *> m_sectors;
@@ -56,6 +59,7 @@ struct hkpSerializedTrack1nInfo
 struct hkpSerializedSubTrack1nInfo : public hkpSerializedTrack1nInfo
 {
     static hkClass const & staticClass();
+    static void * operator new(unsigned int size);
     static void * operator new(unsigned int n, void * p)
     {
 #line 52
@@ -69,6 +73,7 @@ struct hkpSerializedSubTrack1nInfo : public hkpSerializedTrack1nInfo
             hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpSerializedSubTrack1nInfo));
         }
     }
+    hkpSerializedSubTrack1nInfo() : m_sectorIndex(-1) {}
     hkpSerializedSubTrack1nInfo(hkFinishLoadedObjectFlag f) : hkpSerializedTrack1nInfo(f) {}
     int m_sectorIndex;
     int m_offsetInSector;
@@ -77,6 +82,7 @@ struct hkpSerializedSubTrack1nInfo : public hkpSerializedTrack1nInfo
 struct hkpSerializedAgentNnEntry : public hkReferencedObject
 {
     static hkClass const & staticClass();
+    static void * operator new(unsigned int size);
     static void * operator new(unsigned int, void * p)
     {
         return p;
@@ -86,6 +92,7 @@ struct hkpSerializedAgentNnEntry : public hkReferencedObject
         hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
         hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
     }
+    hkpSerializedAgentNnEntry();
     hkpSerializedAgentNnEntry(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_atom(f), m_propertiesStream(f), m_contactPoints(f), m_cpIdMgr(f), m_trackInfo(f)
     {
         if (f.m_finishing)

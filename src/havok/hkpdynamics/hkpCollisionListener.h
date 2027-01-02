@@ -43,7 +43,11 @@ class hkpContactPointProperties : public hkpSolverResults, public hkContactPoint
 public:
     unsigned int * getStartOfExtendedUserData(hkpSimpleContactConstraintAtom const * atom);
 
-    float m_internalData;
+    union
+    {
+        float m_internalData;
+        float m_internalDataA;
+    };
 };
 #else
 class hkpContactPointProperties
@@ -78,7 +82,7 @@ public:
 class hkpContactPointEvent : public hkpCollisionEvent
 {
 public:
-    enum Type { TYPE_TOI, TYPE_MANIFOLD, TYPE_EXPAND_MANIFOLD, TYPE_MANIFOLD_AT_END_OF_STEP };
+    enum Type { TYPE_TOI, TYPE_MANIFOLD, TYPE_EXPAND_MANIFOLD, TYPE_MANIFOLD_AT_END_OF_STEP, TYPE_MANIFOLD_FROM_SAVED_CONTACT_POINT };
 
     hkpContactPointEvent(CallbackSource source, hkpRigidBody * a, hkpRigidBody * b, hkpSimpleConstraintContactMgr * mgr,
         Type type, hkContactPoint * point, hkpContactPointProperties * props, float * velocity, float * rotateNormal,

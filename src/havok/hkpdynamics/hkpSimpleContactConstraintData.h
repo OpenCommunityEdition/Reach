@@ -94,6 +94,7 @@ struct hkpSimpleContactConstraintAtom : public hkpConstraintAtom
         }
         return storage;
     }
+    hkpSimpleContactConstraintAtom();
     explicit hkpSimpleContactConstraintAtom(hkFinishLoadedObjectFlag flag);
 
     hkContactPoint * getContactPoints() const;

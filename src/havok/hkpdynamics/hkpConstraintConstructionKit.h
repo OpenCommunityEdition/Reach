@@ -29,6 +29,7 @@ struct hkpConstraintInfo
     void clear();
     void addHeader();
     void add(hkpConstraintInfo const & other);
+    void sub(hkpConstraintInfo const & other);
     void merge(hkpConstraintInfo const & other);
 };
 

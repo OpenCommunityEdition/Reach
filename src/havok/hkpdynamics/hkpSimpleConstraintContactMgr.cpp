@@ -451,7 +451,7 @@ hkpRigidBody * hkpSimpleConstraintContactMgr::setContactPointProperties(hkpCdBod
     hkpMaterial & materialB = entityB->getMaterial();
     properties->setFriction(hkpMaterial::getCombinedFriction(matPtrA.getFriction(), materialB.getFriction()));
     properties->setRestitution(hkpMaterial::getCombinedRestitution(matPtrA.getRestitution(), materialB.getRestitution()));
-    properties->m_maxImpulse = 0;
+    properties->m_maxImpulse.m_value = 0;
 
     hkpRigidBody * cdBodyA = static_cast<hkpRigidBody *>(a.getRootCollidable()->getOwner());
     hkpSimpleContactConstraintAtom * localAtom = m_contactConstraintData.m_atom;

@@ -6,6 +6,7 @@
 
 #include "havok/hkbase/hkArrayUtil.h"
 #include "havok/hkbase/hkBaseTypes.h"
+#include "havok/hkbase/hkError.h"
 #include "havok/hkbase/hkMemoryRouter.h"
 
 /* ---------- constants */
@@ -17,6 +18,7 @@ class hkpJacobianSchema;
 class hkpSimulationIsland;
 class hkpVelocityAccumulator;
 struct hkpBuildJacobianTask;
+struct hkpBuildJacobianTaskHeader;
 struct hkpSolveConstraintBatchTask;
 struct hkpSolverElemTemp;
 struct hkpSolverResults;
@@ -41,7 +43,25 @@ struct hkpBuildJacobianTaskCollection
 
 struct __declspec(align(16)) hkpSolveConstraintBatchTask
 {
-    hkpSolveConstraintBatchTask();
+    hkpSolveConstraintBatchTask()
+    {
+        m_nextTask = HK_NULL;
+        m_isLastTaskInBatch = false;
+        m_numNextBatchTasks = 0;
+        m_firstTaskOfNextBatch = HK_NULL;
+    }
+
+    static void * operator new(unsigned int nbytes)
+    {
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/Constraint/Setup/hkpConstraintSolverSetup.h"
+#line 257
+        HK_ASSERT(0x6c787b7f, nbytes == sizeof(hkpSolveConstraintBatchTask));
+#pragma pop_macro("__FILE_HAVOK__")
+        void * memory = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return memory;
+    }
 
     static void operator delete(void * p)
     {
@@ -52,14 +72,18 @@ struct __declspec(align(16)) hkpSolveConstraintBatchTask
     }
 
     hkpSolveConstraintBatchTask * m_nextTask;
-    int m_numSchemas;
+    hkpBuildJacobianTaskHeader const * m_taskHeader;
     hkpVelocityAccumulator * m_accumulators;
     hkpJacobianSchema * m_schemas;
     hkpSolverElemTemp * m_elemTemp;
-    int m_numElemTemp;
+    int m_schemasSize;
     int m_elemTempSize;
     hkBool m_isLastTaskInBatch;
-    hkUint16 m_numNextBatchTasks;
+    union
+    {
+        hkUint16 m_numNextBatchTasks;
+        hkUint16 m_sizeOfNextBatch;
+    };
     hkpSolveConstraintBatchTask * m_firstTaskOfNextBatch;
 };
 
@@ -75,6 +99,18 @@ struct __declspec(align(16)) hkpBuildJacobianTaskHeader
 {
     hkpBuildJacobianTaskHeader();
     ~hkpBuildJacobianTaskHeader();
+
+    static void * operator new(unsigned int nbytes)
+    {
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/Constraint/Setup/hkpConstraintSolverSetup.h"
+#line 153
+        HK_ASSERT(0x6c787b7f, nbytes == sizeof(hkpBuildJacobianTaskHeader));
+#pragma pop_macro("__FILE_HAVOK__")
+        void * memory = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return memory;
+    }
 
     static void operator delete(void * p)
     {
@@ -101,7 +137,11 @@ struct __declspec(align(16)) hkpBuildJacobianTaskHeader
     hkUint16 m_numApplyGravityJobs;
     hkUint16 m_numIntegrateVelocitiesJobs;
     hkpJacobianSchema * m_jacobiansBase;
-    hkpSolverElemTemp * m_solverElemTempBase;
+    union
+    {
+        hkpSolverElemTemp * m_solverElemTempBase;
+        hkpSolverElemTemp * m_solverTempBase;
+    };
     int m_numSolverResults;
     int m_numSolverElemTemps;
     hkpSolverResults * m_solverResultsBase;
@@ -113,6 +153,18 @@ struct __declspec(align(16)) hkpBuildJacobianTaskHeader
     hkArray<hkpSimulationIsland *> m_newSplitIslands;
     hkpBuildJacobianTaskCollection m_tasks;
     hkpSolveJacobiansTaskCollection m_solveTasks;
+};
+
+class hkStepInfo;
+struct hkpSolverInfo;
+class hkpConstraintQueryIn;
+
+class hkpConstraintSolverSetup
+{
+public:
+    static int calcBufferSize(hkpSimulationIsland & island);
+    static int calcBufferOffsetsForSolve(hkpSimulationIsland const & island, char * buffer, int bufferSize, hkpBuildJacobianTaskHeader & taskHeader);
+    static int solve(hkStepInfo const & stepInfo, hkpSolverInfo const & solverInfo, hkpConstraintQueryIn & constraintQueryIn, hkpSimulationIsland & island, void * buffer, int bufferSize, hkpEntity *const * entities, int numEntities);
 };
 
 /* ---------- prototypes */

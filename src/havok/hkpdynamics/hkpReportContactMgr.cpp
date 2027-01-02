@@ -135,8 +135,8 @@ hkpContactMgr::Type hkpReportContactMgr::getType() const
 
 void hkContactPointMaterial::reset()
 {
-    m_friction = 0;
-    m_maxImpulse = 0;
+    m_friction.m_value = 0;
+    m_maxImpulse.m_value = 0;
     m_restitution = 0;
     m_flags = CONTACT_IS_NEW;
 }

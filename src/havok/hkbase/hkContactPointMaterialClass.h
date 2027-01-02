@@ -8,6 +8,7 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkBaseTypes.h"
 #include "havok/hkbase/hkClass.h"
 #include "havok/hkbase/hkClassEnum.h"
 
@@ -37,9 +38,9 @@ public:
     float getMaxImpulsePerStep();
 
     unsigned int m_userData;
-    unsigned char m_friction;
+    hkUFloat8 m_friction;
     unsigned char m_restitution;
-    unsigned char m_maxImpulse;
+    hkUFloat8 m_maxImpulse;
     unsigned char m_flags;
 };
 

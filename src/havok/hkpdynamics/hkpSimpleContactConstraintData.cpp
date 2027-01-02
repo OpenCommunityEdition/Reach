@@ -53,7 +53,7 @@ unsigned short hkpSimpleContactConstraintData::allocateContactPoint(
     pCpp->asProperties()->init();
     unsigned char * matFlags = &pCpp->asProperties()->m_flags;
     *matFlags = hkContactPointMaterial::CONTACT_IS_NEW;
-    if (nPoints > 0 && !(oldCpp->asProperties()->m_flags & hkContactPointMaterial::CONTACT_USES_SOLVER_PATH2) && oldCpp->asProperties()->m_maxImpulse == 0)
+    if (nPoints > 0 && !(oldCpp->asProperties()->m_flags & hkContactPointMaterial::CONTACT_USES_SOLVER_PATH2) && oldCpp->asProperties()->m_maxImpulse.m_value == 0)
     {
         *matFlags |= hkContactPointMaterial::CONTACT_USES_SOLVER_PATH2;
     }
@@ -260,7 +260,7 @@ void hkSimpleContactConstraintData_fireCallbacks(
             checkVelocitiesUpdated(bodyA, acc0, prevLinVelA, curAngVelA);
             checkVelocitiesUpdated(bodyB, accB, curLinVelB, oldAngVelB);
 
-            if (i < count - 1 && lastCpp->asProperties()->m_maxImpulse != 0)
+            if (i < count - 1 && lastCpp->asProperties()->m_maxImpulse.m_value != 0)
             {
                 *flags &= ~hkContactPointMaterial::CONTACT_USES_SOLVER_PATH2;
             }
@@ -286,7 +286,7 @@ void hkSimpleContactConstraintData_fireCallbacks(
                     params.m_extraSlope = 0.0f;
                     params.m_externalSeparatingVelocity = sVel;
                     params.m_maxImpulse = 3.40282e+38f;
-                    if (pCpp->asProperties()->m_maxImpulse != 0)
+                    if (pCpp->asProperties()->m_maxImpulse.m_value != 0)
                     {
                         params.m_maxImpulse = pCpp->asProperties()->getMaxImpulsePerStep();
                     }
@@ -345,7 +345,7 @@ void hkSimpleContactConstraintData_fireCallbacks(
             checkVelocitiesUpdated(bodyA, acc0, prevLinVelA, curAngVelA);
             checkVelocitiesUpdated(bodyB, accB, curLinVelB, oldAngVelB);
 
-            if (i < count - 1 && lastCpp->asProperties()->m_maxImpulse != 0)
+            if (i < count - 1 && lastCpp->asProperties()->m_maxImpulse.m_value != 0)
             {
                 *flags &= ~hkContactPointMaterial::CONTACT_USES_SOLVER_PATH2;
             }

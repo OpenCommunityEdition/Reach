@@ -1,0 +1,1228 @@
+{
+  "cluster": "hkpSaveContactPointsUtil",
+  "description": "havok/hkputilities/hkpSaveContactPointsUtil.cpp (172 functions, 29568 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkContactPointMaterialClass.h",
+    "src/havok/hkpcollide/hkpSymmetricAgentLinearCast.h",
+    "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpSimpleContactConstraintInfo.h",
+    "src/havok/hkpdynamics/hkpCollisionListener.h",
+    "src/havok/hkpdynamics/hkpConstraintConstructionKit.h",
+    "src/havok/hkpdynamics/hkpConstraintInstance.h",
+    "src/havok/hkpdynamics/hkpEntityCallbackUtil.h",
+    "src/havok/hkpdynamics/hkpSimpleContactConstraintData.h",
+    "src/havok/hkputilities/hkpPhysicsSystemWithContactsClass.h",
+    "src/havok/hkputilities/hkpSaveContactPointsUtil.h",
+    "src/havok/hkputilities/hkpSaveContactPointsUtilInternal.h",
+    "src/havok/hkputilities/hkpSerializedAgentNnEntry.h"
+  ],
+  "functions": [
+    {
+      "name": "?saveContactPoints@hkpSaveContactPointsUtil@@SAXABUSavePointsInput@1@PBVhkpWorld@@PAVhkpPhysicsSystemWithContacts@@@Z",
+      "symbol": "?saveContactPoints@hkpSaveContactPointsUtil@@SAXABUSavePointsInput@1@PBVhkpWorld@@PAVhkpPhysicsSystemWithContacts@@@Z",
+      "rva": "0x83f568f0",
+      "size_bytes": 600,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?saveContactPoints@hkpSaveContactPointsUtil@@SAXABUSavePointsInput@1@PAPBVhkpEntity@@HPAVhkpPhysicsSystemWithContacts@@@Z",
+      "symbol": "?saveContactPoints@hkpSaveContactPointsUtil@@SAXABUSavePointsInput@1@PAPBVhkpEntity@@HPAVhkpPhysicsSystemWithContacts@@@Z",
+      "rva": "0x83f56b48",
+      "size_bytes": 644,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?saveContactPoints@hkpSaveContactPointsUtil@@SAXABUSavePointsInput@1@PAPBUhkpAgentNnEntry@@HPAVhkpPhysicsSystemWithContacts@@@Z",
+      "symbol": "?saveContactPoints@hkpSaveContactPointsUtil@@SAXABUSavePointsInput@1@PAPBUhkpAgentNnEntry@@HPAVhkpPhysicsSystemWithContacts@@@Z",
+      "rva": "0x83f56dd0",
+      "size_bytes": 432,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?loadContactPoints@hkpSaveContactPointsUtil@@SAXABULoadPointsInput@1@PAVhkpPhysicsSystemWithContacts@@PAVhkpWorld@@@Z",
+      "symbol": "?loadContactPoints@hkpSaveContactPointsUtil@@SAXABULoadPointsInput@1@PAVhkpPhysicsSystemWithContacts@@PAVhkpWorld@@@Z",
+      "rva": "0x83f56f80",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?loadContactPoints@hkpSaveContactPointsUtil@@SAXABULoadPointsInput@1@PAVhkpPhysicsSystemWithContacts@@PAPAVhkpEntity@@H@Z",
+      "symbol": "?loadContactPoints@hkpSaveContactPointsUtil@@SAXABULoadPointsInput@1@PAVhkpPhysicsSystemWithContacts@@PAPAVhkpEntity@@H@Z",
+      "rva": "0x83f56fd0",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?serializeCollisionEntry@hkpSaveContactPointsUtil@@CA?AW4hkResult@@ABUSavePointsInput@1@PBUhkpAgentNnEntry@@PBUhkpProcessCollisionInput@@AAUhkpSerializedAgentNnEntry@@@Z",
+      "symbol": "?serializeCollisionEntry@hkpSaveContactPointsUtil@@CA?AW4hkResult@@ABUSavePointsInput@1@PBUhkpAgentNnEntry@@PBUhkpProcessCollisionInput@@AAUhkpSerializedAgentNnEntry@@@Z",
+      "rva": "0x83f570e0",
+      "size_bytes": 1272,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?deserializeCollisionEntry@hkpSaveContactPointsUtil@@CA?AW4hkResult@@ABULoadPointsInput@1@ABUhkpSerializedAgentNnEntry@@PAVhkpEntity@@2PBUhkpProcessCollisionInput@@PAUhkpAgentNnEntry@@@Z",
+      "symbol": "?deserializeCollisionEntry@hkpSaveContactPointsUtil@@CA?AW4hkResult@@ABULoadPointsInput@1@ABUhkpSerializedAgentNnEntry@@PAVhkpEntity@@2PBUhkpProcessCollisionInput@@PAUhkpAgentNnEntry@@@Z",
+      "rva": "0x83f575d8",
+      "size_bytes": 3580,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?serializeEntry@hkpSaveContactPointsUtil@@CA?AW4hkResult@@PBUhkpAgentEntry@@VhkBool@@PBUhkpProcessCollisionInput@@AAHAAW4SerializedAgentType@hkpSerializedAgentNnEntry@@AAPBUhkpAgent1nTrack@@AAUhkpSerializedTrack1nInfo@@@Z",
+      "symbol": "?serializeEntry@hkpSaveContactPointsUtil@@CA?AW4hkResult@@PBUhkpAgentEntry@@VhkBool@@PBUhkpProcessCollisionInput@@AAHAAW4SerializedAgentType@hkpSerializedAgentNnEntry@@AAPBUhkpAgent1nTrack@@AAUhkpSerializedTrack1nInfo@@@Z",
+      "rva": "0x83f583d8",
+      "size_bytes": 1804,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?destroyOldEntry@hkpSaveContactPointsUtil@@CA?AW4hkResult@@W4SerializedAgentType@hkpSerializedAgentNnEntry@@PBUhkpProcessCollisionInput@@PAVhkpDynamicsContactMgr@@PAVhkpConstraintOwner@@PAUhkpAgentNnEntry@@@Z",
+      "symbol": "?destroyOldEntry@hkpSaveContactPointsUtil@@CA?AW4hkResult@@W4SerializedAgentType@hkpSerializedAgentNnEntry@@PBUhkpProcessCollisionInput@@PAVhkpDynamicsContactMgr@@PAVhkpConstraintOwner@@PAUhkpAgentNnEntry@@@Z",
+      "rva": "0x83f58ae8",
+      "size_bytes": 756,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?deserializeEntry@hkpSaveContactPointsUtil@@CA?AW4hkResult@@ABUhkpSerializedAgentNnEntry@@W4SerializedAgentType@3@ABUhkpSerializedTrack1nInfo@@PBUhkpProcessCollisionInput@@PAUhkpAgentNnEntry@@@Z",
+      "symbol": "?deserializeEntry@hkpSaveContactPointsUtil@@CA?AW4hkResult@@ABUhkpSerializedAgentNnEntry@@W4SerializedAgentType@3@ABUhkpSerializedTrack1nInfo@@PBUhkpProcessCollisionInput@@PAUhkpAgentNnEntry@@@Z",
+      "rva": "0x83f58de0",
+      "size_bytes": 1260,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?serialize1nTrack@hkpSaveContactPointsUtil@@CA?AW4hkResult@@ABV?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@PBUhkpProcessCollisionInput@@AAUhkpSerializedTrack1nInfo@@@Z",
+      "symbol": "?serialize1nTrack@hkpSaveContactPointsUtil@@CA?AW4hkResult@@ABV?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@PBUhkpProcessCollisionInput@@AAUhkpSerializedTrack1nInfo@@@Z",
+      "rva": "0x83f592d0",
+      "size_bytes": 916,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?deserialize1nTrack@hkpSaveContactPointsUtil@@CA?AW4hkResult@@ABUhkpSerializedTrack1nInfo@@PBUhkpProcessCollisionInput@@AAV?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?deserialize1nTrack@hkpSaveContactPointsUtil@@CA?AW4hkResult@@ABUhkpSerializedTrack1nInfo@@PBUhkpProcessCollisionInput@@AAV?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f59668",
+      "size_bytes": 928,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getSerializedAgentType@hkpSaveContactPointsUtil@@CA?AW4SerializedAgentType@hkpSerializedAgentNnEntry@@P6APAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z@Z",
+      "symbol": "?getSerializedAgentType@hkpSaveContactPointsUtil@@CA?AW4SerializedAgentType@hkpSerializedAgentNnEntry@@P6APAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z@Z",
+      "rva": "0x83f59a08",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??2hkpSerializedAgentNnEntry@@SAPAXI@Z",
+      "symbol": "??2hkpSerializedAgentNnEntry@@SAPAXI@Z",
+      "rva": "0x83f59b38",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpSerializedAgentNnEntry@@QAA@XZ",
+      "symbol": "??0hkpSerializedAgentNnEntry@@QAA@XZ",
+      "rva": "0x83f59ba0",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpSimpleContactConstraintAtom@@QAA@XZ",
+      "symbol": "??0hkpSimpleContactConstraintAtom@@QAA@XZ",
+      "rva": "0x83f59c80",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpSimpleContactConstraintDataInfo@@QAA@XZ",
+      "symbol": "??0hkpSimpleContactConstraintDataInfo@@QAA@XZ",
+      "rva": "0x83f59cc0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?init@hkpSimpleContactConstraintDataInfo@@QAAXXZ",
+      "symbol": "?init@hkpSimpleContactConstraintDataInfo@@QAAXXZ",
+      "rva": "0x83f59cf0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpConstraintAtom@@IAA@W4AtomType@0@@Z",
+      "symbol": "??0hkpConstraintAtom@@IAA@W4AtomType@0@@Z",
+      "rva": "0x83f59d50",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpSerializedTrack1nInfo@@QAA@XZ",
+      "symbol": "??0hkpSerializedTrack1nInfo@@QAA@XZ",
+      "rva": "0x83f59d88",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?endianCheckUint32@hkpSerializedAgentNnEntry@@QAAAAIXZ",
+      "symbol": "?endianCheckUint32@hkpSerializedAgentNnEntry@@QAAAAIXZ",
+      "rva": "0x83f59dc0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getLinkedCollidable@hkpWorldObject@@QBAPBVhkpLinkedCollidable@@XZ",
+      "symbol": "?getLinkedCollidable@hkpWorldObject@@QBAPBVhkpLinkedCollidable@@XZ",
+      "rva": "0x83f59dd0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?loadContactPointsInternal@hkpSaveContactPointsUtil@@CAXABULoadPointsInput@1@PAVhkpPhysicsSystemWithContacts@@PAVhkpWorld@@AAVEntitySelector@1@@Z",
+      "symbol": "?loadContactPointsInternal@hkpSaveContactPointsUtil@@CAXABULoadPointsInput@1@PAVhkpPhysicsSystemWithContacts@@PAVhkpWorld@@AAVEntitySelector@1@@Z",
+      "rva": "0x83f59e00",
+      "size_bytes": 892,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getContactsRw@hkpPhysicsSystemWithContacts@@QAAAAV?$hkArray@PAUhkpSerializedAgentNnEntry@@UhkContainerHeapAllocator@@@@XZ",
+      "symbol": "?getContactsRw@hkpPhysicsSystemWithContacts@@QAAAAV?$hkArray@PAUhkpSerializedAgentNnEntry@@UhkContainerHeapAllocator@@@@XZ",
+      "rva": "0x83f5a180",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?lockCriticalOperations@hkpWorld@@QAAXXZ",
+      "symbol": "?lockCriticalOperations@hkpWorld@@QAAXXZ",
+      "rva": "0x83f5a190",
+      "size_bytes": 248,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?unlockAndAttemptToExecutePendingOperations@hkpWorld@@QAAXXZ",
+      "symbol": "?unlockAndAttemptToExecutePendingOperations@hkpWorld@@QAAXXZ",
+      "rva": "0x83f5a288",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?unlockCriticalOperations@hkpWorld@@QAAXXZ",
+      "symbol": "?unlockCriticalOperations@hkpWorld@@QAAXXZ",
+      "rva": "0x83f5a2c0",
+      "size_bytes": 248,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?attemptToExecutePendingOperations@hkpWorld@@QAAX_N@Z",
+      "symbol": "?attemptToExecutePendingOperations@hkpWorld@@QAAX_N@Z",
+      "rva": "0x83f5a3b8",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkEntitySelectorAll@?A0x916ad549@@QAA@XZ",
+      "symbol": "??0hkEntitySelectorAll@?A0x916ad549@@QAA@XZ",
+      "rva": "0x83f5a470",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?isEntityOk@hkEntitySelectorAll@?A0x916ad549@@UAAHPBVhkpEntity@@@Z",
+      "symbol": "?isEntityOk@hkEntitySelectorAll@?A0x916ad549@@UAAHPBVhkpEntity@@@Z",
+      "rva": "0x83f5a4b0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0EntitySelector@hkpSaveContactPointsUtil@@QAA@XZ",
+      "symbol": "??0EntitySelector@hkpSaveContactPointsUtil@@QAA@XZ",
+      "rva": "0x83f5a4c0",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "merged_83F5A4E0",
+      "symbol": "merged_83F5A4E0",
+      "rva": "0x83f5a4e0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??1EntitySelector@hkpSaveContactPointsUtil@@UAA@XZ",
+      "symbol": "??1EntitySelector@hkpSaveContactPointsUtil@@UAA@XZ",
+      "rva": "0x83f5a528",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??1hkEntitySelectorAll@?A0x916ad549@@UAA@XZ",
+      "symbol": "??1hkEntitySelectorAll@?A0x916ad549@@UAA@XZ",
+      "rva": "0x83f5a540",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "merged_83F5A568",
+      "symbol": "merged_83F5A568",
+      "rva": "0x83f5a568",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkEntitySelectorListed@?A0x916ad549@@QAA@PAPAVhkpEntity@@H@Z",
+      "symbol": "??0hkEntitySelectorListed@?A0x916ad549@@QAA@PAPAVhkpEntity@@H@Z",
+      "rva": "0x83f5a5b0",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?isEntityOk@hkEntitySelectorListed@?A0x916ad549@@UAAHPBVhkpEntity@@@Z",
+      "symbol": "?isEntityOk@hkEntitySelectorListed@?A0x916ad549@@UAAHPBVhkpEntity@@@Z",
+      "rva": "0x83f5a670",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "merged_83F5A6A8",
+      "symbol": "merged_83F5A6A8",
+      "rva": "0x83f5a6a8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??1hkEntitySelectorListed@?A0x916ad549@@UAA@XZ",
+      "symbol": "??1hkEntitySelectorListed@?A0x916ad549@@UAA@XZ",
+      "rva": "0x83f5a6f0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getContactPoints@hkpSimpleContactConstraintAtom@@QBAPAVhkContactPoint@@XZ",
+      "symbol": "?getContactPoints@hkpSimpleContactConstraintAtom@@QBAPAVhkContactPoint@@XZ",
+      "rva": "0x83f5a728",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getContactPointPropertiesStream@hkpSimpleContactConstraintAtom@@QBAPAVhkpContactPointPropertiesStream@@XZ",
+      "symbol": "?getContactPointPropertiesStream@hkpSimpleContactConstraintAtom@@QBAPAVhkpContactPointPropertiesStream@@XZ",
+      "rva": "0x83f5a738",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getContactPointPropertiesStriding@hkpSimpleContactConstraintAtom@@QBAHXZ",
+      "symbol": "?getContactPointPropertiesStriding@hkpSimpleContactConstraintAtom@@QBAHXZ",
+      "rva": "0x83f5a780",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getCollidableA@hkpAgentNnEntry@@QAAPAVhkpCollidable@@XZ",
+      "symbol": "?getCollidableA@hkpAgentNnEntry@@QAAPAVhkpCollidable@@XZ",
+      "rva": "0x83f5a790",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getCollidableB@hkpAgentNnEntry@@QAAPAVhkpCollidable@@XZ",
+      "symbol": "?getCollidableB@hkpAgentNnEntry@@QAAPAVhkpCollidable@@XZ",
+      "rva": "0x83f5a7a0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?setUserData@hkContactPointMaterial@@QAAXK@Z",
+      "symbol": "?setUserData@hkContactPointMaterial@@QAAXK@Z",
+      "rva": "0x83f5a7b0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?asProperties@hkpContactPointPropertiesStream@@QAAPAVhkpContactPointProperties@@XZ",
+      "symbol": "?asProperties@hkpContactPointPropertiesStream@@QAAPAVhkpContactPointProperties@@XZ",
+      "rva": "0x83f5a7c8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?clear@hkpConstraintInfo@@QAAXXZ",
+      "symbol": "?clear@hkpConstraintInfo@@QAAXXZ",
+      "rva": "0x83f5a7d8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?addToConstraintInfo@hkpSimpleContactConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "symbol": "?addToConstraintInfo@hkpSimpleContactConstraintAtom@@QBAXAAUhkpConstraintInfo@@@Z",
+      "rva": "0x83f5a810",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getStartOfExtendedUserData@hkpContactPointProperties@@QAAPAIPBUhkpSimpleContactConstraintAtom@@@Z",
+      "symbol": "?getStartOfExtendedUserData@hkpContactPointProperties@@QAAPAIPBUhkpSimpleContactConstraintAtom@@@Z",
+      "rva": "0x83f5a8f8",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getMasterEntity@hkpConstraintInstance@@QBAPAVhkpEntity@@XZ",
+      "symbol": "?getMasterEntity@hkpConstraintInstance@@QBAPAVhkpEntity@@XZ",
+      "rva": "0x83f5aa00",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getMasterEntity@hkConstraintInternal@@QBAPAVhkpEntity@@XZ",
+      "symbol": "?getMasterEntity@hkConstraintInternal@@QBAPAVhkpEntity@@XZ",
+      "rva": "0x83f5aad8",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?deallocateAtom@hkpSimpleContactConstraintAtomUtil@@SAXPAUhkpSimpleContactConstraintAtom@@@Z",
+      "symbol": "?deallocateAtom@hkpSimpleContactConstraintAtomUtil@@SAXPAUhkpSimpleContactConstraintAtom@@@Z",
+      "rva": "0x83f5aaf8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getAtom@hkpSimpleConstraintContactMgr@@QAAPAUhkpSimpleContactConstraintAtom@@XZ",
+      "symbol": "?getAtom@hkpSimpleConstraintContactMgr@@QAAPAUhkpSimpleContactConstraintAtom@@XZ",
+      "rva": "0x83f5ab40",
+      "size_bytes": 208,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?addConstraintInfo@hkpConstraintOwner@@QAAXPAVhkpConstraintInstance@@AAUhkpConstraintInfo@@@Z",
+      "symbol": "?addConstraintInfo@hkpConstraintOwner@@QAAXPAVhkpConstraintInstance@@AAUhkpConstraintInfo@@@Z",
+      "rva": "0x83f5ac10",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?add@hkpConstraintInfo@@QAAXABU1@@Z",
+      "symbol": "?add@hkpConstraintInfo@@QAAXABU1@@Z",
+      "rva": "0x83f5aca0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?addConstraintInfo@hkConstraintInternal@@QAAXABUhkpConstraintInfo@@@Z",
+      "symbol": "?addConstraintInfo@hkConstraintInternal@@QAAXABUhkpConstraintInfo@@@Z",
+      "rva": "0x83f5ad50",
+      "size_bytes": 644,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?subConstraintInfo@hkpConstraintOwner@@QAAXPAVhkpConstraintInstance@@AAUhkpConstraintInfo@@@Z",
+      "symbol": "?subConstraintInfo@hkpConstraintOwner@@QAAXPAVhkpConstraintInstance@@AAUhkpConstraintInfo@@@Z",
+      "rva": "0x83f5afd8",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?sub@hkpConstraintInfo@@QAAXABU1@@Z",
+      "symbol": "?sub@hkpConstraintInfo@@QAAXABU1@@Z",
+      "rva": "0x83f5b048",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?subConstraintInfo@hkConstraintInternal@@QAAXABUhkpConstraintInfo@@@Z",
+      "symbol": "?subConstraintInfo@hkConstraintInternal@@QAAXABUhkpConstraintInfo@@@Z",
+      "rva": "0x83f5b0a8",
+      "size_bytes": 644,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?blockExecutingPendingOperations@hkpWorld@@QAAXVhkBool@@@Z",
+      "symbol": "?blockExecutingPendingOperations@hkpWorld@@QAAXVhkBool@@@Z",
+      "rva": "0x83f5b330",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpContactPointEvent@@QAA@W4CallbackSource@hkpCollisionEvent@@PAVhkpRigidBody@@1PAVhkpSimpleConstraintContactMgr@@W4Type@0@PAVhkContactPoint@@PAVhkpContactPointProperties@@PAM6VhkBool@@77PAIPAVhkpVelocityAccumulator@@9@Z",
+      "symbol": "??0hkpContactPointEvent@@QAA@W4CallbackSource@hkpCollisionEvent@@PAVhkpRigidBody@@1PAVhkpSimpleConstraintContactMgr@@W4Type@0@PAVhkContactPoint@@PAVhkpContactPointProperties@@PAM6VhkBool@@77PAIPAVhkpVelocityAccumulator@@9@Z",
+      "rva": "0x83f5b440",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpCollisionEvent@@QAA@W4CallbackSource@0@PAVhkpRigidBody@@1PAVhkpSimpleConstraintContactMgr@@@Z",
+      "symbol": "??0hkpCollisionEvent@@QAA@W4CallbackSource@0@PAVhkpRigidBody@@1PAVhkpSimpleConstraintContactMgr@@@Z",
+      "rva": "0x83f5b520",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpProcessCollisionOutput@@QAA@PAVhkpConstraintOwner@@@Z",
+      "symbol": "??0hkpProcessCollisionOutput@@QAA@PAVhkpConstraintOwner@@@Z",
+      "rva": "0x83f5b570",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpProcessCollisionData@@QAA@PAVhkpConstraintOwner@@@Z",
+      "symbol": "??0hkpProcessCollisionData@@QAA@PAVhkpConstraintOwner@@@Z",
+      "rva": "0x83f5b5b0",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0ToiInfo@hkpProcessCollisionData@@QAA@XZ",
+      "symbol": "??0ToiInfo@hkpProcessCollisionData@@QAA@XZ",
+      "rva": "0x83f5b628",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkContactPointPropertiesWithExtendedUserData16@@QAA@XZ",
+      "symbol": "??0hkContactPointPropertiesWithExtendedUserData16@@QAA@XZ",
+      "rva": "0x83f5b680",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpContactPointProperties@@QAA@XZ",
+      "symbol": "??0hkpContactPointProperties@@QAA@XZ",
+      "rva": "0x83f5b6b0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpSolverResults@@QAA@XZ",
+      "symbol": "??0hkpSolverResults@@QAA@XZ",
+      "rva": "0x83f5b6e8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?init@hkpSolverResults@@QAAXXZ",
+      "symbol": "?init@hkpSolverResults@@QAAXXZ",
+      "rva": "0x83f5b718",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkContactPointMaterial@@QAA@XZ",
+      "symbol": "??0hkContactPointMaterial@@QAA@XZ",
+      "rva": "0x83f5b740",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkUFloat8@@QAA@XZ",
+      "symbol": "??0hkUFloat8@@QAA@XZ",
+      "rva": "0x83f5b780",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpProcessCdPoint@@QAA@XZ",
+      "symbol": "??0hkpProcessCdPoint@@QAA@XZ",
+      "rva": "0x83f5b790",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpManifoldPointAddedEvent@@QAA@GPAVhkpDynamicsContactMgr@@PBUhkpProcessCollisionInput@@PAUhkpProcessCollisionOutput@@PBVhkpCdBody@@3PAVhkContactPoint@@PBVhkpGskCache@@PAVhkpContactPointProperties@@M@Z",
+      "symbol": "??0hkpManifoldPointAddedEvent@@QAA@GPAVhkpDynamicsContactMgr@@PBUhkpProcessCollisionInput@@PAUhkpProcessCollisionOutput@@PBVhkpCdBody@@3PAVhkContactPoint@@PBVhkpGskCache@@PAVhkpContactPointProperties@@M@Z",
+      "rva": "0x83f5b7c8",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpContactPointAddedEvent@@QAA@PAVhkpDynamicsContactMgr@@PBUhkpProcessCollisionInput@@PAUhkpProcessCollisionOutput@@PBVhkpCdBody@@3PAVhkContactPoint@@PBVhkpGskCache@@PAVhkpContactPointProperties@@MW4Type@0@@Z",
+      "symbol": "??0hkpContactPointAddedEvent@@QAA@PAVhkpDynamicsContactMgr@@PBUhkpProcessCollisionInput@@PAUhkpProcessCollisionOutput@@PBVhkpCdBody@@3PAVhkContactPoint@@PBVhkpGskCache@@PAVhkpContactPointProperties@@MW4Type@0@@Z",
+      "rva": "0x83f5b880",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?fireContactPointCallback@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@AAVhkpContactPointEvent@@@Z",
+      "symbol": "?fireContactPointCallback@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@AAVhkpContactPointEvent@@@Z",
+      "rva": "0x83f5b950",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?hkFireContactPointAddedCallback@@YAXPAVhkpWorld@@PAVhkpEntity@@1AAUhkpContactPointAddedEvent@@@Z",
+      "symbol": "?hkFireContactPointAddedCallback@@YAXPAVhkpWorld@@PAVhkpEntity@@1AAUhkpContactPointAddedEvent@@@Z",
+      "rva": "0x83f5b998",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?fireContactPointAdded@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@AAUhkpContactPointAddedEvent@@@Z",
+      "symbol": "?fireContactPointAdded@hkpEntityCallbackUtil@@SAXPAVhkpEntity@@AAUhkpContactPointAddedEvent@@@Z",
+      "rva": "0x83f5b9e8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getAgent3ProcessFunc@hkpCollisionDispatcher@@QAAP6APAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@ZH@Z",
+      "symbol": "?getAgent3ProcessFunc@hkpCollisionDispatcher@@QAAP6APAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@ZH@Z",
+      "rva": "0x83f5ba30",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getGskFlag@hkPredGskAgent3@@YAHPBXW4GskFlagValues@hkpGskCache@@@Z",
+      "symbol": "?getGskFlag@hkPredGskAgent3@@YAHPBXW4GskFlagValues@hkpGskCache@@@Z",
+      "rva": "0x83f5bb20",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getAgent3DestroyFunc@hkpCollisionDispatcher@@QAAP6AXPAUhkpAgentEntry@@PAXPAVhkpContactMgr@@AAVhkpConstraintOwner@@PAV1@@ZH@Z",
+      "symbol": "?getAgent3DestroyFunc@hkpCollisionDispatcher@@QAAP6AXPAUhkpAgentEntry@@PAXPAVhkpContactMgr@@AAVhkpConstraintOwner@@PAV1@@ZH@Z",
+      "rva": "0x83f5bb40",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??2hkpAgent1nTrack@@SAPAXIPAX@Z",
+      "symbol": "??2hkpAgent1nTrack@@SAPAXIPAX@Z",
+      "rva": "0x83f5bb68",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpAgent1nTrack@@QAA@XZ",
+      "symbol": "??0hkpAgent1nTrack@@QAA@XZ",
+      "rva": "0x83f5bbe8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??2hkpAgent1nSector@@SAPAXI@Z",
+      "symbol": "??2hkpAgent1nSector@@SAPAXI@Z",
+      "rva": "0x83f5bc18",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getBegin@hkpAgent1nSector@@QAAPAXXZ",
+      "symbol": "?getBegin@hkpAgent1nSector@@QAAPAXXZ",
+      "rva": "0x83f5bcc0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getEnd@hkpAgent1nSector@@QAAPAXXZ",
+      "symbol": "?getEnd@hkpAgent1nSector@@QAAPAXXZ",
+      "rva": "0x83f5bcd0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpAgent1nSector@@QAA@XZ",
+      "symbol": "??0hkpAgent1nSector@@QAA@XZ",
+      "rva": "0x83f5bd60",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?isEmpty@hkpSerializedTrack1nInfo@@QBA?AVhkBool@@XZ",
+      "symbol": "?isEmpty@hkpSerializedTrack1nInfo@@QBA?AVhkBool@@XZ",
+      "rva": "0x83f5bd78",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??2hkpSerializedSubTrack1nInfo@@SAPAXI@Z",
+      "symbol": "??2hkpSerializedSubTrack1nInfo@@SAPAXI@Z",
+      "rva": "0x83f5be78",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0hkpSerializedSubTrack1nInfo@@QAA@XZ",
+      "symbol": "??0hkpSerializedSubTrack1nInfo@@QAA@XZ",
+      "rva": "0x83f5bf20",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@M@@QAA@M@Z",
+      "symbol": "??0?$hkPadSpu@M@@QAA@M@Z",
+      "rva": "0x83f5bf58",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4AtomType@hkpConstraintAtom@@G@@QAA@W4AtomType@hkpConstraintAtom@@@Z",
+      "symbol": "??0?$hkEnum@W4AtomType@hkpConstraintAtom@@G@@QAA@W4AtomType@hkpConstraintAtom@@@Z",
+      "rva": "0x83f5bf78",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArray@EUhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@EUhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f5bf98",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@EUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@EUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f5bfc8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f5c028",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@I@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@I@@QAA@XZ",
+      "rva": "0x83f5c058",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f5c068",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?insertAt@?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAAXHPBQAVhkpSimulationIsland@@H@Z",
+      "symbol": "?insertAt@?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAAXHPBQAVhkpSimulationIsland@@H@Z",
+      "rva": "0x83f5c098",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f5c100",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?reserve@?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?reserve@?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f5c130",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f5c190",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?expandOne@?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@QAAAAPAUhkpAgent1nSector@@XZ",
+      "symbol": "?expandOne@?$hkArray@PAUhkpAgent1nSector@@UhkContainerHeapAllocator@@@@QAAAAPAUhkpAgent1nSector@@XZ",
+      "rva": "0x83f5c1f0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAVhkpCollisionDispatcher@@@@QBAPAVhkpCollisionDispatcher@@XZ",
+      "symbol": "??B?$hkPadSpu@PAVhkpCollisionDispatcher@@@@QBAPAVhkpCollisionDispatcher@@XZ",
+      "rva": "0x83f5c240",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAUhkpSerializedSubTrack1nInfo@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAUhkpSerializedSubTrack1nInfo@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f5c268",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAUhkpSerializedSubTrack1nInfo@@UhkContainerHeapAllocator@@@@QAAXABQAUhkpSerializedSubTrack1nInfo@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAUhkpSerializedSubTrack1nInfo@@UhkContainerHeapAllocator@@@@QAAXABQAUhkpSerializedSubTrack1nInfo@@@Z",
+      "rva": "0x83f5c298",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4SerializedAgentType@hkpSerializedAgentNnEntry@@C@@QBA?AW4SerializedAgentType@hkpSerializedAgentNnEntry@@XZ",
+      "symbol": "??B?$hkEnum@W4SerializedAgentType@hkpSerializedAgentNnEntry@@C@@QBA?AW4SerializedAgentType@hkpSerializedAgentNnEntry@@XZ",
+      "rva": "0x83f5c2f8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4SerializedAgentType@hkpSerializedAgentNnEntry@@C@@QAAXW4SerializedAgentType@hkpSerializedAgentNnEntry@@@Z",
+      "symbol": "??4?$hkEnum@W4SerializedAgentType@hkpSerializedAgentNnEntry@@C@@QAAXW4SerializedAgentType@hkpSerializedAgentNnEntry@@@Z",
+      "rva": "0x83f5c310",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArray@VhkContactPoint@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@VhkContactPoint@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f5c330",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@VhkContactPoint@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@VhkContactPoint@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f5c360",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAUhkpProcessCdPoint@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAUhkpProcessCdPoint@@@@QAA@XZ",
+      "rva": "0x83f5c3c0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAVhkpConstraintOwner@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAVhkpConstraintOwner@@@@QAA@XZ",
+      "rva": "0x83f5c3d0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PAVhkpConstraintOwner@@@@QAAXPAVhkpConstraintOwner@@@Z",
+      "symbol": "??4?$hkPadSpu@PAVhkpConstraintOwner@@@@QAAXPAVhkpConstraintOwner@@@Z",
+      "rva": "0x83f5c3e0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAUPotentialInfo@hkpProcessCollisionOutput@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAUPotentialInfo@hkpProcessCollisionOutput@@@@QAA@XZ",
+      "rva": "0x83f5c3f8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4Type@hkpContactPointAddedEvent@@H@@QAA@W4Type@hkpContactPointAddedEvent@@@Z",
+      "symbol": "??0?$hkEnum@W4Type@hkpContactPointAddedEvent@@H@@QAA@W4Type@hkpContactPointAddedEvent@@@Z",
+      "rva": "0x83f5c408",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAVhkpCollisionDispatcher@@@@QBAPAVhkpCollisionDispatcher@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAVhkpCollisionDispatcher@@@@QBAPAVhkpCollisionDispatcher@@XZ",
+      "rva": "0x83f5c428",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@VhkContactPoint@@@@YAPBVhkContactPoint@@PBV0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@VhkContactPoint@@@@YAPBVhkContactPoint@@PBV0@J@Z",
+      "rva": "0x83f5c438",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@E@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@E@@QAA@XZ",
+      "rva": "0x83f5c450",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@E@@QAAAAEH@Z",
+      "symbol": "??A?$hkArrayBase@E@@QAAAAEH@Z",
+      "rva": "0x83f5c480",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@E@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@E@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f5c520",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$hkDeallocateChunk@D@@YAXPADHH@Z",
+      "symbol": "??$hkDeallocateChunk@D@@YAXPADHH@Z",
+      "rva": "0x83f5c5e0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QAA@XZ",
+      "rva": "0x83f5c638",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QBAABUCollisionEntry@hkpLinkedCollidable@@H@Z",
+      "symbol": "??A?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QBAABUCollisionEntry@hkpLinkedCollidable@@H@Z",
+      "rva": "0x83f5c668",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QBAHXZ",
+      "rva": "0x83f5c710",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f5c720",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QAA@XZ",
+      "rva": "0x83f5c750",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getSize@?$hkSmallArray@PAVhkpContactListener@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkSmallArray@PAVhkpContactListener@@@@QBAHXZ",
+      "rva": "0x83f5c8c0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpSimulationIsland@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpSimulationIsland@@@@QAA@XZ",
+      "rva": "0x83f5c8d0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_insertAt@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXAAVhkMemoryAllocator@@HPBQAVhkpSimulationIsland@@H@Z",
+      "symbol": "?_insertAt@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXAAVhkMemoryAllocator@@HPBQAVhkpSimulationIsland@@H@Z",
+      "rva": "0x83f5c900",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpSimulationIsland@@@@QBAPBQAVhkpSimulationIsland@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpSimulationIsland@@@@QBAPBQAVhkpSimulationIsland@@XZ",
+      "rva": "0x83f5c950",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f5c960",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpSimulationIsland@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpSimulationIsland@@@@QAA@XZ",
+      "rva": "0x83f5c990",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??4?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x83f5cb00",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAUhkpAgent1nSector@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAUhkpAgent1nSector@@@@QAA@XZ",
+      "rva": "0x83f5cb88",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAUhkpAgent1nSector@@@@QBAABQAUhkpAgent1nSector@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAUhkpAgent1nSector@@@@QBAABQAUhkpAgent1nSector@@H@Z",
+      "rva": "0x83f5cbb8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?isEmpty@?$hkArrayBase@PAUhkpAgent1nSector@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?isEmpty@?$hkArrayBase@PAUhkpAgent1nSector@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x83f5cc60",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@PAUhkpAgent1nSector@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@PAUhkpAgent1nSector@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f5cca0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@PAUhkpAgent1nSector@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@PAUhkpAgent1nSector@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f5cd30",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_expandOne@?$hkArrayBase@PAUhkpAgent1nSector@@@@QAAAAPAUhkpAgent1nSector@@AAVhkMemoryAllocator@@@Z",
+      "symbol": "?_expandOne@?$hkArrayBase@PAUhkpAgent1nSector@@@@QAAAAPAUhkpAgent1nSector@@AAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f5cdf8",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAUhkpSerializedSubTrack1nInfo@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAUhkpSerializedSubTrack1nInfo@@@@QAA@XZ",
+      "rva": "0x83f5ceb8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAUhkpSerializedSubTrack1nInfo@@@@QBAABQAUhkpSerializedSubTrack1nInfo@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAUhkpSerializedSubTrack1nInfo@@@@QBAABQAUhkpSerializedSubTrack1nInfo@@H@Z",
+      "rva": "0x83f5cee8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?isEmpty@?$hkArrayBase@PAUhkpSerializedSubTrack1nInfo@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?isEmpty@?$hkArrayBase@PAUhkpSerializedSubTrack1nInfo@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x83f5cf90",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAUhkpSerializedSubTrack1nInfo@@@@QAAXAAVhkMemoryAllocator@@ABQAUhkpSerializedSubTrack1nInfo@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAUhkpSerializedSubTrack1nInfo@@@@QAAXAAVhkMemoryAllocator@@ABQAUhkpSerializedSubTrack1nInfo@@@Z",
+      "rva": "0x83f5cfd0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@VhkContactPoint@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@VhkContactPoint@@@@QAA@XZ",
+      "rva": "0x83f5d140",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@VhkContactPoint@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@VhkContactPoint@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f5d170",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@VhkContactPoint@@@@QBAPBVhkContactPoint@@XZ",
+      "symbol": "?begin@?$hkArrayBase@VhkContactPoint@@@@QBAPBVhkContactPoint@@XZ",
+      "rva": "0x83f5d238",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@VhkContactPoint@@@@QAAPAVhkContactPoint@@XZ",
+      "symbol": "?begin@?$hkArrayBase@VhkContactPoint@@@@QAAPAVhkContactPoint@@XZ",
+      "rva": "0x83f5d248",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$swap@PAVhkpLinkedCollidable@@@hkAlgorithm@@YAXAAPAVhkpLinkedCollidable@@0@Z",
+      "symbol": "??$swap@PAVhkpLinkedCollidable@@@hkAlgorithm@@YAXAAPAVhkpLinkedCollidable@@0@Z",
+      "rva": "0x83f5d258",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$swap@G@hkAlgorithm@@YAXAAG0@Z",
+      "symbol": "??$swap@G@hkAlgorithm@@YAXAAG0@Z",
+      "rva": "0x83f5d290",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$swap@PAVhkpEntity@@@hkAlgorithm@@YAXAAPAVhkpEntity@@0@Z",
+      "symbol": "??$swap@PAVhkpEntity@@@hkAlgorithm@@YAXAAPAVhkpEntity@@0@Z",
+      "rva": "0x83f5d2c8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$swap@K@hkAlgorithm@@YAXAAK0@Z",
+      "symbol": "??$swap@K@hkAlgorithm@@YAXAAK0@Z",
+      "rva": "0x83f5d300",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@VhkpContactPointPropertiesStream@@@@YAPAVhkpContactPointPropertiesStream@@PAV0@J@Z",
+      "symbol": "??$hkAddByteOffset@VhkpContactPointPropertiesStream@@@@YAPAVhkpContactPointPropertiesStream@@PAV0@J@Z",
+      "rva": "0x83f5d338",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@UhkpAgentEntry@@@@YAPBUhkpAgentEntry@@PBU0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@UhkpAgentEntry@@@@YAPBUhkpAgentEntry@@PBU0@J@Z",
+      "rva": "0x83f5d350",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UCollisionEntry@hkpLinkedCollidable@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f5d368",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f5d3b8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@E@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@E@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f5d408",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$construct@E@hkArrayUtil@@SAXPAEHU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@E@hkArrayUtil@@SAXPAEHU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f5d498",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f5d4a8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f5d530",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpSimulationIsland@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpSimulationIsland@@@@QBAHXZ",
+      "rva": "0x83f5d5b8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_spliceInto@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXAAVhkMemoryAllocator@@HHPBQAVhkpSimulationIsland@@H@Z",
+      "symbol": "?_spliceInto@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXAAVhkMemoryAllocator@@HHPBQAVhkpSimulationIsland@@H@Z",
+      "rva": "0x83f5d5d0",
+      "size_bytes": 572,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@PAVhkpSimulationIsland@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@PAVhkpSimulationIsland@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f5d810",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$construct@PAUhkpAgent1nSector@@@hkArrayUtil@@SAXPAPAUhkpAgent1nSector@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@PAUhkpAgent1nSector@@@hkArrayUtil@@SAXPAPAUhkpAgent1nSector@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f5d918",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAUhkpSerializedSubTrack1nInfo@@@hkArrayUtil@@SAXPAPAUhkpSerializedSubTrack1nInfo@@HABQAU1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAUhkpSerializedSubTrack1nInfo@@@hkArrayUtil@@SAXPAPAUhkpSerializedSubTrack1nInfo@@HABQAU1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f5d928",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@VhkContactPoint@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@VhkContactPoint@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f5d980",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$construct@VhkContactPoint@@@hkArrayUtil@@SAXPAVhkContactPoint@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@VhkContactPoint@@@hkArrayUtil@@SAXPAVhkContactPoint@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f5da10",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QBAHXZ",
+      "rva": "0x83f5daa8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UCollisionEntry@hkpLinkedCollidable@@@@QAAXXZ",
+      "rva": "0x83f5dac0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXXZ",
+      "rva": "0x83f5db18",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f5db70",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@PAVhkpSimulationIsland@@@@SAXPAPAVhkpSimulationIsland@@PBQAV2@H@Z",
+      "symbol": "?copy@?$hkArrayBase@PAVhkpSimulationIsland@@@@SAXPAPAVhkpSimulationIsland@@PBQAV2@H@Z",
+      "rva": "0x83f5dc00",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpSimulationIsland@@@hkArrayUtil@@SAXPAPAVhkpSimulationIsland@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpSimulationIsland@@@hkArrayUtil@@SAXPAPAVhkpSimulationIsland@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f5dcf0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$constructWithArray@PAVhkpSimulationIsland@@@hkArrayUtil@@SAXPAPAVhkpSimulationIsland@@HPBQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithArray@PAVhkpSimulationIsland@@@hkArrayUtil@@SAXPAPAVhkpSimulationIsland@@HPBQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f5dd00",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    },
+    {
+      "name": "??$destruct@UCollisionEntry@hkpLinkedCollidable@@@hkArrayUtil@@SAXPAUCollisionEntry@hkpLinkedCollidable@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UCollisionEntry@hkpLinkedCollidable@@@hkArrayUtil@@SAXPAUCollisionEntry@hkpLinkedCollidable@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f5dd60",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpSaveContactPointsUtil.cpp"
+    }
+  ]
+}

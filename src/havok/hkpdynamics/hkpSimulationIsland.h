@@ -104,8 +104,8 @@ public:
     hkUint16 m_storageIndex;
     hkUint16 m_dirtyListIndex;
     hkUint8 m_splitCheckFrameCounter;
-    hkUint8 m_splitCheckRequested : 2;
-    hkUint8 m_isSparse : 2;
+    bool m_splitCheckRequested : 2;
+    bool m_isSparse : 2;
     hkUint8 m_actionListCleanupNeeded : 2;
     hkUint8 m_allowIslandLocking : 2;
     bool m_isInActiveIslandsArray : 2;

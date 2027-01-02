@@ -77,6 +77,7 @@ public:
 
 struct hkpProcessCollisionData
 {
+    explicit hkpProcessCollisionData(hkpConstraintOwner * owner);
     int getNumContactPoints() const;
     hkpProcessCdPoint * getFirstContactPoint();
     hkpProcessCdPoint * getEnd();
@@ -84,6 +85,7 @@ struct hkpProcessCollisionData
     hkBool hasToi() const;
     struct ToiInfo
     {
+        ToiInfo();
         void flip();
 
         hkContactPoint m_contactPoint;

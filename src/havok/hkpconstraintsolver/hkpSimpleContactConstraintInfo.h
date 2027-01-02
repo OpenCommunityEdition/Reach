@@ -29,6 +29,7 @@ struct hkpSimpleContactConstraintDataInfo
         return storage;
     }
 
+    hkpSimpleContactConstraintDataInfo();
     explicit hkpSimpleContactConstraintDataInfo(hkFinishLoadedObjectFlag flag)
     {
     }

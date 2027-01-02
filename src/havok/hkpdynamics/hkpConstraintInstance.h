@@ -170,6 +170,8 @@ struct __declspec(align(16)) hkConstraintInternal
         m_sizeOfSchemas = 0;
     }
     void getConstraintInfo(struct hkpConstraintInfo & info) const;
+    void addConstraintInfo(struct hkpConstraintInfo const & info);
+    void subConstraintInfo(struct hkpConstraintInfo const & info);
     hkpEntity * getMasterEntity() const;
     hkpEntity * getSlaveEntity() const;
     hkpEntity * getOtherEntity(hkpEntity const * entity) const;

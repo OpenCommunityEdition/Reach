@@ -28,6 +28,8 @@ public:
     hkBool isEmpty() const;
     T * begin() { return m_data; }
     T const * begin() const { return m_data; }
+    T * end() { return m_data + m_size; }
+    T const * end() const { return m_data + m_size; }
     T & operator[](int index);
     T & back();
     void popBack(int numRemove = 1);

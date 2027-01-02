@@ -208,7 +208,7 @@ extern "C" void hkSimpleContactConstraintDataBuildJacobian(hkpSimpleContactConst
                                 hkJacobianBuilder::addLastPosition(cp->getPosition(), cp->getNormal(), sumPosition, contactNormal);
                                 if (!usePair)
                                 {
-                                    int maxImpulse = sr->asProperties()->m_maxImpulse;
+                                    int maxImpulse = sr->asProperties()->m_maxImpulse.m_value;
                                     hkpJacobianSingleContactSchema * jacobian = reinterpret_cast<hkpJacobianSingleContactSchema *>(schemas);
                                     hkJacobianBuilder::copyJacRegToJac1Reg();
                                     jacobian->initSingleContact(*jac, requestAccessorCheck);
@@ -219,7 +219,7 @@ extern "C" void hkSimpleContactConstraintDataBuildJacobian(hkpSimpleContactConst
                                         hkpContactPointPropertiesStream * sr_1 = hkAddByteOffset(sr, striding);
                                         if (!((i + 1 == numContacts) ||
                                             ((sr_1->asProperties()->m_flags & hkContactPointMaterial::CONTACT_USES_SOLVER_PATH2) == 0) ||
-                                            (sr_1->asProperties()->m_maxImpulse == 0)))
+                                            (sr_1->asProperties()->m_maxImpulse.m_value == 0)))
                                         {
                                             char buf[512];
                                             hkErrStream ostr(buf, sizeof(buf));

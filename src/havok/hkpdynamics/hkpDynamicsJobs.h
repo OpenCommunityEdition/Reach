@@ -276,6 +276,18 @@ struct hkpBuildJacobianTask
         m_next = HK_NULL;
     }
 
+    static void * operator new(unsigned int nbytes)
+    {
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/Constraint/Setup/hkpConstraintSolverSetup.h"
+#line 78
+        HK_ASSERT(0x6c787b7f, nbytes == sizeof(hkpBuildJacobianTask));
+#pragma pop_macro("__FILE_HAVOK__")
+        void * memory = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return memory;
+    }
+
     static void operator delete(void * p)
     {
         if (p != HK_NULL)
@@ -372,6 +384,22 @@ public:
     int m_accumulatorsOffset;
     unsigned short m_firstEntityIndex;
     unsigned short m_numEntities;
+
+protected:
+    hkpBuildAccumulatorsJob(hkpDynamicsJob const & job, JobSubType subType)
+        : hkpDynamicsJob(subType, sizeof(hkpBuildAccumulatorsJob), job, HK_JOB_SPU_TYPE_ENABLED)
+    {
+    }
+};
+
+class __declspec(align(16)) hkpCreateJacobianTasksJob : public hkpBuildAccumulatorsJob
+{
+public:
+    hkpCreateJacobianTasksJob(hkpIntegrateJob const & job, hkpBuildJacobianTaskHeader * taskHeader)
+        : hkpBuildAccumulatorsJob(job, DYNAMICS_JOB_CREATE_JACOBIAN_TASKS)
+    {
+        m_taskHeader = taskHeader;
+    }
 };
 
 #pragma push_macro("__FILE_HAVOK__")

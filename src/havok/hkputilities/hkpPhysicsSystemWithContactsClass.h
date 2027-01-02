@@ -41,6 +41,7 @@ public:
     void copy(hkpPhysicsSystemWithContacts const & other);
     void addContact(hkpSerializedAgentNnEntry * contact);
     void removeContact(int index);
+    hkArray<hkpSerializedAgentNnEntry *> & getContactsRw();
 
     virtual ~hkpPhysicsSystemWithContacts();
     virtual hkpPhysicsSystem * clone() const;

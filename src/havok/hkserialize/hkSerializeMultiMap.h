@@ -25,6 +25,27 @@ public:
     int getNextIndex(int index) const { return m_values[index].next; }
     int getNumKeys() const { return m_indexMap.getSize(); }
 
+    void clear()
+    {
+        m_values.clear();
+        m_indexMap.clear();
+        m_freeIndex = -1;
+    }
+
+    void removeByValue(Key key, T const & v)
+    {
+        for (int i = getFirstIndex(key); i != -1; i = getNextIndex(i))
+        {
+            if (getValue(i) == v)
+            {
+                removeByIndex(key, i);
+                return;
+            }
+        }
+#line 142
+        HK_ASSERT2(0x72ca9f58, 0, "value not in map");
+    }
+
     int insert(Key key, T const & value)
     {
         int first = m_indexMap.getWithDefault(key, -1);

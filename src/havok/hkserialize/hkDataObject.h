@@ -95,6 +95,8 @@ public:
         friend class hkDataObjectImpl;
         friend class hkDataObjectNative;
         friend class Reader;
+        friend class hkDataObjectDict;
+        friend struct StructArrayImplementation;
         hkDataObjectImpl * m_impl;
         char const * m_name;
     };
@@ -158,6 +160,7 @@ public:
     void getAllMemberInfo(hkArrayBase<MemberInfo> & minfos) const;
     void getAllDeclaredMemberInfo(hkArrayBase<MemberInfo> & minfos) const;
     hkDataClassImpl const * getImplementation() const { return m_impl; }
+    hkDataClassImpl * getImplementation() { return m_impl; }
 
 private:
     hkDataClassImpl * m_impl;
@@ -239,6 +242,8 @@ public:
     void removeReference() const;
     void addExternalReference() const;
     void removeExternalReference() const;
+    int getReferenceCount() const { return m_count; }
+    int getExternalReferenceCount() const { return m_externalCount; }
 
 private:
     hkUint16 m_memSize;
@@ -328,6 +333,7 @@ public:
     virtual void setAll(unsigned __int64 const * values, int count);
     virtual void setAll(float const * values, int count);
     virtual void setAll(hkHalf const * values, int count);
+    void set(int index, hkDataObject::Value val);
 };
 
 
@@ -373,6 +379,70 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline hkDataWorld::ClassCinfo::ClassCinfo()
+{
+}
+
+inline hkDataWorld::ClassCinfo::~ClassCinfo()
+{
+}
+
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Serialize/Data/hkDataObject.h"
+inline int hkDataObject::getNumRealsFromType(hkDataObject::Type mtype)
+{
+#line 531
+    HK_ASSERT(0x47254701, mtype >= hkDataObject::TYPE_VEC_4 && mtype <= hkDataObject::TYPE_VEC_16);
+    return (1 + mtype - hkDataObject::TYPE_VEC_4) * 4;
+}
+#pragma pop_macro("__FILE_HAVOK__")
+
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Serialize/Data/hkDataObjectImpl.h"
+inline void hkDataArrayImpl::set(int index, hkDataObject::Value val)
+{
+    if (getType() & hkDataObject::TYPE_TUPLE)
+    {
+#line 125
+        HK_ASSERT(0x132f8fef, val.asArray().getSize() == asArray(index)->getSize());
+        setArray(index, val.asArray().getImplementation());
+        return;
+    }
+    switch (getType())
+    {
+    case hkDataObject::TYPE_BYTE:
+    case hkDataObject::TYPE_INT:
+        setInt(index, val.asInt());
+        break;
+    case hkDataObject::TYPE_REAL:
+        setReal(index, val.asReal());
+        break;
+    case hkDataObject::TYPE_VEC_4:
+    case hkDataObject::TYPE_VEC_8:
+    case hkDataObject::TYPE_VEC_12:
+    case hkDataObject::TYPE_VEC_16:
+        {
+#line 142
+            HK_ASSERT(0x75c75cd9, 0);
+            setVec(index, val.asVec(0));
+            break;
+        }
+    case hkDataObject::TYPE_OBJECT:
+    case hkDataObject::TYPE_STRUCT:
+        setObject(index, val.asObject().getImplementation());
+        break;
+    case hkDataObject::TYPE_CSTRING:
+        setString(index, val.asString());
+        break;
+    default:
+#line 153
+        HK_ASSERT(0x77ca1cb5, 0);
+    }
+}
+#pragma pop_macro("__FILE_HAVOK__")
 
 #endif // __HKDATAOBJECT_H__
 

@@ -67,6 +67,11 @@ struct hkIsPodType<float> : public hkTraitBool<true>
 {
 };
 
+template<>
+struct hkIsPodType<__int64> : public hkTraitBool<true>
+{
+};
+
 #endif
 
 struct hkContainerTempAllocator

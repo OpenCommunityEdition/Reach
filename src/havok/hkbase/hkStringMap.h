@@ -119,6 +119,7 @@ public:
     Iterator getIterator() const { return m_map.getIterator(); }
     Iterator getNext(Iterator it) const { return m_map.getNext(it); }
     void clear() { m_map.clear(); }
+    hkResult remove(char const * key) { return m_map.remove(reinterpret_cast<unsigned long>(key)); }
 
 private:
     hkCachedHashMap<hkStringMapOperations> m_map;

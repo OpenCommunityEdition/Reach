@@ -13,6 +13,9 @@
 #include "havok/hkbase/hkClass.h"
 
 #include "havok/hkpdynamics/hkpConstraintChainDataClass.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkpdynamics/hkpEntity.h"
 
 class hkpConstraintChainInstanceAction;
 
@@ -20,6 +23,8 @@ class hkpConstraintChainInstance : public hkpConstraintInstance
 {
 public:
     static hkClass const & staticClass();
+
+    static void * operator new(unsigned int size);
 
     static void * operator new(unsigned int size, void * storage)
     {
@@ -40,6 +45,25 @@ public:
     explicit hkpConstraintChainInstance(hkpConstraintChainData * data);
     hkpConstraintChainData * getData() const;
     void addEntity(hkpEntity * entity);
+
+    inline void insertEntityAtFront(hkpEntity * entity)
+    {
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/Constraint/Chain/hkpConstraintChainInstance.h"
+#line 76
+        HK_ASSERT2(0xad6d5d44, m_owner == HK_NULL, "Cannot add entities when constraint chain is added to the world");
+#line 77
+        HK_ASSERT2(0xad7877dd, m_chainedEntities.getSize() <= getData()->getNumConstraintInfos(), "Cannot add anymore entities to the chain -- pivots not specified.");
+#pragma pop_macro("__FILE_HAVOK__")
+        m_chainedEntities.insertAt(0, entity);
+        entity->addReference();
+    }
+
+    inline int getNumConstraints()
+    {
+        return hkMath::max2(0, m_chainedEntities.getSize() - 1);
+    }
     virtual ~hkpConstraintChainInstance();
     virtual void entityRemovedCallback(hkpEntity * entity);
     virtual InstanceType getType() const

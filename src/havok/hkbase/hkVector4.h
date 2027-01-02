@@ -99,6 +99,7 @@ public:
     void setTransformedInversePos(hkTransform const & transform, hkVector4 const & position);
     void setXYZ(hkVector4 const & value);
     void setXYZ0(hkVector4 const & value);
+    void setXYZW(hkVector4 const & xyz, hkVector4 const & w);
     void setZero4();
     void sub4(hkVector4 const & other);
     void operator=(hkVector4 const & other);

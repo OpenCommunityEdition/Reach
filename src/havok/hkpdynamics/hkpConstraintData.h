@@ -71,8 +71,8 @@ public:
     static int const CONSTRAINT_TYPE_RAGDOLL_LIMITS = 19;
     static int const CONSTRAINT_TYPE_ROTATIONAL = 16;
     static int const BEGIN_CONSTRAINT_CHAIN_TYPES = 100;
-    static int const CONSTRAINT_TYPE_BALL_SOCKET_CHAIN = 100;
-    static int const CONSTRAINT_TYPE_STIFF_SPRING_CHAIN = 101;
+    static int const CONSTRAINT_TYPE_STIFF_SPRING_CHAIN = 100;
+    static int const CONSTRAINT_TYPE_BALL_SOCKET_CHAIN = 101;
     static int const CONSTRAINT_TYPE_POWERED_CHAIN = 102;
 
     unsigned long m_userData;

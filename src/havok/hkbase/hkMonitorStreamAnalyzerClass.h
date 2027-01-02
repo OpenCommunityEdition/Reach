@@ -124,6 +124,12 @@ struct hkMonitorStreamColorTable : public hkReferencedObject
             }
         }
 
+        ColorPair() : m_color(hkColor::WHITE) {}
+        ColorPair(char const * name, hkColor::ExtendedColors color)
+            : m_colorName(name), m_color(color)
+        {
+        }
+
         explicit ColorPair(hkFinishLoadedObjectFlag flag)
             : m_colorName(flag)
         {
@@ -151,6 +157,15 @@ struct hkMonitorStreamColorTable : public hkReferencedObject
     {
     }
 
+    hkMonitorStreamColorTable()
+    {
+        m_defaultColor = 0xFFFFFFFF;
+    }
+
+    unsigned int findColor(char const * color);
+    void addColor(char const * name, hkColor::ExtendedColors color);
+    void setupDefaultColorTable();
+
     hkArray<ColorPair> m_colorPairs;
     unsigned int m_defaultColor;
 };
@@ -177,4 +192,5 @@ extern hkTypeInfo const hkMonitorStreamColorTableTypeInfo;
 /* ---------- public code */
 
 #endif // __HKMONITORSTREAMANALYZERCLASS_H__
+
 

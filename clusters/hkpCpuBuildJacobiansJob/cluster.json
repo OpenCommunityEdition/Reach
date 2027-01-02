@@ -1,0 +1,42 @@
+{
+  "cluster": "hkpCpuBuildJacobiansJob",
+  "description": "havok/hkpdynamics/hkpCpuBuildJacobiansJob.cpp (4 functions, 1348 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpCpuBuildJacobiansJob.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpconstraintsolver/hkpSolverGetToiVelocities.h",
+    "src/havok/hkpdynamics/hkpCpuBuildJacobiansJob.h",
+    "src/havok/hkpdynamics/hkpDynamicsJobs.h"
+  ],
+  "functions": [
+    {
+      "name": "?hkCpuBuildJacobiansJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "symbol": "?hkCpuBuildJacobiansJob@@YA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV2@AAUJobQueueEntry@2@@Z",
+      "rva": "0x846bb118",
+      "size_bytes": 484,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBuildJacobiansJob.cpp"
+    },
+    {
+      "name": "?hkCpuBuildJacobiansFromTask@@YAXABUhkBuildJacobiansFromTaskInput@?A0xb7878dcb@@AAVhkpConstraintQueryIn@@@Z",
+      "symbol": "?hkCpuBuildJacobiansFromTask@@YAXABUhkBuildJacobiansFromTaskInput@?A0xb7878dcb@@AAVhkpConstraintQueryIn@@@Z",
+      "rva": "0x846bb300",
+      "size_bytes": 736,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBuildJacobiansJob.cpp"
+    },
+    {
+      "name": "?initOffset@hkpJacobianGotoSchema@@QAAXH@Z",
+      "symbol": "?initOffset@hkpJacobianGotoSchema@@QAAXH@Z",
+      "rva": "0x846bb5e0",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBuildJacobiansJob.cpp"
+    },
+    {
+      "name": "??0hkBuildJacobiansFromTaskInput@?A0xb7878dcb@@QAA@XZ",
+      "symbol": "??0hkBuildJacobiansFromTaskInput@?A0xb7878dcb@@QAA@XZ",
+      "rva": "0x846bb630",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpCpuBuildJacobiansJob.cpp"
+    }
+  ]
+}

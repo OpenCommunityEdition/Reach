@@ -11,6 +11,7 @@
 #include "havok/hkbase/hkStreamWriter.h"
 #include "havok/hkserialize/hkStructureLayout.h"
 
+class hkOArchive;
 class hkRelocationInfo;
 
 class hkObjectCopier : public hkReferencedObject
@@ -18,7 +19,9 @@ class hkObjectCopier : public hkReferencedObject
 public:
     enum ObjectCopierFlagBits
     {
-        FLAGS_NONE = 0
+        FLAGS_NONE = 0,
+        FLAG_APPLY_DEFAULT_IF_SERIALIZE_IGNORED = 1,
+        FLAG_RESPECT_SERIALIZE_IGNORED = 2
     };
     typedef hkFlags<ObjectCopierFlagBits, unsigned int> Flags;
 
@@ -31,6 +34,10 @@ protected:
     virtual int areMembersCompatible(hkClassMember const & src, hkClassMember const & dst);
 
 private:
+    void writeZero(hkOArchive & oa, hkClassMember const & member);
+    int saveBody(void const * dataIn, hkClass const & klassIn, hkOArchive & dataOut, hkClass const & klassOut);
+    void saveExtras(void const * dataIn, hkClass const & klassIn, hkOArchive & dataOut, hkClass const & klassOut, int classStart, hkRelocationInfo & fixups, int level = 0);
+
     virtual hkClass const * lookupClass(hkClass const & klass)
     {
         return &klass;
@@ -49,4 +56,3 @@ private:
 /* ---------- public code */
 
 #endif // __HKOBJECTCOPIER_H__
-

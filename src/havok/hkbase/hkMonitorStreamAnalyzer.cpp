@@ -1,1643 +1,2241 @@
 /* ---------- headers */
 
-#include "havok\hkbase\hkMonitorStreamAnalyzer.h"
+#define HK_MONITOR_STREAM_ANALYZER_INTERNAL
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#define __FILE_HAVOK__ ".\\Monitor\\MonitorStreamAnalyzer\\hkMonitorStreamAnalyzer.cpp"
+
+#include "havok/hkbase/hkAlgorithm.h"
+#include "havok/hkbase/hkStringMap.h"
+#include "havok/hkbase/hkPointerMap.h"
+#include "havok/hkbase/hkMapInline.h"
+#include "havok/hkbase/hkMonitorStreamAnalyzer.h"
+
+template<typename Operations>
+int hkCachedHashMap<Operations>::getSize() const
+{
+    return m_numElems;
+}
+
+template<typename T>
+inline void hkArrayBase<T>::operator delete(void * p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkArrayBase<T>));
+    }
+}
 
 /* ---------- constants */
 
 /* ---------- definitions */
 
-/* ---------- prototypes */
+static hkUint32 s_digit0[7] = { 0x00000800, 0x00008080, 0x00080008, 0x00080008, 0x00080008, 0x00008080, 0x00000800 };
+static hkUint32 s_digit1[7] = { 0x00008800, 0x00080800, 0x00000800, 0x00000800, 0x00000800, 0x00000800, 0x00088888 };
+static hkUint32 s_digit2[7] = { 0x00008880, 0x00080008, 0x00000008, 0x00000080, 0x00000800, 0x00008000, 0x00088888 };
+static hkUint32 s_digit3[7] = { 0x00088880, 0x00000008, 0x00000008, 0x00000888, 0x00000008, 0x00000008, 0x00088880 };
+static hkUint32 s_digit4[7] = { 0x00000080, 0x00000880, 0x00008080, 0x00008080, 0x00088888, 0x00000080, 0x00000080 };
+static hkUint32 s_digit5[7] = { 0x00008888, 0x00008000, 0x00008000, 0x00008880, 0x00000008, 0x00000008, 0x00008880 };
+static hkUint32 s_digit6[7] = { 0x00000880, 0x00008000, 0x00080000, 0x00080880, 0x00088008, 0x00080008, 0x00008880 };
+static hkUint32 s_digit7[7] = { 0x00088888, 0x00000008, 0x00000080, 0x00000800, 0x00008000, 0x00008000, 0x00008000 };
+static hkUint32 s_digit8[7] = { 0x00008880, 0x00080008, 0x00080008, 0x00008880, 0x00080008, 0x00080008, 0x00008880 };
+static hkUint32 s_digit9[7] = { 0x00008880, 0x00080008, 0x00080008, 0x00008888, 0x00000008, 0x00000080, 0x00088800 };
+
+static hkUint32 * s_digits[10] =
+{
+    s_digit0, s_digit1, s_digit2, s_digit3, s_digit4,
+    s_digit5, s_digit6, s_digit7, s_digit8, s_digit9
+};
 
 /* ---------- globals */
 
+char const * const HK_CAPTURE_FRAME_STRING = "Fd";
+char const * const HK_CAPTURE_PARAMS_STRING = "Ii";
+float hkMonitorStreamAnalyzer::g_lastFrameTime = 16666.6f;
+
+/* ---------- private helpers */
+
+namespace
+{
+    class Indenter
+    {
+    public:
+        Indenter()
+        {
+            m_array.reserve(64);
+            m_array.pushBack('\0');
+        }
+
+        char const * get() const
+        {
+#line 1659
+            HK_ASSERT(0x2d7d3f27, m_array.getSize());
+            return m_array.begin();
+        }
+
+        void left()
+        {
+            m_array.popBack();
+            m_array.popBack();
+            m_array.back() = '\0';
+        }
+
+        void right()
+        {
+            m_array.back() = ' ';
+            m_array.pushBack(' ');
+            m_array.pushBack('\0');
+        }
+
+        void clear()
+        {
+            m_array.setSize(1);
+            m_array[0] = '\0';
+        }
+
+    private:
+        hkArray<char, hkContainerDebugAllocator> m_array;
+    };
+}
+
+static void _byteSwapUint32(unsigned int & val)
+{
+    union { unsigned int i; char c[4]; } temp, result;
+    temp.i = val;
+    result.c[0] = temp.c[3];
+    result.c[1] = temp.c[2];
+    result.c[2] = temp.c[1];
+    result.c[3] = temp.c[0];
+    val = result.i;
+}
+
+static void _byteSwapFloat(float & val)
+{
+    union { float f; char c[4]; } temp, result;
+    temp.f = val;
+    result.c[0] = temp.c[3];
+    result.c[1] = temp.c[2];
+    result.c[2] = temp.c[1];
+    result.c[3] = temp.c[0];
+    val = result.f;
+}
+
+static float __hkMin(float a, float b)
+{
+    return a < b ? a : b;
+}
+
+static float __hkMax(float a, float b)
+{
+    return a > b ? a : b;
+}
+
+static unsigned int hkRoundUpPow2(unsigned int x)
+{
+    x--;
+    x |= x >> 1;
+    x |= x >> 2;
+    x |= x >> 4;
+    x |= x >> 8;
+    x |= x >> 16;
+    x++;
+    return x;
+}
+
+static bool hkCompareInfosBySize(hkMonitorStreamAnalyzerPrintByTypeInfo const * a, hkMonitorStreamAnalyzerPrintByTypeInfo const * b)
+{
+    return (*a) < (*b);
+}
+
+static void reduceMainTree(hkMonitorStreamAnalyzer::Node * mainTree, int destTimerId, float smoothingFactor)
+{
+    mainTree->m_value[destTimerId] *= smoothingFactor;
+    mainTree->m_count[destTimerId] = 0;
+
+    for (int i = 0; i < mainTree->m_children.getSize(); ++i)
+    {
+        reduceMainTree(mainTree->m_children[i], destTimerId, smoothingFactor);
+    }
+}
+
+static bool findChildWithHint(hkMonitorStreamAnalyzer::Node * parent, char const * name, int & childHint)
+{
+    if (parent->m_children.getSize() > childHint && hkString::strCmp(parent->m_children[childHint]->m_name, name) == 0)
+    {
+        return true;
+    }
+
+    for (int i = 0; i < parent->m_children.getSize(); ++i)
+    {
+        if (hkString::strCmp(parent->m_children[i]->m_name, name) == 0)
+        {
+            childHint = i;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+static void mergeSubTree(hkMonitorStreamAnalyzer::Node * mainTree, hkMonitorStreamAnalyzer::Node * subTree, int destTimerId, int sourceTimerId, float smoothingFactor)
+{
+    if (destTimerId > 6)
+    {
+#line 477
+        HK_WARN_ONCE(0x6945fade, "Only 6 threads are supported at the moment.");
+        destTimerId = 6;
+    }
+
+    int childHint = 0;
+    for (int i = 0; i < subTree->m_children.getSize(); ++i)
+    {
+        hkMonitorStreamAnalyzer::Node * destChild = HK_NULL;
+        hkMonitorStreamAnalyzer::Node * srcChild = subTree->m_children[i];
+        if (!findChildWithHint(mainTree, subTree->m_children[i]->m_name, childHint))
+        {
+            destChild = new hkMonitorStreamAnalyzer::Node(mainTree, srcChild->m_name, srcChild->m_type);
+        }
+        else
+        {
+            destChild = mainTree->m_children[childHint];
+        }
+
+        destChild->m_value[destTimerId] += (1.0f - smoothingFactor) * srcChild->m_value[sourceTimerId];
+        destChild->m_count[destTimerId] = srcChild->m_count[sourceTimerId];
+
+        mergeSubTree(destChild, srcChild, destTimerId, sourceTimerId, smoothingFactor);
+
+        if (childHint < subTree->m_children.getSize() - 1)
+        {
+            childHint++;
+        }
+    }
+}
+
+static hkMonitorStreamAnalyzer::Node * createNewNode(hkMonitorStreamAnalyzer::Node * parent, char const * name, hkMonitorStreamAnalyzer::Node::NodeType type, bool reuseNodesIfPossible)
+{
+    if (reuseNodesIfPossible)
+    {
+        for (int i = 0; parent && name && i < parent->m_children.getSize(); ++i)
+        {
+            if (parent->m_children[i]->m_name && hkString::strCmp(parent->m_children[i]->m_name, name) == 0)
+            {
+                return parent->m_children[i];
+            }
+        }
+    }
+    return new hkMonitorStreamAnalyzer::Node(parent, name, type);
+}
+
+static void hkMakeSum(hkMonitorStreamAnalyzer::Node * dest, hkMonitorStreamAnalyzer::Node const * src)
+{
+    for (int i = 0; i < 8; ++i)
+    {
+        dest->m_value[i] += src->m_value[i];
+        dest->m_count[i] = static_cast<unsigned short>(dest->m_count[i] + src->m_count[i]);
+    }
+}
+
+static hkMonitorStreamAnalyzer::Node * hkFindChildByName(hkMonitorStreamAnalyzer::Node * node, char const * name, hkBool returnFirstIfNotFound)
+{
+    for (int i = 0; i < node->m_children.getSize(); ++i)
+    {
+        if (hkString::strCmp(name, node->m_children[i]->m_name) == 0)
+        {
+            return node->m_children[i];
+        }
+    }
+    if (returnFirstIfNotFound && node->m_children.getSize() > 0)
+    {
+        return node->m_children[0];
+    }
+    return HK_NULL;
+}
+
+static hkMonitorStreamAnalyzer::Node * hkFindNextChildByName(hkMonitorStreamAnalyzer::Node * node, char const * name, hkMonitorStreamAnalyzer::Node const * prev)
+{
+    int i;
+    for (i = 0; i < node->m_children.getSize(); ++i)
+    {
+        if (node->m_children[i] == prev)
+        {
+            break;
+        }
+    }
+    for (i++; i < node->m_children.getSize(); ++i)
+    {
+        if (hkString::strCmp(name, node->m_children[i]->m_name) == 0)
+        {
+            return node->m_children[i];
+        }
+    }
+    return HK_NULL;
+}
+
+static void hkMakeSumRecursive(hkMonitorStreamAnalyzer::Node * dest, hkMonitorStreamAnalyzer::Node * src)
+{
+    for (int i = 0; i < src->m_children.getSize(); ++i)
+    {
+        hkMonitorStreamAnalyzer::Node * child = src->m_children[i];
+        hkMonitorStreamAnalyzer::Node * found = hkFindChildByName(dest, child->m_name, false);
+        if (!found)
+        {
+            found = new hkMonitorStreamAnalyzer::Node(dest, child->m_name, child->m_type);
+        }
+        hkMakeSum(found, child);
+        hkMakeSumRecursive(found, child);
+    }
+}
+
+static void hkBuildSizePerName(hkMonitorStreamAnalyzer::Node const * node, hkStringMap<hkMonitorStreamAnalyzerPrintByTypeInfo *> & map)
+{
+    char const * name = node->m_name;
+    hkMonitorStreamAnalyzerPrintByTypeInfo * info = map.getWithDefault(name, HK_NULL);
+    if (!info)
+    {
+        info = new hkMonitorStreamAnalyzerPrintByTypeInfo();
+        info->m_name = name;
+        map.insert(name, info);
+    }
+
+    hkMakeSum(info, node);
+
+    for (int i = 0; i < node->m_children.getSize(); ++i)
+    {
+        hkMonitorStreamAnalyzer::Node * child = node->m_children[i];
+        hkBuildSizePerName(child, map);
+
+        char const * childName = child->m_name;
+        hkMonitorStreamAnalyzer::Node * childNode = HK_NULL;
+        int k;
+        for (k = info->m_children.getSize() - 1; k >= 0; --k)
+        {
+            childNode = &info->m_children[k];
+            if (hkString::strCmp(childName, childNode->m_name) == 0)
+            {
+                break;
+            }
+        }
+        if (k < 0)
+        {
+            childNode = new (info->m_children.expandBy(1)) hkMonitorStreamAnalyzer::Node(HK_NULL, childName, hkMonitorStreamAnalyzer::Node::NODE_TYPE_TIMER);
+        }
+        hkMakeSum(childNode, child);
+    }
+
+    if (node->m_parent)
+    {
+        char const * parentName = node->m_parent->m_name;
+        hkMonitorStreamAnalyzer::Node * pInfo = HK_NULL;
+        int j;
+        for (j = info->m_parents.getSize() - 1; j >= 0; --j)
+        {
+            pInfo = &info->m_parents[j];
+            if (hkString::strCmp(parentName, pInfo->m_name) == 0)
+            {
+                break;
+            }
+        }
+        if (j < 0)
+        {
+            pInfo = new (info->m_parents.expandBy(1)) hkMonitorStreamAnalyzer::Node(HK_NULL, parentName, hkMonitorStreamAnalyzer::Node::NODE_TYPE_TIMER);
+        }
+        hkMakeSum(pInfo, node->m_parent);
+    }
+}
+
+static void printSingleNodeValues(hkOstream & outstream, float totalTime, hkMonitorStreamAnalyzer::Node const * node)
+{
+    int count = 0;
+    int numActive = 0;
+    for (int i = 0; i < 8; ++i)
+    {
+        if (node->m_count[i] == 0)
+        {
+            continue;
+        }
+        numActive++;
+        if (node->m_count[i] > count)
+        {
+            count = node->m_count[i];
+        }
+    }
+
+    char const * tabs = "\t\t\t";
+    char buf[256];
+    if (totalTime > 0.0f)
+    {
+        hkString::snprintf(buf, 200, "%s (%i) %4.1f%%", node->m_name, count, 100.0f * node->m_value[1] / totalTime);
+    }
+    else
+    {
+        hkString::snprintf(buf, 200, "%s (%i)", node->m_name, count);
+    }
+    outstream.printf("%-34s%s", buf, tabs);
+
+    for (int i = 0; i < 8; ++i)
+    {
+        if (node->m_count[i] == 0)
+        {
+            continue;
+        }
+        outstream.printf("% 12.3f: ", node->m_value[i]);
+    }
+    outstream.printf("\n");
+}
+
+static void printStatisticsByType(hkOstream & outstream, hkMonitorStreamAnalyzer::Node * node, float threshold)
+{
+    hkArray<hkMonitorStreamAnalyzerPrintByTypeInfo *, hkContainerTempAllocator> list;
+    {
+        hkStringMap<hkMonitorStreamAnalyzerPrintByTypeInfo *> map;
+
+        hkBuildSizePerName(node, map);
+        list.reserve(map.getSize());
+
+        for (hkStringMap<hkMonitorStreamAnalyzerPrintByTypeInfo *>::Iterator it = map.getIterator(); map.isValid(it); it = map.getNext(it))
+        {
+            list.pushBackUnchecked(map.getValue(it));
+        }
+
+        hkAlgorithm::quickSort(list.begin(), list.getSize(), hkCompareInfosBySize);
+    }
+
+    float totalT = list.back()->m_value[1];
+
+    outstream.printf("\n\n");
+    outstream.printf("************************************\n");
+    outstream.printf("********** Per Type Times    *******\n");
+    outstream.printf("************************************\n");
+
+    for (int i = list.getSize() - 1; i >= 0; --i)
+    {
+        hkMonitorStreamAnalyzerPrintByTypeInfo const * info = list[i];
+        float time = info->m_value[1];
+        if (time > totalT * threshold)
+        {
+            hkMonitorStreamAnalyzer::Node const * base = info;
+            outstream.printf("\n");
+            outstream.printf("************************************\n\n");
+            for (int j = 0; j < info->m_parents.getSize(); ++j)
+            {
+                outstream.printf("\t\t");
+                printSingleNodeValues(outstream, 0.0f, &info->m_parents[j]);
+            }
+            printSingleNodeValues(outstream, totalT, base);
+            for (int j = 0; j < info->m_children.getSize(); ++j)
+            {
+                outstream.printf("\t\t");
+                printSingleNodeValues(outstream, 0.0f, &info->m_children[j]);
+            }
+        }
+        delete info;
+    }
+}
+
+static void hkWriteRec(hkOstream & outstream, hkMonitorStreamAnalyzer::Node * node, int depth, float scale)
+{
+    if (depth)
+    {
+        for (int i = 1; i < depth; ++i)
+        {
+            outstream.printf("\t");
+        }
+
+        int maxCount = 0;
+        int numActive = 0;
+        for (int i = 0; i < 8; ++i)
+        {
+            if (node->m_count[i] == 0)
+            {
+                continue;
+            }
+            numActive++;
+            if (node->m_count[i] > maxCount)
+            {
+                maxCount = node->m_count[i];
+            }
+        }
+
+        char buf[256];
+        hkString::snprintf(buf, 200, "%s(%i)", node->m_name, maxCount);
+        if (maxCount <= 1)
+        {
+            hkString::snprintf(buf, 200, "%s", node->m_name);
+        }
+        else if (scale == 1.0f)
+        {
+            hkString::snprintf(buf, 200, "%s (%i)", node->m_name, maxCount);
+        }
+        else
+        {
+            hkString::snprintf(buf, 200, "%s (%4.1f)", node->m_name, maxCount * scale);
+        }
+        outstream.printf("%-32s", buf);
+
+        for (int i = 5; i < 8; ++i)
+        {
+            outstream.printf("\t");
+        }
+
+        if (numActive > 0)
+        {
+            int remaining = numActive;
+            for (int i = 0; i < 8; ++i)
+            {
+                int cnt = node->m_count[i];
+                if (cnt == 0)
+                {
+                    continue;
+                }
+                float value = node->m_value[i] * scale;
+                if (cnt < maxCount)
+                {
+                    value *= float(maxCount) / float(cnt);
+                }
+                remaining--;
+                if (remaining)
+                {
+                    outstream.printf("% 12.3f: ", value);
+                }
+                else
+                {
+                    outstream.printf("% 12.3f\n", value);
+                }
+            }
+        }
+        else
+        {
+            outstream.printf("% 12.3f\n", 0.0);
+        }
+    }
+
+    for (int i = 0; i < node->m_children.getSize(); ++i)
+    {
+        hkWriteRec(outstream, node->m_children[i], depth + 1, scale);
+    }
+}
+
+static hkMonitorStreamAnalyzer::Node * findChildNode(hkMonitorStreamAnalyzer::Node * parent, double sampleTime, int timerIndex)
+{
+    int low = 0;
+    int high = parent->m_children.getSize();
+    while (high - low > 2)
+    {
+        int mid = (high + low) >> 1;
+        hkMonitorStreamAnalyzer::Node * midNode = parent->m_children[mid];
+        if (midNode->m_type == hkMonitorStreamAnalyzer::Node::NODE_TYPE_SINGLE)
+        {
+            break;
+        }
+        if (midNode->m_absoluteStartTime > sampleTime)
+        {
+            high = mid;
+        }
+        else
+        {
+            low = mid;
+        }
+    }
+
+    for (int i = low; i < high; ++i)
+    {
+        hkMonitorStreamAnalyzer::Node * child = parent->m_children[i];
+        if (child->m_type == hkMonitorStreamAnalyzer::Node::NODE_TYPE_SINGLE)
+        {
+            continue;
+        }
+        double endTime = child->m_absoluteStartTime + child->m_value[timerIndex];
+        if (sampleTime <= endTime)
+        {
+            if (sampleTime >= child->m_absoluteStartTime)
+            {
+                return child;
+            }
+            return HK_NULL;
+        }
+    }
+
+    return HK_NULL;
+}
+
+static hkMonitorStreamAnalyzer::Node * getNodeAtSample(hkMonitorStreamAnalyzer::Node * currentNode, hkMonitorStreamAnalyzer::Node * lastNode, double sampleTime, int timerIndex)
+{
+#line 1864
+    HK_ASSERT(0x43cedd3e, currentNode->m_absoluteStartTime <= sampleTime);
+
+    if (lastNode)
+    {
+        double endTime = lastNode->m_absoluteStartTime + lastNode->m_value[timerIndex];
+        if (sampleTime <= endTime)
+        {
+            currentNode = lastNode;
+        }
+    }
+
+    while (currentNode)
+    {
+        hkMonitorStreamAnalyzer::Node * child = findChildNode(currentNode, sampleTime, timerIndex);
+        if (child)
+        {
+            currentNode = child;
+            continue;
+        }
+        break;
+    }
+
+    return currentNode;
+}
+
+static void drawDigit(int digit, int height, int width, int * texture)
+{
+    unsigned int * rows = s_digits[digit];
+    for (int y = 0; y < 8; ++y)
+    {
+        for (int x = 0; x < 7; ++x)
+        {
+            if ((rows[6 - x] << (y * 4)) & 0xf0000000)
+            {
+                texture[y + x * width] = 0xff000000;
+            }
+        }
+    }
+}
+
+static void drawNumber(int number, int height, int width, int * texture)
+{
+    int x = 0;
+    for (int div = 1000; div >= 1; div /= 10)
+    {
+        int digit = (number / div) % 10;
+        drawDigit(digit, height, width, texture + x);
+        x += 7;
+    }
+}
+
+static void outputStatsForFrame(hkMonitorStreamAnalyzer::Node * frame, float startTime, float sampleStep, int numSamples, hkArray<hkMonitorStreamAnalyzer::Node *> & nodesOut, int timerIndex)
+{
+    hkMonitorStreamAnalyzer::Node * childNode = frame->m_children[0];
+    hkMonitorStreamAnalyzer::Node * last = frame->m_children.back();
+    double first = childNode->m_absoluteStartTime - startTime;
+    double curTime = 0.0;
+    int remaining = numSamples;
+    while (remaining && first > curTime)
+    {
+        curTime += sampleStep;
+        hkMonitorStreamAnalyzer::Node * nullNode = HK_NULL;
+        nodesOut.pushBack(nullNode);
+        remaining--;
+    }
+
+    double endOffset = last->m_absoluteStartTime + last->m_value[timerIndex] - startTime;
+    frame->m_absoluteStartTime = childNode->m_absoluteStartTime;
+    frame->m_value[timerIndex] = float((endOffset + startTime) - frame->m_absoluteStartTime + 1.0);
+
+    hkMonitorStreamAnalyzer::Node * nextNode = HK_NULL;
+    while (remaining && endOffset > curTime)
+    {
+        nextNode = getNodeAtSample(frame, nextNode, curTime + startTime, timerIndex);
+        if (nextNode)
+        {
+            nodesOut.pushBack(nextNode);
+        }
+        curTime += sampleStep;
+        remaining--;
+    }
+}
+
+static void drawStatistics(hkMonitorStreamFrameInfo & info, int frameIndex, hkArrayBase<hkMonitorStreamAnalyzer::Node *> const & frameNodes, int * texture, int height, hkMonitorStreamColorTable & colorTable, int width, int drawWidth, float maxFrameTime, float startTime, hkPointerMap<char const *, int> & missingTimers)
+{
+    hkPointerMap<char const *, int> colorMap;
+    float sampleStep = maxFrameTime / float(drawWidth);
+    hkArray<hkMonitorStreamAnalyzer::Node *> sampledList;
+    sampledList.reserveExactly(drawWidth);
+
+    if (frameNodes[frameIndex]->m_children.getSize() > 0)
+    {
+        sampledList.clear();
+#line 2263
+        HK_ASSERT2(0x8f258165, info.m_absoluteTimeCounter != hkMonitorStreamFrameInfo::ABSOLUTE_TIME_NOT_TIMED, "You cannot draw statistics unless one of your timers is absolute time");
+        int timerIndex = (info.m_absoluteTimeCounter == hkMonitorStreamFrameInfo::ABSOLUTE_TIME_TIMER_0) ? info.m_indexOfTimer0 : info.m_indexOfTimer1;
+        outputStatsForFrame(frameNodes[frameIndex], startTime, sampleStep, drawWidth, sampledList, timerIndex);
+
+        int numSampled = sampledList.getSize();
+        for (int x = 0; x < numSampled && x < drawWidth; ++x)
+        {
+            int color = -1;
+            if (sampledList[x])
+            {
+                hkMonitorStreamAnalyzer::Node * n = sampledList[x];
+                while (n)
+                {
+                    char const * name = n->m_name;
+                    if (colorMap.get(name, &color) == HK_FAILURE)
+                    {
+                        if (missingTimers.get(name, &color) != HK_FAILURE)
+                        {
+                            n = n->m_parent;
+                            continue;
+                        }
+                        {
+                            bool found = false;
+                            for (int c = 0; c < colorTable.m_colorPairs.getSize(); ++c)
+                            {
+                                if (hkString::strCasecmp(colorTable.m_colorPairs[c].m_colorName, name) == 0)
+                                {
+                                    color = colorTable.m_colorPairs[c].m_color;
+                                    found = true;
+                                    break;
+                                }
+                            }
+                            if (found)
+                            {
+                                colorMap.insert(name, color);
+                                break;
+                            }
+                            else
+                            {
+                                missingTimers.insert(name, color);
+                                n = n->m_parent;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+            }
+
+            for (int y = 0; y < height; ++y)
+            {
+                texture[y * width + x] = color;
+            }
+        }
+    }
+}
+
+static hkMonitorStreamAnalyzer::Node * getNodeSampledAtTick(hkMonitorStreamFrameInfo & info, int frameIndex, int sampleX, hkArrayBase<hkMonitorStreamAnalyzer::Node *> const & frameNodes, int drawWidth, float maxFrameTime, float startTime)
+{
+    float dt = maxFrameTime / float(drawWidth);
+    hkArray<hkMonitorStreamAnalyzer::Node *> samples;
+    samples.reserveExactly(drawWidth);
+    hkMonitorStreamAnalyzer::Node * res = HK_NULL;
+
+    if (frameNodes[frameIndex]->m_children.getSize() > 0)
+    {
+        samples.clear();
+#line 2220
+        HK_ASSERT2(0x8f258165, info.m_absoluteTimeCounter != hkMonitorStreamFrameInfo::ABSOLUTE_TIME_NOT_TIMED, "You cannot draw statistics unless one of your timers is absolute time");
+        int timerIndex = (info.m_absoluteTimeCounter == hkMonitorStreamFrameInfo::ABSOLUTE_TIME_TIMER_0) ? info.m_indexOfTimer0 : info.m_indexOfTimer1;
+        outputStatsForFrame(frameNodes[frameIndex], startTime, dt, drawWidth, samples, timerIndex);
+
+        int numSampled = samples.getSize();
+        if (sampleX < numSampled)
+        {
+            res = samples[sampleX];
+        }
+    }
+
+    return res;
+}
+
+static bool saveToTGA(int * pixels, hkOstream & outStream, int width, int height)
+{
+    unsigned char header[18];
+    hkString::memSet(header, 0, sizeof(header));
+    header[2] = 2;
+    *reinterpret_cast<unsigned short *>(&header[14]) = static_cast<unsigned short>(((height & 0xff) << 8) | ((height & 0xff00) >> 8));
+    *reinterpret_cast<unsigned short *>(&header[12]) = static_cast<unsigned short>(((width & 0xff) << 8) | ((width & 0xff00) >> 8));
+
+    for (int y = 0; y < height; ++y)
+    {
+        for (int x = 0; x < width; ++x)
+        {
+            unsigned char * data = reinterpret_cast<unsigned char *>(&pixels[y * width + x]);
+            unsigned char r = data[0];
+            unsigned char g = data[1];
+            unsigned char b = data[2];
+            unsigned char a = data[3];
+            data[0] = a;
+            data[1] = b;
+            data[2] = g;
+            data[3] = r;
+        }
+    }
+
+    header[16] = 32;
+    outStream.write(reinterpret_cast<char const *>(header), sizeof(header));
+    outStream.write(reinterpret_cast<char const *>(pixels), height * width * 4);
+    return true;
+}
+
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// char const *const HK_CAPTURE_FRAME_STRING; // "?HK_CAPTURE_FRAME_STRING@@3PBDB"
-// char const *const HK_CAPTURE_PARAMS_STRING; // "?HK_CAPTURE_PARAMS_STRING@@3PBDB"
-// public: static float hkMonitorStreamAnalyzer::g_lastFrameTime; // "?g_lastFrameTime@hkMonitorStreamAnalyzer@@2MA"
-
-// public: hkMonitorStreamStringMap::hkMonitorStreamStringMap(void);
-// public: hkMonitorStreamStringMap::hkMonitorStreamStringMap(class hkFinishLoadedObjectFlag);
-// public: hkMonitorStreamStringMap::StringMap::StringMap(void);
-// public: hkMonitorStreamStringMap::StringMap::StringMap(class hkFinishLoadedObjectFlag);
-// public: hkMonitorStreamAnalyzer::Node::Node(struct hkMonitorStreamAnalyzer::Node *, char const *, enum hkMonitorStreamAnalyzer::Node::NodeType);
-// public: hkMonitorStreamAnalyzer::Node::~Node(void);
-// public: char * hkMonitorStreamAnalyzer::getStreamBegin(void);
-// public: hkMonitorStreamAnalyzer::hkMonitorStreamAnalyzer(int, int, int);
-// public: void hkMonitorStreamAnalyzer::resetNumThreads(int, int);
-// public: void hkMonitorStreamAnalyzer::reset(void);
-// public: hkMonitorStreamFrameInfo::hkMonitorStreamFrameInfo(void);
-// public: static void hkMonitorStreamAnalyzer::applyStringMap(char const *, char const *, class hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator> const &, class hkBool);
-// public: static void hkMonitorStreamAnalyzer::extractStringMap(char const *, char const *, class hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator> &);
-// public: class hkBool hkMonitorStreamAnalyzer::captureFrameDetails(char const *, char const *, struct hkMonitorStreamFrameInfo &);
-// public: void hkMonitorStreamAnalyzer::Node::setTimers(struct hkMonitorStreamFrameInfo const &, struct hkMonitorStream::TimerCommand const &, struct hkMonitorStream::TimerCommand const &);
-// public: static void hkMonitorStreamAnalyzer::mergeTreesForCombinedThreadSummary(struct hkMonitorStreamAnalyzer::Node *, struct hkMonitorStreamAnalyzer::Node *, int, int, float);
-// void reduceMainTree(struct hkMonitorStreamAnalyzer::Node *, int, float);
-// void mergeSubTree(struct hkMonitorStreamAnalyzer::Node *, struct hkMonitorStreamAnalyzer::Node *, int, int, float);
-// bool findChildWithHint(struct hkMonitorStreamAnalyzer::Node *, char const *, int &);
-// public: static struct hkMonitorStreamAnalyzer::Node * hkMonitorStreamAnalyzer::navigateMonitors(struct hkMonitorStreamAnalyzer::CursorKeys const &, struct hkMonitorStreamAnalyzer::Node *);
-// public: static int hkMonitorStreamAnalyzer::findMaxTimerNameIndent(struct hkMonitorStreamAnalyzer::Node *, int, int, bool);
-// public: static void hkMonitorStreamAnalyzer::showCombinedThreadSummaryRec(class hkOstream &, struct hkMonitorStreamAnalyzer::Node *, int, int, int, struct hkMonitorStreamAnalyzer::CombinedThreadSummaryOptions const &);
-// public: static struct hkMonitorStreamAnalyzer::Node * hkMonitorStreamAnalyzer::makeStatisticsTreeForSingleFrame(char const *, char const *, struct hkMonitorStreamFrameInfo const &, char const *, class hkBool);
-// struct hkMonitorStreamAnalyzer::Node * createNewNode(struct hkMonitorStreamAnalyzer::Node *, char const *, enum hkMonitorStreamAnalyzer::Node::NodeType, bool);
-// public: struct hkMonitorStreamAnalyzer::Node * hkMonitorStreamAnalyzer::makeStatisticsTreeForMultipleFrames(int, class hkBool);
-// public: static void hkMonitorStreamAnalyzer::showCombinedThreadSummaryForSingleFrame(struct hkMonitorStreamAnalyzer::Node *, int, int, class hkOstream &, struct hkMonitorStreamAnalyzer::CombinedThreadSummaryOptions &);
-// public: static void hkMonitorStreamAnalyzer::writeStatisticsDetails(class hkOstream &, class hkArrayBase<struct hkMonitorStreamAnalyzer::Node *> &, int, int, int, char const *, bool);
-// void printStatisticsByType(class hkOstream &, struct hkMonitorStreamAnalyzer::Node *, float);
-// void hkBuildSizePerName(struct hkMonitorStreamAnalyzer::Node const *, class hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *> &);
-// void hkMakeSum(struct hkMonitorStreamAnalyzer::Node *, struct hkMonitorStreamAnalyzer::Node const *);
-// void printSingleNodeValues(class hkOstream &, float, struct hkMonitorStreamAnalyzer::Node const *);
-// void hkWriteRec(class hkOstream &, struct hkMonitorStreamAnalyzer::Node *, int, float);
-// struct hkMonitorStreamAnalyzer::Node * hkFindChildByName(struct hkMonitorStreamAnalyzer::Node *, char const *, class hkBool);
-// struct hkMonitorStreamAnalyzer::Node * hkFindNextChildByName(struct hkMonitorStreamAnalyzer::Node *, char const *, struct hkMonitorStreamAnalyzer::Node const *);
-// void hkMakeSumRecursive(struct hkMonitorStreamAnalyzer::Node *, struct hkMonitorStreamAnalyzer::Node *);
-// public: void hkMonitorStreamAnalyzer::writeStatistics(class hkOstream &, int);
-// public: void hkMonitorStreamAnalyzer::writeRawStatistics(class hkOstream &);
-// struct hkMonitorStreamAnalyzer::Node * getNodeAtSample(struct hkMonitorStreamAnalyzer::Node *, struct hkMonitorStreamAnalyzer::Node *, double, int);
-// public: void hkMonitorStreamColorTable::setupDefaultColorTable(void);
-// public: unsigned int hkMonitorStreamColorTable::findColor(char const *);
-// public: void hkMonitorStreamColorTable::addColor(char const *, enum hkColor::ExtendedColors);
-// bool saveToTGA(int *, class hkOstream &, int, int);
-// public: void hkMonitorStreamAnalyzer::checkAllThreadsCapturedSameNumFrames(void) const;
-// public: static int hkMonitorStreamAnalyzer::ThreadDrawInput::computePerThreadHeightToFit(int, int, int, int, int);
-// public: static void hkMonitorStreamAnalyzer::getTimerLimits(class hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator> &, struct hkMonitorStreamAnalyzer::ThreadDrawInput const &, class hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator> &, float &, class hkArray<float, struct hkContainerHeapAllocator> &);
-// float __hkMin(float, float);
-// float __hkMax(float, float);
-// unsigned int hkRoundUpPow2(unsigned int);
-// public: static void hkMonitorStreamAnalyzer::writeStatisticsDetailsToTexture(class hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator> &, struct hkMonitorStreamAnalyzer::ThreadDrawInput const &, class hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator> &, int *&, int &, struct hkMonitorStreamAnalyzer::SampleInfo *);
-// void drawNumber(int, int, int, int *);
-// void drawDigit(int, int, int, int *);
-// void drawStatistics(struct hkMonitorStreamFrameInfo &, int, class hkArrayBase<struct hkMonitorStreamAnalyzer::Node *> const &, int *, int, struct hkMonitorStreamColorTable &, int, int, float, float, class hkPointerMap<char const *, int, struct hkContainerHeapAllocator> &);
-// void outputStatsForFrame(struct hkMonitorStreamAnalyzer::Node *, float, float, int, class hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator> &, int);
-// public: static void hkMonitorStreamAnalyzer::writeStatisticsDetailsToTga(class hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator> &, struct hkMonitorStreamAnalyzer::ThreadDrawInput const &, class hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator> &, class hkOstream &, struct hkMonitorStreamAnalyzer::SampleInfo *);
-// public: void hkMonitorStreamAnalyzer::drawThreadsToTga(struct hkMonitorStreamAnalyzer::ThreadDrawInput const &, class hkOstream &);
-// public: static struct hkMonitorStreamAnalyzer::Node * hkMonitorStreamAnalyzer::reverseLookupNodeAtTgaSample(int, int, class hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator> &, struct hkMonitorStreamAnalyzer::ThreadDrawInput const &, class hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator> &);
-// struct hkMonitorStreamAnalyzer::Node * getNodeSampledAtTick(struct hkMonitorStreamFrameInfo &, int, int, class hkArrayBase<struct hkMonitorStreamAnalyzer::Node *> const &, int, float, float);
-// public: void * hkMonitorStreamAnalyzer::Node::`scalar deleting destructor'(unsigned int);
-// public: static void hkMonitorStreamAnalyzer::Node::operator delete(void *);
-// void _byteSwapUint32(unsigned int &);
-// void _byteSwapFloat(float &);
-// public: static void * hkMonitorStreamAnalyzer::Node::operator new(unsigned int);
-// bool hkCompareInfosBySize(struct hkMonitorStreamAnalyzerPrintByTypeInfo const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo const *);
-// public: bool hkMonitorStreamAnalyzerPrintByTypeInfo::operator<(struct hkMonitorStreamAnalyzerPrintByTypeInfo const &) const;
-// public: static void * hkMonitorStreamAnalyzer::Node::operator new(unsigned int, void *);
-// public: static void * hkMonitorStreamAnalyzerPrintByTypeInfo::operator new(unsigned int);
-// public: hkMonitorStreamAnalyzerPrintByTypeInfo::hkMonitorStreamAnalyzerPrintByTypeInfo(void);
-// public: hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::~hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>(void);
-// public: void * hkMonitorStreamAnalyzerPrintByTypeInfo::`scalar deleting destructor'(unsigned int);
-// public: static void hkMonitorStreamAnalyzerPrintByTypeInfo::operator delete(void *);
-// public: hkMonitorStreamAnalyzerPrintByTypeInfo::~hkMonitorStreamAnalyzerPrintByTypeInfo(void);
-// public: `anonymous namespace'::Indenter::Indenter(void);
-// public: char const * `anonymous namespace'::Indenter::get(void) const;
-// public: void `anonymous namespace'::Indenter::left(void);
-// public: void `anonymous namespace'::Indenter::right(void);
-// public: void `anonymous namespace'::Indenter::clear(void);
-// public: `anonymous namespace'::Indenter::~Indenter(void);
-// struct hkMonitorStreamAnalyzer::Node * findChildNode(struct hkMonitorStreamAnalyzer::Node *, double, int);
-// public: hkMonitorStreamColorTable::ColorPair::ColorPair(char const *, enum hkColor::ExtendedColors);
-// public: hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::~hkPointerMap<char const *, int, struct hkContainerHeapAllocator>(void);
-// public: hkArray<struct hkMonitorStreamStringMap::StringMap, struct hkContainerHeapAllocator>::hkArray<struct hkMonitorStreamStringMap::StringMap, struct hkContainerHeapAllocator>(void);
-// public: hkArray<struct hkMonitorStreamStringMap::StringMap, struct hkContainerHeapAllocator>::hkArray<struct hkMonitorStreamStringMap::StringMap, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: hkEnum<enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter, unsigned int>::hkEnum<enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter, unsigned int>(enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter);
-// public: enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter hkEnum<enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter, unsigned int>::operator enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter(void) const;
-// public: class hkBool hkEnum<enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter, unsigned int>::operator==(enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter) const;
-// public: class hkBool hkEnum<enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter, unsigned int>::operator!=(enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter) const;
-// public: hkEnum<enum hkColor::ExtendedColors, unsigned int>::hkEnum<enum hkColor::ExtendedColors, unsigned int>(enum hkColor::ExtendedColors);
-// public: enum hkColor::ExtendedColors hkEnum<enum hkColor::ExtendedColors, unsigned int>::operator enum hkColor::ExtendedColors(void) const;
-// public: void hkArray<struct hkMonitorStreamColorTable::ColorPair, struct hkContainerHeapAllocator>::pushBack(struct hkMonitorStreamColorTable::ColorPair const &);
-// public: hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::pushBack(struct hkMonitorStreamAnalyzer::Node *const &);
-// public: void hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::reserveExactly(int);
-// public: void hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::setSize(int);
-// public: hkEnum<enum hkMonitorStreamAnalyzer::Node::NodeType, unsigned int>::hkEnum<enum hkMonitorStreamAnalyzer::Node::NodeType, unsigned int>(enum hkMonitorStreamAnalyzer::Node::NodeType);
-// public: enum hkMonitorStreamAnalyzer::Node::NodeType hkEnum<enum hkMonitorStreamAnalyzer::Node::NodeType, unsigned int>::operator enum hkMonitorStreamAnalyzer::Node::NodeType(void) const;
-// public: class hkBool hkEnum<enum hkMonitorStreamAnalyzer::Node::NodeType, unsigned int>::operator==(enum hkMonitorStreamAnalyzer::Node::NodeType) const;
-// public: hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator>::hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator>::setSize(int);
-// public: struct hkMonitorStreamFrameInfo & hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>::expandOne(void);
-// public: int hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator>::insert(void const *, char const *);
-// public: enum hkResult hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator>::get(void const *, char const **) const;
-// public: hkMap<unsigned long, unsigned long, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::~hkMap<unsigned long, unsigned long, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>(void);
-// public: hkInplaceArray<struct hkMonitorStream::TimerCommand, 16, struct hkContainerHeapAllocator>::~hkInplaceArray<struct hkMonitorStream::TimerCommand, 16, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>::pushBack(struct hkMonitorStream::TimerCommand const &);
-// public: void hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>::setSize(int);
-// public: hkArray<struct hkMonitorStreamAnalyzer::Node, struct hkContainerDebugAllocator>::hkArray<struct hkMonitorStreamAnalyzer::Node, struct hkContainerDebugAllocator>(void);
-// public: struct hkMonitorStreamAnalyzer::Node * hkArray<struct hkMonitorStreamAnalyzer::Node, struct hkContainerDebugAllocator>::expandBy(int);
-// public: hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>(void);
-// public: void hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::insert(char const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo *);
-// public: struct hkMonitorStreamAnalyzerPrintByTypeInfo * hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getWithDefault(char const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo *) const;
-// public: int hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getSize(void) const;
-// public: class Dummy * hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getIterator(void) const;
-// public: struct hkMonitorStreamAnalyzerPrintByTypeInfo * hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getValue(class Dummy *) const;
-// public: class Dummy * hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getNext(class Dummy *) const;
-// public: class hkBool hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::isValid(class Dummy *) const;
-// public: hkArray<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, struct hkContainerTempAllocator>::hkArray<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, struct hkContainerTempAllocator>(void);
-// public: void hkArray<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, struct hkContainerTempAllocator>::reserve(int);
-// public: hkLocalArray<struct hkMonitorStreamAnalyzer::Node *>::hkLocalArray<struct hkMonitorStreamAnalyzer::Node *>(int);
-// public: hkLocalArray<struct hkMonitorStreamAnalyzer::Node *>::~hkLocalArray<struct hkMonitorStreamAnalyzer::Node *>(void);
-// public: hkArray<char, struct hkContainerDebugAllocator>::hkArray<char, struct hkContainerDebugAllocator>(void);
-// public: void hkArray<char, struct hkContainerDebugAllocator>::pushBack(char const &);
-// public: void hkArray<char, struct hkContainerDebugAllocator>::reserve(int);
-// public: void hkArray<char, struct hkContainerDebugAllocator>::setSize(int);
-// public: hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::hkPointerMap<char const *, int, struct hkContainerHeapAllocator>(void);
-// public: int hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::insert(char const *, int);
-// public: enum hkResult hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::get(char const *, int *) const;
-// public: class Dummy * hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::getIterator(void) const;
-// public: char const * hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::getKey(class Dummy *) const;
-// public: class Dummy * hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::getNext(class Dummy *) const;
-// public: class hkBool hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::isValid(class Dummy *) const;
-// public: hkArray<float, struct hkContainerHeapAllocator>::hkArray<float, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<float, struct hkContainerHeapAllocator>::setSize(int, float const &);
-// public: hkInplaceArray<struct hkMonitorStreamAnalyzer::Node *, 6, struct hkContainerHeapAllocator>::~hkInplaceArray<struct hkMonitorStreamAnalyzer::Node *, 6, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkMonitorStreamStringMap::StringMap>::hkArrayBase<struct hkMonitorStreamStringMap::StringMap>(class hkFinishLoadedObjectFlag);
-// public: int hkCachedHashMap<struct hkStringMapOperations>::getSize(void) const;
-// public: hkMap<unsigned long, unsigned long, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::hkMap<unsigned long, unsigned long, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>(int);
-// public: int hkMap<unsigned long, unsigned long, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::insert(unsigned long, unsigned long);
-// public: class hkBool hkLocalArray<struct hkMonitorStreamAnalyzer::Node *>::wasReallocated(void) const;
-// public: void hkMap<unsigned long, unsigned long, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::reserve(int);
-// public: hkMapBase<unsigned long, unsigned long, struct hkMapOperations<unsigned long> >::hkMapBase<unsigned long, unsigned long, struct hkMapOperations<unsigned long> >(void);
-// public: hkArrayBase<struct hkMonitorStreamStringMap::StringMap>::hkArrayBase<struct hkMonitorStreamStringMap::StringMap>(void);
-// public: struct hkMonitorStreamColorTable::ColorPair & hkArrayBase<struct hkMonitorStreamColorTable::ColorPair>::operator[](int);
-// public: int hkArrayBase<struct hkMonitorStreamColorTable::ColorPair>::getSize(void) const;
-// public: void hkArrayBase<struct hkMonitorStreamColorTable::ColorPair>::_pushBack(class hkMemoryAllocator &, struct hkMonitorStreamColorTable::ColorPair const &);
-// public: hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>(void);
-// public: struct hkMonitorStreamAnalyzer::Node *const & hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::operator[](int) const;
-// public: struct hkMonitorStreamAnalyzer::Node *& hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::operator[](int);
-// public: struct hkMonitorStreamAnalyzer::Node *& hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::back(void);
-// public: int hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::getSize(void) const;
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::clear(void);
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_pushBack(class hkMemoryAllocator &, struct hkMonitorStreamAnalyzer::Node *const &);
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_reserveExactly(class hkMemoryAllocator &, int);
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_setSize(class hkMemoryAllocator &, int);
-// public: hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::~hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::~hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>(void);
-// public: hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >(void);
-// public: class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> const & hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::operator[](int) const;
-// public: class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> & hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::operator[](int);
-// public: int hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::getSize(void) const;
-// public: void hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::_setSize(class hkMemoryAllocator &, int);
-// public: char & hkArrayBase<char>::back(void);
-// public: void hkArrayBase<char>::popBack(int);
-// public: void hkArrayBase<char>::_pushBack(class hkMemoryAllocator &, char const &);
-// public: char * hkArrayBase<char>::expandByUnchecked(int);
-// public: struct hkMonitorStreamFrameInfo const & hkArrayBase<struct hkMonitorStreamFrameInfo>::operator[](int) const;
-// public: struct hkMonitorStreamFrameInfo & hkArrayBase<struct hkMonitorStreamFrameInfo>::operator[](int);
-// public: int hkArrayBase<struct hkMonitorStreamFrameInfo>::getSize(void) const;
-// public: void hkArrayBase<struct hkMonitorStreamFrameInfo>::clear(void);
-// public: struct hkMonitorStreamFrameInfo & hkArrayBase<struct hkMonitorStreamFrameInfo>::_expandOne(class hkMemoryAllocator &);
-// public: class Dummy * hkMapBase<unsigned long, unsigned long, struct hkMapOperations<unsigned long> >::getIterator(void) const;
-// public: unsigned long hkMapBase<unsigned long, unsigned long, struct hkMapOperations<unsigned long> >::getKey(class Dummy *) const;
-// public: class Dummy * hkMapBase<unsigned long, unsigned long, struct hkMapOperations<unsigned long> >::getNext(class Dummy *) const;
-// public: class hkBool hkMapBase<unsigned long, unsigned long, struct hkMapOperations<unsigned long> >::isValid(class Dummy *) const;
-// public: struct hkMonitorStream::TimerCommand & hkArrayBase<struct hkMonitorStream::TimerCommand>::operator[](int);
-// public: int hkArrayBase<struct hkMonitorStream::TimerCommand>::getSize(void) const;
-// public: void hkArrayBase<struct hkMonitorStream::TimerCommand>::popBack(int);
-// public: void hkArrayBase<struct hkMonitorStream::TimerCommand>::_pushBack(class hkMemoryAllocator &, struct hkMonitorStream::TimerCommand const &);
-// public: void hkArrayBase<struct hkMonitorStream::TimerCommand>::_setSize(class hkMemoryAllocator &, int);
-// public: hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>::~hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>(void);
-// public: hkInplaceArray<struct hkMonitorStream::TimerCommand, 16, struct hkContainerHeapAllocator>::hkInplaceArray<struct hkMonitorStream::TimerCommand, 16, struct hkContainerHeapAllocator>(int);
-// public: hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::hkArrayBase<struct hkMonitorStreamAnalyzer::Node>(void);
-// public: struct hkMonitorStreamAnalyzer::Node const & hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::operator[](int) const;
-// public: struct hkMonitorStreamAnalyzer::Node & hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::operator[](int);
-// public: int hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::getSize(void) const;
-// public: struct hkMonitorStreamAnalyzer::Node * hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::_expandBy(class hkMemoryAllocator &, int);
-// public: hkArray<struct hkMonitorStreamAnalyzer::Node, struct hkContainerDebugAllocator>::~hkArray<struct hkMonitorStreamAnalyzer::Node, struct hkContainerDebugAllocator>(void);
-// public: hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::~hkArrayBase<struct hkMonitorStreamAnalyzer::Node>(void);
-// public: hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>(void);
-// public: struct hkMonitorStreamAnalyzerPrintByTypeInfo *& hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::operator[](int);
-// public: struct hkMonitorStreamAnalyzerPrintByTypeInfo *& hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::back(void);
-// public: int hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getSize(void) const;
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::pushBackUnchecked(struct hkMonitorStreamAnalyzerPrintByTypeInfo *const &);
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::_reserve(class hkMemoryAllocator &, int);
-// public: struct hkMonitorStreamAnalyzerPrintByTypeInfo ** hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::begin(void);
-// public: hkArray<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, struct hkContainerTempAllocator>::~hkArray<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, struct hkContainerTempAllocator>(void);
-// public: hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::~hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>(void);
-// void hkAlgorithm::quickSort<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, bool (*)(struct hkMonitorStreamAnalyzerPrintByTypeInfo const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo *)>(struct hkMonitorStreamAnalyzerPrintByTypeInfo **, int, bool (*)(struct hkMonitorStreamAnalyzerPrintByTypeInfo const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo const *));
-// public: hkArray<char, struct hkContainerDebugAllocator>::~hkArray<char, struct hkContainerDebugAllocator>(void);
-// public: hkArrayBase<float>::hkArrayBase<float>(void);
-// public: float & hkArrayBase<float>::operator[](int);
-// public: void hkArrayBase<float>::_setSize(class hkMemoryAllocator &, int, float const &);
-// public: hkArray<float, struct hkContainerHeapAllocator>::~hkArray<float, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<float>::~hkArrayBase<float>(void);
-// int * hkAllocate<int>(int, int);
-// void hkDeallocate<int>(int *);
-// public: hkInplaceArray<struct hkMonitorStreamAnalyzer::Node *, 6, struct hkContainerHeapAllocator>::hkInplaceArray<struct hkMonitorStreamAnalyzer::Node *, 6, struct hkContainerHeapAllocator>(int);
-// struct hkMonitorStreamAnalyzer::Node ** hkAllocateStack<struct hkMonitorStreamAnalyzer::Node *>(int, char const *);
-// void hkDeallocateStack<struct hkMonitorStreamAnalyzer::Node *>(struct hkMonitorStreamAnalyzer::Node **);
-// public: hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>(struct hkMonitorStreamAnalyzer::Node **, int, int);
-// public: void hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>::hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>(struct hkMonitorStream::TimerCommand *, int, int);
-// public: void hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<struct hkMonitorStreamAnalyzer::Node, struct hkContainerDebugAllocator>::clearAndDeallocate(void);
-// public: void hkArray<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, struct hkContainerTempAllocator>::clearAndDeallocate(void);
-// public: void hkArray<char, struct hkContainerDebugAllocator>::clearAndDeallocate(void);
-// public: void hkArray<float, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: static int hkMapOperations<unsigned long>::isValid(unsigned long);
-// public: static void hkArrayUtil::constructWithCopy<struct hkMonitorStreamColorTable::ColorPair>(struct hkMonitorStreamColorTable::ColorPair *, int, struct hkMonitorStreamColorTable::ColorPair const &, struct hkTraitBool<0>);
-// public: hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>(struct hkMonitorStreamAnalyzer::Node **, int, int);
-// public: int hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::destruct<struct hkMonitorStreamAnalyzer::Node *>(struct hkMonitorStreamAnalyzer::Node **, int, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::constructWithCopy<struct hkMonitorStreamAnalyzer::Node *>(struct hkMonitorStreamAnalyzer::Node **, int, struct hkMonitorStreamAnalyzer::Node *const &, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::construct<struct hkMonitorStreamAnalyzer::Node *>(struct hkMonitorStreamAnalyzer::Node **, int, struct hkTraitBool<1>);
-// public: void hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::destruct<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >(class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::construct<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >(class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> *, int, struct hkTraitBool<0>);
-// public: int hkArrayBase<struct hkMonitorStreamFrameInfo>::getCapacity(void) const;
-// public: static void hkArrayUtil::destruct<struct hkMonitorStreamFrameInfo>(struct hkMonitorStreamFrameInfo *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::construct<struct hkMonitorStreamFrameInfo>(struct hkMonitorStreamFrameInfo *, int, struct hkTraitBool<0>);
-// public: hkArrayBase<struct hkMonitorStream::TimerCommand>::hkArrayBase<struct hkMonitorStream::TimerCommand>(struct hkMonitorStream::TimerCommand *, int, int);
-// public: hkArrayBase<struct hkMonitorStream::TimerCommand>::~hkArrayBase<struct hkMonitorStream::TimerCommand>(void);
-// public: int hkArrayBase<struct hkMonitorStream::TimerCommand>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkMonitorStream::TimerCommand>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkArrayBase<struct hkMonitorStream::TimerCommand>::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::destruct<struct hkMonitorStream::TimerCommand>(struct hkMonitorStream::TimerCommand *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::constructWithCopy<struct hkMonitorStream::TimerCommand>(struct hkMonitorStream::TimerCommand *, int, struct hkMonitorStream::TimerCommand const &, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::construct<struct hkMonitorStream::TimerCommand>(struct hkMonitorStream::TimerCommand *, int, struct hkTraitBool<0>);
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::construct<struct hkMonitorStreamAnalyzer::Node>(struct hkMonitorStreamAnalyzer::Node *, int, struct hkTraitBool<0>);
-// public: hkMonitorStreamAnalyzer::Node::Node(void);
-// public: hkEnum<enum hkMonitorStreamAnalyzer::Node::NodeType, unsigned int>::hkEnum<enum hkMonitorStreamAnalyzer::Node::NodeType, unsigned int>(void);
-// public: int hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::constructWithCopy<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>(struct hkMonitorStreamAnalyzerPrintByTypeInfo **, int, struct hkMonitorStreamAnalyzerPrintByTypeInfo *const &, struct hkTraitBool<1>);
-// void hkAlgorithm::quickSortRecursive<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, bool (*)(struct hkMonitorStreamAnalyzerPrintByTypeInfo const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo *)>(struct hkMonitorStreamAnalyzerPrintByTypeInfo **, int, int, bool (*)(struct hkMonitorStreamAnalyzerPrintByTypeInfo const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo const *));
-// public: void hkArrayBase<float>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkArrayBase<float>::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::destruct<float>(float *, int, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::constructWithCopy<float>(float *, int, float const &, struct hkTraitBool<1>);
-// public: hkMonitorStreamColorTable::ColorPair::ColorPair(struct hkMonitorStreamColorTable::ColorPair const &);
-// public: void * hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>::`scalar deleting destructor'(unsigned int);
-// public: hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>::hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>(void);
-// public: static void hkArrayBase<struct hkMonitorStreamFrameInfo>::operator delete(void *);
-// public: int hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::getCapacity(void) const;
-// public: hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>::~hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkMonitorStreamFrameInfo>::hkArrayBase<struct hkMonitorStreamFrameInfo>(void);
-// public: hkArrayBase<struct hkMonitorStreamFrameInfo>::~hkArrayBase<struct hkMonitorStreamFrameInfo>(void);
-// public: void hkArrayBase<struct hkMonitorStream::TimerCommand>::clear(void);
-// public: int hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::clear(void);
-// public: void hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::clear(void);
-// public: int hkArrayBase<float>::getCapacity(void) const;
-// public: void hkArrayBase<float>::clear(void);
-// public: void hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArrayBase<struct hkMonitorStreamFrameInfo>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::destruct<struct hkMonitorStreamAnalyzer::Node>(struct hkMonitorStreamAnalyzer::Node *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::destruct<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>(struct hkMonitorStreamAnalyzerPrintByTypeInfo **, int, struct hkTraitBool<1>);
-
-//public: hkMonitorStreamStringMap::hkMonitorStreamStringMap(void)
-//{
-//    mangled_ppc("??0hkMonitorStreamStringMap@@QAA@XZ");
-//};
-
-//public: hkMonitorStreamStringMap::hkMonitorStreamStringMap(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkMonitorStreamStringMap@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkMonitorStreamStringMap::StringMap::StringMap(void)
-//{
-//    mangled_ppc("??0StringMap@hkMonitorStreamStringMap@@QAA@XZ");
-//};
-
-//public: hkMonitorStreamStringMap::StringMap::StringMap(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0StringMap@hkMonitorStreamStringMap@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkMonitorStreamAnalyzer::Node::Node(struct hkMonitorStreamAnalyzer::Node *, char const *, enum hkMonitorStreamAnalyzer::Node::NodeType)
-//{
-//    mangled_ppc("??0Node@hkMonitorStreamAnalyzer@@QAA@PAU01@PBDW4NodeType@01@@Z");
-//};
-
-//public: hkMonitorStreamAnalyzer::Node::~Node(void)
-//{
-//    mangled_ppc("??1Node@hkMonitorStreamAnalyzer@@QAA@XZ");
-//};
-
-//public: char * hkMonitorStreamAnalyzer::getStreamBegin(void)
-//{
-//    mangled_ppc("?getStreamBegin@hkMonitorStreamAnalyzer@@QAAPADXZ");
-//};
-
-//public: hkMonitorStreamAnalyzer::hkMonitorStreamAnalyzer(int, int, int)
-//{
-//    mangled_ppc("??0hkMonitorStreamAnalyzer@@QAA@HHH@Z");
-//};
-
-//public: void hkMonitorStreamAnalyzer::resetNumThreads(int, int)
-//{
-//    mangled_ppc("?resetNumThreads@hkMonitorStreamAnalyzer@@QAAXHH@Z");
-//};
-
-//public: void hkMonitorStreamAnalyzer::reset(void)
-//{
-//    mangled_ppc("?reset@hkMonitorStreamAnalyzer@@QAAXXZ");
-//};
-
-//public: hkMonitorStreamFrameInfo::hkMonitorStreamFrameInfo(void)
-//{
-//    mangled_ppc("??0hkMonitorStreamFrameInfo@@QAA@XZ");
-//};
-
-//public: static void hkMonitorStreamAnalyzer::applyStringMap(char const *, char const *, class hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator> const &, class hkBool)
-//{
-//    mangled_ppc("?applyStringMap@hkMonitorStreamAnalyzer@@SAXPBD0ABV?$hkPointerMap@PBXPBDUhkContainerHeapAllocator@@@@VhkBool@@@Z");
-//};
-
-//public: static void hkMonitorStreamAnalyzer::extractStringMap(char const *, char const *, class hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?extractStringMap@hkMonitorStreamAnalyzer@@SAXPBD0AAV?$hkPointerMap@PBXPBDUhkContainerHeapAllocator@@@@@Z");
-//};
-
-//public: class hkBool hkMonitorStreamAnalyzer::captureFrameDetails(char const *, char const *, struct hkMonitorStreamFrameInfo &)
-//{
-//    mangled_ppc("?captureFrameDetails@hkMonitorStreamAnalyzer@@QAA?AVhkBool@@PBD0AAUhkMonitorStreamFrameInfo@@@Z");
-//};
-
-//public: void hkMonitorStreamAnalyzer::Node::setTimers(struct hkMonitorStreamFrameInfo const &, struct hkMonitorStream::TimerCommand const &, struct hkMonitorStream::TimerCommand const &)
-//{
-//    mangled_ppc("?setTimers@Node@hkMonitorStreamAnalyzer@@QAAXABUhkMonitorStreamFrameInfo@@ABUTimerCommand@hkMonitorStream@@1@Z");
-//};
-
-//public: static void hkMonitorStreamAnalyzer::mergeTreesForCombinedThreadSummary(struct hkMonitorStreamAnalyzer::Node *, struct hkMonitorStreamAnalyzer::Node *, int, int, float)
-//{
-//    mangled_ppc("?mergeTreesForCombinedThreadSummary@hkMonitorStreamAnalyzer@@SAXPAUNode@1@0HHM@Z");
-//};
-
-//void reduceMainTree(struct hkMonitorStreamAnalyzer::Node *, int, float)
-//{
-//    mangled_ppc("?reduceMainTree@@YAXPAUNode@hkMonitorStreamAnalyzer@@HM@Z");
-//};
-
-//void mergeSubTree(struct hkMonitorStreamAnalyzer::Node *, struct hkMonitorStreamAnalyzer::Node *, int, int, float)
-//{
-//    mangled_ppc("?mergeSubTree@@YAXPAUNode@hkMonitorStreamAnalyzer@@0HHM@Z");
-//};
-
-//bool findChildWithHint(struct hkMonitorStreamAnalyzer::Node *, char const *, int &)
-//{
-//    mangled_ppc("?findChildWithHint@@YA_NPAUNode@hkMonitorStreamAnalyzer@@PBDAAH@Z");
-//};
-
-//public: static struct hkMonitorStreamAnalyzer::Node * hkMonitorStreamAnalyzer::navigateMonitors(struct hkMonitorStreamAnalyzer::CursorKeys const &, struct hkMonitorStreamAnalyzer::Node *)
-//{
-//    mangled_ppc("?navigateMonitors@hkMonitorStreamAnalyzer@@SAPAUNode@1@ABUCursorKeys@1@PAU21@@Z");
-//};
-
-//public: static int hkMonitorStreamAnalyzer::findMaxTimerNameIndent(struct hkMonitorStreamAnalyzer::Node *, int, int, bool)
-//{
-//    mangled_ppc("?findMaxTimerNameIndent@hkMonitorStreamAnalyzer@@SAHPAUNode@1@HH_N@Z");
-//};
-
-//public: static void hkMonitorStreamAnalyzer::showCombinedThreadSummaryRec(class hkOstream &, struct hkMonitorStreamAnalyzer::Node *, int, int, int, struct hkMonitorStreamAnalyzer::CombinedThreadSummaryOptions const &)
-//{
-//    mangled_ppc("?showCombinedThreadSummaryRec@hkMonitorStreamAnalyzer@@SAXAAVhkOstream@@PAUNode@1@HHHABUCombinedThreadSummaryOptions@1@@Z");
-//};
-
-//public: static struct hkMonitorStreamAnalyzer::Node * hkMonitorStreamAnalyzer::makeStatisticsTreeForSingleFrame(char const *, char const *, struct hkMonitorStreamFrameInfo const &, char const *, class hkBool)
-//{
-//    mangled_ppc("?makeStatisticsTreeForSingleFrame@hkMonitorStreamAnalyzer@@SAPAUNode@1@PBD0ABUhkMonitorStreamFrameInfo@@0VhkBool@@@Z");
-//};
-
-//struct hkMonitorStreamAnalyzer::Node * createNewNode(struct hkMonitorStreamAnalyzer::Node *, char const *, enum hkMonitorStreamAnalyzer::Node::NodeType, bool)
-//{
-//    mangled_ppc("?createNewNode@@YAPAUNode@hkMonitorStreamAnalyzer@@PAU12@PBDW4NodeType@12@_N@Z");
-//};
-
-//public: struct hkMonitorStreamAnalyzer::Node * hkMonitorStreamAnalyzer::makeStatisticsTreeForMultipleFrames(int, class hkBool)
-//{
-//    mangled_ppc("?makeStatisticsTreeForMultipleFrames@hkMonitorStreamAnalyzer@@QAAPAUNode@1@HVhkBool@@@Z");
-//};
-
-//public: static void hkMonitorStreamAnalyzer::showCombinedThreadSummaryForSingleFrame(struct hkMonitorStreamAnalyzer::Node *, int, int, class hkOstream &, struct hkMonitorStreamAnalyzer::CombinedThreadSummaryOptions &)
-//{
-//    mangled_ppc("?showCombinedThreadSummaryForSingleFrame@hkMonitorStreamAnalyzer@@SAXPAUNode@1@HHAAVhkOstream@@AAUCombinedThreadSummaryOptions@1@@Z");
-//};
-
-//public: static void hkMonitorStreamAnalyzer::writeStatisticsDetails(class hkOstream &, class hkArrayBase<struct hkMonitorStreamAnalyzer::Node *> &, int, int, int, char const *, bool)
-//{
-//    mangled_ppc("?writeStatisticsDetails@hkMonitorStreamAnalyzer@@SAXAAVhkOstream@@AAV?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@HHHPBD_N@Z");
-//};
-
-//void printStatisticsByType(class hkOstream &, struct hkMonitorStreamAnalyzer::Node *, float)
-//{
-//    mangled_ppc("?printStatisticsByType@@YAXAAVhkOstream@@PAUNode@hkMonitorStreamAnalyzer@@M@Z");
-//};
-
-//void hkBuildSizePerName(struct hkMonitorStreamAnalyzer::Node const *, class hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *> &)
-//{
-//    mangled_ppc("?hkBuildSizePerName@@YAXPBUNode@hkMonitorStreamAnalyzer@@AAV?$hkStringMap@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@@Z");
-//};
-
-//void hkMakeSum(struct hkMonitorStreamAnalyzer::Node *, struct hkMonitorStreamAnalyzer::Node const *)
-//{
-//    mangled_ppc("?hkMakeSum@@YAXPAUNode@hkMonitorStreamAnalyzer@@PBU12@@Z");
-//};
-
-//void printSingleNodeValues(class hkOstream &, float, struct hkMonitorStreamAnalyzer::Node const *)
-//{
-//    mangled_ppc("?printSingleNodeValues@@YAXAAVhkOstream@@MPBUNode@hkMonitorStreamAnalyzer@@@Z");
-//};
-
-//void hkWriteRec(class hkOstream &, struct hkMonitorStreamAnalyzer::Node *, int, float)
-//{
-//    mangled_ppc("?hkWriteRec@@YAXAAVhkOstream@@PAUNode@hkMonitorStreamAnalyzer@@HM@Z");
-//};
-
-//struct hkMonitorStreamAnalyzer::Node * hkFindChildByName(struct hkMonitorStreamAnalyzer::Node *, char const *, class hkBool)
-//{
-//    mangled_ppc("?hkFindChildByName@@YAPAUNode@hkMonitorStreamAnalyzer@@PAU12@PBDVhkBool@@@Z");
-//};
-
-//struct hkMonitorStreamAnalyzer::Node * hkFindNextChildByName(struct hkMonitorStreamAnalyzer::Node *, char const *, struct hkMonitorStreamAnalyzer::Node const *)
-//{
-//    mangled_ppc("?hkFindNextChildByName@@YAPAUNode@hkMonitorStreamAnalyzer@@PAU12@PBDPBU12@@Z");
-//};
-
-//void hkMakeSumRecursive(struct hkMonitorStreamAnalyzer::Node *, struct hkMonitorStreamAnalyzer::Node *)
-//{
-//    mangled_ppc("?hkMakeSumRecursive@@YAXPAUNode@hkMonitorStreamAnalyzer@@0@Z");
-//};
-
-//public: void hkMonitorStreamAnalyzer::writeStatistics(class hkOstream &, int)
-//{
-//    mangled_ppc("?writeStatistics@hkMonitorStreamAnalyzer@@QAAXAAVhkOstream@@H@Z");
-//};
-
-//public: void hkMonitorStreamAnalyzer::writeRawStatistics(class hkOstream &)
-//{
-//    mangled_ppc("?writeRawStatistics@hkMonitorStreamAnalyzer@@QAAXAAVhkOstream@@@Z");
-//};
-
-//struct hkMonitorStreamAnalyzer::Node * getNodeAtSample(struct hkMonitorStreamAnalyzer::Node *, struct hkMonitorStreamAnalyzer::Node *, double, int)
-//{
-//    mangled_ppc("?getNodeAtSample@@YAPAUNode@hkMonitorStreamAnalyzer@@PAU12@0NH@Z");
-//};
-
-//public: void hkMonitorStreamColorTable::setupDefaultColorTable(void)
-//{
-//    mangled_ppc("?setupDefaultColorTable@hkMonitorStreamColorTable@@QAAXXZ");
-//};
-
-//public: unsigned int hkMonitorStreamColorTable::findColor(char const *)
-//{
-//    mangled_ppc("?findColor@hkMonitorStreamColorTable@@QAAIPBD@Z");
-//};
-
-//public: void hkMonitorStreamColorTable::addColor(char const *, enum hkColor::ExtendedColors)
-//{
-//    mangled_ppc("?addColor@hkMonitorStreamColorTable@@QAAXPBDW4ExtendedColors@hkColor@@@Z");
-//};
-
-//bool saveToTGA(int *, class hkOstream &, int, int)
-//{
-//    mangled_ppc("?saveToTGA@@YA_NPAHAAVhkOstream@@HH@Z");
-//};
-
-//public: void hkMonitorStreamAnalyzer::checkAllThreadsCapturedSameNumFrames(void) const
-//{
-//    mangled_ppc("?checkAllThreadsCapturedSameNumFrames@hkMonitorStreamAnalyzer@@QBAXXZ");
-//};
-
-//public: static int hkMonitorStreamAnalyzer::ThreadDrawInput::computePerThreadHeightToFit(int, int, int, int, int)
-//{
-//    mangled_ppc("?computePerThreadHeightToFit@ThreadDrawInput@hkMonitorStreamAnalyzer@@SAHHHHHH@Z");
-//};
-
-//public: static void hkMonitorStreamAnalyzer::getTimerLimits(class hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator> &, struct hkMonitorStreamAnalyzer::ThreadDrawInput const &, class hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator> &, float &, class hkArray<float, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?getTimerLimits@hkMonitorStreamAnalyzer@@SAXAAV?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@ABUThreadDrawInput@1@AAV?$hkArray@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@UhkContainerHeapAllocator@@@@AAMAAV?$hkArray@MUhkContainerHeapAllocator@@@@@Z");
-//};
-
-//float __hkMin(float, float)
-//{
-//    mangled_ppc("?__hkMin@@YAMMM@Z");
-//};
-
-//float __hkMax(float, float)
-//{
-//    mangled_ppc("?__hkMax@@YAMMM@Z");
-//};
-
-//unsigned int hkRoundUpPow2(unsigned int)
-//{
-//    mangled_ppc("?hkRoundUpPow2@@YAII@Z");
-//};
-
-//public: static void hkMonitorStreamAnalyzer::writeStatisticsDetailsToTexture(class hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator> &, struct hkMonitorStreamAnalyzer::ThreadDrawInput const &, class hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator> &, int *&, int &, struct hkMonitorStreamAnalyzer::SampleInfo *)
-//{
-//    mangled_ppc("?writeStatisticsDetailsToTexture@hkMonitorStreamAnalyzer@@SAXAAV?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@ABUThreadDrawInput@1@AAV?$hkArray@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@UhkContainerHeapAllocator@@@@AAPAHAAHPAUSampleInfo@1@@Z");
-//};
-
-//void drawNumber(int, int, int, int *)
-//{
-//    mangled_ppc("?drawNumber@@YAXHHHPAH@Z");
-//};
-
-//void drawDigit(int, int, int, int *)
-//{
-//    mangled_ppc("?drawDigit@@YAXHHHPAH@Z");
-//};
-
-//void drawStatistics(struct hkMonitorStreamFrameInfo &, int, class hkArrayBase<struct hkMonitorStreamAnalyzer::Node *> const &, int *, int, struct hkMonitorStreamColorTable &, int, int, float, float, class hkPointerMap<char const *, int, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?drawStatistics@@YAXAAUhkMonitorStreamFrameInfo@@HABV?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@PAHHAAUhkMonitorStreamColorTable@@HHMMAAV?$hkPointerMap@PBDHUhkContainerHeapAllocator@@@@@Z");
-//};
-
-//void outputStatsForFrame(struct hkMonitorStreamAnalyzer::Node *, float, float, int, class hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator> &, int)
-//{
-//    mangled_ppc("?outputStatsForFrame@@YAXPAUNode@hkMonitorStreamAnalyzer@@MMHAAV?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@H@Z");
-//};
-
-//public: static void hkMonitorStreamAnalyzer::writeStatisticsDetailsToTga(class hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator> &, struct hkMonitorStreamAnalyzer::ThreadDrawInput const &, class hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator> &, class hkOstream &, struct hkMonitorStreamAnalyzer::SampleInfo *)
-//{
-//    mangled_ppc("?writeStatisticsDetailsToTga@hkMonitorStreamAnalyzer@@SAXAAV?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@ABUThreadDrawInput@1@AAV?$hkArray@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@UhkContainerHeapAllocator@@@@AAVhkOstream@@PAUSampleInfo@1@@Z");
-//};
-
-//public: void hkMonitorStreamAnalyzer::drawThreadsToTga(struct hkMonitorStreamAnalyzer::ThreadDrawInput const &, class hkOstream &)
-//{
-//    mangled_ppc("?drawThreadsToTga@hkMonitorStreamAnalyzer@@QAAXABUThreadDrawInput@1@AAVhkOstream@@@Z");
-//};
-
-//public: static struct hkMonitorStreamAnalyzer::Node * hkMonitorStreamAnalyzer::reverseLookupNodeAtTgaSample(int, int, class hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator> &, struct hkMonitorStreamAnalyzer::ThreadDrawInput const &, class hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?reverseLookupNodeAtTgaSample@hkMonitorStreamAnalyzer@@SAPAUNode@1@HHAAV?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@ABUThreadDrawInput@1@AAV?$hkArray@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//struct hkMonitorStreamAnalyzer::Node * getNodeSampledAtTick(struct hkMonitorStreamFrameInfo &, int, int, class hkArrayBase<struct hkMonitorStreamAnalyzer::Node *> const &, int, float, float)
-//{
-//    mangled_ppc("?getNodeSampledAtTick@@YAPAUNode@hkMonitorStreamAnalyzer@@AAUhkMonitorStreamFrameInfo@@HHABV?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@HMM@Z");
-//};
-
-//public: void * hkMonitorStreamAnalyzer::Node::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_GNode@hkMonitorStreamAnalyzer@@QAAPAXI@Z");
-//};
-
-//public: static void hkMonitorStreamAnalyzer::Node::operator delete(void *)
-//{
-//    mangled_ppc("??3Node@hkMonitorStreamAnalyzer@@SAXPAX@Z");
-//};
-
-//void _byteSwapUint32(unsigned int &)
-//{
-//    mangled_ppc("?_byteSwapUint32@@YAXAAI@Z");
-//};
-
-//void _byteSwapFloat(float &)
-//{
-//    mangled_ppc("?_byteSwapFloat@@YAXAAM@Z");
-//};
-
-//public: static void * hkMonitorStreamAnalyzer::Node::operator new(unsigned int)
-//{
-//    mangled_ppc("??2Node@hkMonitorStreamAnalyzer@@SAPAXI@Z");
-//};
-
-//bool hkCompareInfosBySize(struct hkMonitorStreamAnalyzerPrintByTypeInfo const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo const *)
-//{
-//    mangled_ppc("?hkCompareInfosBySize@@YA_NPBUhkMonitorStreamAnalyzerPrintByTypeInfo@@0@Z");
-//};
-
-//public: bool hkMonitorStreamAnalyzerPrintByTypeInfo::operator<(struct hkMonitorStreamAnalyzerPrintByTypeInfo const &) const
-//{
-//    mangled_ppc("??MhkMonitorStreamAnalyzerPrintByTypeInfo@@QBA_NABU0@@Z");
-//};
-
-//public: static void * hkMonitorStreamAnalyzer::Node::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2Node@hkMonitorStreamAnalyzer@@SAPAXIPAX@Z");
-//};
-
-//public: static void * hkMonitorStreamAnalyzerPrintByTypeInfo::operator new(unsigned int)
-//{
-//    mangled_ppc("??2hkMonitorStreamAnalyzerPrintByTypeInfo@@SAPAXI@Z");
-//};
-
-//public: hkMonitorStreamAnalyzerPrintByTypeInfo::hkMonitorStreamAnalyzerPrintByTypeInfo(void)
-//{
-//    mangled_ppc("??0hkMonitorStreamAnalyzerPrintByTypeInfo@@QAA@XZ");
-//};
-
-//public: hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::~hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>(void)
-//{
-//    mangled_ppc("??1?$hkStringMap@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QAA@XZ");
-//};
-
-//public: void * hkMonitorStreamAnalyzerPrintByTypeInfo::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_GhkMonitorStreamAnalyzerPrintByTypeInfo@@QAAPAXI@Z");
-//};
-
-//public: static void hkMonitorStreamAnalyzerPrintByTypeInfo::operator delete(void *)
-//{
-//    mangled_ppc("??3hkMonitorStreamAnalyzerPrintByTypeInfo@@SAXPAX@Z");
-//};
-
-//public: hkMonitorStreamAnalyzerPrintByTypeInfo::~hkMonitorStreamAnalyzerPrintByTypeInfo(void)
-//{
-//    mangled_ppc("??1hkMonitorStreamAnalyzerPrintByTypeInfo@@QAA@XZ");
-//};
-
-//public: `anonymous namespace'::Indenter::Indenter(void)
-//{
-//    mangled_ppc("??0Indenter@?A0x3fcb32eb@@QAA@XZ");
-//};
-
-//public: char const * `anonymous namespace'::Indenter::get(void) const
-//{
-//    mangled_ppc("?get@Indenter@?A0x3fcb32eb@@QBAPBDXZ");
-//};
-
-//public: void `anonymous namespace'::Indenter::left(void)
-//{
-//    mangled_ppc("?left@Indenter@?A0x3fcb32eb@@QAAXXZ");
-//};
-
-//public: void `anonymous namespace'::Indenter::right(void)
-//{
-//    mangled_ppc("?right@Indenter@?A0x3fcb32eb@@QAAXXZ");
-//};
-
-//public: void `anonymous namespace'::Indenter::clear(void)
-//{
-//    mangled_ppc("?clear@Indenter@?A0x3fcb32eb@@QAAXXZ");
-//};
-
-//public: `anonymous namespace'::Indenter::~Indenter(void)
-//{
-//    mangled_ppc("??1Indenter@?A0x3fcb32eb@@QAA@XZ");
-//};
-
-//struct hkMonitorStreamAnalyzer::Node * findChildNode(struct hkMonitorStreamAnalyzer::Node *, double, int)
-//{
-//    mangled_ppc("?findChildNode@@YAPAUNode@hkMonitorStreamAnalyzer@@PAU12@NH@Z");
-//};
-
-//public: hkMonitorStreamColorTable::ColorPair::ColorPair(char const *, enum hkColor::ExtendedColors)
-//{
-//    mangled_ppc("??0ColorPair@hkMonitorStreamColorTable@@QAA@PBDW4ExtendedColors@hkColor@@@Z");
-//};
-
-//public: hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::~hkPointerMap<char const *, int, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkPointerMap@PBDHUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkMonitorStreamStringMap::StringMap, struct hkContainerHeapAllocator>::hkArray<struct hkMonitorStreamStringMap::StringMap, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UStringMap@hkMonitorStreamStringMap@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkMonitorStreamStringMap::StringMap, struct hkContainerHeapAllocator>::hkArray<struct hkMonitorStreamStringMap::StringMap, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@UStringMap@hkMonitorStreamStringMap@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: hkEnum<enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter, unsigned int>::hkEnum<enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter, unsigned int>(enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter)
-//{
-//    mangled_ppc("??0?$hkEnum@W4AbsoluteTimeCounter@hkMonitorStreamFrameInfo@@I@@QAA@W4AbsoluteTimeCounter@hkMonitorStreamFrameInfo@@@Z");
-//};
-
-//public: enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter hkEnum<enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter, unsigned int>::operator enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter(void) const
-//{
-//    mangled_ppc("??B?$hkEnum@W4AbsoluteTimeCounter@hkMonitorStreamFrameInfo@@I@@QBA?AW4AbsoluteTimeCounter@hkMonitorStreamFrameInfo@@XZ");
-//};
-
-//public: class hkBool hkEnum<enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter, unsigned int>::operator==(enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter) const
-//{
-//    mangled_ppc("??8?$hkEnum@W4AbsoluteTimeCounter@hkMonitorStreamFrameInfo@@I@@QBA?AVhkBool@@W4AbsoluteTimeCounter@hkMonitorStreamFrameInfo@@@Z");
-//};
-
-//public: class hkBool hkEnum<enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter, unsigned int>::operator!=(enum hkMonitorStreamFrameInfo::AbsoluteTimeCounter) const
-//{
-//    mangled_ppc("??9?$hkEnum@W4AbsoluteTimeCounter@hkMonitorStreamFrameInfo@@I@@QBA?AVhkBool@@W4AbsoluteTimeCounter@hkMonitorStreamFrameInfo@@@Z");
-//};
-
-//public: hkEnum<enum hkColor::ExtendedColors, unsigned int>::hkEnum<enum hkColor::ExtendedColors, unsigned int>(enum hkColor::ExtendedColors)
-//{
-//    mangled_ppc("??0?$hkEnum@W4ExtendedColors@hkColor@@I@@QAA@W4ExtendedColors@hkColor@@@Z");
-//};
-
-//public: enum hkColor::ExtendedColors hkEnum<enum hkColor::ExtendedColors, unsigned int>::operator enum hkColor::ExtendedColors(void) const
-//{
-//    mangled_ppc("??B?$hkEnum@W4ExtendedColors@hkColor@@I@@QBA?AW4ExtendedColors@hkColor@@XZ");
-//};
-
-//public: void hkArray<struct hkMonitorStreamColorTable::ColorPair, struct hkContainerHeapAllocator>::pushBack(struct hkMonitorStreamColorTable::ColorPair const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@UColorPair@hkMonitorStreamColorTable@@UhkContainerHeapAllocator@@@@QAAXABUColorPair@hkMonitorStreamColorTable@@@Z");
-//};
-
-//public: hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::pushBack(struct hkMonitorStreamAnalyzer::Node *const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@QAAXABQAUNode@hkMonitorStreamAnalyzer@@@Z");
-//};
-
-//public: void hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::reserveExactly(int)
-//{
-//    mangled_ppc("?reserveExactly@?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: void hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: hkEnum<enum hkMonitorStreamAnalyzer::Node::NodeType, unsigned int>::hkEnum<enum hkMonitorStreamAnalyzer::Node::NodeType, unsigned int>(enum hkMonitorStreamAnalyzer::Node::NodeType)
-//{
-//    mangled_ppc("??0?$hkEnum@W4NodeType@Node@hkMonitorStreamAnalyzer@@I@@QAA@W4NodeType@Node@hkMonitorStreamAnalyzer@@@Z");
-//};
-
-//public: enum hkMonitorStreamAnalyzer::Node::NodeType hkEnum<enum hkMonitorStreamAnalyzer::Node::NodeType, unsigned int>::operator enum hkMonitorStreamAnalyzer::Node::NodeType(void) const
-//{
-//    mangled_ppc("??B?$hkEnum@W4NodeType@Node@hkMonitorStreamAnalyzer@@I@@QBA?AW4NodeType@Node@hkMonitorStreamAnalyzer@@XZ");
-//};
-
-//public: class hkBool hkEnum<enum hkMonitorStreamAnalyzer::Node::NodeType, unsigned int>::operator==(enum hkMonitorStreamAnalyzer::Node::NodeType) const
-//{
-//    mangled_ppc("??8?$hkEnum@W4NodeType@Node@hkMonitorStreamAnalyzer@@I@@QBA?AVhkBool@@W4NodeType@Node@hkMonitorStreamAnalyzer@@@Z");
-//};
-
-//public: hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator>::hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: struct hkMonitorStreamFrameInfo & hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@QAAAAUhkMonitorStreamFrameInfo@@XZ");
-//};
-
-//public: int hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator>::insert(void const *, char const *)
-//{
-//    mangled_ppc("?insert@?$hkPointerMap@PBXPBDUhkContainerHeapAllocator@@@@QAAHPBXPBD@Z");
-//};
-
-//public: enum hkResult hkPointerMap<void const *, char const *, struct hkContainerHeapAllocator>::get(void const *, char const **) const
-//{
-//    mangled_ppc("?get@?$hkPointerMap@PBXPBDUhkContainerHeapAllocator@@@@QBA?AW4hkResult@@PBXPAPBD@Z");
-//};
-
-//public: hkMap<unsigned long, unsigned long, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::~hkMap<unsigned long, unsigned long, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkMap@KKU?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkInplaceArray<struct hkMonitorStream::TimerCommand, 16, struct hkContainerHeapAllocator>::~hkInplaceArray<struct hkMonitorStream::TimerCommand, 16, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkInplaceArray@UTimerCommand@hkMonitorStream@@$0BA@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>::pushBack(struct hkMonitorStream::TimerCommand const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@UTimerCommand@hkMonitorStream@@UhkContainerHeapAllocator@@@@QAAXABUTimerCommand@hkMonitorStream@@@Z");
-//};
-
-//public: void hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@UTimerCommand@hkMonitorStream@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: hkArray<struct hkMonitorStreamAnalyzer::Node, struct hkContainerDebugAllocator>::hkArray<struct hkMonitorStreamAnalyzer::Node, struct hkContainerDebugAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UNode@hkMonitorStreamAnalyzer@@UhkContainerDebugAllocator@@@@QAA@XZ");
-//};
-
-//public: struct hkMonitorStreamAnalyzer::Node * hkArray<struct hkMonitorStreamAnalyzer::Node, struct hkContainerDebugAllocator>::expandBy(int)
-//{
-//    mangled_ppc("?expandBy@?$hkArray@UNode@hkMonitorStreamAnalyzer@@UhkContainerDebugAllocator@@@@QAAPAUNode@hkMonitorStreamAnalyzer@@H@Z");
-//};
-
-//public: hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>(void)
-//{
-//    mangled_ppc("??0?$hkStringMap@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QAA@XZ");
-//};
-
-//public: void hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::insert(char const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo *)
-//{
-//    mangled_ppc("?insert@?$hkStringMap@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QAAXPBDPAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@Z");
-//};
-
-//public: struct hkMonitorStreamAnalyzerPrintByTypeInfo * hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getWithDefault(char const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo *) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkStringMap@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QBAPAUhkMonitorStreamAnalyzerPrintByTypeInfo@@PBDPAU2@@Z");
-//};
-
-//public: int hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkStringMap@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QBAHXZ");
-//};
-
-//public: class Dummy * hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getIterator(void) const
-//{
-//    mangled_ppc("?getIterator@?$hkStringMap@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QBAPAVDummy@@XZ");
-//};
-
-//public: struct hkMonitorStreamAnalyzerPrintByTypeInfo * hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getValue(class Dummy *) const
-//{
-//    mangled_ppc("?getValue@?$hkStringMap@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QBAPAUhkMonitorStreamAnalyzerPrintByTypeInfo@@PAVDummy@@@Z");
-//};
-
-//public: class Dummy * hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getNext(class Dummy *) const
-//{
-//    mangled_ppc("?getNext@?$hkStringMap@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QBAPAVDummy@@PAV2@@Z");
-//};
-
-//public: class hkBool hkStringMap<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkStringMap@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
-
-//public: hkArray<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, struct hkContainerTempAllocator>::hkArray<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, struct hkContainerTempAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@UhkContainerTempAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, struct hkContainerTempAllocator>::reserve(int)
-//{
-//    mangled_ppc("?reserve@?$hkArray@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@UhkContainerTempAllocator@@@@QAAXH@Z");
-//};
-
-//public: hkLocalArray<struct hkMonitorStreamAnalyzer::Node *>::hkLocalArray<struct hkMonitorStreamAnalyzer::Node *>(int)
-//{
-//    mangled_ppc("??0?$hkLocalArray@PAUNode@hkMonitorStreamAnalyzer@@@@QAA@H@Z");
-//};
-
-//public: hkLocalArray<struct hkMonitorStreamAnalyzer::Node *>::~hkLocalArray<struct hkMonitorStreamAnalyzer::Node *>(void)
-//{
-//    mangled_ppc("??1?$hkLocalArray@PAUNode@hkMonitorStreamAnalyzer@@@@QAA@XZ");
-//};
-
-//public: hkArray<char, struct hkContainerDebugAllocator>::hkArray<char, struct hkContainerDebugAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@DUhkContainerDebugAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<char, struct hkContainerDebugAllocator>::pushBack(char const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@DUhkContainerDebugAllocator@@@@QAAXABD@Z");
-//};
-
-//public: void hkArray<char, struct hkContainerDebugAllocator>::reserve(int)
-//{
-//    mangled_ppc("?reserve@?$hkArray@DUhkContainerDebugAllocator@@@@QAAXH@Z");
-//};
-
-//public: void hkArray<char, struct hkContainerDebugAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@DUhkContainerDebugAllocator@@@@QAAXH@Z");
-//};
-
-//public: hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::hkPointerMap<char const *, int, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkPointerMap@PBDHUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: int hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::insert(char const *, int)
-//{
-//    mangled_ppc("?insert@?$hkPointerMap@PBDHUhkContainerHeapAllocator@@@@QAAHPBDH@Z");
-//};
-
-//public: enum hkResult hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::get(char const *, int *) const
-//{
-//    mangled_ppc("?get@?$hkPointerMap@PBDHUhkContainerHeapAllocator@@@@QBA?AW4hkResult@@PBDPAH@Z");
-//};
-
-//public: class Dummy * hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::getIterator(void) const
-//{
-//    mangled_ppc("?getIterator@?$hkPointerMap@PBDHUhkContainerHeapAllocator@@@@QBAPAVDummy@@XZ");
-//};
-
-//public: char const * hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::getKey(class Dummy *) const
-//{
-//    mangled_ppc("?getKey@?$hkPointerMap@PBDHUhkContainerHeapAllocator@@@@QBAPBDPAVDummy@@@Z");
-//};
-
-//public: class Dummy * hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::getNext(class Dummy *) const
-//{
-//    mangled_ppc("?getNext@?$hkPointerMap@PBDHUhkContainerHeapAllocator@@@@QBAPAVDummy@@PAV2@@Z");
-//};
-
-//public: class hkBool hkPointerMap<char const *, int, struct hkContainerHeapAllocator>::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkPointerMap@PBDHUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
-
-//public: hkArray<float, struct hkContainerHeapAllocator>::hkArray<float, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@MUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<float, struct hkContainerHeapAllocator>::setSize(int, float const &)
-//{
-//    mangled_ppc("?setSize@?$hkArray@MUhkContainerHeapAllocator@@@@QAAXHABM@Z");
-//};
-
-//public: hkInplaceArray<struct hkMonitorStreamAnalyzer::Node *, 6, struct hkContainerHeapAllocator>::~hkInplaceArray<struct hkMonitorStreamAnalyzer::Node *, 6, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkInplaceArray@PAUNode@hkMonitorStreamAnalyzer@@$05UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkMonitorStreamStringMap::StringMap>::hkArrayBase<struct hkMonitorStreamStringMap::StringMap>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UStringMap@hkMonitorStreamStringMap@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: int hkCachedHashMap<struct hkStringMapOperations>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkCachedHashMap@UhkStringMapOperations@@@@QBAHXZ");
-//};
-
-//public: hkMap<unsigned long, unsigned long, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::hkMap<unsigned long, unsigned long, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkMap@KKU?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//public: int hkMap<unsigned long, unsigned long, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::insert(unsigned long, unsigned long)
-//{
-//    mangled_ppc("?insert@?$hkMap@KKU?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAHKK@Z");
-//};
-
-//public: class hkBool hkLocalArray<struct hkMonitorStreamAnalyzer::Node *>::wasReallocated(void) const
-//{
-//    mangled_ppc("?wasReallocated@?$hkLocalArray@PAUNode@hkMonitorStreamAnalyzer@@@@QBA?AVhkBool@@XZ");
-//};
-
-//public: void hkMap<unsigned long, unsigned long, struct hkMapOperations<unsigned long>, struct hkContainerHeapAllocator>::reserve(int)
-//{
-//    mangled_ppc("?reserve@?$hkMap@KKU?$hkMapOperations@K@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: hkMapBase<unsigned long, unsigned long, struct hkMapOperations<unsigned long> >::hkMapBase<unsigned long, unsigned long, struct hkMapOperations<unsigned long> >(void)
-//{
-//    mangled_ppc("??0?$hkMapBase@KKU?$hkMapOperations@K@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkMonitorStreamStringMap::StringMap>::hkArrayBase<struct hkMonitorStreamStringMap::StringMap>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UStringMap@hkMonitorStreamStringMap@@@@QAA@XZ");
-//};
-
-//public: struct hkMonitorStreamColorTable::ColorPair & hkArrayBase<struct hkMonitorStreamColorTable::ColorPair>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UColorPair@hkMonitorStreamColorTable@@@@QAAAAUColorPair@hkMonitorStreamColorTable@@H@Z");
-//};
-
-//public: int hkArrayBase<struct hkMonitorStreamColorTable::ColorPair>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UColorPair@hkMonitorStreamColorTable@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamColorTable::ColorPair>::_pushBack(class hkMemoryAllocator &, struct hkMonitorStreamColorTable::ColorPair const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@UColorPair@hkMonitorStreamColorTable@@@@QAAXAAVhkMemoryAllocator@@ABUColorPair@hkMonitorStreamColorTable@@@Z");
-//};
-
-//public: hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAA@XZ");
-//};
-
-//public: struct hkMonitorStreamAnalyzer::Node *const & hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QBAABQAUNode@hkMonitorStreamAnalyzer@@H@Z");
-//};
-
-//public: struct hkMonitorStreamAnalyzer::Node *& hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAAAAPAUNode@hkMonitorStreamAnalyzer@@H@Z");
-//};
-
-//public: struct hkMonitorStreamAnalyzer::Node *& hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAAAAPAUNode@hkMonitorStreamAnalyzer@@XZ");
-//};
-
-//public: int hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_pushBack(class hkMemoryAllocator &, struct hkMonitorStreamAnalyzer::Node *const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAAXAAVhkMemoryAllocator@@ABQAUNode@hkMonitorStreamAnalyzer@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_reserveExactly(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserveExactly@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::~hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::~hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@@@QAA@XZ");
-//};
-
-//public: class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> const & hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@@@QBAABV?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@H@Z");
-//};
-
-//public: class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> & hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@@@QAAAAV?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@H@Z");
-//};
-
-//public: int hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: char & hkArrayBase<char>::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@D@@QAAAADXZ");
-//};
-
-//public: void hkArrayBase<char>::popBack(int)
-//{
-//    mangled_ppc("?popBack@?$hkArrayBase@D@@QAAXH@Z");
-//};
-
-//public: void hkArrayBase<char>::_pushBack(class hkMemoryAllocator &, char const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@D@@QAAXAAVhkMemoryAllocator@@ABD@Z");
-//};
-
-//public: char * hkArrayBase<char>::expandByUnchecked(int)
-//{
-//    mangled_ppc("?expandByUnchecked@?$hkArrayBase@D@@QAAPADH@Z");
-//};
-
-//public: struct hkMonitorStreamFrameInfo const & hkArrayBase<struct hkMonitorStreamFrameInfo>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@UhkMonitorStreamFrameInfo@@@@QBAABUhkMonitorStreamFrameInfo@@H@Z");
-//};
-
-//public: struct hkMonitorStreamFrameInfo & hkArrayBase<struct hkMonitorStreamFrameInfo>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UhkMonitorStreamFrameInfo@@@@QAAAAUhkMonitorStreamFrameInfo@@H@Z");
-//};
-
-//public: int hkArrayBase<struct hkMonitorStreamFrameInfo>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UhkMonitorStreamFrameInfo@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamFrameInfo>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UhkMonitorStreamFrameInfo@@@@QAAXXZ");
-//};
-
-//public: struct hkMonitorStreamFrameInfo & hkArrayBase<struct hkMonitorStreamFrameInfo>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UhkMonitorStreamFrameInfo@@@@QAAAAUhkMonitorStreamFrameInfo@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: class Dummy * hkMapBase<unsigned long, unsigned long, struct hkMapOperations<unsigned long> >::getIterator(void) const
-//{
-//    mangled_ppc("?getIterator@?$hkMapBase@KKU?$hkMapOperations@K@@@@QBAPAVDummy@@XZ");
-//};
-
-//public: unsigned long hkMapBase<unsigned long, unsigned long, struct hkMapOperations<unsigned long> >::getKey(class Dummy *) const
-//{
-//    mangled_ppc("?getKey@?$hkMapBase@KKU?$hkMapOperations@K@@@@QBAKPAVDummy@@@Z");
-//};
-
-//public: class Dummy * hkMapBase<unsigned long, unsigned long, struct hkMapOperations<unsigned long> >::getNext(class Dummy *) const
-//{
-//    mangled_ppc("?getNext@?$hkMapBase@KKU?$hkMapOperations@K@@@@QBAPAVDummy@@PAV2@@Z");
-//};
-
-//public: class hkBool hkMapBase<unsigned long, unsigned long, struct hkMapOperations<unsigned long> >::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkMapBase@KKU?$hkMapOperations@K@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
-
-//public: struct hkMonitorStream::TimerCommand & hkArrayBase<struct hkMonitorStream::TimerCommand>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UTimerCommand@hkMonitorStream@@@@QAAAAUTimerCommand@hkMonitorStream@@H@Z");
-//};
-
-//public: int hkArrayBase<struct hkMonitorStream::TimerCommand>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UTimerCommand@hkMonitorStream@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStream::TimerCommand>::popBack(int)
-//{
-//    mangled_ppc("?popBack@?$hkArrayBase@UTimerCommand@hkMonitorStream@@@@QAAXH@Z");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStream::TimerCommand>::_pushBack(class hkMemoryAllocator &, struct hkMonitorStream::TimerCommand const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@UTimerCommand@hkMonitorStream@@@@QAAXAAVhkMemoryAllocator@@ABUTimerCommand@hkMonitorStream@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStream::TimerCommand>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@UTimerCommand@hkMonitorStream@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>::~hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UTimerCommand@hkMonitorStream@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkInplaceArray<struct hkMonitorStream::TimerCommand, 16, struct hkContainerHeapAllocator>::hkInplaceArray<struct hkMonitorStream::TimerCommand, 16, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkInplaceArray@UTimerCommand@hkMonitorStream@@$0BA@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//public: hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::hkArrayBase<struct hkMonitorStreamAnalyzer::Node>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UNode@hkMonitorStreamAnalyzer@@@@QAA@XZ");
-//};
-
-//public: struct hkMonitorStreamAnalyzer::Node const & hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@UNode@hkMonitorStreamAnalyzer@@@@QBAABUNode@hkMonitorStreamAnalyzer@@H@Z");
-//};
-
-//public: struct hkMonitorStreamAnalyzer::Node & hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UNode@hkMonitorStreamAnalyzer@@@@QAAAAUNode@hkMonitorStreamAnalyzer@@H@Z");
-//};
-
-//public: int hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UNode@hkMonitorStreamAnalyzer@@@@QBAHXZ");
-//};
-
-//public: struct hkMonitorStreamAnalyzer::Node * hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::_expandBy(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_expandBy@?$hkArrayBase@UNode@hkMonitorStreamAnalyzer@@@@QAAPAUNode@hkMonitorStreamAnalyzer@@AAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: hkArray<struct hkMonitorStreamAnalyzer::Node, struct hkContainerDebugAllocator>::~hkArray<struct hkMonitorStreamAnalyzer::Node, struct hkContainerDebugAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UNode@hkMonitorStreamAnalyzer@@UhkContainerDebugAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::~hkArrayBase<struct hkMonitorStreamAnalyzer::Node>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UNode@hkMonitorStreamAnalyzer@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QAA@XZ");
-//};
-
-//public: struct hkMonitorStreamAnalyzerPrintByTypeInfo *& hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QAAAAPAUhkMonitorStreamAnalyzerPrintByTypeInfo@@H@Z");
-//};
-
-//public: struct hkMonitorStreamAnalyzerPrintByTypeInfo *& hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QAAAAPAUhkMonitorStreamAnalyzerPrintByTypeInfo@@XZ");
-//};
-
-//public: int hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::pushBackUnchecked(struct hkMonitorStreamAnalyzerPrintByTypeInfo *const &)
-//{
-//    mangled_ppc("?pushBackUnchecked@?$hkArrayBase@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QAAXABQAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: struct hkMonitorStreamAnalyzerPrintByTypeInfo ** hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QAAPAPAUhkMonitorStreamAnalyzerPrintByTypeInfo@@XZ");
-//};
-
-//public: hkArray<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, struct hkContainerTempAllocator>::~hkArray<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, struct hkContainerTempAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@UhkContainerTempAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::~hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QAA@XZ");
-//};
-
-//void hkAlgorithm::quickSort<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, bool (*)(struct hkMonitorStreamAnalyzerPrintByTypeInfo const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo *)>(struct hkMonitorStreamAnalyzerPrintByTypeInfo **, int, bool (*)(struct hkMonitorStreamAnalyzerPrintByTypeInfo const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo const *))
-//{
-//    mangled_ppc("??$quickSort@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@P6A_NPBU1@0@Z@hkAlgorithm@@YAXPAPAUhkMonitorStreamAnalyzerPrintByTypeInfo@@HP6A_NPBU1@1@Z@Z");
-//};
-
-//public: hkArray<char, struct hkContainerDebugAllocator>::~hkArray<char, struct hkContainerDebugAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@DUhkContainerDebugAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<float>::hkArrayBase<float>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@M@@QAA@XZ");
-//};
-
-//public: float & hkArrayBase<float>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@M@@QAAAAMH@Z");
-//};
-
-//public: void hkArrayBase<float>::_setSize(class hkMemoryAllocator &, int, float const &)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@M@@QAAXAAVhkMemoryAllocator@@HABM@Z");
-//};
-
-//public: hkArray<float, struct hkContainerHeapAllocator>::~hkArray<float, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@MUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<float>::~hkArrayBase<float>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@M@@QAA@XZ");
-//};
-
-//int * hkAllocate<int>(int, int)
-//{
-//    mangled_ppc("??$hkAllocate@H@@YAPAHHH@Z");
-//};
-
-//void hkDeallocate<int>(int *)
-//{
-//    mangled_ppc("??$hkDeallocate@H@@YAXPAH@Z");
-//};
-
-//public: hkInplaceArray<struct hkMonitorStreamAnalyzer::Node *, 6, struct hkContainerHeapAllocator>::hkInplaceArray<struct hkMonitorStreamAnalyzer::Node *, 6, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkInplaceArray@PAUNode@hkMonitorStreamAnalyzer@@$05UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//struct hkMonitorStreamAnalyzer::Node ** hkAllocateStack<struct hkMonitorStreamAnalyzer::Node *>(int, char const *)
-//{
-//    mangled_ppc("??$hkAllocateStack@PAUNode@hkMonitorStreamAnalyzer@@@@YAPAPAUNode@hkMonitorStreamAnalyzer@@HPBD@Z");
-//};
-
-//void hkDeallocateStack<struct hkMonitorStreamAnalyzer::Node *>(struct hkMonitorStreamAnalyzer::Node **)
-//{
-//    mangled_ppc("??$hkDeallocateStack@PAUNode@hkMonitorStreamAnalyzer@@@@YAXPAPAUNode@hkMonitorStreamAnalyzer@@@Z");
-//};
-
-//public: hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>(struct hkMonitorStreamAnalyzer::Node **, int, int)
-//{
-//    mangled_ppc("??0?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@QAA@PAPAUNode@hkMonitorStreamAnalyzer@@HH@Z");
-//};
-
-//public: void hkArray<struct hkMonitorStreamAnalyzer::Node *, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@PAUNode@hkMonitorStreamAnalyzer@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>::hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>(struct hkMonitorStream::TimerCommand *, int, int)
-//{
-//    mangled_ppc("??0?$hkArray@UTimerCommand@hkMonitorStream@@UhkContainerHeapAllocator@@@@QAA@PAUTimerCommand@hkMonitorStream@@HH@Z");
-//};
-
-//public: void hkArray<struct hkMonitorStream::TimerCommand, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UTimerCommand@hkMonitorStream@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<struct hkMonitorStreamAnalyzer::Node, struct hkContainerDebugAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UNode@hkMonitorStreamAnalyzer@@UhkContainerDebugAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, struct hkContainerTempAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@UhkContainerTempAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<char, struct hkContainerDebugAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@DUhkContainerDebugAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<float, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@MUhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: static int hkMapOperations<unsigned long>::isValid(unsigned long)
-//{
-//    mangled_ppc("?isValid@?$hkMapOperations@K@@SAHK@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<struct hkMonitorStreamColorTable::ColorPair>(struct hkMonitorStreamColorTable::ColorPair *, int, struct hkMonitorStreamColorTable::ColorPair const &, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$constructWithCopy@UColorPair@hkMonitorStreamColorTable@@@hkArrayUtil@@SAXPAUColorPair@hkMonitorStreamColorTable@@HABU12@U?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>(struct hkMonitorStreamAnalyzer::Node **, int, int)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAA@PAPAUNode@hkMonitorStreamAnalyzer@@HH@Z");
-//};
-
-//public: int hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node *>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@PAUNode@hkMonitorStreamAnalyzer@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkMonitorStreamAnalyzer::Node *>(struct hkMonitorStreamAnalyzer::Node **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@PAUNode@hkMonitorStreamAnalyzer@@@hkArrayUtil@@SAXPAPAUNode@hkMonitorStreamAnalyzer@@HU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<struct hkMonitorStreamAnalyzer::Node *>(struct hkMonitorStreamAnalyzer::Node **, int, struct hkMonitorStreamAnalyzer::Node *const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@PAUNode@hkMonitorStreamAnalyzer@@@hkArrayUtil@@SAXPAPAUNode@hkMonitorStreamAnalyzer@@HABQAU12@U?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkMonitorStreamAnalyzer::Node *>(struct hkMonitorStreamAnalyzer::Node **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$construct@PAUNode@hkMonitorStreamAnalyzer@@@hkArrayUtil@@SAXPAPAUNode@hkMonitorStreamAnalyzer@@HU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: void hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >(class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@@hkArrayUtil@@SAXPAV?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >(class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@@hkArrayUtil@@SAXPAV?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: int hkArrayBase<struct hkMonitorStreamFrameInfo>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UhkMonitorStreamFrameInfo@@@@QBAHXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkMonitorStreamFrameInfo>(struct hkMonitorStreamFrameInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UhkMonitorStreamFrameInfo@@@hkArrayUtil@@SAXPAUhkMonitorStreamFrameInfo@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkMonitorStreamFrameInfo>(struct hkMonitorStreamFrameInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UhkMonitorStreamFrameInfo@@@hkArrayUtil@@SAXPAUhkMonitorStreamFrameInfo@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: hkArrayBase<struct hkMonitorStream::TimerCommand>::hkArrayBase<struct hkMonitorStream::TimerCommand>(struct hkMonitorStream::TimerCommand *, int, int)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UTimerCommand@hkMonitorStream@@@@QAA@PAUTimerCommand@hkMonitorStream@@HH@Z");
-//};
-
-//public: hkArrayBase<struct hkMonitorStream::TimerCommand>::~hkArrayBase<struct hkMonitorStream::TimerCommand>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UTimerCommand@hkMonitorStream@@@@QAA@XZ");
-//};
-
-//public: int hkArrayBase<struct hkMonitorStream::TimerCommand>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UTimerCommand@hkMonitorStream@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStream::TimerCommand>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UTimerCommand@hkMonitorStream@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStream::TimerCommand>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@UTimerCommand@hkMonitorStream@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkMonitorStream::TimerCommand>(struct hkMonitorStream::TimerCommand *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UTimerCommand@hkMonitorStream@@@hkArrayUtil@@SAXPAUTimerCommand@hkMonitorStream@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<struct hkMonitorStream::TimerCommand>(struct hkMonitorStream::TimerCommand *, int, struct hkMonitorStream::TimerCommand const &, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$constructWithCopy@UTimerCommand@hkMonitorStream@@@hkArrayUtil@@SAXPAUTimerCommand@hkMonitorStream@@HABU12@U?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkMonitorStream::TimerCommand>(struct hkMonitorStream::TimerCommand *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UTimerCommand@hkMonitorStream@@@hkArrayUtil@@SAXPAUTimerCommand@hkMonitorStream@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UNode@hkMonitorStreamAnalyzer@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@UNode@hkMonitorStreamAnalyzer@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkMonitorStreamAnalyzer::Node>(struct hkMonitorStreamAnalyzer::Node *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UNode@hkMonitorStreamAnalyzer@@@hkArrayUtil@@SAXPAUNode@hkMonitorStreamAnalyzer@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: hkMonitorStreamAnalyzer::Node::Node(void)
-//{
-//    mangled_ppc("??0Node@hkMonitorStreamAnalyzer@@QAA@XZ");
-//};
-
-//public: hkEnum<enum hkMonitorStreamAnalyzer::Node::NodeType, unsigned int>::hkEnum<enum hkMonitorStreamAnalyzer::Node::NodeType, unsigned int>(void)
-//{
-//    mangled_ppc("??0?$hkEnum@W4NodeType@Node@hkMonitorStreamAnalyzer@@I@@QAA@XZ");
-//};
-
-//public: int hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>(struct hkMonitorStreamAnalyzerPrintByTypeInfo **, int, struct hkMonitorStreamAnalyzerPrintByTypeInfo *const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@hkArrayUtil@@SAXPAPAUhkMonitorStreamAnalyzerPrintByTypeInfo@@HABQAU1@U?$hkTraitBool@$00@@@Z");
-//};
-
-//void hkAlgorithm::quickSortRecursive<struct hkMonitorStreamAnalyzerPrintByTypeInfo *, bool (*)(struct hkMonitorStreamAnalyzerPrintByTypeInfo const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo *)>(struct hkMonitorStreamAnalyzerPrintByTypeInfo **, int, int, bool (*)(struct hkMonitorStreamAnalyzerPrintByTypeInfo const *, struct hkMonitorStreamAnalyzerPrintByTypeInfo const *))
-//{
-//    mangled_ppc("??$quickSortRecursive@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@P6A_NPBU1@0@Z@hkAlgorithm@@YAXPAPAUhkMonitorStreamAnalyzerPrintByTypeInfo@@HHP6A_NPBU1@1@Z@Z");
-//};
-
-//public: void hkArrayBase<float>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@M@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkArrayBase<float>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@M@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<float>(float *, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@M@hkArrayUtil@@SAXPAMHU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<float>(float *, int, float const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@M@hkArrayUtil@@SAXPAMHABMU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: hkMonitorStreamColorTable::ColorPair::ColorPair(struct hkMonitorStreamColorTable::ColorPair const &)
-//{
-//    mangled_ppc("??0ColorPair@hkMonitorStreamColorTable@@QAA@ABU01@@Z");
-//};
-
-//public: void * hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_G?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@QAAPAXI@Z");
-//};
-
-//public: hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>::hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: static void hkArrayBase<struct hkMonitorStreamFrameInfo>::operator delete(void *)
-//{
-//    mangled_ppc("??3?$hkArrayBase@UhkMonitorStreamFrameInfo@@@@SAXPAX@Z");
-//};
-
-//public: int hkArrayBase<class hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator> >::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@V?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@@@QBAHXZ");
-//};
-
-//public: hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>::~hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkMonitorStreamFrameInfo>::hkArrayBase<struct hkMonitorStreamFrameInfo>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UhkMonitorStreamFrameInfo@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkMonitorStreamFrameInfo>::~hkArrayBase<struct hkMonitorStreamFrameInfo>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UhkMonitorStreamFrameInfo@@@@QAA@XZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStream::TimerCommand>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UTimerCommand@hkMonitorStream@@@@QAAXXZ");
-//};
-
-//public: int hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UNode@hkMonitorStreamAnalyzer@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzer::Node>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UNode@hkMonitorStreamAnalyzer@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@@QAAXXZ");
-//};
-
-//public: int hkArrayBase<float>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@M@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<float>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@M@@QAAXXZ");
-//};
-
-//public: void hkArray<struct hkMonitorStreamFrameInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UhkMonitorStreamFrameInfo@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct hkMonitorStreamFrameInfo>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UhkMonitorStreamFrameInfo@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkMonitorStreamAnalyzer::Node>(struct hkMonitorStreamAnalyzer::Node *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UNode@hkMonitorStreamAnalyzer@@@hkArrayUtil@@SAXPAUNode@hkMonitorStreamAnalyzer@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkMonitorStreamAnalyzerPrintByTypeInfo *>(struct hkMonitorStreamAnalyzerPrintByTypeInfo **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@PAUhkMonitorStreamAnalyzerPrintByTypeInfo@@@hkArrayUtil@@SAXPAPAUhkMonitorStreamAnalyzerPrintByTypeInfo@@HU?$hkTraitBool@$00@@@Z");
-//};
-
+hkMonitorStreamStringMap::hkMonitorStreamStringMap()
+{
+}
+
+hkMonitorStreamStringMap::hkMonitorStreamStringMap(hkFinishLoadedObjectFlag flag)
+    : m_map(flag)
+{
+}
+
+hkMonitorStreamStringMap::StringMap::StringMap()
+{
+}
+
+hkMonitorStreamStringMap::StringMap::StringMap(hkFinishLoadedObjectFlag flag)
+    : m_string(flag)
+{
+}
+
+hkMonitorStreamAnalyzer::Node::Node(Node * parent, char const * name, NodeType type)
+    : m_parent(parent)
+    , m_name(name)
+    , m_userFlags(0)
+    , m_type(type)
+{
+    if (parent)
+    {
+        parent->m_children.pushBack(this);
+    }
+    for (int i = 0; i < 8; ++i)
+    {
+        m_value[i] = 0.0f;
+        m_count[i] = 0;
+    }
+    m_absoluteStartTime = 0.0;
+}
+
+hkMonitorStreamAnalyzer::Node::~Node()
+{
+    for (int i = 0; i < m_children.getSize(); ++i)
+    {
+        delete m_children[i];
+    }
+    m_children.clear();
+}
+
+char * hkMonitorStreamAnalyzer::getStreamBegin()
+{
+    if (m_data.getSize() == 0)
+    {
+        return HK_NULL;
+    }
+    else
+    {
+        return &m_data[0];
+    }
+}
+
+hkMonitorStreamAnalyzer::hkMonitorStreamAnalyzer(int maxMemorySize, int numThreads, int numSpus)
+{
+    g_lastFrameTime = 16666.6f;
+    m_data.reserve(maxMemorySize);
+    m_nodeIdForFrameOverview = "Physics";
+    resetNumThreads(numThreads, numSpus);
+}
+
+void hkMonitorStreamAnalyzer::resetNumThreads(int numThreads, int numSpus)
+{
+    m_frameInfos.setSize(numThreads + numSpus);
+    m_numSpus = numSpus;
+    m_numThreads = numThreads;
+    reset();
+#line 98
+    HK_ASSERT2(0x9876fa45, numThreads + numSpus > 0 && numThreads + numSpus <= 8, "Num threads out of bounds");
+}
+
+void hkMonitorStreamAnalyzer::reset()
+{
+    m_data.clear();
+    for (int i = 0; i < m_frameInfos.getSize(); ++i)
+    {
+        m_frameInfos[i].clear();
+    }
+}
+
+hkMonitorStreamFrameInfo::hkMonitorStreamFrameInfo()
+    : m_heading("Unknown Heading")
+    , m_indexOfTimer0(0)
+    , m_indexOfTimer1(1)
+    , m_absoluteTimeCounter(ABSOLUTE_TIME_TIMER_0)
+    , m_timerFactor0(1.0f)
+    , m_timerFactor1(1.0f)
+    , m_threadId(0)
+    , m_frameStreamStart(0)
+    , m_frameStreamEnd(0)
+{
+}
+
+void hkMonitorStreamAnalyzer::applyStringMap(char const * frameStart, char const * frameEnd, hkPointerMap<void const *, char const *> const & map, hkBool endianSwap)
+{
+    char const * cur = frameStart;
+    char const * end = frameEnd;
+    while (cur < end)
+    {
+        hkMonitorStream::Command * com = const_cast<hkMonitorStream::Command *>(reinterpret_cast<hkMonitorStream::Command const *>(cur));
+        if (!endianSwap && reinterpret_cast<unsigned int>(com->m_commandAndMonitor) < 10)
+        {
+            hkMonitorStream::Command const * c = com;
+            cur = reinterpret_cast<char const *>(c + 1);
+            continue;
+        }
+        else if (endianSwap)
+        {
+            unsigned int * ptr = reinterpret_cast<unsigned int *>(com);
+            unsigned int raw = *ptr;
+            _byteSwapUint32(raw);
+            if (raw < 10)
+            {
+                *ptr = raw;
+                cur = reinterpret_cast<char const *>(ptr + 1);
+                continue;
+            }
+        }
+
+        hkResult res = map.get(com->m_commandAndMonitor, &com->m_commandAndMonitor);
+        if (res == HK_FAILURE)
+        {
+#line 201
+            HK_WARN(0x00032154, "Got an unknown string in the command stream. Abortring.");
+            return;
+        }
+
+        switch (com->m_commandAndMonitor[0])
+        {
+        case 'T':
+        case 'E':
+        case 'S':
+        case 'l':
+        {
+            hkMonitorStream::TimerCommand * tc = reinterpret_cast<hkMonitorStream::TimerCommand *>(const_cast<char *>(cur));
+            cur = reinterpret_cast<char const *>(tc + 1);
+            if (endianSwap)
+            {
+                _byteSwapUint32(tc->m_time0);
+                _byteSwapUint32(tc->m_time1);
+            }
+            break;
+        }
+        case 'O':
+        {
+            hkMonitorStream::TimerBeginObjectNameCommand * tc = reinterpret_cast<hkMonitorStream::TimerBeginObjectNameCommand *>(const_cast<char *>(cur));
+            cur = reinterpret_cast<char const *>(tc + 1);
+            hkResult res2 = map.get(tc->m_objectName, &tc->m_objectName);
+#line 230
+            HK_ASSERT(0x3d5cd8de, res2 != HK_FAILURE);
+            if (endianSwap)
+            {
+                _byteSwapUint32(tc->m_time0);
+                _byteSwapUint32(tc->m_time1);
+            }
+            break;
+        }
+        case 'L':
+        {
+            hkMonitorStream::TimerBeginListCommand * tc = reinterpret_cast<hkMonitorStream::TimerBeginListCommand *>(const_cast<char *>(cur));
+            cur = reinterpret_cast<char const *>(tc + 1);
+            hkResult res2 = map.get(tc->m_firstSplit, &tc->m_firstSplit);
+#line 248
+            HK_ASSERT(0x4bf11ff3, res2 != HK_FAILURE);
+            if (endianSwap)
+            {
+                _byteSwapUint32(tc->m_time0);
+                _byteSwapUint32(tc->m_time1);
+            }
+            break;
+        }
+        case 'M':
+        {
+            hkMonitorStream::AddValueCommand * ac = reinterpret_cast<hkMonitorStream::AddValueCommand *>(const_cast<char *>(cur));
+            cur = reinterpret_cast<char const *>(ac + 1);
+            if (endianSwap)
+            {
+                _byteSwapFloat(ac->m_value);
+            }
+            break;
+        }
+        case 'P':
+        case 'p':
+        {
+            hkMonitorStream::Command * c = reinterpret_cast<hkMonitorStream::Command *>(const_cast<char *>(cur));
+            cur = reinterpret_cast<char const *>(c + 1);
+            break;
+        }
+        case 'N':
+        case 'F':
+        {
+            hkMonitorStream::Command * c = reinterpret_cast<hkMonitorStream::Command *>(const_cast<char *>(cur));
+            cur = reinterpret_cast<char const *>(c + 1);
+            break;
+        }
+        default:
+        {
+#line 287
+            HK_ASSERT2(0x3f2fecd9, 0, "Inconsistent Monitor capture data");
+            return;
+        }
+        }
+    }
+}
+
+void hkMonitorStreamAnalyzer::extractStringMap(char const * frameStart, char const * frameEnd, hkPointerMap<void const *, char const *> & map)
+{
+    char const * cur = frameStart;
+    char const * end = frameEnd;
+    while (cur < end)
+    {
+        hkMonitorStream::Command const * com = reinterpret_cast<hkMonitorStream::Command const *>(cur);
+        if (reinterpret_cast<unsigned int>(com->m_commandAndMonitor) < 10)
+        {
+            hkMonitorStream::Command const * c = com;
+            cur = reinterpret_cast<char const *>(c + 1);
+            continue;
+        }
+
+        char const * str = com->m_commandAndMonitor;
+        map.insert(str, str);
+
+        switch (com->m_commandAndMonitor[0])
+        {
+        case 'T':
+        case 'E':
+        case 'S':
+        case 'l':
+        {
+            hkMonitorStream::TimerCommand const * tc = reinterpret_cast<hkMonitorStream::TimerCommand const *>(cur);
+            cur = reinterpret_cast<char const *>(tc + 1);
+            break;
+        }
+        case 'O':
+        {
+            hkMonitorStream::TimerBeginObjectNameCommand const * tc = reinterpret_cast<hkMonitorStream::TimerBeginObjectNameCommand const *>(cur);
+            map.insert(tc->m_objectName, tc->m_objectName);
+            cur = reinterpret_cast<char const *>(tc + 1);
+            break;
+        }
+        case 'L':
+        {
+            hkMonitorStream::TimerBeginListCommand const * tc = reinterpret_cast<hkMonitorStream::TimerBeginListCommand const *>(cur);
+            map.insert(tc->m_firstSplit, tc->m_firstSplit);
+            cur = reinterpret_cast<char const *>(tc + 1);
+            break;
+        }
+        case 'M':
+        {
+            hkMonitorStream::AddValueCommand const * ac = reinterpret_cast<hkMonitorStream::AddValueCommand const *>(cur);
+            cur = reinterpret_cast<char const *>(ac + 1);
+            break;
+        }
+        case 'P':
+        case 'p':
+        case 'N':
+        {
+            hkMonitorStream::Command const * c = reinterpret_cast<hkMonitorStream::Command const *>(cur);
+            cur = reinterpret_cast<char const *>(c + 1);
+            break;
+        }
+        default:
+        {
+#line 354
+            HK_ASSERT2(0x5120d10a, 0, "Inconsistent Monitor capture data");
+            return;
+        }
+        }
+    }
+}
+
+hkBool hkMonitorStreamAnalyzer::captureFrameDetails(char const * monitorStreamBegin, char const * monitorStreamEnd, hkMonitorStreamFrameInfo & info)
+{
+    int nBytes = int(monitorStreamEnd - monitorStreamBegin);
+    if (m_data.getCapacity() - m_data.getSize() < nBytes)
+    {
+#line 366
+        HK_WARN_ONCE(0x98efaed7, "Out of memory in the monitor stream analyzer. Timer data will not be captured");
+        return false;
+    }
+
+#line 370
+    HK_ASSERT2(0xaceca543, info.m_threadId < m_frameInfos.getSize(), "hkMonitorStreamAnalyzer not initialized to the correct number of threads.");
+
+    hkMonitorStreamFrameInfo & entry = m_frameInfos[info.m_threadId].expandOne();
+    entry = info;
+    entry.m_frameStreamStart = m_data.getSize();
+    entry.m_frameStreamEnd = entry.m_frameStreamStart + nBytes;
+    char * dest = m_data.expandByUnchecked(nBytes);
+    hkString::memCpy(dest, monitorStreamBegin, nBytes);
+    return true;
+}
+
+void hkMonitorStreamAnalyzer::Node::setTimers(hkMonitorStreamFrameInfo const & frameInfo, hkMonitorStream::TimerCommand const & start, hkMonitorStream::TimerCommand const & end)
+{
+    int tid0 = frameInfo.m_indexOfTimer0;
+    if (tid0 >= 0 && tid0 < 8)
+    {
+        m_value[tid0] += frameInfo.m_timerFactor0 * float(end.m_time0 - start.m_time0);
+        m_count[tid0] += 1;
+    }
+
+    int tid1 = frameInfo.m_indexOfTimer1;
+    if (tid1 >= 0 && tid1 < 8)
+    {
+        m_value[tid1] += frameInfo.m_timerFactor1 * float(end.m_time1 - start.m_time1);
+        m_count[tid1] += 1;
+    }
+
+    if (frameInfo.m_absoluteTimeCounter == hkMonitorStreamFrameInfo::ABSOLUTE_TIME_TIMER_0)
+    {
+        m_absoluteStartTime = frameInfo.m_timerFactor0 * double(start.m_time0);
+    }
+    else if (frameInfo.m_absoluteTimeCounter == hkMonitorStreamFrameInfo::ABSOLUTE_TIME_TIMER_1)
+    {
+        m_absoluteStartTime = frameInfo.m_timerFactor1 * double(start.m_time1);
+    }
+}
+
+void hkMonitorStreamAnalyzer::mergeTreesForCombinedThreadSummary(Node * mainTree, Node * subTree, int destTimerId, int sourceTimerId, float smoothingFactor)
+{
+    reduceMainTree(mainTree, destTimerId, smoothingFactor);
+    mergeSubTree(mainTree, subTree, destTimerId, sourceTimerId, smoothingFactor);
+}
+
+hkMonitorStreamAnalyzer::Node * hkMonitorStreamAnalyzer::navigateMonitors(CursorKeys const & keys, Node * activeNodeIn)
+{
+    Node * activeNode = activeNodeIn;
+    if (!activeNode)
+    {
+        return HK_NULL;
+    }
+
+    if (keys.m_upPressed)
+    {
+        Node * newNode = activeNode->m_parent->m_children[0];
+        if (newNode != activeNode)
+        {
+            for (int i = 0; i < activeNode->m_parent->m_children.getSize(); ++i)
+            {
+                if (activeNode->m_parent->m_children[i] == activeNode)
+                {
+                    newNode = activeNode->m_parent->m_children[i - 1];
+                    break;
+                }
+            }
+            while (true)
+            {
+                if (newNode->m_children.getSize() > 0 && (newNode->m_userFlags & 1))
+                {
+                    newNode = newNode->m_children[newNode->m_children.getSize() - 1];
+                    continue;
+                }
+                break;
+            }
+            activeNode = newNode;
+        }
+        else if (activeNode->m_parent->m_parent)
+        {
+            activeNode = activeNode->m_parent;
+        }
+    }
+
+    if (keys.m_downPressed)
+    {
+        Node * cur = activeNode;
+        if (cur->m_children.getSize() > 0 && (cur->m_userFlags & 1))
+        {
+            activeNode = cur->m_children[0];
+        }
+        else
+        {
+            bool found = false;
+            while (!found)
+            {
+                for (int i = 0; i < cur->m_parent->m_children.getSize(); ++i)
+                {
+                    if (cur->m_parent->m_children[i] == cur && i < cur->m_parent->m_children.getSize() - 1)
+                    {
+                        activeNode = cur->m_parent->m_children[i + 1];
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found && cur->m_parent->m_parent)
+                {
+                    cur = cur->m_parent;
+                    continue;
+                }
+                break;
+            }
+        }
+    }
+
+    if (keys.m_leftPressed)
+    {
+        if (activeNode->m_userFlags & 1)
+        {
+            activeNode->m_userFlags &= ~1u;
+        }
+        else if (activeNode->m_parent->m_parent)
+        {
+            activeNode = activeNode->m_parent;
+            activeNode->m_userFlags &= ~1u;
+        }
+    }
+
+    if (keys.m_rightPressed)
+    {
+        if (!(activeNode->m_userFlags & 1))
+        {
+            activeNode->m_userFlags |= 1u;
+        }
+        activeNode->m_userFlags |= 1u;
+    }
+
+    return activeNode;
+}
+
+int hkMonitorStreamAnalyzer::findMaxTimerNameIndent(Node * node, int recursionDepth, int spacing, bool displayPartialTree)
+{
+    int maxIndent = spacing * recursionDepth + hkString::strLen(node->m_name) + 8;
+    if (!displayPartialTree || (node->m_userFlags & 1))
+    {
+        for (int i = 0; i < node->m_children.getSize(); ++i)
+        {
+            int childIndent = findMaxTimerNameIndent(node->m_children[i], recursionDepth + 1, spacing, displayPartialTree);
+            if (childIndent > maxIndent)
+            {
+                maxIndent = childIndent;
+            }
+        }
+    }
+    return maxIndent;
+}
+
+void hkMonitorStreamAnalyzer::showCombinedThreadSummaryRec(hkOstream & os, Node * node, int recursionDepth, int numThreads, int numSpus, CombinedThreadSummaryOptions const & options)
+{
+    hkArray<char> line;
+    hkOstream lineStream(line);
+    int numAllThreads = numThreads + numSpus;
+
+    if (recursionDepth)
+    {
+        if (options.m_displayPartialTree)
+        {
+            lineStream << ((options.m_activeNode == node) ? options.m_rightArrowChar : ' ');
+        }
+
+        int nSpaces = options.m_tabSpacingForTimerNames * (recursionDepth - 1);
+        for (int i = 0; i < nSpaces; ++i)
+        {
+            lineStream << ' ';
+        }
+
+        if (options.m_displayPartialTree)
+        {
+            if (node->m_children.getSize() > 0)
+            {
+                lineStream << ((node->m_userFlags & 1) ? options.m_downArrowChar : options.m_rightArrowChar);
+            }
+            else
+            {
+                lineStream << ' ';
+            }
+        }
+
+        int count = 0;
+        for (int i = 0; i < numAllThreads; ++i)
+        {
+            count += node->m_count[i];
+        }
+
+        lineStream.printf("%s (%i) ", node->m_name, count);
+
+        float totalCpu = 0.0f;
+        int countCpu = 0;
+        float spuTotal = 0.0f;
+        int totalSpuCount = 0;
+
+        for (int i = 0; i < numAllThreads; ++i)
+        {
+            int pad = (options.m_indentationToFirstTimerValue + options.m_timerColumnWidth * i + options.m_tabSpacingForTimerValues * (recursionDepth - 1)) - line.getSize();
+            for (int j = 0; j < pad; ++j)
+            {
+                lineStream << ' ';
+            }
+            lineStream.printf("%-6.3f (%i)", node->m_value[i], node->m_count[i]);
+            if (i < numThreads)
+            {
+                totalCpu += node->m_value[i];
+                countCpu += node->m_count[i];
+            }
+            else
+            {
+                spuTotal += node->m_value[i];
+                totalSpuCount += node->m_count[i];
+            }
+        }
+
+        int colIndex = numAllThreads;
+        if (numThreads > 1)
+        {
+            int pad = (options.m_indentationToFirstTimerValue + options.m_timerColumnWidth * numAllThreads + options.m_tabSpacingForTimerValues * (recursionDepth - 1)) - line.getSize();
+            for (int j = 0; j < pad; ++j)
+            {
+                lineStream << ' ';
+            }
+            colIndex++;
+            lineStream.printf("%-6.3f (%i)", totalCpu / float(numThreads), countCpu);
+        }
+
+        if (numSpus > 1)
+        {
+            int pad = (options.m_indentationToFirstTimerValue + options.m_timerColumnWidth * colIndex + options.m_tabSpacingForTimerValues * (recursionDepth - 1)) - line.getSize();
+            for (int j = 0; j < pad; ++j)
+            {
+                lineStream << ' ';
+            }
+            lineStream.printf("%-6.3f (%i)", spuTotal / float(numSpus), totalSpuCount);
+        }
+
+        os << line.begin();
+        os << '\n';
+    }
+
+    if (!options.m_displayPartialTree || (node->m_userFlags & 1))
+    {
+        for (int i = 0; i < node->m_children.getSize(); ++i)
+        {
+            showCombinedThreadSummaryRec(os, node->m_children[i], recursionDepth + 1, numThreads, numSpus, options);
+        }
+    }
+}
+
+hkMonitorStreamAnalyzer::Node * hkMonitorStreamAnalyzer::makeStatisticsTreeForSingleFrame(char const * frameStart, char const * frameEnd, hkMonitorStreamFrameInfo const & info, char const * rootNodeName, hkBool reuseNodesIfPossible)
+{
+    char const * cmdPtr = frameStart;
+    Node * currentNode = new Node(HK_NULL, rootNodeName, Node::NODE_TYPE_DIRECTORY);
+    Node * rootNode = currentNode;
+
+    hkInplaceArray<hkMonitorStream::TimerCommand, 16> timerStack;
+    hkInplaceArray<hkMonitorStream::TimerCommand, 16> debugMismatchCheckerTimerStack;
+
+    while (cmdPtr < frameEnd)
+    {
+        hkMonitorStream::Command const * com = reinterpret_cast<hkMonitorStream::Command const *>(cmdPtr);
+        if (reinterpret_cast<unsigned int>(com->m_commandAndMonitor) < 10)
+        {
+            hkMonitorStream::Command const * c = com;
+            cmdPtr = reinterpret_cast<char const *>(c + 1);
+            continue;
+        }
+
+        char const * name = reinterpret_cast<hkMonitorStream::Command const *>(cmdPtr)->m_commandAndMonitor;
+        switch (name[0])
+        {
+        case 'T':
+        {
+            currentNode = createNewNode(currentNode, name + 2, Node::NODE_TYPE_TIMER, reuseNodesIfPossible);
+            hkMonitorStream::TimerCommand const * tc = reinterpret_cast<hkMonitorStream::TimerCommand const *>(cmdPtr);
+            timerStack.pushBack(*tc);
+            debugMismatchCheckerTimerStack.pushBack(*tc);
+            cmdPtr = reinterpret_cast<char const *>(tc + 1);
+            break;
+        }
+        case 'E':
+        {
+            if (timerStack.getSize() == 0)
+            {
+#line 800
+                HK_WARN(0xfafe7975, "Unmatched HK_TIMER_END() macro (with no HK_TIMER_BEGIN()) in timed code");
+                return rootNode;
+            }
+            hkMonitorStream::TimerCommand & startCmd = timerStack[timerStack.getSize() - 1];
+            hkMonitorStream::TimerCommand const * end = reinterpret_cast<hkMonitorStream::TimerCommand const *>(cmdPtr);
+            if (name[2] != '\0' && hkString::strCmp(startCmd.m_commandAndMonitor + 2, name + 2) != 0)
+            {
+#line 808
+                HK_WARN(0xf03edefe, "Unmatched timercommand: '" << (startCmd.m_commandAndMonitor + 1) << "' =! '" << (name + 1));
+                return rootNode;
+            }
+            currentNode->setTimers(info, startCmd, *end);
+            currentNode = currentNode->m_parent;
+            timerStack.popBack();
+            debugMismatchCheckerTimerStack.setSize(debugMismatchCheckerTimerStack.getSize() - 1);
+            cmdPtr = reinterpret_cast<char const *>(end + 1);
+            break;
+        }
+        case 'O':
+        {
+            hkMonitorStream::TimerBeginObjectNameCommand const * tc = reinterpret_cast<hkMonitorStream::TimerBeginObjectNameCommand const *>(cmdPtr);
+            timerStack.pushBack(*tc);
+            currentNode = createNewNode(currentNode, tc->m_objectName, Node::NODE_TYPE_TIMER, reuseNodesIfPossible);
+            debugMismatchCheckerTimerStack.pushBack(*tc);
+            cmdPtr = reinterpret_cast<char const *>(tc + 1);
+            break;
+        }
+        case 'L':
+        {
+            hkMonitorStream::TimerBeginListCommand const * listCmd = reinterpret_cast<hkMonitorStream::TimerBeginListCommand const *>(cmdPtr);
+            timerStack.pushBack(*listCmd);
+            debugMismatchCheckerTimerStack.pushBack(*listCmd);
+            currentNode = createNewNode(currentNode, name + 2, Node::NODE_TYPE_TIMER, reuseNodesIfPossible);
+            hkMonitorStream::TimerCommand split = *listCmd;
+            split.m_commandAndMonitor = listCmd->m_firstSplit;
+            timerStack.pushBack(split);
+            debugMismatchCheckerTimerStack.pushBack(split);
+            currentNode = createNewNode(currentNode, split.m_commandAndMonitor + 2, Node::NODE_TYPE_TIMER, reuseNodesIfPossible);
+            cmdPtr = reinterpret_cast<char const *>(listCmd + 1);
+            break;
+        }
+        case 'S':
+        {
+            if (timerStack.getSize() == 0)
+            {
+#line 852
+                HK_WARN(0xfafe79fa, "Unmatched HK_TIMER_SPLIT_LIST() macro (with no HK_TIMER_BEGIN_LIST()) in timed code");
+                return rootNode;
+            }
+            hkMonitorStream::TimerCommand & startCmd = timerStack[timerStack.getSize() - 1];
+            hkMonitorStream::TimerCommand const * end = reinterpret_cast<hkMonitorStream::TimerCommand const *>(cmdPtr);
+            currentNode->setTimers(info, startCmd, *end);
+            currentNode = createNewNode(currentNode->m_parent, name + 2, Node::NODE_TYPE_TIMER, reuseNodesIfPossible);
+            startCmd = *end;
+            cmdPtr = reinterpret_cast<char const *>(end + 1);
+            break;
+        }
+        case 'l':
+        {
+            hkMonitorStream::TimerCommand const * end = reinterpret_cast<hkMonitorStream::TimerCommand const *>(cmdPtr);
+            if (timerStack.getSize() <= 1)
+            {
+#line 869
+                HK_WARN(0xfafe79fb, "Unmatched HK_TIMER_END_LIST() macro (with no HK_TIMER_BEGIN_LIST()) in timed code");
+                return rootNode;
+            }
+            hkMonitorStream::TimerCommand & lastSplit = timerStack[timerStack.getSize() - 1];
+            if (lastSplit.m_commandAndMonitor[0] != 'S')
+            {
+#line 876
+                HK_WARN(0xf0323454, "Mismatched HK_TIMER_END_LIST()/HK_TIMER_BEGIN_LIST() found. Probably missing a HK_TIMER_BEGIN_LIST() *or* timer '" << (lastSplit.m_commandAndMonitor + 2) << "' has no END macro. Otherwise check debugMismatchCheckerTimerStack in this function for likely culprits.");
+                return rootNode;
+            }
+            currentNode->setTimers(info, lastSplit, *end);
+            currentNode = currentNode->m_parent;
+            timerStack.popBack();
+            debugMismatchCheckerTimerStack.setSize(debugMismatchCheckerTimerStack.getSize() - 1);
+
+            {
+                hkMonitorStream::TimerCommand & start = timerStack[timerStack.getSize() - 1];
+#line 887
+                HK_ASSERT2(0xf0323454, start.m_commandAndMonitor[0] == 'L', "Mismatched HK_TIMER_END_LIST()/HK_TIMER_BEGIN_LIST() found. Probably missing a HK_TIMER_BEGIN_LIST() *or* timer '" << (start.m_commandAndMonitor + 2) << "' has no END macro. Otherwise check debugMismatchCheckerTimerStack in this function for likely culprits.");
+                currentNode->setTimers(info, start, *end);
+                currentNode = currentNode->m_parent;
+                timerStack.popBack();
+                debugMismatchCheckerTimerStack.setSize(debugMismatchCheckerTimerStack.getSize() - 1);
+                cmdPtr = reinterpret_cast<char const *>(end + 1);
+            }
+            break;
+        }
+        case 'M':
+        {
+            hkMonitorStream::AddValueCommand const * addCmd = reinterpret_cast<hkMonitorStream::AddValueCommand const *>(cmdPtr);
+            Node * n = createNewNode(currentNode, name + 2, Node::NODE_TYPE_SINGLE, reuseNodesIfPossible);
+            n->m_value[0] += addCmd->m_value;
+            n->m_count[0] += 1;
+            cmdPtr = reinterpret_cast<char const *>(addCmd + 1);
+            break;
+        }
+        case 'P':
+        {
+            hkMonitorStream::Command const * c = reinterpret_cast<hkMonitorStream::Command const *>(cmdPtr);
+            currentNode = createNewNode(currentNode, name + 2, Node::NODE_TYPE_DIRECTORY, reuseNodesIfPossible);
+            cmdPtr = reinterpret_cast<char const *>(c + 1);
+            break;
+        }
+        case 'p':
+        {
+            hkMonitorStream::Command const * c = reinterpret_cast<hkMonitorStream::Command const *>(cmdPtr);
+            currentNode = currentNode->m_parent;
+            if (!currentNode)
+            {
+#line 918
+                HK_WARN(0xf023df45, "Mismatched HK_TIMER_POP() function");
+                return rootNode;
+            }
+            cmdPtr = reinterpret_cast<char const *>(c + 1);
+            break;
+        }
+        case 'F':
+        {
+#line 926
+            HK_ASSERT(0x39129e52, 0);
+            break;
+        }
+        case 'N':
+        {
+            hkMonitorStream::Command const * c = reinterpret_cast<hkMonitorStream::Command const *>(cmdPtr);
+            cmdPtr = reinterpret_cast<char const *>(c + 1);
+            break;
+        }
+        case 'm':
+        {
+            hkMonitorStream::MemoryCommand const * mc = reinterpret_cast<hkMonitorStream::MemoryCommand const *>(cmdPtr);
+            cmdPtr = reinterpret_cast<char const *>(mc + 1);
+            break;
+        }
+        default:
+        {
+#line 943
+            HK_WARN(0x3d7745e3, "Inconsistent Monitor capture data");
+            return rootNode;
+        }
+        }
+    }
+
+    if (timerStack.getSize() != 0)
+    {
+#line 950
+        HK_WARN(0x3d7745e3, "Inconsistent Monitor capture data. Probably missing HK_TIMER_END*s eg. for timer '" << (timerStack[timerStack.getSize() - 1].m_commandAndMonitor + 2) << "' Check timerStack in this function for likely culprits.");
+    }
+
+    return rootNode;
+}
+
+hkMonitorStreamAnalyzer::Node * hkMonitorStreamAnalyzer::makeStatisticsTreeForMultipleFrames(int threadId, hkBool reuseNodesIfPossible)
+{
+    Node * root = new Node(HK_NULL, "/", Node::NODE_TYPE_DIRECTORY);
+    root->m_children.setSize(m_frameInfos[threadId].getSize());
+
+    for (int i = 0; i < m_frameInfos[threadId].getSize(); ++i)
+    {
+        hkMonitorStreamFrameInfo & info = m_frameInfos[threadId][i];
+        char const * frameStart = m_data.begin() + info.m_frameStreamStart;
+        char const * frameEnd = m_data.begin() + info.m_frameStreamEnd;
+        root->m_children[i] = makeStatisticsTreeForSingleFrame(frameStart, frameEnd, info, info.m_heading, reuseNodesIfPossible);
+    }
+
+    return root;
+}
+
+void hkMonitorStreamAnalyzer::showCombinedThreadSummaryForSingleFrame(Node * node, int numThreads, int numSpus, hkOstream & os, CombinedThreadSummaryOptions & options)
+{
+    options.m_indentationToFirstTimerValue = findMaxTimerNameIndent(node, 0, options.m_tabSpacingForTimerNames, options.m_displayPartialTree);
+    hkArray<char> line;
+    hkOstream lineStream(line);
+    lineStream.printf("Timer Name");
+
+    if (numThreads > 1 || numSpus > 0)
+    {
+        for (int i = 0; i < numThreads; ++i)
+        {
+            int pad = options.m_indentationToFirstTimerValue + options.m_timerColumnWidth * i - line.getSize();
+            for (int j = 0; j < pad; ++j)
+            {
+                lineStream << ' ';
+            }
+            lineStream.printf("Thread %d", i);
+        }
+
+        for (int i = 0; i < numSpus; ++i)
+        {
+            int pad = options.m_indentationToFirstTimerValue + options.m_timerColumnWidth * (i + numThreads) - line.getSize();
+            for (int j = 0; j < pad; ++j)
+            {
+                lineStream << ' ';
+            }
+            lineStream.printf("Spu %d", i);
+        }
+
+        int col = numThreads + numSpus;
+        if (numThreads > 1)
+        {
+            int pad = options.m_indentationToFirstTimerValue + options.m_timerColumnWidth * col - line.getSize();
+            for (int j = 0; j < pad; ++j)
+            {
+                lineStream << ' ';
+            }
+            col++;
+            lineStream.printf("Average Cpu");
+        }
+
+        if (numSpus > 1)
+        {
+            int pad = options.m_indentationToFirstTimerValue + options.m_timerColumnWidth * col - line.getSize();
+            for (int j = 0; j < pad; ++j)
+            {
+                lineStream << ' ';
+            }
+            col++;
+            lineStream.printf("Average Spu");
+        }
+    }
+
+    os << line.begin();
+    os.printf("\n\n");
+    showCombinedThreadSummaryRec(os, node, 0, numThreads, numSpus, options);
+}
+
+void hkMonitorStreamAnalyzer::writeStatisticsDetails(hkOstream & outstream, hkArrayBase<Node *> & nodes, int numThreads, int numSpus, int reportLevel, char const * nodeIdForFrameOverview, bool showMultithreadedSummary)
+{
+    outstream.printf("Havok version: %s\n", "Havok-7.0.0-r1");
+    hkArray<Node *> const & frames = nodes[0]->m_children;
+    float totalFrameTime = 0.0f;
+    {
+        Node sum(HK_NULL, "Sum", Node::NODE_TYPE_DIRECTORY);
+        float invNum = 1.0f / float(frames.getSize());
+
+        for (int i = 0; i < frames.getSize(); ++i)
+        {
+            hkMakeSumRecursive(&sum, frames[i]);
+        }
+
+        for (Node * n = hkFindChildByName(&sum, nodeIdForFrameOverview, true); n; n = hkFindNextChildByName(&sum, nodeIdForFrameOverview, n))
+        {
+            totalFrameTime += n->m_value[0] * invNum;
+        }
+        if (!(totalFrameTime > 0.0f))
+        {
+            totalFrameTime = 1000.0f;
+        }
+
+        if (reportLevel & REPORT_TOTAL)
+        {
+            outstream.printf("\n\n");
+            outstream.printf("*********************************\n");
+            outstream.printf("********** Total Times    *******\n");
+            outstream.printf("*********************************\n");
+            outstream.printf("Timers are added together\n");
+            hkWriteRec(outstream, &sum, 0, invNum);
+        }
+    }
+
+    if (reportLevel & REPORT_PERFRAME_TIME)
+    {
+        outstream.printf("\n\n");
+        outstream.printf("*********************************\n");
+        outstream.printf("********** Per Frame Time *******\n");
+        outstream.printf("*********************************\n");
+        outstream.printf("Ascii Art all frames overview\n");
+
+        int const barWidth = 40;
+        char bar[50];
+        hkString::memSet(bar, ' ', barWidth);
+        bar[barWidth] = '\0';
+
+        for (int i = 0; i < frames.getSize(); ++i)
+        {
+            Node * cur = frames[i];
+            if (cur->m_children.getSize() == 0)
+            {
+                continue;
+            }
+            float frameMs = 0.0f;
+            char const * frameName = "Unknown";
+            Node * nFound;
+            for (nFound = hkFindChildByName(cur, nodeIdForFrameOverview, true); nFound; nFound = hkFindNextChildByName(cur, nodeIdForFrameOverview, nFound))
+            {
+                frameName = nFound->m_name;
+                frameMs += nFound->m_value[0];
+            }
+            float pctVal = 20.0f * frameMs / totalFrameTime;
+            int barCol = int(pctVal);
+            if (barCol < 0) barCol = 0;
+            if (barCol >= barWidth) barCol = barWidth - 1;
+
+            char * barOut = bar;
+            int tabPosIdx;
+            for (tabPosIdx = 0; tabPosIdx + 4 < barCol; tabPosIdx += 4)
+            {
+                *barOut++ = '\t';
+            }
+            int c;
+            for (c = tabPosIdx; c < barCol; ++c)
+            {
+                *barOut++ = ' ';
+            }
+            *barOut++ = '#';
+            c++;
+            tabPosIdx += 4;
+            for (; c < tabPosIdx; ++c)
+            {
+                *barOut++ = ' ';
+            }
+            for (; tabPosIdx < barWidth; tabPosIdx += 4)
+            {
+                *barOut++ = '\t';
+            }
+            *barOut = '\0';
+            outstream.printf(bar);
+            outstream.printf("%i %-12s %f\n", i, frameName, frameMs);
+        }
+    }
+
+    if (reportLevel & REPORT_PERFRAME_SUMMARY)
+    {
+        if (nodes.getSize() == 1 || !showMultithreadedSummary)
+        {
+            for (int f = 0; f < nodes[0]->m_children.getSize(); ++f)
+            {
+                for (int t = 0; t < nodes.getSize(); ++t)
+                {
+                    Node * threadRoot = nodes[t];
+                    if (f < threadRoot->m_children.getSize())
+                    {
+                        Node frameSum(HK_NULL, "Sum", Node::NODE_TYPE_DIRECTORY);
+                        hkMakeSumRecursive(&frameSum, threadRoot->m_children[f]);
+                        outstream.printf("\n");
+                        outstream.printf("****************************************\n");
+                        outstream.printf("****** Summary Frame:%i Thread:%i ******\n", f, t);
+                        outstream.printf("****************************************\n");
+                        outstream.printf("%s\n", threadRoot->m_children[f]->m_name);
+                        hkWriteRec(outstream, &frameSum, 0, 1.0f);
+                        if (reportLevel & REPORT_PERFRAME_PERTYPE)
+                        {
+                            printStatisticsByType(outstream, &frameSum, 0.01f);
+                        }
+                    }
+                }
+            }
+        }
+        else
+        {
+            for (int f = 0; f < nodes[0]->m_children.getSize(); ++f)
+            {
+                outstream.printf("\n");
+                outstream.printf("****************************************\n");
+                outstream.printf("****** Summary Frame:%i ******\n", f);
+                outstream.printf("****************************************\n");
+
+                hkLocalArray<Node *> sums(nodes.getSize());
+                sums.setSize(nodes.getSize());
+                for (int t = 0; t < nodes.getSize(); ++t)
+                {
+                    sums[t] = new Node(HK_NULL, "", Node::NODE_TYPE_DIRECTORY);
+                    if (nodes[t]->m_children.getSize() > f)
+                    {
+                        hkMakeSumRecursive(sums[t], nodes[t]->m_children[f]);
+                    }
+                }
+
+                CombinedThreadSummaryOptions options;
+                options.m_tabSpacingForTimerNames = 4;
+                options.m_tabSpacingForTimerValues = 2;
+                options.m_timerColumnWidth = 16;
+                options.m_displayPartialTree = false;
+
+                for (int t = 1; t < sums.getSize(); ++t)
+                {
+                    mergeTreesForCombinedThreadSummary(sums[0], sums[t], t, 0, 0.0f);
+                }
+
+                showCombinedThreadSummaryForSingleFrame(sums[0], numThreads, numSpus, outstream, options);
+                if (reportLevel & REPORT_PERFRAME_PERTYPE)
+                {
+                    printStatisticsByType(outstream, sums[0], 0.01f);
+                }
+
+                for (int t = 0; t < nodes.getSize(); ++t)
+                {
+                    delete sums[t];
+                }
+            }
+        }
+    }
+
+    if (reportLevel & REPORT_PERFRAME_DETAIL)
+    {
+        for (int f = 0; f < nodes[0]->m_children.getSize(); ++f)
+        {
+            for (int t = 0; t < nodes.getSize(); ++t)
+            {
+                Node * threadRoot = nodes[t];
+                if (f < threadRoot->m_children.getSize())
+                {
+                    outstream.printf("\n\n");
+                    outstream.printf("***************************************\n");
+                    if (t < numThreads)
+                    {
+                        outstream.printf("***** Details Frame-%i Thread:%i ******\n", f, t);
+                    }
+                    else
+                    {
+                        outstream.printf("***** Details Frame-%i Spu:%i ******\n", f, t - numThreads);
+                    }
+                    outstream.printf("***************************************\n");
+                    outstream.printf("%s\n", threadRoot->m_children[f]->m_name);
+                    hkWriteRec(outstream, threadRoot->m_children[f], 0, 1.0f);
+                }
+            }
+        }
+    }
+}
+
+void hkMonitorStreamAnalyzer::writeStatistics(hkOstream & outstream, int reportLevel)
+{
+    checkAllThreadsCapturedSameNumFrames();
+    hkArray<Node *> nodes;
+    for (int t = 0; t < m_frameInfos.getSize(); ++t)
+    {
+        Node * tree = makeStatisticsTreeForMultipleFrames(t, false);
+        nodes.pushBack(tree);
+    }
+    writeStatisticsDetails(outstream, nodes, m_numThreads, m_numSpus, reportLevel, m_nodeIdForFrameOverview, true);
+    for (int j = 0; j < nodes.getSize(); ++j)
+    {
+        delete nodes[j];
+    }
+}
+
+void hkMonitorStreamAnalyzer::writeRawStatistics(hkOstream & outstream)
+{
+    checkAllThreadsCapturedSameNumFrames();
+    Indenter indenter;
+    outstream.printf("StatisticsDumpInfo(num_threads=%i, num_spus=%i, num_frames=%i)\n", m_numThreads, m_numSpus, m_frameInfos[0].getSize());
+
+    for (int t = 0; t < m_frameInfos.getSize(); ++t)
+    {
+        hkArray<hkMonitorStreamFrameInfo> const & frames = m_frameInfos[t];
+        for (int f = 0; f < frames.getSize(); ++f)
+        {
+            hkMonitorStreamFrameInfo const & info = frames[f];
+            outstream.printf("FrameInfo(heading='%s', frame=%i, thread_id=%i, time_counter=%i)\n", info.m_heading, f, info.m_threadId, hkMonitorStreamFrameInfo::AbsoluteTimeCounter(info.m_absoluteTimeCounter));
+
+            char const * cur = m_data.begin() + info.m_frameStreamStart;
+            char const * end = m_data.begin() + info.m_frameStreamEnd;
+            indenter.clear();
+
+            while (cur < end)
+            {
+                switch (reinterpret_cast<hkMonitorStream::Command const *>(cur)->m_commandAndMonitor[0])
+                {
+                case 'T':
+                {
+                    hkMonitorStream::TimerCommand const * com = reinterpret_cast<hkMonitorStream::TimerCommand const *>(cur);
+#line 1709
+                    HK_ASSERT(0x70220c6d, com->m_commandAndMonitor[1] == 't');
+                    outstream.printf("%sTimerBegin('%s',%u,%u)\n", indenter.get(), com->m_commandAndMonitor + 2, com->m_time0, com->m_time1);
+                    indenter.right();
+                    cur = reinterpret_cast<char const *>(com + 1);
+                    break;
+                }
+                case 'E':
+                {
+                    hkMonitorStream::TimerCommand const * com = reinterpret_cast<hkMonitorStream::TimerCommand const *>(cur);
+#line 1718
+                    HK_ASSERT(0x70220c6d, com->m_commandAndMonitor[1] == 't');
+                    indenter.left();
+                    outstream.printf("%sTimerEnd('%s',%u,%u)\n", indenter.get(), com->m_commandAndMonitor + 2, com->m_time0, com->m_time1);
+                    cur = reinterpret_cast<char const *>(com + 1);
+                    break;
+                }
+                case 'O':
+                {
+#line 1726
+                    HK_ASSERT(0x4eca986c, 0);
+                    break;
+                }
+                case 'L':
+                {
+                    hkMonitorStream::TimerBeginListCommand const * com = reinterpret_cast<hkMonitorStream::TimerBeginListCommand const *>(cur);
+#line 1732
+                    HK_ASSERT(0x70220c6d, com->m_commandAndMonitor[1] == 't');
+                    outstream.printf("%sTimerBegin('%s', %u, %u)\n", indenter.get(), com->m_commandAndMonitor + 2, com->m_time0, com->m_time1);
+#line 1734
+                    if (!(com->m_firstSplit[1] == 't') && hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x70220c6d, "com->m_nameOfFirstSplit[1] == 't'", __FILE_HAVOK__, __LINE__))
+                    {
+                        __debugbreak();
+                    }
+                    outstream.printf("%sTimerSplit('%s', %u, %u)\n", indenter.get(), com->m_firstSplit + 2, com->m_time0, com->m_time1);
+                    indenter.right();
+                    cur = reinterpret_cast<char const *>(com + 1);
+                    break;
+                }
+                case 'S':
+                {
+                    hkMonitorStream::TimerCommand const * com = reinterpret_cast<hkMonitorStream::TimerCommand const *>(cur);
+#line 1743
+                    HK_ASSERT(0x70220c6d, com->m_commandAndMonitor[1] == 't');
+                    indenter.left();
+                    outstream.printf("%sTimerSplit('%s', %u, %u)\n", indenter.get(), com->m_commandAndMonitor + 2, com->m_time0, com->m_time1);
+                    indenter.right();
+                    cur = reinterpret_cast<char const *>(com + 1);
+                    break;
+                }
+                case 'l':
+                {
+                    hkMonitorStream::TimerCommand const * com = reinterpret_cast<hkMonitorStream::TimerCommand const *>(cur);
+#line 1753
+                    HK_ASSERT(0x70220c6d, com->m_commandAndMonitor[1] == 't');
+                    indenter.left();
+                    outstream.printf("%sTimerEnd('%s', %u, %u)\n", indenter.get(), com->m_commandAndMonitor + 2, com->m_time0, com->m_time1);
+                    cur = reinterpret_cast<char const *>(com + 1);
+                    break;
+                }
+                case 'M':
+                {
+                    hkMonitorStream::AddValueCommand const * ac = reinterpret_cast<hkMonitorStream::AddValueCommand const *>(cur);
+                    outstream.printf("%sAddValue(%s,%f)\n", indenter.get(), ac->m_commandAndMonitor + 1, ac->m_value);
+                    cur = reinterpret_cast<char const *>(ac + 1);
+                    break;
+                }
+                case 'P':
+                {
+#line 1768
+                    HK_ASSERT(0x7a28795d, 0);
+                    break;
+                }
+                case 'p':
+                {
+#line 1773
+                    HK_ASSERT(0x43e6b574, 0);
+                    break;
+                }
+                case 'F':
+                {
+#line 1778
+                    HK_ASSERT(0x79d692f3, 0);
+                    break;
+                }
+                case 'N':
+                {
+                    hkMonitorStream::Command const * c = reinterpret_cast<hkMonitorStream::Command const *>(cur);
+                    cur = reinterpret_cast<char const *>(c + 1);
+                    break;
+                }
+                case 'm':
+                {
+                    hkMonitorStream::MemoryCommand const * memCommand = reinterpret_cast<hkMonitorStream::MemoryCommand const *>(cur);
+                    int nbytes = memCommand->m_sizeAndFlags & 0x7fffffff;
+                    int isFree = memCommand->m_sizeAndFlags & 0x80000000;
+                    char const * opName = isFree ? "Free" : "Alloc";
+                    outstream.printf("%s%s%s(ptr=0x%p, nbytes=%i)\n", indenter.get(), opName, memCommand->m_commandAndMonitor + 1, memCommand->m_ptr, nbytes);
+                    cur = reinterpret_cast<char const *>(memCommand + 1);
+                    break;
+                }
+                default:
+                {
+#line 1799
+                    HK_WARN(0x3d7745e3, "Inconsistent Monitor capture data");
+                    return;
+                }
+                }
+            }
+        }
+    }
+}
+
+void hkMonitorStreamColorTable::setupDefaultColorTable()
+{
+    addColor("Physics", hkColor::GREY25);
+    addColor("Narrowphase", hkColor::CORNFLOWERBLUE);
+    addColor("Broadphase", hkColor::BLUE);
+    addColor("3AxisSweep", hkColor::MIDNIGHTBLUE);
+    addColor("WaitForExport", hkColor::DARKSLATEBLUE);
+    addColor("SplitIsle", hkColor::BROWN);
+    addColor("PostCollide", hkColor::BEIGE);
+    addColor("Maintenance", hkColor::YELLOW);
+    addColor("InterIsland", hkColor::YELLOW);
+    addColor("PendingOps", hkColor::YELLOW);
+    addColor("ConstraintCallbacks", hkColor::YELLOW);
+    addColor("SingleObj", hkColor::TAN);
+    addColor("TOIs", hkColor::GOLD);
+    addColor("PostSimCB", hkColor::WHEAT);
+    addColor("Integrate", hkColor::GREEN);
+    addColor("Actions", hkColor::SPRINGGREEN);
+    addColor("SetupJobs", hkColor::LIMEGREEN);
+    addColor("BuildJacTask", hkColor::SEAGREEN);
+    addColor("BuildAccumulators", hkColor::OLIVE);
+    addColor("BuildJacobians", hkColor::FORESTGREEN);
+    addColor("Solver", hkColor::PALEGREEN);
+    addColor("Solve", hkColor::PALEGREEN);
+    addColor("IntegrateMotions", hkColor::LIGHTGREEN);
+    addColor("SolverExport", hkColor::DARKSEAGREEN);
+    addColor("GetNextJob", hkColor::DARKRED);
+    addColor("WaitForSignal", hkColor::MAROON);
+    addColor("LockQueue", hkColor::RED);
+    addColor("CriticalLock", hkColor::CRIMSON);
+    addColor("AnimationJobs", hkColor::PURPLE);
+    addColor("SampComb", hkColor::ORCHID);
+    addColor("Sample", hkColor::MEDIUMTURQUOISE);
+    addColor("Combine", hkColor::MEDIUMVIOLETRED);
+    addColor("Display Prepare", hkColor::DARKBLUE);
+    addColor("Display Release", hkColor::DARKBLUE);
+    addColor("Collide", hkColor::DARKGREEN);
+    addColor("hkSpuMoppRaycastQuery", hkColor::MEDIUMPURPLE);
+    addColor("KdBuildSetupJob", hkColor::DARKBLUE);
+    addColor("KdBuildFastDist", hkColor::MIDNIGHTBLUE);
+    addColor("KdBuildFastDistSub", hkColor::CORNFLOWERBLUE);
+}
+
+unsigned int hkMonitorStreamColorTable::findColor(char const * color)
+{
+    for (int i = 0; i < m_colorPairs.getSize(); ++i)
+    {
+        if (hkString::strCasecmp(m_colorPairs[i].m_colorName, color) == 0)
+        {
+            return m_colorPairs[i].m_color;
+        }
+    }
+    return m_defaultColor;
+}
+
+void hkMonitorStreamColorTable::addColor(char const * name, hkColor::ExtendedColors color)
+{
+    m_colorPairs.pushBack(ColorPair(name, color));
+}
+
+void hkMonitorStreamAnalyzer::checkAllThreadsCapturedSameNumFrames() const
+{
+    int numFrames = m_frameInfos[0].getSize();
+    for (int i = 1; i < m_frameInfos.getSize(); ++i)
+    {
+        if (m_frameInfos[i].getSize() != numFrames)
+        {
+#line 2347
+            HK_WARN_ONCE(0xbebf8746, "Inconsistent number of captured frames between threads, timer analysis data may be corrupt");
+        }
+    }
+}
+
+int hkMonitorStreamAnalyzer::ThreadDrawInput::computePerThreadHeightToFit(int textureHeight, int numFrames, int numThreads, int frameGap, int threadGap)
+{
+    int heightPerFrame = textureHeight / numFrames - frameGap;
+    int heightPerThread = heightPerFrame / numThreads - threadGap;
+    return heightPerThread;
+}
+
+void hkMonitorStreamAnalyzer::getTimerLimits(hkArray<Node *> & nodeList, ThreadDrawInput const & input, hkArray<hkArray<hkMonitorStreamFrameInfo> > & frameInfos, float & maxFrameTime, hkArray<float> & startTimes)
+{
+    int numThreads = nodeList.getSize();
+    int frameEnd = input.m_frameStart + input.m_numFrames;
+    int totalFrames = nodeList[0]->m_children.getSize();
+    int numFrames = input.m_numFrames;
+    if (frameEnd > totalFrames)
+    {
+        numFrames = totalFrames - input.m_frameStart;
+        frameEnd = totalFrames;
+    }
+    if (numFrames <= 0)
+    {
+        return;
+    }
+
+    startTimes.setSize(input.m_numFrames, 0.0f);
+    maxFrameTime = 0.0f;
+
+    for (int f = input.m_frameStart; f < frameEnd; ++f)
+    {
+        int fi = f - input.m_frameStart;
+        int timerIndex = (frameInfos[0][f].m_absoluteTimeCounter == hkMonitorStreamFrameInfo::ABSOLUTE_TIME_TIMER_0)
+            ? frameInfos[0][f].m_indexOfTimer0
+            : frameInfos[0][f].m_indexOfTimer1;
+        startTimes[fi] = 1e30f;
+
+        for (int t = 0; t < numThreads; ++t)
+        {
+            hkArray<Node *> & children = nodeList[t]->m_children[f]->m_children;
+            if (children.getSize() > 0)
+            {
+                for (int c = 0; c < children.getSize(); ++c)
+                {
+                    startTimes[fi] = __hkMin(float(children[c]->m_absoluteStartTime), startTimes[fi]);
+                }
+                for (int c = 0; c < children.getSize(); ++c)
+                {
+                    double endTime = children[c]->m_absoluteStartTime + children[c]->m_value[timerIndex] - startTimes[fi];
+                    maxFrameTime = __hkMax(float(endTime), maxFrameTime);
+                }
+            }
+        }
+    }
+
+    if (input.m_limitStartTime > 0.0f)
+    {
+        for (int f = input.m_frameStart; f < frameEnd; ++f)
+        {
+            int fi = f - input.m_frameStart;
+            startTimes[fi] += input.m_limitStartTime;
+        }
+    }
+
+    if (input.m_limitFrameTime > 0.0f)
+    {
+        maxFrameTime = input.m_limitFrameTime;
+    }
+    else if (numFrames == 1)
+    {
+        float rounded = float(hkRoundUpPow2(int(maxFrameTime / 1000.0f) + 1)) * 1000.0f;
+        maxFrameTime = g_lastFrameTime + __hkMin(g_lastFrameTime / 4.0f, rounded - g_lastFrameTime) * 0.05f;
+        maxFrameTime = __hkMax(16666.0f, maxFrameTime);
+        g_lastFrameTime = maxFrameTime;
+    }
+}
+
+void hkMonitorStreamAnalyzer::writeStatisticsDetailsToTexture(hkArray<Node *> & nodes, ThreadDrawInput const & input, hkArray<hkArray<hkMonitorStreamFrameInfo> > & frameInfos, int * & textureData, int & height, SampleInfo * sampleInfo)
+{
+    int nThr = nodes.getSize();
+    if (nThr < 1)
+    {
+        return;
+    }
+
+    float mFT = -1.0f;
+    hkArray<float> startTimes;
+    getTimerLimits(nodes, input, frameInfos, mFT, startTimes);
+
+    int frameLim = frameInfos[0].getSize() - input.m_frameStart;
+    int numFrames = (input.m_numFrames > frameLim) ? frameLim : input.m_numFrames;
+    int frameEndIdx = input.m_frameStart + numFrames;
+    int strd = input.m_heightPerThread + input.m_gapBetweenThreads;
+    int hFrm = strd * nThr + input.m_gapBetweenFrames;
+    int rowH = hFrm * numFrames;
+    int yCurrent = rowH;
+    int marginLeftPx = (numFrames > 1) ? 32 : 0;
+    int width = input.m_outputPixelWidth - marginLeftPx;
+    int numPixCount = rowH * input.m_outputPixelWidth;
+
+    textureData = hkAllocate<int>(numPixCount, 20);
+    height = rowH;
+    hkString::memSet(textureData, 0, numPixCount * 4);
+    if (sampleInfo)
+    {
+        sampleInfo->m_maxSampleTime = mFT;
+    }
+
+    hkPointerMap<char const *, int> missingTimers;
+    for (int f = input.m_frameStart; f < frameEndIdx; ++f)
+    {
+        yCurrent -= input.m_gapBetweenFrames;
+        if (numFrames > 1)
+        {
+            drawNumber(f, yCurrent, input.m_outputPixelWidth, textureData + (yCurrent - strd) * input.m_outputPixelWidth);
+        }
+        for (int t = 0; t < nThr; ++t)
+        {
+            yCurrent -= strd;
+            int * row = textureData + (yCurrent * input.m_outputPixelWidth + marginLeftPx);
+            drawStatistics(frameInfos[t][0], f, nodes[t]->m_children, row, input.m_heightPerThread, *input.m_colorTable, input.m_outputPixelWidth, width, mFT, startTimes[f - input.m_frameStart], missingTimers);
+        }
+    }
+
+#line 2509
+    if (!(yCurrent == 0) && hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0xf0212343, "currentY == 0", __FILE_HAVOK__, __LINE__))
+    {
+        __debugbreak();
+    }
+
+    float pixPerMs = float(width * 1000) / mFT;
+    int startOff = int((int(input.m_limitStartTime) % 1000) * 0.001f * pixPerMs);
+    if (pixPerMs > 5.0f)
+    {
+        int x = marginLeftPx - startOff;
+        int ms = 0;
+        while (x < input.m_outputPixelWidth)
+        {
+            if (x >= 0)
+            {
+                for (int y = 0; y < rowH; ++y)
+                {
+                    textureData[y * input.m_outputPixelWidth + x] = 0xff0000ff;
+                }
+            }
+            ms++;
+            x = (marginLeftPx - startOff) + int(float(ms) * pixPerMs);
+        }
+    }
+
+    {
+        int sixtyHzStep = int(float(width * 16666) / mFT);
+        if (sixtyHzStep > 0)
+        {
+            for (int x = marginLeftPx - startOff; x < input.m_outputPixelWidth; x += sixtyHzStep)
+            {
+                if (x < 0)
+                {
+                    continue;
+                }
+                for (int y = 0; y < rowH; ++y)
+                {
+                    textureData[y * input.m_outputPixelWidth + x] = 0xff00ff00;
+                    textureData[y * input.m_outputPixelWidth + x + 1] = 0xff00ff00;
+                }
+            }
+        }
+    }
+
+    if (input.m_warnAboutMissingTimers)
+    {
+        for (hkPointerMap<char const *, int>::Iterator it = missingTimers.getIterator(); missingTimers.isValid(it); it = missingTimers.getNext(it))
+        {
+#line 2562
+            HK_WARN(0x94696eee, "Unknown timer when drawing monitor output: " << missingTimers.getKey(it));
+        }
+    }
+}
+
+void hkMonitorStreamAnalyzer::writeStatisticsDetailsToTga(hkArray<Node *> & nodes, ThreadDrawInput const & input, hkArray<hkArray<hkMonitorStreamFrameInfo> > & frameInfos, hkOstream & outStream, SampleInfo * sampleInfo)
+{
+    int * textureData = HK_NULL;
+    int height = 0;
+    writeStatisticsDetailsToTexture(nodes, input, frameInfos, textureData, height, sampleInfo);
+    if (textureData)
+    {
+        saveToTGA(textureData, outStream, input.m_outputPixelWidth, height);
+        hkDeallocate<int>(textureData);
+    }
+}
+
+void hkMonitorStreamAnalyzer::drawThreadsToTga(ThreadDrawInput const & input, hkOstream & outStream)
+{
+    checkAllThreadsCapturedSameNumFrames();
+    hkInplaceArray<Node *, 6> threadTrees;
+    int numThreads = m_frameInfos.getSize();
+    threadTrees.setSize(numThreads);
+    for (int t = 0; t < numThreads; ++t)
+    {
+        threadTrees[t] = makeStatisticsTreeForMultipleFrames(t, false);
+    }
+    writeStatisticsDetailsToTga(threadTrees, input, m_frameInfos, outStream, HK_NULL);
+    for (int t = 0; t < numThreads; ++t)
+    {
+        delete threadTrees[t];
+    }
+}
+
+hkMonitorStreamAnalyzer::Node * hkMonitorStreamAnalyzer::reverseLookupNodeAtTgaSample(int x, int y, hkArray<Node *> & nodes, ThreadDrawInput const & input, hkArray<hkArray<hkMonitorStreamFrameInfo> > & frameInfos)
+{
+    int numOfFrames = input.m_numFrames;
+    int numThreads = nodes.getSize();
+    if (numThreads < 1)
+    {
+        return HK_NULL;
+    }
+
+    int marginX = (numOfFrames > 1) ? 32 : 0;
+    if (x < marginX || x >= input.m_outputPixelWidth)
+    {
+        return HK_NULL;
+    }
+
+    int width = input.m_outputPixelWidth - marginX;
+    x -= marginX;
+
+    int stride = input.m_heightPerThread + input.m_gapBetweenThreads;
+    int hFrame = stride * numThreads + input.m_gapBetweenFrames;
+    int hTotal = hFrame * numOfFrames;
+    if (y < 0 || y >= hTotal)
+    {
+        return HK_NULL;
+    }
+
+    y = (hTotal - 1) - y;
+    int frameIdx = y / hFrame;
+    int threadIdx = (y % hFrame) / stride;
+
+    float maxFrameTimeVal = -1.0f;
+    hkArray<float> startTimes;
+    getTimerLimits(nodes, input, frameInfos, maxFrameTimeVal, startTimes);
+
+    hkMonitorStreamAnalyzer::Node * outNode = getNodeSampledAtTick(frameInfos[threadIdx][0], frameIdx, x, nodes[threadIdx]->m_children, width, maxFrameTimeVal, startTimes[frameIdx]);
+    return outNode;
+}

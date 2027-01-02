@@ -16,6 +16,11 @@
 class hkMonitorStream
 {
 public:
+    struct Command
+    {
+        char const * m_commandAndMonitor;
+    };
+
     struct AddValueCommand
     {
         char const * m_commandAndMonitor;
@@ -34,6 +39,17 @@ public:
     struct TimerBeginListCommand : public TimerCommand
     {
         char const * m_firstSplit;
+    };
+
+    struct TimerBeginObjectNameCommand : public TimerCommand
+    {
+        char const * m_objectName;
+    };
+
+    struct MemoryCommand : public Command
+    {
+        void * m_ptr;
+        int m_sizeAndFlags;
     };
 
     static hkMonitorStream & getInstance();
@@ -115,4 +131,5 @@ public:
 /* ---------- public code */
 
 #endif // __HKMONITORSTREAM_H__
+
 

@@ -1,10 +1,48 @@
 /* ---------- headers */
 
-#include "havok\hkputilities\hkpConstraintChainUtil.h"
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
+#include "havok/hkputilities/hkpConstraintChainUtil.h"
+#include "havok/hkputilities/hkpConstraintUtils.h"
+#include "havok/hkpdynamics/hkpConstraintChainInstance.h"
+#include "havok/hkpdynamics/hkpConstraintInstance.h"
+#include "havok/hkpdynamics/hkpConstraintData.h"
+#include "havok/hkpdynamics/hkpConstraintMotor.h"
+#include "havok/hkpdynamics/hkpBallSocketChainData.h"
+#include "havok/hkpdynamics/hkpPoweredChainData.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkbase/hkAlgorithm.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkPointerMap.h"
+#include "havok/hkbase/hkQuaternion.h"
+#include "havok/hkbase/hkVector4.h"
 
 /* ---------- constants */
 
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Constraint\\Chain\\hkpConstraintChainUtil.cpp"
+
 /* ---------- definitions */
+
+template<typename T>
+void hkAlgorithm::swap(T & a, T & b)
+{
+    T tmp = a;
+    a = b;
+    b = tmp;
+}
+
+namespace
+{
+    struct hkEntityInfo
+    {
+        int m_side;
+        int m_prevEntityIndex;
+        hkpConstraintInstance * m_prevConstraint;
+        int m_distance;
+    };
+}
 
 /* ---------- prototypes */
 
@@ -12,446 +50,378 @@
 
 /* ---------- public code */
 
+void hkpConstraintChainUtil::addConstraintToBallSocketChain(
+    hkpConstraintChainInstance * instance,
+    hkpEntity * entityToAppend,
+    hkVector4 const & pivotWs)
+{
+#line 46
+    HK_ASSERT2(0x4c040392, instance->getNumConstraints() == instance->getData()->getNumConstraintInfos(), "Warning: Number of constraints and constraint info in a chain should be equal when calling hkpConstraintChainUtil::addConstraintToBallSocketChain().");
+#line 47
+    HK_ASSERT2(0xad6788d5, instance->getData()->getType() == hkpConstraintData::CONSTRAINT_TYPE_BALL_SOCKET_CHAIN, "Incompatible constraint passed to hkpConstraintChainUtil::addConstraintToBallSocketChain().");
+
+    hkpBallSocketChainData * data = static_cast<hkpBallSocketChainData *>(instance->getData());
+    hkpBallSocketChainData::ConstraintInfo info;
+    hkpRigidBody * body[2];
+    body[0] = hkGetRigidBody(instance->m_chainedEntities.back()->getCollidable());
+    body[1] = hkGetRigidBody(entityToAppend->getCollidable());
+#line 55
+    HK_ASSERT2(0xad67888d, body[0] && body[1], "Only rigid bodies can be processed by hkpConstraintChainUtil::addConstraintToBallSocketChain.");
+
+    info.m_pivotInA.setTransformedInversePos(body[0]->getTransform(), pivotWs);
+    info.m_pivotInB.setTransformedInversePos(body[1]->getTransform(), pivotWs);
+
+    data->addConstraintInfoInBodySpace(info.m_pivotInA, info.m_pivotInB);
+    instance->addEntity(entityToAppend);
+}
+
+void hkpConstraintChainUtil::addConstraintToPoweredChain(
+    hkpConstraintChainInstance * instance,
+    hkpEntity * entityToAppend,
+    hkVector4 const & pivotWs,
+    hkpConstraintMotor * motor0,
+    hkpConstraintMotor * motor1,
+    hkpConstraintMotor * motor2)
+{
+#line 66
+    HK_ASSERT2(0x73776c0b, instance->getNumConstraints() == instance->getData()->getNumConstraintInfos(), "Warning: Number of constraints and constraint info in a chain should be equal when calling hkpConstraintChainUtil::addConstraintToBallSocketChain().");
+#line 67
+    HK_ASSERT2(0xad6788d5, instance->getData()->getType() == hkpConstraintData::CONSTRAINT_TYPE_POWERED_CHAIN, "Incompatible constraint passed to hkpConstraintChainUtil::addConstraintToPoweredChain().");
+
+    hkpPoweredChainData * data = static_cast<hkpPoweredChainData *>(instance->getData());
+    hkpPoweredChainData::ConstraintInfo info;
+    hkpRigidBody * body[2];
+    body[0] = hkGetRigidBody(instance->m_chainedEntities.back()->getCollidable());
+    body[1] = hkGetRigidBody(entityToAppend->getCollidable());
+#line 75
+    HK_ASSERT2(0xad67888e, body[0] && body[1], "Only rigid bodies can be processed by hkpConstraintChainUtil::addConstraintToPoweredChain.");
+
+    info.m_pivotInA.setTransformedInversePos(body[0]->getTransform(), pivotWs);
+    info.m_pivotInB.setTransformedInversePos(body[1]->getTransform(), pivotWs);
+    info.m_aTc.setMulInverse(body[1]->getRotation(), body[0]->getRotation());
+#line 81
+    HK_ASSERT2(0xad67db88, motor0 && motor1 && motor2, "Powered chain requires non-null motors.");
+
+    info.m_motors[0] = motor0;
+    info.m_motors[1] = motor1;
+    info.m_motors[2] = motor2;
+
+    data->addConstraintInfoInBodySpace(info.m_pivotInA, info.m_pivotInB, info.m_aTc, info.m_motors[0], info.m_motors[1], info.m_motors[2]);
+    instance->addEntity(entityToAppend);
+}
+
+hkResult hkpConstraintChainUtil::addConstraintToChain(
+    hkpConstraintInstance * newChildInstance,
+    hkpConstraintChainInstance * chainInstance,
+    hkpBallSocketChainData * chainData)
+{
+    hkArray<hkpEntity *> & chainedEntities = chainInstance->m_chainedEntities;
+    hkVector4 pivotA;
+    hkVector4 pivotB;
+    if (hkpConstraintUtils::getConstraintPivots(newChildInstance, pivotA, pivotB) != HK_SUCCESS)
+    {
+#line 101
+        HK_ASSERT2(0xad677788, false, "Cannot extract pivots from the supplied constraint.");
+        return HK_FAILURE;
+    }
+
+    if (chainedEntities.getSize() == 0)
+    {
+        chainInstance->addEntity(newChildInstance->getEntityA());
+    }
+#line 110
+    HK_ASSERT2(0xad7877de, chainedEntities.getSize() == 1 + chainData->getNumConstraintInfos(), "Error constructing a constraint chain. Pivot count not in synch with entity count.");
+
+    if (chainedEntities.back() == newChildInstance->getEntityA())
+    {
+        chainData->addConstraintInfoInBodySpace(pivotA, pivotB);
+        chainInstance->addEntity(newChildInstance->getEntityB());
+    }
+    else if (chainedEntities.back() == newChildInstance->getEntityB())
+    {
+        chainData->addConstraintInfoInBodySpace(pivotB, pivotA);
+        chainInstance->addEntity(newChildInstance->getEntityA());
+    }
+    else if (chainedEntities[0] == newChildInstance->getEntityA())
+    {
+        hkpBallSocketChainData::ConstraintInfo newInfo;
+        newInfo.m_pivotInA = pivotB;
+        newInfo.m_pivotInB = pivotA;
+        chainData->m_infos.insertAt(0, newInfo);
+        chainInstance->insertEntityAtFront(newChildInstance->getEntityB());
+    }
+    else if (chainedEntities[0] == newChildInstance->getEntityB())
+    {
+        hkpBallSocketChainData::ConstraintInfo newInfo;
+        newInfo.m_pivotInA = pivotA;
+        newInfo.m_pivotInB = pivotB;
+        chainData->m_infos.insertAt(0, newInfo);
+        chainInstance->insertEntityAtFront(newChildInstance->getEntityA());
+    }
+    else
+    {
+#line 144
+        HK_ASSERT2(0xad675555, false, "Neither of the new child hkpConstraintInstance's entities is the last or first element of the chain. Cannot add.");
+        return HK_FAILURE;
+    }
+
+    return HK_SUCCESS;
+}
+
+hkpConstraintChainInstance * hkpConstraintChainUtil::buildPoweredChain(
+    hkArray<hkpConstraintInstance *> & constraints,
+    hkBool cloneMotors)
+{
+    hkpPoweredChainData * chainData = new hkpPoweredChainData();
+    hkpConstraintChainInstance * chainInstance = new hkpConstraintChainInstance(chainData);
+
+    hkpEntity * firstEntity = constraints[0]->getEntityA();
+    if (constraints.getSize() > 1 && (firstEntity == constraints[1]->getEntityA() || firstEntity == constraints[1]->getEntityB()))
+    {
+        firstEntity = constraints[0]->getEntityB();
+    }
+    chainInstance->addEntity(firstEntity);
+
+    for (int i = 0; i < constraints.getSize(); ++i)
+    {
+        hkVector4 pivotA;
+        hkVector4 pivotB;
+        if (hkpConstraintUtils::getConstraintPivots(constraints[i], pivotA, pivotB) == HK_FAILURE)
+        {
+#line 183
+            HK_WARN(0xabbad88d, "Not supported types of constraints used to build a chain!");
+            chainData->removeReference();
+            chainInstance->removeReference();
+            return HK_NULL;
+        }
+
+        if (constraints[i]->getEntityA() != chainInstance->m_chainedEntities.back())
+        {
+            hkAlgorithm::swap(pivotA, pivotB);
+            if (constraints[i]->getEntityB() != chainInstance->m_chainedEntities.back())
+            {
+#line 194
+                HK_WARN(0xabbad88d, "Constraints are not ordered properly ! Two consecutive constraint share no common hkpEntity.");
+                chainData->removeReference();
+                chainInstance->removeReference();
+                return HK_NULL;
+            }
+        }
+
+        {
+            hkQuaternion aTb;
+            aTb.setInverseMul(
+                static_cast<hkpRigidBody *>(constraints[i]->getEntityA())->getRotation(),
+                static_cast<hkpRigidBody *>(constraints[i]->getEntityB())->getRotation());
+
+            hkpConstraintMotor * motors[3];
+            hkpConstraintUtils::getConstraintMotors(constraints[i]->getData(), motors[0], motors[1], motors[2]);
+            if (motors[0] == HK_NULL)
+            {
+#line 207
+                HK_WARN(0xabba88d3, "No motors extracted from the original constraint.");
+                chainData->removeReference();
+                chainInstance->removeReference();
+                return HK_NULL;
+            }
+            if (motors[1] == HK_NULL)
+            {
+                motors[1] = motors[0];
+            }
+            if (motors[2] == HK_NULL)
+            {
+                motors[2] = motors[0];
+            }
+
+            if (cloneMotors)
+            {
+                motors[0] = motors[0]->clone();
+                motors[1] = motors[1]->clone();
+                motors[2] = motors[2]->clone();
+            }
+
+            chainData->addConstraintInfoInBodySpace(pivotA, pivotB, aTb, motors[0], motors[1], motors[2]);
+
+            if (constraints[i]->getEntityA() == chainInstance->m_chainedEntities.back())
+            {
+                chainData->m_infos.back().m_switchBodies = true;
+                chainInstance->addEntity(constraints[i]->getEntityB());
+            }
+            else
+            {
+                chainInstance->addEntity(constraints[i]->getEntityA());
+            }
+        }
+    }
+
+    chainData->removeReference();
+    return chainInstance;
+}
+
+hkResult hkpConstraintChainUtil::findConstraintLinkBetweenEntities(
+    hkArray<hkpConstraintInstance *> const & allConstraints,
+    hkpEntity * entityA,
+    hkpEntity * entityB,
+    hkArray<hkpEntity *> & entitiesOut,
+    hkArray<hkpConstraintInstance *> & constraintsOut)
+{
+    if (entityA == entityB)
+    {
+#line 250
+        HK_WARN(0xabba3bb3, "Specify two different end bodies.");
+        return HK_FAILURE;
+    }
+
+    hkArray<hkpEntity *> allEntities;
+    hkPointerMap<hkpEntity *, int> entityIdxMap;
+    for (int i = 0; i < allConstraints.getSize(); ++i)
+    {
+        hkpConstraintInstance * c = allConstraints[i];
+        hkPointerMap<hkpEntity *, int>::Iterator itA = entityIdxMap.findKey(c->getEntityA());
+        if (!entityIdxMap.isValid(itA))
+        {
+            entityIdxMap.insert(c->getEntityA(), allEntities.getSize());
+            allEntities.pushBack(c->getEntityA());
+        }
+        hkPointerMap<hkpEntity *, int>::Iterator itB = entityIdxMap.findKey(c->getEntityB());
+        if (!entityIdxMap.isValid(itB))
+        {
+            entityIdxMap.insert(c->getEntityB(), allEntities.getSize());
+            allEntities.pushBack(c->getEntityB());
+        }
+    }
+
+    hkInplaceArray<hkEntityInfo, 32> infos;
+    infos.setSize(allEntities.getSize());
+    for (int i = 0; i < infos.getSize(); ++i)
+    {
+        infos[i].m_side = -1;
+    }
+
+    hkInplaceArray<int, 32> searchQueue[2];
+    int qPos[2];
+    qPos[0] = -1;
+    qPos[1] = -1;
+
+    {
+    int startIdx = entityIdxMap.getValue(entityIdxMap.findKey(entityA));
+    int endIdx = entityIdxMap.getValue(entityIdxMap.findKey(entityB));
+
+    infos[startIdx].m_side = 0;
+    infos[startIdx].m_prevEntityIndex = -1;
+    infos[startIdx].m_prevConstraint = HK_NULL;
+    infos[startIdx].m_distance = 0;
+
+    infos[endIdx].m_side = 1;
+    infos[endIdx].m_prevEntityIndex = -1;
+    infos[endIdx].m_prevConstraint = HK_NULL;
+    infos[endIdx].m_distance = 0;
+
+    searchQueue[0].pushBack(startIdx);
+    searchQueue[1].pushBack(endIdx);
+
+    }
+
+    hkpConstraintInstance * middleConstraint = HK_NULL;
+    int joiningIndex[2];
+    int depths[2];
+    int side = 0;
+    hkInplaceArray<hkpEntity *, 32> connectedEntities;
+    hkInplaceArray<hkpConstraintInstance *, 32> adjConstraints;
+    int linkFound = 0;
+
+    for (; !linkFound; side = 1 - side)
+    {
+        int otherQueue = 1 - side;
+        int curPos = ++qPos[side];
+        if (curPos >= searchQueue[side].getSize())
+        {
+            return HK_FAILURE;
+        }
+
+        int curEntityIdx = searchQueue[side][curPos];
+        hkpEntity * entity = allEntities[curEntityIdx];
+
+        connectedEntities.clear();
+        adjConstraints.clear();
+        getAdjointEntities(allConstraints, entity, connectedEntities, adjConstraints);
+
+        for (int i = 0; i < connectedEntities.getSize() && !linkFound; ++i)
+        {
+            int adjEntityIdx = entityIdxMap.getValue(entityIdxMap.findKey(connectedEntities[i]));
+            int status = infos[adjEntityIdx].m_side;
+            if (status == side)
+            {
+                continue;
+            }
+            if (status == otherQueue)
+            {
+                linkFound = 1;
+                depths[side] = infos[curEntityIdx].m_distance + 1;
+                depths[otherQueue] = infos[adjEntityIdx].m_distance + 1;
+                joiningIndex[side] = curEntityIdx;
+                joiningIndex[otherQueue] = adjEntityIdx;
+                middleConstraint = adjConstraints[i];
+                break;
+            }
+            searchQueue[side].pushBack(adjEntityIdx);
+            infos[adjEntityIdx].m_side = side;
+            infos[adjEntityIdx].m_prevEntityIndex = searchQueue[side][qPos[side]];
+            infos[adjEntityIdx].m_prevConstraint = adjConstraints[i];
+            infos[adjEntityIdx].m_distance = infos[curEntityIdx].m_distance + 1;
+        }
+    }
+
+    entitiesOut.clear();
+    entitiesOut.setSize(depths[0] + depths[1]);
+    constraintsOut.clear();
+    constraintsOut.setSize(depths[0] + depths[1] - 1 + 1);
+
+    int idx = joiningIndex[0];
+    for (int i = depths[0] - 1; i > 0; --i)
+    {
+        entitiesOut[i] = allEntities[idx];
+        constraintsOut[i - 1] = infos[idx].m_prevConstraint;
+        idx = infos[idx].m_prevEntityIndex;
+    }
+    entitiesOut[0] = allEntities[idx];
+#line 391
+    HK_ASSERT2(0xad6777dd, infos[idx].m_prevEntityIndex == -1, "error.");
+    constraintsOut[depths[0] - 1] = middleConstraint;
+
+    idx = joiningIndex[1];
+    {
+    int offset = depths[0];
+    for (int i = 0; i < depths[1]; ++i)
+    {
+        entitiesOut[offset + i] = allEntities[idx];
+        constraintsOut[offset + i] = infos[idx].m_prevConstraint;
+        idx = infos[idx].m_prevEntityIndex;
+    }
+#line 406
+    HK_ASSERT2(0xad6777dd, idx == -1 && constraintsOut.back() == HK_NULL, "error.");
+    constraintsOut.popBack();
+    }
+
+    return HK_SUCCESS;
+}
+
+void hkpConstraintChainUtil::getAdjointEntities(
+    hkArray<hkpConstraintInstance *> const & allConstraints,
+    hkpEntity const * entity,
+    hkArray<hkpEntity *> & entitiesOut,
+    hkArray<hkpConstraintInstance *> & constraintsOut)
+{
+    for (int i = 0; i < allConstraints.getSize(); ++i)
+    {
+        hkpConstraintInstance * c = allConstraints[i];
+        if (c->getEntityA() == entity || c->getEntityB() == entity)
+        {
+            hkpEntity * other = c->getOtherEntity(entity);
+            entitiesOut.pushBack(other);
+            constraintsOut.pushBack(c);
+        }
+    }
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// public: static void hkpConstraintChainUtil::addConstraintToBallSocketChain(class hkpConstraintChainInstance *, class hkpEntity *, class hkVector4const &);
-// public: static void hkpConstraintChainUtil::addConstraintToPoweredChain(class hkpConstraintChainInstance *, class hkpEntity *, class hkVector4const &, class hkpConstraintMotor *, class hkpConstraintMotor *, class hkpConstraintMotor *);
-// public: static enum hkResult hkpConstraintChainUtil::addConstraintToChain(class hkpConstraintInstance *, class hkpConstraintChainInstance *, class hkpBallSocketChainData *);
-// public: static class hkpConstraintChainInstance * hkpConstraintChainUtil::buildPoweredChain(class hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator> &, class hkBool);
-// public: static enum hkResult hkpConstraintChainUtil::findConstraintLinkBetweenEntities(class hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator> const &, class hkpEntity *, class hkpEntity *, class hkArray<class hkpEntity *, struct hkContainerHeapAllocator> &, class hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator> &);
-// public: static void hkpConstraintChainUtil::getAdjointEntities(class hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator> const &, class hkpEntity const *, class hkArray<class hkpEntity *, struct hkContainerHeapAllocator> &, class hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator> &);
-// public: int hkpConstraintChainInstance::getNumConstraints(void);
-// public: hkpBallSocketChainData::ConstraintInfo::ConstraintInfo(void);
-// public: hkpPoweredChainData::ConstraintInfo::ConstraintInfo(void);
-// public: void hkpConstraintChainInstance::insertEntityAtFront(class hkpEntity *);
-// public: void hkQuaternion::setInverseMul(class hkQuaternion const &, class hkQuaternion const &);
-// public: hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>::~hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>(void);
-// public: void hkInplaceArray<int, 32, struct hkContainerHeapAllocator>::`default constructor closure'(void);
-// public: void hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator>::setSize(int);
-// public: void hkArray<class hkpEntity *, struct hkContainerHeapAllocator>::setSize(int);
-// public: void hkArray<class hkpEntity *, struct hkContainerHeapAllocator>::insertAt(int, class hkpEntity *const &);
-// public: void hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>::insertAt(int, struct hkpBallSocketChainData::ConstraintInfo const &);
-// public: hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>::hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>(void);
-// public: int hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>::insert(class hkpEntity *, int);
-// public: class Dummy * hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>::findKey(class hkpEntity *) const;
-// public: int hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>::getValue(class Dummy *) const;
-// public: class hkBool hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>::isValid(class Dummy *) const;
-// public: hkInplaceArray<struct `anonymous namespace'::hkEntityInfo, 32, struct hkContainerHeapAllocator>::~hkInplaceArray<struct `anonymous namespace'::hkEntityInfo, 32, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<struct `anonymous namespace'::hkEntityInfo, struct hkContainerHeapAllocator>::setSize(int);
-// public: hkInplaceArray<int, 32, struct hkContainerHeapAllocator>::~hkInplaceArray<int, 32, struct hkContainerHeapAllocator>(void);
-// public: hkInplaceArray<class hkpEntity *, 32, struct hkContainerHeapAllocator>::~hkInplaceArray<class hkpEntity *, 32, struct hkContainerHeapAllocator>(void);
-// public: hkInplaceArray<class hkpConstraintInstance *, 32, struct hkContainerHeapAllocator>::~hkInplaceArray<class hkpConstraintInstance *, 32, struct hkContainerHeapAllocator>(void);
-// public: class hkpConstraintInstance *& hkArrayBase<class hkpConstraintInstance *>::back(void);
-// public: void hkArrayBase<class hkpConstraintInstance *>::popBack(int);
-// public: void hkArrayBase<class hkpConstraintInstance *>::_setSize(class hkMemoryAllocator &, int);
-// public: class hkpEntity *& hkArrayBase<class hkpEntity *>::back(void);
-// public: void hkArrayBase<class hkpEntity *>::_setSize(class hkMemoryAllocator &, int);
-// public: void hkArrayBase<class hkpEntity *>::_insertAt(class hkMemoryAllocator &, int, class hkpEntity *const &);
-// public: void hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_insertAt(class hkMemoryAllocator &, int, struct hkpBallSocketChainData::ConstraintInfo const &);
-// public: struct hkpPoweredChainData::ConstraintInfo & hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::back(void);
-// void hkAlgorithm::swap<class hkVector4>(class hkVector4&, class hkVector4&);
-// public: struct `anonymous namespace'::hkEntityInfo & hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::operator[](int);
-// public: int hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::getSize(void) const;
-// public: void hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::_setSize(class hkMemoryAllocator &, int);
-// public: hkArray<struct `anonymous namespace'::hkEntityInfo, struct hkContainerHeapAllocator>::~hkArray<struct `anonymous namespace'::hkEntityInfo, struct hkContainerHeapAllocator>(void);
-// public: hkInplaceArray<struct `anonymous namespace'::hkEntityInfo, 32, struct hkContainerHeapAllocator>::hkInplaceArray<struct `anonymous namespace'::hkEntityInfo, 32, struct hkContainerHeapAllocator>(int);
-// public: hkInplaceArray<int, 32, struct hkContainerHeapAllocator>::hkInplaceArray<int, 32, struct hkContainerHeapAllocator>(int);
-// public: hkInplaceArray<class hkpEntity *, 32, struct hkContainerHeapAllocator>::hkInplaceArray<class hkpEntity *, 32, struct hkContainerHeapAllocator>(int);
-// public: hkInplaceArray<class hkpConstraintInstance *, 32, struct hkContainerHeapAllocator>::hkInplaceArray<class hkpConstraintInstance *, 32, struct hkContainerHeapAllocator>(int);
-// public: hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator>::hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator>(class hkpConstraintInstance **, int, int);
-// public: hkArray<class hkpEntity *, struct hkContainerHeapAllocator>::hkArray<class hkpEntity *, struct hkContainerHeapAllocator>(class hkpEntity **, int, int);
-// public: hkArray<struct `anonymous namespace'::hkEntityInfo, struct hkContainerHeapAllocator>::hkArray<struct `anonymous namespace'::hkEntityInfo, struct hkContainerHeapAllocator>(struct `anonymous namespace'::hkEntityInfo *, int, int);
-// public: void hkArray<struct `anonymous namespace'::hkEntityInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: hkArrayBase<class hkpConstraintInstance *>::hkArrayBase<class hkpConstraintInstance *>(class hkpConstraintInstance **, int, int);
-// public: void hkArrayBase<class hkpConstraintInstance *>::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::construct<class hkpConstraintInstance *>(class hkpConstraintInstance **, int, struct hkTraitBool<1>);
-// public: hkArrayBase<class hkpEntity *>::hkArrayBase<class hkpEntity *>(class hkpEntity **, int, int);
-// public: void hkArrayBase<class hkpEntity *>::_reserve(class hkMemoryAllocator &, int);
-// public: void hkArrayBase<class hkpEntity *>::_insertAt(class hkMemoryAllocator &, int, class hkpEntity *const *, int);
-// public: static void hkArrayUtil::construct<class hkpEntity *>(class hkpEntity **, int, struct hkTraitBool<1>);
-// public: void hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_insertAt(class hkMemoryAllocator &, int, struct hkpBallSocketChainData::ConstraintInfo const *, int);
-// public: hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::hkArrayBase<struct `anonymous namespace'::hkEntityInfo>(struct `anonymous namespace'::hkEntityInfo *, int, int);
-// public: hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::~hkArrayBase<struct `anonymous namespace'::hkEntityInfo>(void);
-// public: void hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::destruct<struct `anonymous namespace'::hkEntityInfo>(struct `anonymous namespace'::hkEntityInfo *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::construct<struct `anonymous namespace'::hkEntityInfo>(struct `anonymous namespace'::hkEntityInfo *, int, struct hkTraitBool<0>);
-// public: void hkArrayBase<class hkpEntity *>::_spliceInto(class hkMemoryAllocator &, int, int, class hkpEntity *const *, int);
-// public: void hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_spliceInto(class hkMemoryAllocator &, int, int, struct hkpBallSocketChainData::ConstraintInfo const *, int);
-// public: int hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::getSize(void) const;
-// public: int hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::getCapacity(void) const;
-// public: void hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::clear(void);
-// public: static void hkArrayUtil::constructWithArray<class hkpEntity *>(class hkpEntity **, int, class hkpEntity *const *, struct hkTraitBool<1>);
-// public: int hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::destruct<struct hkpBallSocketChainData::ConstraintInfo>(struct hkpBallSocketChainData::ConstraintInfo *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::constructWithArray<struct hkpBallSocketChainData::ConstraintInfo>(struct hkpBallSocketChainData::ConstraintInfo *, int, struct hkpBallSocketChainData::ConstraintInfo const *, struct hkTraitBool<0>);
-// public: hkpBallSocketChainData::ConstraintInfo::ConstraintInfo(struct hkpBallSocketChainData::ConstraintInfo const &);
-
-//public: static void hkpConstraintChainUtil::addConstraintToBallSocketChain(class hkpConstraintChainInstance *, class hkpEntity *, class hkVector4const &)
-//{
-//    mangled_ppc("?addConstraintToBallSocketChain@hkpConstraintChainUtil@@SAXPAVhkpConstraintChainInstance@@PAVhkpEntity@@ABVhkVector4@@@Z");
-//};
-
-//public: static void hkpConstraintChainUtil::addConstraintToPoweredChain(class hkpConstraintChainInstance *, class hkpEntity *, class hkVector4const &, class hkpConstraintMotor *, class hkpConstraintMotor *, class hkpConstraintMotor *)
-//{
-//    mangled_ppc("?addConstraintToPoweredChain@hkpConstraintChainUtil@@SAXPAVhkpConstraintChainInstance@@PAVhkpEntity@@ABVhkVector4@@PAVhkpConstraintMotor@@33@Z");
-//};
-
-//public: static enum hkResult hkpConstraintChainUtil::addConstraintToChain(class hkpConstraintInstance *, class hkpConstraintChainInstance *, class hkpBallSocketChainData *)
-//{
-//    mangled_ppc("?addConstraintToChain@hkpConstraintChainUtil@@SA?AW4hkResult@@PAVhkpConstraintInstance@@PAVhkpConstraintChainInstance@@PAVhkpBallSocketChainData@@@Z");
-//};
-
-//public: static class hkpConstraintChainInstance * hkpConstraintChainUtil::buildPoweredChain(class hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator> &, class hkBool)
-//{
-//    mangled_ppc("?buildPoweredChain@hkpConstraintChainUtil@@SAPAVhkpConstraintChainInstance@@AAV?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@VhkBool@@@Z");
-//};
-
-//public: static enum hkResult hkpConstraintChainUtil::findConstraintLinkBetweenEntities(class hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator> const &, class hkpEntity *, class hkpEntity *, class hkArray<class hkpEntity *, struct hkContainerHeapAllocator> &, class hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?findConstraintLinkBetweenEntities@hkpConstraintChainUtil@@SA?AW4hkResult@@ABV?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@PAVhkpEntity@@1AAV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@AAV3@@Z");
-//};
-
-//public: static void hkpConstraintChainUtil::getAdjointEntities(class hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator> const &, class hkpEntity const *, class hkArray<class hkpEntity *, struct hkContainerHeapAllocator> &, class hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?getAdjointEntities@hkpConstraintChainUtil@@SAXABV?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@PBVhkpEntity@@AAV?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@AAV2@@Z");
-//};
-
-//public: int hkpConstraintChainInstance::getNumConstraints(void)
-//{
-//    mangled_ppc("?getNumConstraints@hkpConstraintChainInstance@@QAAHXZ");
-//};
-
-//public: hkpBallSocketChainData::ConstraintInfo::ConstraintInfo(void)
-//{
-//    mangled_ppc("??0ConstraintInfo@hkpBallSocketChainData@@QAA@XZ");
-//};
-
-//public: hkpPoweredChainData::ConstraintInfo::ConstraintInfo(void)
-//{
-//    mangled_ppc("??0ConstraintInfo@hkpPoweredChainData@@QAA@XZ");
-//};
-
-//public: void hkpConstraintChainInstance::insertEntityAtFront(class hkpEntity *)
-//{
-//    mangled_ppc("?insertEntityAtFront@hkpConstraintChainInstance@@QAAXPAVhkpEntity@@@Z");
-//};
-
-//public: void hkQuaternion::setInverseMul(class hkQuaternion const &, class hkQuaternion const &)
-//{
-//    mangled_ppc("?setInverseMul@hkQuaternion@@QAAXABV1@0@Z");
-//};
-
-//public: hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>::~hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkPointerMap@PAVhkpEntity@@HUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkInplaceArray<int, 32, struct hkContainerHeapAllocator>::`default constructor closure'(void)
-//{
-//    mangled_ppc("??_F?$hkInplaceArray@H$0CA@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: void hkArray<class hkpEntity *, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: void hkArray<class hkpEntity *, struct hkContainerHeapAllocator>::insertAt(int, class hkpEntity *const &)
-//{
-//    mangled_ppc("?insertAt@?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@QAAXHABQAVhkpEntity@@@Z");
-//};
-
-//public: void hkArray<struct hkpBallSocketChainData::ConstraintInfo, struct hkContainerHeapAllocator>::insertAt(int, struct hkpBallSocketChainData::ConstraintInfo const &)
-//{
-//    mangled_ppc("?insertAt@?$hkArray@UConstraintInfo@hkpBallSocketChainData@@UhkContainerHeapAllocator@@@@QAAXHABUConstraintInfo@hkpBallSocketChainData@@@Z");
-//};
-
-//public: hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>::hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkPointerMap@PAVhkpEntity@@HUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: int hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>::insert(class hkpEntity *, int)
-//{
-//    mangled_ppc("?insert@?$hkPointerMap@PAVhkpEntity@@HUhkContainerHeapAllocator@@@@QAAHPAVhkpEntity@@H@Z");
-//};
-
-//public: class Dummy * hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>::findKey(class hkpEntity *) const
-//{
-//    mangled_ppc("?findKey@?$hkPointerMap@PAVhkpEntity@@HUhkContainerHeapAllocator@@@@QBAPAVDummy@@PAVhkpEntity@@@Z");
-//};
-
-//public: int hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>::getValue(class Dummy *) const
-//{
-//    mangled_ppc("?getValue@?$hkPointerMap@PAVhkpEntity@@HUhkContainerHeapAllocator@@@@QBAHPAVDummy@@@Z");
-//};
-
-//public: class hkBool hkPointerMap<class hkpEntity *, int, struct hkContainerHeapAllocator>::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkPointerMap@PAVhkpEntity@@HUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
-
-//public: hkInplaceArray<struct `anonymous namespace'::hkEntityInfo, 32, struct hkContainerHeapAllocator>::~hkInplaceArray<struct `anonymous namespace'::hkEntityInfo, 32, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkInplaceArray@UhkEntityInfo@?A0x5f13b6a4@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct `anonymous namespace'::hkEntityInfo, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@UhkEntityInfo@?A0x5f13b6a4@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: hkInplaceArray<int, 32, struct hkContainerHeapAllocator>::~hkInplaceArray<int, 32, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkInplaceArray@H$0CA@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkInplaceArray<class hkpEntity *, 32, struct hkContainerHeapAllocator>::~hkInplaceArray<class hkpEntity *, 32, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkInplaceArray@PAVhkpEntity@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkInplaceArray<class hkpConstraintInstance *, 32, struct hkContainerHeapAllocator>::~hkInplaceArray<class hkpConstraintInstance *, 32, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkInplaceArray@PAVhkpConstraintInstance@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: class hkpConstraintInstance *& hkArrayBase<class hkpConstraintInstance *>::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAAAPAVhkpConstraintInstance@@XZ");
-//};
-
-//public: void hkArrayBase<class hkpConstraintInstance *>::popBack(int)
-//{
-//    mangled_ppc("?popBack@?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAXH@Z");
-//};
-
-//public: void hkArrayBase<class hkpConstraintInstance *>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: class hkpEntity *& hkArrayBase<class hkpEntity *>::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@PAVhkpEntity@@@@QAAAAPAVhkpEntity@@XZ");
-//};
-
-//public: void hkArrayBase<class hkpEntity *>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@PAVhkpEntity@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: void hkArrayBase<class hkpEntity *>::_insertAt(class hkMemoryAllocator &, int, class hkpEntity *const &)
-//{
-//    mangled_ppc("?_insertAt@?$hkArrayBase@PAVhkpEntity@@@@QAAXAAVhkMemoryAllocator@@HABQAVhkpEntity@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_insertAt(class hkMemoryAllocator &, int, struct hkpBallSocketChainData::ConstraintInfo const &)
-//{
-//    mangled_ppc("?_insertAt@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAXAAVhkMemoryAllocator@@HABUConstraintInfo@hkpBallSocketChainData@@@Z");
-//};
-
-//public: struct hkpPoweredChainData::ConstraintInfo & hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAAAAUConstraintInfo@hkpPoweredChainData@@XZ");
-//};
-
-//void hkAlgorithm::swap<class hkVector4>(class hkVector4&, class hkVector4&)
-//{
-//    mangled_ppc("??$swap@VhkVector4@@@hkAlgorithm@@YAXAAVhkVector4@@0@Z");
-//};
-
-//public: struct `anonymous namespace'::hkEntityInfo & hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UhkEntityInfo@?A0x5f13b6a4@@@@QAAAAUhkEntityInfo@?A0x5f13b6a4@@H@Z");
-//};
-
-//public: int hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UhkEntityInfo@?A0x5f13b6a4@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@UhkEntityInfo@?A0x5f13b6a4@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: hkArray<struct `anonymous namespace'::hkEntityInfo, struct hkContainerHeapAllocator>::~hkArray<struct `anonymous namespace'::hkEntityInfo, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UhkEntityInfo@?A0x5f13b6a4@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkInplaceArray<struct `anonymous namespace'::hkEntityInfo, 32, struct hkContainerHeapAllocator>::hkInplaceArray<struct `anonymous namespace'::hkEntityInfo, 32, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkInplaceArray@UhkEntityInfo@?A0x5f13b6a4@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//public: hkInplaceArray<int, 32, struct hkContainerHeapAllocator>::hkInplaceArray<int, 32, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkInplaceArray@H$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//public: hkInplaceArray<class hkpEntity *, 32, struct hkContainerHeapAllocator>::hkInplaceArray<class hkpEntity *, 32, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkInplaceArray@PAVhkpEntity@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//public: hkInplaceArray<class hkpConstraintInstance *, 32, struct hkContainerHeapAllocator>::hkInplaceArray<class hkpConstraintInstance *, 32, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkInplaceArray@PAVhkpConstraintInstance@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//public: hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator>::hkArray<class hkpConstraintInstance *, struct hkContainerHeapAllocator>(class hkpConstraintInstance **, int, int)
-//{
-//    mangled_ppc("??0?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAA@PAPAVhkpConstraintInstance@@HH@Z");
-//};
-
-//public: hkArray<class hkpEntity *, struct hkContainerHeapAllocator>::hkArray<class hkpEntity *, struct hkContainerHeapAllocator>(class hkpEntity **, int, int)
-//{
-//    mangled_ppc("??0?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@QAA@PAPAVhkpEntity@@HH@Z");
-//};
-
-//public: hkArray<struct `anonymous namespace'::hkEntityInfo, struct hkContainerHeapAllocator>::hkArray<struct `anonymous namespace'::hkEntityInfo, struct hkContainerHeapAllocator>(struct `anonymous namespace'::hkEntityInfo *, int, int)
-//{
-//    mangled_ppc("??0?$hkArray@UhkEntityInfo@?A0x5f13b6a4@@UhkContainerHeapAllocator@@@@QAA@PAUhkEntityInfo@?A0x5f13b6a4@@HH@Z");
-//};
-
-//public: void hkArray<struct `anonymous namespace'::hkEntityInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UhkEntityInfo@?A0x5f13b6a4@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: hkArrayBase<class hkpConstraintInstance *>::hkArrayBase<class hkpConstraintInstance *>(class hkpConstraintInstance **, int, int)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAVhkpConstraintInstance@@@@QAA@PAPAVhkpConstraintInstance@@HH@Z");
-//};
-
-//public: void hkArrayBase<class hkpConstraintInstance *>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@PAVhkpConstraintInstance@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::construct<class hkpConstraintInstance *>(class hkpConstraintInstance **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$construct@PAVhkpConstraintInstance@@@hkArrayUtil@@SAXPAPAVhkpConstraintInstance@@HU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: hkArrayBase<class hkpEntity *>::hkArrayBase<class hkpEntity *>(class hkpEntity **, int, int)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAVhkpEntity@@@@QAA@PAPAVhkpEntity@@HH@Z");
-//};
-
-//public: void hkArrayBase<class hkpEntity *>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@PAVhkpEntity@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: void hkArrayBase<class hkpEntity *>::_insertAt(class hkMemoryAllocator &, int, class hkpEntity *const *, int)
-//{
-//    mangled_ppc("?_insertAt@?$hkArrayBase@PAVhkpEntity@@@@QAAXAAVhkMemoryAllocator@@HPBQAVhkpEntity@@H@Z");
-//};
-
-//public: static void hkArrayUtil::construct<class hkpEntity *>(class hkpEntity **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$construct@PAVhkpEntity@@@hkArrayUtil@@SAXPAPAVhkpEntity@@HU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_insertAt(class hkMemoryAllocator &, int, struct hkpBallSocketChainData::ConstraintInfo const *, int)
-//{
-//    mangled_ppc("?_insertAt@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAXAAVhkMemoryAllocator@@HPBUConstraintInfo@hkpBallSocketChainData@@H@Z");
-//};
-
-//public: hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::hkArrayBase<struct `anonymous namespace'::hkEntityInfo>(struct `anonymous namespace'::hkEntityInfo *, int, int)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UhkEntityInfo@?A0x5f13b6a4@@@@QAA@PAUhkEntityInfo@?A0x5f13b6a4@@HH@Z");
-//};
-
-//public: hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::~hkArrayBase<struct `anonymous namespace'::hkEntityInfo>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UhkEntityInfo@?A0x5f13b6a4@@@@QAA@XZ");
-//};
-
-//public: void hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UhkEntityInfo@?A0x5f13b6a4@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@UhkEntityInfo@?A0x5f13b6a4@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct `anonymous namespace'::hkEntityInfo>(struct `anonymous namespace'::hkEntityInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UhkEntityInfo@?A0x5f13b6a4@@@hkArrayUtil@@SAXPAUhkEntityInfo@?A0x5f13b6a4@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct `anonymous namespace'::hkEntityInfo>(struct `anonymous namespace'::hkEntityInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UhkEntityInfo@?A0x5f13b6a4@@@hkArrayUtil@@SAXPAUhkEntityInfo@?A0x5f13b6a4@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkArrayBase<class hkpEntity *>::_spliceInto(class hkMemoryAllocator &, int, int, class hkpEntity *const *, int)
-//{
-//    mangled_ppc("?_spliceInto@?$hkArrayBase@PAVhkpEntity@@@@QAAXAAVhkMemoryAllocator@@HHPBQAVhkpEntity@@H@Z");
-//};
-
-//public: void hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_spliceInto(class hkMemoryAllocator &, int, int, struct hkpBallSocketChainData::ConstraintInfo const *, int)
-//{
-//    mangled_ppc("?_spliceInto@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAXAAVhkMemoryAllocator@@HHPBUConstraintInfo@hkpBallSocketChainData@@H@Z");
-//};
-
-//public: int hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QBAHXZ");
-//};
-
-//public: int hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UhkEntityInfo@?A0x5f13b6a4@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct `anonymous namespace'::hkEntityInfo>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UhkEntityInfo@?A0x5f13b6a4@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::constructWithArray<class hkpEntity *>(class hkpEntity **, int, class hkpEntity *const *, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithArray@PAVhkpEntity@@@hkArrayUtil@@SAXPAPAVhkpEntity@@HPBQAV1@U?$hkTraitBool@$00@@@Z");
-//};
-
-//public: int hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@UConstraintInfo@hkpBallSocketChainData@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkpBallSocketChainData::ConstraintInfo>(struct hkpBallSocketChainData::ConstraintInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UConstraintInfo@hkpBallSocketChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpBallSocketChainData@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithArray<struct hkpBallSocketChainData::ConstraintInfo>(struct hkpBallSocketChainData::ConstraintInfo *, int, struct hkpBallSocketChainData::ConstraintInfo const *, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$constructWithArray@UConstraintInfo@hkpBallSocketChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpBallSocketChainData@@HPBU12@U?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: hkpBallSocketChainData::ConstraintInfo::ConstraintInfo(struct hkpBallSocketChainData::ConstraintInfo const &)
-//{
-//    mangled_ppc("??0ConstraintInfo@hkpBallSocketChainData@@QAA@ABU01@@Z");
-//};
-

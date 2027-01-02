@@ -17,8 +17,11 @@
 class hkpJacobianGotoSchema
 {
 public:
+    void initOffset(int offset);
+
     int m_typeAndFlags;
     int m_offset;
+    int m_unused[2];
 };
 
 struct hkpSolverInfo;

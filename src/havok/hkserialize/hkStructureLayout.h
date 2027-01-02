@@ -40,6 +40,11 @@ private:
     LayoutRules m_rules;
 };
 
+inline hkStructureLayout::LayoutRules const & hkStructureLayout::getRules() const
+{
+    return m_rules;
+}
+
 /* ---------- prototypes */
 
 /* ---------- globals */
@@ -47,4 +52,3 @@ private:
 /* ---------- public code */
 
 #endif // __HKSTRUCTURELAYOUT_H__
-

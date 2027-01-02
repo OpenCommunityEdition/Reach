@@ -4,11 +4,17 @@
 
 /* ---------- headers */
 
+#include "havok/hkbase/hkJobQueue.h"
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
+struct hkpMtThreadStructure;
+
 /* ---------- prototypes */
+
+hkJobQueue::JobStatus hkCpuBuildJacobiansJob(hkpMtThreadStructure & tl, hkJobQueue & jobQueue, hkJobQueue::JobQueueEntry & jobQueueEntry);
 
 /* ---------- globals */
 

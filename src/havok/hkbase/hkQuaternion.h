@@ -24,6 +24,7 @@ public:
 
     void set(class hkRotation const & rotation);
     void setMulInverse(hkQuaternion const & a, hkQuaternion const & b);
+    inline void setInverseMul(hkQuaternion const & a, hkQuaternion const & b);
     float getAngle() const;
     hkBool hasValidAxis() const;
     void getAxis(hkVector4 & axis) const;
@@ -40,6 +41,20 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+
+#include "havok/hkbase/hkMathTypes.h"
+
+inline void hkQuaternion::setInverseMul(hkQuaternion const & q0, hkQuaternion const & q1)
+{
+    hkVector4 vec;
+    vec.setCross(q1.getImag(), q0.getImag());
+    vec.addMul4(q0.m_vec.getSimdAt(3), q1.getImag());
+    vec.subMul4(q1.m_vec.getSimdAt(3), q0.getImag());
+    hkVector4 w;
+    w.setAll(q0.m_vec.dot4(q1.m_vec));
+    m_vec.setXYZW(vec, w);
+}
 
 #endif // __HKQUATERNION_H__
 

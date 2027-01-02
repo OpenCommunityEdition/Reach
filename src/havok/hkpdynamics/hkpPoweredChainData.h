@@ -32,15 +32,26 @@ public:
         hkQuaternion m_aTc;
         hkQuaternion m_bTc;
         hkpConstraintMotor * m_motors[3];
-        bool m_switchBodies;
+        hkBool m_switchBodies;
     };
 
     static hkClass const & staticClass();
+
+    static void * operator new(unsigned int size);
 
     static void * operator new(unsigned int size, void * storage)
     {
         return storage;
     }
+
+    hkpPoweredChainData();
+    void addConstraintInfoInBodySpace(
+        hkVector4 const & pivotInA,
+        hkVector4 const & pivotInB,
+        hkQuaternion const & aTc,
+        class hkpConstraintMotor * xMotor,
+        class hkpConstraintMotor * yMotor,
+        class hkpConstraintMotor * zMotor);
 
     explicit hkpPoweredChainData(hkFinishLoadedObjectFlag flag);
     virtual ~hkpPoweredChainData();

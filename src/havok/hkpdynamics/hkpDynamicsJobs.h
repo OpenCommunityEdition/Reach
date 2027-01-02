@@ -215,14 +215,33 @@ struct hkpFixedSizePhysicsCommandQueue : public hkpPhysicsCommandQueue
     __declspec(align(16)) unsigned char m_buffer[BUFFER_SIZE];
 };
 
+struct hkpConstraintAtom;
+class hkpConstraintInstance;
+class hkTransform;
+
 struct hkpBuildJacobianTask
 {
-    hkpBuildJacobianTask * m_next;
-    int m_numBytesAllocated;
-    int m_numBytesUsed;
-    int m_numConstraints;
-    int m_numSchemas;
-    int m_numSolverElemTemp;
+    struct AtomInfo
+    {
+        hkpConstraintAtom const * m_atoms;
+        hkpConstraintInstance * m_constraint;
+        void * m_runtime;
+        hkTransform const * m_transformA;
+        hkTransform const * m_transformB;
+        hkUint16 m_atomsSize;
+        hkUint16 m_runtimeSize;
+        hkUint16 m_entityAIndex;
+        hkUint16 m_entityBIndex;
+    };
+
+    enum { MAX_NUM_ATOM_INFOS = 144 };
+
+    hkpBuildJacobianTask()
+    {
+        m_numAtomInfos = 0;
+        m_schemasEnd = HK_NULL;
+        m_next = HK_NULL;
+    }
 
     static void operator delete(void * p)
     {
@@ -231,6 +250,15 @@ struct hkpBuildJacobianTask
             hkMemoryRouter::getInstance().heap().blockFree(p, 4096);
         }
     }
+
+    hkpBuildJacobianTask * m_next;
+    hkpBuildJacobianTaskHeader const * m_taskHeader;
+    hkpVelocityAccumulator * m_accumulatorsBase;
+    hkpJacobianSchema * m_schemasBase;
+    hkpJacobianSchema * m_schemasEnd;
+    int m_numAtomInfos;
+    AtomInfo m_atomInfos[MAX_NUM_ATOM_INFOS];
+    hkUint8 m_reserved[4096 - 24 - MAX_NUM_ATOM_INFOS * sizeof(AtomInfo)];
 };
 
 class hkpDynamicsJob : public hkJob

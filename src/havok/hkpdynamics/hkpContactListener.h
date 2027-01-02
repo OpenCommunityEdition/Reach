@@ -20,7 +20,11 @@ struct hkpContactPointAddedEvent
 {
     enum Type;
     enum EventStatus;
+    enum Type { TYPE_TOI = 0, TYPE_MANIFOLD = 1 };
     enum EventStatus { STATUS_ACCEPT, STATUS_REJECT };
+    hkpContactPointAddedEvent(hkpDynamicsContactMgr * mgr, hkpProcessCollisionInput const * input,
+        hkpProcessCollisionOutput * output, hkpCdBody const * a, hkpCdBody const * b, hkContactPoint * point,
+        hkpGskCache const * cache, hkpContactPointProperties * props, float velocity, Type type);
 
     hkpCdBody const * m_bodyA;
     hkpCdBody const * m_bodyB;

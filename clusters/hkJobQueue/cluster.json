@@ -1,0 +1,596 @@
+{
+  "cluster": "hkJobQueue",
+  "description": "havok/hkbase/hkJobQueue.cpp (83 functions, 19668 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkJobQueue.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkJobQueue.h",
+    "src/havok/hkbase/hkQueue.h",
+    "src/havok/hkpcollide/hkpRayCastQueryJobQueueUtils.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkJobQueueHwSetup@@QAA@XZ",
+      "symbol": "??0hkJobQueueHwSetup@@QAA@XZ",
+      "rva": "0x84c8fa80",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?defaultPopDispatchFunc@@YA?AW4JobPopFuncResult@hkJobQueue@@AAV2@PAUDynamicData@2@AAUJobQueueEntry@2@2@Z",
+      "symbol": "?defaultPopDispatchFunc@@YA?AW4JobPopFuncResult@hkJobQueue@@AAV2@PAUDynamicData@2@AAUJobQueueEntry@2@2@Z",
+      "rva": "0x84c8fad0",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?defaultFinishDispatchFunc@@YA?AW4JobCreationStatus@hkJobQueue@@AAV2@PAUDynamicData@2@ABUJobQueueEntry@2@AAUJobQueueEntryInput@2@@Z",
+      "symbol": "?defaultFinishDispatchFunc@@YA?AW4JobCreationStatus@hkJobQueue@@AAV2@PAUDynamicData@2@ABUJobQueueEntry@2@AAUJobQueueEntryInput@2@@Z",
+      "rva": "0x84c8fb40",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??0hkJobQueue@@QAA@ABUhkJobQueueCinfo@@@Z",
+      "symbol": "??0hkJobQueue@@QAA@ABUhkJobQueueCinfo@@@Z",
+      "rva": "0x84c8fbb0",
+      "size_bytes": 804,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?hkDefaultPopJobFunc@@YA?AW4JobPopFuncResult@hkJobQueue@@AAV2@PAUDynamicData@2@AAUJobQueueEntry@2@2@Z",
+      "symbol": "?hkDefaultPopJobFunc@@YA?AW4JobPopFuncResult@hkJobQueue@@AAV2@PAUDynamicData@2@AAUJobQueueEntry@2@2@Z",
+      "rva": "0x84c8fed8",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?hkDefaultFinishJobFunc@@YA?AW4JobCreationStatus@hkJobQueue@@AAV2@PAUDynamicData@2@ABUJobQueueEntry@2@AAUJobQueueEntryInput@2@@Z",
+      "symbol": "?hkDefaultFinishJobFunc@@YA?AW4JobCreationStatus@hkJobQueue@@AAV2@PAUDynamicData@2@ABUJobQueueEntry@2@AAUJobQueueEntryInput@2@@Z",
+      "rva": "0x84c8ffb8",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??1hkJobQueue@@QAA@XZ",
+      "symbol": "??1hkJobQueue@@QAA@XZ",
+      "rva": "0x84c90098",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?registerJobWithCpuThread@hkJobQueue@@QAAXW4hkJobType@@EH@Z",
+      "symbol": "?registerJobWithCpuThread@hkJobQueue@@QAAXW4hkJobType@@EH@Z",
+      "rva": "0x84c901a8",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?updateJobQueryRules@hkJobQueue@@QAAXXZ",
+      "symbol": "?updateJobQueryRules@hkJobQueue@@QAAXXZ",
+      "rva": "0x84c90210",
+      "size_bytes": 2344,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?setQueueCapacityForJobType@hkJobQueue@@QAAXW4hkJobType@@H@Z",
+      "symbol": "?setQueueCapacityForJobType@hkJobQueue@@QAAXW4hkJobType@@H@Z",
+      "rva": "0x84c90b38",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?setQueueCapacityForCpuCache@hkJobQueue@@QAAXH@Z",
+      "symbol": "?setQueueCapacityForCpuCache@hkJobQueue@@QAAXH@Z",
+      "rva": "0x84c90c08",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?processAllJobs@hkJobQueue@@QAA?AW4JobStatus@1@XZ",
+      "symbol": "?processAllJobs@hkJobQueue@@QAA?AW4JobStatus@1@XZ",
+      "rva": "0x84c90c18",
+      "size_bytes": 1716,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?getQueueIndexForJob@hkJobQueue@@QAAHABUhkJob@@@Z",
+      "symbol": "?getQueueIndexForJob@hkJobQueue@@QAAHABUhkJob@@@Z",
+      "rva": "0x84c912d0",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?lockQueue@hkJobQueue@@QAAPAUDynamicData@1@PAD@Z",
+      "symbol": "?lockQueue@hkJobQueue@@QAAPAUDynamicData@1@PAD@Z",
+      "rva": "0x84c913c0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?unlockQueue@hkJobQueue@@QAAXPAUDynamicData@1@@Z",
+      "symbol": "?unlockQueue@hkJobQueue@@QAAXPAUDynamicData@1@@Z",
+      "rva": "0x84c91450",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?getNextJob@hkJobQueue@@QAA?AW4JobStatus@1@AAUJobQueueEntry@1@W4WaitStatus@1@@Z",
+      "symbol": "?getNextJob@hkJobQueue@@QAA?AW4JobStatus@1@AAUJobQueueEntry@1@W4WaitStatus@1@@Z",
+      "rva": "0x84c914d8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?releaseOneWaitingThread@hkJobQueue@@QAAXPAUDynamicData@1@@Z",
+      "symbol": "?releaseOneWaitingThread@hkJobQueue@@QAAXPAUDynamicData@1@@Z",
+      "rva": "0x84c91518",
+      "size_bytes": 464,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?checkQueueAndReleaseOneWaitingThread@hkJobQueue@@QAAXHPAUDynamicData@1@@Z",
+      "symbol": "?checkQueueAndReleaseOneWaitingThread@hkJobQueue@@QAAXHPAUDynamicData@1@@Z",
+      "rva": "0x84c916e8",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?addJobQueueLocked@hkJobQueue@@QAAXPAUDynamicData@1@ABUJobQueueEntry@1@W4JobPriority@1@@Z",
+      "symbol": "?addJobQueueLocked@hkJobQueue@@QAAXPAUDynamicData@1@ABUJobQueueEntry@1@W4JobPriority@1@@Z",
+      "rva": "0x84c91818",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?addJob@hkJobQueue@@QAAXAAUJobQueueEntry@1@W4JobPriority@1@@Z",
+      "symbol": "?addJob@hkJobQueue@@QAAXAAUJobQueueEntry@1@W4JobPriority@1@@Z",
+      "rva": "0x84c91908",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?addJob@hkJobQueue@@QAAXAAUhkJob@@W4JobPriority@1@@Z",
+      "symbol": "?addJob@hkJobQueue@@QAAXAAUhkJob@@W4JobPriority@1@@Z",
+      "rva": "0x84c91a18",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?addJobBatch@hkJobQueue@@QAAXABV?$hkArrayBase@PAUhkJob@@@@W4JobPriority@1@@Z",
+      "symbol": "?addJobBatch@hkJobQueue@@QAAXABV?$hkArrayBase@PAUhkJob@@@@W4JobPriority@1@@Z",
+      "rva": "0x84c91a70",
+      "size_bytes": 556,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?setWaitPolicy@hkJobQueue@@QAAXW4WaitPolicy@1@@Z",
+      "symbol": "?setWaitPolicy@hkJobQueue@@QAAXW4WaitPolicy@1@@Z",
+      "rva": "0x84c91ca0",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?getWaitPolicy@hkJobQueue@@QAA?AW4WaitPolicy@1@XZ",
+      "symbol": "?getWaitPolicy@hkJobQueue@@QAA?AW4WaitPolicy@1@XZ",
+      "rva": "0x84c91db8",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?getMasterThreadFinishingFlags@hkJobQueue@@QAAHXZ",
+      "symbol": "?getMasterThreadFinishingFlags@hkJobQueue@@QAAHXZ",
+      "rva": "0x84c91e90",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?setMasterThreadFinishingFlags@hkJobQueue@@QAAXH@Z",
+      "symbol": "?setMasterThreadFinishingFlags@hkJobQueue@@QAAXH@Z",
+      "rva": "0x84c91f68",
+      "size_bytes": 384,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?finishJob@hkJobQueue@@QAAXPBUJobQueueEntry@1@W4FinishJobFlag@1@@Z",
+      "symbol": "?finishJob@hkJobQueue@@QAAXPBUJobQueueEntry@1@W4FinishJobFlag@1@@Z",
+      "rva": "0x84c920e8",
+      "size_bytes": 668,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?finishJobAndGetNextJob@hkJobQueue@@QAA?AW4JobStatus@1@PBUJobQueueEntry@1@AAU31@W4WaitStatus@1@@Z",
+      "symbol": "?finishJobAndGetNextJob@hkJobQueue@@QAA?AW4JobStatus@1@PBUJobQueueEntry@1@AAU31@W4WaitStatus@1@@Z",
+      "rva": "0x84c92388",
+      "size_bytes": 612,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?registerJobHandler@hkJobQueue@@QAAXW4hkJobType@@UhkJobHandlerFuncs@1@@Z",
+      "symbol": "?registerJobHandler@hkJobQueue@@QAAXW4hkJobType@@UhkJobHandlerFuncs@1@@Z",
+      "rva": "0x84c925f0",
+      "size_bytes": 312,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?finishAddAndGetNextJob@hkJobQueue@@QAA?AW4JobStatus@1@W4hkJobType@@W4JobPriority@1@AAUJobQueueEntry@1@W4WaitStatus@1@@Z",
+      "symbol": "?finishAddAndGetNextJob@hkJobQueue@@QAA?AW4JobStatus@1@W4hkJobType@@W4JobPriority@1@AAUJobQueueEntry@1@W4WaitStatus@1@@Z",
+      "rva": "0x84c92728",
+      "size_bytes": 560,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?releaseWaitingThreads@hkJobQueue@@QAAXPAUDynamicData@1@@Z",
+      "symbol": "?releaseWaitingThreads@hkJobQueue@@QAAXPAUDynamicData@1@@Z",
+      "rva": "0x84c92958",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??2DynamicData@hkJobQueue@@SAPAXI@Z",
+      "symbol": "??2DynamicData@hkJobQueue@@SAPAXI@Z",
+      "rva": "0x84c92a20",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??0DynamicData@hkJobQueue@@QAA@XZ",
+      "symbol": "??0DynamicData@hkJobQueue@@QAA@XZ",
+      "rva": "0x84c92ac8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??4hkJobQueueHwSetup@@QAAAAU0@ABU0@@Z",
+      "symbol": "??4hkJobQueueHwSetup@@QAAAAU0@ABU0@@Z",
+      "rva": "0x84c92b18",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??0Queue@hkJobQueue@@QAA@XZ",
+      "symbol": "??0Queue@hkJobQueue@@QAA@XZ",
+      "rva": "0x84c92b78",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??1hkJobQueueHwSetup@@QAA@XZ",
+      "symbol": "??1hkJobQueueHwSetup@@QAA@XZ",
+      "rva": "0x84c92ba8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??_GDynamicData@hkJobQueue@@QAAPAXI@Z",
+      "symbol": "??_GDynamicData@hkJobQueue@@QAAPAXI@Z",
+      "rva": "0x84c92bd8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??3DynamicData@hkJobQueue@@SAXPAX@Z",
+      "symbol": "??3DynamicData@hkJobQueue@@SAXPAX@Z",
+      "rva": "0x84c92c20",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??1DynamicData@hkJobQueue@@QAA@XZ",
+      "symbol": "??1DynamicData@hkJobQueue@@QAA@XZ",
+      "rva": "0x84c92c78",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??1Queue@hkJobQueue@@QAA@XZ",
+      "symbol": "??1Queue@hkJobQueue@@QAA@XZ",
+      "rva": "0x84c92cb8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??0JobQueueEntryInput@hkJobQueue@@QAA@XZ",
+      "symbol": "??0JobQueueEntryInput@hkJobQueue@@QAA@XZ",
+      "rva": "0x84c92ce0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?findJobInternal@hkJobQueue@@QAA?AW4JobStatus@1@HPAUDynamicData@1@W4WaitStatus@1@AAUJobQueueEntry@1@@Z",
+      "symbol": "?findJobInternal@hkJobQueue@@QAA?AW4JobStatus@1@HPAUDynamicData@1@W4WaitStatus@1@AAUJobQueueEntry@1@@Z",
+      "rva": "0x84c92d18",
+      "size_bytes": 1100,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?findNextJob@hkJobQueue@@QAAHAAUJobQueueEntry@1@PAUDynamicData@1@@Z",
+      "symbol": "?findNextJob@hkJobQueue@@QAAHAAUJobQueueEntry@1@PAUDynamicData@1@@Z",
+      "rva": "0x84c93168",
+      "size_bytes": 380,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?getSemaphoreIndex@hkJobQueue@@QAAHH@Z",
+      "symbol": "?getSemaphoreIndex@hkJobQueue@@QAAHH@Z",
+      "rva": "0x84c932e8",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4hkJobType@@E@@QBA?AW4hkJobType@@XZ",
+      "symbol": "??B?$hkEnum@W4hkJobType@@E@@QBA?AW4hkJobType@@XZ",
+      "rva": "0x84c93308",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??8?$hkEnum@W4hkJobType@@E@@QBA?AVhkBool@@W4hkJobType@@@Z",
+      "symbol": "??8?$hkEnum@W4hkJobType@@E@@QBA?AVhkBool@@W4hkJobType@@@Z",
+      "rva": "0x84c93318",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UCustomJobTypeSetup@hkJobQueue@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UCustomJobTypeSetup@hkJobQueue@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84c93370",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?expandOne@?$hkArray@UCustomJobTypeSetup@hkJobQueue@@UhkContainerHeapAllocator@@@@QAAAAUCustomJobTypeSetup@hkJobQueue@@XZ",
+      "symbol": "?expandOne@?$hkArray@UCustomJobTypeSetup@hkJobQueue@@UhkContainerHeapAllocator@@@@QAAAAUCustomJobTypeSetup@hkJobQueue@@XZ",
+      "rva": "0x84c933a0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??4?$hkArray@V?$hkArray@HUhkContainerHeapAllocator@@@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@V?$hkArray@HUhkContainerHeapAllocator@@@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x84c933f0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??0?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QAA@XZ",
+      "symbol": "??0?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QAA@XZ",
+      "rva": "0x84c93478",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??1?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QAA@XZ",
+      "symbol": "??1?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QAA@XZ",
+      "rva": "0x84c934c0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?setCapacity@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QAAXH@Z",
+      "symbol": "?setCapacity@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QAAXH@Z",
+      "rva": "0x84c934e8",
+      "size_bytes": 388,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?enqueue@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QAAXABUJobQueueEntry@hkJobQueue@@@Z",
+      "symbol": "?enqueue@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QAAXABUJobQueueEntry@hkJobQueue@@@Z",
+      "rva": "0x84c93670",
+      "size_bytes": 248,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?enqueueInFront@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QAAXABUJobQueueEntry@hkJobQueue@@@Z",
+      "symbol": "?enqueueInFront@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QAAXABUJobQueueEntry@hkJobQueue@@@Z",
+      "rva": "0x84c93768",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?dequeue@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QAAXAAUJobQueueEntry@hkJobQueue@@@Z",
+      "symbol": "?dequeue@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QAAXAAUJobQueueEntry@hkJobQueue@@@Z",
+      "rva": "0x84c93860",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?isEmpty@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?isEmpty@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x84c93998",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?getSize@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@QBAHXZ",
+      "rva": "0x84c939d8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QAA@XZ",
+      "rva": "0x84c939e8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QAAAAUCustomJobTypeSetup@hkJobQueue@@H@Z",
+      "symbol": "??A?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QAAAAUCustomJobTypeSetup@hkJobQueue@@H@Z",
+      "rva": "0x84c93a18",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QBAHXZ",
+      "rva": "0x84c93ac0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?_expandOne@?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QAAAAUCustomJobTypeSetup@hkJobQueue@@AAVhkMemoryAllocator@@@Z",
+      "symbol": "?_expandOne@?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QAAAAUCustomJobTypeSetup@hkJobQueue@@AAVhkMemoryAllocator@@@Z",
+      "rva": "0x84c93ad0",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UCustomJobTypeSetup@hkJobQueue@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UCustomJobTypeSetup@hkJobQueue@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84c93b90",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QAA@XZ",
+      "rva": "0x84c93bc0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAUhkJob@@@@QBAABQAUhkJob@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAUhkJob@@@@QBAABQAUhkJob@@H@Z",
+      "rva": "0x84c93d30",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAUhkJob@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAUhkJob@@@@QBAHXZ",
+      "rva": "0x84c93dd8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UCustomJobTypeSetup@hkJobQueue@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UCustomJobTypeSetup@hkJobQueue@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84c93de8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@V?$hkArray@HUhkContainerHeapAllocator@@@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@V?$hkArray@HUhkContainerHeapAllocator@@@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84c93e38",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?increaseCapacity@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@AAAXXZ",
+      "symbol": "?increaseCapacity@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@AAAXXZ",
+      "rva": "0x84c93f70",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?releaseMemory@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@AAAXXZ",
+      "symbol": "?releaseMemory@?$hkQueue@UJobQueueEntry@hkJobQueue@@@@AAAXXZ",
+      "rva": "0x84c93fc8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??$hkAllocateChunk@UJobQueueEntry@hkJobQueue@@@@YAPAUJobQueueEntry@hkJobQueue@@HH@Z",
+      "symbol": "??$hkAllocateChunk@UJobQueueEntry@hkJobQueue@@@@YAPAUJobQueueEntry@hkJobQueue@@HH@Z",
+      "rva": "0x84c94010",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QBAHXZ",
+      "rva": "0x84c94060",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84c94078",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??$construct@UCustomJobTypeSetup@hkJobQueue@@@hkArrayUtil@@SAXPAUCustomJobTypeSetup@hkJobQueue@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UCustomJobTypeSetup@hkJobQueue@@@hkArrayUtil@@SAXPAUCustomJobTypeSetup@hkJobQueue@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84c94100",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@V?$hkArray@HUhkContainerHeapAllocator@@@@@@SAXPAV?$hkArray@HUhkContainerHeapAllocator@@@@PBV2@H@Z",
+      "symbol": "?copy@?$hkArrayBase@V?$hkArray@HUhkContainerHeapAllocator@@@@@@SAXPAV?$hkArray@HUhkContainerHeapAllocator@@@@PBV2@H@Z",
+      "rva": "0x84c94170",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??$constructWithArray@V?$hkArray@HUhkContainerHeapAllocator@@@@@hkArrayUtil@@SAXPAV?$hkArray@HUhkContainerHeapAllocator@@@@HPBV1@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithArray@V?$hkArray@HUhkContainerHeapAllocator@@@@@hkArrayUtil@@SAXPAV?$hkArray@HUhkContainerHeapAllocator@@@@HPBV1@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84c94260",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??$hkDeallocateChunk@UJobQueueEntry@hkJobQueue@@@@YAXPAUJobQueueEntry@hkJobQueue@@HH@Z",
+      "symbol": "??$hkDeallocateChunk@UJobQueueEntry@hkJobQueue@@@@YAXPAUJobQueueEntry@hkJobQueue@@HH@Z",
+      "rva": "0x84c94308",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UCustomJobTypeSetup@hkJobQueue@@@@QAAXXZ",
+      "rva": "0x84c94360",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??0?$hkArray@HUhkContainerHeapAllocator@@@@IAA@ABV0@@Z",
+      "symbol": "??0?$hkArray@HUhkContainerHeapAllocator@@@@IAA@ABV0@@Z",
+      "rva": "0x84c943b8",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??4?$hkArray@HUhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@HUhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x84c944d0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??$destruct@UCustomJobTypeSetup@hkJobQueue@@@hkArrayUtil@@SAXPAUCustomJobTypeSetup@hkJobQueue@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UCustomJobTypeSetup@hkJobQueue@@@hkArrayUtil@@SAXPAUCustomJobTypeSetup@hkJobQueue@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84c94558",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@H@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@H@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84c94598",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "??$constructWithArray@H@hkArrayUtil@@SAXPAHHPBHU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithArray@H@hkArrayUtil@@SAXPAHHPBHU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84c946a0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@H@@SAXPAHPBHH@Z",
+      "symbol": "?copy@?$hkArrayBase@H@@SAXPAHPBHH@Z",
+      "rva": "0x84c94700",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkbase/hkJobQueue.cpp"
+    }
+  ]
+}

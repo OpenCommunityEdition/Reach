@@ -96,6 +96,7 @@ public:
 
 protected:
     explicit hkpConstraintInstance(ConstraintPriority priority);
+    friend class hkpSimpleConstraintContactMgr;
 
 public:
     void * getRuntime() const;
@@ -105,6 +106,7 @@ public:
     static void * operator new(unsigned int size);
     hkpConstraintInstance(hkpEntity * a, hkpEntity * b, hkpConstraintData * data, ConstraintPriority priority);
     ConstraintPriority getPriority() const;
+    void setPriority(ConstraintPriority priority);
     char const * getName() const;
     void setName(char const * name);
     hkpConstraintOwner * getOwner() const;

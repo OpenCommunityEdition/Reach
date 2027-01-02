@@ -49,6 +49,20 @@ public:
         ++m_elementsInUse;
     }
 
+    void enqueueInFront(T const & value)
+    {
+        if (m_elementsInUse >= m_capacity)
+        {
+            increaseCapacity();
+        }
+        if (m_head == 0)
+        {
+            m_head = m_capacity;
+        }
+        m_data[--m_head] = value;
+        ++m_elementsInUse;
+    }
+
     void dequeue(T & value)
     {
 #pragma push_macro("__FILE_HAVOK__")
@@ -81,10 +95,10 @@ public:
                 {
                     if (m_tail <= m_head)
                     {
-                        int first = m_capacity - m_head;
-                        int second = m_tail;
-                        hkString::memCpy(data, m_data + m_head, first * sizeof(T));
-                        hkString::memCpy(data + first, m_data, second * sizeof(T));
+                        int numHead = m_capacity - m_head;
+                        int numTail = m_tail;
+                        hkString::memCpy(data, m_data + m_head, numHead * sizeof(T));
+                        hkString::memCpy(data + numHead, m_data, numTail * sizeof(T));
                     }
                     else
                     {

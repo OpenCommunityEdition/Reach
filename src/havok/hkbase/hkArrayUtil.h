@@ -500,6 +500,18 @@ public:
 template<typename T, typename Allocator = hkContainerHeapAllocator>
 class hkArray : public hkArrayBase<T>
 {
+    friend struct hkArrayUtil;
+
+protected:
+    inline hkArray(hkArray const & arr)
+    {
+        int n = arr.getSize();
+        T * p = n ? static_cast<T *>(Allocator().get(this).bufAlloc(n, sizeof(T))) : HK_NULL;
+        int cap = n ? n : hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+        hkArrayBase<T>::setOwnedData(p, n, cap);
+        hkArrayUtil::constructWithArray(this->m_data, this->m_size, arr.m_data, typename hkIsPodType<T>::type());
+    }
+
 public:
     inline hkArray()
     {

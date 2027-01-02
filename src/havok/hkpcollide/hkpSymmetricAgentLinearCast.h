@@ -78,6 +78,8 @@ public:
 struct hkpProcessCollisionData
 {
     int getNumContactPoints() const;
+    hkpProcessCdPoint * getFirstContactPoint();
+    hkpProcessCdPoint * getEnd();
     hkBool isEmpty() const;
     hkBool hasToi() const;
     struct ToiInfo

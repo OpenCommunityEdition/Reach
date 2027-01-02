@@ -135,6 +135,7 @@ public:
     }
 
     hkUint16 getContactPointCallbackDelay() const;
+    bool areContactListenersAdded() const;
     hkBool isActive() const;
     hkBool isFixed() const;
     void activate();

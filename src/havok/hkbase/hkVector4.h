@@ -104,6 +104,7 @@ public:
     void mul4(hkVector4 const & value);
     void mul4(class hkSimdReal const & scale);
     void addMul4(hkSimdReal const & scale, hkVector4 const & value);
+    void storeUncached(void * dest) const;
 
 private:
     float m_quad[4];

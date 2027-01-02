@@ -19,6 +19,7 @@ public:
     static void copyContents(hkpSimpleContactConstraintAtom * dst, hkpSimpleContactConstraintAtom const * src);
     static hkpSimpleContactConstraintAtom * expandOne(hkpSimpleContactConstraintAtom * atom, hkPadSpu<hkBool> & atomReallocated);
     static hkpSimpleContactConstraintAtom * optimizeCapacity(hkpSimpleContactConstraintAtom * atom, int freeSlots, hkPadSpu<hkBool> & atomReallocated);
+    static void removeAtAndCopy(hkpSimpleContactConstraintAtom * atom, int index);
 };
 
 /* ---------- prototypes */

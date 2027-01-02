@@ -21,6 +21,8 @@ public:
     static void fireEntityDeleted(hkpEntity * entity);
     static void fireContactConstraintAddedCallback(hkpEntity * entity, hkpCollisionEvent & event);
     static void fireContactConstraintRemovedCallback(hkpEntity * entity, hkpCollisionEvent & event);
+    static void fireContactPointRemoved(hkpEntity * entity, hkpContactPointRemovedEvent & event);
+    static void fireContactProcess(hkpEntity * entity, hkpContactProcessEvent & event);
 
 protected:
     static void fireContactPointCallbackInternal(hkpEntity * entity, hkpContactPointEvent & event);

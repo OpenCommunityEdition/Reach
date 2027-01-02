@@ -17,6 +17,9 @@ public:
 
     ResponseType getResponseType() const;
     float getFriction() const;
+    float getRestitution() const;
+    static float getCombinedFriction(float frictionA, float frictionB);
+    static float getCombinedRestitution(float restitutionA, float restitutionB);
     static hkClass const & staticClass();
     static struct hkInternalClassMember const Members[];
 

@@ -53,6 +53,9 @@ public:
                                                 hkpSimpleConstraintInfoInitInput & b, hkpBodyVelocity & vb);
     virtual void collisionResponseEndCallback(hkContactPoint const & point, float impulse, hkpSimpleConstraintInfoInitInput & a,
                                               hkpBodyVelocity & va, hkpSimpleConstraintInfoInitInput & b, hkpBodyVelocity & vb);
+    class hkpContactPointProperties * getContactPointProperties(int id);
+    hkContactPoint & getContactPoint(int id);
+    int freeContactPoint(class hkpConstraintOwner & owner, unsigned short id);
 
 private:
     hkpSimpleContactConstraintData(hkpConstraintInstance * constraint, hkpRigidBody * bodyA, hkpRigidBody * bodyB);
@@ -78,6 +81,7 @@ struct hkpSimpleContactConstraintAtom : public hkpConstraintAtom
 {
     hkContactPoint * getContactPoints() const;
     hkpContactPointPropertiesStream * getContactPointPropertiesStream() const;
+    hkpContactPointPropertiesStream * getContactPointPropertiesStream(int index) const;
     int getContactPointPropertiesStriding() const;
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 

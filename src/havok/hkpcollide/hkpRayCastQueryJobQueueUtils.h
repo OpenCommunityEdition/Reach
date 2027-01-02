@@ -11,12 +11,6 @@
 
 /* ---------- definitions */
 
-struct hkJobQueue::JobQueueEntryInput
-{
-    hkPadSpu<unsigned int> m_overridePriority;
-    __declspec(align(16)) hkJobQueue::JobQueueEntry m_job;
-};
-
 class hkpRayCastQueryJobQueueUtils
 {
 public:

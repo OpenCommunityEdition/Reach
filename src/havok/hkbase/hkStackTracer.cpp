@@ -1,6 +1,14 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkbase\hkStackTracer.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkSingletonInline.h"
+#include "havok/hkbase/hkString.h"
+
+#include <xtl.h>
+#include <xbdm.h>
 
 /* ---------- constants */
 
@@ -10,148 +18,152 @@
 
 /* ---------- globals */
 
+static char s_instanceBuffer[sizeof(hkStackTracer)];
+static hkUlong s_moduleBase;
+
+template<> hkStackTracer * hkSingleton<hkStackTracer>::s_instance = HK_NULL;
+
+static hkSingletonInitNode hkSingletonRegisterhkStackTracer(
+    "hkStackTracer", HK_NULL, reinterpret_cast<void **>(&hkSingleton<hkStackTracer>::s_instance));
+
 /* ---------- public code */
 
-/* ---------- private code */
+hkStackTracer::CallTree::Node::Node()
+    : m_address(0), m_parent(-1), m_firstChild(-1), m_nextSibling(-1)
+{
+}
 
-/* ---------- reverse engineering */
+int hkStackTracer::CallTree::insertCallStack(hkUlong const * trace, int depth)
+{
+    if (m_nodes.getSize() == 0)
+    {
+        m_nodes._setSize(*m_allocator, 1);
+    }
 
-// const hkStackTracer::`RTTI Complete Object Locator'; // "??_R4hkStackTracer@@6B@"
-// hkStackTracer::`RTTI Class Hierarchy Descriptor'; // "??_R3hkStackTracer@@8"
-// hkStackTracer::`RTTI Base Class Array'; // "??_R2hkStackTracer@@8"
-// hkStackTracer::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkStackTracer@@8"
-// hkSingleton<class hkStackTracer>::`RTTI Base Class Descriptor at (8, -1, 0, 64)'; // "??_R17?0A@EA@?$hkSingleton@VhkStackTracer@@@@8"
-// hkSingleton<class hkStackTracer>::`RTTI Class Hierarchy Descriptor'; // "??_R3?$hkSingleton@VhkStackTracer@@@@8"
-// hkSingleton<class hkStackTracer>::`RTTI Base Class Array'; // "??_R2?$hkSingleton@VhkStackTracer@@@@8"
-// hkSingleton<class hkStackTracer>::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@?$hkSingleton@VhkStackTracer@@@@8"
-// class hkStackTracer::`RTTI Type Descriptor'; // "??_R0?AVhkStackTracer@@@8"
-// class hkSingleton<class hkStackTracer>::`RTTI Type Descriptor'; // "??_R0?AV?$hkSingleton@VhkStackTracer@@@@@8"
-// public: static class hkStackTracer *hkSingleton<class hkStackTracer>::s_instance; // "?s_instance@?$hkSingleton@VhkStackTracer@@@@2PAVhkStackTracer@@A"
+    int cur = 0;
+    for (int i = depth - 1; i >= 0; --i)
+    {
+        hkUlong addr = trace[i];
+        int child = -1;
+        for (int j = m_nodes[cur].m_firstChild; j > 0; j = m_nodes[j].m_nextSibling)
+        {
+            if (m_nodes[j].m_address == addr)
+            {
+                child = j;
+                break;
+            }
+        }
+        if (child == -1)
+        {
+            child = m_nodes.getSize();
+            Node & node = m_nodes._expandOne(*m_allocator);
+            node.m_address = addr;
+            node.m_parent = cur;
+            node.m_nextSibling = m_nodes[cur].m_firstChild;
+            m_nodes[cur].m_firstChild = child;
+        }
+        cur = child;
+    }
+    return cur;
+}
 
-// public: int hkStackTracer::CallTree::insertCallStack(unsigned long const *, int);
-// public: int hkStackTracer::CallTree::getCallStack(int, unsigned long *, int) const;
-// public: int hkStackTracer::CallTree::insertCallStack(class hkStackTracer &);
-// protected: hkStackTracer::hkStackTracer(void);
-// public: virtual hkStackTracer::~hkStackTracer(void);
-// public: void hkStackTracer::dumpStackTrace(unsigned long const *, int, void (*)(char const *, void *), void *) const;
-// public: int hkStackTracer::getStackTrace(unsigned long *, int);
-// public: void hkStackTracer::refreshSymbols(void);
-// public: static class hkStackTracer * hkStackTracer::create(void);
-// merged_83EED078;
-// public: static void hkStackTracer::operator delete(void *);
-// public: static void * hkStackTracer::operator new(unsigned int, void *);
-// protected: hkSingleton<class hkStackTracer>::hkSingleton<class hkStackTracer>(void);
-// public: struct hkStackTracer::CallTree::Node const & hkArrayBase<struct hkStackTracer::CallTree::Node>::operator[](int) const;
-// public: struct hkStackTracer::CallTree::Node & hkArrayBase<struct hkStackTracer::CallTree::Node>::operator[](int);
-// public: int hkArrayBase<struct hkStackTracer::CallTree::Node>::getSize(void) const;
-// public: void hkArrayBase<struct hkStackTracer::CallTree::Node>::_setSize(class hkMemoryAllocator &, int);
-// public: struct hkStackTracer::CallTree::Node & hkArrayBase<struct hkStackTracer::CallTree::Node>::_expandOne(class hkMemoryAllocator &);
-// public: void hkArrayBase<struct hkStackTracer::CallTree::Node>::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::construct<struct hkStackTracer::CallTree::Node>(struct hkStackTracer::CallTree::Node *, int, struct hkTraitBool<0>);
-// public: hkStackTracer::CallTree::Node::Node(void);
+int hkStackTracer::CallTree::getCallStack(int traceId, hkUlong * trace, int capacity) const
+{
+    int count = 0;
+    int cur = traceId;
+    while (count < capacity && cur > 0)
+    {
+        trace[count] = m_nodes[cur].m_address;
+        ++count;
+        cur = m_nodes[cur].m_parent;
+    }
+    return count;
+}
 
-//public: int hkStackTracer::CallTree::insertCallStack(unsigned long const *, int)
-//{
-//    mangled_ppc("?insertCallStack@CallTree@hkStackTracer@@QAAHPBKH@Z");
-//};
+int hkStackTracer::CallTree::insertCallStack(hkStackTracer & tracer)
+{
+    hkUlong trace[64];
+    int depth = tracer.getStackTrace(trace, 64);
+    if (depth > 0)
+    {
+        return insertCallStack(trace + 1, depth - 1);
+    }
+    return 0;
+}
 
-//public: int hkStackTracer::CallTree::getCallStack(int, unsigned long *, int) const
-//{
-//    mangled_ppc("?getCallStack@CallTree@hkStackTracer@@QBAHHPAKH@Z");
-//};
+hkStackTracer::hkStackTracer()
+{
+    PDM_WALK_MODULES walk = NULL;
+    DMN_MODLOAD modLoad;
+    HRESULT hr;
+    while ((hr = DmWalkLoadedModules(&walk, &modLoad)) == XBDM_NOERR)
+    {
+        s_moduleBase = reinterpret_cast<hkUlong>(modLoad.BaseAddress);
+    }
+    if (hr != XBDM_ENDOFLIST)
+    {
+        __debugbreak();
+    }
+    DmCloseLoadedModules(walk);
+}
 
-//public: int hkStackTracer::CallTree::insertCallStack(class hkStackTracer &)
-//{
-//    mangled_ppc("?insertCallStack@CallTree@hkStackTracer@@QAAHAAV2@@Z");
-//};
+hkStackTracer::~hkStackTracer()
+{
+}
 
-//protected: hkStackTracer::hkStackTracer(void)
-//{
-//    mangled_ppc("??0hkStackTracer@@IAA@XZ");
-//};
+void hkStackTracer::dumpStackTrace(unsigned long const * trace, int count, void (*output)(char const *, void *), void * context) const
+{
+    char buf[16];
+    while (count--)
+    {
+        hkUlong addr = *trace;
+        hkString::snprintf(buf, sizeof(buf), "0x%08X\n", addr);
+        ++trace;
+        output(buf, context);
+    }
+}
 
-//public: virtual hkStackTracer::~hkStackTracer(void)
-//{
-//    mangled_ppc("??1hkStackTracer@@UAA@XZ");
-//};
+int hkStackTracer::getStackTrace(unsigned long * trace, int maxTrace)
+{
+    if (!trace)
+    {
+        __debugbreak();
+        return 0;
+    }
 
-//public: void hkStackTracer::dumpStackTrace(unsigned long const *, int, void (*)(char const *, void *), void *) const
-//{
-//    mangled_ppc("?dumpStackTrace@hkStackTracer@@QBAXPBKHP6AXPBDPAX@Z2@Z");
-//};
+    const hkUlong baseOffset = 0x00400000;
+    HRESULT hr = DmCaptureStackBackTrace(maxTrace, reinterpret_cast<PVOID *>(trace));
+    if (hr != XBDM_NOERR)
+    {
+        __debugbreak();
+        return 0;
+    }
 
-//public: int hkStackTracer::getStackTrace(unsigned long *, int)
-//{
-//    mangled_ppc("?getStackTrace@hkStackTracer@@QAAHPAKH@Z");
-//};
+    int i;
+    for (i = 0; trace[i] != 0 && i < maxTrace; ++i)
+    {
+        trace[i] += baseOffset;
+        trace[i] -= s_moduleBase;
+    }
+    return i;
+}
 
-//public: void hkStackTracer::refreshSymbols(void)
-//{
-//    mangled_ppc("?refreshSymbols@hkStackTracer@@QAAXXZ");
-//};
+void hkStackTracer::refreshSymbols()
+{
+}
 
-//public: static class hkStackTracer * hkStackTracer::create(void)
-//{
-//    mangled_ppc("?create@hkStackTracer@@SAPAV1@XZ");
-//};
+hkStackTracer * hkStackTracer::create()
+{
+    return new (s_instanceBuffer) hkStackTracer();
+}
 
-//merged_83EED078
-//{
-//    mangled_ppc("merged_83EED078");
-//};
+void * hkStackTracer::operator new(unsigned int size, void * storage)
+{
+    return storage;
+}
 
-//public: static void hkStackTracer::operator delete(void *)
-//{
-//    mangled_ppc("??3hkStackTracer@@SAXPAX@Z");
-//};
-
-//public: static void * hkStackTracer::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkStackTracer@@SAPAXIPAX@Z");
-//};
-
-//protected: hkSingleton<class hkStackTracer>::hkSingleton<class hkStackTracer>(void)
-//{
-//    mangled_ppc("??0?$hkSingleton@VhkStackTracer@@@@IAA@XZ");
-//};
-
-//public: struct hkStackTracer::CallTree::Node const & hkArrayBase<struct hkStackTracer::CallTree::Node>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@UNode@CallTree@hkStackTracer@@@@QBAABUNode@CallTree@hkStackTracer@@H@Z");
-//};
-
-//public: struct hkStackTracer::CallTree::Node & hkArrayBase<struct hkStackTracer::CallTree::Node>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UNode@CallTree@hkStackTracer@@@@QAAAAUNode@CallTree@hkStackTracer@@H@Z");
-//};
-
-//public: int hkArrayBase<struct hkStackTracer::CallTree::Node>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UNode@CallTree@hkStackTracer@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkStackTracer::CallTree::Node>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@UNode@CallTree@hkStackTracer@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: struct hkStackTracer::CallTree::Node & hkArrayBase<struct hkStackTracer::CallTree::Node>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UNode@CallTree@hkStackTracer@@@@QAAAAUNode@CallTree@hkStackTracer@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkStackTracer::CallTree::Node>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@UNode@CallTree@hkStackTracer@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkStackTracer::CallTree::Node>(struct hkStackTracer::CallTree::Node *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UNode@CallTree@hkStackTracer@@@hkArrayUtil@@SAXPAUNode@CallTree@hkStackTracer@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: hkStackTracer::CallTree::Node::Node(void)
-//{
-//    mangled_ppc("??0Node@CallTree@hkStackTracer@@QAA@XZ");
-//};
-
+void hkStackTracer::operator delete(void * p)
+{
+    hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+    hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+}

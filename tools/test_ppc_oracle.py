@@ -1159,10 +1159,72 @@ c_mesh_shape::~c_mesh_shape(void) {}
         if not ok26:
             failures.append("Test 26: anti_cheat dummy_fixture_hook allowlist check failed")
 
+        # Test 27: (aa) Strict fail-closed per-TU ?A0x anonymous-namespace 1-to-1 bijection pos/neg
+        from ppc_coff_oracle import _build_tu_anon_ns_bijection, _lookup_anchor, _map_anon_symbol
+        a0x_spans = [(0x84000000, 0x84001000)]
+        a0x_anchors = {
+            "?helper@?A0xdeadbeef@@YAXH@Z": {0x84000100: 16},
+            "?other@?A0xdeadbeef@@YAXXZ": {0x84000200: 16},
+        }
+        # Pos: single compiled ?A0x -> single target ?A0x inside TU splits
+        c2t_ok, t2c_ok, err_ok = _build_tu_anon_ns_bijection(
+            {1: ("?helper@?A0x12345678@@YAXH@Z", 0, 1, 0x20), 2: ("?other@?A0x12345678@@YAXXZ", 16, 1, 0x20)},
+            a0x_spans, a0x_anchors,
+        )
+        ok27_pos = (
+            err_ok is None
+            and c2t_ok == {"12345678": "deadbeef"}
+            and t2c_ok == {"deadbeef": "12345678"}
+            and _map_anon_symbol("?helper@?A0x12345678@@YAXH@Z", c2t_ok) == "?helper@?A0xdeadbeef@@YAXH@Z"
+            and bool(_lookup_anchor(a0x_anchors, "?helper@?A0x12345678@@YAXH@Z", c2t_ok))
+        )
+        # Neg 1: mismatched function name -> MUST fail lookup
+        ok27_neg_name = not _lookup_anchor(a0x_anchors, "?wrong_name@?A0x12345678@@YAXH@Z", c2t_ok)
+        # Neg 2: mismatched signature (H vs M) -> MUST fail lookup
+        ok27_neg_sig = not _lookup_anchor(a0x_anchors, "?helper@?A0x12345678@@YAXM@Z", c2t_ok)
+        # Neg 3: two compiled ?A0x hashes colliding onto one target hash -> MUST fail closed
+        c2t_col, _, err_col = _build_tu_anon_ns_bijection(
+            {1: ("?helper@?A0x11111111@@YAXH@Z", 0, 1, 0x20), 2: ("?other@?A0x22222222@@YAXXZ", 16, 1, 0x20)},
+            a0x_spans, a0x_anchors,
+        )
+        ok27_neg_collide = (not c2t_col) and (err_col is not None)
+        # Neg 4: one compiled ?A0x hash facing two target hashes -> MUST fail closed
+        a0x_amb = dict(a0x_anchors)
+        a0x_amb["?extra@?A0xcafebabe@@YAXXZ"] = {0x84000300: 16}
+        c2t_amb, _, err_amb = _build_tu_anon_ns_bijection(
+            {1: ("?helper@?A0x12345678@@YAXH@Z", 0, 1, 0x20)},
+            a0x_spans, a0x_amb,
+        )
+        ok27_neg_amb = (not c2t_amb) and (err_amb is not None)
+        # Neg 5: foreign ?A0x hash outside bijection -> MUST fail lookup
+        ok27_neg_foreign = not _lookup_anchor(a0x_anchors, "?helper@?A0x99999999@@YAXH@Z", c2t_ok)
+        # Neg 6: real TU smoke test (hkPackfileSectionHeader extractAndAdvance<int> @ 0x8470B560? Use hkClassUpdate or synthetic end-to-end check on ?updatePointerCharToCString@?A0xa3dace2b@@YAXAAVhkClassMember@@@Z)
+        a0x_src = r'''
+class hkClassMember {};
+namespace {
+    void local_a0x_sig(hkClassMember & m) { (void)m; }
+}
+'''
+        a0x_coff = _compile_snippet(main_root, ctx, tmp_dir, "a0x_test", a0x_src)
+        _, a0x_raw_syms, _ = read_coff(a0x_coff)
+        a0x_c_hash = next(iter({m.group(1) for _, (nm, _, _, _) in a0x_raw_syms.items() for m in [__import__("re").search(r"\?A0x([0-9a-fA-F]{8})(?=@)", nm)] if m}))
+        # Verify real extract_coff_function maps strictly 1-to-1 and rejects wrong name/signature
+        from ppc_coff_oracle import extract_coff_function
+        a0x_ok_fn = extract_coff_function(a0x_coff, "?local_a0x_sig@?A0x00000001@@YAXAAVhkClassMember@@@Z", anon_t2c={"00000001": a0x_c_hash})
+        try:
+            extract_coff_function(a0x_coff, "?local_a0x_wrong@?A0x00000001@@YAXAAVhkClassMember@@@Z", anon_t2c={"00000001": a0x_c_hash})
+            ok27_neg_ext = False
+        except ValueError:
+            ok27_neg_ext = True
+        ok27 = ok27_pos and ok27_neg_name and ok27_neg_sig and ok27_neg_collide and ok27_neg_amb and ok27_neg_foreign and (a0x_ok_fn is not None) and ok27_neg_ext
+        print(f"[TEST 27: (aa) ?A0x 1:1 bijection pos/neg] {'PASS' if ok27 else 'FAIL'} -> pos={ok27_pos}, name={ok27_neg_name}, sig={ok27_neg_sig}, col={ok27_neg_collide}, amb={ok27_neg_amb}, fgn={ok27_neg_foreign}, ext={ok27_neg_ext}")
+        if not ok27:
+            failures.append(f"Test 27: pos={ok27_pos} name={ok27_neg_name} sig={ok27_neg_sig} col={ok27_neg_collide} amb={ok27_neg_amb} fgn={ok27_neg_foreign} ext={ok27_neg_ext}")
+
     if failures:
         print(f"\nOVERALL PPC ORACLE TEST SUITE: FAIL ({len(failures)} failures)")
         return 1
-    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (28/28 positive & negative-control assertions verified)")
+    print("\nOVERALL PPC ORACLE TEST SUITE: PASS (29/29 positive & negative-control assertions verified)")
     return 0
 
 

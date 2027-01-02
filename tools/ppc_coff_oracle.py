@@ -43,6 +43,67 @@ LEAF_SAFE_PRIMARY = {
 }
 
 SAVE_REST_HELPER_RE = re.compile(r"^__(save|rest)(gprlr|fpr|vmx)_(1[4-9]|2[0-9]|3[01])$")
+ANON_NS_RE = re.compile(r"\?A0x([0-9a-fA-F]{8})(?=@)")
+
+
+def _map_anon_symbol(symbol: str, anon_map: dict[str, str] | None) -> str:
+    """Replace ?A0x<8hex>@ tokens strictly according to a verified 1-to-1 bijection."""
+    if not anon_map or "?A0x" not in symbol:
+        return symbol
+
+    def _sub(m: re.Match[str]) -> str:
+        key = m.group(1).lower()
+        return f"?A0x{anon_map[key]}" if key in anon_map else m.group(0)
+
+    return ANON_NS_RE.sub(_sub, symbol)
+
+
+def _lookup_anchor(anchors: dict[str, dict[int, int]], name: str, anon_c2t: dict[str, str] | None) -> dict[int, int]:
+    """Look up exact symbol anchor, or mapped ?A0x target anchor when strictly bijective."""
+    tmap = anchors.get(name)
+    if tmap:
+        return tmap
+    if anon_c2t and "?A0x" in name:
+        hs = [h.lower() for h in ANON_NS_RE.findall(name)]
+        if hs and all(h in anon_c2t for h in hs):
+            mapped = _map_anon_symbol(name, anon_c2t)
+            return anchors.get(mapped, {})
+    return {}
+
+
+def _build_tu_anon_ns_bijection(
+    raw_syms: dict[int, tuple[str, int, int, int]],
+    unit_spans: list[tuple[int, int]],
+    anchors: dict[str, dict[int, int]],
+) -> tuple[dict[str, str], dict[str, str], str | None]:
+    """Build a strict, fail-closed 1-to-1 ?A0x hash bijection scoped to one TU."""
+    coff_hashes_orig: dict[str, str] = {}
+    for _, (nm, _, _, _) in raw_syms.items():
+        if "?A0x" not in nm:
+            continue
+        for h in ANON_NS_RE.findall(nm):
+            coff_hashes_orig.setdefault(h.lower(), h)
+    if not coff_hashes_orig:
+        return {}, {}, None
+
+    target_hashes_orig: dict[str, str] = {}
+    for sym, tmap in anchors.items():
+        if "?A0x" not in sym:
+            continue
+        if any(lo <= va < hi for va in tmap for lo, hi in unit_spans):
+            for h in ANON_NS_RE.findall(sym):
+                target_hashes_orig.setdefault(h.lower(), h)
+
+    if not target_hashes_orig:
+        return {}, {}, "no ?A0x target anchors inside TU split spans"
+    if len(coff_hashes_orig) != 1:
+        return {}, {}, f"colliding/multiple compiled ?A0x hashes in TU: {sorted(coff_hashes_orig.values())}"
+    if len(target_hashes_orig) != 1:
+        return {}, {}, f"ambiguous/multiple target ?A0x hashes in TU: {sorted(target_hashes_orig.values())}"
+
+    c_low, c_orig = next(iter(coff_hashes_orig.items()))
+    t_low, t_orig = next(iter(target_hashes_orig.items()))
+    return {c_low: t_orig}, {t_low: c_orig}, None
 
 SYMBOL_LINE_RE = re.compile(r"^(.+?) = (?:[^:;\s]+:)?0x([0-9a-fA-F]+);(.*)$")
 SYMBOL_SIZE_RE = re.compile(r"\bsize:0x([0-9a-fA-F]+)")
@@ -723,13 +784,26 @@ def bounded_leaf_extent(
     return None
 
 
-def extract_coff_function(coff_bytes: bytes, symbol: str) -> COFFFunction:
+def extract_coff_function(coff_bytes: bytes, symbol: str, anon_t2c: dict[str, str] | None = None) -> COFFFunction:
     sections, symbols, aux_sizes = read_coff(coff_bytes)
     cands = [
         (idx, val, sec)
         for idx, (nm, val, sec, kind) in symbols.items()
         if nm == symbol and sec > 0 and kind == 0x20
     ]
+    extracted_sym = symbol
+    if len(cands) == 0 and anon_t2c and "?A0x" in symbol:
+        hs = [h.lower() for h in ANON_NS_RE.findall(symbol)]
+        if hs and all(h in anon_t2c for h in hs):
+            mapped_sym = _map_anon_symbol(symbol, anon_t2c)
+            if mapped_sym != symbol:
+                cands = [
+                    (idx, val, sec)
+                    for idx, (nm, val, sec, kind) in symbols.items()
+                    if nm == mapped_sym and sec > 0 and kind == 0x20
+                ]
+                if len(cands) == 1:
+                    extracted_sym = mapped_sym
     if len(cands) != 1:
         raise ValueError(f"Expected 1 COFF definition for '{symbol}', found {len(cands)}")
     sym_idx, start, sec_idx = cands[0]
@@ -746,7 +820,7 @@ def extract_coff_function(coff_bytes: bytes, symbol: str) -> COFFFunction:
         if psec.name != ".pdata":
             continue
         for roff, rsym, rkind in psec.relocations:
-            if (rsym == sym_idx or (symbols[rsym][2] == 0 and symbols[rsym][0] == symbol)) and rkind == REL_ADDR32 and roff % 8 == 0 and roff + 8 <= len(psec.data):
+            if (rsym == sym_idx or (symbols[rsym][2] == 0 and symbols[rsym][0] in (symbol, extracted_sym))) and rkind == REL_ADDR32 and roff % 8 == 0 and roff + 8 <= len(psec.data):
                 addend, packed = struct.unpack_from(">II", psec.data, roff)
                 if addend == 0 and (packed & 0x40000000):
                     ulen = ((packed >> 8) & 0x3FFFFF) * 4
@@ -1107,6 +1181,7 @@ def _verify_local_coff_payload(
     has_unit_data_split: bool,
     cand_sym_def: tuple[int, int, int] | None = None,
     seen: frozenset[tuple[str, int, int]] = frozenset(),
+    anon_c2t: dict[str, str] | None = None,
 ) -> tuple[bool, str]:
     """Verify a local COFF data/string/float/bss symbol (with nested relocs) against PE bytes."""
     state_key = (target_name, cand_addend, pe_eff)
@@ -1128,7 +1203,7 @@ def _verify_local_coff_payload(
 
     # Uninitialized BSS / zero-data local static
     if not lsec.data:
-        tmap = anchors.get(target_name, {})
+        tmap = _lookup_anchor(anchors, target_name, anon_c2t)
         if tmap:
             if any(((tv + signed(cand_addend, 32)) & MASK_ADDRESS) == pe_eff for tv in tmap):
                 return True, f"local bss anchor verified ({pe_eff:#x})"
@@ -1205,7 +1280,7 @@ def _verify_local_coff_payload(
         r_name, r_val, r_sec, _ = cand.symbols[rsym_idx]
         cand_ptr_addend = struct.unpack_from(">I", lsec.data, roff)[0]
         pe_ptr_val = struct.unpack_from(">I", pe_payload, rel_local_off)[0]
-        rtmap = anchors.get(r_name, {})
+        rtmap = _lookup_anchor(anchors, r_name, anon_c2t)
         anchor_ok = any(((tv + signed(cand_ptr_addend, 32)) & MASK_ADDRESS) == pe_ptr_val for tv in rtmap)
 
         if r_sec > 0:
@@ -1242,6 +1317,7 @@ def _verify_local_coff_payload(
                     has_unit_data_split,
                     cand_sym_def=(r_val, r_sec, 0),
                     seen=next_seen,
+                    anon_c2t=anon_c2t,
                 )
                 if not ok_nested:
                     return False, (
@@ -1260,7 +1336,7 @@ def _verify_local_coff_payload(
                     cur_idx = cand.weak_aliases[cur_idx]
                 if cand.symbols and cur_idx in cand.symbols:
                     a_name, a_val, a_sec, _ = cand.symbols[cur_idx]
-                    atmap = anchors.get(a_name, {})
+                    atmap = _lookup_anchor(anchors, a_name, anon_c2t)
                     if any(((tv + signed(cand_ptr_addend, 32)) & MASK_ADDRESS) == pe_ptr_val for tv in atmap):
                         weak_ok = True
                     else:
@@ -1323,6 +1399,8 @@ def _verify_rel24_weak_alias(
     addend: int,
     pe_target: int,
     seen_weak: frozenset[tuple[str, int]],
+    anon_c2t: dict[str, str] | None = None,
+    anon_t2c: dict[str, str] | None = None,
 ) -> tuple[bool, str]:
     """Strictly follow COFF weak-external REL24 alias (e.g. ??_E -> ??_G) and verify target byte-exact."""
     if not cand.weak_aliases or not cand.symbols:
@@ -1347,7 +1425,7 @@ def _verify_rel24_weak_alias(
     if len(alias_names) != 1:
         return False, f"ambiguous weak alias for '{target_name}': {sorted(alias_names)}"
     a_name = next(iter(alias_names))
-    atmap = anchors.get(a_name, {})
+    atmap = _lookup_anchor(anchors, a_name, anon_c2t)
     if atmap:
         if any(((tv + addend) & MASK_ADDRESS) == pe_target for tv in atmap):
             return True, f"weak alias '{a_name}' anchor verified"
@@ -1370,6 +1448,8 @@ def _verify_rel24_weak_alias(
         pe, splits, temp_anchors, sorted_func_vas,
         unit_key, coff_bytes, a_name, pe_target,
         _seen_weak=seen_weak | {state_key},
+        _anon_c2t=anon_c2t,
+        _anon_t2c=anon_t2c,
     )
     if res["match_status"] == "BYTE_MATCH":
         return True, f"weak alias '{a_name}' verified byte-exact @ {pe_target:#x}"
@@ -1387,6 +1467,8 @@ def verify_function(
     target_va: int,
     near_match_threshold_pct: float = 90.0,
     _seen_weak: frozenset[tuple[str, int]] = frozenset(),
+    _anon_c2t: dict[str, str] | None = None,
+    _anon_t2c: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Strict relocation-aware verification of one compiled COFF function vs. PE."""
     unit_spans = splits.get(unit_key, [])
@@ -1432,15 +1514,36 @@ def verify_function(
             "reason": "PE span contains zero-fill",
         }
 
+    # Build strict fail-closed per-TU ?A0x anonymous-namespace 1-to-1 bijection
+    _, raw_syms_all, _ = read_coff(coff_bytes)
+    all_tu_spans = [(lo, hi) for sec, lo, hi in unit_spans if sec in (".text", ".rdata", ".data", ".bss", ".tls")]
+    if _anon_c2t is None or _anon_t2c is None:
+        anon_c2t, anon_t2c, anon_err = _build_tu_anon_ns_bijection(raw_syms_all, all_tu_spans, anchors)
+    else:
+        anon_c2t, anon_t2c, anon_err = _anon_c2t, _anon_t2c, None
+    if anon_err and "?A0x" in symbol:
+        return {
+            "symbol": symbol,
+            "rva": f"0x{target_va:08X}",
+            "match_status": "UNMATCHED",
+            "byte_match": False,
+            "size_bytes": ref_size,
+            "compiled_bytes": 0,
+            "match_pct": 0.0,
+            "relocations_verified": 0,
+            "body_hash": None,
+            "reason": f"Anonymous-namespace bijection failed: {anon_err}",
+        }
+
     # Resolve linker-renamed ICF scalar deleting destructor symbols (`merged_<VA>`)
     # strictly against an unanchored local `??_G` COFF definition whose bytes & relocs
     # match the PE target at `target_va` 100.0% exactly.
     if re.fullmatch(r"merged_[0-9A-Fa-f]{8}", symbol) and int(symbol[7:], 16) == target_va:
-        _, raw_syms, _ = read_coff(coff_bytes)
+        raw_syms = raw_syms_all
         if not any(nm == symbol and s > 0 and k == 0x20 for _, (nm, _, s, k) in raw_syms.items()):
             g_cands = sorted(set(
                 nm for _, (nm, _, s, k) in raw_syms.items()
-                if s > 0 and k == 0x20 and nm.startswith("??_G") and nm not in anchors
+                if s > 0 and k == 0x20 and nm.startswith("??_G") and not _lookup_anchor(anchors, nm, anon_c2t)
             ))
             exact_hits = []
             for g_sym in g_cands:
@@ -1451,6 +1554,8 @@ def verify_function(
                     pe, splits, temp_anchors, sorted_func_vas,
                     unit_key, coff_bytes, g_sym, target_va,
                     near_match_threshold_pct=near_match_threshold_pct,
+                    _anon_c2t=anon_c2t,
+                    _anon_t2c=anon_t2c,
                 )
                 if g_res["match_status"] == "BYTE_MATCH":
                     exact_hits.append(g_res)
@@ -1461,7 +1566,7 @@ def verify_function(
                 return best
 
     try:
-        cand = extract_coff_function(coff_bytes, symbol)
+        cand = extract_coff_function(coff_bytes, symbol, anon_t2c=anon_t2c)
     except Exception as exc:
         return {
             "symbol": symbol,
@@ -1499,7 +1604,7 @@ def verify_function(
         sym_def = cand.reloc_sym_defs.get(off) if cand.reloc_sym_defs else None
         cw = cand_words[wi]
         pw = pe_words[wi]
-        tmap = anchors.get(target_name, {})
+        tmap = _lookup_anchor(anchors, target_name, anon_c2t)
 
         if kind == REL_REL24:
             if (cw >> 26) != 18 or (cw & ~MASK_DISPLACEMENT) != (pw & ~MASK_DISPLACEMENT):
@@ -1525,11 +1630,13 @@ def verify_function(
                     weak_ok, weak_msg = _verify_rel24_weak_alias(
                         pe, splits, anchors, sorted_func_vas, unit_key, coff_bytes,
                         cand, target_name, addend, pe_target, _seen_weak,
+                        anon_c2t=anon_c2t, anon_t2c=anon_t2c,
                     )
                     if not weak_ok and tramp_target is not None:
                         weak_ok, weak_msg = _verify_rel24_weak_alias(
                             pe, splits, anchors, sorted_func_vas, unit_key, coff_bytes,
                             cand, target_name, addend, tramp_target, _seen_weak,
+                            anon_c2t=anon_c2t, anon_t2c=anon_t2c,
                         )
                     if weak_ok:
                         helper_ok = True
@@ -1606,6 +1713,7 @@ def verify_function(
                 ok_loc, loc_msg = _verify_local_coff_payload(
                     pe, cand, anchors, target_name, cand_addend, pe_eff,
                     data_spans, has_unit_data_split, cand_sym_def=sym_def,
+                    anon_c2t=anon_c2t,
                 )
                 is_dup_real = target_name.startswith("__real@") and pe.find_section_for_va(pe_eff) == ".rdata"
                 if ok_loc and (not tmap or anchor_ok or is_dup_real):
@@ -1722,6 +1830,10 @@ def verify_function(
     if is_exact:
         status = "BYTE_MATCH"
         reason = f"Exact {ref_size}B match ({reloc_verified} reloc sites verified)"
+        if anon_c2t and "?A0x" in symbol:
+            c_h, t_h = next(iter(anon_c2t.items()))
+            if c_h.lower() != t_h.lower():
+                reason += f" [?A0x {c_h}->{t_h}]"
     elif match_pct >= near_match_threshold_pct and not reloc_issues:
         status = "NEAR_MATCH"
         reason = f"{matched_words}/{max_words} words ({match_pct:.1f}%), cand={len(cand.data)}B vs ref={ref_size}B"

@@ -36,6 +36,13 @@ public:
     int getStackTrace(unsigned long * trace, int maxTrace);
     void dumpStackTrace(unsigned long const * trace, int count, void (*output)(char const *, void *), void * context) const;
     void refreshSymbols();
+    static void * operator new(unsigned int size, void * storage);
+    static void operator delete(void * p);
+    virtual ~hkStackTracer();
+
+protected:
+    hkStackTracer();
+    void * m_impl;
 };
 
 struct hkStackTracer::CallTree::Node

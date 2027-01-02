@@ -13347,7 +13347,7 @@ havok/hkbase/hkFreeListMemorySystem.cpp:
 	.pdata      start:0x825C30F0 end:0x825C3190
 	.text       start:0x83EE3658 end:0x83EE45E8
 	.data       start:0x853540F0 end:0x8535413C
-	.data       start:0x86C4AA50 end:0x86C4AA80 rename:.bss
+	.data       start:0x86C4AA50 end:0x86C4AA60 rename:.bss
 
 havok/hkbase/hkCheckingMemorySystem.cpp:
 	.rdata      start:0x82428B2C end:0x82429544
@@ -13378,6 +13378,7 @@ havok/hkbase/hkStackTracer.cpp:
 	.text       start:0x83EECB18 end:0x83EED588
 	.text       start:0x85012AD0 end:0x85012B10 rename:.text$yc
 	.data       start:0x853541E8 end:0x85354234
+	.data       start:0x86C4AA60 end:0x86C4AA80 rename:.bss
 	.data       start:0x86C4AA80 end:0x86C4AA84 rename:.bss
 
 havok/hkbase/hkDefaultMemoryTracker.cpp:
@@ -15687,7 +15688,7 @@ havok/hkpdynamics/hkpAabbPhantomClass.cpp:
 	.text       start:0x840130B8 end:0x84013518
 	.text       start:0x850259F8 end:0x85025AC0 rename:.text$yc
 	.data       start:0x85358A04 end:0x85358A40
-	.data       start:0x86C4EF38 end:0x86C4EFBC rename:.bss
+	.data       start:0x86C4EF38 end:0x86C4EF78 rename:.bss
 
 havok/hkpdynamics/hkpEntity.cpp:
 	.rdata      start:0x8244A890 end:0x8244B264
@@ -15703,7 +15704,7 @@ havok/hkpdynamics/hkpWorld.cpp:
 	.text       start:0x84017F28 end:0x840346B8
 	.text       start:0x85025AC0 end:0x85025AF0 rename:.text$yc
 	.data       start:0x85358A40 end:0x85358C40
-	.data       start:0x86C4EFBC end:0x86C4F004 rename:.bss
+	.data       start:0x86C4EF78 end:0x86C4F004 rename:.bss
 
 havok/hkpdynamics/hkpWorldCinfo.cpp:
 	.rdata      start:0x8244EFC4 end:0x8244F074

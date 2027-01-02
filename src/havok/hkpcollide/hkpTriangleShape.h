@@ -28,6 +28,7 @@ public:
     hkpWeldingUtility::WeldingType getWeldingType() const;
     hkVector4 & getVertex(int i);
     void setVertex(int i, hkVector4 const & value);
+    void setExtrusion(hkVector4 const & extrusion);
     void setWeldingInfo(unsigned short weldingInfo);
     void setWeldingType(hkpWeldingUtility::WeldingType type);
     virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;

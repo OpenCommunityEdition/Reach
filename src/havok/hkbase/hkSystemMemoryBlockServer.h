@@ -48,6 +48,7 @@ public:
     virtual hkBool setMemoryLimit(unsigned int limit);
     virtual void * criticalAlloc(unsigned int size);
     virtual void criticalFree(void * block, unsigned int size);
+    void setAllocator(hkMemoryAllocator * allocator);
 
 private:
     unsigned int m_blockSize;

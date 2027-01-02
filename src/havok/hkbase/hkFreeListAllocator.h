@@ -14,6 +14,8 @@
 
 /* ---------- definitions */
 
+class hkOstream;
+
 class hkFreeListAllocator : public hkMemoryAllocator
 {
 public:
@@ -22,10 +24,24 @@ public:
     virtual ~hkFreeListAllocator();
     virtual void * blockAlloc(int numBytes);
     virtual void blockFree(void * p, int numBytes);
+    virtual void * bufAlloc(int & reqNumElemInOut, int elemSize);
+    virtual void blockAllocBatch(void ** blocks, int numBlocks, int blockSize);
+    virtual void blockFreeBatch(void ** blocks, int numBlocks, int blockSize);
+    virtual bool canAllocTotal(int numBytes);
     virtual void getMemoryStatistics(MemoryStatistics & stats);
     virtual int getAllocatedSize(void const * p, int numBytes);
+    virtual void resetPeakMemoryStatistics();
+    virtual void quit();
+    virtual void printStatistics(hkOstream * stream);
+    virtual void reservePagesFromSystemMemory(int numBytes);
+    virtual void garbageCollect();
+    virtual void incrementalGarbageCollect(int maxBlocks);
+    virtual void optimize();
     virtual void setMemorySoftLimit(unsigned int maxMemory);
     virtual unsigned int getMemorySoftLimit();
+    virtual void releaseUnusedPagesToSystemMemory();
+    virtual hkBool isOk() const;
+    virtual hkResult walkMemory(void (*callback)(void *, unsigned int, hkBool, int, void *), void * userData);
 
 protected:
     hkCriticalSection m_criticalSection;

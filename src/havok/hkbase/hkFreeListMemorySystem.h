@@ -26,9 +26,10 @@ public:
         ~ThreadData();
 
         __declspec(align(8)) hkThreadMemory m_heap;
+        hkMemoryRouter * m_memoryRouter;
         char const * m_name;
         hkBool m_inUse;
-        int m_stackSize;
+        unsigned int m_stackSize;
         hkStackMemory * m_stack;
     };
 

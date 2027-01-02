@@ -47,6 +47,10 @@ struct hkStackTracer::CallTree::Node
     int m_nextSibling;
 };
 
+inline hkStackTracer::CallTree::CallTree() : m_allocator(HK_NULL) {}
+
+inline hkStackTracer::CallTree::~CallTree() {}
+
 inline void hkStackTracer::CallTree::init(hkMemoryAllocator * allocator)
 {
     m_allocator = allocator;

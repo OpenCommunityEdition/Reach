@@ -127,6 +127,7 @@ public:
     hkpEntity * getOtherEntity(hkpEntity const * entity) const;
     hkpEntity * getEntityA() const;
     hkpEntity * getEntityB() const;
+    hkpEntity * getMasterEntity() const;
     hkConstraintInternal * getInternal() { return m_internal; }
 
     hkpConstraintOwner * m_owner;

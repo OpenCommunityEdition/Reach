@@ -60,8 +60,8 @@ protected:
     struct _PrintStatisticsInput
     {
         hkMemoryAllocator * m_heap;
-        hkArray<hkThreadMemory *> m_threads;
-        hkArray<hkStackMemory *> m_stacks;
+        hkArray<hkThreadMemory *, hkContainerDebugAllocator> m_threads;
+        hkArray<hkStackMemory *, hkContainerDebugAllocator> m_stacks;
         int m_stackSize;
         unsigned int m_softLimit;
     };

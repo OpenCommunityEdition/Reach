@@ -51,6 +51,11 @@ struct hkContainerHeapAllocator
     hkMemoryAllocator & get(void * p);
 };
 
+struct hkContainerDebugAllocator
+{
+    hkMemoryAllocator & get(void * p);
+};
+
 #ifndef __HAVOK_BASE_H__
 bool hkHasMemoryAvailable(int priority, int bytes);
 void hkSetOutOfMemoryState(hkMemoryAllocator::MemoryState state);

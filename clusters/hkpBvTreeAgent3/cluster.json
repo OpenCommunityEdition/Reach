@@ -1,0 +1,97 @@
+{
+  "cluster": "hkpBvTreeAgent3",
+  "description": "havok/hkpcollide/hkpBvTreeAgent3.cpp (12 functions, 3500 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBvTreeAgent3.h",
+    "src/havok/hkpcollide/hkpBvTreeShape.h"
+  ],
+  "functions": [
+    {
+      "name": "?initAgentFunc@hkBvTreeAgent3@@YAXAAUAgent3Funcs@hkpCollisionDispatcher@@@Z",
+      "symbol": "?initAgentFunc@hkBvTreeAgent3@@YAXAAUAgent3Funcs@hkpCollisionDispatcher@@@Z",
+      "rva": "0x83fb3170",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+    },
+    {
+      "name": "?registerAgent3@hkBvTreeAgent3@@YAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?registerAgent3@hkBvTreeAgent3@@YAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fb3250",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+    },
+    {
+      "name": "?process@hkBvTreeAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?process@hkBvTreeAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x83fb3298",
+      "size_bytes": 772,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+    },
+    {
+      "name": "?updateFilter@hkBvTreeAgent3@@YAXPAUhkpAgentEntry@@PAXABVhkpCdBody@@2ABUhkpCollisionInput@@PAVhkpContactMgr@@AAVhkpConstraintOwner@@@Z",
+      "symbol": "?updateFilter@hkBvTreeAgent3@@YAXPAUhkpAgentEntry@@PAXABVhkpCdBody@@2ABUhkpCollisionInput@@PAVhkpContactMgr@@AAVhkpConstraintOwner@@@Z",
+      "rva": "0x83fb35a0",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+    },
+    {
+      "name": "?calcStatistics@hkBvTreeAgent3@@YAXPAUhkpAgentEntry@@PAXABUhkpCollisionInput@@PAVhkStatisticsCollector@@@Z",
+      "symbol": "?calcStatistics@hkBvTreeAgent3@@YAXPAUhkpAgentEntry@@PAXABUhkpCollisionInput@@PAVhkStatisticsCollector@@@Z",
+      "rva": "0x83fb36b8",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+    },
+    {
+      "name": "?invalidateTim@hkBvTreeAgent3@@YAXPAUhkpAgentEntry@@PAXABUhkpCollisionInput@@@Z",
+      "symbol": "?invalidateTim@hkBvTreeAgent3@@YAXPAUhkpAgentEntry@@PAXABUhkpCollisionInput@@@Z",
+      "rva": "0x83fb3738",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+    },
+    {
+      "name": "?warpTime@hkBvTreeAgent3@@YAXPAUhkpAgentEntry@@PAXMMABUhkpCollisionInput@@@Z",
+      "symbol": "?warpTime@hkBvTreeAgent3@@YAXPAUhkpAgentEntry@@PAXMMABUhkpCollisionInput@@@Z",
+      "rva": "0x83fb3778",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+    },
+    {
+      "name": "?calcAabbAndQueryTree@hkBvTreeAgent3@@YAHABVhkpCdBody@@0ABVhkTransform@@ABVhkVector4@@ABUhkpProcessCollisionInput@@PAVhkAabb@@PAIH@Z",
+      "symbol": "?calcAabbAndQueryTree@hkBvTreeAgent3@@YAHABVhkpCdBody@@0ABVhkTransform@@ABVhkVector4@@ABUhkpProcessCollisionInput@@PAVhkAabb@@PAIH@Z",
+      "rva": "0x83fb37c8",
+      "size_bytes": 1488,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+    },
+    {
+      "name": "?getShapeContainerFrom@hkBvTreeAgent3@@YAPBVhkpShapeContainer@@PBVhkpCdBody@@AAY0CAA@D@Z",
+      "symbol": "?getShapeContainerFrom@hkBvTreeAgent3@@YAPBVhkpShapeContainer@@PBVhkpCdBody@@AAY0CAA@D@Z",
+      "rva": "0x83fb3d98",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+    },
+    {
+      "name": "?getShapeCollectionIfBvTreeSupportsAabbQueries@hkBvTreeAgent3@@YAPBVhkpShapeCollection@@PBVhkpCdBody@@AAY0CAA@D@Z",
+      "symbol": "?getShapeCollectionIfBvTreeSupportsAabbQueries@hkBvTreeAgent3@@YAPBVhkpShapeCollection@@PBVhkpCdBody@@AAY0CAA@D@Z",
+      "rva": "0x83fb3de0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+    },
+    {
+      "name": "?queryAabb@hkpBvTreeShape@@QBAIABVhkAabb@@PAIH@Z",
+      "symbol": "?queryAabb@hkpBvTreeShape@@QBAIABVhkAabb@@PAIH@Z",
+      "rva": "0x83fb3e90",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+    },
+    {
+      "name": "??8?$hkEnum@W4BvTreeType@hkpBvTreeShape@@E@@QBA?AVhkBool@@W4BvTreeType@hkpBvTreeShape@@@Z",
+      "symbol": "??8?$hkEnum@W4BvTreeType@hkpBvTreeShape@@E@@QBA?AVhkBool@@W4BvTreeType@hkpBvTreeShape@@@Z",
+      "rva": "0x83fb3ee0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpBvTreeAgent3.cpp"
+    }
+  ]
+}

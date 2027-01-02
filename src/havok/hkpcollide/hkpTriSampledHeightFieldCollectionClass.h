@@ -31,6 +31,8 @@ public:
         }
     }
 
+    hkpTriSampledHeightFieldCollection(hkpSampledHeightFieldShape const * shape, float radius);
+    hkVector4 const & getTriangleExtrusion() const;
     virtual ~hkpTriSampledHeightFieldCollection();
     virtual unsigned int getCollisionFilterInfo(hkpShapeKey key) const;
     virtual int calcSizeForSpu(CalcSizeForSpuInput const & input, int spuBufferSizeLeft) const;
@@ -52,6 +54,12 @@ public:
     float m_radius;
     hkArray<unsigned short> m_weldingInfo;
     hkVector4 m_triangleExtrusion;
+
+protected:
+    int getXFromShapeKey(hkpShapeKey key) const;
+    int getZFromShapeKey(hkpShapeKey key) const;
+    int getIndexFromShapeKey(hkpShapeKey key) const;
+    unsigned short getWeldingInfo(hkpShapeKey key) const;
 };
 
 /* ---------- prototypes */

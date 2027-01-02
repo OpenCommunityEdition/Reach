@@ -1,0 +1,127 @@
+{
+  "cluster": "hkpMotorBuildJacobian",
+  "description": "havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp (15 functions, 2820 bytes of .text)",
+  "tus": [
+    "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpVelocityAccumulator.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "hkCalcMotorData",
+      "symbol": "hkCalcMotorData",
+      "rva": "0x846cb588",
+      "size_bytes": 1216,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "hk1dLinearVelocityMotorBeginJacobian",
+      "symbol": "hk1dLinearVelocityMotorBeginJacobian",
+      "rva": "0x846cba48",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "hk1dLinearVelocityMotorCommitJacobian",
+      "symbol": "hk1dLinearVelocityMotorCommitJacobian",
+      "rva": "0x846cbad8",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "?getInvJacDiag@hkp1Lin2AngJacobian@@QBAMXZ",
+      "symbol": "?getInvJacDiag@hkp1Lin2AngJacobian@@QBAMXZ",
+      "rva": "0x846cbbf0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "?flush@hkJacobianBuilder@@YAXXZ",
+      "symbol": "?flush@hkJacobianBuilder@@YAXXZ",
+      "rva": "0x846cbc28",
+      "size_bytes": 4,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "?buildLinearBegin@hkJacobianBuilder@@YAXPBVhkpVelocityAccumulator@@0ABVhkVector4@@1MAAVhkp1Lin2AngJacobian@@@Z",
+      "symbol": "?buildLinearBegin@hkJacobianBuilder@@YAXPBVhkpVelocityAccumulator@@0ABVhkVector4@@1MAAVhkp1Lin2AngJacobian@@@Z",
+      "rva": "0x846cbc30",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "?getCoreFromWorldMatrix@hkpVelocityAccumulator@@QBAABVhkRotation@@XZ",
+      "symbol": "?getCoreFromWorldMatrix@hkpVelocityAccumulator@@QBAABVhkRotation@@XZ",
+      "rva": "0x846cbd40",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "?setInvJacDiag@hkp1Lin2AngJacobian@@QAAXM@Z",
+      "symbol": "?setInvJacDiag@hkp1Lin2AngJacobian@@QAAXM@Z",
+      "rva": "0x846cbd50",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "?setUserValue@hkp1Lin2AngJacobian@@QAAXM@Z",
+      "symbol": "?setUserValue@hkp1Lin2AngJacobian@@QAAXM@Z",
+      "rva": "0x846cbd90",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "?getDiag@hkp1Lin2AngJacobian@@QBAMABVhkpVelocityAccumulator@@0@Z",
+      "symbol": "?getDiag@hkp1Lin2AngJacobian@@QBAMABVhkpVelocityAccumulator@@0@Z",
+      "rva": "0x846cbdd0",
+      "size_bytes": 420,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "?horizontalAdd4@hkVector4@@QBA?AVhkSimdReal@@XZ",
+      "symbol": "?horizontalAdd4@hkVector4@@QBA?AVhkSimdReal@@XZ",
+      "rva": "0x846cbf78",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "?buildLinearEnd@hkJacobianBuilder@@YAXAAVhkp1Lin2AngJacobian@@@Z",
+      "symbol": "?buildLinearEnd@hkJacobianBuilder@@YAXAAVhkp1Lin2AngJacobian@@@Z",
+      "rva": "0x846cc010",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "?setRHS@hkp1Lin2AngJacobian@@QAAXM@Z",
+      "symbol": "?setRHS@hkp1Lin2AngJacobian@@QAAXM@Z",
+      "rva": "0x846cc018",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "?init1dLinearMotor@hkpJacobian1dLinearMotorSchema@@QAAAAUhkp1dMotorSolverInfo@@ABVhkp1Lin2AngJacobian@@@Z",
+      "symbol": "?init1dLinearMotor@hkpJacobian1dLinearMotorSchema@@QAAAAUhkp1dMotorSolverInfo@@ABVhkp1Lin2AngJacobian@@@Z",
+      "rva": "0x846cc050",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    },
+    {
+      "name": "??C?$hkPadSpu@PBVhkpConstraintQueryStepInfo@@@@QBAPBVhkpConstraintQueryStepInfo@@XZ",
+      "symbol": "??C?$hkPadSpu@PBVhkpConstraintQueryStepInfo@@@@QBAPBVhkpConstraintQueryStepInfo@@XZ",
+      "rva": "0x846cc0a0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpMotorBuildJacobian.cpp"
+    }
+  ]
+}

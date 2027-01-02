@@ -1,6 +1,26 @@
 /* ---------- headers */
 
-#include "havok\hkpcollide\hkpCapsuleShape.h"
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_CAPSULE_SHAPE_INTERNAL
+
+#include "havok/hkpcollide/hkpCapsuleShape.h"
+#include "havok/hkpcollide/hkpCapsuleShapeInternal.h"
+
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkLineSegmentUtil.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkRadixSort.h"
+#include "havok/hkbase/hkSphereClass.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkbase/hkVector4.h"
+#include "havok/hkbase/hkVector4Util.h"
+#include "havok/hkpcollide/hkpCdVertex.h"
+#include "havok/hkpcollide/hkpCollisionFilter.h"
+#include "havok/hkpcollide/hkpRayHitCollector.h"
 
 /* ---------- constants */
 
@@ -12,116 +32,287 @@
 
 /* ---------- public code */
 
+typedef float hkReal;
+
+#define __FILE_HAVOK__ ".\\Shape\\Convex\\Capsule\\hkpCapsuleShape.cpp"
+
+hkpCapsuleShape::hkpCapsuleShape(hkVector4 const & vertexA, hkVector4 const & vertexB, float radius)
+    : hkpConvexShape(HK_SHAPE_CAPSULE, radius)
+{
+    m_vertexA = vertexA;
+    m_vertexB = vertexB;
+    m_vertexA(3) = radius;
+    m_vertexB(3) = radius;
+
+    hkVector4 diff;
+    diff.setSub4(vertexB, vertexA);
+#line 31
+    HK_ASSERT2(0x0f010345, hkReal(diff.length3()) != 0.0f, "You are not allowed to create a capsule with identical vertices");
+}
+
+void hkpCapsuleShape::getSupportingVertexImpl(hkVector4 const & direction, hkpCdVertex & supportingVertexOut) const
+{
+    hkpCapsuleShape const * cs = this;
+    hkVector4 diff;
+    diff.setSub4(cs->m_vertexB, cs->m_vertexA);
+    float d = diff.dot3(direction);
+    int idx;
+    if (d < 0.0f)
+    {
+        static_cast<hkVector4 &>(supportingVertexOut) = cs->m_vertexA;
+        idx = 0;
+    }
+    else
+    {
+        static_cast<hkVector4 &>(supportingVertexOut) = cs->m_vertexB;
+        idx = 16;
+    }
+    supportingVertexOut.setInt24W(idx);
+}
+
+void hkpCapsuleShape::convertVertexIdsToVerticesImpl(unsigned short const * ids, int numIds, hkpCdVertex * verticesOut) const
+{
+    hkpCapsuleShape const * obj = this;
+    for (int i = numIds - 1; i >= 0; --i)
+    {
+        int id = ids[0];
+        *static_cast<hkVector4 *>(verticesOut) = *hkAddByteOffsetConst(obj->getVertices(), id);
+        verticesOut->setInt24W(id);
+        ++verticesOut;
+        ++ids;
+    }
+}
+
+void hkpCapsuleShape::getCentreImpl(hkVector4 & centreOut) const
+{
+    hkpCapsuleShape const * obj = this;
+    centreOut.setAdd4(obj->m_vertexA, obj->m_vertexB);
+    hkSimdReal half(0.5f);
+    centreOut.mul4(half);
+}
+
+void hkpCapsuleShape::getFirstVertex(hkVector4 & v) const
+{
+    v = getVertex(1);
+}
+
+int hkpCapsuleShape::getNumCollisionSpheresImpl() const
+{
+    return 2;
+}
+
+hkSphere const * hkpCapsuleShape::getCollisionSpheresImpl(hkSphere * sphereBuffer) const
+{
+    hkpCapsuleShape const * obj = this;
+    sphereBuffer[0].setPositionAndRadius(obj->m_vertexA);
+    sphereBuffer[1].setPositionAndRadius(obj->m_vertexB);
+    return sphereBuffer;
+}
+
+void hkpCapsuleShape::getAabbImpl(hkTransform const & localToWorld, float tolerance, hkAabb & out) const
+{
+    hkpCapsuleShape const * cs = this;
+    hkVector4 exp;
+    exp.setAll3(tolerance + cs->m_radius);
+    hkVector4 transVertices[2];
+    hkVector4Util::transformPoints(localToWorld, cs->getVertices(), 2, transVertices);
+    out.m_min.setMin4(transVertices[0], transVertices[1]);
+    out.m_min.sub4(exp);
+    out.m_max.setMax4(transVertices[0], transVertices[1]);
+    out.m_max.add4(exp);
+}
+
+void hkpCapsuleShape::closestInfLineSegInfLineSeg(hkVector4 const & A, hkVector4 const & dA, hkVector4 const & B, hkVector4 const & dB,
+    float & distSquared, float & t, float & u, hkVector4 & p, hkVector4 & q)
+{
+    hkLineSegmentUtil::ClosestPointInfLineInfLineResult result;
+    hkLineSegmentUtil::closestPointInfLineInfLine(A, dA, B, dB, result);
+    p = result.m_closestPointA;
+    q = result.m_closestPointB;
+    t = result.m_t;
+    u = result.m_u;
+    distSquared = result.m_distanceSquared;
+}
+
+void hkpCapsuleShape::closestPointLineSeg(hkVector4 const & A, hkVector4 const & B, hkVector4 const & B2, hkVector4 & pt)
+{
+    hkVector4 toA;
+    toA.setSub4(B, A);
+    hkVector4 bMinusA;
+    bMinusA.setSub4(B2, B);
+    float dot = bMinusA.dot3(toA);
+    float D2 = bMinusA.dot3(bMinusA);
+#line 178
+    HK_ASSERT2(0x58206027, D2 != 0.0f, "Length of segment B is zero");
+    float scale = -dot;
+    if (scale <= 0.0f)
+    {
+        pt = B;
+        return;
+    }
+    else if (scale >= D2)
+    {
+        pt = B2;
+        return;
+    }
+    else
+    {
+        scale /= D2;
+        pt.setAddMul4(B, bMinusA, scale);
+    }
+}
+
+hkBool hkpCapsuleShape::castRayImpl(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & results) const
+{
+    HK_MONITOR_TIMER("TtrcCapsule");
+    hkTimeFunctionHelper timer;
+    hkpCapsuleShape const * cs = this;
+    {
+        hkVector4 closest;
+        closestPointLineSeg(input.m_from, cs->getVertex(0), cs->getVertex(1), closest);
+        hkVector4 fromToClosest;
+        fromToClosest.setSub4(input.m_from, closest);
+        float dist2 = fromToClosest.lengthSquared3();
+        if (dist2 < cs->m_radius * cs->m_radius)
+        {
+            goto miss;
+        }
+
+        float bestD2 = 3.402820018375656e+38f;
+        hkVector4 dRayTmp;
+        dRayTmp.setSub4(input.m_to, input.m_from);
+        hkVector4 dc;
+        dc.setSub4(cs->getVertex(1), cs->getVertex(0));
+        float tMin;
+        float fracHit;
+        hkVector4 lineB;
+        hkVector4 closestB;
+        closestInfLineSegInfLineSeg(input.m_from, dRayTmp, cs->getVertex(0), dc, bestD2, tMin, fracHit, lineB, closestB);
+        if (bestD2 > cs->m_radius * cs->m_radius)
+        {
+            goto miss;
+        }
+
+        hkVector4 capNormal;
+        capNormal = dc;
+        float segLen2 = capNormal.lengthSquared3();
+        float lenAxis;
+        if (segLen2 > 1.1920928955078125e-07f)
+        {
+            lenAxis = capNormal.normalizeWithLength3();
+        }
+        else
+        {
+            lenAxis = 0.0f;
+            capNormal.setZero4();
+        }
+
+        hkVector4 perp;
+        reinterpret_cast<__vector4 &>(perp) = reinterpret_cast<__vector4 const &>(dRayTmp);
+        hkSimdReal dDot = perp.dot3(capNormal);
+        hkVector4 dRayPerp;
+        dRayPerp.setAddMul4(perp, capNormal, -dDot);
+        float orthoLenSq = dRayPerp.lengthSquared3();
+        float time;
+        if (orthoLenSq != 0.0f)
+        {
+            float dt = hkMath::sqrt((cs->m_radius * cs->m_radius - bestD2) / orthoLenSq);
+            time = tMin - dt;
+        }
+        else
+        {
+            time = -1.0f;
+        }
+
+        if (time >= results.m_hitFraction)
+        {
+            goto miss;
+        }
+
+        float startDot = cs->getVertex(0).dot3(capNormal);
+        hkVector4 hitCoordZ;
+        hitCoordZ.setInterpolate4(input.m_from, input.m_to, time);
+        float valDot = hitCoordZ.dot3(capNormal);
+        float hProj = valDot - startDot;
+        if (time >= 0.0f && hProj > 0.0f && hProj < lenAxis)
+        {
+            hkVector4 axisPt;
+            axisPt.setInterpolate4(cs->getVertex(0), cs->getVertex(1), hProj / lenAxis);
+            hkVector4 norm;
+            norm.setSub4(hitCoordZ, axisPt);
+            norm.normalize3();
+            results.m_normal = norm;
+            results.m_hitFraction = time;
+            results.m_extraInfo = HIT_BODY;
+            results.setKey(HK_INVALID_SHAPE_KEY);
+            return true;
+        }
+
+        {
+            float startDotF = input.m_from.dot3(capNormal);
+            float fProj = startDotF - startDot;
+            hkVector4 projPt;
+            projPt.setInterpolate4(cs->getVertex(0), cs->getVertex(1), fProj / lenAxis);
+            hkVector4 fToAxis;
+            fToAxis.setSub4(input.m_from, projPt);
+            if (time < 0.0f && fToAxis.lengthSquared3() > cs->m_radius * cs->m_radius)
+            {
+                goto miss;
+            }
+
+            hkpShapeRayCastInput subInput;
+            int endIdx = (hProj <= 0.0f) ? 0 : 1;
+            subInput.m_from.setSub4(input.m_from, cs->getVertex(endIdx));
+            subInput.m_to.setSub4(input.m_to, cs->getVertex(endIdx));
+            if (hkpSphereUtil::castRayUtil(cs->m_radius, subInput, results))
+            {
+                results.m_extraInfo = endIdx;
+                return true;
+            }
+            return false;
+        }
+    }
+miss:
+    return false;
+}
+
+void hkpCapsuleShape::calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const
+{
+    hkReferencedObject::calcContentStatistics(collector, &hkpConvexShapeClass);
+}
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Math/Vector/hkVector4Util.inl"
+
+void hkVector4Util::transformPoints(hkTransform const & t, hkVector4 const * vectorsIn, int numVectors, hkVector4 * vectorsOut)
+{
+#line 184
+    HK_ASSERT2(0xf0237abd, numVectors > 0, "At least one element required");
+    hkVector4Util::checkRegisters(0xf0000000);
+    hkTransform localTransform(t);
+    int i = numVectors - 1;
+    do
+    {
+        vectorsOut[i]._setTransformedPos(localTransform, vectorsIn[i]);
+    } while (--i >= 0);
+}
+
+hkSimdReal hkVector4::normalizeWithLength3()
+{
+    __vector4 l2 = __vmsum3fp(reinterpret_cast<__vector4 const &>(*this), reinterpret_cast<__vector4 const &>(*this));
+    __vector4 inv = lengthInverse3().getQuad();
+    inv = __vspltw(inv, 0);
+    reinterpret_cast<__vector4 &>(*this) = __vmulfp(reinterpret_cast<__vector4 const &>(*this), inv);
+    hkSimdReal length;
+    length.getQuad() = __vmulfp(inv, l2);
+    return length;
+}
+
+void hkSphere::setPositionAndRadius(hkVector4 const & value)
+{
+    m_pos = value;
+}
+
 /* ---------- private code */
 
 /* ---------- reverse engineering */
-
-// const hkpCapsuleShape::`RTTI Complete Object Locator'; // "??_R4hkpCapsuleShape@@6B@"
-// hkpCapsuleShape::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpCapsuleShape@@8"
-// hkpCapsuleShape::`RTTI Base Class Array'; // "??_R2hkpCapsuleShape@@8"
-// hkpCapsuleShape::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpCapsuleShape@@8"
-// class hkpCapsuleShape::`RTTI Type Descriptor'; // "??_R0?AVhkpCapsuleShape@@@8"
-
-// public: hkpCapsuleShape::hkpCapsuleShape(class hkVector4const &, class hkVector4const &, float);
-// public: virtual void hkpCapsuleShape::getSupportingVertexImpl(class hkVector4const &, class hkpCdVertex &) const;
-// public: virtual void hkpCapsuleShape::convertVertexIdsToVerticesImpl(unsigned short const *, int, class hkpCdVertex *) const;
-// public: virtual void hkpCapsuleShape::getCentreImpl(class hkVector4&) const;
-// public: virtual void hkpCapsuleShape::getFirstVertex(class hkVector4&) const;
-// public: virtual int hkpCapsuleShape::getNumCollisionSpheresImpl(void) const;
-// public: virtual class hkSphere const * hkpCapsuleShape::getCollisionSpheresImpl(class hkSphere *) const;
-// public: virtual void hkpCapsuleShape::getAabbImpl(class hkTransform const &, float, class hkAabb &) const;
-// public: static void hkpCapsuleShape::closestInfLineSegInfLineSeg(class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, float &, float &, float &, class hkVector4&, class hkVector4&);
-// public: static void hkpCapsuleShape::closestPointLineSeg(class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4&);
-// public: virtual class hkBool hkpCapsuleShape::castRayImpl(struct hkpShapeRayCastInput const &, struct hkpShapeRayCastOutput &) const;
-// public: virtual void hkpCapsuleShape::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const;
-// void hkVector4Util::transformPoints(class hkTransform const &, class hkVector4const *, int, class hkVector4*);
-// public: hkLineSegmentUtil::ClosestPointInfLineInfLineResult::ClosestPointInfLineInfLineResult(void);
-// class hkVector4const * hkAddByteOffsetConst<class hkVector4>(class hkVector4const *, long);
-// public: class hkSimdReal hkVector4::normalizeWithLength3(void);
-// public: void hkSphere::setPositionAndRadius(class hkVector4const &);
-
-//public: hkpCapsuleShape::hkpCapsuleShape(class hkVector4const &, class hkVector4const &, float)
-//{
-//    mangled_ppc("??0hkpCapsuleShape@@QAA@ABVhkVector4@@0M@Z");
-//};
-
-//public: virtual void hkpCapsuleShape::getSupportingVertexImpl(class hkVector4const &, class hkpCdVertex &) const
-//{
-//    mangled_ppc("?getSupportingVertexImpl@hkpCapsuleShape@@UBAXABVhkVector4@@AAVhkpCdVertex@@@Z");
-//};
-
-//public: virtual void hkpCapsuleShape::convertVertexIdsToVerticesImpl(unsigned short const *, int, class hkpCdVertex *) const
-//{
-//    mangled_ppc("?convertVertexIdsToVerticesImpl@hkpCapsuleShape@@UBAXPBGHPAVhkpCdVertex@@@Z");
-//};
-
-//public: virtual void hkpCapsuleShape::getCentreImpl(class hkVector4&) const
-//{
-//    mangled_ppc("?getCentreImpl@hkpCapsuleShape@@UBAXAAVhkVector4@@@Z");
-//};
-
-//public: virtual void hkpCapsuleShape::getFirstVertex(class hkVector4&) const
-//{
-//    mangled_ppc("?getFirstVertex@hkpCapsuleShape@@UBAXAAVhkVector4@@@Z");
-//};
-
-//public: virtual int hkpCapsuleShape::getNumCollisionSpheresImpl(void) const
-//{
-//    mangled_ppc("?getNumCollisionSpheresImpl@hkpCapsuleShape@@UBAHXZ");
-//};
-
-//public: virtual class hkSphere const * hkpCapsuleShape::getCollisionSpheresImpl(class hkSphere *) const
-//{
-//    mangled_ppc("?getCollisionSpheresImpl@hkpCapsuleShape@@UBAPBVhkSphere@@PAV2@@Z");
-//};
-
-//public: virtual void hkpCapsuleShape::getAabbImpl(class hkTransform const &, float, class hkAabb &) const
-//{
-//    mangled_ppc("?getAabbImpl@hkpCapsuleShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z");
-//};
-
-//public: static void hkpCapsuleShape::closestInfLineSegInfLineSeg(class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, float &, float &, float &, class hkVector4&, class hkVector4&)
-//{
-//    mangled_ppc("?closestInfLineSegInfLineSeg@hkpCapsuleShape@@SAXABVhkVector4@@000AAM11AAV2@2@Z");
-//};
-
-//public: static void hkpCapsuleShape::closestPointLineSeg(class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4&)
-//{
-//    mangled_ppc("?closestPointLineSeg@hkpCapsuleShape@@SAXABVhkVector4@@00AAV2@@Z");
-//};
-
-//public: virtual class hkBool hkpCapsuleShape::castRayImpl(struct hkpShapeRayCastInput const &, struct hkpShapeRayCastOutput &) const
-//{
-//    mangled_ppc("?castRayImpl@hkpCapsuleShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z");
-//};
-
-//public: virtual void hkpCapsuleShape::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const
-//{
-//    mangled_ppc("?calcContentStatistics@hkpCapsuleShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z");
-//};
-
-//void hkVector4Util::transformPoints(class hkTransform const &, class hkVector4const *, int, class hkVector4*)
-//{
-//    mangled_ppc("?transformPoints@hkVector4Util@@YAXABVhkTransform@@PBVhkVector4@@HPAV3@@Z");
-//};
-
-//public: hkLineSegmentUtil::ClosestPointInfLineInfLineResult::ClosestPointInfLineInfLineResult(void)
-//{
-//    mangled_ppc("??0ClosestPointInfLineInfLineResult@hkLineSegmentUtil@@QAA@XZ");
-//};
-
-//class hkVector4const * hkAddByteOffsetConst<class hkVector4>(class hkVector4const *, long)
-//{
-//    mangled_ppc("??$hkAddByteOffsetConst@VhkVector4@@@@YAPBVhkVector4@@PBV0@J@Z");
-//};
-
-//public: class hkSimdReal hkVector4::normalizeWithLength3(void)
-//{
-//    mangled_ppc("?normalizeWithLength3@hkVector4@@QAA?AVhkSimdReal@@XZ");
-//};
-
-//public: void hkSphere::setPositionAndRadius(class hkVector4const &)
-//{
-//    mangled_ppc("?setPositionAndRadius@hkSphere@@QAAXABVhkVector4@@@Z");
-//};
-

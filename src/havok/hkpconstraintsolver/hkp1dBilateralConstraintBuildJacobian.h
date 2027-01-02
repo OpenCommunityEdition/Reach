@@ -285,6 +285,7 @@ namespace hkJacobianBuilder
     void buildLinearAndRhs(hkpVelocityAccumulator const *, hkpVelocityAccumulator const *, hkVector4 const &, hkVector4 const &, hkVector4 const &, float, float, hkp1Lin2AngJacobian &);
     void buildLinearBegin(hkpVelocityAccumulator const *, hkpVelocityAccumulator const *, hkVector4 const &, hkVector4 const &, float, hkp1Lin2AngJacobian &);
     void buildLinearEnd(hkp1Lin2AngJacobian &, float, float);
+    void buildLinearEnd(hkp1Lin2AngJacobian &);
     void flush();
 }
 

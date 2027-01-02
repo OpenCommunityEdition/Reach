@@ -51,6 +51,7 @@ public:
     void subMul4(hkSimdReal const & scale, hkVector4 const & vector);
     void setReciprocal4(hkVector4 const & source);
     hkSimdReal horizontalAdd3() const;
+    hkSimdReal horizontalAdd4() const;
     float dot3fpu(hkVector4 const & other) const;
     class hkVector4Comparison compareLessThanZero4() const;
     hkVector4Comparison compareLessThanEqual4(hkVector4 const & other) const;

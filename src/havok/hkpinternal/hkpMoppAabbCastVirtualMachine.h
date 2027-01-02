@@ -17,6 +17,22 @@ class hkpCdPointCollector;
 class hkpMoppCode;
 struct hkpCollisionInput;
 
+struct hkpMoppAabbCastVirtualMachineQueryInt
+{
+    hkVector4 m_offset;
+    hkVector4 m_halfExtents;
+    float m_radius;
+    int m_shift;
+    float m_scale;
+    unsigned int m_primitiveOffset;
+    unsigned int m_properties[1];
+};
+
+struct hkpMoppAabbCastVirtualMachineQueryFloat
+{
+    hkVector4 m_pos;
+};
+
 class hkpMoppAabbCastVirtualMachine : public hkpMoppVirtualMachine
 {
 public:
@@ -36,6 +52,10 @@ public:
     void aabbCast(const hkpAabbCastInput & input, hkpCdPointCollector & collector, hkpCdPointCollector * startCollector);
 
 protected:
+    void queryRayOnTree(const hkpMoppAabbCastVirtualMachineQueryInt * queryInt, const unsigned char * code,
+        hkpMoppAabbCastVirtualMachineQueryFloat * const ray, int chunkOffset);
+    void addHit(unsigned int hitId, const unsigned int properties[], unsigned long flags);
+
     __declspec(align(16)) const hkpMoppCode * m_code;
     float m_scale;
     hkpShapeType m_shapeType;
@@ -54,4 +74,5 @@ protected:
 /* ---------- public code */
 
 #endif // __HKPMOPPAABBCASTVIRTUALMACHINE_H__
+
 

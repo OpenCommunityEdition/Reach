@@ -40,7 +40,32 @@ public:
 
     hkpCylinderShape(hkVector4 const & a, hkVector4 const & b, float radius, float convexRadius);
     explicit hkpCylinderShape(hkFinishLoadedObjectFlag flag);
+#ifndef __HKPCYLINDERSHAPE_H__
     virtual ~hkpCylinderShape();
+#endif
+    static void setNumberOfVirtualSideSegements(int numSegments);
+    void presetPerpendicularVector();
+    void setCylinderRadius(float radius);
+    virtual void calcContentStatistics(class hkStatisticsCollector * collector, hkClass const * cls) const;
+    virtual int calcSizeForSpu(CalcSizeForSpuInput const & input, int spuBufferSizeLeft) const;
+    virtual void getAabbImpl(class hkTransform const & localToWorld, float tolerance, class hkAabb & out) const;
+    virtual hkBool castRayImpl(struct hkpShapeRayCastInput const & input, struct hkpShapeRayCastOutput & results) const;
+    virtual int getNumCollisionSpheresImpl() const;
+    virtual class hkSphere const * getCollisionSpheresImpl(class hkSphere * sphereBuffer) const;
+    virtual void getFirstVertex(hkVector4 & v) const;
+    virtual void getSupportingVertexImpl(hkVector4 const & direction, class hkpCdVertex & supportingVertexOut) const;
+    virtual void convertVertexIdsToVerticesImpl(unsigned short const * ids, int numIds, class hkpCdVertex * verticesOut) const;
+    virtual void getCentreImpl(hkVector4 & centreOut) const;
+
+private:
+    static void initRoundUpThreshold();
+    void decodeVertexId(unsigned short code, hkVector4 & result) const;
+
+    static float s_virtualTesselationParameter;
+    static float s_virtualTesselationParameterInv;
+    static float s_intRoundUpThreshold;
+
+public:
 
     float m_cylRadius;
     float m_cylBaseRadiusFactorForHeightFieldCollisions;

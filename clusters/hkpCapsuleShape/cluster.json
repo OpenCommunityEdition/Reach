@@ -1,0 +1,138 @@
+{
+  "cluster": "hkpCapsuleShape",
+  "description": "havok/hkpcollide/hkpCapsuleShape.cpp (17 functions, 4124 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCapsuleShape.h",
+    "src/havok/hkpcollide/hkpCapsuleShapeClass.h",
+    "src/havok/hkpcollide/hkpCapsuleShapeInternal.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpCapsuleShape.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkpCapsuleShape@@QAA@ABVhkVector4@@0M@Z",
+      "symbol": "??0hkpCapsuleShape@@QAA@ABVhkVector4@@0M@Z",
+      "rva": "0x83f6a030",
+      "size_bytes": 360,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?getSupportingVertexImpl@hkpCapsuleShape@@UBAXABVhkVector4@@AAVhkpCdVertex@@@Z",
+      "symbol": "?getSupportingVertexImpl@hkpCapsuleShape@@UBAXABVhkVector4@@AAVhkpCdVertex@@@Z",
+      "rva": "0x83f6a198",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?convertVertexIdsToVerticesImpl@hkpCapsuleShape@@UBAXPBGHPAVhkpCdVertex@@@Z",
+      "symbol": "?convertVertexIdsToVerticesImpl@hkpCapsuleShape@@UBAXPBGHPAVhkpCdVertex@@@Z",
+      "rva": "0x83f6a250",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?getCentreImpl@hkpCapsuleShape@@UBAXAAVhkVector4@@@Z",
+      "symbol": "?getCentreImpl@hkpCapsuleShape@@UBAXAAVhkVector4@@@Z",
+      "rva": "0x83f6a308",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?getFirstVertex@hkpCapsuleShape@@UBAXAAVhkVector4@@@Z",
+      "symbol": "?getFirstVertex@hkpCapsuleShape@@UBAXAAVhkVector4@@@Z",
+      "rva": "0x83f6a370",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?getNumCollisionSpheresImpl@hkpCapsuleShape@@UBAHXZ",
+      "symbol": "?getNumCollisionSpheresImpl@hkpCapsuleShape@@UBAHXZ",
+      "rva": "0x83f6a3b0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?getCollisionSpheresImpl@hkpCapsuleShape@@UBAPBVhkSphere@@PAV2@@Z",
+      "symbol": "?getCollisionSpheresImpl@hkpCapsuleShape@@UBAPBVhkSphere@@PAV2@@Z",
+      "rva": "0x83f6a3c0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?getAabbImpl@hkpCapsuleShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "symbol": "?getAabbImpl@hkpCapsuleShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83f6a418",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?closestInfLineSegInfLineSeg@hkpCapsuleShape@@SAXABVhkVector4@@000AAM11AAV2@2@Z",
+      "symbol": "?closestInfLineSegInfLineSeg@hkpCapsuleShape@@SAXABVhkVector4@@000AAM11AAV2@2@Z",
+      "rva": "0x83f6a4d8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?closestPointLineSeg@hkpCapsuleShape@@SAXABVhkVector4@@00AAV2@@Z",
+      "symbol": "?closestPointLineSeg@hkpCapsuleShape@@SAXABVhkVector4@@00AAV2@@Z",
+      "rva": "0x83f6a580",
+      "size_bytes": 432,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?castRayImpl@hkpCapsuleShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?castRayImpl@hkpCapsuleShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x83f6a730",
+      "size_bytes": 1556,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpCapsuleShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpCapsuleShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x83f6ad48",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?transformPoints@hkVector4Util@@YAXABVhkTransform@@PBVhkVector4@@HPAV3@@Z",
+      "symbol": "?transformPoints@hkVector4Util@@YAXABVhkTransform@@PBVhkVector4@@HPAV3@@Z",
+      "rva": "0x83f6ad88",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "??0ClosestPointInfLineInfLineResult@hkLineSegmentUtil@@QAA@XZ",
+      "symbol": "??0ClosestPointInfLineInfLineResult@hkLineSegmentUtil@@QAA@XZ",
+      "rva": "0x83f6aeb8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@VhkVector4@@@@YAPBVhkVector4@@PBV0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@VhkVector4@@@@YAPBVhkVector4@@PBV0@J@Z",
+      "rva": "0x83f6af00",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?normalizeWithLength3@hkVector4@@QAA?AVhkSimdReal@@XZ",
+      "symbol": "?normalizeWithLength3@hkVector4@@QAA?AVhkSimdReal@@XZ",
+      "rva": "0x83f6af18",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    },
+    {
+      "name": "?setPositionAndRadius@hkSphere@@QAAXABVhkVector4@@@Z",
+      "symbol": "?setPositionAndRadius@hkSphere@@QAAXABVhkVector4@@@Z",
+      "rva": "0x83f6b040",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpCapsuleShape.cpp"
+    }
+  ]
+}

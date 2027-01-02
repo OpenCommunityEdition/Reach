@@ -25,6 +25,7 @@ namespace hkMath
     float cos(float angle);
     float max2(float a, float b);
     float min2(float a, float b);
+    float clamp(float value, float minVal, float maxVal);
 #ifndef __HAVOK_BASE_H__
     hkBool isFinite(float value);
     hkBool equal(float a, float b, float tolerance = 1e-5f);

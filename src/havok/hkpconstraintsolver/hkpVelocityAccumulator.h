@@ -13,6 +13,7 @@ public:
     void setFixed();
     hkVector4 & getCenterOfMassInWorld();
     hkRotation & getCoreFromWorldMatrix();
+    hkRotation const & getCoreFromWorldMatrix() const;
     hkpVelocityAccumulator();
     hkpVelocityAccumulator & operator=(hkpVelocityAccumulator const & other);
     hkVector4 const & getSumAngularVel() const;

@@ -1,0 +1,52 @@
+{
+  "cluster": "hkpMoppAabbCastVirtualMachine",
+  "description": "havok/hkpinternal/hkpMoppAabbCastVirtualMachine.cpp (5 functions, 9316 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpMoppAabbCastVirtualMachine.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpinternal/hkpMoppAabbCastVirtualMachine.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpinternal/hkpMoppAabbCastVirtualMachine.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?queryRayOnTree@hkpMoppAabbCastVirtualMachine@@IAAXPBUhkpMoppAabbCastVirtualMachineQueryInt@@PBEQAUhkpMoppAabbCastVirtualMachineQueryFloat@@H@Z",
+      "symbol": "?queryRayOnTree@hkpMoppAabbCastVirtualMachine@@IAAXPBUhkpMoppAabbCastVirtualMachineQueryInt@@PBEQAUhkpMoppAabbCastVirtualMachineQueryFloat@@H@Z",
+      "rva": "0x847f7c50",
+      "size_bytes": 7936,
+      "tu_file": "src/havok/hkpinternal/hkpMoppAabbCastVirtualMachine.cpp"
+    },
+    {
+      "name": "?aabbCast@hkpMoppAabbCastVirtualMachine@@QAAXABUhkpAabbCastInput@1@AAVhkpCdPointCollector@@PAV3@@Z",
+      "symbol": "?aabbCast@hkpMoppAabbCastVirtualMachine@@QAAXABUhkpAabbCastInput@1@AAVhkpCdPointCollector@@PAV3@@Z",
+      "rva": "0x847f9b50",
+      "size_bytes": 652,
+      "tu_file": "src/havok/hkpinternal/hkpMoppAabbCastVirtualMachine.cpp"
+    },
+    {
+      "name": "?addHit@hkpMoppAabbCastVirtualMachine@@IAAXIQBIK@Z",
+      "symbol": "?addHit@hkpMoppAabbCastVirtualMachine@@IAAXIQBIK@Z",
+      "rva": "0x847f9de0",
+      "size_bytes": 468,
+      "tu_file": "src/havok/hkpinternal/hkpMoppAabbCastVirtualMachine.cpp"
+    },
+    {
+      "name": "??4hkpMoppAabbCastVirtualMachineQueryInt@@QAAAAU0@ABU0@@Z",
+      "symbol": "??4hkpMoppAabbCastVirtualMachineQueryInt@@QAAAAU0@ABU0@@Z",
+      "rva": "0x847f9fb8",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkpinternal/hkpMoppAabbCastVirtualMachine.cpp"
+    },
+    {
+      "name": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "symbol": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "rva": "0x85026960",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpMoppAabbCastVirtualMachine.cpp"
+    }
+  ]
+}

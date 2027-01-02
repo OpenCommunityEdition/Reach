@@ -1,0 +1,38 @@
+{
+  "cluster": "jcdctmgr",
+  "description": "libjpeg/libjpeg/jcdctmgr.c (4 functions, 4400 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jcdctmgr.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_forward_dct",
+      "symbol": "jinit_forward_dct",
+      "rva": "0x84ce6e10",
+      "size_bytes": 184,
+      "tu_file": "src/libjpeg/libjpeg/jcdctmgr.c"
+    },
+    {
+      "name": "start_pass_fdctmgr",
+      "symbol": "start_pass_fdctmgr",
+      "rva": "0x84ce6ec8",
+      "size_bytes": 3268,
+      "tu_file": "src/libjpeg/libjpeg/jcdctmgr.c"
+    },
+    {
+      "name": "forward_DCT",
+      "symbol": "forward_DCT",
+      "rva": "0x84ce7b90",
+      "size_bytes": 564,
+      "tu_file": "src/libjpeg/libjpeg/jcdctmgr.c"
+    },
+    {
+      "name": "forward_DCT_float",
+      "symbol": "forward_DCT_float",
+      "rva": "0x84ce7dc8",
+      "size_bytes": 384,
+      "tu_file": "src/libjpeg/libjpeg/jcdctmgr.c"
+    }
+  ]
+}

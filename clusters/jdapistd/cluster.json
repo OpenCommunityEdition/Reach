@@ -1,0 +1,52 @@
+{
+  "cluster": "jdapistd",
+  "description": "libjpeg/libjpeg/jdapistd.c (6 functions, 2180 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdapistd.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jpeg_start_decompress",
+      "symbol": "jpeg_start_decompress",
+      "rva": "0x84cb81d8",
+      "size_bytes": 488,
+      "tu_file": "src/libjpeg/libjpeg/jdapistd.c"
+    },
+    {
+      "name": "output_pass_setup",
+      "symbol": "output_pass_setup",
+      "rva": "0x84cb83c0",
+      "size_bytes": 404,
+      "tu_file": "src/libjpeg/libjpeg/jdapistd.c"
+    },
+    {
+      "name": "jpeg_read_scanlines",
+      "symbol": "jpeg_read_scanlines",
+      "rva": "0x84cb8558",
+      "size_bytes": 344,
+      "tu_file": "src/libjpeg/libjpeg/jdapistd.c"
+    },
+    {
+      "name": "jpeg_read_raw_data",
+      "symbol": "jpeg_read_raw_data",
+      "rva": "0x84cb86b0",
+      "size_bytes": 424,
+      "tu_file": "src/libjpeg/libjpeg/jdapistd.c"
+    },
+    {
+      "name": "jpeg_start_output",
+      "symbol": "jpeg_start_output",
+      "rva": "0x84cb8858",
+      "size_bytes": 220,
+      "tu_file": "src/libjpeg/libjpeg/jdapistd.c"
+    },
+    {
+      "name": "jpeg_finish_output",
+      "symbol": "jpeg_finish_output",
+      "rva": "0x84cb8938",
+      "size_bytes": 300,
+      "tu_file": "src/libjpeg/libjpeg/jdapistd.c"
+    }
+  ]
+}

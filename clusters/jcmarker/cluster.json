@@ -1,0 +1,143 @@
+{
+  "cluster": "jcmarker",
+  "description": "libjpeg/libjpeg/jcmarker.c (19 functions, 4692 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jcmarker.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_marker_writer",
+      "symbol": "jinit_marker_writer",
+      "rva": "0x84cd09e8",
+      "size_bytes": 204,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "write_marker_header",
+      "symbol": "write_marker_header",
+      "rva": "0x84cd0ab8",
+      "size_bytes": 120,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "emit_marker",
+      "symbol": "emit_marker",
+      "rva": "0x84cd0b30",
+      "size_bytes": 60,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "emit_byte",
+      "symbol": "emit_byte",
+      "rva": "0x84cd0b70",
+      "size_bytes": 196,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "emit_2bytes",
+      "symbol": "emit_2bytes",
+      "rva": "0x84cd0c38",
+      "size_bytes": 72,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "write_marker_byte",
+      "symbol": "write_marker_byte",
+      "rva": "0x84cd0c80",
+      "size_bytes": 48,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "write_file_header",
+      "symbol": "write_file_header",
+      "rva": "0x84cd0cb0",
+      "size_bytes": 116,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "emit_jfif_app0",
+      "symbol": "emit_jfif_app0",
+      "rva": "0x84cd0d28",
+      "size_bytes": 220,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "emit_adobe_app14",
+      "symbol": "emit_adobe_app14",
+      "rva": "0x84cd0e08",
+      "size_bytes": 236,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "write_frame_header",
+      "symbol": "write_frame_header",
+      "rva": "0x84cd0ef8",
+      "size_bytes": 532,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "emit_dqt",
+      "symbol": "emit_dqt",
+      "rva": "0x84cd1110",
+      "size_bytes": 424,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "emit_sof",
+      "symbol": "emit_sof",
+      "rva": "0x84cd12b8",
+      "size_bytes": 380,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "write_scan_header",
+      "symbol": "write_scan_header",
+      "rva": "0x84cd1438",
+      "size_bytes": 336,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "emit_dht",
+      "symbol": "emit_dht",
+      "rva": "0x84cd1588",
+      "size_bytes": 452,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "emit_dac",
+      "symbol": "emit_dac",
+      "rva": "0x84cd1750",
+      "size_bytes": 524,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "emit_dri",
+      "symbol": "emit_dri",
+      "rva": "0x84cd1960",
+      "size_bytes": 72,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "emit_sos",
+      "symbol": "emit_sos",
+      "rva": "0x84cd19a8",
+      "size_bytes": 376,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "write_file_trailer",
+      "symbol": "write_file_trailer",
+      "rva": "0x84cd1b20",
+      "size_bytes": 44,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    },
+    {
+      "name": "write_tables_only",
+      "symbol": "write_tables_only",
+      "rva": "0x84cd1b50",
+      "size_bytes": 280,
+      "tu_file": "src/libjpeg/libjpeg/jcmarker.c"
+    }
+  ]
+}

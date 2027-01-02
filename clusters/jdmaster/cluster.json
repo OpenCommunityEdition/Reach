@@ -1,0 +1,66 @@
+{
+  "cluster": "jdmaster",
+  "description": "libjpeg/libjpeg/jdmaster.c (8 functions, 5948 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdmaster.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jpeg_calc_output_dimensions",
+      "symbol": "jpeg_calc_output_dimensions",
+      "rva": "0x84cb57e8",
+      "size_bytes": 2908,
+      "tu_file": "src/libjpeg/libjpeg/jdmaster.c"
+    },
+    {
+      "name": "use_merged_upsample",
+      "symbol": "use_merged_upsample",
+      "rva": "0x84cb6348",
+      "size_bytes": 428,
+      "tu_file": "src/libjpeg/libjpeg/jdmaster.c"
+    },
+    {
+      "name": "jpeg_new_colormap",
+      "symbol": "jpeg_new_colormap",
+      "rva": "0x84cb64f8",
+      "size_bytes": 264,
+      "tu_file": "src/libjpeg/libjpeg/jdmaster.c"
+    },
+    {
+      "name": "jinit_master_decompress",
+      "symbol": "jinit_master_decompress",
+      "rva": "0x84cb6600",
+      "size_bytes": 132,
+      "tu_file": "src/libjpeg/libjpeg/jdmaster.c"
+    },
+    {
+      "name": "master_selection",
+      "symbol": "master_selection",
+      "rva": "0x84cb6688",
+      "size_bytes": 1076,
+      "tu_file": "src/libjpeg/libjpeg/jdmaster.c"
+    },
+    {
+      "name": "prepare_range_limit_table",
+      "symbol": "prepare_range_limit_table",
+      "rva": "0x84cb6ac0",
+      "size_bytes": 284,
+      "tu_file": "src/libjpeg/libjpeg/jdmaster.c"
+    },
+    {
+      "name": "prepare_for_output_pass",
+      "symbol": "prepare_for_output_pass",
+      "rva": "0x84cb6be0",
+      "size_bytes": 752,
+      "tu_file": "src/libjpeg/libjpeg/jdmaster.c"
+    },
+    {
+      "name": "finish_output_pass",
+      "symbol": "finish_output_pass",
+      "rva": "0x84cb6ed0",
+      "size_bytes": 104,
+      "tu_file": "src/libjpeg/libjpeg/jdmaster.c"
+    }
+  ]
+}

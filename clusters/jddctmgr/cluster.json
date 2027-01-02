@@ -1,0 +1,24 @@
+{
+  "cluster": "jddctmgr",
+  "description": "libjpeg/libjpeg/jddctmgr.c (2 functions, 2580 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jddctmgr.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_inverse_dct",
+      "symbol": "jinit_inverse_dct",
+      "rva": "0x84cc9218",
+      "size_bytes": 252,
+      "tu_file": "src/libjpeg/libjpeg/jddctmgr.c"
+    },
+    {
+      "name": "start_pass",
+      "symbol": "start_pass",
+      "rva": "0x84cc9318",
+      "size_bytes": 2328,
+      "tu_file": "src/libjpeg/libjpeg/jddctmgr.c"
+    }
+  ]
+}

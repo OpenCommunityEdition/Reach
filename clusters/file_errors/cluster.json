@@ -1,0 +1,52 @@
+{
+  "cluster": "file_errors",
+  "description": "source/foundation/baselib/files/file_errors.cpp (6 functions, 1284 bytes of .text)",
+  "tus": [
+    "src/source/foundation/baselib/files/file_errors.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "?file_errors_suppress_push@@YAXXZ",
+      "symbol": "?file_errors_suppress_push@@YAXXZ",
+      "rva": "0x83753378",
+      "size_bytes": 32,
+      "tu_file": "src/source/foundation/baselib/files/file_errors.cpp"
+    },
+    {
+      "name": "?file_errors_suppress_pop@@YAXXZ",
+      "symbol": "?file_errors_suppress_pop@@YAXXZ",
+      "rva": "0x83753398",
+      "size_bytes": 140,
+      "tu_file": "src/source/foundation/baselib/files/file_errors.cpp"
+    },
+    {
+      "name": "?file_errors_suppressed@@YA_NXZ",
+      "symbol": "?file_errors_suppressed@@YA_NXZ",
+      "rva": "0x83753428",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/files/file_errors.cpp"
+    },
+    {
+      "name": "?file_error@@YAXPBDW4e_file_error_mode@@PBUs_file_accessor@@@Z",
+      "symbol": "?file_error@@YAXPBDW4e_file_error_mode@@PBUs_file_accessor@@@Z",
+      "rva": "0x83753460",
+      "size_bytes": 488,
+      "tu_file": "src/source/foundation/baselib/files/file_errors.cpp"
+    },
+    {
+      "name": "?file_utility_error@@YAXPBDW4e_file_error_mode@@PBVc_file_path@@2@Z",
+      "symbol": "?file_utility_error@@YAXPBDW4e_file_error_mode@@PBVc_file_path@@2@Z",
+      "rva": "0x83753648",
+      "size_bytes": 564,
+      "tu_file": "src/source/foundation/baselib/files/file_errors.cpp"
+    },
+    {
+      "name": "?max_length@?$s_static_string@$0EAA@@@SAJXZ",
+      "symbol": "?max_length@?$s_static_string@$0EAA@@@SAJXZ",
+      "rva": "0x83753880",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/files/file_errors.cpp"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "cluster": "game_engine_communication_sound_definitions",
+  "description": "source/omaha/game/game_engine_communication_sound_definitions.cpp (4 functions, 540 bytes of .text)",
+  "tus": [
+    "src/source/omaha/game/game_engine_communication_sound_definitions.cpp"
+  ],
+  "headers": [
+    "src/source/omaha/game/game_engine_communication_sound_definitions.h"
+  ],
+  "functions": [
+    {
+      "name": "?communication_get_sound_definition_index@@YAJW4e_communication_sound@@@Z",
+      "symbol": "?communication_get_sound_definition_index@@YAJW4e_communication_sound@@@Z",
+      "rva": "0x833aea00",
+      "size_bytes": 164,
+      "tu_file": "src/source/omaha/game/game_engine_communication_sound_definitions.cpp"
+    },
+    {
+      "name": "?communication_get_location_sound_index@@YAJPBV?$c_static_wchar_string@$0CA@@@@Z",
+      "symbol": "?communication_get_location_sound_index@@YAJPBV?$c_static_wchar_string@$0CA@@@@Z",
+      "rva": "0x833aeaa8",
+      "size_bytes": 256,
+      "tu_file": "src/source/omaha/game/game_engine_communication_sound_definitions.cpp"
+    },
+    {
+      "name": "??__Ecommunication_sounds_struct_definition_vtable_shim@@YAXXZ",
+      "symbol": "??__Ecommunication_sounds_struct_definition_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1ad0",
+      "size_bytes": 56,
+      "tu_file": "src/source/omaha/game/game_engine_communication_sound_definitions.cpp"
+    },
+    {
+      "name": "??__Elegacy_communication_sounds_vtable_shim@@YAXXZ",
+      "symbol": "??__Elegacy_communication_sounds_vtable_shim@@YAXXZ",
+      "rva": "0x84fc1b08",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/game/game_engine_communication_sound_definitions.cpp"
+    }
+  ]
+}

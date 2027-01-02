@@ -1,0 +1,87 @@
+{
+  "cluster": "jdhuff",
+  "description": "libjpeg/libjpeg/jdhuff.c (11 functions, 12500 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdhuff.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_huff_decoder",
+      "symbol": "jinit_huff_decoder",
+      "rva": "0x84cc4100",
+      "size_bytes": 444,
+      "tu_file": "src/libjpeg/libjpeg/jdhuff.c"
+    },
+    {
+      "name": "start_pass_huff_decoder",
+      "symbol": "start_pass_huff_decoder",
+      "rva": "0x84cc42c0",
+      "size_bytes": 1936,
+      "tu_file": "src/libjpeg/libjpeg/jdhuff.c"
+    },
+    {
+      "name": "jpeg_make_d_derived_tbl",
+      "symbol": "jpeg_make_d_derived_tbl",
+      "rva": "0x84cc4a50",
+      "size_bytes": 1416,
+      "tu_file": "src/libjpeg/libjpeg/jdhuff.c"
+    },
+    {
+      "name": "decode_mcu_DC_first",
+      "symbol": "decode_mcu_DC_first",
+      "rva": "0x84cc4fd8",
+      "size_bytes": 1176,
+      "tu_file": "src/libjpeg/libjpeg/jdhuff.c"
+    },
+    {
+      "name": "jpeg_fill_bit_buffer",
+      "symbol": "jpeg_fill_bit_buffer",
+      "rva": "0x84cc5470",
+      "size_bytes": 636,
+      "tu_file": "src/libjpeg/libjpeg/jdhuff.c"
+    },
+    {
+      "name": "jpeg_huff_decode",
+      "symbol": "jpeg_huff_decode",
+      "rva": "0x84cc56f0",
+      "size_bytes": 520,
+      "tu_file": "src/libjpeg/libjpeg/jdhuff.c"
+    },
+    {
+      "name": "process_restart",
+      "symbol": "process_restart",
+      "rva": "0x84cc58f8",
+      "size_bytes": 276,
+      "tu_file": "src/libjpeg/libjpeg/jdhuff.c"
+    },
+    {
+      "name": "decode_mcu_AC_first",
+      "symbol": "decode_mcu_AC_first",
+      "rva": "0x84cc5a10",
+      "size_bytes": 1228,
+      "tu_file": "src/libjpeg/libjpeg/jdhuff.c"
+    },
+    {
+      "name": "decode_mcu_DC_refine",
+      "symbol": "decode_mcu_DC_refine",
+      "rva": "0x84cc5ee0",
+      "size_bytes": 488,
+      "tu_file": "src/libjpeg/libjpeg/jdhuff.c"
+    },
+    {
+      "name": "decode_mcu_AC_refine",
+      "symbol": "decode_mcu_AC_refine",
+      "rva": "0x84cc60c8",
+      "size_bytes": 1948,
+      "tu_file": "src/libjpeg/libjpeg/jdhuff.c"
+    },
+    {
+      "name": "decode_mcu",
+      "symbol": "decode_mcu",
+      "rva": "0x84cc6868",
+      "size_bytes": 2432,
+      "tu_file": "src/libjpeg/libjpeg/jdhuff.c"
+    }
+  ]
+}

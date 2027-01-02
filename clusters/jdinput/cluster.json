@@ -1,0 +1,66 @@
+{
+  "cluster": "jdinput",
+  "description": "libjpeg/libjpeg/jdinput.c (8 functions, 3136 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdinput.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_input_controller",
+      "symbol": "jinit_input_controller",
+      "rva": "0x84cba578",
+      "size_bytes": 180,
+      "tu_file": "src/libjpeg/libjpeg/jdinput.c"
+    },
+    {
+      "name": "start_input_pass",
+      "symbol": "start_input_pass",
+      "rva": "0x84cba630",
+      "size_bytes": 120,
+      "tu_file": "src/libjpeg/libjpeg/jdinput.c"
+    },
+    {
+      "name": "per_scan_setup",
+      "symbol": "per_scan_setup",
+      "rva": "0x84cba6a8",
+      "size_bytes": 896,
+      "tu_file": "src/libjpeg/libjpeg/jdinput.c"
+    },
+    {
+      "name": "latch_quant_tables",
+      "symbol": "latch_quant_tables",
+      "rva": "0x84cbaa28",
+      "size_bytes": 324,
+      "tu_file": "src/libjpeg/libjpeg/jdinput.c"
+    },
+    {
+      "name": "finish_input_pass",
+      "symbol": "finish_input_pass",
+      "rva": "0x84cbab70",
+      "size_bytes": 28,
+      "tu_file": "src/libjpeg/libjpeg/jdinput.c"
+    },
+    {
+      "name": "consume_markers",
+      "symbol": "consume_markers",
+      "rva": "0x84cbab90",
+      "size_bytes": 376,
+      "tu_file": "src/libjpeg/libjpeg/jdinput.c"
+    },
+    {
+      "name": "initial_setup",
+      "symbol": "initial_setup",
+      "rva": "0x84cbad08",
+      "size_bytes": 1056,
+      "tu_file": "src/libjpeg/libjpeg/jdinput.c"
+    },
+    {
+      "name": "reset_input_controller",
+      "symbol": "reset_input_controller",
+      "rva": "0x84cbb128",
+      "size_bytes": 156,
+      "tu_file": "src/libjpeg/libjpeg/jdinput.c"
+    }
+  ]
+}

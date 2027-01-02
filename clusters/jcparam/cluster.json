@@ -1,0 +1,108 @@
+{
+  "cluster": "jcparam",
+  "description": "libjpeg/libjpeg/jcparam.c (14 functions, 5384 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jcparam.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jpeg_add_quant_table",
+      "symbol": "jpeg_add_quant_table",
+      "rva": "0x84cb8a68",
+      "size_bytes": 456,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "jpeg_default_qtables",
+      "symbol": "jpeg_default_qtables",
+      "rva": "0x84cb8c30",
+      "size_bytes": 100,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "jpeg_set_linear_quality",
+      "symbol": "jpeg_set_linear_quality",
+      "rva": "0x84cb8c98",
+      "size_bytes": 96,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "jpeg_quality_scaling",
+      "symbol": "jpeg_quality_scaling",
+      "rva": "0x84cb8cf8",
+      "size_bytes": 104,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "jpeg_set_quality",
+      "symbol": "jpeg_set_quality",
+      "rva": "0x84cb8d60",
+      "size_bytes": 68,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "jpeg_set_defaults",
+      "symbol": "jpeg_set_defaults",
+      "rva": "0x84cb8da8",
+      "size_bytes": 552,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "std_huff_tables",
+      "symbol": "std_huff_tables",
+      "rva": "0x84cb8fd0",
+      "size_bytes": 160,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "add_huff_table",
+      "symbol": "add_huff_table",
+      "rva": "0x84cb9070",
+      "size_bytes": 272,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "jpeg_default_colorspace",
+      "symbol": "jpeg_default_colorspace",
+      "rva": "0x84cb9180",
+      "size_bytes": 228,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "jpeg_set_colorspace",
+      "symbol": "jpeg_set_colorspace",
+      "rva": "0x84cb9268",
+      "size_bytes": 1956,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "jpeg_simple_progression",
+      "symbol": "jpeg_simple_progression",
+      "rva": "0x84cb9a10",
+      "size_bytes": 880,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "fill_a_scan",
+      "symbol": "fill_a_scan",
+      "rva": "0x84cb9d80",
+      "size_bytes": 116,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "fill_scans",
+      "symbol": "fill_scans",
+      "rva": "0x84cb9df8",
+      "size_bytes": 160,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    },
+    {
+      "name": "fill_dc_scans",
+      "symbol": "fill_dc_scans",
+      "rva": "0x84cb9e98",
+      "size_bytes": 236,
+      "tu_file": "src/libjpeg/libjpeg/jcparam.c"
+    }
+  ]
+}

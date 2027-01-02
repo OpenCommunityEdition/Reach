@@ -1,0 +1,24 @@
+{
+  "cluster": "sound_manager_events",
+  "description": "source/omaha/sound/sound_manager_events.cpp (2 functions, 1004 bytes of .text)",
+  "tus": [
+    "src/source/omaha/sound/sound_manager_events.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "?sound_manager_event_fire@@YAXJPBUs_sound_permutation@@FW4sound_manager_event_type@@J@Z",
+      "symbol": "?sound_manager_event_fire@@YAXJPBUs_sound_permutation@@FW4sound_manager_event_type@@J@Z",
+      "rva": "0x8332e528",
+      "size_bytes": 940,
+      "tu_file": "src/source/omaha/sound/sound_manager_events.cpp"
+    },
+    {
+      "name": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "symbol": "??__Ek_indentity_azimuth_image@@YAXXZ",
+      "rva": "0x84fb6240",
+      "size_bytes": 64,
+      "tu_file": "src/source/omaha/sound/sound_manager_events.cpp"
+    }
+  ]
+}

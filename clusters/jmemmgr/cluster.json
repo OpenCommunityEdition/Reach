@@ -1,0 +1,115 @@
+{
+  "cluster": "jmemmgr",
+  "description": "libjpeg/libjpeg/jmemmgr.c (15 functions, 7668 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jmemmgr.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_memory_mgr",
+      "symbol": "jinit_memory_mgr",
+      "rva": "0x84cbf6f8",
+      "size_bytes": 608,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "alloc_small",
+      "symbol": "alloc_small",
+      "rva": "0x84cbf958",
+      "size_bytes": 744,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "out_of_memory",
+      "symbol": "out_of_memory",
+      "rva": "0x84cbfc40",
+      "size_bytes": 92,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "alloc_large",
+      "symbol": "alloc_large",
+      "rva": "0x84cbfca0",
+      "size_bytes": 376,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "alloc_sarray",
+      "symbol": "alloc_sarray",
+      "rva": "0x84cbfe18",
+      "size_bytes": 412,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "alloc_barray",
+      "symbol": "alloc_barray",
+      "rva": "0x84cbffb8",
+      "size_bytes": 424,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "request_virt_sarray",
+      "symbol": "request_virt_sarray",
+      "rva": "0x84cc0160",
+      "size_bytes": 256,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "request_virt_barray",
+      "symbol": "request_virt_barray",
+      "rva": "0x84cc0260",
+      "size_bytes": 256,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "realize_virt_arrays",
+      "symbol": "realize_virt_arrays",
+      "rva": "0x84cc0360",
+      "size_bytes": 1036,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "access_virt_sarray",
+      "symbol": "access_virt_sarray",
+      "rva": "0x84cc0770",
+      "size_bytes": 796,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "do_sarray_io",
+      "symbol": "do_sarray_io",
+      "rva": "0x84cc0a90",
+      "size_bytes": 536,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "access_virt_barray",
+      "symbol": "access_virt_barray",
+      "rva": "0x84cc0ca8",
+      "size_bytes": 800,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "do_barray_io",
+      "symbol": "do_barray_io",
+      "rva": "0x84cc0fc8",
+      "size_bytes": 540,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "free_pool",
+      "symbol": "free_pool",
+      "rva": "0x84cc11e8",
+      "size_bytes": 668,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    },
+    {
+      "name": "self_destruct",
+      "symbol": "self_destruct",
+      "rva": "0x84cc1488",
+      "size_bytes": 124,
+      "tu_file": "src/libjpeg/libjpeg/jmemmgr.c"
+    }
+  ]
+}

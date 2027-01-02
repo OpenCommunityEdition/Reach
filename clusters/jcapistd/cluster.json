@@ -1,0 +1,37 @@
+{
+  "cluster": "jcapistd",
+  "description": "libjpeg/libjpeg/jcapistd.c (3 functions, 1152 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jcapistd.c"
+  ],
+  "headers": [
+    "src/libjpeg/jdct.h",
+    "src/libjpeg/jerror.h",
+    "src/libjpeg/jinclude.h",
+    "src/libjpeg/jmemsys.h",
+    "src/libjpeg/jpegint.h"
+  ],
+  "functions": [
+    {
+      "name": "jpeg_start_compress",
+      "symbol": "jpeg_start_compress",
+      "rva": "0x84cb7a68",
+      "size_bytes": 260,
+      "tu_file": "src/libjpeg/libjpeg/jcapistd.c"
+    },
+    {
+      "name": "jpeg_write_scanlines",
+      "symbol": "jpeg_write_scanlines",
+      "rva": "0x84cb7b70",
+      "size_bytes": 428,
+      "tu_file": "src/libjpeg/libjpeg/jcapistd.c"
+    },
+    {
+      "name": "jpeg_write_raw_data",
+      "symbol": "jpeg_write_raw_data",
+      "rva": "0x84cb7d20",
+      "size_bytes": 464,
+      "tu_file": "src/libjpeg/libjpeg/jcapistd.c"
+    }
+  ]
+}

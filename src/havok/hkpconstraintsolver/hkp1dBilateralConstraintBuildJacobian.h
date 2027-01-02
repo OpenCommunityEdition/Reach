@@ -71,6 +71,8 @@ class hkp2AngJacobian
 public:
     float getInvJacDiag() const;
     void setInvJacDiag(float value);
+    void setAngularRhs(float value);
+    float getAngularDiag(hkpVelocityAccumulator const & a, hkpVelocityAccumulator const & b) const;
 
     hkVector4 m_angular0;
     hkVector4 m_angular1;
@@ -282,6 +284,7 @@ namespace hkJacobianBuilder
     void initBuilder(hkpVelocityAccumulator const *, hkpVelocityAccumulator const *, float);
     void buildAngularBegin(hkpVelocityAccumulator const *, hkpVelocityAccumulator const *, hkVector4 const &, float, hkp2AngJacobian &);
     void buildAngularEnd(hkp2AngJacobian &, float, float);
+    void buildAngularEnd(hkp2AngJacobian &);
     void buildLinearAndRhs(hkpVelocityAccumulator const *, hkpVelocityAccumulator const *, hkVector4 const &, hkVector4 const &, hkVector4 const &, float, float, hkp1Lin2AngJacobian &);
     void buildLinearBegin(hkpVelocityAccumulator const *, hkpVelocityAccumulator const *, hkVector4 const &, hkVector4 const &, float, hkp1Lin2AngJacobian &);
     void buildLinearEnd(hkp1Lin2AngJacobian &, float, float);

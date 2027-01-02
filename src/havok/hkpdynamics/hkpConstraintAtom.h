@@ -85,6 +85,7 @@ public:
 
 struct hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 0; }
     hkpConstraintAtom * next() const { return const_cast<hkpSetLocalTranslationsConstraintAtom *>(this + 1); }
 
     hkpSetLocalTranslationsConstraintAtom();
@@ -111,6 +112,7 @@ struct hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom
 
 struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 3; }
     hkpConstraintAtom * next() const { return const_cast<hkpBallSocketConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -139,6 +141,7 @@ struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
 
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 0; }
     hkpConstraintAtom * next() const { return const_cast<hkpSetLocalTransformsConstraintAtom *>(this + 1); }
 
     hkpSetLocalTransformsConstraintAtom();
@@ -165,6 +168,7 @@ struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
 
 struct hkpLinConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 1; }
     hkpConstraintAtom * next() const { return const_cast<hkpLinConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -221,6 +225,7 @@ struct hkpBridgeConstraintAtom : public hkpConstraintAtom
         }
     }
     void init(hkpConstraintData * data);
+    int numSolverResults() const { return 100000; }
 
     BuildJacobianFunc m_buildJacobianFunc;
     hkpConstraintData * m_constraintData;
@@ -253,6 +258,7 @@ struct hkpBridgeAtoms
 
 struct hkpLinMotorConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 1; }
     hkpConstraintAtom * next() const { return const_cast<hkpLinMotorConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -283,6 +289,7 @@ struct hkpLinMotorConstraintAtom : public hkpConstraintAtom
 
 struct hkpLinFrictionConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 1; }
     hkpConstraintAtom * next() const { return const_cast<hkpLinFrictionConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -310,6 +317,7 @@ struct hkpLinFrictionConstraintAtom : public hkpConstraintAtom
 
 struct hkpAngConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return m_numConstrainedAxes; }
     hkpConstraintAtom * next() const { return const_cast<hkpAngConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -336,6 +344,7 @@ struct hkpAngConstraintAtom : public hkpConstraintAtom
 
 struct hkpLinLimitConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 1; }
     hkpConstraintAtom * next() const { return const_cast<hkpLinLimitConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -363,6 +372,7 @@ struct hkpLinLimitConstraintAtom : public hkpConstraintAtom
 
 struct hkpAngMotorConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 1; }
     hkpConstraintAtom * next() const { return const_cast<hkpAngMotorConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -394,6 +404,7 @@ struct hkpAngMotorConstraintAtom : public hkpConstraintAtom
 
 struct hkpAngFrictionConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return m_numFrictionAxes; }
     hkpConstraintAtom * next() const { return const_cast<hkpAngFrictionConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -422,6 +433,7 @@ struct hkpAngFrictionConstraintAtom : public hkpConstraintAtom
 
 struct hkpAngLimitConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 1; }
     hkpConstraintAtom * next() const { return const_cast<hkpAngLimitConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -451,6 +463,7 @@ struct hkpAngLimitConstraintAtom : public hkpConstraintAtom
 
 struct hkp2dAngConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 2; }
     hkpConstraintAtom * next() const { return const_cast<hkp2dAngConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -477,6 +490,7 @@ struct hkp2dAngConstraintAtom : public hkpConstraintAtom
 
 struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 0; }
     hkpConstraintAtom * next() const { return const_cast<hkpSetLocalRotationsConstraintAtom *>(this + 1); }
 
     hkpSetLocalRotationsConstraintAtom();
@@ -502,6 +516,7 @@ struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom
 
 struct hkpPulleyConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 1; }
     hkpConstraintAtom * next() const { return const_cast<hkpPulleyConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -531,6 +546,7 @@ struct hkpPulleyConstraintAtom : public hkpConstraintAtom
 
 struct hkpStiffSpringConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 1; }
     hkpConstraintAtom * next() const { return const_cast<hkpStiffSpringConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -557,6 +573,7 @@ struct hkpStiffSpringConstraintAtom : public hkpConstraintAtom
 
 struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 1; }
     hkpConstraintAtom * next() const { return const_cast<hkpTwistLimitConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -587,6 +604,7 @@ struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom
 
 struct hkpConeLimitConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 1; }
     hkpConstraintAtom * next() const { return const_cast<hkpConeLimitConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -625,6 +643,7 @@ struct hkpConeLimitConstraintAtom : public hkpConstraintAtom
 
 struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 3; }
     hkpConstraintAtom * next() const { return const_cast<hkpRagdollMotorConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -654,6 +673,7 @@ struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom
 
 struct hkpLinSoftConstraintAtom : public hkpConstraintAtom
 {
+    int numSolverResults() const { return 1; }
     hkpConstraintAtom * next() const { return const_cast<hkpLinSoftConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
@@ -755,6 +775,7 @@ struct hkpSoftContactModifierConstraintAtom : public hkpModifierConstraintAtom
     void collisionResponseEndCallback(hkContactPoint const & cp, float impulseApplied, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
 
     int getConstraintInfo(hkpConstraintInfo & info) const;
+    int numSolverResults() const { return 0; }
 
     float m_tau;
     float m_maxAcceleration;
@@ -785,6 +806,7 @@ struct hkpMassChangerModifierConstraintAtom : public hkpModifierConstraintAtom
     void collisionResponseEndCallback(hkContactPoint const & cp, float impulseApplied, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
 
     int getConstraintInfo(hkpConstraintInfo & info) const;
+    int numSolverResults() const { return 0; }
 
     hkVector4 m_factorA;
     hkVector4 m_factorB;
@@ -829,6 +851,7 @@ struct hkpCenterOfMassChangerModifierConstraintAtom : public hkpModifierConstrai
     void collisionResponseEndCallback(hkContactPoint const & cp, float impulseApplied, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
 
     int getConstraintInfo(hkpConstraintInfo & info) const;
+    int numSolverResults() const { return 0; }
 
     hkVector4 m_displacementA;
     hkVector4 m_displacementB;
@@ -854,6 +877,7 @@ struct hkpMovingSurfaceModifierConstraintAtom : public hkpModifierConstraintAtom
     }
 
     hkVector4 & getVelocity();
+    hkVector4 const & getVelocity() const { return m_velocity; }
 
     static hkClass const & staticClass();
     static void * operator new(unsigned int n, void * storage)
@@ -875,6 +899,7 @@ struct hkpMovingSurfaceModifierConstraintAtom : public hkpModifierConstraintAtom
     void collisionResponseEndCallback(hkContactPoint const & cp, float impulseApplied, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
 
     int getConstraintInfo(hkpConstraintInfo & info) const;
+    int numSolverResults() const { return 0; }
 
     hkVector4 m_velocity;
 };
@@ -936,6 +961,7 @@ struct hkpViscousSurfaceModifierConstraintAtom : public hkpModifierConstraintAto
     }
     explicit hkpViscousSurfaceModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     int getConstraintInfo(hkpConstraintInfo & info) const;
+    int numSolverResults() const { return 0; }
 };
 
 struct hkpIgnoreModifierConstraintAtom : public hkpModifierConstraintAtom
@@ -973,6 +999,7 @@ struct hkpIgnoreModifierConstraintAtom : public hkpModifierConstraintAtom
     }
     explicit hkpIgnoreModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     int getConstraintInfo(hkpConstraintInfo & info) const;
+    int numSolverResults() const { return 0; }
 };
 
 /* ---------- prototypes */

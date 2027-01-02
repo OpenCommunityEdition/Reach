@@ -15,6 +15,7 @@ public:
     hkRotation & getCoreFromWorldMatrix();
     hkRotation const & getCoreFromWorldMatrix() const;
     hkpVelocityAccumulator();
+    hkpVelocityAccumulator(hkpVelocityAccumulator const & other);
     hkpVelocityAccumulator & operator=(hkpVelocityAccumulator const & other);
     hkVector4 const & getSumAngularVel() const;
     hkVector4 const & getSumLinearVel() const;

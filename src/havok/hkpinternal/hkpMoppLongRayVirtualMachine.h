@@ -28,7 +28,7 @@ public:
     void queryLongRay(hkpShapeContainer const * container, hkpMoppCode const * code, hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector);
 
 protected:
-    void queryRayOnTree(QueryInt const * query, unsigned char const * code, QueryFloat * queryFloat, int chunkOffset);
+    void queryRayOnTree(QueryInt const * query, unsigned char const * code, QueryFloat * const queryFloat, int chunkOffset);
     void addHit(unsigned int primitiveId, unsigned int const properties[]);
     void queryLongRaySub(hkpMoppCode const * code, hkpShapeRayCastInput const & input);
 
@@ -49,6 +49,22 @@ protected:
 /* ---------- globals */
 
 /* ---------- public code */
+
+#ifdef HK_MOPPLONGRAYVM_INTERNAL
+struct hkpMoppLongRayVirtualMachine::QueryInt
+{
+    hkVector4 m_offset;
+    int m_shift;
+    float m_scale;
+    unsigned int m_primitiveOffset;
+    unsigned int m_properties[1];
+};
+
+struct hkpMoppLongRayVirtualMachine::QueryFloat
+{
+    hkVector4 m_p[2];
+};
+#endif
 
 #endif // __HKPMOPPLONGRAYVIRTUALMACHINE_H__
 

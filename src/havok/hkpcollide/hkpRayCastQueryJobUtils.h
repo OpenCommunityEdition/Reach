@@ -5,6 +5,7 @@
 /* ---------- headers */
 
 #include "havok/hkbase/hkBaseTypes.h"
+#include "havok/hkinternal/hkKdTreeUtils.h"
 
 /* ---------- constants */
 
@@ -14,11 +15,19 @@ class hkSemaphore;
 class hkpCollidable;
 struct hkKdTreeProjectedEntry;
 struct hkpKdTreeBuildSetupJob;
+struct hkpWorldRayCastInput;
+
+namespace hkAabbTreeData
+{
+    struct hkAabbTreeAabb;
+    struct hkAabbTreeAabb16;
+}
 
 class hkKdTreeRayCastJobUtil
 {
 public:
     static void initializeBuildSetupJobs(hkpCollidable const * * collidables, int numCollidables, hkKdTreeProjectedEntry * projectedEntries, hkSemaphore * semaphore, int numJobs, hkpKdTreeBuildSetupJob * jobsOut);
+    static void makeBundleFromInputs(hkpWorldRayCastInput * inputs, hkKdTreeUtils::RayBundle & fromBundle, hkKdTreeUtils::RayBundle & toBundle);
 };
 
 class hkKdTree;
@@ -79,6 +88,16 @@ public:
         hkVector4 & earlyOutHitFraction, hkSpu4WayCache * nodeCache, hkSpu4WayCache * dataCache,
         hkSpu4WayCache * leafCache, hkpWorldRayCastOutput * resultsOut, int * numHits);
 
+    static void castRayByCommands(hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, unsigned short> * aabbTree,
+        hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned short> * aabbTree16, hkKdTree * kdTree,
+        hkpWorldRayCastCommand * commandArray, int numCommands, hkpCollisionFilter * filter,
+        hkSpu4WayCache * collidableCache = HK_NULL, hkSpu4WayCache * shapeCache = HK_NULL, hkSpu4WayCache * transformCache = HK_NULL);
+
+    static void castRayBundleByCommands(hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, unsigned short> * aabbTree,
+        hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned short> * aabbTree16, hkKdTree * kdTree,
+        hkpWorldRayCastBundleCommand * commandArray, int numCommands, hkpCollisionFilter * filter,
+        hkSpu4WayCache * collidableCache = HK_NULL, hkSpu4WayCache * shapeCache = HK_NULL, hkSpu4WayCache * transformCache = HK_NULL);
+
     template<class Aabb>
     static void castRayBundleAabbTree(hkAabbTree<Aabb, unsigned short> const * tree, hkpWorldRayCastBundleCommand * command,
         hkpCollisionFilter const * filter, hkVector4 & earlyOutHitFraction, hkSpu4WayCache * nodeCache, hkSpu4WayCache * dataCache,
@@ -92,5 +111,6 @@ public:
 /* ---------- public code */
 
 #endif // __HKPRAYCASTQUERYJOBUTILS_H__
+
 
 

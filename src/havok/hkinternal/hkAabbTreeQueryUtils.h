@@ -21,7 +21,30 @@ namespace hkAabbTreeData
         hkVector4 m_to;
         hkVector4 m_halfExtents;
     };
+
+    struct Bundle
+    {
+        hkVector4 m_data[3];
+    };
+
+    struct RayBundle
+    {
+        Bundle m_from;
+        Bundle m_invDir;
+        hkVector4Comparison::Mask m_mask;
+    };
 }
+
+struct hkAabbTreeQueryUtilsData
+{
+    static hkVector4Comparison::Mask s_numRaysToMask[5];
+
+    static hkAabbTreeData::RayBundle bundleRays(hkVector4 const & from0, hkVector4 const & to0,
+        hkVector4 const & from1, hkVector4 const & to1,
+        hkVector4 const & from2, hkVector4 const & to2,
+        hkVector4 const & from3, hkVector4 const & to3,
+        hkVector4Comparison::Mask mask);
+};
 
 template<class Aabb, class hkIdxType>
 struct hkAabbTreeQueryUtils
@@ -38,6 +61,10 @@ struct hkAabbTreeQueryUtils
 
     static void castRay(hkAabbTree<Aabb, hkIdxType> const * tree, hkVector4 const & from,
         hkVector4 const & to, Collector & collector, float earlyOutHitFraction = 1.0f);
+
+    static void castRayBundle(hkAabbTree<Aabb, hkIdxType> const * tree, typename hkAabbTree<Aabb, hkIdxType>::Node const * node,
+        typename hkAabbTree<Aabb, hkIdxType>::Node const * escapeNode, hkAabbTreeData::RayBundle const & rayBundle,
+        Collector * collectors[4], float earlyHitFractions[4]);
 };
 
 /* ---------- prototypes */
@@ -47,4 +74,5 @@ struct hkAabbTreeQueryUtils
 /* ---------- public code */
 
 #endif // __HKAABBTREEQUERYUTILS_H__
+
 

@@ -54,6 +54,7 @@ class hkpRayHitCollector
     friend class hkpAabbTreeCollidableRaycaster;
     friend class hkCpuWorldRayCastCollector;
     friend class hkpAabbPhantom;
+    friend class hkpMoppLongRayVirtualMachine;
 public:
     hkpRayHitCollector();
     void reset();

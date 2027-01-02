@@ -1,0 +1,67 @@
+{
+  "cluster": "hkpMoppLongRayVirtualMachine",
+  "description": "havok/hkpinternal/hkpMoppLongRayVirtualMachine.cpp (7 functions, 8144 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpMoppLongRayVirtualMachine.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpRayHitCollector.h",
+    "src/havok/hkpinternal/hkpMoppLongRayVirtualMachine.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpinternal/hkpMoppLongRayVirtualMachine.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?queryRayOnTree@hkpMoppLongRayVirtualMachine@@IAAXPBUQueryInt@1@PBEQAUQueryFloat@1@H@Z",
+      "symbol": "?queryRayOnTree@hkpMoppLongRayVirtualMachine@@IAAXPBUQueryInt@1@PBEQAUQueryFloat@1@H@Z",
+      "rva": "0x847ed128",
+      "size_bytes": 6832,
+      "tu_file": "src/havok/hkpinternal/hkpMoppLongRayVirtualMachine.cpp"
+    },
+    {
+      "name": "?queryLongRay@hkpMoppLongRayVirtualMachine@@QAA?AVhkBool@@PBVhkpShapeContainer@@PBVhkpMoppCode@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?queryLongRay@hkpMoppLongRayVirtualMachine@@QAA?AVhkBool@@PBVhkpShapeContainer@@PBVhkpMoppCode@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x847eebd8",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpinternal/hkpMoppLongRayVirtualMachine.cpp"
+    },
+    {
+      "name": "?queryLongRay@hkpMoppLongRayVirtualMachine@@QAAXPBVhkpShapeContainer@@PBVhkpMoppCode@@ABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?queryLongRay@hkpMoppLongRayVirtualMachine@@QAAXPBVhkpShapeContainer@@PBVhkpMoppCode@@ABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x847eec58",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpinternal/hkpMoppLongRayVirtualMachine.cpp"
+    },
+    {
+      "name": "?addHit@hkpMoppLongRayVirtualMachine@@IAAXIQBI@Z",
+      "symbol": "?addHit@hkpMoppLongRayVirtualMachine@@IAAXIQBI@Z",
+      "rva": "0x847eece0",
+      "size_bytes": 408,
+      "tu_file": "src/havok/hkpinternal/hkpMoppLongRayVirtualMachine.cpp"
+    },
+    {
+      "name": "??4QueryInt@hkpMoppLongRayVirtualMachine@@QAAAAU01@ABU01@@Z",
+      "symbol": "??4QueryInt@hkpMoppLongRayVirtualMachine@@QAAAAU01@ABU01@@Z",
+      "rva": "0x847eee78",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkpinternal/hkpMoppLongRayVirtualMachine.cpp"
+    },
+    {
+      "name": "?queryLongRaySub@hkpMoppLongRayVirtualMachine@@IAAXPBVhkpMoppCode@@ABUhkpShapeRayCastInput@@@Z",
+      "symbol": "?queryLongRaySub@hkpMoppLongRayVirtualMachine@@IAAXPBVhkpMoppCode@@ABUhkpShapeRayCastInput@@@Z",
+      "rva": "0x847eef30",
+      "size_bytes": 416,
+      "tu_file": "src/havok/hkpinternal/hkpMoppLongRayVirtualMachine.cpp"
+    },
+    {
+      "name": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "symbol": "??__EHK_flyingcolors_mopp@@YAXXZ",
+      "rva": "0x85026900",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpinternal/hkpMoppLongRayVirtualMachine.cpp"
+    }
+  ]
+}

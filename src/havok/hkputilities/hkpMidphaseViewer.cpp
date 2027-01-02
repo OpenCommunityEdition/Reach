@@ -1,164 +1,173 @@
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
 #include "havok\hkputilities\hkpMidphaseViewer.h"
 
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkVector4Util.h"
+#include "havok/hkpcollide/hkpCollidable.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkvisualize/hkDebugDisplayHandler.h"
+
 /* ---------- constants */
 
+extern __vector4 const hkQuadReal1111;
+
 /* ---------- definitions */
+
+inline void hkVector4::setReciprocal3(hkVector4 const & a)
+{
+    hkVector4 v1111;
+    v1111.getQuad() = hkQuadReal1111;
+    hkVector4 tmp;
+    tmp.setXYZW(a, v1111);
+    setReciprocal4(tmp);
+}
+
+inline void hkVector4Util::convertAabbFromUint32(hkAabbUint32 const & aabbIn, hkVector4 const & offsetLow, hkVector4 const & scale, hkAabb & aabbOut)
+{
+    aabbOut.m_min.set(float(aabbIn.m_min[0]), float(aabbIn.m_min[1]), float(aabbIn.m_min[2]), 0.0f);
+    aabbOut.m_max.set(float(aabbIn.m_max[0]), float(aabbIn.m_max[1]), float(aabbIn.m_max[2]), 0.0f);
+
+    hkVector4 invScale;
+    invScale.setReciprocal3(scale);
+
+    aabbOut.m_min.mul4(invScale);
+    aabbOut.m_max.mul4(invScale);
+
+    aabbOut.m_min.sub4(offsetLow);
+    aabbOut.m_max.sub4(offsetLow);
+}
+
+inline void hkVector4Util::uncompressExpandedAabbUint32(hkAabbUint32 const & unexpandedAabbInt, hkAabbUint32 & expandedAabbOut)
+{
+    int shift = unexpandedAabbInt.m_expansionShift;
+    hkUint32 mix = unexpandedAabbInt.m_min[0] - (unexpandedAabbInt.m_expansionMin[0] << shift);
+    hkUint32 miy = unexpandedAabbInt.m_min[1] - (unexpandedAabbInt.m_expansionMin[1] << shift);
+    hkUint32 miz = unexpandedAabbInt.m_min[2] - (unexpandedAabbInt.m_expansionMin[2] << shift);
+    expandedAabbOut.m_min[0] = mix;
+    expandedAabbOut.m_min[1] = miy;
+    expandedAabbOut.m_min[2] = miz;
+    hkUint32 maxx = unexpandedAabbInt.m_max[0] + (unexpandedAabbInt.m_expansionMax[0] << shift);
+    hkUint32 may = unexpandedAabbInt.m_max[1] + (unexpandedAabbInt.m_expansionMax[1] << shift);
+    hkUint32 maz = unexpandedAabbInt.m_max[2] + (unexpandedAabbInt.m_expansionMax[2] << shift);
+    expandedAabbOut.m_max[0] = maxx;
+    expandedAabbOut.m_max[1] = may;
+    expandedAabbOut.m_max[2] = maz;
+}
 
 /* ---------- prototypes */
 
 /* ---------- globals */
 
+int hkpMidphaseViewer::m_tag;
+
 /* ---------- public code */
 
+void hkpMidphaseViewer::registerViewer()
+{
+    m_tag = hkProcessFactory::getInstance().registerProcess(getName(), create);
+}
+
+hkProcess * hkpMidphaseViewer::create(hkArray<hkProcessContext *> const & contexts)
+{
+    return new hkpMidphaseViewer(contexts);
+}
+
+hkpMidphaseViewer::hkpMidphaseViewer(hkArray<hkProcessContext *> const & contexts)
+    : hkpWorldViewerBase(contexts)
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            hkpWorld * world = m_context->getWorld(i);
+            world->markForWrite();
+            world->addWorldPostSimulationListener(this);
+            world->unmarkForWrite();
+        }
+    }
+}
+
+void hkpMidphaseViewer::worldAddedCallback(hkpWorld * world)
+{
+    world->markForWrite();
+    world->addWorldPostSimulationListener(this);
+    world->unmarkForWrite();
+}
+
+void hkpMidphaseViewer::worldRemovedCallback(hkpWorld * world)
+{
+    world->markForWrite();
+    world->removeWorldPostSimulationListener(this);
+    world->unmarkForWrite();
+}
+
+void hkpMidphaseViewer::postSimulationCallback(hkpWorld * world)
+{
+    HK_MONITOR_TIMER("TthkpMidphaseViewer");
+
+    m_broadPhaseDisplayGeometries.clear();
+
+    hkArray<hkpSimulationIsland *> const * islands = &world->getActiveSimulationIslands();
+    for (int active = 0; active < 2; ++active)
+    {
+        for (int i = 0; i < islands->getSize(); ++i)
+        {
+            hkArray<hkpEntity *> const & entities = (*islands)[i]->getEntities();
+            for (int j = 0; j < entities.getSize(); ++j)
+            {
+                hkpCollidable::BoundingVolumeData const * bv = &entities[j]->getCollidable()->m_boundingVolumeData;
+                hkAabbUint32 * aabbPtr = bv->m_childShapeAabbs;
+                if (aabbPtr)
+                {
+                    for (int k = 0; k < bv->m_numChildShapeAabbs; ++k, ++aabbPtr)
+                    {
+                        hkAabb aabb;
+                        hkpCollisionInput::Aabb32Info const & info = world->getCollisionInput()->m_aabb32Info;
+                        hkAabbUint32 uint32Aabb;
+                        hkVector4Util::uncompressExpandedAabbUint32(*aabbPtr, uint32Aabb);
+                        hkVector4Util::convertAabbFromUint32(uint32Aabb, info.m_bitOffsetLow, info.m_bitScale, aabb);
+                        hkDisplayAABB * displayAabb = m_broadPhaseDisplayGeometries.expandBy(1);
+                        displayAabb->setExtents(aabb.m_min, aabb.m_max);
+                    }
+                }
+            }
+        }
+        islands = &world->getInactiveSimulationIslands();
+    }
+
+    int numAabbs = m_broadPhaseDisplayGeometries.getSize();
+    hkArray<hkDisplayGeometry *> displayGeometries(numAabbs);
+    displayGeometries.setSize(numAabbs);
+
+    for (int i = 0; i < numAabbs; ++i)
+    {
+        displayGeometries[i] = &m_broadPhaseDisplayGeometries[i];
+    }
+
+    m_displayHandler->displayGeometry(displayGeometries, 0xffffa500, 0, m_tag);
+
+    HK_MONITOR_TIMER("Et");
+}
+
+hkpMidphaseViewer::~hkpMidphaseViewer()
+{
+    if (m_context)
+    {
+        for (int i = 0; i < m_context->getNumWorlds(); ++i)
+        {
+            hkpWorld * world = m_context->getWorld(i);
+            world->markForWrite();
+            world->removeWorldPostSimulationListener(this);
+            world->unmarkForWrite();
+        }
+    }
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkpMidphaseViewer::`vftable'{for `hkpPhysicsContextWorldListener'}; // "??_7hkpMidphaseViewer@@6BhkpPhysicsContextWorldListener@@@"
-// const hkpMidphaseViewer::`vftable'{for `hkProcess'}; // "??_7hkpMidphaseViewer@@6BhkProcess@@@"
-// const hkpMidphaseViewer::`vftable'{for `hkReferencedObject'}; // "??_7hkpMidphaseViewer@@6BhkReferencedObject@@@"
-// const hkpMidphaseViewer::`RTTI Complete Object Locator'{for `hkReferencedObject'}; // "??_R4hkpMidphaseViewer@@6BhkReferencedObject@@@"
-// hkpMidphaseViewer::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpMidphaseViewer@@8"
-// hkpMidphaseViewer::`RTTI Base Class Array'; // "??_R2hkpMidphaseViewer@@8"
-// hkpMidphaseViewer::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpMidphaseViewer@@8"
-// const hkpMidphaseViewer::`RTTI Complete Object Locator'{for `hkProcess'}; // "??_R4hkpMidphaseViewer@@6BhkProcess@@@"
-// const hkpMidphaseViewer::`RTTI Complete Object Locator'{for `hkpPhysicsContextWorldListener'}; // "??_R4hkpMidphaseViewer@@6BhkpPhysicsContextWorldListener@@@"
-// const hkpMidphaseViewer::`RTTI Complete Object Locator'; // "??_R4hkpMidphaseViewer@@6B@"
-// class hkpMidphaseViewer::`RTTI Type Descriptor'; // "??_R0?AVhkpMidphaseViewer@@@8"
-// protected: static int hkpMidphaseViewer::m_tag; // "?m_tag@hkpMidphaseViewer@@1HA"
-
-// public: static void hkpMidphaseViewer::registerViewer(void);
-// public: static class hkProcess * hkpMidphaseViewer::create(class hkArray<class hkProcessContext *, struct hkContainerHeapAllocator> const &);
-// protected: hkpMidphaseViewer::hkpMidphaseViewer(class hkArray<class hkProcessContext *, struct hkContainerHeapAllocator> const &);
-// protected: virtual void hkpMidphaseViewer::worldAddedCallback(class hkpWorld *);
-// protected: virtual void hkpMidphaseViewer::worldRemovedCallback(class hkpWorld *);
-// protected: virtual void hkpMidphaseViewer::postSimulationCallback(class hkpWorld *);
-// protected: virtual hkpMidphaseViewer::~hkpMidphaseViewer(void);
-// public: static char const * hkpMidphaseViewer::getName(void);
-// public: static void * hkpMidphaseViewer::operator new(unsigned int);
-// public: virtual int hkpMidphaseViewer::getProcessTag(void);
-// merged_83F50218;
-// public: static void hkpMidphaseViewer::operator delete(void *);
-// void hkVector4Util::convertAabbFromUint32(struct hkAabbUint32const &, class hkVector4const &, class hkVector4const &, class hkAabb &);
-// public: void hkVector4::setReciprocal3(class hkVector4const &);
-// void hkVector4Util::uncompressExpandedAabbUint32(struct hkAabbUint32const &, struct hkAabbUint32&);
-// public: class hkDisplayAABB * hkArray<class hkDisplayAABB, struct hkContainerHeapAllocator>::expandBy(int);
-// public: class hkDisplayAABB * hkArrayBase<class hkDisplayAABB>::_expandBy(class hkMemoryAllocator &, int);
-// public: hkArray<class hkDisplayGeometry *, struct hkContainerHeapAllocator>::hkArray<class hkDisplayGeometry *, struct hkContainerHeapAllocator>(int);
-// public: void hkArrayBase<class hkDisplayGeometry *>::setOwnedData(class hkDisplayGeometry **, int, int);
-// [thunk]: protected: virtual void * hkpMidphaseViewer::`vector deleting destructor'(unsigned int);
-// [thunk]: protected: virtual void * hkpMidphaseViewer::`vector deleting destructor'(unsigned int);
-// [thunk]: protected: virtual void * hkpMidphaseViewer::`vector deleting destructor'(unsigned int);
-
-//public: static void hkpMidphaseViewer::registerViewer(void)
-//{
-//    mangled_ppc("?registerViewer@hkpMidphaseViewer@@SAXXZ");
-//};
-
-//public: static class hkProcess * hkpMidphaseViewer::create(class hkArray<class hkProcessContext *, struct hkContainerHeapAllocator> const &)
-//{
-//    mangled_ppc("?create@hkpMidphaseViewer@@SAPAVhkProcess@@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//protected: hkpMidphaseViewer::hkpMidphaseViewer(class hkArray<class hkProcessContext *, struct hkContainerHeapAllocator> const &)
-//{
-//    mangled_ppc("??0hkpMidphaseViewer@@IAA@ABV?$hkArray@PAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//protected: virtual void hkpMidphaseViewer::worldAddedCallback(class hkpWorld *)
-//{
-//    mangled_ppc("?worldAddedCallback@hkpMidphaseViewer@@MAAXPAVhkpWorld@@@Z");
-//};
-
-//protected: virtual void hkpMidphaseViewer::worldRemovedCallback(class hkpWorld *)
-//{
-//    mangled_ppc("?worldRemovedCallback@hkpMidphaseViewer@@MAAXPAVhkpWorld@@@Z");
-//};
-
-//protected: virtual void hkpMidphaseViewer::postSimulationCallback(class hkpWorld *)
-//{
-//    mangled_ppc("?postSimulationCallback@hkpMidphaseViewer@@MAAXPAVhkpWorld@@@Z");
-//};
-
-//protected: virtual hkpMidphaseViewer::~hkpMidphaseViewer(void)
-//{
-//    mangled_ppc("??1hkpMidphaseViewer@@MAA@XZ");
-//};
-
-//public: static char const * hkpMidphaseViewer::getName(void)
-//{
-//    mangled_ppc("?getName@hkpMidphaseViewer@@SAPBDXZ");
-//};
-
-//public: static void * hkpMidphaseViewer::operator new(unsigned int)
-//{
-//    mangled_ppc("??2hkpMidphaseViewer@@SAPAXI@Z");
-//};
-
-//public: virtual int hkpMidphaseViewer::getProcessTag(void)
-//{
-//    mangled_ppc("?getProcessTag@hkpMidphaseViewer@@UAAHXZ");
-//};
-
-//merged_83F50218
-//{
-//    mangled_ppc("merged_83F50218");
-//};
-
-//public: static void hkpMidphaseViewer::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpMidphaseViewer@@SAXPAX@Z");
-//};
-
-//void hkVector4Util::convertAabbFromUint32(struct hkAabbUint32const &, class hkVector4const &, class hkVector4const &, class hkAabb &)
-//{
-//    mangled_ppc("?convertAabbFromUint32@hkVector4Util@@YAXABUhkAabbUint32@@ABVhkVector4@@1AAVhkAabb@@@Z");
-//};
-
-//public: void hkVector4::setReciprocal3(class hkVector4const &)
-//{
-//    mangled_ppc("?setReciprocal3@hkVector4@@QAAXABV1@@Z");
-//};
-
-//void hkVector4Util::uncompressExpandedAabbUint32(struct hkAabbUint32const &, struct hkAabbUint32&)
-//{
-//    mangled_ppc("?uncompressExpandedAabbUint32@hkVector4Util@@YAXABUhkAabbUint32@@AAU2@@Z");
-//};
-
-//public: class hkDisplayAABB * hkArray<class hkDisplayAABB, struct hkContainerHeapAllocator>::expandBy(int)
-//{
-//    mangled_ppc("?expandBy@?$hkArray@VhkDisplayAABB@@UhkContainerHeapAllocator@@@@QAAPAVhkDisplayAABB@@H@Z");
-//};
-
-//public: class hkDisplayAABB * hkArrayBase<class hkDisplayAABB>::_expandBy(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_expandBy@?$hkArrayBase@VhkDisplayAABB@@@@QAAPAVhkDisplayAABB@@AAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: hkArray<class hkDisplayGeometry *, struct hkContainerHeapAllocator>::hkArray<class hkDisplayGeometry *, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//public: void hkArrayBase<class hkDisplayGeometry *>::setOwnedData(class hkDisplayGeometry **, int, int)
-//{
-//    mangled_ppc("?setOwnedData@?$hkArrayBase@PAVhkDisplayGeometry@@@@QAAXPAPAVhkDisplayGeometry@@HH@Z");
-//};
-
-//[thunk]: protected: virtual void * hkpMidphaseViewer::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpMidphaseViewer@@OCA@AAPAXI@Z");
-//};
-
-//[thunk]: protected: virtual void * hkpMidphaseViewer::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpMidphaseViewer@@O7AAPAXI@Z");
-//};
-
-//[thunk]: protected: virtual void * hkpMidphaseViewer::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpMidphaseViewer@@OCI@AAPAXI@Z");
-//};
-

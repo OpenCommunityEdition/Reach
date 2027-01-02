@@ -18,8 +18,18 @@ struct hkpShapeRayBundleCastInput;
 
 struct hkpShapeRayBundleCastOutput
 {
+    inline void reset();
+
     hkpShapeRayCastOutput m_outputs[4];
 };
+
+inline void hkpShapeRayBundleCastOutput::reset()
+{
+    m_outputs[0].reset();
+    m_outputs[1].reset();
+    m_outputs[2].reset();
+    m_outputs[3].reset();
+}
 
 class hkpMoppRayBundleVirtualMachine : public hkpMoppVirtualMachine
 {

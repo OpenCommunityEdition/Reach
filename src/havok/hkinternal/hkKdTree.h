@@ -31,6 +31,12 @@ public:
     ~hkKdTreeNode() {}
 
     void setEmpty();
+    int getSplitAxis() const;
+    hkUint16 getSplitMin() const;
+    hkUint16 getSplitMax() const;
+    hkUint32 getNumPrimitivesInLeaf() const;
+    int isLeaf32() const;
+    int isEmptyLeaf32() const;
 
     hkUint32 m_data;
     hkUint32 m_data2;
@@ -83,10 +89,14 @@ public:
     void invalidatePrimitive(unsigned long primitiveId);
 
     hkKdTreeNode * getRoot() { return m_nodes.begin(); }
+    friend class hkKdTreeAabbQueryUtils;
+    hkKdTreeNode const * getRoot() const;
     int getNumPrimitives() const { return m_numPrimitives; }
     int getNumReservedEmptyNodes() const { return m_numReservedEmptyNodes; }
     int getTotalNumNodes() const { return m_numReservedEmptyNodes + m_numNodes; }
     hkKdTreeProjectedEntry * getProjectedEntries() { return m_projectedEntries.begin(); }
+    hkKdTreeProjectedEntry const * getProjectedEntries() const;
+    hkAabb const & getAabb() const;
 
     enum
     {

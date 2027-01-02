@@ -16,6 +16,7 @@ struct hkpWorldRayCastOutput;
 class hkpRayCollidableFilter;
 class hkpRayShapeCollectionFilter;
 class hkpRayHitCollector;
+class hkVector4Comparison;
 
 class hkpKdTreeCollidableRaycaster : public hkKdTreeCastCollector
 {
@@ -37,6 +38,8 @@ public:
     {
     }
 
+    hkBool castRayIterative(hkKdTree const * tree, hkpWorldRayCastInput const & input, hkpWorldRayCastOutput & output);
+
     hkpWorldRayCastInput const * m_input;
     hkpRayCollidableFilter const * m_collidableFilter;
     hkpRayShapeCollectionFilter const * m_shapeCollectionFilter;
@@ -47,6 +50,35 @@ public:
     virtual hkBool addMidPhaseHit(unsigned long primitiveId);
     virtual hkBool hasHit();
     virtual float getHitFraction();
+};
+
+class hkKdTreeBundleCastCollector
+{
+public:
+    virtual ~hkKdTreeBundleCastCollector() {}
+    virtual void addMidPhaseHit(unsigned long primitiveId, hkVector4Comparison const & mask) = 0;
+    virtual void getHitFractions(hkVector4 & hitFractions) const = 0;
+};
+
+class hkKdTreeCollidableRayBundleCaster : public hkKdTreeBundleCastCollector
+{
+public:
+    static void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkKdTreeCollidableRayBundleCaster));
+        }
+    }
+
+    hkKdTreeCollidableRayBundleCaster();
+    virtual void addMidPhaseHit(unsigned long primitiveId, hkVector4Comparison const & mask);
+    virtual void getHitFractions(hkVector4 & hitFractions) const;
+
+    hkpWorldRayCastInput * m_input;
+    hkpRayCollidableFilter const * m_filter;
+    hkpRayShapeCollectionFilter const * m_collectionFilter;
+    hkpWorldRayCastOutput * m_output;
 };
 
 /* ---------- prototypes */

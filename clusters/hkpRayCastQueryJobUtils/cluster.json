@@ -1,0 +1,90 @@
+{
+  "cluster": "hkpRayCastQueryJobUtils",
+  "description": "havok/hkpcollide/hkpRayCastQueryJobUtils.cpp (10 functions, 4916 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpRayCastQueryJobUtils.cpp"
+  ],
+  "headers": [
+    "src/havok/hkinternal/hkAabbTreeQueryUtils.h",
+    "src/havok/hkinternal/hkKdTreeUtils.h",
+    "src/havok/hkpcollide/hkpRayCastQueryJobUtils.h",
+    "src/havok/hkpcollide/hkpRayCastQueryJobs.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpRayCastQueryJobUtils.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?initializeBuildSetupJobs@hkKdTreeRayCastJobUtil@@SAXPAPBVhkpCollidable@@HPAUhkKdTreeProjectedEntry@@PAVhkSemaphore@@HPAUhkpKdTreeBuildSetupJob@@@Z",
+      "symbol": "?initializeBuildSetupJobs@hkKdTreeRayCastJobUtil@@SAXPAPBVhkpCollidable@@HPAUhkKdTreeProjectedEntry@@PAVhkSemaphore@@HPAUhkpKdTreeBuildSetupJob@@@Z",
+      "rva": "0x84ca97d0",
+      "size_bytes": 384,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobUtils.cpp"
+    },
+    {
+      "name": "?makeBundleFromInputs@hkKdTreeRayCastJobUtil@@SAXPAUhkpWorldRayCastInput@@AAURayBundle@hkKdTreeUtils@@1@Z",
+      "symbol": "?makeBundleFromInputs@hkKdTreeRayCastJobUtil@@SAXPAUhkpWorldRayCastInput@@AAURayBundle@hkKdTreeUtils@@1@Z",
+      "rva": "0x84ca9950",
+      "size_bytes": 1044,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobUtils.cpp"
+    },
+    {
+      "name": "?castRayKdTree@hkTreeRayCastJobUtil@@SAXPBVhkKdTree@@PAUhkpWorldRayCastCommand@@PBVhkpCollisionFilter@@PAVhkpFixedBufferRayHitCollector@@PAVhkSpu4WayCache@@44PAUhkpWorldRayCastOutput@@@Z",
+      "symbol": "?castRayKdTree@hkTreeRayCastJobUtil@@SAXPBVhkKdTree@@PAUhkpWorldRayCastCommand@@PBVhkpCollisionFilter@@PAVhkpFixedBufferRayHitCollector@@PAVhkSpu4WayCache@@44PAUhkpWorldRayCastOutput@@@Z",
+      "rva": "0x84ca9d68",
+      "size_bytes": 428,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobUtils.cpp"
+    },
+    {
+      "name": "?castRayBundleKdTree@hkTreeRayCastJobUtil@@SAXPBVhkKdTree@@PAUhkpWorldRayCastBundleCommand@@PBVhkpCollisionFilter@@AAVhkVector4@@PAVhkSpu4WayCache@@44PAUhkpWorldRayCastOutput@@PAH@Z",
+      "symbol": "?castRayBundleKdTree@hkTreeRayCastJobUtil@@SAXPBVhkKdTree@@PAUhkpWorldRayCastBundleCommand@@PBVhkpCollisionFilter@@AAVhkVector4@@PAVhkSpu4WayCache@@44PAUhkpWorldRayCastOutput@@PAH@Z",
+      "rva": "0x84ca9f18",
+      "size_bytes": 708,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobUtils.cpp"
+    },
+    {
+      "name": "?castRayByCommands@hkTreeRayCastJobUtil@@SAXPAV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@PAV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PAVhkKdTree@@PAUhkpWorldRayCastCommand@@HPAVhkpCollisionFilter@@PAVhkSpu4WayCache@@55@Z",
+      "symbol": "?castRayByCommands@hkTreeRayCastJobUtil@@SAXPAV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@PAV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PAVhkKdTree@@PAUhkpWorldRayCastCommand@@HPAVhkpCollisionFilter@@PAVhkSpu4WayCache@@55@Z",
+      "rva": "0x84caa1e0",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobUtils.cpp"
+    },
+    {
+      "name": "?castRayBundleByCommands@hkTreeRayCastJobUtil@@SAXPAV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@PAV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PAVhkKdTree@@PAUhkpWorldRayCastBundleCommand@@HPAVhkpCollisionFilter@@PAVhkSpu4WayCache@@55@Z",
+      "symbol": "?castRayBundleByCommands@hkTreeRayCastJobUtil@@SAXPAV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@PAV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PAVhkKdTree@@PAUhkpWorldRayCastBundleCommand@@HPAVhkpCollisionFilter@@PAVhkSpu4WayCache@@55@Z",
+      "rva": "0x84caa278",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobUtils.cpp"
+    },
+    {
+      "name": "??0hkKdTreeRayCastBundleCommand@@QAA@XZ",
+      "symbol": "??0hkKdTreeRayCastBundleCommand@@QAA@XZ",
+      "rva": "0x84caa310",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobUtils.cpp"
+    },
+    {
+      "name": "??1hkKdTreeCpuBroadphaseBundleCastCollector@@UAA@XZ",
+      "symbol": "??1hkKdTreeCpuBroadphaseBundleCastCollector@@UAA@XZ",
+      "rva": "0x84caa358",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobUtils.cpp"
+    },
+    {
+      "name": "??$castRayBundleAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@@hkTreeRayCastJobUtil@@SAXPBV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@PAUhkpWorldRayCastBundleCommand@@PBVhkpCollisionFilter@@AAVhkVector4@@PAVhkSpu4WayCache@@44PAUhkpWorldRayCastOutput@@PAH@Z",
+      "symbol": "??$castRayBundleAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@@hkTreeRayCastJobUtil@@SAXPBV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@PAUhkpWorldRayCastBundleCommand@@PBVhkpCollisionFilter@@AAVhkVector4@@PAVhkSpu4WayCache@@44PAUhkpWorldRayCastOutput@@PAH@Z",
+      "rva": "0x84caa380",
+      "size_bytes": 968,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobUtils.cpp"
+    },
+    {
+      "name": "??$castRayBundleAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@@hkTreeRayCastJobUtil@@SAXPBV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PAUhkpWorldRayCastBundleCommand@@PBVhkpCollisionFilter@@AAVhkVector4@@PAVhkSpu4WayCache@@44PAUhkpWorldRayCastOutput@@PAH@Z",
+      "symbol": "??$castRayBundleAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@@hkTreeRayCastJobUtil@@SAXPBV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PAUhkpWorldRayCastBundleCommand@@PBVhkpCollisionFilter@@AAVhkVector4@@PAVhkSpu4WayCache@@44PAUhkpWorldRayCastOutput@@PAH@Z",
+      "rva": "0x84caa748",
+      "size_bytes": 968,
+      "tu_file": "src/havok/hkpcollide/hkpRayCastQueryJobUtils.cpp"
+    }
+  ]
+}

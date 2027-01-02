@@ -64,6 +64,7 @@ public:
     void includePoint(hkVector4 const & point);
     void getCenter(hkVector4 & center) const;
     void getHalfExtents(hkVector4 & halfExtents) const;
+    int overlaps(hkAabb const & other) const;
 
     hkVector4 m_min;
     hkVector4 m_max;

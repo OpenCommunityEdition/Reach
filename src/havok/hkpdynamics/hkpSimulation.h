@@ -16,6 +16,11 @@ class hkpWorld;
 class hkpEntity;
 class hkStepInfo;
 struct hkpAgentNnEntry;
+class hkpConstraintQueryIn;
+class hkpSimulationIsland;
+struct hkpWorldDynamicsStepInfo;
+struct hkpProcessCollisionInput;
+struct hkpProcessCollisionOutput;
 enum hkpStepResult;
 
 class hkpSimulation : public hkReferencedObject
@@ -55,6 +60,7 @@ public:
     virtual hkpStepResult advanceTime();
     static void collideEntitiesBroadPhaseDiscrete(hkpEntity ** entities, int numEntities, hkpWorld * world);
     virtual void collideEntitiesDiscrete(hkpEntity ** entities, int count, hkpWorld * world, hkStepInfo const & stepInfo, FindContacts findContacts);
+    void collideEntitiesNarrowPhaseDiscrete(hkpEntity ** entities, int numEntities, hkpProcessCollisionInput const & input, FindContacts findExtraContacts);
     virtual void resetCollisionInformationForEntities(hkpEntity ** entities, int count, hkpWorld * world, ResetCollisionInformation reset);
 
     // The base simulation keeps no additional per-agent collision information.
@@ -80,6 +86,15 @@ public:
 protected:
     void checkDeltaTimeIsOk(float deltaTime);
     void applyActions();
+    hkpStepResult reCollideAfterStepFailure();
+    hkpStepResult integrateInternal(hkStepInfo const & stepInfoIn);
+    static void integrateIsland(hkpSimulationIsland * isle, hkpWorldDynamicsStepInfo const & stepInfo, hkpConstraintQueryIn & constraintQueryIn);
+    static void collideIslandNarrowPhaseDiscrete(hkpSimulationIsland * isle, hkpProcessCollisionInput const & input);
+    float snapSimulateTimeAndGetTimeToAdvanceTo();
+    typedef void (hkpSimulation::*AgentEntryProcessFunction)(hkpAgentNnEntry *, hkpProcessCollisionInput const &, hkpProcessCollisionOutput &);
+    void processAgentsOfEntities(hkpEntity ** entities, int numEntities, hkpProcessCollisionInput const & input, AgentEntryProcessFunction processingFunction, FindContacts findExtraContacts);
+    void processAgentCollideDiscrete(hkpAgentNnEntry * entry, hkpProcessCollisionInput const & processInput, hkpProcessCollisionOutput & processOutput);
+    void processAgentResetCollisionInformation(hkpAgentNnEntry * entry, hkpProcessCollisionInput const & processInput, hkpProcessCollisionOutput & processOutput);
 
 public:
     void setCurrentTime(float time) { m_currentTime = time; }

@@ -161,6 +161,11 @@ public:
         return m_agent3Funcs[type].m_calcStatisticsFunc;
     }
     int registerAgent3(Agent3Funcs & funcs, hkpShapeType typeA, hkpShapeType typeB);
+    enum CollisionQualityLevel
+    {
+        COLLISION_QUALITY_INVALID = 0,
+        COLLISION_QUALITY_PSI = 1
+    };
     signed char getCollisionQualityIndex(hkpCollidableQualityType qualityA, hkpCollidableQualityType qualityB);
     struct hkpCollisionQualityInfo * getCollisionQualityInfo(signed char index);
     hkpCollisionAgent * getNewCollisionAgent(hkpCdBody const & a, hkpCdBody const & b,

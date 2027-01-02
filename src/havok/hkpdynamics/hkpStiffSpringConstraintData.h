@@ -17,6 +17,7 @@ class hkpStiffSpringConstraintData : public hkpConstraintData
 public:
     float getSpringLength() const;
     hkpStiffSpringConstraintData();
+    void setInBodySpace(hkVector4 const & pivotA, hkVector4 const & pivotB, float restLength);
 
     virtual hkBool isValid() const;
     virtual int getType() const;

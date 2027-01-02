@@ -984,5 +984,28 @@ int hkGetByteOffsetInt(void const * base, void const * end);
 
 /* ---------- public code */
 
+inline hkpModifierConstraintAtom::hkpModifierConstraintAtom(AtomType type, int size)
+    : hkpConstraintAtom(type),
+      m_modifierAtomSize(hkUint16(size))
+{
+}
+
+inline void * hkpMassChangerModifierConstraintAtom::operator new(unsigned int nbytes)
+{
+    if (nbytes != sizeof(hkpMassChangerModifierConstraintAtom) && hkSingleton<hkError>::getInstance().message(
+        hkError::MESSAGE_ASSERT, 0x6c787b7f, "nbytes == sizeof(hkpMassChangerModifierConstraintAtom)",
+        "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 906))
+    {
+        __debugbreak();
+    }
+    void * p = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+    return p;
+}
+
+inline hkpMassChangerModifierConstraintAtom::hkpMassChangerModifierConstraintAtom()
+    : hkpModifierConstraintAtom(TYPE_MODIFIER_MASS_CHANGER, sizeof(hkpMassChangerModifierConstraintAtom))
+{
+}
+
 #endif // __HKPCONSTRAINTATOM_H__
 

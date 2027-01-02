@@ -129,6 +129,15 @@ public:
     hkBool isConstrainedToWorld() const;
     hkpConstraintInstance * clone(hkpEntity * bodyA, hkpEntity * bodyB, CloningMode mode = CLONE_INSTANCES_ONLY) const;
     void transform(class hkTransform const & transform);
+    void getPivotsInWorld(hkVector4 & pivotAinW, hkVector4 & pivotBinW) const;
+    void addConstraintListener(hkpConstraintListener * listener);
+    void removeConstraintListener(hkpConstraintListener * listener);
+    void setVirtualMassInverse(hkVector4 const & invMassA, hkVector4 const & invMassB);
+    void enable();
+    void disable();
+    void setEnabled(hkBool state);
+    hkBool isEnabled();
+    void replaceEntity(hkpEntity * oldEntity, hkpEntity * newEntity);
     hkpEntity * getOtherEntity(hkpEntity const * entity) const;
     hkpEntity * getEntityA() const;
     hkpEntity * getEntityB() const;

@@ -1,0 +1,263 @@
+{
+  "cluster": "hkpSimulation",
+  "description": "havok/hkpdynamics/hkpSimulation.cpp (35 functions, 18020 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpSimulation.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h",
+    "src/havok/hkpdynamics/hkpSimulation.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpdynamics/hkpSimulation.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkpSimulation@@QAA@PAVhkpWorld@@@Z",
+      "symbol": "??0hkpSimulation@@QAA@PAVhkpWorld@@@Z",
+      "rva": "0x8466fb28",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "??1hkpSimulation@@UAA@XZ",
+      "symbol": "??1hkpSimulation@@UAA@XZ",
+      "rva": "0x8466fbe8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?setFrameTimeMarker@hkpSimulation@@QAAXM@Z",
+      "symbol": "?setFrameTimeMarker@hkpSimulation@@QAAXM@Z",
+      "rva": "0x8466fc20",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?isSimulationAtMarker@hkpSimulation@@QAA_NXZ",
+      "symbol": "?isSimulationAtMarker@hkpSimulation@@QAA_NXZ",
+      "rva": "0x8466fc78",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?isSimulationAtPsi@hkpSimulation@@QBA_NXZ",
+      "symbol": "?isSimulationAtPsi@hkpSimulation@@QBA_NXZ",
+      "rva": "0x8466fcb8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?integrate@hkpSimulation@@UAA?AW4hkpStepResult@@M@Z",
+      "symbol": "?integrate@hkpSimulation@@UAA?AW4hkpStepResult@@M@Z",
+      "rva": "0x8466fcf8",
+      "size_bytes": 1444,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?collide@hkpSimulation@@UAA?AW4hkpStepResult@@XZ",
+      "symbol": "?collide@hkpSimulation@@UAA?AW4hkpStepResult@@XZ",
+      "rva": "0x846702a0",
+      "size_bytes": 1540,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?checkDeltaTimeIsOk@hkpSimulation@@IAAXM@Z",
+      "symbol": "?checkDeltaTimeIsOk@hkpSimulation@@IAAXM@Z",
+      "rva": "0x846708a8",
+      "size_bytes": 392,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?reCollideAfterStepFailure@hkpSimulation@@IAA?AW4hkpStepResult@@XZ",
+      "symbol": "?reCollideAfterStepFailure@hkpSimulation@@IAA?AW4hkpStepResult@@XZ",
+      "rva": "0x84670a30",
+      "size_bytes": 1508,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?snapSimulateTimeAndGetTimeToAdvanceTo@hkpSimulation@@IAAMXZ",
+      "symbol": "?snapSimulateTimeAndGetTimeToAdvanceTo@hkpSimulation@@IAAMXZ",
+      "rva": "0x84671018",
+      "size_bytes": 380,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?advanceTime@hkpSimulation@@UAA?AW4hkpStepResult@@XZ",
+      "symbol": "?advanceTime@hkpSimulation@@UAA?AW4hkpStepResult@@XZ",
+      "rva": "0x84671198",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?stepDeltaTime@hkpSimulation@@UAA?AW4hkpStepResult@@M@Z",
+      "symbol": "?stepDeltaTime@hkpSimulation@@UAA?AW4hkpStepResult@@M@Z",
+      "rva": "0x84671278",
+      "size_bytes": 288,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?collideEntitiesBroadPhaseDiscrete@hkpSimulation@@SAXPAPAVhkpEntity@@HPAVhkpWorld@@@Z",
+      "symbol": "?collideEntitiesBroadPhaseDiscrete@hkpSimulation@@SAXPAPAVhkpEntity@@HPAVhkpWorld@@@Z",
+      "rva": "0x84671398",
+      "size_bytes": 1844,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?collideInternal@hkpSimulation@@MAAXABVhkStepInfo@@@Z",
+      "symbol": "?collideInternal@hkpSimulation@@MAAXABVhkStepInfo@@@Z",
+      "rva": "0x84671ad0",
+      "size_bytes": 940,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?integrateInternal@hkpSimulation@@IAA?AW4hkpStepResult@@ABVhkStepInfo@@@Z",
+      "symbol": "?integrateInternal@hkpSimulation@@IAA?AW4hkpStepResult@@ABVhkStepInfo@@@Z",
+      "rva": "0x84671e80",
+      "size_bytes": 1976,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?applyActions@hkpSimulation@@IAAXXZ",
+      "symbol": "?applyActions@hkpSimulation@@IAAXXZ",
+      "rva": "0x84672638",
+      "size_bytes": 332,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?collideEntitiesDiscrete@hkpSimulation@@UAAXPAPAVhkpEntity@@HPAVhkpWorld@@ABVhkStepInfo@@W4FindContacts@1@@Z",
+      "symbol": "?collideEntitiesDiscrete@hkpSimulation@@UAAXPAPAVhkpEntity@@HPAVhkpWorld@@ABVhkStepInfo@@W4FindContacts@1@@Z",
+      "rva": "0x84672788",
+      "size_bytes": 348,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?collideEntitiesNarrowPhaseDiscrete@hkpSimulation@@QAAXPAPAVhkpEntity@@HABUhkpProcessCollisionInput@@W4FindContacts@1@@Z",
+      "symbol": "?collideEntitiesNarrowPhaseDiscrete@hkpSimulation@@QAAXPAPAVhkpEntity@@HABUhkpProcessCollisionInput@@W4FindContacts@1@@Z",
+      "rva": "0x846728e8",
+      "size_bytes": 412,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?processAgentCollideDiscrete@hkpSimulation@@IAAXPAUhkpAgentNnEntry@@ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?processAgentCollideDiscrete@hkpSimulation@@IAAXPAUhkpAgentNnEntry@@ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x84672a88",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?processAgentResetCollisionInformation@hkpSimulation@@IAAXPAUhkpAgentNnEntry@@ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?processAgentResetCollisionInformation@hkpSimulation@@IAAXPAUhkpAgentNnEntry@@ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x84672b90",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?resetCollisionInformationForEntities@hkpSimulation@@UAAXPAPAVhkpEntity@@HPAVhkpWorld@@W4ResetCollisionInformation@1@@Z",
+      "symbol": "?resetCollisionInformationForEntities@hkpSimulation@@UAAXPAPAVhkpEntity@@HPAVhkpWorld@@W4ResetCollisionInformation@1@@Z",
+      "rva": "0x84672bc8",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?processAgentsOfEntities@hkpSimulation@@IAAXPAPAVhkpEntity@@HABUhkpProcessCollisionInput@@P81@AAXPAUhkpAgentNnEntry@@1AAUhkpProcessCollisionOutput@@@ZW4FindContacts@1@@Z",
+      "symbol": "?processAgentsOfEntities@hkpSimulation@@IAAXPAPAVhkpEntity@@HABUhkpProcessCollisionInput@@P81@AAXPAUhkpAgentNnEntry@@1AAUhkpProcessCollisionOutput@@@ZW4FindContacts@1@@Z",
+      "rva": "0x84672cf8",
+      "size_bytes": 2152,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?setRotationAroundCentreOfMass@@YAXPAVhkpRigidBody@@AAVhkQuaternion@@@Z",
+      "symbol": "?setRotationAroundCentreOfMass@@YAXPAVhkpRigidBody@@AAVhkQuaternion@@@Z",
+      "rva": "0x84673560",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?reintegrateAndRecollideEntities@hkpSimulation@@MAAXPAPAVhkpEntity@@HPAVhkpWorld@@H@Z",
+      "symbol": "?reintegrateAndRecollideEntities@hkpSimulation@@MAAXPAPAVhkpEntity@@HPAVhkpWorld@@H@Z",
+      "rva": "0x84673608",
+      "size_bytes": 668,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?collideIslandNarrowPhaseDiscrete@hkpSimulation@@KAXPAVhkpSimulationIsland@@ABUhkpProcessCollisionInput@@@Z",
+      "symbol": "?collideIslandNarrowPhaseDiscrete@hkpSimulation@@KAXPAVhkpSimulationIsland@@ABUhkpProcessCollisionInput@@@Z",
+      "rva": "0x846738a8",
+      "size_bytes": 288,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?set@hkpConstraintQueryIn@@QAAXABUhkpSolverInfo@@ABVhkStepInfo@@@Z",
+      "symbol": "?set@hkpConstraintQueryIn@@QAAXABUhkpSolverInfo@@ABVhkStepInfo@@@Z",
+      "rva": "0x846739c8",
+      "size_bytes": 316,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?lockCriticalOperationsForPhantoms@hkpWorld@@QAAXXZ",
+      "symbol": "?lockCriticalOperationsForPhantoms@hkpWorld@@QAAXXZ",
+      "rva": "0x84673b08",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?unlockCriticalOperationsForPhantoms@hkpWorld@@QAAXXZ",
+      "symbol": "?unlockCriticalOperationsForPhantoms@hkpWorld@@QAAXXZ",
+      "rva": "0x84673c10",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?incrementDeactivationFlags@hkpSolverInfo@@QAAXXZ",
+      "symbol": "?incrementDeactivationFlags@hkpSolverInfo@@QAAXXZ",
+      "rva": "0x84673d18",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?integrateIsland@hkpSimulation@@KAXPAVhkpSimulationIsland@@ABUhkpWorldDynamicsStepInfo@@AAVhkpConstraintQueryIn@@@Z",
+      "symbol": "?integrateIsland@hkpSimulation@@KAXPAVhkpSimulationIsland@@ABUhkpWorldDynamicsStepInfo@@AAVhkpConstraintQueryIn@@@Z",
+      "rva": "0x84673dc8",
+      "size_bytes": 536,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "?asin@hkMath@@YAMM@Z",
+      "symbol": "?asin@hkMath@@YAMM@Z",
+      "rva": "0x84673fe0",
+      "size_bytes": 228,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4LastProcessingStep@hkpSimulation@@E@@QAAXW4LastProcessingStep@hkpSimulation@@@Z",
+      "symbol": "??4?$hkEnum@W4LastProcessingStep@hkpSimulation@@E@@QAAXW4LastProcessingStep@hkpSimulation@@@Z",
+      "rva": "0x846740c8",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "??8?$hkEnum@W4LastProcessingStep@hkpSimulation@@E@@QBA?AVhkBool@@W4LastProcessingStep@hkpSimulation@@@Z",
+      "symbol": "??8?$hkEnum@W4LastProcessingStep@hkpSimulation@@E@@QBA?AVhkBool@@W4LastProcessingStep@hkpSimulation@@@Z",
+      "rva": "0x846740e8",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "??$hkAllocateStack@UhkAabbUint32@@@@YAPAUhkAabbUint32@@HPBD@Z",
+      "symbol": "??$hkAllocateStack@UhkAabbUint32@@@@YAPAUhkAabbUint32@@HPBD@Z",
+      "rva": "0x84674140",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    },
+    {
+      "name": "??$hkDeallocateStack@UhkAabbUint32@@@@YAXPAUhkAabbUint32@@@Z",
+      "symbol": "??$hkDeallocateStack@UhkAabbUint32@@@@YAXPAUhkAabbUint32@@@Z",
+      "rva": "0x84674198",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpSimulation.cpp"
+    }
+  ]
+}

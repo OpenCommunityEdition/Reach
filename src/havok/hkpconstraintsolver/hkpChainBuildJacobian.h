@@ -80,6 +80,7 @@ public:
         : m_offset(hkGetByteOffset(base, accumulator)) {}
 
     hkpVelocityAccumulator const & getAccumulator(hkpVelocityAccumulator const * base);
+    hkpVelocityAccumulator & getAccumulator(hkpVelocityAccumulator * base);
     int m_offset;
 };
 
@@ -97,6 +98,8 @@ public:
     float getNonDiagDifferentObjects(hkpVelocityAccumulator const & a, hkp1Lin2AngJacobian const & other) const;
     void setUserValue(float value);
     float & getRHS();
+    float const & getRHS() const;
+    class hkp2AngJacobian & as2AngJacobian_internal();
     void setRHS(float value);
 
     hkVector4 m_linear0;

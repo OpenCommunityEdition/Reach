@@ -59,6 +59,24 @@ class hkpJacobianPoweredChainSchema
 public:
     static hkp1Lin2AngJacobian * getLinearJacobians(hkpJacobianSchema * schema);
     static hkp2AngJacobian * getAngularJacobians(hkpJacobianSchema * schema, int numConstraints);
+    struct hkpConstraintChainMatrix6Triple * getMatrixBuffer();
+    class hkVector8 * getTempBuffer();
+    class hkVector8 * getVelocityBuffer();
+    class hkpVelocityAccumulatorOffset * getAccumulatorOffsetsBase();
+    struct hkp3dAngularMotorSolverInfo * getChildConstraintStatusBase();
+    void * getEnd();
+    void initPoweredChainSchema(int numConstraints, hkpVelocityAccumulatorOffset * offsets, float tau, float damping, struct hkp3dAngularMotorSolverInfo * childInfos, unsigned char * solverResults);
+
+    hkUint16 m_typeAndFlags;
+    hkUint16 m_reserved0;
+    hkUint16 m_numConstraints;
+    hkUint16 m_reserved1;
+    unsigned char * m_solverResults;
+    int m_reserved2;
+    int m_size;
+    float m_cfm;
+    float m_tau;
+    float m_damping;
 };
 
 /* ---------- prototypes */

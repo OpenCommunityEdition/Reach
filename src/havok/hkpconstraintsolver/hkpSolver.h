@@ -29,6 +29,18 @@ namespace hkSolver
         hkpVelocityAccumulator & a, hkpVelocityAccumulator & b, hkpSolverElemTemp & result);
     hkSimdReal getVelocity(hkp1Lin2AngJacobian const & jacobian,
         hkpVelocityAccumulator const & a, hkpVelocityAccumulator const & b);
+    hkSimdReal getLinearDv0UserTau(hkp1Lin2AngJacobian const & jac,
+        hkpVelocityAccumulator const & accA, hkpVelocityAccumulator const & accB,
+        hkpSolverInfo const & info, float tau, float damping);
+    hkSimdReal getLinearDv0UserTauWithCustomRhs(hkp1Lin2AngJacobian const & jac,
+        hkpVelocityAccumulator const & accA, hkpVelocityAccumulator const & accB,
+        hkpSolverInfo const & info, float tau, float damping, float rhs);
+    hkSimdReal getAngularDv0UserTau(class hkp2AngJacobian const & jac,
+        hkpVelocityAccumulator const & accA, hkpVelocityAccumulator const & accB,
+        hkpSolverInfo const & info, float tau, float damping);
+    hkSimdReal getAngularDv0UserTauWithCustomRhs(class hkp2AngJacobian const & jac,
+        hkpVelocityAccumulator const & accA, hkpVelocityAccumulator const & accB,
+        hkpSolverInfo const & info, float tau, float damping, float rhs);
 }
 
 /* ---------- prototypes */

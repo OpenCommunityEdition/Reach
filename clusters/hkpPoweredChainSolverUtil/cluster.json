@@ -1,0 +1,526 @@
+{
+  "cluster": "hkpPoweredChainSolverUtil",
+  "description": "havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp (72 functions, 15476 bytes of .text)",
+  "tus": [
+    "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMatrix6.h",
+    "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpJacobianChainSchemas.h",
+    "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.h",
+    "src/havok/hkpconstraintsolver/hkpSolver.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "hkPoweredChainBuildJacobian",
+      "symbol": "hkPoweredChainBuildJacobian",
+      "rva": "0x846c78a0",
+      "size_bytes": 1608,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_BuildConstraintMatrixAndLuDecomposition",
+      "symbol": "hkPoweredChain_BuildConstraintMatrixAndLuDecomposition",
+      "rva": "0x846c7ee8",
+      "size_bytes": 580,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_UpdateLuDecomposition",
+      "symbol": "hkPoweredChain_UpdateLuDecomposition",
+      "rva": "0x846c8130",
+      "size_bytes": 356,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_ComputeConstraintMatrixLuDecomposition_ForOneRow",
+      "symbol": "hkPoweredChain_ComputeConstraintMatrixLuDecomposition_ForOneRow",
+      "rva": "0x846c8298",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_DisableMotorInMatrixRow_ThisConstraint",
+      "symbol": "hkPoweredChain_DisableMotorInMatrixRow_ThisConstraint",
+      "rva": "0x846c8440",
+      "size_bytes": 676,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_DisableMotorInMatrixRow_NextConstraint",
+      "symbol": "hkPoweredChain_DisableMotorInMatrixRow_NextConstraint",
+      "rva": "0x846c86e8",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_CalculateVelocities",
+      "symbol": "hkPoweredChain_CalculateVelocities",
+      "rva": "0x846c8788",
+      "size_bytes": 636,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_OverwriteVelocityWithExplicitImpulse",
+      "symbol": "hkPoweredChain_OverwriteVelocityWithExplicitImpulse",
+      "rva": "0x846c8a08",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_RestoreVelocityValue",
+      "symbol": "hkPoweredChain_RestoreVelocityValue",
+      "rva": "0x846c8ac8",
+      "size_bytes": 396,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_SolveConstraintMatrix_ComputeVectorG",
+      "symbol": "hkPoweredChain_SolveConstraintMatrix_ComputeVectorG",
+      "rva": "0x846c8c58",
+      "size_bytes": 332,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_ScanAndDisableMotors",
+      "symbol": "hkPoweredChain_ScanAndDisableMotors",
+      "rva": "0x846c8da8",
+      "size_bytes": 720,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_ScanAndEnableMotors",
+      "symbol": "hkPoweredChain_ScanAndEnableMotors",
+      "rva": "0x846c9078",
+      "size_bytes": 1168,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_VerifyVelocities",
+      "symbol": "hkPoweredChain_VerifyVelocities",
+      "rva": "0x846c9508",
+      "size_bytes": 1340,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getLinearJacobians@hkpJacobianPoweredChainSchema@@SAPAVhkp1Lin2AngJacobian@@PAVhkpJacobianSchema@@@Z",
+      "symbol": "?getLinearJacobians@hkpJacobianPoweredChainSchema@@SAPAVhkp1Lin2AngJacobian@@PAVhkpJacobianSchema@@@Z",
+      "rva": "0x846c9a48",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getAngularJacobians@hkpJacobianPoweredChainSchema@@SAPAVhkp2AngJacobian@@PAVhkpJacobianSchema@@H@Z",
+      "symbol": "?getAngularJacobians@hkpJacobianPoweredChainSchema@@SAPAVhkp2AngJacobian@@PAVhkpJacobianSchema@@H@Z",
+      "rva": "0x846c9b20",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getMatrixBuffer@hkpJacobianPoweredChainSchema@@QAAPAUhkpConstraintChainMatrix6Triple@@XZ",
+      "symbol": "?getMatrixBuffer@hkpJacobianPoweredChainSchema@@QAAPAUhkpConstraintChainMatrix6Triple@@XZ",
+      "rva": "0x846c9b60",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getTempBuffer@hkpJacobianPoweredChainSchema@@QAAPAVhkVector8@@XZ",
+      "symbol": "?getTempBuffer@hkpJacobianPoweredChainSchema@@QAAPAVhkVector8@@XZ",
+      "rva": "0x846c9bb0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getVelocityBuffer@hkpJacobianPoweredChainSchema@@QAAPAVhkVector8@@XZ",
+      "symbol": "?getVelocityBuffer@hkpJacobianPoweredChainSchema@@QAAPAVhkVector8@@XZ",
+      "rva": "0x846c9bf8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getAccumulatorOffsetsBase@hkpJacobianPoweredChainSchema@@QAAPAVhkpVelocityAccumulatorOffset@@XZ",
+      "symbol": "?getAccumulatorOffsetsBase@hkpJacobianPoweredChainSchema@@QAAPAVhkpVelocityAccumulatorOffset@@XZ",
+      "rva": "0x846c9c38",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getChildConstraintStatusBase@hkpJacobianPoweredChainSchema@@QAAPAUhkp3dAngularMotorSolverInfo@@XZ",
+      "symbol": "?getChildConstraintStatusBase@hkpJacobianPoweredChainSchema@@QAAPAUhkp3dAngularMotorSolverInfo@@XZ",
+      "rva": "0x846c9c70",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getEnd@hkpJacobianPoweredChainSchema@@QAAPAXXZ",
+      "symbol": "?getEnd@hkpJacobianPoweredChainSchema@@QAAPAXXZ",
+      "rva": "0x846c9cb0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?initPoweredChainSchema@hkpJacobianPoweredChainSchema@@QAAXHPAVhkpVelocityAccumulatorOffset@@MMPAUhkp3dAngularMotorSolverInfo@@PAE@Z",
+      "symbol": "?initPoweredChainSchema@hkpJacobianPoweredChainSchema@@QAAXHPAVhkpVelocityAccumulatorOffset@@MMPAUhkp3dAngularMotorSolverInfo@@PAE@Z",
+      "rva": "0x846c9ce8",
+      "size_bytes": 384,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??0hkMatrix6@@QAA@XZ",
+      "symbol": "??0hkMatrix6@@QAA@XZ",
+      "rva": "0x846c9e68",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?setZero@hkMatrix6@@QAAXXZ",
+      "symbol": "?setZero@hkMatrix6@@QAAXXZ",
+      "rva": "0x846c9ea8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_ComputeConstraintMatrix_NextOffDiagonalAtRow",
+      "symbol": "hkPoweredChain_ComputeConstraintMatrix_NextOffDiagonalAtRow",
+      "rva": "0x846c9ef8",
+      "size_bytes": 576,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getAccumulator@hkpVelocityAccumulatorOffset@@QAAABVhkpVelocityAccumulator@@PBV2@@Z",
+      "symbol": "?getAccumulator@hkpVelocityAccumulatorOffset@@QAAABVhkpVelocityAccumulator@@PBV2@@Z",
+      "rva": "0x846ca138",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?as2AngJacobian_internal@hkp1Lin2AngJacobian@@QAAAAVhkp2AngJacobian@@XZ",
+      "symbol": "?as2AngJacobian_internal@hkp1Lin2AngJacobian@@QAAAAVhkp2AngJacobian@@XZ",
+      "rva": "0x846ca170",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getNonDiagDifferentObjects_With2ndBodyFromFirstObject@hkp2AngJacobian@@QBAMABVhkpVelocityAccumulator@@ABV1@@Z",
+      "symbol": "?getNonDiagDifferentObjects_With2ndBodyFromFirstObject@hkp2AngJacobian@@QBAMABVhkpVelocityAccumulator@@ABV1@@Z",
+      "rva": "0x846ca180",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?horizontalAdd3@hkVector4@@QBA?AVhkSimdReal@@XZ",
+      "symbol": "?horizontalAdd3@hkVector4@@QBA?AVhkSimdReal@@XZ",
+      "rva": "0x846ca1f0",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getNonDiagDifferentObjects_With2ndBodyFromFirstObject@hkp1Lin2AngJacobian@@QBAMABVhkpVelocityAccumulator@@ABV1@@Z",
+      "symbol": "?getNonDiagDifferentObjects_With2ndBodyFromFirstObject@hkp1Lin2AngJacobian@@QBAMABVhkpVelocityAccumulator@@ABV1@@Z",
+      "rva": "0x846ca288",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "hkPoweredChain_ComputeConstraintMatrix_DiagonalAtRow",
+      "symbol": "hkPoweredChain_ComputeConstraintMatrix_DiagonalAtRow",
+      "rva": "0x846ca338",
+      "size_bytes": 936,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getNonDiagSameObjects@hkp2AngJacobian@@QBAMABVhkpVelocityAccumulator@@0ABV1@@Z",
+      "symbol": "?getNonDiagSameObjects@hkp2AngJacobian@@QBAMABVhkpVelocityAccumulator@@0ABV1@@Z",
+      "rva": "0x846ca6e0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getNonDiagOptimized@hkp2AngJacobian@@QBAMABVhkpVelocityAccumulator@@0ABV1@@Z",
+      "symbol": "?getNonDiagOptimized@hkp2AngJacobian@@QBAMABVhkpVelocityAccumulator@@0ABV1@@Z",
+      "rva": "0x846ca720",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getNonDiagSameObjects@hkp1Lin2AngJacobian@@QBAMABVhkpVelocityAccumulator@@0ABV1@@Z",
+      "symbol": "?getNonDiagSameObjects@hkp1Lin2AngJacobian@@QBAMABVhkpVelocityAccumulator@@0ABV1@@Z",
+      "rva": "0x846ca7c0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getNonDiagOptimized@hkp1Lin2AngJacobian@@QBAMABVhkpVelocityAccumulator@@0ABV1@@Z",
+      "symbol": "?getNonDiagOptimized@hkp1Lin2AngJacobian@@QBAMABVhkpVelocityAccumulator@@0ABV1@@Z",
+      "rva": "0x846ca800",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??4hkMatrix6@@QAAXABV0@@Z",
+      "symbol": "??4hkMatrix6@@QAAXABV0@@Z",
+      "rva": "0x846ca918",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??0hkMatrix6@@QAA@ABV0@@Z",
+      "symbol": "??0hkMatrix6@@QAA@ABV0@@Z",
+      "rva": "0x846ca988",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??__G@YAXPAX0IHP6APAX00@Z@Z",
+      "symbol": "??__G@YAXPAX0IHP6APAX00@Z@Z",
+      "rva": "0x846ca9d0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getState@hkp3dAngularMotorSolverInfo@@QBAHH@Z",
+      "symbol": "?getState@hkp3dAngularMotorSolverInfo@@QBAHH@Z",
+      "rva": "0x846caa50",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getAccumulator@hkpVelocityAccumulatorOffset@@QAAAAVhkpVelocityAccumulator@@PAV2@@Z",
+      "symbol": "?getAccumulator@hkpVelocityAccumulatorOffset@@QAAAAVhkpVelocityAccumulator@@PAV2@@Z",
+      "rva": "0x846cab40",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?loadVelocityAccumulators@hkSolver@@YAXABVhkpVelocityAccumulator@@0@Z",
+      "symbol": "?loadVelocityAccumulators@hkSolver@@YAXABVhkpVelocityAccumulator@@0@Z",
+      "rva": "0x846cab78",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?reserveRegisters@hkVector4Util@@YAXI@Z",
+      "symbol": "?reserveRegisters@hkVector4Util@@YAXI@Z",
+      "rva": "0x846caba8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?popVelocityAccumulators@hkSolver@@YAXXZ",
+      "symbol": "?popVelocityAccumulators@hkSolver@@YAXXZ",
+      "rva": "0x846cabb0",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?releaseRegisters@hkVector4Util@@YAXI@Z",
+      "symbol": "?releaseRegisters@hkVector4Util@@YAXI@Z",
+      "rva": "0x846cabd8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getLinearDv0UserTau@hkSolver@@YA?AVhkSimdReal@@ABVhkp1Lin2AngJacobian@@ABVhkpVelocityAccumulator@@1ABUhkpSolverInfo@@MM@Z",
+      "symbol": "?getLinearDv0UserTau@hkSolver@@YA?AVhkSimdReal@@ABVhkp1Lin2AngJacobian@@ABVhkpVelocityAccumulator@@1ABUhkpSolverInfo@@MM@Z",
+      "rva": "0x846cabe0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getRHS@hkp1Lin2AngJacobian@@QBAABMXZ",
+      "symbol": "?getRHS@hkp1Lin2AngJacobian@@QBAABMXZ",
+      "rva": "0x846cac48",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getLinearDv0UserTauWithCustomRhs@hkSolver@@YA?AVhkSimdReal@@ABVhkp1Lin2AngJacobian@@ABVhkpVelocityAccumulator@@1ABUhkpSolverInfo@@MMM@Z",
+      "symbol": "?getLinearDv0UserTauWithCustomRhs@hkSolver@@YA?AVhkSimdReal@@ABVhkp1Lin2AngJacobian@@ABVhkpVelocityAccumulator@@1ABUhkpSolverInfo@@MMM@Z",
+      "rva": "0x846cac78",
+      "size_bytes": 600,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getAngularDv0UserTau@hkSolver@@YA?AVhkSimdReal@@ABVhkp2AngJacobian@@ABVhkpVelocityAccumulator@@1ABUhkpSolverInfo@@MM@Z",
+      "symbol": "?getAngularDv0UserTau@hkSolver@@YA?AVhkSimdReal@@ABVhkp2AngJacobian@@ABVhkpVelocityAccumulator@@1ABUhkpSolverInfo@@MM@Z",
+      "rva": "0x846caed0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getAngularRhs@hkp2AngJacobian@@QBAMXZ",
+      "symbol": "?getAngularRhs@hkp2AngJacobian@@QBAMXZ",
+      "rva": "0x846caf38",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?getAngularDv0UserTauWithCustomRhs@hkSolver@@YA?AVhkSimdReal@@ABVhkp2AngJacobian@@ABVhkpVelocityAccumulator@@1ABUhkpSolverInfo@@MMM@Z",
+      "symbol": "?getAngularDv0UserTauWithCustomRhs@hkSolver@@YA?AVhkSimdReal@@ABVhkp2AngJacobian@@ABVhkpVelocityAccumulator@@1ABUhkpSolverInfo@@MMM@Z",
+      "rva": "0x846caf70",
+      "size_bytes": 416,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?setZero8@hkVector8@@QAAXXZ",
+      "symbol": "?setZero8@hkVector8@@QAAXXZ",
+      "rva": "0x846cb110",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?setSub8@hkVector8@@QAAXABV1@0@Z",
+      "symbol": "?setSub8@hkVector8@@QAAXABV1@0@Z",
+      "rva": "0x846cb148",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?setState@hkp3dAngularMotorSolverInfo@@QAAXHH@Z",
+      "symbol": "?setState@hkp3dAngularMotorSolverInfo@@QAAXHH@Z",
+      "rva": "0x846cb1a0",
+      "size_bytes": 336,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?add8@hkVector8@@QAAXABV1@@Z",
+      "symbol": "?add8@hkVector8@@QAAXABV1@@Z",
+      "rva": "0x846cb2f0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?setIdentity@hkMatrix6@@QAAXXZ",
+      "symbol": "?setIdentity@hkMatrix6@@QAAXXZ",
+      "rva": "0x846cb338",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??4hkVector8@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4hkVector8@@QAAAAV0@ABV0@@Z",
+      "rva": "0x846cb388",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAVhkp1Lin2AngJacobian@@@@QBAPAVhkp1Lin2AngJacobian@@XZ",
+      "symbol": "??B?$hkPadSpu@PAVhkp1Lin2AngJacobian@@@@QBAPAVhkp1Lin2AngJacobian@@XZ",
+      "rva": "0x846cb3d0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAVhkp2AngJacobian@@@@QBAPAVhkp2AngJacobian@@XZ",
+      "symbol": "??B?$hkPadSpu@PAVhkp2AngJacobian@@@@QBAPAVhkp2AngJacobian@@XZ",
+      "rva": "0x846cb3f8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAVhkpVelocityAccumulatorOffset@@@@QBAPAVhkpVelocityAccumulatorOffset@@XZ",
+      "symbol": "??B?$hkPadSpu@PAVhkpVelocityAccumulatorOffset@@@@QBAPAVhkpVelocityAccumulatorOffset@@XZ",
+      "rva": "0x846cb420",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAVhkpVelocityAccumulator@@@@QBAPAVhkpVelocityAccumulator@@XZ",
+      "symbol": "??B?$hkPadSpu@PAVhkpVelocityAccumulator@@@@QBAPAVhkpVelocityAccumulator@@XZ",
+      "rva": "0x846cb448",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAUhkpConstraintChainMatrix6Triple@@@@QBAPAUhkpConstraintChainMatrix6Triple@@XZ",
+      "symbol": "??B?$hkPadSpu@PAUhkpConstraintChainMatrix6Triple@@@@QBAPAUhkpConstraintChainMatrix6Triple@@XZ",
+      "rva": "0x846cb470",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAUhkp3dAngularMotorSolverInfo@@@@QBAPAUhkp3dAngularMotorSolverInfo@@XZ",
+      "symbol": "??B?$hkPadSpu@PAUhkp3dAngularMotorSolverInfo@@@@QBAPAUhkp3dAngularMotorSolverInfo@@XZ",
+      "rva": "0x846cb498",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAVhkVector8@@@@QBAPAVhkVector8@@XZ",
+      "symbol": "??B?$hkPadSpu@PAVhkVector8@@@@QBAPAVhkVector8@@XZ",
+      "rva": "0x846cb4c0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAVhkp1Lin2AngJacobian@@@@QBAPAVhkp1Lin2AngJacobian@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAVhkp1Lin2AngJacobian@@@@QBAPAVhkp1Lin2AngJacobian@@XZ",
+      "rva": "0x846cb4e8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAVhkp2AngJacobian@@@@QBAPAVhkp2AngJacobian@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAVhkp2AngJacobian@@@@QBAPAVhkp2AngJacobian@@XZ",
+      "rva": "0x846cb4f8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAVhkpVelocityAccumulatorOffset@@@@QBAPAVhkpVelocityAccumulatorOffset@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAVhkpVelocityAccumulatorOffset@@@@QBAPAVhkpVelocityAccumulatorOffset@@XZ",
+      "rva": "0x846cb508",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAVhkpVelocityAccumulator@@@@QBAPAVhkpVelocityAccumulator@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAVhkpVelocityAccumulator@@@@QBAPAVhkpVelocityAccumulator@@XZ",
+      "rva": "0x846cb518",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAUhkpConstraintChainMatrix6Triple@@@@QBAPAUhkpConstraintChainMatrix6Triple@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAUhkpConstraintChainMatrix6Triple@@@@QBAPAUhkpConstraintChainMatrix6Triple@@XZ",
+      "rva": "0x846cb528",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAUhkp3dAngularMotorSolverInfo@@@@QBAPAUhkp3dAngularMotorSolverInfo@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAUhkp3dAngularMotorSolverInfo@@@@QBAPAUhkp3dAngularMotorSolverInfo@@XZ",
+      "rva": "0x846cb538",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAVhkVector8@@@@QBAPAVhkVector8@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAVhkVector8@@@@QBAPAVhkVector8@@XZ",
+      "rva": "0x846cb548",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@Vhkp2AngJacobian@@@@YAPAVhkp2AngJacobian@@PAV0@J@Z",
+      "symbol": "??$hkAddByteOffset@Vhkp2AngJacobian@@@@YAPAVhkp2AngJacobian@@PAV0@J@Z",
+      "rva": "0x846cb558",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@UhkpConstraintChainMatrix6Triple@@@@YAPAUhkpConstraintChainMatrix6Triple@@PAU0@J@Z",
+      "symbol": "??$hkAddByteOffset@UhkpConstraintChainMatrix6Triple@@@@YAPAUhkpConstraintChainMatrix6Triple@@PAU0@J@Z",
+      "rva": "0x846cb570",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.cpp"
+    }
+  ]
+}

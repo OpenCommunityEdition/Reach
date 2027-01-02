@@ -72,6 +72,10 @@ public:
     float getInvJacDiag() const;
     void setInvJacDiag(float value);
     void setAngularRhs(float value);
+    float getNonDiagDifferentObjects_With2ndBodyFromFirstObject(hkpVelocityAccumulator const & b, hkp2AngJacobian const & other) const;
+    float getNonDiagSameObjects(hkpVelocityAccumulator const & a, hkpVelocityAccumulator const & b, hkp2AngJacobian const & other) const;
+    float getNonDiagOptimized(hkpVelocityAccumulator const & a, hkpVelocityAccumulator const & b, hkp2AngJacobian const & other) const;
+    float getAngularRhs() const;
     float getAngularDiag(hkpVelocityAccumulator const & a, hkpVelocityAccumulator const & b) const;
 
     hkVector4 m_angular0;

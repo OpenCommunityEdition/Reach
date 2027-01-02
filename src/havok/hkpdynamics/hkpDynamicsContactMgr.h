@@ -6,6 +6,9 @@
 
 struct hkpBodyVelocity;
 struct hkpSimpleConstraintInfoInitInput;
+struct hkpToiEvent;
+class hkpConstraintInstance;
+class hkpEntity;
 
 class hkpDynamicsContactMgr : public hkpContactMgr
 {
@@ -20,4 +23,7 @@ public:
                                                 hkpSimpleConstraintInfoInitInput & b, hkpBodyVelocity & vb);
     virtual void toiCollisionResponseEndCallback(hkContactPoint const & point, float impulse, hkpSimpleConstraintInfoInitInput & a,
                                               hkpBodyVelocity & va, hkpSimpleConstraintInfoInitInput & b, hkpBodyVelocity & vb);
+    virtual hkpConstraintInstance * getConstraintInstance();
+    virtual void fireCallbacksForEarliestToi(hkpToiEvent & toi, float & rotateNormal);
+    virtual void confirmToi(hkpToiEvent & toi, float rotateNormal, hkArray<hkpEntity *> & outEntities);
 };

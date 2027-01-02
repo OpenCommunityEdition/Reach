@@ -1,6 +1,19 @@
 /* ---------- headers */
 
-#include "havok\hkpdynamics\hkpEndOfStepCallbackUtil.h"
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkpdynamics/hkpEndOfStepCallbackUtil.h"
+#include "havok/hkpdynamics/hkpSimpleConstraintContactMgr.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkAlgorithm.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkContactPointClass.h"
+
+#define __FILE_HAVOK__ ".\\Collide\\ContactListener\\Util\\hkpEndOfStepCallbackUtil.cpp"
 
 /* ---------- constants */
 
@@ -12,354 +25,242 @@
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkpEndOfStepCallbackUtil::hkpEndOfStepCallbackUtil()
+    : m_nextRegistrationOrder(0),
+      m_isProcessing(false)
+{
+}
 
-/* ---------- reverse engineering */
+void hkpEndOfStepCallbackUtil::registerCollision(
+    hkpSimpleConstraintContactMgr * mgr,
+    hkpContactListener * listener,
+    hkpCollisionEvent::CallbackSource source)
+{
+    NewCollision c;
+    c.m_contactMgr = mgr;
+    c.m_listener = listener;
+    c.m_source = source;
 
-// const hkpEndOfStepCallbackUtil::`vftable'{for `hkpWorldPostSimulationListener'}; // "??_7hkpEndOfStepCallbackUtil@@6BhkpWorldPostSimulationListener@@@"
-// const hkpEndOfStepCallbackUtil::`vftable'{for `hkReferencedObject'}; // "??_7hkpEndOfStepCallbackUtil@@6BhkReferencedObject@@@"
-// const hkpEndOfStepCallbackUtil::`RTTI Complete Object Locator'{for `hkReferencedObject'}; // "??_R4hkpEndOfStepCallbackUtil@@6BhkReferencedObject@@@"
-// hkpEndOfStepCallbackUtil::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpEndOfStepCallbackUtil@@8"
-// hkpEndOfStepCallbackUtil::`RTTI Base Class Array'; // "??_R2hkpEndOfStepCallbackUtil@@8"
-// hkpEndOfStepCallbackUtil::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpEndOfStepCallbackUtil@@8"
-// hkpWorldPostSimulationListener::`RTTI Base Class Descriptor at (8, -1, 0, 64)'; // "??_R17?0A@EA@hkpWorldPostSimulationListener@@8"
-// const hkpEndOfStepCallbackUtil::`RTTI Complete Object Locator'{for `hkpWorldPostSimulationListener'}; // "??_R4hkpEndOfStepCallbackUtil@@6BhkpWorldPostSimulationListener@@@"
-// class hkpEndOfStepCallbackUtil::`RTTI Type Descriptor'; // "??_R0?AVhkpEndOfStepCallbackUtil@@@8"
+#line 28
+    HK_ASSERT(0x4d1740b4, mgr != HK_NULL);
+#line 29
+    HK_ASSERT2(0x8fe12eca, m_collisions.indexOf( c ) == -1, "You have already registered this collision to this util.");
+#line 30
+    HK_ASSERT2(0x8fe12eca, m_newCollisions.indexOf( c ) == -1, "You have already registered this collision to this util.");
 
-// public: hkpEndOfStepCallbackUtil::hkpEndOfStepCallbackUtil(void);
-// public: void hkpEndOfStepCallbackUtil::registerCollision(class hkpSimpleConstraintContactMgr *, class hkpContactListener *, enum hkpCollisionEvent::CallbackSource);
-// public: void hkpEndOfStepCallbackUtil::unregisterCollision(class hkpSimpleConstraintContactMgr *, class hkpContactListener *, enum hkpCollisionEvent::CallbackSource);
-// public: void hkpEndOfStepCallbackUtil::addToWorld(class hkpWorld *);
-// public: void hkpEndOfStepCallbackUtil::removeFromWorld(class hkpWorld *);
-// public: class hkBool hkpEndOfStepCallbackUtil::Collision::operator==(struct hkpEndOfStepCallbackUtil::Collision const &) const;
-// public: virtual void hkpEndOfStepCallbackUtil::postSimulationCallback(class hkpWorld *);
-// void mergeArrays(class hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator> &, class hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator> &);
-// public: static void hkpEndOfStepCallbackUtil::fireContactPointEventsForCollision(class hkpSimpleConstraintContactMgr *, class hkpContactListener *, enum hkpCollisionEvent::CallbackSource);
-// void stripArray<struct hkpEndOfStepCallbackUtil::NewCollision>(class hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator> &, class hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator> &);
-// void stripArray<struct hkpEndOfStepCallbackUtil::Collision>(class hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator> &, class hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator> &);
-// merged_846C1308;
-// public: static void hkpEndOfStepCallbackUtil::operator delete(void *);
-// public: class hkBool hkpEndOfStepCallbackUtil::Collision::operator<(struct hkpEndOfStepCallbackUtil::Collision const &) const;
-// public: unsigned __int64 hkpEndOfStepCallbackUtil::Collision::getUid(void) const;
-// public: hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>::hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>(void);
-// public: struct hkpEndOfStepCallbackUtil::Collision & hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>::expandOne(void);
-// public: struct hkpEndOfStepCallbackUtil::Collision * hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>::expandBy(int);
-// public: hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>::hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>(void);
-// public: struct hkpEndOfStepCallbackUtil::NewCollision & hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>::expandOne(void);
-// public: hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>(void);
-// public: struct hkpEndOfStepCallbackUtil::Collision & hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::operator[](int);
-// public: int hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::getSize(void) const;
-// public: int hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::indexOf(struct hkpEndOfStepCallbackUtil::Collision const &, int, int) const;
-// public: struct hkpEndOfStepCallbackUtil::Collision & hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::_expandOne(class hkMemoryAllocator &);
-// public: struct hkpEndOfStepCallbackUtil::Collision * hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::_expandBy(class hkMemoryAllocator &, int);
-// public: struct hkpEndOfStepCallbackUtil::Collision * hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::begin(void);
-// public: struct hkpEndOfStepCallbackUtil::Collision * hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::end(void);
-// public: hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>::hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>(int);
-// public: void hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>::swap(class hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator> &);
-// public: hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>(void);
-// public: struct hkpEndOfStepCallbackUtil::NewCollision & hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::operator[](int);
-// public: int hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::getSize(void) const;
-// public: int hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::indexOf(struct hkpEndOfStepCallbackUtil::NewCollision const &, int, int) const;
-// public: struct hkpEndOfStepCallbackUtil::NewCollision & hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::_expandOne(class hkMemoryAllocator &);
-// public: struct hkpEndOfStepCallbackUtil::NewCollision * hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::begin(void);
-// public: struct hkpEndOfStepCallbackUtil::NewCollision * hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::end(void);
-// void hkAlgorithm::quickSort<struct hkpEndOfStepCallbackUtil::NewCollision>(struct hkpEndOfStepCallbackUtil::NewCollision *, int);
-// public: void hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>::setSize(int);
-// public: void hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>::setSize(int);
-// public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::removeAt(int);
-// public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::_reserve(class hkMemoryAllocator &, int);
-// public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::_setSize(class hkMemoryAllocator &, int);
-// public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::setOwnedData(struct hkpEndOfStepCallbackUtil::Collision *, int, int);
-// public: static void hkArrayUtil::construct<struct hkpEndOfStepCallbackUtil::Collision>(struct hkpEndOfStepCallbackUtil::Collision *, int, struct hkTraitBool<0>);
-// public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::_setSize(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::construct<struct hkpEndOfStepCallbackUtil::NewCollision>(struct hkpEndOfStepCallbackUtil::NewCollision *, int, struct hkTraitBool<0>);
-// public: hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>::hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>(int);
-// public: void hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>::swap(class hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator> &);
-// void hkAlgorithm::quickSort<struct hkpEndOfStepCallbackUtil::NewCollision, class hkAlgorithm::less<struct hkpEndOfStepCallbackUtil::NewCollision> >(struct hkpEndOfStepCallbackUtil::NewCollision *, int, class hkAlgorithm::less<struct hkpEndOfStepCallbackUtil::NewCollision>);
-// public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::_reserve(class hkMemoryAllocator &, int);
-// public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::setOwnedData(struct hkpEndOfStepCallbackUtil::NewCollision *, int, int);
-// void hkAlgorithm::quickSortRecursive<struct hkpEndOfStepCallbackUtil::NewCollision, class hkAlgorithm::less<struct hkpEndOfStepCallbackUtil::NewCollision> >(struct hkpEndOfStepCallbackUtil::NewCollision *, int, int, class hkAlgorithm::less<struct hkpEndOfStepCallbackUtil::NewCollision>);
-// public: int hkAlgorithm::less<struct hkpEndOfStepCallbackUtil::NewCollision>::operator()(struct hkpEndOfStepCallbackUtil::NewCollision const &, struct hkpEndOfStepCallbackUtil::NewCollision const &);
-// public: class hkBool hkpEndOfStepCallbackUtil::NewCollision::operator<(struct hkpEndOfStepCallbackUtil::NewCollision const &) const;
-// [thunk]: public: virtual void * hkpEndOfStepCallbackUtil::`vector deleting destructor'(unsigned int);
+    NewCollision & nc = m_newCollisions.expandOne();
+    nc.m_contactMgr = mgr;
+    nc.m_listener = listener;
+    nc.m_source = source;
+    nc.m_registrationOrder = m_nextRegistrationOrder;
+    m_nextRegistrationOrder++;
+}
 
-//public: hkpEndOfStepCallbackUtil::hkpEndOfStepCallbackUtil(void)
-//{
-//    mangled_ppc("??0hkpEndOfStepCallbackUtil@@QAA@XZ");
-//};
+void hkpEndOfStepCallbackUtil::unregisterCollision(
+    hkpSimpleConstraintContactMgr * mgr,
+    hkpContactListener * listener,
+    hkpCollisionEvent::CallbackSource source)
+{
+    NewCollision c;
+    c.m_contactMgr = mgr;
+    c.m_listener = listener;
+    c.m_source = source;
 
-//public: void hkpEndOfStepCallbackUtil::registerCollision(class hkpSimpleConstraintContactMgr *, class hkpContactListener *, enum hkpCollisionEvent::CallbackSource)
-//{
-//    mangled_ppc("?registerCollision@hkpEndOfStepCallbackUtil@@QAAXPAVhkpSimpleConstraintContactMgr@@PAVhkpContactListener@@W4CallbackSource@hkpCollisionEvent@@@Z");
-//};
+#line 42
+    HK_ASSERT2(0x8fe12eca, ( m_newCollisions.indexOf( c ) != -1 ) || ( m_collisions.indexOf( c ) != -1 ), "You are trying to unregister a collision which was never added.");
 
-//public: void hkpEndOfStepCallbackUtil::unregisterCollision(class hkpSimpleConstraintContactMgr *, class hkpContactListener *, enum hkpCollisionEvent::CallbackSource)
-//{
-//    mangled_ppc("?unregisterCollision@hkpEndOfStepCallbackUtil@@QAAXPAVhkpSimpleConstraintContactMgr@@PAVhkpContactListener@@W4CallbackSource@hkpCollisionEvent@@@Z");
-//};
+    Collision & rc = m_removedCollisions.expandOne();
+    rc.m_contactMgr = mgr;
+    rc.m_listener = listener;
+    rc.m_source = source;
+}
 
-//public: void hkpEndOfStepCallbackUtil::addToWorld(class hkpWorld *)
-//{
-//    mangled_ppc("?addToWorld@hkpEndOfStepCallbackUtil@@QAAXPAVhkpWorld@@@Z");
-//};
+void hkpEndOfStepCallbackUtil::addToWorld(hkpWorld * world)
+{
+    world->addWorldPostSimulationListener(this);
+}
 
-//public: void hkpEndOfStepCallbackUtil::removeFromWorld(class hkpWorld *)
-//{
-//    mangled_ppc("?removeFromWorld@hkpEndOfStepCallbackUtil@@QAAXPAVhkpWorld@@@Z");
-//};
+void hkpEndOfStepCallbackUtil::removeFromWorld(hkpWorld * world)
+{
+    world->removeWorldPostSimulationListener(this);
+}
 
-//public: class hkBool hkpEndOfStepCallbackUtil::Collision::operator==(struct hkpEndOfStepCallbackUtil::Collision const &) const
-//{
-//    mangled_ppc("??8Collision@hkpEndOfStepCallbackUtil@@QBA?AVhkBool@@ABU01@@Z");
-//};
+hkBool hkpEndOfStepCallbackUtil::Collision::operator==(Collision const & other) const
+{
+    return (other.m_contactMgr == m_contactMgr) && (other.m_listener == m_listener) && (other.m_source == m_source);
+}
 
-//public: virtual void hkpEndOfStepCallbackUtil::postSimulationCallback(class hkpWorld *)
-//{
-//    mangled_ppc("?postSimulationCallback@hkpEndOfStepCallbackUtil@@UAAXPAVhkpWorld@@@Z");
-//};
+hkBool hkpEndOfStepCallbackUtil::Collision::operator<(Collision const & other) const
+{
+    unsigned __int64 myUid = getUid();
+    unsigned __int64 otherUid = other.getUid();
+    return myUid < otherUid;
+}
 
-//void mergeArrays(class hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator> &, class hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?mergeArrays@@YAXAAV?$hkArray@UNewCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@AAV?$hkArray@UCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@@Z");
-//};
+hkBool hkpEndOfStepCallbackUtil::NewCollision::operator<(NewCollision const & other) const
+{
+    unsigned __int64 myUid = getUid();
+    unsigned __int64 otherUid = other.getUid();
+    return (myUid < otherUid) || ((myUid == otherUid) && (m_registrationOrder < other.m_registrationOrder));
+}
 
-//public: static void hkpEndOfStepCallbackUtil::fireContactPointEventsForCollision(class hkpSimpleConstraintContactMgr *, class hkpContactListener *, enum hkpCollisionEvent::CallbackSource)
-//{
-//    mangled_ppc("?fireContactPointEventsForCollision@hkpEndOfStepCallbackUtil@@SAXPAVhkpSimpleConstraintContactMgr@@PAVhkpContactListener@@W4CallbackSource@hkpCollisionEvent@@@Z");
-//};
+unsigned __int64 hkpEndOfStepCallbackUtil::Collision::getUid() const
+{
+    return (static_cast<unsigned __int64>(m_contactMgr->m_constraint.getEntityA()->m_uid) << 32) |
+           static_cast<unsigned __int64>(m_contactMgr->m_constraint.getEntityB()->m_uid);
+}
 
-//void stripArray<struct hkpEndOfStepCallbackUtil::NewCollision>(class hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator> &, class hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("??$stripArray@UNewCollision@hkpEndOfStepCallbackUtil@@@@YAXAAV?$hkArray@UCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@AAV?$hkArray@UNewCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@@Z");
-//};
+void mergeArrays(
+    hkArray<hkpEndOfStepCallbackUtil::NewCollision> & newCollisions,
+    hkArray<hkpEndOfStepCallbackUtil::Collision> & collisions)
+{
+    hkpEndOfStepCallbackUtil::NewCollision * newElem = newCollisions.begin();
+    hkpEndOfStepCallbackUtil::NewCollision * lastNew = newCollisions.end();
+    if (newElem == lastNew)
+    {
+        return;
+    }
 
-//void stripArray<struct hkpEndOfStepCallbackUtil::Collision>(class hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator> &, class hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("??$stripArray@UCollision@hkpEndOfStepCallbackUtil@@@@YAXAAV?$hkArray@UCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@0@Z");
-//};
+    hkArray<hkpEndOfStepCallbackUtil::Collision> merged(newCollisions.getSize() + collisions.getSize());
+    hkpEndOfStepCallbackUtil::Collision * srcPtr = collisions.begin();
+    hkpEndOfStepCallbackUtil::Collision * oldEnd = collisions.end();
+    hkpEndOfStepCallbackUtil::Collision * outPtr = merged.begin();
 
-//merged_846C1308
-//{
-//    mangled_ppc("merged_846C1308");
-//};
+    while (newElem < lastNew && srcPtr < oldEnd)
+    {
+        if (static_cast<hkpEndOfStepCallbackUtil::Collision const &>(*newElem) < *srcPtr)
+        {
+            *outPtr = *newElem;
+            ++newElem;
+            ++outPtr;
+        }
+        else
+        {
+            *outPtr = *srcPtr;
+            ++srcPtr;
+            ++outPtr;
+        }
+    }
 
-//public: static void hkpEndOfStepCallbackUtil::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpEndOfStepCallbackUtil@@SAXPAX@Z");
-//};
+    while (newElem < lastNew)
+    {
+        *outPtr = *newElem;
+        ++newElem;
+        ++outPtr;
+    }
 
-//public: class hkBool hkpEndOfStepCallbackUtil::Collision::operator<(struct hkpEndOfStepCallbackUtil::Collision const &) const
-//{
-//    mangled_ppc("??MCollision@hkpEndOfStepCallbackUtil@@QBA?AVhkBool@@ABU01@@Z");
-//};
+    while (srcPtr < oldEnd)
+    {
+        *outPtr = *srcPtr;
+        ++srcPtr;
+        ++outPtr;
+    }
 
-//public: unsigned __int64 hkpEndOfStepCallbackUtil::Collision::getUid(void) const
-//{
-//    mangled_ppc("?getUid@Collision@hkpEndOfStepCallbackUtil@@QBA_KXZ");
-//};
+    collisions.swap(merged);
+    newCollisions.clear();
+}
 
-//public: hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>::hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
+template <typename T>
+void stripArray(
+    hkArray<hkpEndOfStepCallbackUtil::Collision> & toRemove,
+    hkArray<T> & array)
+{
+    int oldRemoveSize = toRemove.getSize();
+    int numInArray = array.getSize();
+    if (oldRemoveSize == 0)
+    {
+        return;
+    }
 
-//public: struct hkpEndOfStepCallbackUtil::Collision & hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@UCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@QAAAAUCollision@hkpEndOfStepCallbackUtil@@XZ");
-//};
+    hkArray<T> temp(numInArray);
+    int numKept = 0;
+    for (int i = 0; i < numInArray; ++i)
+    {
+        int idx = toRemove.indexOf(array[i]);
+        if (idx == -1)
+        {
+            temp[numKept] = array[i];
+            ++numKept;
+        }
+        else
+        {
+            toRemove.removeAt(idx);
+        }
+    }
+    temp.setSize(numInArray - (oldRemoveSize - toRemove.getSize()));
+    array.swap(temp);
+}
 
-//public: struct hkpEndOfStepCallbackUtil::Collision * hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>::expandBy(int)
-//{
-//    mangled_ppc("?expandBy@?$hkArray@UCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@QAAPAUCollision@hkpEndOfStepCallbackUtil@@H@Z");
-//};
+void hkpEndOfStepCallbackUtil::postSimulationCallback(hkpWorld * world)
+{
+    HK_MONITOR_TIMER("TtEndOfStepCbs");
 
-//public: hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>::hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UNewCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
+    stripArray(m_removedCollisions, m_newCollisions);
+    stripArray(m_removedCollisions, m_collisions);
+#line 170
+    HK_ASSERT2(0x34d1459e, m_removedCollisions.getSize() == 0, "Failed to remove all collisions.");
 
-//public: struct hkpEndOfStepCallbackUtil::NewCollision & hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@UNewCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@QAAAAUNewCollision@hkpEndOfStepCallbackUtil@@XZ");
-//};
+    if (m_isProcessing)
+    {
+        hkAlgorithm::quickSort(m_newCollisions.begin(), m_newCollisions.getSize());
+        mergeArrays(m_newCollisions, m_collisions);
+    }
+    else
+    {
+        Collision * dest = m_collisions.expandBy(m_newCollisions.getSize());
+        for (int i = 0; i < m_newCollisions.getSize(); ++i)
+        {
+            dest[i] = m_newCollisions[i];
+        }
+        m_newCollisions.clear();
+    }
 
-//public: hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UCollision@hkpEndOfStepCallbackUtil@@@@QAA@XZ");
-//};
+    int numCollisions = m_collisions.getSize();
+    for (int i = 0; i < numCollisions; ++i)
+    {
+        Collision & collision = m_collisions[i];
+        hkpSimpleConstraintContactMgr * mgr = collision.m_contactMgr;
+        hkpConstraintInstance * constraint = mgr->getConstraintInstance();
+        if (constraint->getSimulationIsland()->m_activeMark)
+        {
+            fireContactPointEventsForCollision(mgr, collision.m_listener, collision.m_source);
+        }
+    }
 
-//public: struct hkpEndOfStepCallbackUtil::Collision & hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UCollision@hkpEndOfStepCallbackUtil@@@@QAAAAUCollision@hkpEndOfStepCallbackUtil@@H@Z");
-//};
+    m_nextRegistrationOrder = 0;
+    HK_MONITOR_TIMER("Et");
+}
 
-//public: int hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UCollision@hkpEndOfStepCallbackUtil@@@@QBAHXZ");
-//};
-
-//public: int hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::indexOf(struct hkpEndOfStepCallbackUtil::Collision const &, int, int) const
-//{
-//    mangled_ppc("?indexOf@?$hkArrayBase@UCollision@hkpEndOfStepCallbackUtil@@@@QBAHABUCollision@hkpEndOfStepCallbackUtil@@HH@Z");
-//};
-
-//public: struct hkpEndOfStepCallbackUtil::Collision & hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UCollision@hkpEndOfStepCallbackUtil@@@@QAAAAUCollision@hkpEndOfStepCallbackUtil@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: struct hkpEndOfStepCallbackUtil::Collision * hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::_expandBy(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_expandBy@?$hkArrayBase@UCollision@hkpEndOfStepCallbackUtil@@@@QAAPAUCollision@hkpEndOfStepCallbackUtil@@AAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: struct hkpEndOfStepCallbackUtil::Collision * hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@UCollision@hkpEndOfStepCallbackUtil@@@@QAAPAUCollision@hkpEndOfStepCallbackUtil@@XZ");
-//};
-
-//public: struct hkpEndOfStepCallbackUtil::Collision * hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::end(void)
-//{
-//    mangled_ppc("?end@?$hkArrayBase@UCollision@hkpEndOfStepCallbackUtil@@@@QAAPAUCollision@hkpEndOfStepCallbackUtil@@XZ");
-//};
-
-//public: hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>::hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkArray@UCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//public: void hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>::swap(class hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?swap@?$hkArray@UCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@QAAXAAV1@@Z");
-//};
-
-//public: hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UNewCollision@hkpEndOfStepCallbackUtil@@@@QAA@XZ");
-//};
-
-//public: struct hkpEndOfStepCallbackUtil::NewCollision & hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UNewCollision@hkpEndOfStepCallbackUtil@@@@QAAAAUNewCollision@hkpEndOfStepCallbackUtil@@H@Z");
-//};
-
-//public: int hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UNewCollision@hkpEndOfStepCallbackUtil@@@@QBAHXZ");
-//};
-
-//public: int hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::indexOf(struct hkpEndOfStepCallbackUtil::NewCollision const &, int, int) const
-//{
-//    mangled_ppc("?indexOf@?$hkArrayBase@UNewCollision@hkpEndOfStepCallbackUtil@@@@QBAHABUNewCollision@hkpEndOfStepCallbackUtil@@HH@Z");
-//};
-
-//public: struct hkpEndOfStepCallbackUtil::NewCollision & hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UNewCollision@hkpEndOfStepCallbackUtil@@@@QAAAAUNewCollision@hkpEndOfStepCallbackUtil@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: struct hkpEndOfStepCallbackUtil::NewCollision * hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@UNewCollision@hkpEndOfStepCallbackUtil@@@@QAAPAUNewCollision@hkpEndOfStepCallbackUtil@@XZ");
-//};
-
-//public: struct hkpEndOfStepCallbackUtil::NewCollision * hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::end(void)
-//{
-//    mangled_ppc("?end@?$hkArrayBase@UNewCollision@hkpEndOfStepCallbackUtil@@@@QAAPAUNewCollision@hkpEndOfStepCallbackUtil@@XZ");
-//};
-
-//void hkAlgorithm::quickSort<struct hkpEndOfStepCallbackUtil::NewCollision>(struct hkpEndOfStepCallbackUtil::NewCollision *, int)
-//{
-//    mangled_ppc("??$quickSort@UNewCollision@hkpEndOfStepCallbackUtil@@@hkAlgorithm@@YAXPAUNewCollision@hkpEndOfStepCallbackUtil@@H@Z");
-//};
-
-//public: void hkArray<struct hkpEndOfStepCallbackUtil::Collision, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@UCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: void hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@UNewCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::removeAt(int)
-//{
-//    mangled_ppc("?removeAt@?$hkArrayBase@UCollision@hkpEndOfStepCallbackUtil@@@@QAAXH@Z");
-//};
-
-//public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@UCollision@hkpEndOfStepCallbackUtil@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@UCollision@hkpEndOfStepCallbackUtil@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::Collision>::setOwnedData(struct hkpEndOfStepCallbackUtil::Collision *, int, int)
-//{
-//    mangled_ppc("?setOwnedData@?$hkArrayBase@UCollision@hkpEndOfStepCallbackUtil@@@@QAAXPAUCollision@hkpEndOfStepCallbackUtil@@HH@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkpEndOfStepCallbackUtil::Collision>(struct hkpEndOfStepCallbackUtil::Collision *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UCollision@hkpEndOfStepCallbackUtil@@@hkArrayUtil@@SAXPAUCollision@hkpEndOfStepCallbackUtil@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@UNewCollision@hkpEndOfStepCallbackUtil@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkpEndOfStepCallbackUtil::NewCollision>(struct hkpEndOfStepCallbackUtil::NewCollision *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UNewCollision@hkpEndOfStepCallbackUtil@@@hkArrayUtil@@SAXPAUNewCollision@hkpEndOfStepCallbackUtil@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>::hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkArray@UNewCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//public: void hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator>::swap(class hkArray<struct hkpEndOfStepCallbackUtil::NewCollision, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?swap@?$hkArray@UNewCollision@hkpEndOfStepCallbackUtil@@UhkContainerHeapAllocator@@@@QAAXAAV1@@Z");
-//};
-
-//void hkAlgorithm::quickSort<struct hkpEndOfStepCallbackUtil::NewCollision, class hkAlgorithm::less<struct hkpEndOfStepCallbackUtil::NewCollision> >(struct hkpEndOfStepCallbackUtil::NewCollision *, int, class hkAlgorithm::less<struct hkpEndOfStepCallbackUtil::NewCollision>)
-//{
-//    mangled_ppc("??$quickSort@UNewCollision@hkpEndOfStepCallbackUtil@@V?$less@UNewCollision@hkpEndOfStepCallbackUtil@@@hkAlgorithm@@@hkAlgorithm@@YAXPAUNewCollision@hkpEndOfStepCallbackUtil@@HV?$less@UNewCollision@hkpEndOfStepCallbackUtil@@@0@@Z");
-//};
-
-//public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@UNewCollision@hkpEndOfStepCallbackUtil@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: void hkArrayBase<struct hkpEndOfStepCallbackUtil::NewCollision>::setOwnedData(struct hkpEndOfStepCallbackUtil::NewCollision *, int, int)
-//{
-//    mangled_ppc("?setOwnedData@?$hkArrayBase@UNewCollision@hkpEndOfStepCallbackUtil@@@@QAAXPAUNewCollision@hkpEndOfStepCallbackUtil@@HH@Z");
-//};
-
-//void hkAlgorithm::quickSortRecursive<struct hkpEndOfStepCallbackUtil::NewCollision, class hkAlgorithm::less<struct hkpEndOfStepCallbackUtil::NewCollision> >(struct hkpEndOfStepCallbackUtil::NewCollision *, int, int, class hkAlgorithm::less<struct hkpEndOfStepCallbackUtil::NewCollision>)
-//{
-//    mangled_ppc("??$quickSortRecursive@UNewCollision@hkpEndOfStepCallbackUtil@@V?$less@UNewCollision@hkpEndOfStepCallbackUtil@@@hkAlgorithm@@@hkAlgorithm@@YAXPAUNewCollision@hkpEndOfStepCallbackUtil@@HHV?$less@UNewCollision@hkpEndOfStepCallbackUtil@@@0@@Z");
-//};
-
-//public: int hkAlgorithm::less<struct hkpEndOfStepCallbackUtil::NewCollision>::operator()(struct hkpEndOfStepCallbackUtil::NewCollision const &, struct hkpEndOfStepCallbackUtil::NewCollision const &)
-//{
-//    mangled_ppc("??R?$less@UNewCollision@hkpEndOfStepCallbackUtil@@@hkAlgorithm@@QAAHABUNewCollision@hkpEndOfStepCallbackUtil@@0@Z");
-//};
-
-//public: class hkBool hkpEndOfStepCallbackUtil::NewCollision::operator<(struct hkpEndOfStepCallbackUtil::NewCollision const &) const
-//{
-//    mangled_ppc("??MNewCollision@hkpEndOfStepCallbackUtil@@QBA?AVhkBool@@ABU01@@Z");
-//};
-
-//[thunk]: public: virtual void * hkpEndOfStepCallbackUtil::`vector deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_EhkpEndOfStepCallbackUtil@@W7AAPAXI@Z");
-//};
-
+void hkpEndOfStepCallbackUtil::fireContactPointEventsForCollision(
+    hkpSimpleConstraintContactMgr * mgr,
+    hkpContactListener * listener,
+    hkpCollisionEvent::CallbackSource source)
+{
+    hkpRigidBody * rigidBodyA = mgr->getConstraintInstance()->getRigidBodyA();
+    hkpRigidBody * bodyB = mgr->getConstraintInstance()->getRigidBodyB();
+    hkpSimpleContactConstraintAtom * atom = mgr->getAtom();
+    hkpContactPointPropertiesStream * propertiesStream = atom->getContactPointPropertiesStream();
+    int cppStriding = atom->getContactPointPropertiesStriding();
+    hkContactPoint * contactPoint = atom->getContactPoints();
+    int numContacts = atom->m_numContactPoints;
+    bool fullManifold = ((mgr->getConstraintInstance()->m_internal->m_callbackRequest & 0x8) > 0) ? true : false;
+    for (int i = numContacts - 1; i >= 0; ++contactPoint, propertiesStream = hkAddByteOffset(propertiesStream, cppStriding), --i)
+    {
+        hkpContactPointProperties * prop = propertiesStream->asProperties();
+        if ((prop->m_flags & hkContactPointMaterial::CONTACT_IS_NEW) || fullManifold)
+        {
+            unsigned int * shapeKeys = prop->getStartOfExtendedUserData(atom);
+            hkpContactPointEvent event(
+                source, rigidBodyA, bodyB, mgr,
+                hkpContactPointEvent::TYPE_MANIFOLD_AT_END_OF_STEP,
+                contactPoint, propertiesStream->asProperties(),
+                HK_NULL, HK_NULL,
+                fullManifold,
+                (i == numContacts - 1),
+                i == 0,
+                shapeKeys,
+                HK_NULL, HK_NULL);
+            listener->contactPointCallback(event);
+        }
+    }
+}

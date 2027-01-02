@@ -8,11 +8,27 @@
 
 /* ---------- definitions */
 
+#include "havok/hkbase/hkArrayInline.h"
 #include "havok/hkpdynamics/hkpConstraintData.h"
 
 class hkContactPoint;
 struct hkpSimpleConstraintInfoInitInput;
 struct hkpBodyVelocity;
+struct hkpSimpleContactConstraintAtom;
+
+class hkpDynamicsCpIdMgr
+{
+public:
+    hkpDynamicsCpIdMgr();
+    ~hkpDynamicsCpIdMgr();
+    int newId(int value);
+    void freeId(int id);
+    void decrementValuesGreater(int value);
+    unsigned char getValueAt(int id) const;
+    void getAllUsedIds(hkArray<unsigned short> & ids) const;
+
+    hkInplaceArray<unsigned char, 8> m_values;
+};
 
 class hkpSimpleContactConstraintData : public hkpConstraintData
 {
@@ -27,6 +43,12 @@ public:
                                                 hkpSimpleConstraintInfoInitInput & b, hkpBodyVelocity & vb);
     virtual void collisionResponseEndCallback(hkContactPoint const & point, float impulse, hkpSimpleConstraintInfoInitInput & a,
                                               hkpBodyVelocity & va, hkpSimpleConstraintInfoInitInput & b, hkpBodyVelocity & vb);
+
+    hkpDynamicsCpIdMgr m_idMgrA;
+    void * m_clientData;
+    hkpConstraintInstance * m_constraint;
+    hkpSimpleContactConstraintAtom * m_atom;
+    int m_atomSize;
 };
 
 #include "havok/hkpdynamics/hkpConstraintAtom.h"

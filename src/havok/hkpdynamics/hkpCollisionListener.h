@@ -11,6 +11,7 @@
 #include "havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h"
 class hkpRigidBody;
 class hkpSimpleContactConstraintData;
+struct hkpSimpleContactConstraintAtom;
 class hkpSimpleConstraintContactMgr;
 #else
 #include "omaha\physics\havok_listeners.h"
@@ -40,6 +41,8 @@ public:
 class hkpContactPointProperties : public hkpSolverResults, public hkContactPointMaterial
 {
 public:
+    unsigned int * getStartOfExtendedUserData(hkpSimpleContactConstraintAtom const * atom);
+
     float m_internalData;
 };
 #else

@@ -39,6 +39,7 @@ public:
     static hkMemorySystem & getInstance();
     static hkMemorySystem * getInstancePtr();
 
+    static void * operator new(unsigned int size, void * p);
     static void operator delete(void * p);
     virtual ~hkMemorySystem();
     virtual hkMemoryRouter * mainInit(FrameInfo const & info, Flags flags) = 0;

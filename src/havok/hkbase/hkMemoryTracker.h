@@ -27,6 +27,8 @@ public:
     virtual ClassDefinition const * findClassDefinition(hkSubString const & name) = 0;
     virtual ~hkMemoryTracker();
 
+    static void setInstance(hkMemoryTracker * instance);
+    static hkMemoryTracker & getInstance();
     ClassDefinition const * findClassDefinition(char const * name);
 
 protected:
@@ -43,6 +45,16 @@ struct hkMemoryTracker::ClassDefinition
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline void hkMemoryTracker::setInstance(hkMemoryTracker * instance)
+{
+    s_singleton = instance;
+}
+
+inline hkMemoryTracker & hkMemoryTracker::getInstance()
+{
+    return *s_singleton;
+}
 
 #endif // __HKMEMORYTRACKER_H__
 

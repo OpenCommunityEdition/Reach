@@ -1,0 +1,149 @@
+{
+  "cluster": "hkMemoryInitUtil",
+  "description": "havok/hkbase/hkMemoryInitUtil.cpp (18 functions, 2180 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMemoryInitUtil.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkCheckingMemorySystem.h",
+    "src/havok/hkbase/hkDefaultMemoryTracker.h",
+    "src/havok/hkbase/hkFreeListAllocator.h",
+    "src/havok/hkbase/hkFreeListMemorySystem.h",
+    "src/havok/hkbase/hkLargeBlockAllocator.h",
+    "src/havok/hkbase/hkMallocAllocator.h",
+    "src/havok/hkbase/hkMemoryInitUtil.h",
+    "src/havok/hkbase/hkMemorySystem.h",
+    "src/havok/hkbase/hkMemoryTracker.h",
+    "src/havok/hkbase/hkSimpleMemorySystem.h",
+    "src/havok/hkbase/hkStackTracer.h",
+    "src/havok/hkbase/hkSystemMemoryBlockServer.h"
+  ],
+  "functions": [
+    {
+      "name": "?initFreeList@hkMemoryInitUtil@@YAPAVhkMemoryRouter@@PAVhkMemoryAllocator@@@Z",
+      "symbol": "?initFreeList@hkMemoryInitUtil@@YAPAVhkMemoryRouter@@PAVhkMemoryAllocator@@@Z",
+      "rva": "0x83ebd548",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "?initChecking@hkMemoryInitUtil@@YAPAVhkMemoryRouter@@PAVhkMemoryAllocator@@@Z",
+      "symbol": "?initChecking@hkMemoryInitUtil@@YAPAVhkMemoryRouter@@PAVhkMemoryAllocator@@@Z",
+      "rva": "0x83ebd670",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "?outputDebugString@@YAXPBDPAX@Z",
+      "symbol": "?outputDebugString@@YAXPBDPAX@Z",
+      "rva": "0x83ebd7a0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "?initSimple@hkMemoryInitUtil@@YAPAVhkMemoryRouter@@PAVhkMemoryAllocator@@@Z",
+      "symbol": "?initSimple@hkMemoryInitUtil@@YAPAVhkMemoryRouter@@PAVhkMemoryAllocator@@@Z",
+      "rva": "0x83ebd7d8",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "?initOptimizer@hkMemoryInitUtil@@YAPAVhkMemoryRouter@@PAVhkMemoryAllocator@@@Z",
+      "symbol": "?initOptimizer@hkMemoryInitUtil@@YAPAVhkMemoryRouter@@PAVhkMemoryAllocator@@@Z",
+      "rva": "0x83ebd900",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "?quit@hkMemoryInitUtil@@YAXXZ",
+      "symbol": "?quit@hkMemoryInitUtil@@YAXXZ",
+      "rva": "0x83ebda30",
+      "size_bytes": 248,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "?refreshDebugSymbols@hkMemoryInitUtil@@YAXXZ",
+      "symbol": "?refreshDebugSymbols@hkMemoryInitUtil@@YAXXZ",
+      "rva": "0x83ebdb28",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "?initMemoryTracker@hkMemoryInitUtil@@YAXXZ",
+      "symbol": "?initMemoryTracker@hkMemoryInitUtil@@YAXXZ",
+      "rva": "0x83ebdb58",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "?quitMemoryTracker@hkMemoryInitUtil@@YAXXZ",
+      "symbol": "?quitMemoryTracker@hkMemoryInitUtil@@YAXXZ",
+      "rva": "0x83ebdc18",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "??2hkCheckingMemorySystem@@SAPAXIPAX@Z",
+      "symbol": "??2hkCheckingMemorySystem@@SAPAXIPAX@Z",
+      "rva": "0x83ebdc70",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "?setAllocator@hkSimpleMemorySystem@@QAAXPAVhkMemoryAllocator@@@Z",
+      "symbol": "?setAllocator@hkSimpleMemorySystem@@QAAXPAVhkMemoryAllocator@@@Z",
+      "rva": "0x83ebdc80",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "?setInstance@hkMemoryTracker@@SAXPAV1@@Z",
+      "symbol": "?setInstance@hkMemoryTracker@@SAXPAV1@@Z",
+      "rva": "0x83ebdd18",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "??2hkDefaultMemoryTracker@@SAPAXIPAX@Z",
+      "symbol": "??2hkDefaultMemoryTracker@@SAPAXIPAX@Z",
+      "rva": "0x83ebdd30",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "?getInstance@hkMemoryTracker@@SAAAV1@XZ",
+      "symbol": "?getInstance@hkMemoryTracker@@SAAAV1@XZ",
+      "rva": "0x83ebdd40",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "?getInstance@?$hkSingleton@VhkStackTracer@@@@SAAAVhkStackTracer@@XZ",
+      "symbol": "?getInstance@?$hkSingleton@VhkStackTracer@@@@SAAAVhkStackTracer@@XZ",
+      "rva": "0x83ebdd50",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "??__Es_defaultSystemAllocator@@YAXXZ",
+      "symbol": "??__Es_defaultSystemAllocator@@YAXXZ",
+      "rva": "0x850128a0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "??__Fs_defaultSystemAllocator@@YAXXZ",
+      "symbol": "??__Fs_defaultSystemAllocator@@YAXXZ",
+      "rva": "0x85181158",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    },
+    {
+      "name": "??__FmallocAllocator@?1??initMemoryTracker@hkMemoryInitUtil@@YAXXZ@YAXXZ",
+      "symbol": "??__FmallocAllocator@?1??initMemoryTracker@hkMemoryInitUtil@@YAXXZ@YAXXZ",
+      "rva": "0x85181180",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkMemoryInitUtil.cpp"
+    }
+  ]
+}

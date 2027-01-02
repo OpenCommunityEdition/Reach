@@ -2,128 +2,143 @@
 
 #include "havok\hkbase\hkMemoryInitUtil.h"
 
+#include "havok\hkbase\hkMallocAllocator.h"
+#include "havok\hkbase\hkMemorySystem.h"
+#include "havok\hkbase\hkFreeListMemorySystem.h"
+#include "havok\hkbase\hkCheckingMemorySystem.h"
+#include "havok\hkbase\hkSimpleMemorySystem.h"
+#include "havok\hkbase\hkOptimizerMemorySystem.h"
+#include "havok\hkbase\hkMemoryTracker.h"
+#include "havok\hkbase\hkDefaultMemoryTracker.h"
+#include "havok\hkbase\hkStackTracer.h"
+#include "havok\hkbase\hkError.h"
+
+#include <stdio.h>
+
 /* ---------- constants */
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+template<typename T>
+T & hkSingleton<T>::getInstance()
+{
+    return *s_instance;
+}
+
+static void outputDebugString(char const * s, void * context);
+
 /* ---------- globals */
+
+hkMallocAllocator s_defaultSystemAllocator(256);
+hkMemoryAllocator * hkMemoryInitUtil::defaultSystemAllocator = &s_defaultSystemAllocator;
+
+static hkMemorySystem * s_system = HK_NULL;
+static char s_systemBuffer[sizeof(hkFreeListMemorySystem)];
+static char s_trackerBuffer[sizeof(hkDefaultMemoryTracker)];
 
 /* ---------- public code */
 
-/* ---------- private code */
+static void outputDebugString(char const * s, void * context)
+{
+    printf("%s", s);
+}
 
-/* ---------- reverse engineering */
+hkMemoryRouter * hkMemoryInitUtil::initFreeList(hkMemoryAllocator * systemAllocator)
+{
+    if (!(s_system == HK_NULL) && hkSingleton<hkError>::getInstance().message(
+        hkError::MESSAGE_ASSERT, 0x3242a432, "s_system == HK_NULL", ".\\Memory\\System\\Util\\hkMemoryInitUtil.cpp", 64))
+    {
+        __debugbreak();
+    }
+    hkFreeListMemorySystem * mem = new (s_systemBuffer) hkFreeListMemorySystem();
+    s_system = mem;
+    mem->setAllocator(systemAllocator);
+    hkMemorySystem::replaceInstance(mem);
+    return mem->mainInit(hkMemorySystem::FrameInfo(), hkMemorySystem::FLAG_PERSISTENT | hkMemorySystem::FLAG_TEMPORARY);
+}
 
-// const hkMallocAllocator::`RTTI Complete Object Locator'; // "??_R4hkMallocAllocator@@6B@"
-// hkMallocAllocator::`RTTI Class Hierarchy Descriptor'; // "??_R3hkMallocAllocator@@8"
-// hkMallocAllocator::`RTTI Base Class Array'; // "??_R2hkMallocAllocator@@8"
-// hkMallocAllocator::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkMallocAllocator@@8"
-// class hkMemoryAllocator *hkMemoryInitUtil::defaultSystemAllocator; // "?defaultSystemAllocator@hkMemoryInitUtil@@3PAVhkMemoryAllocator@@A"
-// class hkMallocAllocator::`RTTI Type Descriptor'; // "??_R0?AVhkMallocAllocator@@@8"
-// class hkMallocAllocator s_defaultSystemAllocator; // "?s_defaultSystemAllocator@@3VhkMallocAllocator@@A"
+hkMemoryRouter * hkMemoryInitUtil::initChecking(hkMemoryAllocator * systemAllocator)
+{
+    if (!(s_system == HK_NULL) && hkSingleton<hkError>::getInstance().message(
+        hkError::MESSAGE_ASSERT, 0x3242a432, "s_system == HK_NULL", ".\\Memory\\System\\Util\\hkMemoryInitUtil.cpp", 77))
+    {
+        __debugbreak();
+    }
+    hkCheckingMemorySystem * mem = new (s_systemBuffer) hkCheckingMemorySystem();
+    s_system = mem;
+    mem->init(systemAllocator, outputDebugString, HK_NULL);
+    hkMemorySystem::replaceInstance(mem);
+    return mem->mainInit(hkMemorySystem::FrameInfo(), hkMemorySystem::FLAG_PERSISTENT | hkMemorySystem::FLAG_TEMPORARY);
+}
 
-// class hkMemoryRouter * hkMemoryInitUtil::initFreeList(class hkMemoryAllocator *);
-// class hkMemoryRouter * hkMemoryInitUtil::initChecking(class hkMemoryAllocator *);
-// void outputDebugString(char const *, void *);
-// class hkMemoryRouter * hkMemoryInitUtil::initSimple(class hkMemoryAllocator *);
-// class hkMemoryRouter * hkMemoryInitUtil::initOptimizer(class hkMemoryAllocator *);
-// void hkMemoryInitUtil::quit(void);
-// void hkMemoryInitUtil::refreshDebugSymbols(void);
-// void hkMemoryInitUtil::initMemoryTracker(void);
-// void hkMemoryInitUtil::quitMemoryTracker(void);
-// public: static void * hkCheckingMemorySystem::operator new(unsigned int, void *);
-// public: void hkSimpleMemorySystem::setAllocator(class hkMemoryAllocator *);
-// public: static void hkMemoryTracker::setInstance(class hkMemoryTracker *);
-// public: static void * hkDefaultMemoryTracker::operator new(unsigned int, void *);
-// public: static class hkMemoryTracker & hkMemoryTracker::getInstance(void);
-// public: static class hkStackTracer & hkSingleton<class hkStackTracer>::getInstance(void);
-// void s_defaultSystemAllocator::`dynamic atexit destructor'(void);
-// void `void hkMemoryInitUtil::initMemoryTracker(void)'::`2'::mallocAllocator::`dynamic atexit destructor'(void);
+hkMemoryRouter * hkMemoryInitUtil::initSimple(hkMemoryAllocator * systemAllocator)
+{
+    if (!(s_system == HK_NULL) && hkSingleton<hkError>::getInstance().message(
+        hkError::MESSAGE_ASSERT, 0x3242a432, "s_system == HK_NULL", ".\\Memory\\System\\Util\\hkMemoryInitUtil.cpp", 90))
+    {
+        __debugbreak();
+    }
+    hkSimpleMemorySystem * mem = new (s_systemBuffer) hkSimpleMemorySystem();
+    s_system = mem;
+    mem->setAllocator(systemAllocator);
+    hkMemorySystem::replaceInstance(mem);
+    return mem->mainInit(hkMemorySystem::FrameInfo(), hkMemorySystem::FLAG_PERSISTENT | hkMemorySystem::FLAG_TEMPORARY);
+}
 
-//class hkMemoryRouter * hkMemoryInitUtil::initFreeList(class hkMemoryAllocator *)
-//{
-//    mangled_ppc("?initFreeList@hkMemoryInitUtil@@YAPAVhkMemoryRouter@@PAVhkMemoryAllocator@@@Z");
-//};
+hkMemoryRouter * hkMemoryInitUtil::initOptimizer(hkMemoryAllocator * systemAllocator)
+{
+    if (!(s_system == HK_NULL) && hkSingleton<hkError>::getInstance().message(
+        hkError::MESSAGE_ASSERT, 0x3242a432, "s_system == HK_NULL", ".\\Memory\\System\\Util\\hkMemoryInitUtil.cpp", 104))
+    {
+        __debugbreak();
+    }
+    hkOptimizerMemorySystem * mem = new (s_systemBuffer) hkOptimizerMemorySystem();
+    s_system = mem;
+    mem->init(systemAllocator, outputDebugString, HK_NULL);
+    hkMemorySystem::replaceInstance(mem);
+    return mem->mainInit(hkMemorySystem::FrameInfo(), hkMemorySystem::FLAG_PERSISTENT | hkMemorySystem::FLAG_TEMPORARY);
+}
 
-//class hkMemoryRouter * hkMemoryInitUtil::initChecking(class hkMemoryAllocator *)
-//{
-//    mangled_ppc("?initChecking@hkMemoryInitUtil@@YAPAVhkMemoryRouter@@PAVhkMemoryAllocator@@@Z");
-//};
+void hkMemoryInitUtil::quit()
+{
+    if (!(s_system != HK_NULL) && hkSingleton<hkError>::getInstance().message(
+        hkError::MESSAGE_ASSERT, 0x23432aa3, "s_system != HK_NULL", ".\\Memory\\System\\Util\\hkMemoryInitUtil.cpp", 116))
+    {
+        __debugbreak();
+    }
+    if (s_system != HK_NULL)
+    {
+        s_system->mainQuit(hkMemorySystem::FLAG_PERSISTENT | hkMemorySystem::FLAG_TEMPORARY);
+        s_system->~hkMemorySystem();
+        s_system = HK_NULL;
+        hkMemorySystem::replaceInstance(HK_NULL);
+    }
+}
 
-//void outputDebugString(char const *, void *)
-//{
-//    mangled_ppc("?outputDebugString@@YAXPBDPAX@Z");
-//};
+void hkMemoryInitUtil::refreshDebugSymbols()
+{
+    if (&hkSingleton<hkStackTracer>::getInstance() != HK_NULL)
+    {
+        hkSingleton<hkStackTracer>::getInstance().refreshSymbols();
+    }
+}
 
-//class hkMemoryRouter * hkMemoryInitUtil::initSimple(class hkMemoryAllocator *)
-//{
-//    mangled_ppc("?initSimple@hkMemoryInitUtil@@YAPAVhkMemoryRouter@@PAVhkMemoryAllocator@@@Z");
-//};
+void hkMemoryInitUtil::initMemoryTracker()
+{
+    static hkMallocAllocator mallocAllocator(16);
+    hkDefaultMemoryTrackerAllocator::s_allocator = &mallocAllocator;
+    hkMemoryTracker * tracker = new (s_trackerBuffer) hkDefaultMemoryTracker(&mallocAllocator);
+    hkMemoryTracker::setInstance(tracker);
+}
 
-//class hkMemoryRouter * hkMemoryInitUtil::initOptimizer(class hkMemoryAllocator *)
-//{
-//    mangled_ppc("?initOptimizer@hkMemoryInitUtil@@YAPAVhkMemoryRouter@@PAVhkMemoryAllocator@@@Z");
-//};
-
-//void hkMemoryInitUtil::quit(void)
-//{
-//    mangled_ppc("?quit@hkMemoryInitUtil@@YAXXZ");
-//};
-
-//void hkMemoryInitUtil::refreshDebugSymbols(void)
-//{
-//    mangled_ppc("?refreshDebugSymbols@hkMemoryInitUtil@@YAXXZ");
-//};
-
-//void hkMemoryInitUtil::initMemoryTracker(void)
-//{
-//    mangled_ppc("?initMemoryTracker@hkMemoryInitUtil@@YAXXZ");
-//};
-
-//void hkMemoryInitUtil::quitMemoryTracker(void)
-//{
-//    mangled_ppc("?quitMemoryTracker@hkMemoryInitUtil@@YAXXZ");
-//};
-
-//public: static void * hkCheckingMemorySystem::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkCheckingMemorySystem@@SAPAXIPAX@Z");
-//};
-
-//public: void hkSimpleMemorySystem::setAllocator(class hkMemoryAllocator *)
-//{
-//    mangled_ppc("?setAllocator@hkSimpleMemorySystem@@QAAXPAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkMemoryTracker::setInstance(class hkMemoryTracker *)
-//{
-//    mangled_ppc("?setInstance@hkMemoryTracker@@SAXPAV1@@Z");
-//};
-
-//public: static void * hkDefaultMemoryTracker::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkDefaultMemoryTracker@@SAPAXIPAX@Z");
-//};
-
-//public: static class hkMemoryTracker & hkMemoryTracker::getInstance(void)
-//{
-//    mangled_ppc("?getInstance@hkMemoryTracker@@SAAAV1@XZ");
-//};
-
-//public: static class hkStackTracer & hkSingleton<class hkStackTracer>::getInstance(void)
-//{
-//    mangled_ppc("?getInstance@?$hkSingleton@VhkStackTracer@@@@SAAAVhkStackTracer@@XZ");
-//};
-
-//void s_defaultSystemAllocator::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__Fs_defaultSystemAllocator@@YAXXZ");
-//};
-
-//void `void hkMemoryInitUtil::initMemoryTracker(void)'::`2'::mallocAllocator::`dynamic atexit destructor'(void)
-//{
-//    mangled_ppc("??__FmallocAllocator@?1??initMemoryTracker@hkMemoryInitUtil@@YAXXZ@YAXXZ");
-//};
-
+void hkMemoryInitUtil::quitMemoryTracker()
+{
+    hkMemoryTracker * tracker = &hkMemoryTracker::getInstance();
+    if (tracker != HK_NULL)
+    {
+        tracker->~hkMemoryTracker();
+        hkMemoryTracker::setInstance(HK_NULL);
+    }
+}

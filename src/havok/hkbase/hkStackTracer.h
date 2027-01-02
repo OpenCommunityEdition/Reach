@@ -35,6 +35,7 @@ public:
     static hkStackTracer * create();
     int getStackTrace(unsigned long * trace, int maxTrace);
     void dumpStackTrace(unsigned long const * trace, int count, void (*output)(char const *, void *), void * context) const;
+    void refreshSymbols();
 };
 
 struct hkStackTracer::CallTree::Node

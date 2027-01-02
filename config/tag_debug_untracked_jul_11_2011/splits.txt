@@ -13155,7 +13155,7 @@ havok/hkbase/hkMemorySystem.cpp:
 	.pdata      start:0x825C1908 end:0x825C1938
 	.text       start:0x83EBCBA0 end:0x83EBD548
 	.data       start:0x85353C70 end:0x85353C90
-	.data       start:0x86C474E0 end:0x86C4A878 rename:.bss
+	.data       start:0x86C474E0 end:0x86C474F0 rename:.bss
 
 havok/hkbase/hkMemoryInitUtil.cpp:
 	.rdata      start:0x82425D2C end:0x82425E48
@@ -13167,7 +13167,7 @@ havok/hkbase/hkMemoryInitUtil.cpp:
 	.text       start:0x850128A0 end:0x850128D8 rename:.text$yc
 	.text       start:0x85181158 end:0x851811A8 rename:.text$yd
 	.data       start:0x85353C90 end:0x85353CB4
-	.data       start:0x86C4A878 end:0x86C4A970 rename:.bss
+	.data       start:0x86C474F0 end:0x86C4A970 rename:.bss
 
 havok/hkbase/hkMonitorStream.cpp:
 	.rdata      start:0x82425E48 end:0x82425EBC

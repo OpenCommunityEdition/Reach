@@ -11,6 +11,8 @@
 
 /* ---------- definitions */
 
+#ifndef __HKMEMORYBLOCKSERVER_DEFINED__
+#define __HKMEMORYBLOCKSERVER_DEFINED__
 class hkMemoryBlockServer
 {
 public:
@@ -27,6 +29,7 @@ public:
     virtual void * criticalAlloc(unsigned int size) = 0;
     virtual void criticalFree(void * block, unsigned int size) = 0;
 };
+#endif // __HKMEMORYBLOCKSERVER_DEFINED__
 
 class hkSystemMemoryBlockServer : public hkMemoryBlockServer
 {

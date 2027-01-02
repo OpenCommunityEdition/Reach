@@ -73,6 +73,7 @@ public:
 
     hkCheckingMemorySystem();
     // Bootstrap memory systems use externally owned storage.
+    static void * operator new(unsigned int, void * p) { return p; }
     static void operator delete(void *) {}
     void init(hkMemoryAllocator * allocator, void (*output)(char const *, void *), void * userData);
     hkBool isInit();

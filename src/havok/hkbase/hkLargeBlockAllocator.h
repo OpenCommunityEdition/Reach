@@ -18,6 +18,8 @@ namespace hkAlgorithm
     void quickSort(T * data, int size, Less less);
 }
 
+#ifndef __HKMEMORYBLOCKSERVER_DEFINED__
+#define __HKMEMORYBLOCKSERVER_DEFINED__
 class hkMemoryBlockServer
 {
 public:
@@ -28,6 +30,7 @@ public:
     virtual void free(void * p, unsigned int size) = 0;
     virtual hkBool resize(void * p, unsigned int oldSize, unsigned int newSize, unsigned int & actual) = 0;
 };
+#endif // __HKMEMORYBLOCKSERVER_DEFINED__
 
 struct hkMemChunk
 {

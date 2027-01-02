@@ -26,6 +26,7 @@ class hkDefaultMemoryTracker : public hkMemoryTracker
 public:
     explicit hkDefaultMemoryTracker(hkMemoryAllocator * allocator);
     virtual ~hkDefaultMemoryTracker();
+    static void * operator new(unsigned int, void * p) { return p; }
     static void operator delete(void * p);
 
     virtual void onNewReferencedObject(unsigned int size, void * object);

@@ -13,6 +13,7 @@
 class hkMallocAllocator : public hkMemoryAllocator
 {
 public:
+    explicit hkMallocAllocator(int align = 16);
     virtual void * blockAlloc(int numBytes);
     virtual void blockFree(void * p, int numBytes);
     virtual void getMemoryStatistics(MemoryStatistics & stats);

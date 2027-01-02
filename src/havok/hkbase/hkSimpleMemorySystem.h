@@ -6,6 +6,7 @@
 
 #include "havok\hkbase\hkMemorySystem.h"
 #include "havok\hkbase\hkSolverAllocator.h"
+#include "havok\hkbase\hkError.h"
 
 /* ---------- constants */
 
@@ -35,6 +36,18 @@ private:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline void hkSimpleMemorySystem::setAllocator(hkMemoryAllocator * a)
+{
+    if (!(m_allocator == HK_NULL || a == HK_NULL) && hkSingleton<hkError>::getInstance().message(
+        hkError::MESSAGE_ASSERT, 0x62b32838,
+        "m_allocator==HK_NULL || a == HK_NULL",
+        "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Memory/System/Simple/hkSimpleMemorySystem.h", 32))
+    {
+        __debugbreak();
+    }
+    m_allocator = a;
+}
 
 #endif // __HKSIMPLEMEMORYSYSTEM_H__
 

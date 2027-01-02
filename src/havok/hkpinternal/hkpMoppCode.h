@@ -39,6 +39,7 @@ public:
         hkVector4 m_offset;
 
         float getScale() const;
+        void setScale(float scale);
     };
 
     void initialize(CodeInfo const & info, hkUint8 const * data, int size);
@@ -86,6 +87,11 @@ inline void * hkpMoppCode::operator new(unsigned int size)
 inline hkpMoppCode::hkpMoppCode()
 {
     m_info.m_offset.setZero4();
+}
+
+inline void hkpMoppCode::CodeInfo::setScale(float scale)
+{
+    m_offset(3) = scale;
 }
 #endif
 

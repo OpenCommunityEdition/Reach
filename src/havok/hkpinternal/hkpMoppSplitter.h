@@ -26,6 +26,7 @@ public:
     virtual ~hkpMoppNodeMgr();
 
 protected:
+    friend class hkpMoppDefaultAssembler;
     virtual void releaseNode(hkpMoppTreeNode * node) = 0;
     virtual int getFreeNodes() = 0;
 };

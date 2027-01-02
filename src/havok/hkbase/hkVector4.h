@@ -29,6 +29,8 @@ public:
     hkVector4Comparison compareEqual4(hkVector4 const & other) const;
     int equals3(hkVector4 const & other, float tolerance) const;
     void _setMul3(class hkMatrix3 const & matrix, hkVector4 const & v);
+    void _setMul4(class hkMatrix3 const & matrix, hkVector4 const & v);
+    void _setMul4xyz1(hkTransform const & transform, hkVector4 const & v);
     int equals4(hkVector4 const & other, float tolerance) const;
     void setBroadcast(hkVector4 const & value, int component);
     hkSimdReal dot4(hkVector4 const & value) const;

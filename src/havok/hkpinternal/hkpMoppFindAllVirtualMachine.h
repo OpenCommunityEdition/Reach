@@ -10,7 +10,7 @@
 
 /* ---------- definitions */
 
-class hkpMoppFindAllVirtualMachine : public hkpMoppVirtualMachine
+class __declspec(align(16)) hkpMoppFindAllVirtualMachine : public hkpMoppVirtualMachine
 {
 public:
     struct hkpMoppFindAllVirtualMachineQuery
@@ -23,6 +23,7 @@ public:
     void queryOnTree(const hkpMoppFindAllVirtualMachineQuery * query, const unsigned char * code);
     void queryOnTreeRight(const hkpMoppFindAllVirtualMachineQuery * query, const unsigned char * code);
     void queryOnTreeLeft(const hkpMoppFindAllVirtualMachineQuery * query, const unsigned char * code);
+    void queryAll(const class hkpMoppCode * code, hkArray<hkpMoppPrimitiveInfo> * primitives);
 };
 
 /* ---------- prototypes */

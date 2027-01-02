@@ -35,6 +35,7 @@ public:
     hkVector4 & getTranslation();
     hkVector4 const & getTranslation() const;
     void setMul(hkTransform const & a, hkTransform const & b);
+    void setRows4(hkVector4 const & r0, hkVector4 const & r1, hkVector4 const & r2, hkVector4 const & r3);
 
     hkVector4 m_rotation[3];
     hkVector4 m_translation;

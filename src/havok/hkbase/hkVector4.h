@@ -38,6 +38,12 @@ public:
     hkSimdReal lengthSquared3() const;
     __vector4 & getQuad();
     __vector4 const & getQuad() const;
+    operator __vector4() const;
+    void operator=(__vector4 const & other);
+    void setSqrtInverse4(hkVector4 const & v);
+    void subMul4(hkVector4 const & a, hkVector4 const & b);
+    int getInt24W() const;
+    hkSimdReal lengthInverse3() const;
     int getMajorAxis() const;
     void fastNormalize3();
     class hkBool isOk3() const;

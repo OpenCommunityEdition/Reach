@@ -15,6 +15,7 @@
 
 class hkMatrix3
 {
+    friend class hkRotation;
 public:
     void mul(hkSimdReal const & scale);
     hkResult invert(float epsilon);

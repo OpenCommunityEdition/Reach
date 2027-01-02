@@ -31,6 +31,12 @@ public:
     virtual void getFirstVertex(hkVector4 &) const;
     virtual void getSupportingVertexImpl(hkVector4 const &, hkpCdVertex &) const;
     virtual void convertVertexIdsToVerticesImpl(unsigned short const *, int, hkpCdVertex *) const;
+    virtual float getMaximumProjection(hkVector4 const & direction) const;
+    virtual int calcSizeForSpu(CalcSizeForSpuInput const & input, int spuBufferSizeLeft) const;
+    virtual void castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & cdBody, hkpRayHitCollector & collector) const;
+    virtual void getCentreImpl(hkVector4 & centreOut) const;
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+    virtual hkpShapeContainer const * getContainer() const;
 
 
     hkVector4 m_translation;

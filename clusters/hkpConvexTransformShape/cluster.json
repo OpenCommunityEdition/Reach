@@ -1,0 +1,154 @@
+{
+  "cluster": "hkpConvexTransformShape",
+  "description": "havok/hkpcollide/hkpConvexTransformShape.cpp (19 functions, 2924 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkSphereClass.h",
+    "src/havok/hkbase/hkVector4Util.h",
+    "src/havok/hkpcollide/hkpConvexShape.h",
+    "src/havok/hkpcollide/hkpConvexTransformShape.h",
+    "src/havok/hkpcollide/hkpConvexTransformShapeClass.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpConvexTransformShape.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkpConvexTransformShape@@QAA@PBVhkpConvexShape@@ABVhkTransform@@W4ReferencePolicy@hkpShapeContainer@@@Z",
+      "symbol": "??0hkpConvexTransformShape@@QAA@PBVhkpConvexShape@@ABVhkTransform@@W4ReferencePolicy@hkpShapeContainer@@@Z",
+      "rva": "0x83f99408",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?setTransform@hkpConvexTransformShape@@QAAXABVhkTransform@@@Z",
+      "symbol": "?setTransform@hkpConvexTransformShape@@QAAXABVhkTransform@@@Z",
+      "rva": "0x83f99538",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?getAabbImpl@hkpConvexTransformShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "symbol": "?getAabbImpl@hkpConvexTransformShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83f99570",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?getMaximumProjection@hkpConvexTransformShape@@UBAMABVhkVector4@@@Z",
+      "symbol": "?getMaximumProjection@hkpConvexTransformShape@@UBAMABVhkVector4@@@Z",
+      "rva": "0x83f99600",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?castRayImpl@hkpConvexTransformShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?castRayImpl@hkpConvexTransformShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x83f996c0",
+      "size_bytes": 508,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?castRayWithCollectorImpl@hkpConvexTransformShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRayWithCollectorImpl@hkpConvexTransformShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x83f998c0",
+      "size_bytes": 468,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?getSupportingVertexImpl@hkpConvexTransformShape@@UBAXABVhkVector4@@AAVhkpCdVertex@@@Z",
+      "symbol": "?getSupportingVertexImpl@hkpConvexTransformShape@@UBAXABVhkVector4@@AAVhkpCdVertex@@@Z",
+      "rva": "0x83f99a98",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?convertVertexIdsToVerticesImpl@hkpConvexTransformShape@@UBAXPBGHPAVhkpCdVertex@@@Z",
+      "symbol": "?convertVertexIdsToVerticesImpl@hkpConvexTransformShape@@UBAXPBGHPAVhkpCdVertex@@@Z",
+      "rva": "0x83f99b40",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?getCentreImpl@hkpConvexTransformShape@@UBAXAAVhkVector4@@@Z",
+      "symbol": "?getCentreImpl@hkpConvexTransformShape@@UBAXAAVhkVector4@@@Z",
+      "rva": "0x83f99ba8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?getFirstVertex@hkpConvexTransformShape@@UBAXAAVhkVector4@@@Z",
+      "symbol": "?getFirstVertex@hkpConvexTransformShape@@UBAXAAVhkVector4@@@Z",
+      "rva": "0x83f99c08",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?getNumCollisionSpheresImpl@hkpConvexTransformShape@@UBAHXZ",
+      "symbol": "?getNumCollisionSpheresImpl@hkpConvexTransformShape@@UBAHXZ",
+      "rva": "0x83f99c68",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?getCollisionSpheresImpl@hkpConvexTransformShape@@UBAPBVhkSphere@@PAV2@@Z",
+      "symbol": "?getCollisionSpheresImpl@hkpConvexTransformShape@@UBAPBVhkSphere@@PAV2@@Z",
+      "rva": "0x83f99ca0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpConvexTransformShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpConvexTransformShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x83f99d30",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?getContainer@hkpConvexTransformShape@@UBAPBVhkpShapeContainer@@XZ",
+      "symbol": "?getContainer@hkpConvexTransformShape@@UBAPBVhkpShapeContainer@@XZ",
+      "rva": "0x83f99da0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "??ChkpSingleShapeContainer@@QBAPBVhkpShape@@XZ",
+      "symbol": "??ChkpSingleShapeContainer@@QBAPBVhkpShape@@XZ",
+      "rva": "0x83f99db0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "??4hkpCdVertex@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4hkpCdVertex@@QAAAAV0@ABV0@@Z",
+      "rva": "0x83f99dc0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?transformSpheres@hkVector4Util@@YAXABVhkTransform@@PBVhkVector4@@HPAV3@@Z",
+      "symbol": "?transformSpheres@hkVector4Util@@YAXABVhkTransform@@PBVhkVector4@@HPAV3@@Z",
+      "rva": "0x83f99df8",
+      "size_bytes": 340,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?getCentre@hkpConvexShape@@QBAXAAVhkVector4@@@Z",
+      "symbol": "?getCentre@hkpConvexShape@@QBAXAAVhkVector4@@@Z",
+      "rva": "0x83f99f50",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    },
+    {
+      "name": "?getPositionAndRadius@hkSphere@@QBAABVhkVector4@@XZ",
+      "symbol": "?getPositionAndRadius@hkSphere@@QBAABVhkVector4@@XZ",
+      "rva": "0x83f99f90",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpConvexTransformShape.cpp"
+    }
+  ]
+}

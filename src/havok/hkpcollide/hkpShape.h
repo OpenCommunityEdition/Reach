@@ -42,6 +42,7 @@ public:
     hkBool castRay(hkpShapeRayCastInput const & input, hkpShapeRayCastOutput & output) const;
     void castRayWithCollector(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
     static void operator delete(void * p);
+    static void resetShapeFunctions();
     struct CalcSizeForSpuInput;
 
     explicit hkpShape(hkFinishLoadedObjectFlag flag);

@@ -6,6 +6,7 @@
 
 class hkVector4Comparison
 {
+    friend class hkVector4;
 public:
     enum Mask
     {
@@ -32,6 +33,10 @@ public:
     }
     void setAnd(hkVector4Comparison const & a, hkVector4Comparison const & b);
     int getMask() const;
+    int getMask(Mask mask) const
+    {
+        return getMask() & mask;
+    }
 
 private:
     __vector4 m_mask;

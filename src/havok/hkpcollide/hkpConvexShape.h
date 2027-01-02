@@ -18,6 +18,7 @@ class hkpCdVertex;
 class hkpSphereRepShape : public hkpShape
 {
 public:
+    explicit hkpSphereRepShape(hkpShapeType type);
     int getNumCollisionSpheres() const;
     hkSphere const * getCollisionSpheres(hkSphere * buffer) const;
     virtual ~hkpSphereRepShape();
@@ -42,6 +43,7 @@ public:
     float getRadius() const;
     void getSupportingVertex(hkVector4 const & direction, hkpCdVertex & vertex) const;
     void convertVertexIdsToVertices(unsigned short const * ids, int count, hkpCdVertex * vertices) const;
+    void getCentre(hkVector4 & centre) const;
     virtual ~hkpConvexShape();
     virtual void castRayWithCollectorImpl(hkpShapeRayCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
     explicit hkpConvexShape(hkFinishLoadedObjectFlag flag);

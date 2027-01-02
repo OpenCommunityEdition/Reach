@@ -1,0 +1,54 @@
+{
+  "cluster": "hkpShape",
+  "description": "havok/hkpcollide/hkpShape.cpp (5 functions, 1720 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpcollide/hkpShape.h",
+    "src/havok/hkpcollide/hkpShapeInternal.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpShape.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?resetShapeFunctions@hkpShape@@SAXXZ",
+      "symbol": "?resetShapeFunctions@hkpShape@@SAXXZ",
+      "rva": "0x83f6f410",
+      "size_bytes": 4,
+      "tu_file": "src/havok/hkpcollide/hkpShape.cpp"
+    },
+    {
+      "name": "?getMaximumProjection@hkpShape@@UBAMABVhkVector4@@@Z",
+      "symbol": "?getMaximumProjection@hkpShape@@UBAMABVhkVector4@@@Z",
+      "rva": "0x83f6f418",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpcollide/hkpShape.cpp"
+    },
+    {
+      "name": "?calcSizeForSpu@hkpShape@@UBAHABUCalcSizeForSpuInput@1@H@Z",
+      "symbol": "?calcSizeForSpu@hkpShape@@UBAHABUCalcSizeForSpuInput@1@H@Z",
+      "rva": "0x83f6f4c0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpcollide/hkpShape.cpp"
+    },
+    {
+      "name": "?castRayBundleImpl@hkpShape@@MBA?AVhkVector4Comparison@@ABUhkpShapeRayBundleCastInput@@AAUhkpShapeRayBundleCastOutput@@ABV2@@Z",
+      "symbol": "?castRayBundleImpl@hkpShape@@MBA?AVhkVector4Comparison@@ABUhkpShapeRayBundleCastInput@@AAUhkpShapeRayBundleCastOutput@@ABV2@@Z",
+      "rva": "0x83f6f4d8",
+      "size_bytes": 1372,
+      "tu_file": "src/havok/hkpcollide/hkpShape.cpp"
+    },
+    {
+      "name": "?mulSigns4@hkVector4Util@@YAXAAVhkVector4@@ABV2@@Z",
+      "symbol": "?mulSigns4@hkVector4Util@@YAXAAVhkVector4@@ABV2@@Z",
+      "rva": "0x83f6fa38",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkpcollide/hkpShape.cpp"
+    }
+  ]
+}

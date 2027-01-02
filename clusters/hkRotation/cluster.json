@@ -1,0 +1,75 @@
+{
+  "cluster": "hkRotation",
+  "description": "havok/hkbase/hkRotation.cpp (8 functions, 1544 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkRotation.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkRotation.h",
+    "src/havok/hkbase/hkVector4.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkbase/hkRotation.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?set@hkRotation@@QAAXABVhkQuaternion@@@Z",
+      "symbol": "?set@hkRotation@@QAAXABVhkQuaternion@@@Z",
+      "rva": "0x83ee3040",
+      "size_bytes": 816,
+      "tu_file": "src/havok/hkbase/hkRotation.cpp"
+    },
+    {
+      "name": "?setAxisAngle@hkRotation@@QAAXABVhkVector4@@M@Z",
+      "symbol": "?setAxisAngle@hkRotation@@QAAXABVhkVector4@@M@Z",
+      "rva": "0x83ee3370",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkRotation.cpp"
+    },
+    {
+      "name": "?isOrthonormal@hkRotation@@QBA?AVhkBool@@M@Z",
+      "symbol": "?isOrthonormal@hkRotation@@QBA?AVhkBool@@M@Z",
+      "rva": "0x83ee33c0",
+      "size_bytes": 356,
+      "tu_file": "src/havok/hkbase/hkRotation.cpp"
+    },
+    {
+      "name": "?isOk@hkRotation@@QBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkRotation@@QBA?AVhkBool@@XZ",
+      "rva": "0x83ee3528",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkRotation.cpp"
+    },
+    {
+      "name": "?renormalize@hkRotation@@QAAXXZ",
+      "symbol": "?renormalize@hkRotation@@QAAXXZ",
+      "rva": "0x83ee3560",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkRotation.cpp"
+    },
+    {
+      "name": "?set@hkVector4Comparison@@QAAXW4Mask@1@@Z",
+      "symbol": "?set@hkVector4Comparison@@QAAXW4Mask@1@@Z",
+      "rva": "0x83ee35a0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkRotation.cpp"
+    },
+    {
+      "name": "?subMul4@hkVector4@@QAAXABV1@0@Z",
+      "symbol": "?subMul4@hkVector4@@QAAXABV1@0@Z",
+      "rva": "0x83ee35c8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkbase/hkRotation.cpp"
+    },
+    {
+      "name": "?select32@hkVector4@@QAAXABV1@0ABVhkVector4Comparison@@@Z",
+      "symbol": "?select32@hkVector4@@QAAXABV1@0ABVhkVector4Comparison@@@Z",
+      "rva": "0x83ee3610",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkRotation.cpp"
+    }
+  ]
+}

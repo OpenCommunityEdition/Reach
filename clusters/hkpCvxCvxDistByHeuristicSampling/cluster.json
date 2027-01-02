@@ -1,0 +1,39 @@
+{
+  "cluster": "hkpCvxCvxDistByHeuristicSampling",
+  "description": "havok/hkpinternal/hkpCvxCvxDistByHeuristicSampling.cpp (3 functions, 1004 bytes of .text)",
+  "tus": [
+    "src/havok/hkpinternal/hkpCvxCvxDistByHeuristicSampling.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpinternal/hkpCvxCvxDistByHeuristicSamplingInternal.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpinternal/hkpCvxCvxDistByHeuristicSampling.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "hkCvxCvxDistByHeuristicSampling",
+      "symbol": "hkCvxCvxDistByHeuristicSampling",
+      "rva": "0x848118d0",
+      "size_bytes": 672,
+      "tu_file": "src/havok/hkpinternal/hkpCvxCvxDistByHeuristicSampling.cpp"
+    },
+    {
+      "name": "?hkCvxCvxDistByHeuristicSamplingPerformSample@@YAXPBVhkpConvexShape@@0ABVhkTransform@@ABVhkVector4@@AAUhkCvxCvxDistByHeuristicSamplingSample@@@Z",
+      "symbol": "?hkCvxCvxDistByHeuristicSamplingPerformSample@@YAXPBVhkpConvexShape@@0ABVhkTransform@@ABVhkVector4@@AAUhkCvxCvxDistByHeuristicSamplingSample@@@Z",
+      "rva": "0x84811b70",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpinternal/hkpCvxCvxDistByHeuristicSampling.cpp"
+    },
+    {
+      "name": "?getDistance@hkCvxCvxDistByHeuristicSamplingSample@@QAAAAMXZ",
+      "symbol": "?getDistance@hkCvxCvxDistByHeuristicSamplingSample@@QAAAAMXZ",
+      "rva": "0x84811c90",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpinternal/hkpCvxCvxDistByHeuristicSampling.cpp"
+    }
+  ]
+}

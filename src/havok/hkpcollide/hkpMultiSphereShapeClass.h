@@ -19,6 +19,16 @@ public:
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
+    enum { MAX_SPHERES = 8 };
+
+    hkpMultiSphereShape(hkVector4 const * spheres, int numSpheres);
+    virtual int getNumCollisionSpheresImpl() const;
+    virtual class hkSphere const * getCollisionSpheresImpl(hkSphere * sphereBuffer) const;
+    virtual void calcContentStatistics(class hkStatisticsCollector * collector, hkClass const * cls) const;
+    virtual void getAabbImpl(class hkTransform const & localToWorld, float tolerance, class hkAabb & out) const;
+    virtual hkBool castRayImpl(struct hkpShapeRayCastInput const & input, struct hkpShapeRayCastOutput & output) const;
+    virtual void castRayWithCollectorImpl(struct hkpShapeRayCastInput const & input, class hkpCdBody const & cdBody, class hkpRayHitCollector & collector) const;
+
     explicit hkpMultiSphereShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpMultiSphereShape();
 

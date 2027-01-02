@@ -49,6 +49,8 @@ namespace hkVector4Util
     unsigned int packQuaternionIntoInt32(hkVector4 const & quaternion);
     void convertToUint32(hkVector4 const & v, hkVector4 const & offset, hkVector4 const & scale, unsigned int * result);
     void dot3_3vs3(hkVector4 const & a0, hkVector4 const & a1, hkVector4 const & a2, hkVector4 const & b0, hkVector4 const & b1, hkVector4 const & b2, hkVector4 & dotsOut);
+    void dot4_4vs4(hkVector4 const & a0, hkVector4 const & b0, hkVector4 const & a1, hkVector4 const & b1, hkVector4 const & a2, hkVector4 const & b2, hkVector4 const & a3, hkVector4 const & b3, hkVector4 & dotsOut);
+    void transformSpheres(hkTransform const & t, hkVector4 const * vectorsIn, int numVectors, hkVector4 * vectorsOut);
 }
 
 

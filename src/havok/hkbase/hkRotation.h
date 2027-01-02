@@ -22,6 +22,7 @@ public:
     hkBool isOk() const;
     hkRotation();
     hkBool isOrthonormal(float epsilon = 0.001f) const;
+    void renormalize();
 
 };
 

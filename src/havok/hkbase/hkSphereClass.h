@@ -20,6 +20,8 @@ public:
     hkSphere(hkVector4 const & center, float radius);
     hkSphere();
     hkVector4 const & getPosition() const;
+    hkVector4 & getPositionAndRadius();
+    hkVector4 const & getPositionAndRadius() const;
     float getRadius() const;
     void setPositionAndRadius(hkVector4 const & value);
     void setPosition(hkVector4 const & value);

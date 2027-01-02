@@ -1,0 +1,152 @@
+{
+  "cluster": "hkpSampledHeightFieldShape",
+  "description": "havok/hkpcollide/hkpSampledHeightFieldShape.cpp (19 functions, 12392 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpRayHitCollector.h",
+    "src/havok/hkpcollide/hkpSampledHeightFieldShapeClass.h",
+    "src/havok/hkpcollide/hkpSampledHeightFieldShapeInternal.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkpSampledHeightFieldShape@@QAA@ABVhkpSampledHeightFieldBaseCinfo@@W4HeightFieldType@0@@Z",
+      "symbol": "??0hkpSampledHeightFieldShape@@QAA@ABVhkpSampledHeightFieldBaseCinfo@@W4HeightFieldType@0@@Z",
+      "rva": "0x83fcf600",
+      "size_bytes": 860,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "??1hkpSampledHeightFieldShape@@UAA@XZ",
+      "symbol": "??1hkpSampledHeightFieldShape@@UAA@XZ",
+      "rva": "0x83fcf960",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "?getCinfo@hkpSampledHeightFieldShape@@QBAXAAVhkpSampledHeightFieldBaseCinfo@@@Z",
+      "symbol": "?getCinfo@hkpSampledHeightFieldShape@@QBAXAAVhkpSampledHeightFieldBaseCinfo@@@Z",
+      "rva": "0x83fcf998",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "?getAabbImpl@hkpSampledHeightFieldShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "symbol": "?getAabbImpl@hkpSampledHeightFieldShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83fcfa58",
+      "size_bytes": 544,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "?getHeightAndNormalAt@hkpSampledHeightFieldShape@@QBAXHHMMAAVhkVector4@@AAMAAH@Z",
+      "symbol": "?getHeightAndNormalAt@hkpSampledHeightFieldShape@@QBAXHHMMAAVhkVector4@@AAMAAH@Z",
+      "rva": "0x83fcfc78",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "?castRayInternal@hkpSampledHeightFieldShape@@ABAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@VhkBool@@MAAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRayInternal@hkpSampledHeightFieldShape@@ABAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@VhkBool@@MAAVhkpRayHitCollector@@@Z",
+      "rva": "0x83fcfcd8",
+      "size_bytes": 8216,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "?castRayImpl@hkpSampledHeightFieldShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?castRayImpl@hkpSampledHeightFieldShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x83fd1cf0",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "?castRayWithCollectorImpl@hkpSampledHeightFieldShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRayWithCollectorImpl@hkpSampledHeightFieldShape@@UBAXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x83fd1da8",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "?castSphere@hkpSampledHeightFieldShape@@UBAXABUhkpSphereCastInput@hkpHeightFieldShape@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castSphere@hkpSampledHeightFieldShape@@UBAXABUhkpSphereCastInput@hkpHeightFieldShape@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x83fd1e38",
+      "size_bytes": 356,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "?_getHeightAndNormalAt@hkpSampledHeightFieldShape@@ABAXHHMMAAVhkVector4@@AAMAAH@Z",
+      "symbol": "?_getHeightAndNormalAt@hkpSampledHeightFieldShape@@ABAXHHMMAAVhkVector4@@AAMAAH@Z",
+      "rva": "0x83fd1fa0",
+      "size_bytes": 916,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "??0NearestHitCollector@?A0x60fabd39@@QAA@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "??0NearestHitCollector@?A0x60fabd39@@QAA@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x83fd2338",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "?addRayHit@NearestHitCollector@?A0x60fabd39@@UAAXABVhkpCdBody@@ABUhkpShapeRayCastCollectorOutput@@@Z",
+      "symbol": "?addRayHit@NearestHitCollector@?A0x60fabd39@@UAAXABVhkpCdBody@@ABUhkpShapeRayCastCollectorOutput@@@Z",
+      "rva": "0x83fd23a8",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "merged_83FD2458",
+      "symbol": "merged_83FD2458",
+      "rva": "0x83fd2458",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "??1NearestHitCollector@?A0x60fabd39@@UAA@XZ",
+      "symbol": "??1NearestHitCollector@?A0x60fabd39@@UAA@XZ",
+      "rva": "0x83fd24a0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "??0RotateNormalHitCollector@?A0x60fabd39@@QAA@AAVhkpRayHitCollector@@@Z",
+      "symbol": "??0RotateNormalHitCollector@?A0x60fabd39@@QAA@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x83fd24c8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "?addRayHit@RotateNormalHitCollector@?A0x60fabd39@@UAAXABVhkpCdBody@@ABUhkpShapeRayCastCollectorOutput@@@Z",
+      "symbol": "?addRayHit@RotateNormalHitCollector@?A0x60fabd39@@UAAXABVhkpCdBody@@ABUhkpShapeRayCastCollectorOutput@@@Z",
+      "rva": "0x83fd2528",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "merged_83FD25F8",
+      "symbol": "merged_83FD25F8",
+      "rva": "0x83fd25f8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "??1RotateNormalHitCollector@?A0x60fabd39@@UAA@XZ",
+      "symbol": "??1RotateNormalHitCollector@?A0x60fabd39@@UAA@XZ",
+      "rva": "0x83fd2640",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4HeightFieldType@hkpSampledHeightFieldShape@@E@@QAA@W4HeightFieldType@hkpSampledHeightFieldShape@@@Z",
+      "symbol": "??0?$hkEnum@W4HeightFieldType@hkpSampledHeightFieldShape@@E@@QAA@W4HeightFieldType@hkpSampledHeightFieldShape@@@Z",
+      "rva": "0x83fd2668",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpcollide/hkpSampledHeightFieldShape.cpp"
+    }
+  ]
+}

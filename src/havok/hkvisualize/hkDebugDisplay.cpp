@@ -1,6 +1,18 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
 #include "havok\hkvisualize\hkDebugDisplay.h"
+
+#include "havok/hkbase/hkVector4.h"
+#include "havok/hkbase/hkAabb.h"
+#include "havok/hkbase/hkColor.h"
+#include "havok/hkbase/hkQsTransform.h"
+#include "havok/hkbase/hkSingletonInline.h"
+#include "havok/hkbase/hkUnionFind.h"
+#include "havok/hkbase/hkVector4Util.h"
+#include "havok/hkbase/hkWin32CriticalSection.h"
 
 /* ---------- constants */
 
@@ -8,450 +20,496 @@
 
 /* ---------- prototypes */
 
+hkReferencedObject * hkDebugDisplaycreate();
+
 /* ---------- globals */
+
+template<> hkDebugDisplay * hkSingleton<hkDebugDisplay>::s_instance = HK_NULL;
+
+static hkSingletonInitNode hkSingletonRegisterhkDebugDisplay(
+    "hkDebugDisplay", hkDebugDisplaycreate, reinterpret_cast<void **>(&hkSingleton<hkDebugDisplay>::s_instance));
 
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkDebugDisplay::`RTTI Complete Object Locator'; // "??_R4hkDebugDisplay@@6B@"
-// hkDebugDisplay::`RTTI Class Hierarchy Descriptor'; // "??_R3hkDebugDisplay@@8"
-// hkDebugDisplay::`RTTI Base Class Array'; // "??_R2hkDebugDisplay@@8"
-// hkDebugDisplay::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkDebugDisplay@@8"
-// hkSingleton<class hkDebugDisplay>::`RTTI Base Class Descriptor at (8, -1, 0, 64)'; // "??_R17?0A@EA@?$hkSingleton@VhkDebugDisplay@@@@8"
-// hkSingleton<class hkDebugDisplay>::`RTTI Class Hierarchy Descriptor'; // "??_R3?$hkSingleton@VhkDebugDisplay@@@@8"
-// hkSingleton<class hkDebugDisplay>::`RTTI Base Class Array'; // "??_R2?$hkSingleton@VhkDebugDisplay@@@@8"
-// hkSingleton<class hkDebugDisplay>::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@?$hkSingleton@VhkDebugDisplay@@@@8"
-// class hkDebugDisplay::`RTTI Type Descriptor'; // "??_R0?AVhkDebugDisplay@@@8"
-// class hkSingleton<class hkDebugDisplay>::`RTTI Type Descriptor'; // "??_R0?AV?$hkSingleton@VhkDebugDisplay@@@@@8"
-// public: static class hkDebugDisplay *hkSingleton<class hkDebugDisplay>::s_instance; // "?s_instance@?$hkSingleton@VhkDebugDisplay@@@@2PAVhkDebugDisplay@@A"
-
-// public: hkDebugDisplay::hkDebugDisplay(void);
-// public: virtual hkDebugDisplay::~hkDebugDisplay(void);
-// public: void hkDebugDisplay::addDebugDisplayHandler(class hkDebugDisplayHandler *);
-// public: void hkDebugDisplay::removeDebugDisplayHandler(class hkDebugDisplayHandler *);
-// public: void hkDebugDisplay::clear(void);
-// public: void hkDebugDisplay::addGeometry(class hkArray<class hkDisplayGeometry *, struct hkContainerHeapAllocator> const &, class hkTransform const &, unsigned long, int, unsigned long);
-// public: void hkDebugDisplay::addGeometryInstance(unsigned long, class hkTransform const &, unsigned long, int, unsigned long);
-// public: void hkDebugDisplay::setGeometryColor(int, unsigned long, int);
-// public: void hkDebugDisplay::updateGeometry(class hkTransform const &, unsigned long, int);
-// public: void hkDebugDisplay::removeGeometry(unsigned long, int, unsigned long);
-// public: void hkDebugDisplay::updateCamera(class hkVector4const &, class hkVector4const &, class hkVector4const &, float, float, float, char const *);
-// public: void hkDebugDisplay::updateBehavior(class hkArray<int, struct hkContainerHeapAllocator> &, class hkArray<int, struct hkContainerHeapAllocator> &, class hkArray<int, struct hkContainerHeapAllocator> &, class hkArray<class hkVector4, struct hkContainerHeapAllocator> &, class hkArray<char *, struct hkContainerHeapAllocator> &, class hkArray<int, struct hkContainerHeapAllocator> &, class hkArray<int, struct hkContainerHeapAllocator> &, class hkArray<class hkQsTransform, struct hkContainerHeapAllocator> &);
-// public: void hkDebugDisplay::displayPoint(class hkVector4const &, int, int, int);
-// public: void hkDebugDisplay::displayLine(class hkVector4const &, class hkVector4const &, int, int, int);
-// public: void hkDebugDisplay::displayTriangle(class hkVector4const &, class hkVector4const &, class hkVector4const &, int, int, int);
-// public: void hkDebugDisplay::displayLineModelSpace(class hkQsTransform const &, class hkVector4const &, class hkVector4const &, int, int, int);
-// public: void hkDebugDisplay::displayLineModelSpace(class hkTransform const &, class hkVector4const &, class hkVector4const &, int, int, int);
-// public: void hkDebugDisplay::displayRay(class hkVector4const &, class hkVector4const &, int, int, int);
-// public: void hkDebugDisplay::displayRayModelSpace(class hkQsTransform const &, class hkVector4const &, class hkVector4const &, int, int, int);
-// public: void hkDebugDisplay::displayRayModelSpace(class hkTransform const &, class hkVector4const &, class hkVector4const &, int, int, int);
-// public: void hkDebugDisplay::displayFrame(class hkQsTransform const &, float, int, int);
-// public: void hkDebugDisplay::displayFrame(class hkTransform const &, float, int, int);
-// public: void hkDebugDisplay::displayArrow(class hkVector4const &, class hkVector4const &, int, int, int);
-// public: void hkDebugDisplay::displayStar(class hkVector4const &, float, int, int, int);
-// public: void hkDebugDisplay::displayStarModelSpace(class hkQsTransform const &, class hkVector4const &, float, int, int, int);
-// public: void hkDebugDisplay::displayStarModelSpace(class hkTransform const &, class hkVector4const &, float, int, int, int);
-// public: void hkDebugDisplay::displayAabb(class hkAabb const &, int, int, int);
-// public: void hkDebugDisplay::displayPlane(class hkVector4const &, class hkVector4const &, float, int, int, int);
-// public: void hkDebugDisplay::displayModelSpacePose(int, short const *, class hkQsTransform const *, class hkQsTransform const &, int, int, int, float, class hkBool);
-// public: void hkDebugDisplay::displayLocalSpacePose(int, short const *, class hkQsTransform const *, class hkQsTransform const &, int, int, int, float, class hkBool);
-// public: void hkDebugDisplay::displayText(char const *, int, int, int);
-// public: void hkDebugDisplay::display3dText(char const *, class hkVector4const &, int, int, int);
-// public: void hkDebugDisplay::displayGeometry(class hkArrayBase<class hkDisplayGeometry *> const &, class hkTransform const &, int, int, int);
-// public: void hkDebugDisplay::displayGeometry(class hkArrayBase<class hkDisplayGeometry *> const &, int, int, int);
-// class hkReferencedObject * hkDebugDisplaycreate(void);
-// merged_84818220;
-// public: static void hkDebugDisplay::operator delete(void *);
-// public: hkQsTransform::hkQsTransform(void);
-// public: class hkVector4const & hkQsTransform::getTranslation(void) const;
-// public: class hkQuaternion const & hkQsTransform::getRotation(void) const;
-// public: static class hkQsTransform const & hkQsTransform::getIdentity(void);
-// public: void hkQsTransform::setMul(class hkQsTransform const &, class hkQsTransform const &);
-// protected: hkSingleton<class hkDebugDisplay>::hkSingleton<class hkDebugDisplay>(void);
-// public: hkArray<class hkDebugDisplayHandler *, struct hkContainerHeapAllocator>::hkArray<class hkDebugDisplayHandler *, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<class hkDebugDisplayHandler *, struct hkContainerHeapAllocator>::pushBack(class hkDebugDisplayHandler *const &);
-// public: hkArrayBase<class hkDebugDisplayHandler *>::hkArrayBase<class hkDebugDisplayHandler *>(void);
-// public: class hkDebugDisplayHandler *& hkArrayBase<class hkDebugDisplayHandler *>::operator[](int);
-// public: int hkArrayBase<class hkDebugDisplayHandler *>::getSize(void) const;
-// public: void hkArrayBase<class hkDebugDisplayHandler *>::clear(void);
-// public: void hkArrayBase<class hkDebugDisplayHandler *>::removeAt(int);
-// public: int hkArrayBase<class hkDebugDisplayHandler *>::indexOf(class hkDebugDisplayHandler *const &, int, int) const;
-// public: void hkArrayBase<class hkDebugDisplayHandler *>::_pushBack(class hkMemoryAllocator &, class hkDebugDisplayHandler *const &);
-// public: hkArray<class hkDebugDisplayHandler *, struct hkContainerHeapAllocator>::~hkArray<class hkDebugDisplayHandler *, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<class hkDebugDisplayHandler *>::~hkArrayBase<class hkDebugDisplayHandler *>(void);
-// public: class hkQsTransform & hkFixedArray<class hkQsTransform>::operator[](int);
-// public: class hkQsTransform * hkFixedArray<class hkQsTransform>::begin(void);
-// public: hkLocalBuffer<class hkQsTransform>::hkLocalBuffer<class hkQsTransform>(int, char const *);
-// public: hkLocalBuffer<class hkQsTransform>::~hkLocalBuffer<class hkQsTransform>(void);
-// public: void hkArray<class hkDebugDisplayHandler *, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// protected: hkFixedArray<class hkQsTransform>::hkFixedArray<class hkQsTransform>(void);
-// public: void hkPadSpu<class hkQsTransform *>::operator=(class hkQsTransform *);
-// public: class hkQsTransform * hkPadSpu<class hkQsTransform *>::val(void) const;
-// public: class hkQsTransform * hkPadSpu<class hkQsTransform *>::operator class hkQsTransform *(void) const;
-// public: hkPadSpu<class hkQsTransform *>::hkPadSpu<class hkQsTransform *>(void);
-// public: int hkArrayBase<class hkDebugDisplayHandler *>::getCapacity(void) const;
-// public: void hkArrayBase<class hkDebugDisplayHandler *>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::destruct<class hkDebugDisplayHandler *>(class hkDebugDisplayHandler **, int, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::constructWithCopy<class hkDebugDisplayHandler *>(class hkDebugDisplayHandler **, int, class hkDebugDisplayHandler *const &, struct hkTraitBool<1>);
-// class hkQsTransform * hkAllocateStack<class hkQsTransform>(int, char const *);
-// void hkDeallocateStack<class hkQsTransform>(class hkQsTransform *);
-// public: static void * hkDebugDisplay::operator new(unsigned int);
-
-//public: hkDebugDisplay::hkDebugDisplay(void)
-//{
-//    mangled_ppc("??0hkDebugDisplay@@QAA@XZ");
-//};
-
-//public: virtual hkDebugDisplay::~hkDebugDisplay(void)
-//{
-//    mangled_ppc("??1hkDebugDisplay@@UAA@XZ");
-//};
-
-//public: void hkDebugDisplay::addDebugDisplayHandler(class hkDebugDisplayHandler *)
-//{
-//    mangled_ppc("?addDebugDisplayHandler@hkDebugDisplay@@QAAXPAVhkDebugDisplayHandler@@@Z");
-//};
-
-//public: void hkDebugDisplay::removeDebugDisplayHandler(class hkDebugDisplayHandler *)
-//{
-//    mangled_ppc("?removeDebugDisplayHandler@hkDebugDisplay@@QAAXPAVhkDebugDisplayHandler@@@Z");
-//};
-
-//public: void hkDebugDisplay::clear(void)
-//{
-//    mangled_ppc("?clear@hkDebugDisplay@@QAAXXZ");
-//};
-
-//public: void hkDebugDisplay::addGeometry(class hkArray<class hkDisplayGeometry *, struct hkContainerHeapAllocator> const &, class hkTransform const &, unsigned long, int, unsigned long)
-//{
-//    mangled_ppc("?addGeometry@hkDebugDisplay@@QAAXABV?$hkArray@PAVhkDisplayGeometry@@UhkContainerHeapAllocator@@@@ABVhkTransform@@KHK@Z");
-//};
-
-//public: void hkDebugDisplay::addGeometryInstance(unsigned long, class hkTransform const &, unsigned long, int, unsigned long)
-//{
-//    mangled_ppc("?addGeometryInstance@hkDebugDisplay@@QAAXKABVhkTransform@@KHK@Z");
-//};
-
-//public: void hkDebugDisplay::setGeometryColor(int, unsigned long, int)
-//{
-//    mangled_ppc("?setGeometryColor@hkDebugDisplay@@QAAXHKH@Z");
-//};
-
-//public: void hkDebugDisplay::updateGeometry(class hkTransform const &, unsigned long, int)
-//{
-//    mangled_ppc("?updateGeometry@hkDebugDisplay@@QAAXABVhkTransform@@KH@Z");
-//};
-
-//public: void hkDebugDisplay::removeGeometry(unsigned long, int, unsigned long)
-//{
-//    mangled_ppc("?removeGeometry@hkDebugDisplay@@QAAXKHK@Z");
-//};
-
-//public: void hkDebugDisplay::updateCamera(class hkVector4const &, class hkVector4const &, class hkVector4const &, float, float, float, char const *)
-//{
-//    mangled_ppc("?updateCamera@hkDebugDisplay@@QAAXABVhkVector4@@00MMMPBD@Z");
-//};
-
-//public: void hkDebugDisplay::updateBehavior(class hkArray<int, struct hkContainerHeapAllocator> &, class hkArray<int, struct hkContainerHeapAllocator> &, class hkArray<int, struct hkContainerHeapAllocator> &, class hkArray<class hkVector4, struct hkContainerHeapAllocator> &, class hkArray<char *, struct hkContainerHeapAllocator> &, class hkArray<int, struct hkContainerHeapAllocator> &, class hkArray<int, struct hkContainerHeapAllocator> &, class hkArray<class hkQsTransform, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?updateBehavior@hkDebugDisplay@@QAAXAAV?$hkArray@HUhkContainerHeapAllocator@@@@00AAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@AAV?$hkArray@PADUhkContainerHeapAllocator@@@@00AAV?$hkArray@VhkQsTransform@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//public: void hkDebugDisplay::displayPoint(class hkVector4const &, int, int, int)
-//{
-//    mangled_ppc("?displayPoint@hkDebugDisplay@@QAAXABVhkVector4@@HHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayLine(class hkVector4const &, class hkVector4const &, int, int, int)
-//{
-//    mangled_ppc("?displayLine@hkDebugDisplay@@QAAXABVhkVector4@@0HHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayTriangle(class hkVector4const &, class hkVector4const &, class hkVector4const &, int, int, int)
-//{
-//    mangled_ppc("?displayTriangle@hkDebugDisplay@@QAAXABVhkVector4@@00HHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayLineModelSpace(class hkQsTransform const &, class hkVector4const &, class hkVector4const &, int, int, int)
-//{
-//    mangled_ppc("?displayLineModelSpace@hkDebugDisplay@@QAAXABVhkQsTransform@@ABVhkVector4@@1HHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayLineModelSpace(class hkTransform const &, class hkVector4const &, class hkVector4const &, int, int, int)
-//{
-//    mangled_ppc("?displayLineModelSpace@hkDebugDisplay@@QAAXABVhkTransform@@ABVhkVector4@@1HHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayRay(class hkVector4const &, class hkVector4const &, int, int, int)
-//{
-//    mangled_ppc("?displayRay@hkDebugDisplay@@QAAXABVhkVector4@@0HHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayRayModelSpace(class hkQsTransform const &, class hkVector4const &, class hkVector4const &, int, int, int)
-//{
-//    mangled_ppc("?displayRayModelSpace@hkDebugDisplay@@QAAXABVhkQsTransform@@ABVhkVector4@@1HHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayRayModelSpace(class hkTransform const &, class hkVector4const &, class hkVector4const &, int, int, int)
-//{
-//    mangled_ppc("?displayRayModelSpace@hkDebugDisplay@@QAAXABVhkTransform@@ABVhkVector4@@1HHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayFrame(class hkQsTransform const &, float, int, int)
-//{
-//    mangled_ppc("?displayFrame@hkDebugDisplay@@QAAXABVhkQsTransform@@MHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayFrame(class hkTransform const &, float, int, int)
-//{
-//    mangled_ppc("?displayFrame@hkDebugDisplay@@QAAXABVhkTransform@@MHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayArrow(class hkVector4const &, class hkVector4const &, int, int, int)
-//{
-//    mangled_ppc("?displayArrow@hkDebugDisplay@@QAAXABVhkVector4@@0HHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayStar(class hkVector4const &, float, int, int, int)
-//{
-//    mangled_ppc("?displayStar@hkDebugDisplay@@QAAXABVhkVector4@@MHHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayStarModelSpace(class hkQsTransform const &, class hkVector4const &, float, int, int, int)
-//{
-//    mangled_ppc("?displayStarModelSpace@hkDebugDisplay@@QAAXABVhkQsTransform@@ABVhkVector4@@MHHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayStarModelSpace(class hkTransform const &, class hkVector4const &, float, int, int, int)
-//{
-//    mangled_ppc("?displayStarModelSpace@hkDebugDisplay@@QAAXABVhkTransform@@ABVhkVector4@@MHHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayAabb(class hkAabb const &, int, int, int)
-//{
-//    mangled_ppc("?displayAabb@hkDebugDisplay@@QAAXABVhkAabb@@HHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayPlane(class hkVector4const &, class hkVector4const &, float, int, int, int)
-//{
-//    mangled_ppc("?displayPlane@hkDebugDisplay@@QAAXABVhkVector4@@0MHHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayModelSpacePose(int, short const *, class hkQsTransform const *, class hkQsTransform const &, int, int, int, float, class hkBool)
-//{
-//    mangled_ppc("?displayModelSpacePose@hkDebugDisplay@@QAAXHPBFPBVhkQsTransform@@ABV2@HHHMVhkBool@@@Z");
-//};
-
-//public: void hkDebugDisplay::displayLocalSpacePose(int, short const *, class hkQsTransform const *, class hkQsTransform const &, int, int, int, float, class hkBool)
-//{
-//    mangled_ppc("?displayLocalSpacePose@hkDebugDisplay@@QAAXHPBFPBVhkQsTransform@@ABV2@HHHMVhkBool@@@Z");
-//};
-
-//public: void hkDebugDisplay::displayText(char const *, int, int, int)
-//{
-//    mangled_ppc("?displayText@hkDebugDisplay@@QAAXPBDHHH@Z");
-//};
-
-//public: void hkDebugDisplay::display3dText(char const *, class hkVector4const &, int, int, int)
-//{
-//    mangled_ppc("?display3dText@hkDebugDisplay@@QAAXPBDABVhkVector4@@HHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayGeometry(class hkArrayBase<class hkDisplayGeometry *> const &, class hkTransform const &, int, int, int)
-//{
-//    mangled_ppc("?displayGeometry@hkDebugDisplay@@QAAXABV?$hkArrayBase@PAVhkDisplayGeometry@@@@ABVhkTransform@@HHH@Z");
-//};
-
-//public: void hkDebugDisplay::displayGeometry(class hkArrayBase<class hkDisplayGeometry *> const &, int, int, int)
-//{
-//    mangled_ppc("?displayGeometry@hkDebugDisplay@@QAAXABV?$hkArrayBase@PAVhkDisplayGeometry@@@@HHH@Z");
-//};
-
-//class hkReferencedObject * hkDebugDisplaycreate(void)
-//{
-//    mangled_ppc("?hkDebugDisplaycreate@@YAPAVhkReferencedObject@@XZ");
-//};
-
-//merged_84818220
-//{
-//    mangled_ppc("merged_84818220");
-//};
-
-//public: static void hkDebugDisplay::operator delete(void *)
-//{
-//    mangled_ppc("??3hkDebugDisplay@@SAXPAX@Z");
-//};
-
-//public: hkQsTransform::hkQsTransform(void)
-//{
-//    mangled_ppc("??0hkQsTransform@@QAA@XZ");
-//};
-
-//public: class hkVector4const & hkQsTransform::getTranslation(void) const
-//{
-//    mangled_ppc("?getTranslation@hkQsTransform@@QBAABVhkVector4@@XZ");
-//};
-
-//public: class hkQuaternion const & hkQsTransform::getRotation(void) const
-//{
-//    mangled_ppc("?getRotation@hkQsTransform@@QBAABVhkQuaternion@@XZ");
-//};
-
-//public: static class hkQsTransform const & hkQsTransform::getIdentity(void)
-//{
-//    mangled_ppc("?getIdentity@hkQsTransform@@SAABV1@XZ");
-//};
-
-//public: void hkQsTransform::setMul(class hkQsTransform const &, class hkQsTransform const &)
-//{
-//    mangled_ppc("?setMul@hkQsTransform@@QAAXABV1@0@Z");
-//};
-
-//protected: hkSingleton<class hkDebugDisplay>::hkSingleton<class hkDebugDisplay>(void)
-//{
-//    mangled_ppc("??0?$hkSingleton@VhkDebugDisplay@@@@IAA@XZ");
-//};
-
-//public: hkArray<class hkDebugDisplayHandler *, struct hkContainerHeapAllocator>::hkArray<class hkDebugDisplayHandler *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@PAVhkDebugDisplayHandler@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<class hkDebugDisplayHandler *, struct hkContainerHeapAllocator>::pushBack(class hkDebugDisplayHandler *const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@PAVhkDebugDisplayHandler@@UhkContainerHeapAllocator@@@@QAAXABQAVhkDebugDisplayHandler@@@Z");
-//};
-
-//public: hkArrayBase<class hkDebugDisplayHandler *>::hkArrayBase<class hkDebugDisplayHandler *>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAVhkDebugDisplayHandler@@@@QAA@XZ");
-//};
-
-//public: class hkDebugDisplayHandler *& hkArrayBase<class hkDebugDisplayHandler *>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@PAVhkDebugDisplayHandler@@@@QAAAAPAVhkDebugDisplayHandler@@H@Z");
-//};
-
-//public: int hkArrayBase<class hkDebugDisplayHandler *>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@PAVhkDebugDisplayHandler@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkDebugDisplayHandler *>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@PAVhkDebugDisplayHandler@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<class hkDebugDisplayHandler *>::removeAt(int)
-//{
-//    mangled_ppc("?removeAt@?$hkArrayBase@PAVhkDebugDisplayHandler@@@@QAAXH@Z");
-//};
-
-//public: int hkArrayBase<class hkDebugDisplayHandler *>::indexOf(class hkDebugDisplayHandler *const &, int, int) const
-//{
-//    mangled_ppc("?indexOf@?$hkArrayBase@PAVhkDebugDisplayHandler@@@@QBAHABQAVhkDebugDisplayHandler@@HH@Z");
-//};
-
-//public: void hkArrayBase<class hkDebugDisplayHandler *>::_pushBack(class hkMemoryAllocator &, class hkDebugDisplayHandler *const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@PAVhkDebugDisplayHandler@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkDebugDisplayHandler@@@Z");
-//};
-
-//public: hkArray<class hkDebugDisplayHandler *, struct hkContainerHeapAllocator>::~hkArray<class hkDebugDisplayHandler *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@PAVhkDebugDisplayHandler@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<class hkDebugDisplayHandler *>::~hkArrayBase<class hkDebugDisplayHandler *>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@PAVhkDebugDisplayHandler@@@@QAA@XZ");
-//};
-
-//public: class hkQsTransform & hkFixedArray<class hkQsTransform>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkFixedArray@VhkQsTransform@@@@QAAAAVhkQsTransform@@H@Z");
-//};
-
-//public: class hkQsTransform * hkFixedArray<class hkQsTransform>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkFixedArray@VhkQsTransform@@@@QAAPAVhkQsTransform@@XZ");
-//};
-
-//public: hkLocalBuffer<class hkQsTransform>::hkLocalBuffer<class hkQsTransform>(int, char const *)
-//{
-//    mangled_ppc("??0?$hkLocalBuffer@VhkQsTransform@@@@QAA@HPBD@Z");
-//};
-
-//public: hkLocalBuffer<class hkQsTransform>::~hkLocalBuffer<class hkQsTransform>(void)
-//{
-//    mangled_ppc("??1?$hkLocalBuffer@VhkQsTransform@@@@QAA@XZ");
-//};
-
-//public: void hkArray<class hkDebugDisplayHandler *, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@PAVhkDebugDisplayHandler@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//protected: hkFixedArray<class hkQsTransform>::hkFixedArray<class hkQsTransform>(void)
-//{
-//    mangled_ppc("??0?$hkFixedArray@VhkQsTransform@@@@IAA@XZ");
-//};
-
-//public: void hkPadSpu<class hkQsTransform *>::operator=(class hkQsTransform *)
-//{
-//    mangled_ppc("??4?$hkPadSpu@PAVhkQsTransform@@@@QAAXPAVhkQsTransform@@@Z");
-//};
-
-//public: class hkQsTransform * hkPadSpu<class hkQsTransform *>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkPadSpu@PAVhkQsTransform@@@@QBAPAVhkQsTransform@@XZ");
-//};
-
-//public: class hkQsTransform * hkPadSpu<class hkQsTransform *>::operator class hkQsTransform *(void) const
-//{
-//    mangled_ppc("??B?$hkPadSpu@PAVhkQsTransform@@@@QBAPAVhkQsTransform@@XZ");
-//};
-
-//public: hkPadSpu<class hkQsTransform *>::hkPadSpu<class hkQsTransform *>(void)
-//{
-//    mangled_ppc("??0?$hkPadSpu@PAVhkQsTransform@@@@QAA@XZ");
-//};
-
-//public: int hkArrayBase<class hkDebugDisplayHandler *>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@PAVhkDebugDisplayHandler@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkDebugDisplayHandler *>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@PAVhkDebugDisplayHandler@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<class hkDebugDisplayHandler *>(class hkDebugDisplayHandler **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@PAVhkDebugDisplayHandler@@@hkArrayUtil@@SAXPAPAVhkDebugDisplayHandler@@HU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<class hkDebugDisplayHandler *>(class hkDebugDisplayHandler **, int, class hkDebugDisplayHandler *const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@PAVhkDebugDisplayHandler@@@hkArrayUtil@@SAXPAPAVhkDebugDisplayHandler@@HABQAV1@U?$hkTraitBool@$00@@@Z");
-//};
-
-//class hkQsTransform * hkAllocateStack<class hkQsTransform>(int, char const *)
-//{
-//    mangled_ppc("??$hkAllocateStack@VhkQsTransform@@@@YAPAVhkQsTransform@@HPBD@Z");
-//};
-
-//void hkDeallocateStack<class hkQsTransform>(class hkQsTransform *)
-//{
-//    mangled_ppc("??$hkDeallocateStack@VhkQsTransform@@@@YAXPAVhkQsTransform@@@Z");
-//};
-
-//public: static void * hkDebugDisplay::operator new(unsigned int)
-//{
-//    mangled_ppc("??2hkDebugDisplay@@SAPAXI@Z");
-//};
-
+hkDebugDisplay::hkDebugDisplay()
+{
+    m_lock = new hkCriticalSection(1000);
+}
+
+hkDebugDisplay::~hkDebugDisplay()
+{
+    delete m_lock;
+}
+
+void hkDebugDisplay::addDebugDisplayHandler(hkDebugDisplayHandler * handler)
+{
+    m_lock->enter();
+    m_handlers.pushBack(handler);
+    m_lock->leave();
+}
+
+void hkDebugDisplay::removeDebugDisplayHandler(hkDebugDisplayHandler * handler)
+{
+    m_lock->enter();
+    int idx = m_handlers.indexOf(handler);
+    if (idx >= 0)
+    {
+        m_handlers.removeAt(idx);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::clear()
+{
+    m_lock->enter();
+    m_handlers.clear();
+    m_lock->leave();
+}
+
+void hkDebugDisplay::addGeometry(hkArray<hkDisplayGeometry *> const & geometries, hkTransform const & transform, unsigned long id, int tag, unsigned long shapeId)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->addGeometry(geometries, transform, id, tag, shapeId);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::addGeometryInstance(unsigned long originalGeomId, hkTransform const & transform, unsigned long id, int tag, unsigned long shapeIdHint)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->addGeometryInstance(originalGeomId, transform, id, tag, shapeIdHint);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::setGeometryColor(int color, unsigned long id, int tag)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->setGeometryColor(color, id, tag);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::updateGeometry(hkTransform const & transform, unsigned long id, int tag)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->updateGeometry(transform, id, tag);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::removeGeometry(unsigned long id, int tag, unsigned long shapeIdHint)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->removeGeometry(id, tag, shapeIdHint);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::updateCamera(hkVector4 const & from, hkVector4 const & to, hkVector4 const & up, float nearPlane, float farPlane, float fov, char const * name)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->updateCamera(from, to, up, nearPlane, farPlane, fov, name);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::updateBehavior(hkArray<int> & wordVarIdx, hkArray<int> & wordStack, hkArray<int> & quadVarIdx, hkArray<hkVector4> & quadStack, hkArray<char *> & activeNodes, hkArray<int> & activeStateIds, hkArray<int> & activeTransitions, hkArray<hkQsTransform> & transforms)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->updateBehavior(wordVarIdx, wordStack, quadVarIdx, quadStack, activeNodes, activeStateIds, activeTransitions, transforms);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::displayPoint(hkVector4 const & position, int color, int id, int tag)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->displayPoint(position, color, id, tag);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::displayLine(hkVector4 const & start, hkVector4 const & end, int color, int id, int tag)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->displayLine(start, end, color, id, tag);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::displayTriangle(hkVector4 const & a, hkVector4 const & b, hkVector4 const & c, int color, int id, int tag)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->displayTriangle(a, b, c, color, id, tag);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::displayLineModelSpace(hkQsTransform const & worldFromModel, hkVector4 const & start, hkVector4 const & end, int color, int id, int tag)
+{
+    hkVector4 ws;
+    hkVector4 we;
+    ws.setTransformedPos(worldFromModel, start);
+    we.setTransformedPos(worldFromModel, end);
+    displayLine(ws, we, color, id, tag);
+}
+
+void hkDebugDisplay::displayLineModelSpace(hkTransform const & worldFromModel, hkVector4 const & start, hkVector4 const & end, int color, int id, int tag)
+{
+    hkQsTransform t;
+    t.setFromTransform(worldFromModel);
+    displayLineModelSpace(t, start, end, color, id, tag);
+}
+
+void hkDebugDisplay::displayRay(hkVector4 const & start, hkVector4 const & direction, int color, int id, int tag)
+{
+    hkVector4 end;
+    end.setAdd4(start, direction);
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->displayLine(start, end, color, id, tag);
+    }
+}
+
+void hkDebugDisplay::displayRayModelSpace(hkQsTransform const & worldFromModel, hkVector4 const & start, hkVector4 const & direction, int color, int id, int tag)
+{
+    hkVector4 ws;
+    hkVector4 wd;
+    ws.setTransformedPos(worldFromModel, start);
+    wd.setRotatedDir(worldFromModel.m_rotation, direction);
+    displayRay(ws, wd, color, id, tag);
+}
+
+void hkDebugDisplay::displayRayModelSpace(hkTransform const & worldFromModel, hkVector4 const & start, hkVector4 const & direction, int color, int id, int tag)
+{
+    hkQsTransform t;
+    t.setFromTransform(worldFromModel);
+    displayRayModelSpace(t, start, direction, color, id, tag);
+}
+
+void hkDebugDisplay::displayFrame(hkQsTransform const & worldFromLocal, float size, int id, int tag)
+{
+    hkVector4 v;
+    hkVector4 o;
+    hkVector4 nx;
+    hkVector4 ey;
+    hkVector4 vx;
+    hkVector4 vy;
+    hkVector4 vz;
+    hkVector4 ez;
+
+    v.setZero4();
+    o.setTransformedPos(worldFromLocal, v);
+
+    v.set(size, 0.0f, 0.0f, 0.0f);
+    nx.setTransformedPos(worldFromLocal, v);
+
+    v.set(0.0f, size, 0.0f, 0.0f);
+    ey.setTransformedPos(worldFromLocal, v);
+
+    v.set(0.0f, 0.0f, size, 0.0f);
+    ez.setTransformedPos(worldFromLocal, v);
+
+    vx.setSub4(nx, o);
+    vy.setSub4(ey, o);
+    vz.setSub4(ez, o);
+
+    displayArrow(o, vx, hkColor::RED, id, tag);
+    displayArrow(o, vy, hkColor::GREEN, id, tag);
+    displayArrow(o, vz, hkColor::BLUE, id, tag);
+}
+
+void hkDebugDisplay::displayFrame(hkTransform const & worldFromLocal, float size, int id, int tag)
+{
+    hkQsTransform t;
+    t.setFromTransform(worldFromLocal);
+    displayFrame(t, size, id, tag);
+}
+
+void hkDebugDisplay::displayArrow(hkVector4 const & start, hkVector4 const & dir, int color, int id, int tag)
+{
+    if (static_cast<float>(dir.lengthSquared3()) < 1.1920928955078125e-7f)
+    {
+        return;
+    }
+
+    hkVector4 dest;
+    dest.setAdd4(start, dir);
+
+    hkVector4 u;
+    hkVector4Util::calculatePerpendicularVector(dir, u);
+    u.normalize3();
+
+    hkVector4 ortho;
+    ortho.setCross(dir, u);
+    u.mul4(dir.length3());
+
+    float t = 0.85f;
+    hkVector4 center;
+    center.setInterpolate4(start, dest, t);
+
+    hkVector4 q2;
+    q2.setAddMul4(center, u, 1.0f - t);
+    hkVector4 a3;
+    a3.setAddMul4(center, u, -(1.0f - t));
+    hkVector4 p1;
+    p1.setAddMul4(center, ortho, 1.0f - t);
+    hkVector4 t1;
+    t1.setAddMul4(center, ortho, -(1.0f - t));
+
+    displayLine(start, dest, color, id, tag);
+    displayLine(dest, q2, color, id, tag);
+    displayLine(dest, a3, color, id, tag);
+    displayLine(dest, p1, color, id, tag);
+    displayLine(dest, t1, color, id, tag);
+}
+
+void hkDebugDisplay::displayStar(hkVector4 const & position, float scale, int color, int id, int tag)
+{
+    for (int i = 0; i < 3; ++i)
+    {
+        hkVector4 from;
+        hkVector4 to;
+        hkVector4 offset;
+        offset.setZero4();
+        offset(i) = scale;
+
+        from.setAdd4(position, offset);
+        to.setSub4(position, offset);
+        displayLine(from, to, color, id, tag);
+    }
+}
+
+void hkDebugDisplay::displayStarModelSpace(hkQsTransform const & worldFromModel, hkVector4 const & position, float scale, int color, int id, int tag)
+{
+    hkVector4 wp;
+    wp.setTransformedPos(worldFromModel, position);
+    displayStar(wp, scale, color, id, tag);
+}
+
+void hkDebugDisplay::displayStarModelSpace(hkTransform const & worldFromModel, hkVector4 const & position, float scale, int color, int id, int tag)
+{
+    hkVector4 wp;
+    wp.setTransformedPos(worldFromModel, position);
+    displayStar(wp, scale, color, id, tag);
+}
+
+void hkDebugDisplay::displayAabb(hkAabb const & aabb, int color, int id, int tag)
+{
+    hkVector4 lines[24];
+    lines[ 0].set(aabb.m_min(0), aabb.m_min(1), aabb.m_min(2), 0.0f);
+    lines[ 1].set(aabb.m_min(0), aabb.m_max(1), aabb.m_min(2), 0.0f);
+    lines[ 2].set(aabb.m_min(0), aabb.m_min(1), aabb.m_min(2), 0.0f);
+    lines[ 3].set(aabb.m_min(0), aabb.m_min(1), aabb.m_max(2), 0.0f);
+    lines[ 4].set(aabb.m_min(0), aabb.m_min(1), aabb.m_min(2), 0.0f);
+    lines[ 5].set(aabb.m_max(0), aabb.m_min(1), aabb.m_min(2), 0.0f);
+    lines[ 6].set(aabb.m_max(0), aabb.m_max(1), aabb.m_max(2), 0.0f);
+    lines[ 7].set(aabb.m_max(0), aabb.m_max(1), aabb.m_min(2), 0.0f);
+    lines[ 8].set(aabb.m_max(0), aabb.m_max(1), aabb.m_max(2), 0.0f);
+    lines[ 9].set(aabb.m_min(0), aabb.m_max(1), aabb.m_max(2), 0.0f);
+    lines[10].set(aabb.m_max(0), aabb.m_max(1), aabb.m_max(2), 0.0f);
+    lines[11].set(aabb.m_max(0), aabb.m_min(1), aabb.m_max(2), 0.0f);
+    lines[12].set(aabb.m_min(0), aabb.m_max(1), aabb.m_min(2), 0.0f);
+    lines[13].set(aabb.m_max(0), aabb.m_max(1), aabb.m_min(2), 0.0f);
+    lines[14].set(aabb.m_min(0), aabb.m_max(1), aabb.m_min(2), 0.0f);
+    lines[15].set(aabb.m_min(0), aabb.m_max(1), aabb.m_max(2), 0.0f);
+    lines[16].set(aabb.m_max(0), aabb.m_max(1), aabb.m_min(2), 0.0f);
+    lines[17].set(aabb.m_max(0), aabb.m_min(1), aabb.m_min(2), 0.0f);
+    lines[18].set(aabb.m_min(0), aabb.m_max(1), aabb.m_max(2), 0.0f);
+    lines[19].set(aabb.m_min(0), aabb.m_min(1), aabb.m_max(2), 0.0f);
+    lines[20].set(aabb.m_min(0), aabb.m_min(1), aabb.m_max(2), 0.0f);
+    lines[21].set(aabb.m_max(0), aabb.m_min(1), aabb.m_max(2), 0.0f);
+    lines[22].set(aabb.m_max(0), aabb.m_min(1), aabb.m_max(2), 0.0f);
+    lines[23].set(aabb.m_max(0), aabb.m_min(1), aabb.m_min(2), 0.0f);
+
+    for (int i = 0; i < 24; i += 2)
+    {
+        displayLine(lines[i], lines[i + 1], color, id, tag);
+    }
+}
+
+void hkDebugDisplay::displayPlane(hkVector4 const & plane, hkVector4 const & offset, float scale, int color, int id, int tag)
+{
+    hkVector4 head;
+    head.setAddMul4(offset, plane, -plane(3));
+
+    hkVector4 const & par = plane;
+    int parent = par.getMajorAxis();
+
+    hkVector4 u;
+    u.setZero4();
+    u((parent + 1) % 3) = 1.0f;
+    u.setCross(par, u);
+    u.fastNormalize3();
+    u.mul4(scale);
+
+    hkVector4 p2;
+    p2.setCross(u, par);
+    p2.fastNormalize3();
+    p2.mul4(scale);
+
+    for (int j = 0; j < 4; ++j)
+    {
+        hkVector4 a0;
+        reinterpret_cast<__vector4 &>(a0) = reinterpret_cast<__vector4 const &>(head);
+        ((j % 4) / 2) ? a0.sub4(p2) : a0.add4(p2);
+        (((j + 1) % 4) / 2) ? a0.sub4(u) : a0.add4(u);
+
+        hkVector4 t0;
+        reinterpret_cast<__vector4 &>(t0) = reinterpret_cast<__vector4 const &>(head);
+        (((j + 1) % 4) / 2) ? t0.sub4(p2) : t0.add4(p2);
+        (((j + 2) % 4) / 2) ? t0.sub4(u) : t0.add4(u);
+
+        displayLine(a0, t0, color, id, tag);
+    }
+
+    hkVector4 p0;
+    p0.setMul4(scale, par);
+    displayArrow(head, p0, color, id, tag);
+}
+
+void hkDebugDisplay::displayModelSpacePose(int numTransforms, hkInt16 const * parentIndices, hkQsTransform const * modelSpacePose, hkQsTransform const & worldFromModel, int id, int tag, int color, float boneAxisSize, hkBool showRootTranslation)
+{
+    hkInt16 scale = static_cast<hkInt16>(numTransforms);
+    for (hkInt16 n = 0; n < scale; ++n)
+    {
+        hkVector4 o;
+        hkVector4 pos;
+        hkVector4 dx;
+        hkVector4 tip;
+        hkVector4 side;
+        hkVector4 a0;
+        a0.setTransformedPos(worldFromModel, modelSpacePose[n].getTranslation());
+
+        float maxAxis = 1.0f;
+        hkInt16 i = parentIndices[n];
+        if (i == -1)
+        {
+            if (showRootTranslation)
+            {
+                side.set(0.0f, 0.0f, 0.0f, 0.0f);
+                side.setTransformedPos(worldFromModel, side);
+                displayLine(a0, side, color, id, tag);
+            }
+        }
+        else
+        {
+            dx.setTransformedPos(worldFromModel, modelSpacePose[i].getTranslation());
+            displayLine(a0, dx, color, id, tag);
+
+            tip.setSub4(a0, dx);
+            maxAxis = static_cast<float>(tip.length3());
+            maxAxis = (maxAxis > 10.0f) ? 10.0f : maxAxis;
+            maxAxis = (maxAxis < 0.1f) ? 0.1f : maxAxis;
+        }
+
+        hkVector4 t0;
+        reinterpret_cast<__vector4 &>(t0) = reinterpret_cast<__vector4 const &>(a0);
+
+        hkQuaternion rot;
+        rot.setMul(worldFromModel.getRotation(), modelSpacePose[n].getRotation());
+
+
+        a0 = t0;
+        o.set(boneAxisSize * maxAxis, 0.0f, 0.0f, 0.0f);
+        pos.setRotatedDir(rot, o);
+        pos.add4(a0);
+        displayLine(a0, pos, 0x7fff0000, id, tag);
+
+        a0 = t0;
+        o.set(0.0f, boneAxisSize * maxAxis, 0.0f, 0.0f);
+        pos.setRotatedDir(rot, o);
+        pos.add4(a0);
+        displayLine(a0, pos, 0x7f00ff00, id, tag);
+
+        a0 = t0;
+        o.set(0.0f, 0.0f, boneAxisSize * maxAxis, 0.0f);
+        pos.setRotatedDir(rot, o);
+        pos.add4(a0);
+        displayLine(a0, pos, 0x7f0000ff, id, tag);
+    }
+}
+
+void hkDebugDisplay::displayLocalSpacePose(int numTransforms, hkInt16 const * parentIndices, hkQsTransform const * localSpacePose, hkQsTransform const & worldFromModel, int id, int tag, int color, float boneAxisSize, hkBool showRootTranslation)
+{
+    hkLocalBuffer<hkQsTransform> modelSpacePose(numTransforms, HK_NULL);
+    for (int i = 0; i < numTransforms; ++i)
+    {
+        int parent = parentIndices[i];
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\hkDebugDisplay.cpp"
+#line 459
+        HK_ASSERT(0x675efb2b, (parentIndices[i] == -1) || (parentIndices[i] < i));
+#pragma pop_macro("__FILE_HAVOK__")
+        hkQsTransform const & p = (parent != -1) ? modelSpacePose[parent] : hkQsTransform::getIdentity();
+        modelSpacePose[i].setMul(p, localSpacePose[i]);
+    }
+    displayModelSpacePose(numTransforms, parentIndices, modelSpacePose.begin(), worldFromModel, id, tag, color, boneAxisSize, showRootTranslation);
+}
+
+void hkDebugDisplay::displayText(char const * text, int color, int id, int tag)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->displayText(text, color, id, tag);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::display3dText(char const * text, hkVector4 const & position, int color, int id, int tag)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->display3dText(text, position, color, id, tag);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::displayGeometry(hkArrayBase<hkDisplayGeometry *> const & geometries, hkTransform const & transform, int color, int id, int tag)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->displayGeometry(geometries, transform, color, id, tag);
+    }
+    m_lock->leave();
+}
+
+void hkDebugDisplay::displayGeometry(hkArrayBase<hkDisplayGeometry *> const & geometries, int color, int id, int tag)
+{
+    m_lock->enter();
+    for (int i = 0; i < m_handlers.getSize(); ++i)
+    {
+        m_handlers[i]->displayGeometry(geometries, color, id, tag);
+    }
+    m_lock->leave();
+}
+
+hkReferencedObject * hkDebugDisplaycreate()
+{
+    return new hkDebugDisplay();
+}

@@ -14,6 +14,11 @@
 class hkQsTransform
 {
 public:
+    inline hkQsTransform() {}
+    inline hkVector4 const & getTranslation() const { return m_translation; }
+    inline hkQuaternion const & getRotation() const { return m_rotation; }
+    static inline hkQsTransform const & getIdentity();
+    inline void setMul(hkQsTransform const & a, hkQsTransform const & b);
     hkQsTransform(hkQsTransform const & other);
     void set(hkVector4 const & translation, hkQuaternion const & rotation, hkVector4 const & scale);
     void setFromTransformNoScale(hkTransform const & transform);
@@ -34,6 +39,22 @@ public:
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+extern hkQsTransform hkQsTransformIdentity;
+
+inline hkQsTransform const & hkQsTransform::getIdentity()
+{
+    return hkQsTransformIdentity;
+}
+
+inline void hkQsTransform::setMul(hkQsTransform const & a, hkQsTransform const & b)
+{
+    hkVector4 rotated;
+    rotated.setRotatedDir(a.m_rotation, b.m_translation);
+    m_translation.setAdd4(a.m_translation, rotated);
+    m_rotation.setMul(a.m_rotation, b.m_rotation);
+    m_scale.setMul4(a.m_scale, b.m_scale);
+}
 
 /* ---------- public code */
 

@@ -25,6 +25,7 @@ public:
     struct AabbInt
     {
         void set(hkAabb const & aabb, int key);
+        void setEndMarker() { m_min[0] = hkUint32(-1); }
         hkUint32 const & getKey() const;
         hkUint32 & getKey();
         void operator=(AabbInt const & other);

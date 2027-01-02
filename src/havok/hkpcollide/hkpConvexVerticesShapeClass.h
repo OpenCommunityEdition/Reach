@@ -33,6 +33,7 @@ public:
 
     static hkClass const & staticClass();
 
+    hkpConvexVerticesShape(float radius);
     explicit hkpConvexVerticesShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpConvexVerticesShape();
 

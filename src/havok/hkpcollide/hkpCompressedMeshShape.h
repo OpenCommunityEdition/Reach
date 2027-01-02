@@ -62,6 +62,12 @@ public:
         {
         }
 
+        void getTriangle(int index, float error, hkVector4 & v1, hkVector4 & v2, hkVector4 & v3) const;
+        void getTriangle(int a, int b, int c, float error, hkVector4 & v1, hkVector4 & v2, hkVector4 & v3) const;
+        int getNextIndex(int index, int & winding) const;
+        void calcAabb(float error, hkAabb & out) const;
+        int getNumTriangles();
+
         hkVector4 m_offset;
         hkArray<hkUint16> m_vertices;
         hkArray<hkUint16> m_indices;
@@ -114,6 +120,8 @@ public:
         {
         }
 
+        void getVertices(float quantization, hkTransform const & transform, hkArray<hkVector4> & vertices) const;
+
         hkVector4 m_offset;
         hkArray<hkUint16> m_vertices;
         hkArray<hkUint8> m_faceVertices;
@@ -124,11 +132,23 @@ public:
 
     static hkClass const & staticClass();
 
+    hkpCompressedMeshShape(float radius);
     explicit hkpCompressedMeshShape(hkFinishLoadedObjectFlag flag);
-    virtual ~hkpCompressedMeshShape();
     virtual hkpShapeKey getFirstKey() const;
     virtual hkpShapeKey getNextKey(hkpShapeKey oldKey) const;
     virtual hkpShape const * getChildShape(hkpShapeKey key, hkpShapeBuffer & buffer) const;
+    virtual void setWeldingInfo(hkpShapeKey key, short weldingInfo);
+    virtual void initWeldingInfo(hkpWeldingUtility::WeldingType weldingType);
+    hkpMeshMaterial const * getMaterial(hkpShapeKey childShapeKey);
+    virtual void getAabbImpl(hkTransform const & localToWorld, float tolerance, hkAabb & out) const;
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+    virtual int calcSizeForSpu(CalcSizeForSpuInput const & input, int spuBufferSizeLeft) const;
+    void recalcAabb(hkAabb & out);
+    void getChunkAabb(Chunk const & chunk, hkAabb & bounds);
+    int isValidShapeKey(hkpShapeKey key);
+
+    static int const MAX_CONVEX_VERTICES = 32;
+    static int const MAX_CONVEX_FACES = 64;
 
     int m_bitsPerIndex;
     int m_bitsPerWIndex;

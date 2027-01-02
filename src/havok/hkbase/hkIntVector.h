@@ -24,6 +24,8 @@ public:
     template<int val> void splatImmediate16();
     template<int val> void splatImmediate32();
 
+    void convertFromF32toU32(class hkVector4 const & v);
+    void convertToF32fromU32(class hkVector4 & v) const;
     __vector4 m_quad;
 };
 

@@ -55,6 +55,7 @@ class hkpRayHitCollector
     friend class hkCpuWorldRayCastCollector;
     friend class hkpAabbPhantom;
     friend class hkpMoppLongRayVirtualMachine;
+    friend class hkpSampledHeightFieldShape;
 public:
     hkpRayHitCollector();
     void reset();

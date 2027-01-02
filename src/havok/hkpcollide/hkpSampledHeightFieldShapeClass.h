@@ -61,6 +61,8 @@ public:
     hkpSampledHeightFieldShape(hkpSampledHeightFieldBaseCinfo const & info, HeightFieldType type);
     float getHeightAt(int x, int z) const;
     hkBool getTriangleFlip() const;
+    void getCinfo(hkpSampledHeightFieldBaseCinfo & cinfo) const;
+    void getHeightAndNormalAt(int xPos, int zPos, float subX, float subZ, hkVector4 & normalOut, float & heightOut, int & triangleIndexOut) const;
 
     explicit hkpSampledHeightFieldShape(hkFinishLoadedObjectFlag flag);
     virtual ~hkpSampledHeightFieldShape();
@@ -70,6 +72,10 @@ public:
     virtual void castSphere(hkpSphereCastInput const & input, hkpCdBody const & body, hkpRayHitCollector & collector) const;
     virtual float getHeightAtImpl(int x, int z) const = 0;
     virtual hkBool getTriangleFlipImpl() const = 0;
+private:
+    void castRayInternal(hkpShapeRayCastInput const & input, hkpCdBody const & cdBody, hkBool reportPenetratingStartPosition, float maxExtraPenetration, hkpRayHitCollector & collector) const;
+    void _getHeightAndNormalAt(int xPos, int zPos, float subX, float subZ, hkVector4 & normalOut, float & heightOut, int & triangleIndexOut) const;
+public:
 
     int m_xRes;
     int m_zRes;

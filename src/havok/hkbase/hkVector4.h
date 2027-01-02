@@ -102,6 +102,8 @@ public:
     void setRotatedInverseDir(hkRotation const & rotation, hkVector4 const & direction);
 
     hkSimdReal distanceTo3(hkVector4 const & v) const;
+    hkSimdReal distanceToSquared3(hkVector4 const & p) const;
+    void setDiv4(hkVector4 const & a, hkVector4 const & b);
     void setAddMul4(hkVector4 const & a, hkVector4 const & b, hkSimdReal const & scale);
     void setSub4(hkVector4 const & a, hkVector4 const & b);
     void setTransformedPos(hkTransform const & transform, hkVector4 const & position);

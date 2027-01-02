@@ -27,8 +27,6 @@ class hkpMapPointsToSubShapeContactMgr : public hkpContactMgr
 {
 public:
     explicit hkpMapPointsToSubShapeContactMgr(hkpContactMgr *);
-    virtual ~hkpMapPointsToSubShapeContactMgr();
-    virtual Type getType() const;
     virtual unsigned short addContactPointImpl(class hkpCdBody const &, hkpCdBody const &, hkpProcessCollisionInput const &,
                                                struct hkpProcessCollisionOutput &, class hkpGskCache const *, class hkContactPoint &);
     virtual hkResult reserveContactPointsImpl(int count);

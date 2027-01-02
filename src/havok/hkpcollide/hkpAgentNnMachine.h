@@ -39,7 +39,6 @@ public:
     static void operator delete(void * p);
     explicit hkpContactMgr(Type type);
     Type m_type;
-    virtual ~hkpContactMgr();
 
     enum ToiAccept { TOI_ACCEPT, TOI_REJECT };
     enum Type { TYPE_SIMPLE_CONSTRAINT_CONTACT_MGR, TYPE_REPORT_CONTACT_MGR, TYPE_NULL_CONTACT_MGR };
@@ -58,6 +57,10 @@ public:
     void processContact(hkpCollidable const &, hkpCollidable const &, hkpProcessCollisionInput const &, hkpProcessCollisionData &);
     hkResult reserveContactPoints(int count);
     void removeContactPoint(unsigned short id, class hkpConstraintOwner & owner);
+    ToiAccept addToi(hkpCdBody const & a, hkpCdBody const & b, hkpProcessCollisionInput const & input,
+        hkpProcessCollisionOutput & output, float toi, hkContactPoint & cp, hkpGskCache const * cache,
+        float & projectedVelocity, class hkpContactPointProperties & propertiesOut);
+    void removeToi(class hkpConstraintOwner & owner, class hkpContactPointProperties & properties);
 };
 
 struct __declspec(align(16)) hkpAgentNnEntry : hkpAgentEntry

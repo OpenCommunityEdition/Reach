@@ -12,6 +12,9 @@
 #include "havok/hkpdynamics/hkpConstraintData.h"
 
 class hkContactPoint;
+class hkpConstraintOwner;
+class hkpContactPointProperties;
+class hkpRigidBody;
 struct hkpSimpleConstraintInfoInitInput;
 struct hkpBodyVelocity;
 struct hkpSimpleContactConstraintAtom;
@@ -19,6 +22,11 @@ struct hkpSimpleContactConstraintAtom;
 class hkpDynamicsCpIdMgr
 {
 public:
+    enum
+    {
+        FREE_VALUE = 0xff
+    };
+
     hkpDynamicsCpIdMgr();
     ~hkpDynamicsCpIdMgr();
     int newId(int value);
@@ -35,15 +43,22 @@ class hkpSimpleContactConstraintData : public hkpConstraintData
 public:
     virtual ~hkpSimpleContactConstraintData();
     class hkpSimpleConstraintContactMgr * getSimpleConstraintContactMgr() const;
+    unsigned short allocateContactPoint(hkpConstraintOwner & constraintOwner, hkContactPoint * * cpOut, hkpContactPointProperties * * cpPropsOut);
     virtual int getType() const;
     virtual hkBool isValid() const;
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const;
+    virtual hkpSolverResults * getSolverResults(void * runtime);
     virtual void getConstraintInfo(ConstraintInfo & info) const;
     virtual void collisionResponseBeginCallback(hkContactPoint const & point, hkpSimpleConstraintInfoInitInput & a, hkpBodyVelocity & va,
                                                 hkpSimpleConstraintInfoInitInput & b, hkpBodyVelocity & vb);
     virtual void collisionResponseEndCallback(hkContactPoint const & point, float impulse, hkpSimpleConstraintInfoInitInput & a,
                                               hkpBodyVelocity & va, hkpSimpleConstraintInfoInitInput & b, hkpBodyVelocity & vb);
 
+private:
+    hkpSimpleContactConstraintData(hkpConstraintInstance * constraint, hkpRigidBody * bodyA, hkpRigidBody * bodyB);
+    friend class hkpSimpleConstraintContactMgr;
+
+public:
     hkpDynamicsCpIdMgr m_idMgrA;
     void * m_clientData;
     hkpConstraintInstance * m_constraint;

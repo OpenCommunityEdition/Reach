@@ -1,541 +1,296 @@
 /* ---------- headers */
 
-#include "havok\hkbase\hkTempDetectAllocator.h"
+#include "havok/hkbase/hkTempDetectAllocator.h"
+#include "havok/hkbase/hkMapInline.h"
+#include "havok/hkbase/hkWin32Thread.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkError.h"
+#include <string.h>
 
 /* ---------- constants */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Memory\\Allocator\\TempDetect\\hkTempDetectAllocator.cpp"
 
 /* ---------- globals */
 
+static char s_allocBuffer[768];
+static char s_freeBuffer[128];
+
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkTempDetectAllocator::`RTTI Complete Object Locator'; // "??_R4hkTempDetectAllocator@@6B@"
-// hkTempDetectAllocator::`RTTI Class Hierarchy Descriptor'; // "??_R3hkTempDetectAllocator@@8"
-// hkTempDetectAllocator::`RTTI Base Class Array'; // "??_R2hkTempDetectAllocator@@8"
-// hkTempDetectAllocator::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkTempDetectAllocator@@8"
-// class hkTempDetectAllocator::`RTTI Type Descriptor'; // "??_R0?AVhkTempDetectAllocator@@@8"
-
-// public: hkTempDetectAllocator::hkTempDetectAllocator(void);
-// public: void hkTempDetectAllocator::init(class hkMemoryAllocator *, void (*)(char const *, void *), void *);
-// public: `int shouldIgnoreCallstack(class hkStackTracer *, class hkMemoryAllocator *, unsigned long const *, int)'::`2'::PrintArgs::PrintArgs(class hkMemoryAllocator *);
-// public: `int shouldIgnoreCallstack(class hkStackTracer *, class hkMemoryAllocator *, unsigned long const *, int)'::`2'::PrintArgs::~PrintArgs(void);
-// public: static void `int shouldIgnoreCallstack(class hkStackTracer *, class hkMemoryAllocator *, unsigned long const *, int)'::`2'::PrintArgs::appendToBuffer(char const *, void *);
-// public: void hkTempDetectAllocator::quit(void);
-// int shouldIgnoreCallstack(class hkStackTracer *, class hkMemoryAllocator *, unsigned long const *, int);
-// public: virtual void * hkTempDetectAllocator::blockAlloc(int);
-// public: virtual void hkTempDetectAllocator::blockFree(void *, int);
-// public: virtual void * hkTempDetectAllocator::bufAlloc(int &, int);
-// public: virtual void hkTempDetectAllocator::bufFree(void *, int, int);
-// public: virtual void * hkTempDetectAllocator::bufRealloc(void *, int, int &, int);
-// public: void hkTempDetectAllocator::advanceFrame(void);
-// public: virtual void hkTempDetectAllocator::getMemoryStatistics(struct hkMemoryAllocator::MemoryStatistics &);
-// public: virtual int hkTempDetectAllocator::getAllocatedSize(void const *, int);
-// merged_83F0B478;
-// public: static void hkTempDetectAllocator::operator delete(void *);
-// public: class hkBool hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::hasKey(void *) const;
-// public: int hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::getSize(void) const;
-// public: void hkMapBase<void *, int, struct hkMapOperations<void *> >::iShouldNotHaveVtable(void) const;
-// public: static void * hkMapBase<void *, int, struct hkMapOperations<void *> >::operator new(unsigned int);
-// public: static void hkMapBase<void *, int, struct hkMapOperations<void *> >::operator delete(void *);
-// public: static void * hkMapBase<void *, int, struct hkMapOperations<void *> >::operator new(unsigned int, void *);
-// public: static void * hkMapBase<void *, int, struct hkMapOperations<void *> >::operator new[](unsigned int, void *);
-// public: static void hkMapBase<void *, int, struct hkMapOperations<void *> >::operator delete(void *, void *);
-// public: static void hkMapBase<void *, int, struct hkMapOperations<void *> >::operator delete[](void *, void *);
-// public: hkMapBase<void *, int, struct hkMapOperations<void *> >::hkMapBase<void *, int, struct hkMapOperations<void *> >(void);
-// public: class hkBool hkMapBase<void *, int, struct hkMapOperations<void *> >::hasKey(void *) const;
-// public: int hkMapBase<void *, int, struct hkMapOperations<void *> >::getSize(void) const;
-// public: int hkMapBase<void *, int, struct hkMapOperations<void *> >::getCapacity(void) const;
-// public: void * hkMapBase<void *, int, struct hkMapOperations<void *> >::getMemStart(void) const;
-// public: class hkBool hkMapBase<void *, int, struct hkMapOperations<void *> >::wasReallocated(void) const;
-// protected: static int hkMapBase<void *, int, struct hkMapOperations<void *> >::isPower2(unsigned int);
-// public: hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >(void *, int);
-// public: class Dummy * hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::getIterator(void) const;
-// public: struct hkTempDetectAllocator::AllocInfo hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::getValue(class Dummy *) const;
-// public: class Dummy * hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::getNext(class Dummy *) const;
-// public: class hkBool hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::isValid(class Dummy *) const;
-// public: int hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::insert(class hkMemoryAllocator &, void *, struct hkTempDetectAllocator::AllocInfo);
-// public: class Dummy * hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::findKey(void *) const;
-// public: enum hkResult hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::get(void *, struct hkTempDetectAllocator::AllocInfo *) const;
-// public: enum hkResult hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::remove(void *);
-// public: void hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::remove(class Dummy *);
-// public: void hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::clearAndDeallocate(class hkMemoryAllocator &);
-// public: hkMapBase<int, int, struct hkMapOperations<int> >::hkMapBase<int, int, struct hkMapOperations<int> >(void *, int);
-// public: static void hkMapOperations<int>::invalidate(int &);
-// public: class Dummy * hkMapBase<int, int, struct hkMapOperations<int> >::getIterator(void) const;
-// public: static int hkMapOperations<int>::isValid(int);
-// public: int hkMapBase<int, int, struct hkMapOperations<int> >::getKey(class Dummy *) const;
-// public: int hkMapBase<int, int, struct hkMapOperations<int> >::getValue(class Dummy *) const;
-// public: class Dummy * hkMapBase<int, int, struct hkMapOperations<int> >::getNext(class Dummy *) const;
-// public: class hkBool hkMapBase<int, int, struct hkMapOperations<int> >::isValid(class Dummy *) const;
-// public: int hkMapBase<int, int, struct hkMapOperations<int> >::insert(class hkMemoryAllocator &, int, int);
-// public: static unsigned int hkMapOperations<int>::hash(int, unsigned int);
-// public: static int hkMapOperations<int>::equal(int, int);
-// public: int hkMapBase<int, int, struct hkMapOperations<int> >::getWithDefault(int, int) const;
-// public: void hkMapBase<int, int, struct hkMapOperations<int> >::clearAndDeallocate(class hkMemoryAllocator &);
-// public: hkMapBase<void *, int, struct hkMapOperations<void *> >::hkMapBase<void *, int, struct hkMapOperations<void *> >(void *, int);
-// public: hkMapBase<void *, int, struct hkMapOperations<void *> >::~hkMapBase<void *, int, struct hkMapOperations<void *> >(void);
-// public: class Dummy * hkMapBase<void *, int, struct hkMapOperations<void *> >::getIterator(void) const;
-// public: void * hkMapBase<void *, int, struct hkMapOperations<void *> >::getKey(class Dummy *) const;
-// public: int hkMapBase<void *, int, struct hkMapOperations<void *> >::getValue(class Dummy *) const;
-// public: void hkMapBase<void *, int, struct hkMapOperations<void *> >::setValue(class Dummy *, int);
-// public: class Dummy * hkMapBase<void *, int, struct hkMapOperations<void *> >::getNext(class Dummy *) const;
-// public: class hkBool hkMapBase<void *, int, struct hkMapOperations<void *> >::isValid(class Dummy *) const;
-// public: int hkMapBase<void *, int, struct hkMapOperations<void *> >::insert(class hkMemoryAllocator &, void *, int);
-// public: class Dummy * hkMapBase<void *, int, struct hkMapOperations<void *> >::findKey(void *) const;
-// public: class Dummy * hkMapBase<void *, int, struct hkMapOperations<void *> >::findOrInsertKey(class hkMemoryAllocator &, void *, int);
-// public: int hkMapBase<void *, int, struct hkMapOperations<void *> >::getWithDefault(void *, int) const;
-// public: enum hkResult hkMapBase<void *, int, struct hkMapOperations<void *> >::get(void *, int *) const;
-// public: enum hkResult hkMapBase<void *, int, struct hkMapOperations<void *> >::remove(void *);
-// public: void hkMapBase<void *, int, struct hkMapOperations<void *> >::remove(class Dummy *);
-// public: int hkMapBase<void *, int, struct hkMapOperations<void *> >::getMemSize(void) const;
-// public: class hkBool hkMapBase<void *, int, struct hkMapOperations<void *> >::isOk(void) const;
-// public: void hkMapBase<void *, int, struct hkMapOperations<void *> >::clear(void);
-// public: void hkMapBase<void *, int, struct hkMapOperations<void *> >::clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkMapBase<void *, int, struct hkMapOperations<void *> >::reserve(class hkMemoryAllocator &, int);
-// public: static int hkMapBase<void *, int, struct hkMapOperations<void *> >::getSizeInBytesFor(int);
-// protected: void hkMapBase<void *, int, struct hkMapOperations<void *> >::resizeTable(class hkMemoryAllocator &, int);
-// public: void hkArrayBase<char>::_append(class hkMemoryAllocator &, char const *, int);
-// protected: static int hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::isPower2(unsigned int);
-// protected: static int hkMapBase<int, int, struct hkMapOperations<int> >::isPower2(unsigned int);
-// public: void hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::clear(void);
-// protected: void hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::resizeTable(class hkMemoryAllocator &, int);
-// public: void hkMapBase<int, int, struct hkMapOperations<int> >::clear(void);
-// protected: void hkMapBase<int, int, struct hkMapOperations<int> >::resizeTable(class hkMemoryAllocator &, int);
-
-//public: hkTempDetectAllocator::hkTempDetectAllocator(void)
-//{
-//    mangled_ppc("??0hkTempDetectAllocator@@QAA@XZ");
-//};
-
-//public: void hkTempDetectAllocator::init(class hkMemoryAllocator *, void (*)(char const *, void *), void *)
-//{
-//    mangled_ppc("?init@hkTempDetectAllocator@@QAAXPAVhkMemoryAllocator@@P6AXPBDPAX@Z2@Z");
-//};
-
-//public: `int shouldIgnoreCallstack(class hkStackTracer *, class hkMemoryAllocator *, unsigned long const *, int)'::`2'::PrintArgs::PrintArgs(class hkMemoryAllocator *)
-//{
-//    mangled_ppc("??0PrintArgs@?1??shouldIgnoreCallstack@@YAHPAVhkStackTracer@@PAVhkMemoryAllocator@@PBKH@Z@QAA@1@Z");
-//};
-
-//public: `int shouldIgnoreCallstack(class hkStackTracer *, class hkMemoryAllocator *, unsigned long const *, int)'::`2'::PrintArgs::~PrintArgs(void)
-//{
-//    mangled_ppc("??1PrintArgs@?1??shouldIgnoreCallstack@@YAHPAVhkStackTracer@@PAVhkMemoryAllocator@@PBKH@Z@QAA@XZ");
-//};
-
-//public: static void `int shouldIgnoreCallstack(class hkStackTracer *, class hkMemoryAllocator *, unsigned long const *, int)'::`2'::PrintArgs::appendToBuffer(char const *, void *)
-//{
-//    mangled_ppc("?appendToBuffer@PrintArgs@?1??shouldIgnoreCallstack@@YAHPAVhkStackTracer@@PAVhkMemoryAllocator@@PBKH@Z@SAXPBDPAX@Z");
-//};
-
-//public: void hkTempDetectAllocator::quit(void)
-//{
-//    mangled_ppc("?quit@hkTempDetectAllocator@@QAAXXZ");
-//};
-
-//int shouldIgnoreCallstack(class hkStackTracer *, class hkMemoryAllocator *, unsigned long const *, int)
-//{
-//    mangled_ppc("?shouldIgnoreCallstack@@YAHPAVhkStackTracer@@PAVhkMemoryAllocator@@PBKH@Z");
-//};
-
-//public: virtual void * hkTempDetectAllocator::blockAlloc(int)
-//{
-//    mangled_ppc("?blockAlloc@hkTempDetectAllocator@@UAAPAXH@Z");
-//};
-
-//public: virtual void hkTempDetectAllocator::blockFree(void *, int)
-//{
-//    mangled_ppc("?blockFree@hkTempDetectAllocator@@UAAXPAXH@Z");
-//};
-
-//public: virtual void * hkTempDetectAllocator::bufAlloc(int &, int)
-//{
-//    mangled_ppc("?bufAlloc@hkTempDetectAllocator@@UAAPAXAAHH@Z");
-//};
-
-//public: virtual void hkTempDetectAllocator::bufFree(void *, int, int)
-//{
-//    mangled_ppc("?bufFree@hkTempDetectAllocator@@UAAXPAXHH@Z");
-//};
-
-//public: virtual void * hkTempDetectAllocator::bufRealloc(void *, int, int &, int)
-//{
-//    mangled_ppc("?bufRealloc@hkTempDetectAllocator@@UAAPAXPAXHAAHH@Z");
-//};
-
-//public: void hkTempDetectAllocator::advanceFrame(void)
-//{
-//    mangled_ppc("?advanceFrame@hkTempDetectAllocator@@QAAXXZ");
-//};
-
-//public: virtual void hkTempDetectAllocator::getMemoryStatistics(struct hkMemoryAllocator::MemoryStatistics &)
-//{
-//    mangled_ppc("?getMemoryStatistics@hkTempDetectAllocator@@UAAXAAUMemoryStatistics@hkMemoryAllocator@@@Z");
-//};
-
-//public: virtual int hkTempDetectAllocator::getAllocatedSize(void const *, int)
-//{
-//    mangled_ppc("?getAllocatedSize@hkTempDetectAllocator@@UAAHPBXH@Z");
-//};
-
-//merged_83F0B478
-//{
-//    mangled_ppc("merged_83F0B478");
-//};
-
-//public: static void hkTempDetectAllocator::operator delete(void *)
-//{
-//    mangled_ppc("??3hkTempDetectAllocator@@SAXPAX@Z");
-//};
-
-//public: class hkBool hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::hasKey(void *) const
-//{
-//    mangled_ppc("?hasKey@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QBA?AVhkBool@@PAX@Z");
-//};
-
-//public: int hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QBAHXZ");
-//};
-
-//public: void hkMapBase<void *, int, struct hkMapOperations<void *> >::iShouldNotHaveVtable(void) const
-//{
-//    mangled_ppc("?iShouldNotHaveVtable@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBAXXZ");
-//};
-
-//public: static void * hkMapBase<void *, int, struct hkMapOperations<void *> >::operator new(unsigned int)
-//{
-//    mangled_ppc("??2?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@SAPAXI@Z");
-//};
-
-//public: static void hkMapBase<void *, int, struct hkMapOperations<void *> >::operator delete(void *)
-//{
-//    mangled_ppc("??3?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@SAXPAX@Z");
-//};
-
-//public: static void * hkMapBase<void *, int, struct hkMapOperations<void *> >::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@SAPAXIPAX@Z");
-//};
-
-//public: static void * hkMapBase<void *, int, struct hkMapOperations<void *> >::operator new[](unsigned int, void *)
-//{
-//    mangled_ppc("??_U?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@SAPAXIPAX@Z");
-//};
-
-//public: static void hkMapBase<void *, int, struct hkMapOperations<void *> >::operator delete(void *, void *)
-//{
-//    mangled_ppc("??3?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@SAXPAX0@Z");
-//};
-
-//public: static void hkMapBase<void *, int, struct hkMapOperations<void *> >::operator delete[](void *, void *)
-//{
-//    mangled_ppc("??_V?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@SAXPAX0@Z");
-//};
-
-//public: hkMapBase<void *, int, struct hkMapOperations<void *> >::hkMapBase<void *, int, struct hkMapOperations<void *> >(void)
-//{
-//    mangled_ppc("??0?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QAA@XZ");
-//};
-
-//public: class hkBool hkMapBase<void *, int, struct hkMapOperations<void *> >::hasKey(void *) const
-//{
-//    mangled_ppc("?hasKey@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBA?AVhkBool@@PAX@Z");
-//};
-
-//public: int hkMapBase<void *, int, struct hkMapOperations<void *> >::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBAHXZ");
-//};
-
-//public: int hkMapBase<void *, int, struct hkMapOperations<void *> >::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBAHXZ");
-//};
-
-//public: void * hkMapBase<void *, int, struct hkMapOperations<void *> >::getMemStart(void) const
-//{
-//    mangled_ppc("?getMemStart@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBAPAXXZ");
-//};
-
-//public: class hkBool hkMapBase<void *, int, struct hkMapOperations<void *> >::wasReallocated(void) const
-//{
-//    mangled_ppc("?wasReallocated@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBA?AVhkBool@@XZ");
-//};
-
-//protected: static int hkMapBase<void *, int, struct hkMapOperations<void *> >::isPower2(unsigned int)
-//{
-//    mangled_ppc("?isPower2@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@KAHI@Z");
-//};
-
-//public: hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >(void *, int)
-//{
-//    mangled_ppc("??0?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QAA@PAXH@Z");
-//};
-
-//public: class Dummy * hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::getIterator(void) const
-//{
-//    mangled_ppc("?getIterator@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QBAPAVDummy@@XZ");
-//};
-
-//public: struct hkTempDetectAllocator::AllocInfo hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::getValue(class Dummy *) const
-//{
-//    mangled_ppc("?getValue@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QBA?AUAllocInfo@hkTempDetectAllocator@@PAVDummy@@@Z");
-//};
-
-//public: class Dummy * hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::getNext(class Dummy *) const
-//{
-//    mangled_ppc("?getNext@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QBAPAVDummy@@PAV2@@Z");
-//};
-
-//public: class hkBool hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
-
-//public: int hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::insert(class hkMemoryAllocator &, void *, struct hkTempDetectAllocator::AllocInfo)
-//{
-//    mangled_ppc("?insert@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QAAHAAVhkMemoryAllocator@@PAXUAllocInfo@hkTempDetectAllocator@@@Z");
-//};
-
-//public: class Dummy * hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::findKey(void *) const
-//{
-//    mangled_ppc("?findKey@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QBAPAVDummy@@PAX@Z");
-//};
-
-//public: enum hkResult hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::get(void *, struct hkTempDetectAllocator::AllocInfo *) const
-//{
-//    mangled_ppc("?get@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QBA?AW4hkResult@@PAXPAUAllocInfo@hkTempDetectAllocator@@@Z");
-//};
-
-//public: enum hkResult hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::remove(void *)
-//{
-//    mangled_ppc("?remove@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QAA?AW4hkResult@@PAX@Z");
-//};
-
-//public: void hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::remove(class Dummy *)
-//{
-//    mangled_ppc("?remove@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QAAXPAVDummy@@@Z");
-//};
-
-//public: void hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: hkMapBase<int, int, struct hkMapOperations<int> >::hkMapBase<int, int, struct hkMapOperations<int> >(void *, int)
-//{
-//    mangled_ppc("??0?$hkMapBase@HHU?$hkMapOperations@H@@@@QAA@PAXH@Z");
-//};
-
-//public: static void hkMapOperations<int>::invalidate(int &)
-//{
-//    mangled_ppc("?invalidate@?$hkMapOperations@H@@SAXAAH@Z");
-//};
-
-//public: class Dummy * hkMapBase<int, int, struct hkMapOperations<int> >::getIterator(void) const
-//{
-//    mangled_ppc("?getIterator@?$hkMapBase@HHU?$hkMapOperations@H@@@@QBAPAVDummy@@XZ");
-//};
-
-//public: static int hkMapOperations<int>::isValid(int)
-//{
-//    mangled_ppc("?isValid@?$hkMapOperations@H@@SAHH@Z");
-//};
-
-//public: int hkMapBase<int, int, struct hkMapOperations<int> >::getKey(class Dummy *) const
-//{
-//    mangled_ppc("?getKey@?$hkMapBase@HHU?$hkMapOperations@H@@@@QBAHPAVDummy@@@Z");
-//};
-
-//public: int hkMapBase<int, int, struct hkMapOperations<int> >::getValue(class Dummy *) const
-//{
-//    mangled_ppc("?getValue@?$hkMapBase@HHU?$hkMapOperations@H@@@@QBAHPAVDummy@@@Z");
-//};
-
-//public: class Dummy * hkMapBase<int, int, struct hkMapOperations<int> >::getNext(class Dummy *) const
-//{
-//    mangled_ppc("?getNext@?$hkMapBase@HHU?$hkMapOperations@H@@@@QBAPAVDummy@@PAV2@@Z");
-//};
-
-//public: class hkBool hkMapBase<int, int, struct hkMapOperations<int> >::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkMapBase@HHU?$hkMapOperations@H@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
-
-//public: int hkMapBase<int, int, struct hkMapOperations<int> >::insert(class hkMemoryAllocator &, int, int)
-//{
-//    mangled_ppc("?insert@?$hkMapBase@HHU?$hkMapOperations@H@@@@QAAHAAVhkMemoryAllocator@@HH@Z");
-//};
-
-//public: static unsigned int hkMapOperations<int>::hash(int, unsigned int)
-//{
-//    mangled_ppc("?hash@?$hkMapOperations@H@@SAIHI@Z");
-//};
-
-//public: static int hkMapOperations<int>::equal(int, int)
-//{
-//    mangled_ppc("?equal@?$hkMapOperations@H@@SAHHH@Z");
-//};
-
-//public: int hkMapBase<int, int, struct hkMapOperations<int> >::getWithDefault(int, int) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkMapBase@HHU?$hkMapOperations@H@@@@QBAHHH@Z");
-//};
-
-//public: void hkMapBase<int, int, struct hkMapOperations<int> >::clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkMapBase@HHU?$hkMapOperations@H@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: hkMapBase<void *, int, struct hkMapOperations<void *> >::hkMapBase<void *, int, struct hkMapOperations<void *> >(void *, int)
-//{
-//    mangled_ppc("??0?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QAA@PAXH@Z");
-//};
-
-//public: hkMapBase<void *, int, struct hkMapOperations<void *> >::~hkMapBase<void *, int, struct hkMapOperations<void *> >(void)
-//{
-//    mangled_ppc("??1?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QAA@XZ");
-//};
-
-//public: class Dummy * hkMapBase<void *, int, struct hkMapOperations<void *> >::getIterator(void) const
-//{
-//    mangled_ppc("?getIterator@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBAPAVDummy@@XZ");
-//};
-
-//public: void * hkMapBase<void *, int, struct hkMapOperations<void *> >::getKey(class Dummy *) const
-//{
-//    mangled_ppc("?getKey@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBAPAXPAVDummy@@@Z");
-//};
-
-//public: int hkMapBase<void *, int, struct hkMapOperations<void *> >::getValue(class Dummy *) const
-//{
-//    mangled_ppc("?getValue@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBAHPAVDummy@@@Z");
-//};
-
-//public: void hkMapBase<void *, int, struct hkMapOperations<void *> >::setValue(class Dummy *, int)
-//{
-//    mangled_ppc("?setValue@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QAAXPAVDummy@@H@Z");
-//};
-
-//public: class Dummy * hkMapBase<void *, int, struct hkMapOperations<void *> >::getNext(class Dummy *) const
-//{
-//    mangled_ppc("?getNext@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBAPAVDummy@@PAV2@@Z");
-//};
-
-//public: class hkBool hkMapBase<void *, int, struct hkMapOperations<void *> >::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
-
-//public: int hkMapBase<void *, int, struct hkMapOperations<void *> >::insert(class hkMemoryAllocator &, void *, int)
-//{
-//    mangled_ppc("?insert@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QAAHAAVhkMemoryAllocator@@PAXH@Z");
-//};
-
-//public: class Dummy * hkMapBase<void *, int, struct hkMapOperations<void *> >::findKey(void *) const
-//{
-//    mangled_ppc("?findKey@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBAPAVDummy@@PAX@Z");
-//};
-
-//public: class Dummy * hkMapBase<void *, int, struct hkMapOperations<void *> >::findOrInsertKey(class hkMemoryAllocator &, void *, int)
-//{
-//    mangled_ppc("?findOrInsertKey@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QAAPAVDummy@@AAVhkMemoryAllocator@@PAXH@Z");
-//};
-
-//public: int hkMapBase<void *, int, struct hkMapOperations<void *> >::getWithDefault(void *, int) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBAHPAXH@Z");
-//};
-
-//public: enum hkResult hkMapBase<void *, int, struct hkMapOperations<void *> >::get(void *, int *) const
-//{
-//    mangled_ppc("?get@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBA?AW4hkResult@@PAXPAH@Z");
-//};
-
-//public: enum hkResult hkMapBase<void *, int, struct hkMapOperations<void *> >::remove(void *)
-//{
-//    mangled_ppc("?remove@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QAA?AW4hkResult@@PAX@Z");
-//};
-
-//public: void hkMapBase<void *, int, struct hkMapOperations<void *> >::remove(class Dummy *)
-//{
-//    mangled_ppc("?remove@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QAAXPAVDummy@@@Z");
-//};
-
-//public: int hkMapBase<void *, int, struct hkMapOperations<void *> >::getMemSize(void) const
-//{
-//    mangled_ppc("?getMemSize@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBAHXZ");
-//};
-
-//public: class hkBool hkMapBase<void *, int, struct hkMapOperations<void *> >::isOk(void) const
-//{
-//    mangled_ppc("?isOk@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QBA?AVhkBool@@XZ");
-//};
-
-//public: void hkMapBase<void *, int, struct hkMapOperations<void *> >::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QAAXXZ");
-//};
-
-//public: void hkMapBase<void *, int, struct hkMapOperations<void *> >::clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkMapBase<void *, int, struct hkMapOperations<void *> >::reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?reserve@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static int hkMapBase<void *, int, struct hkMapOperations<void *> >::getSizeInBytesFor(int)
-//{
-//    mangled_ppc("?getSizeInBytesFor@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@SAHH@Z");
-//};
-
-//protected: void hkMapBase<void *, int, struct hkMapOperations<void *> >::resizeTable(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?resizeTable@?$hkMapBase@PAXHU?$hkMapOperations@PAX@@@@IAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: void hkArrayBase<char>::_append(class hkMemoryAllocator &, char const *, int)
-//{
-//    mangled_ppc("?_append@?$hkArrayBase@D@@QAAXAAVhkMemoryAllocator@@PBDH@Z");
-//};
-
-//protected: static int hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::isPower2(unsigned int)
-//{
-//    mangled_ppc("?isPower2@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@KAHI@Z");
-//};
-
-//protected: static int hkMapBase<int, int, struct hkMapOperations<int> >::isPower2(unsigned int)
-//{
-//    mangled_ppc("?isPower2@?$hkMapBase@HHU?$hkMapOperations@H@@@@KAHI@Z");
-//};
-
-//public: void hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@QAAXXZ");
-//};
-
-//protected: void hkMapBase<void *, struct hkTempDetectAllocator::AllocInfo, struct hkMapOperations<void *> >::resizeTable(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?resizeTable@?$hkMapBase@PAXUAllocInfo@hkTempDetectAllocator@@U?$hkMapOperations@PAX@@@@IAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: void hkMapBase<int, int, struct hkMapOperations<int> >::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkMapBase@HHU?$hkMapOperations@H@@@@QAAXXZ");
-//};
-
-//protected: void hkMapBase<int, int, struct hkMapOperations<int> >::resizeTable(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?resizeTable@?$hkMapBase@HHU?$hkMapOperations@H@@@@IAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
+void hkTempDetectAllocator::operator delete(void * p)
+{
+}
+
+hkTempDetectAllocator::hkTempDetectAllocator()
+    : m_allocator(HK_NULL)
+    , m_tracer(HK_NULL)
+    , m_allocs(s_allocBuffer, sizeof(s_allocBuffer))
+    , m_traces(s_freeBuffer, sizeof(s_freeBuffer))
+    , m_output(HK_NULL)
+    , m_userData(HK_NULL)
+{
+}
+
+void hkTempDetectAllocator::init(hkMemoryAllocator * allocator, void (*output)(char const *, void *), void * userData)
+{
+    m_allocator = allocator;
+    m_callTree.init(allocator);
+    m_tracer = &hkSingleton<hkStackTracer>::getInstance();
+    m_output = output;
+    m_userData = userData;
+    if (m_tracer == HK_NULL)
+    {
+        m_tracer = hkStackTracer::create();
+        hkSingleton<hkStackTracer>::replaceInstance(m_tracer);
+        m_tracer->addReference();
+    }
+}
+
+static int shouldIgnoreCallstack(hkStackTracer * tracer, hkMemoryAllocator * alloc, unsigned long const * trace, int depth)
+{
+    struct PrintArgs
+    {
+        PrintArgs(hkMemoryAllocator * a)
+            : m_allocator(a)
+        {
+        }
+
+        ~PrintArgs()
+        {
+            m_buffer._clearAndDeallocate(*m_allocator);
+        }
+
+        static void appendToBuffer(char const * text, void * args)
+        {
+            PrintArgs * pa = static_cast<PrintArgs *>(args);
+            pa->m_buffer._append(*pa->m_allocator, text, hkString::strLen(text));
+        }
+
+        hkArrayBase<char> m_buffer;
+        hkMemoryAllocator * m_allocator;
+    };
+
+    PrintArgs args(alloc);
+    tracer->dumpStackTrace(trace, depth, PrintArgs::appendToBuffer, &args);
+
+    char const * ignore[] =
+    {
+        "hkVersionUtil::",
+        "hkBinaryPackfileReader::",
+        "hkBinaryPackfileWriter::",
+        "hkXmlPackfileReader::",
+        "hkPackfileWriter::",
+        "hkDynamicClassNameRegistry::merge"
+    };
+
+    for (int i = 0; i < 6; ++i)
+    {
+        if (hkString::strStr(args.m_buffer.begin(), ignore[i]) != HK_NULL)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void hkTempDetectAllocator::quit()
+{
+    if (m_allocs.getSize() && 0)
+    {
+        m_output("\n********************************************\n* LEAKS\n********************************************\n", HK_NULL);
+        for (hkMapBase<void *, AllocInfo, hkMapOperations<void *> >::Iterator it = m_allocs.getIterator(); m_allocs.isValid(it); it = m_allocs.getNext(it))
+        {
+            unsigned long trace[64];
+            int depth = m_callTree.getCallStack(m_allocs.getValue(it).m_traceId, trace, 64);
+            m_tracer->dumpStackTrace(trace, depth, m_output, HK_NULL);
+            m_output("-----------------------------------------------\n", HK_NULL);
+        }
+    }
+
+    int anyDetected = 0;
+    m_allocs.clearAndDeallocate(*m_allocator);
+
+    for (hkMapBase<int, int, hkMapOperations<int> >::Iterator it = m_traces.getIterator(); m_traces.isValid(it); it = m_traces.getNext(it))
+    {
+        if (m_traces.getValue(it) > 0)
+        {
+            unsigned long allocTrace[64];
+            memset(allocTrace, 0, sizeof(allocTrace));
+            int allocDepth = m_callTree.getCallStack(m_traces.getKey(it), allocTrace, 64);
+            if (!shouldIgnoreCallstack(m_tracer, m_allocator, allocTrace, allocDepth))
+            {
+                unsigned long freeTrace[64];
+                memset(freeTrace, 0, sizeof(freeTrace));
+                int freeDepth = m_callTree.getCallStack(m_traces.getValue(it), freeTrace, 64);
+
+                int prefix = 0;
+                while (allocTrace[allocDepth - 1 - prefix] == freeTrace[freeDepth - 1 - prefix])
+                {
+                    ++prefix;
+                }
+#line 119
+                HK_ASSERT(0x2363c570, prefix > 0);
+                m_output("\n\n", HK_NULL);
+                m_output("\n\n********************************************\n* Possible temp allocation \n********************************************\n", HK_NULL);
+                m_tracer->dumpStackTrace(&allocTrace[allocDepth - prefix - 1], 1, m_output, HK_NULL);
+                m_output("> alloc >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n", HK_NULL);
+                m_tracer->dumpStackTrace(allocTrace, allocDepth - prefix, m_output, HK_NULL);
+                m_output("< free <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\n", HK_NULL);
+                m_tracer->dumpStackTrace(freeTrace, freeDepth - prefix, m_output, HK_NULL);
+                m_output("- common prefix -------------------------------\n", HK_NULL);
+                m_tracer->dumpStackTrace(&allocTrace[allocDepth - prefix], prefix, m_output, HK_NULL);
+                m_output("\n\n", HK_NULL);
+                anyDetected = 1;
+            }
+        }
+    }
+
+    if (!anyDetected)
+    {
+        m_output("\n********************************************\n* No temp allocations detected\n********************************************\n", HK_NULL);
+    }
+
+    m_tracer->removeReference();
+    m_traces.clearAndDeallocate(*m_allocator);
+    m_callTree.quit();
+}
+
+void * hkTempDetectAllocator::blockAlloc(int numBytes)
+{
+    hkCriticalSectionLock lock(&m_lock);
+    AllocInfo info;
+    info.m_threadId = hkThread::getMyThreadId();
+    info.m_traceId = m_callTree.insertCallStack(hkSingleton<hkStackTracer>::getInstance());
+    void * p = m_allocator->blockAlloc(numBytes);
+#line 153
+    HK_ASSERT(0x7994c3a4, m_allocs.hasKey(p) == false);
+    m_allocs.insert(*m_allocator, p, info);
+    return p;
+}
+
+void hkTempDetectAllocator::blockFree(void * p, int numBytes)
+{
+    if (p != HK_NULL)
+    {
+        hkCriticalSectionLock lock(&m_lock);
+        AllocInfo info;
+        info.m_threadId = -1;
+        info.m_traceId = -1;
+        hkResult knownPtr = m_allocs.get(p, &info);
+#line 165
+        HK_ASSERT(0x59b82f9a, knownPtr == HK_SUCCESS);
+        int freeId = m_callTree.insertCallStack(hkSingleton<hkStackTracer>::getInstance());
+        int oldFree = m_traces.getWithDefault(info.m_traceId, -1);
+        if (oldFree == 0)
+        {
+        }
+        else if (oldFree == -1)
+        {
+            m_traces.insert(*m_allocator, info.m_traceId, freeId);
+        }
+        else if (oldFree != freeId || info.m_threadId != hkThread::getMyThreadId())
+        {
+            m_traces.insert(*m_allocator, info.m_traceId, 0);
+        }
+        m_allocator->blockFree(p, numBytes);
+        m_allocs.remove(p);
+    }
+}
+
+void * hkTempDetectAllocator::bufAlloc(int & reqNumInOut, int elemSize)
+{
+    hkCriticalSectionLock lock(&m_lock);
+#line 189
+    HK_ASSERT(0x56c17368, reqNumInOut > 0);
+    AllocInfo info;
+    info.m_threadId = hkThread::getMyThreadId();
+    info.m_traceId = m_callTree.insertCallStack(hkSingleton<hkStackTracer>::getInstance());
+    void * p = m_allocator->bufAlloc(reqNumInOut, elemSize);
+#line 194
+    HK_ASSERT(0x7994c3a4, m_allocs.hasKey(p) == false);
+    m_allocs.insert(*m_allocator, p, info);
+    return p;
+}
+
+void hkTempDetectAllocator::bufFree(void * p, int currentNumBytes, int elemSize)
+{
+    if (p != HK_NULL)
+    {
+        hkCriticalSectionLock lock(&m_lock);
+        AllocInfo info;
+        info.m_threadId = -1;
+        info.m_traceId = -1;
+        hkResult knownPtr = m_allocs.get(p, &info);
+#line 208
+        HK_ASSERT(0x59b82f9a, knownPtr == HK_SUCCESS);
+        int freeId = m_callTree.insertCallStack(hkSingleton<hkStackTracer>::getInstance());
+        int oldFree = m_traces.getWithDefault(info.m_traceId, -1);
+        if (oldFree == 0)
+        {
+        }
+        else if (oldFree == -1)
+        {
+            m_traces.insert(*m_allocator, info.m_traceId, freeId);
+        }
+        else if (oldFree != freeId || info.m_threadId != hkThread::getMyThreadId())
+        {
+            m_traces.insert(*m_allocator, info.m_traceId, 0);
+        }
+        m_allocator->bufFree(p, currentNumBytes, elemSize);
+        m_allocs.remove(p);
+    }
+}
+
+void * hkTempDetectAllocator::bufRealloc(void * pold, int oldNum, int & reqNumInOut, int elemSize)
+{
+    hkCriticalSectionLock lock(&m_lock);
+    if (pold != HK_NULL)
+    {
+        hkMapBase<void *, AllocInfo, hkMapOperations<void *> >::Iterator it = m_allocs.findKey(pold);
+#line 236
+        HK_ASSERT(0x67a1e3e7, m_allocs.isValid(it));
+        AllocInfo info;
+        info = m_allocs.getValue(it);
+        void * pnew = m_allocator->bufRealloc(pold, oldNum, reqNumInOut, elemSize);
+        if (pold != pnew)
+        {
+            m_allocs.remove(it);
+            m_allocs.insert(*m_allocator, pnew, info);
+        }
+        if (info.m_threadId != hkThread::getMyThreadId())
+        {
+            m_traces.insert(*m_allocator, info.m_traceId, 0);
+        }
+        return pnew;
+    }
+    else
+    {
+        return bufAlloc(reqNumInOut, elemSize);
+    }
+}
+
+void hkTempDetectAllocator::advanceFrame()
+{
+    hkCriticalSectionLock lock(&m_lock);
+    for (hkMapBase<void *, AllocInfo, hkMapOperations<void *> >::Iterator it = m_allocs.getIterator(); m_allocs.isValid(it); it = m_allocs.getNext(it))
+    {
+        int traceId = m_allocs.getValue(it).m_traceId;
+        m_traces.insert(*m_allocator, traceId, 0);
+    }
+}
+
+void hkTempDetectAllocator::getMemoryStatistics(MemoryStatistics & stats)
+{
+#line 271
+    HK_WARN(0xf0345465, "hkTempDetectAllocator does not support getMemoryStatistics(), data will be wrong");
+    m_allocator->getMemoryStatistics(stats);
+}
+
+int hkTempDetectAllocator::getAllocatedSize(void const * p, int numBytes)
+{
+    return m_allocator->getAllocatedSize(p, numBytes);
+}
+
+template class hkMapBase<void *, int, hkMapOperations<void *> >;

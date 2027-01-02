@@ -1,366 +1,389 @@
 /* ---------- headers */
 
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 #include "havok\hkserialize\hkVersionRegistry.h"
 
+#include "havok/hkbase/hkClassClass.h"
+#include "havok/hkbase/hkClassEnumClass.h"
+#include "havok/hkbase/hkClassMember.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkSingletonInline.h"
+#include "havok/hkserialize/hkBindingClassNameRegistry.h"
+#include "havok/hkserialize/hkBuiltinTypeRegistry.h"
+#include "havok/hkserialize/hkRenamedClassNameRegistry.h"
+#include "havok/hkserialize/hkStaticClassNameRegistry.h"
+#include "havok/hkserialize/hkVersionUtil.h"
+
 /* ---------- constants */
+
+#define __FILE_HAVOK__ ".\\Version\\hkVersionRegistry.cpp"
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+hkReferencedObject * hkVersionRegistrycreate();
+int strEqual(char const * s1, char const * s2);
+hkStaticClassNameRegistry const * getStaticClassRegistry(char const * versionString, hkArray<hkStaticClassNameRegistry const *> & staticRegistries);
+
+template<typename T>
+int getNumElements(T ** elements)
+{
+    int count = 0;
+    while (*elements != HK_NULL)
+    {
+        ++count;
+        ++elements;
+    }
+    return count;
+}
+
 /* ---------- globals */
+
+template<> hkVersionRegistry * hkSingleton<hkVersionRegistry>::s_instance = HK_NULL;
+
+static hkSingletonInitNode hkSingletonRegisterhkVersionRegistry(
+    "hkVersionRegistry", hkVersionRegistrycreate, reinterpret_cast<void **>(&hkSingleton<hkVersionRegistry>::s_instance));
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkResult ValidatedClassNameRegistry::processClass(hkDynamicClassNameRegistry & classRegistry, hkClass const & classToProcess, void * userData)
+{
+    if (strEqual(classToProcess.getName(), hkClassClass.getName()) ||
+        strEqual(classToProcess.getName(), hkClassEnumClass.getName()))
+    {
+        return HK_SUCCESS;
+    }
 
-/* ---------- reverse engineering */
+    if (classRegistry.getClassByName(classToProcess.getName()) == HK_NULL)
+    {
+        classRegistry.registerClass(&classToProcess, HK_NULL);
+    }
+    return HK_SUCCESS;
+}
 
-// const ValidatedClassNameRegistry::`RTTI Complete Object Locator'; // "??_R4ValidatedClassNameRegistry@@6B@"
-// ValidatedClassNameRegistry::`RTTI Class Hierarchy Descriptor'; // "??_R3ValidatedClassNameRegistry@@8"
-// ValidatedClassNameRegistry::`RTTI Base Class Array'; // "??_R2ValidatedClassNameRegistry@@8"
-// ValidatedClassNameRegistry::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@ValidatedClassNameRegistry@@8"
-// const hkVersionRegistry::`RTTI Complete Object Locator'; // "??_R4hkVersionRegistry@@6B@"
-// hkVersionRegistry::`RTTI Class Hierarchy Descriptor'; // "??_R3hkVersionRegistry@@8"
-// hkVersionRegistry::`RTTI Base Class Array'; // "??_R2hkVersionRegistry@@8"
-// hkVersionRegistry::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkVersionRegistry@@8"
-// hkSingleton<class hkVersionRegistry>::`RTTI Base Class Descriptor at (8, -1, 0, 64)'; // "??_R17?0A@EA@?$hkSingleton@VhkVersionRegistry@@@@8"
-// hkSingleton<class hkVersionRegistry>::`RTTI Class Hierarchy Descriptor'; // "??_R3?$hkSingleton@VhkVersionRegistry@@@@8"
-// hkSingleton<class hkVersionRegistry>::`RTTI Base Class Array'; // "??_R2?$hkSingleton@VhkVersionRegistry@@@@8"
-// hkSingleton<class hkVersionRegistry>::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@?$hkSingleton@VhkVersionRegistry@@@@8"
-// class ValidatedClassNameRegistry::`RTTI Type Descriptor'; // "??_R0?AVValidatedClassNameRegistry@@@8"
-// class hkVersionRegistry::`RTTI Type Descriptor'; // "??_R0?AVhkVersionRegistry@@@8"
-// class hkSingleton<class hkVersionRegistry>::`RTTI Type Descriptor'; // "??_R0?AV?$hkSingleton@VhkVersionRegistry@@@@@8"
-// public: static class hkVersionRegistry *hkSingleton<class hkVersionRegistry>::s_instance; // "?s_instance@?$hkSingleton@VhkVersionRegistry@@@@2PAVhkVersionRegistry@@A"
+int strEqual(char const * s1, char const * s2)
+{
+    return hkString::strCmp(s1, s2) == 0;
+}
 
-// public: static enum hkResult ValidatedClassNameRegistry::processClass(class hkDynamicClassNameRegistry &, class hkClass const &, void *);
-// int strEqual(char const *, char const *);
-// public: ValidatedClassNameRegistry::ValidatedClassNameRegistry(class hkClassNameRegistry const *);
-// public: virtual void ValidatedClassNameRegistry::registerClass(class hkClass const *, char const *);
-// private: enum hkResult ValidatedClassNameRegistry::validateClassRegistry(class hkClass const &, class hkStringMap<int> &, enum hkResult (*)(class hkDynamicClassNameRegistry &, class hkClass const &, void *), void *);
-// public: hkVersionRegistry::hkVersionRegistry(void);
-// public: virtual hkVersionRegistry::~hkVersionRegistry(void);
-// public: void hkVersionRegistry::registerUpdater(struct hkVersionRegistry::Updater const *);
-// public: enum hkResult hkVersionRegistry::getVersionPath(char const *, char const *, class hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerTempAllocator> &) const;
-// public: class hkClassNameRegistry const * hkVersionRegistry::getClassNameRegistry(char const *) const;
-// public: class hkDynamicClassNameRegistry * hkVersionRegistry::getDynamicClassNameRegistry(char const *) const;
-// class hkStaticClassNameRegistry const * getStaticClassRegistry(char const *, class hkArray<class hkStaticClassNameRegistry const *, struct hkContainerHeapAllocator> &);
-// public: enum hkResult hkVersionRegistry::registerStaticClassRegistry(class hkStaticClassNameRegistry const &);
-// public: enum hkResult hkVersionRegistry::registerUpdateDescription(struct hkVersionRegistry::UpdateDescription &, char const *, char const *);
-// int getNumElements<struct hkVersionRegistry::Updater const>(struct hkVersionRegistry::Updater const **);
-// int getNumElements<class hkStaticClassNameRegistry const>(class hkStaticClassNameRegistry const **);
-// class hkReferencedObject * hkVersionRegistrycreate(void);
-// merged_8470C390;
-// merged_8470C3D8;
-// public: hkStringMap<class hkDynamicClassNameRegistry *>::~hkStringMap<class hkDynamicClassNameRegistry *>(void);
-// protected: hkSingleton<class hkVersionRegistry>::hkSingleton<class hkVersionRegistry>(void);
-// public: hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerHeapAllocator>::hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerHeapAllocator>(struct hkVersionRegistry::Updater const **, int, int);
-// public: void hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerHeapAllocator>::pushBack(struct hkVersionRegistry::Updater const *const &);
-// public: hkStringMap<class hkDynamicClassNameRegistry *>::hkStringMap<class hkDynamicClassNameRegistry *>(void);
-// public: void hkStringMap<class hkDynamicClassNameRegistry *>::insert(char const *, class hkDynamicClassNameRegistry *);
-// public: class hkBool hkStringMap<class hkDynamicClassNameRegistry *>::hasKey(char const *) const;
-// public: class hkDynamicClassNameRegistry * hkStringMap<class hkDynamicClassNameRegistry *>::getWithDefault(char const *, class hkDynamicClassNameRegistry *) const;
-// public: enum hkResult hkStringMap<class hkDynamicClassNameRegistry *>::get(char const *, class hkDynamicClassNameRegistry **) const;
-// public: class Dummy * hkStringMap<class hkDynamicClassNameRegistry *>::getIterator(void) const;
-// public: class hkDynamicClassNameRegistry * hkStringMap<class hkDynamicClassNameRegistry *>::getValue(class Dummy *) const;
-// public: class Dummy * hkStringMap<class hkDynamicClassNameRegistry *>::getNext(class Dummy *) const;
-// public: class hkBool hkStringMap<class hkDynamicClassNameRegistry *>::isValid(class Dummy *) const;
-// public: void hkStringMap<class hkDynamicClassNameRegistry *>::clear(void);
-// public: void hkArray<int, struct hkContainerTempAllocator>::setSize(int, int const &);
-// public: void hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerTempAllocator>::pushBack(struct hkVersionRegistry::Updater const *const &);
-// public: hkArray<class hkStaticClassNameRegistry const *, struct hkContainerHeapAllocator>::hkArray<class hkStaticClassNameRegistry const *, struct hkContainerHeapAllocator>(class hkStaticClassNameRegistry const **, int, int);
-// public: hkArrayBase<struct hkVersionRegistry::Updater const *>::hkArrayBase<struct hkVersionRegistry::Updater const *>(struct hkVersionRegistry::Updater const **, int, int);
-// public: struct hkVersionRegistry::Updater const *const & hkArrayBase<struct hkVersionRegistry::Updater const *>::operator[](int) const;
-// public: void hkArrayBase<struct hkVersionRegistry::Updater const *>::_pushBack(class hkMemoryAllocator &, struct hkVersionRegistry::Updater const *const &);
-// public: hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerHeapAllocator>::~hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerHeapAllocator>(void);
-// public: void hkArrayBase<int>::removeAt(int);
-// public: void hkArrayBase<int>::_setSize(class hkMemoryAllocator &, int, int const &);
-// public: void hkArray<int, struct hkContainerTempAllocator>::swap(class hkArray<int, struct hkContainerTempAllocator> &);
-// public: hkArrayBase<class hkStaticClassNameRegistry const *>::hkArrayBase<class hkStaticClassNameRegistry const *>(class hkStaticClassNameRegistry const **, int, int);
-// public: class hkStaticClassNameRegistry const *& hkArrayBase<class hkStaticClassNameRegistry const *>::operator[](int);
-// public: int hkArrayBase<class hkStaticClassNameRegistry const *>::getSize(void) const;
-// public: hkArray<class hkStaticClassNameRegistry const *, struct hkContainerHeapAllocator>::~hkArray<class hkStaticClassNameRegistry const *, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<class hkStaticClassNameRegistry const *>::~hkArrayBase<class hkStaticClassNameRegistry const *>(void);
-// public: void hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<class hkStaticClassNameRegistry const *, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: static void hkArrayUtil::constructWithCopy<struct hkVersionRegistry::Updater const *>(struct hkVersionRegistry::Updater const **, int, struct hkVersionRegistry::Updater const *const &, struct hkTraitBool<1>);
-// public: void hkArrayBase<class hkStaticClassNameRegistry const *>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: int hkArrayBase<class hkStaticClassNameRegistry const *>::getCapacity(void) const;
-// public: void hkArrayBase<class hkStaticClassNameRegistry const *>::clear(void);
-// public: static void hkArrayUtil::destruct<class hkStaticClassNameRegistry const *>(class hkStaticClassNameRegistry const **, int, struct hkTraitBool<1>);
+ValidatedClassNameRegistry::ValidatedClassNameRegistry(hkClassNameRegistry const * classRegistry)
+    : hkDynamicClassNameRegistry(HK_NULL)
+{
+    if (classRegistry)
+    {
+        merge(*classRegistry);
+    }
+}
 
-//public: static enum hkResult ValidatedClassNameRegistry::processClass(class hkDynamicClassNameRegistry &, class hkClass const &, void *)
-//{
-//    mangled_ppc("?processClass@ValidatedClassNameRegistry@@SA?AW4hkResult@@AAVhkDynamicClassNameRegistry@@ABVhkClass@@PAX@Z");
-//};
+void ValidatedClassNameRegistry::registerClass(hkClass const * klass, char const * name)
+{
+    hkDynamicClassNameRegistry::registerClass(klass, name);
+    hkStringMap<int> visited;
+    hkResult res = validateClassRegistry(*klass, visited, processClass, HK_NULL);
+#line 77
+    HK_ASSERT(0x6b9686b3, res == HK_SUCCESS);
+}
 
-//int strEqual(char const *, char const *)
-//{
-//    mangled_ppc("?strEqual@@YAHPBD0@Z");
-//};
+hkResult ValidatedClassNameRegistry::validateClassRegistry(
+    hkClass const & klass,
+    hkStringMap<int> & doneClassesInOut,
+    ClassRegistryCallbackFunc callbackFunc,
+    void * userData)
+{
+    if (doneClassesInOut.hasKey(klass.getName()))
+    {
+        return HK_SUCCESS;
+    }
 
-//public: ValidatedClassNameRegistry::ValidatedClassNameRegistry(class hkClassNameRegistry const *)
-//{
-//    mangled_ppc("??0ValidatedClassNameRegistry@@QAA@PBVhkClassNameRegistry@@@Z");
-//};
+    if (callbackFunc(*this, klass, userData) == HK_FAILURE)
+    {
+        return HK_FAILURE;
+    }
 
-//public: virtual void ValidatedClassNameRegistry::registerClass(class hkClass const *, char const *)
-//{
-//    mangled_ppc("?registerClass@ValidatedClassNameRegistry@@UAAXPBVhkClass@@PBD@Z");
-//};
+    doneClassesInOut.insert(klass.getName(), 1);
 
-//private: enum hkResult ValidatedClassNameRegistry::validateClassRegistry(class hkClass const &, class hkStringMap<int> &, enum hkResult (*)(class hkDynamicClassNameRegistry &, class hkClass const &, void *), void *)
-//{
-//    mangled_ppc("?validateClassRegistry@ValidatedClassNameRegistry@@AAA?AW4hkResult@@ABVhkClass@@AAV?$hkStringMap@H@@P6A?AW42@AAVhkDynamicClassNameRegistry@@0PAX@Z3@Z");
-//};
+    if (klass.getParent())
+    {
+        if (validateClassRegistry(*klass.getParent(), doneClassesInOut, callbackFunc, userData) == HK_FAILURE)
+        {
+            return HK_FAILURE;
+        }
+    }
 
-//public: hkVersionRegistry::hkVersionRegistry(void)
-//{
-//    mangled_ppc("??0hkVersionRegistry@@QAA@XZ");
-//};
+    for (int i = 0; i < klass.getNumDeclaredMembers(); ++i)
+    {
+        hkClassMember const & member = klass.getDeclaredMember(i);
+        if (member.hasClass())
+        {
+            if (validateClassRegistry(member.getStructClass(), doneClassesInOut, callbackFunc, userData) == HK_FAILURE)
+            {
+                return HK_FAILURE;
+            }
+        }
+    }
 
-//public: virtual hkVersionRegistry::~hkVersionRegistry(void)
-//{
-//    mangled_ppc("??1hkVersionRegistry@@UAA@XZ");
-//};
+    return HK_SUCCESS;
+}
 
-//public: void hkVersionRegistry::registerUpdater(struct hkVersionRegistry::Updater const *)
-//{
-//    mangled_ppc("?registerUpdater@hkVersionRegistry@@QAAXPBUUpdater@1@@Z");
-//};
+hkVersionRegistry::hkVersionRegistry()
+    : m_updaters(const_cast<Updater const **>(StaticLinkedUpdaters), getNumElements(const_cast<Updater const **>(StaticLinkedUpdaters)), getNumElements(const_cast<Updater const **>(StaticLinkedUpdaters)))
+{
+}
 
-//public: enum hkResult hkVersionRegistry::getVersionPath(char const *, char const *, class hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerTempAllocator> &) const
-//{
-//    mangled_ppc("?getVersionPath@hkVersionRegistry@@QBA?AW4hkResult@@PBD0AAV?$hkArray@PBUUpdater@hkVersionRegistry@@UhkContainerTempAllocator@@@@@Z");
-//};
+hkVersionRegistry::~hkVersionRegistry()
+{
+    for (hkStringMap<hkDynamicClassNameRegistry *>::Iterator iter = m_registries.getIterator();
+        m_registries.isValid(iter);
+        iter = m_registries.getNext(iter))
+    {
+        hkDynamicClassNameRegistry * reg = m_registries.getValue(iter);
+        reg->removeReferenceLockUnchecked();
+    }
+    m_registries.clear();
+}
 
-//public: class hkClassNameRegistry const * hkVersionRegistry::getClassNameRegistry(char const *) const
-//{
-//    mangled_ppc("?getClassNameRegistry@hkVersionRegistry@@QBAPBVhkClassNameRegistry@@PBD@Z");
-//};
+void hkVersionRegistry::registerUpdater(Updater const * updater)
+{
+    m_updaters.pushBack(updater);
+}
 
-//public: class hkDynamicClassNameRegistry * hkVersionRegistry::getDynamicClassNameRegistry(char const *) const
-//{
-//    mangled_ppc("?getDynamicClassNameRegistry@hkVersionRegistry@@QBAPAVhkDynamicClassNameRegistry@@PBD@Z");
-//};
+hkResult hkVersionRegistry::getVersionPath(
+    char const * fromVersion,
+    char const * toVersion,
+    hkArray<Updater const *, hkContainerTempAllocator> & pathOut) const
+{
+    if (strEqual(fromVersion, toVersion))
+    {
+        return HK_SUCCESS;
+    }
 
-//class hkStaticClassNameRegistry const * getStaticClassRegistry(char const *, class hkArray<class hkStaticClassNameRegistry const *, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?getStaticClassRegistry@@YAPBVhkStaticClassNameRegistry@@PBDAAV?$hkArray@PBVhkStaticClassNameRegistry@@UhkContainerHeapAllocator@@@@@Z");
-//};
+    hkArray<int, hkContainerTempAllocator> prev;
+    prev.setSize(m_updaters.getSize(), -1);
+    hkArray<int, hkContainerTempAllocator> notUsed;
+    hkArray<int, hkContainerTempAllocator> current;
 
-//public: enum hkResult hkVersionRegistry::registerStaticClassRegistry(class hkStaticClassNameRegistry const &)
-//{
-//    mangled_ppc("?registerStaticClassRegistry@hkVersionRegistry@@QAA?AW4hkResult@@ABVhkStaticClassNameRegistry@@@Z");
-//};
+    for (int i = 0; i < m_updaters.getSize(); ++i)
+    {
+        if (strEqual(toVersion, m_updaters[i]->toVersion))
+        {
+            if (strEqual(fromVersion, m_updaters[i]->fromVersion))
+            {
+                pathOut.pushBack(m_updaters[i]);
+                return HK_SUCCESS;
+            }
+            current.pushBack(i);
+        }
+        else
+        {
+            notUsed.pushBack(i);
+        }
+    }
 
-//public: enum hkResult hkVersionRegistry::registerUpdateDescription(struct hkVersionRegistry::UpdateDescription &, char const *, char const *)
-//{
-//    mangled_ppc("?registerUpdateDescription@hkVersionRegistry@@QAA?AW4hkResult@@AAUUpdateDescription@1@PBD1@Z");
-//};
+    while (current.getSize() != 0)
+    {
+        hkArray<int, hkContainerTempAllocator> nextWave;
+        for (int u = notUsed.getSize() - 1; u >= 0; --u)
+        {
+            int uIdx = notUsed[u];
+            for (int w = 0; w < current.getSize(); ++w)
+            {
+                int wIdx = current[w];
+                if (strEqual(m_updaters[uIdx]->toVersion, m_updaters[wIdx]->fromVersion))
+                {
+                    prev[uIdx] = wIdx;
+                    if (strEqual(m_updaters[uIdx]->fromVersion, fromVersion))
+                    {
+                        int p = uIdx;
+                        while (p != -1)
+                        {
+                            pathOut.pushBack(m_updaters[p]);
+                            p = prev[p];
+                        }
+                        return HK_SUCCESS;
+                    }
+                    nextWave.pushBack(uIdx);
+                    notUsed.removeAt(u);
+                }
+            }
+        }
+        current.swap(nextWave);
+    }
 
-//int getNumElements<struct hkVersionRegistry::Updater const>(struct hkVersionRegistry::Updater const **)
-//{
-//    mangled_ppc("??$getNumElements@$$CBUUpdater@hkVersionRegistry@@@@YAHPAPBUUpdater@hkVersionRegistry@@@Z");
-//};
+    return HK_FAILURE;
+}
 
-//int getNumElements<class hkStaticClassNameRegistry const>(class hkStaticClassNameRegistry const **)
-//{
-//    mangled_ppc("??$getNumElements@$$CBVhkStaticClassNameRegistry@@@@YAHPAPBVhkStaticClassNameRegistry@@@Z");
-//};
+hkClassNameRegistry const * hkVersionRegistry::getClassNameRegistry(char const * versionString) const
+{
+    return getDynamicClassNameRegistry(versionString);
+}
 
-//class hkReferencedObject * hkVersionRegistrycreate(void)
-//{
-//    mangled_ppc("?hkVersionRegistrycreate@@YAPAVhkReferencedObject@@XZ");
-//};
+hkDynamicClassNameRegistry * hkVersionRegistry::getDynamicClassNameRegistry(char const * versionString) const
+{
+#line 221
+    HK_ASSERT(0x5997db19, versionString != HK_NULL);
 
-//merged_8470C390
-//{
-//    mangled_ppc("merged_8470C390");
-//};
+    hkDynamicClassNameRegistry * classRegistry;
+    hkResult res = m_registries.get(versionString, &classRegistry);
+    if (res == HK_SUCCESS)
+    {
+        return classRegistry;
+    }
 
-//merged_8470C3D8
-//{
-//    mangled_ppc("merged_8470C3D8");
-//};
+    if (!m_registries.hasKey(hkVersionUtil::getCurrentVersion()))
+    {
+        hkDynamicClassNameRegistry * defaultRegistry = static_cast<hkDynamicClassNameRegistry *>(hkSingleton<hkBuiltinTypeRegistry>::getInstance().getClassNameRegistry());
+#line 232
+        HK_ASSERT(0x5997db28, defaultRegistry);
+        defaultRegistry->addReference();
+        m_registries.insert(hkVersionUtil::getCurrentVersion(), defaultRegistry);
+    }
 
-//public: hkStringMap<class hkDynamicClassNameRegistry *>::~hkStringMap<class hkDynamicClassNameRegistry *>(void)
-//{
-//    mangled_ppc("??1?$hkStringMap@PAVhkDynamicClassNameRegistry@@@@QAA@XZ");
-//};
+    classRegistry = HK_NULL;
+    if (strEqual(versionString, hkVersionUtil::getCurrentVersion()))
+    {
+        m_registries.get(versionString, &classRegistry);
+        return classRegistry;
+    }
 
-//protected: hkSingleton<class hkVersionRegistry>::hkSingleton<class hkVersionRegistry>(void)
-//{
-//    mangled_ppc("??0?$hkSingleton@VhkVersionRegistry@@@@IAA@XZ");
-//};
+    hkArray<Updater const *, hkContainerTempAllocator> updaterPath;
+    res = getVersionPath(versionString, hkVersionUtil::getCurrentVersion(), updaterPath);
+    if (res == HK_FAILURE)
+    {
+#line 246
+        HK_WARN(0x623ef54e, "Can not find registry entry for version '" << versionString << "'.");
+        return HK_NULL;
+    }
 
-//public: hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerHeapAllocator>::hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerHeapAllocator>(struct hkVersionRegistry::Updater const **, int, int)
-//{
-//    mangled_ppc("??0?$hkArray@PBUUpdater@hkVersionRegistry@@UhkContainerHeapAllocator@@@@QAA@PAPBUUpdater@hkVersionRegistry@@HH@Z");
-//};
+    hkDynamicClassNameRegistry * nextClassRegistry = HK_NULL;
+    hkArray<hkStaticClassNameRegistry const *> staticClassArray(
+        const_cast<hkStaticClassNameRegistry const **>(StaticLinkedClassRegistries),
+        getNumElements(const_cast<hkStaticClassNameRegistry const **>(StaticLinkedClassRegistries)),
+        getNumElements(const_cast<hkStaticClassNameRegistry const **>(StaticLinkedClassRegistries)));
 
-//public: void hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerHeapAllocator>::pushBack(struct hkVersionRegistry::Updater const *const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@PBUUpdater@hkVersionRegistry@@UhkContainerHeapAllocator@@@@QAAXABQBUUpdater@hkVersionRegistry@@@Z");
-//};
+    for (int i = updaterPath.getSize() - 1; i >= 0; --i)
+    {
+        nextClassRegistry = m_registries.getWithDefault(updaterPath[i]->toVersion, HK_NULL);
+#line 255
+        HK_ASSERT(0x5997db28, nextClassRegistry);
+        classRegistry = m_registries.getWithDefault(updaterPath[i]->fromVersion, HK_NULL);
+        if (classRegistry == HK_NULL)
+        {
+            hkStaticClassNameRegistry const * staticReg = getStaticClassRegistry(updaterPath[i]->fromVersion, staticClassArray);
+#line 261
+            HK_ASSERT(0x5997db29, staticReg);
+            hkBindingClassNameRegistry * newReg = new hkBindingClassNameRegistry(updaterPath[i]->desc->m_renames, nextClassRegistry);
+            newReg->setName(staticReg->getName());
+            newReg->merge(*staticReg);
+            m_registries.insert(newReg->getName(), newReg);
+            classRegistry = newReg;
+        }
 
-//public: hkStringMap<class hkDynamicClassNameRegistry *>::hkStringMap<class hkDynamicClassNameRegistry *>(void)
-//{
-//    mangled_ppc("??0?$hkStringMap@PAVhkDynamicClassNameRegistry@@@@QAA@XZ");
-//};
+        if (strEqual(updaterPath[i]->fromVersion, versionString))
+        {
+            return classRegistry;
+        }
+    }
 
-//public: void hkStringMap<class hkDynamicClassNameRegistry *>::insert(char const *, class hkDynamicClassNameRegistry *)
-//{
-//    mangled_ppc("?insert@?$hkStringMap@PAVhkDynamicClassNameRegistry@@@@QAAXPBDPAVhkDynamicClassNameRegistry@@@Z");
-//};
+    return classRegistry;
+}
 
-//public: class hkBool hkStringMap<class hkDynamicClassNameRegistry *>::hasKey(char const *) const
-//{
-//    mangled_ppc("?hasKey@?$hkStringMap@PAVhkDynamicClassNameRegistry@@@@QBA?AVhkBool@@PBD@Z");
-//};
+hkStaticClassNameRegistry const * getStaticClassRegistry(char const * versionString, hkArray<hkStaticClassNameRegistry const *> & staticRegistries)
+{
+    for (int i = staticRegistries.getSize() - 1; i >= 0; --i)
+    {
+        if (strEqual(staticRegistries[i]->getName(), versionString))
+        {
+            return staticRegistries[i];
+        }
+    }
+    return HK_NULL;
+}
 
-//public: class hkDynamicClassNameRegistry * hkStringMap<class hkDynamicClassNameRegistry *>::getWithDefault(char const *, class hkDynamicClassNameRegistry *) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkStringMap@PAVhkDynamicClassNameRegistry@@@@QBAPAVhkDynamicClassNameRegistry@@PBDPAV2@@Z");
-//};
+hkResult hkVersionRegistry::registerStaticClassRegistry(hkStaticClassNameRegistry const & staticReg)
+{
+    hkDynamicClassNameRegistry * classRegistry = getDynamicClassNameRegistry(staticReg.getName());
+#line 281
+    HK_ASSERT2(0x5997db23, classRegistry != HK_NULL, "Class name registry is not found for version '" << staticReg.getName() << "'.");
+    classRegistry->merge(ValidatedClassNameRegistry(&staticReg));
+    return HK_SUCCESS;
+}
 
-//public: enum hkResult hkStringMap<class hkDynamicClassNameRegistry *>::get(char const *, class hkDynamicClassNameRegistry **) const
-//{
-//    mangled_ppc("?get@?$hkStringMap@PAVhkDynamicClassNameRegistry@@@@QBA?AW4hkResult@@PBDPAPAVhkDynamicClassNameRegistry@@@Z");
-//};
+hkResult hkVersionRegistry::registerUpdateDescription(UpdateDescription & updateDescription, char const * fromVersion, char const * toVersion)
+{
+#line 290
+    HK_ASSERT2(0x5997db20, fromVersion && toVersion && strEqual(fromVersion, toVersion) == false, "Invalid version strings. Make sure they are valid and are not equal.");
+    hkArray<Updater const *, hkContainerTempAllocator> pathOut;
+    hkResult res = getVersionPath(fromVersion, toVersion, pathOut);
+#line 293
+    HK_ASSERT2(0x5997db21, res == HK_SUCCESS, "Can not find description for version path, from " << fromVersion << " to " << toVersion << ".");
+#line 294
+    HK_ASSERT2(0x5997db22, strEqual(toVersion, pathOut[0]->toVersion), "Can not find single version path from " << fromVersion << " to " << toVersion << ".");
 
-//public: class Dummy * hkStringMap<class hkDynamicClassNameRegistry *>::getIterator(void) const
-//{
-//    mangled_ppc("?getIterator@?$hkStringMap@PAVhkDynamicClassNameRegistry@@@@QBAPAVDummy@@XZ");
-//};
+    hkStringMap<int> newDone;
+    hkStringMap<int> processedOld;
 
-//public: class hkDynamicClassNameRegistry * hkStringMap<class hkDynamicClassNameRegistry *>::getValue(class Dummy *) const
-//{
-//    mangled_ppc("?getValue@?$hkStringMap@PAVhkDynamicClassNameRegistry@@@@QBAPAVhkDynamicClassNameRegistry@@PAVDummy@@@Z");
-//};
+    hkDynamicClassNameRegistry * classRegistry = getDynamicClassNameRegistry(fromVersion);
+#line 298
+    HK_ASSERT2(0x5997db23, classRegistry != HK_NULL, "Class name registry is not found for version '" << fromVersion << "'.");
+    hkDynamicClassNameRegistry * classNextRegistry = getDynamicClassNameRegistry(toVersion);
+#line 300
+    HK_ASSERT(0x5997db24, classNextRegistry);
 
-//public: class Dummy * hkStringMap<class hkDynamicClassNameRegistry *>::getNext(class Dummy *) const
-//{
-//    mangled_ppc("?getNext@?$hkStringMap@PAVhkDynamicClassNameRegistry@@@@QBAPAVDummy@@PAV2@@Z");
-//};
+    hkRenamedClassNameRegistry renamed(HK_NULL, classNextRegistry);
+    ValidatedClassNameRegistry validatedClassRegistry(HK_NULL);
 
-//public: class hkBool hkStringMap<class hkDynamicClassNameRegistry *>::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkStringMap@PAVhkDynamicClassNameRegistry@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
+    UpdateDescription * desc = &updateDescription;
+    while (desc)
+    {
+        if (desc->m_newClassRegistry)
+        {
+            validatedClassRegistry.merge(*desc->m_newClassRegistry);
+        }
+        renamed.registerRenames(desc->m_renames);
+        desc = desc->m_next;
+    }
 
-//public: void hkStringMap<class hkDynamicClassNameRegistry *>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkStringMap@PAVhkDynamicClassNameRegistry@@@@QAAXXZ");
-//};
+    static_cast<hkBindingClassNameRegistry *>(classRegistry)->registerRenames(renamed.m_renames);
+    classNextRegistry->merge(validatedClassRegistry);
 
-//public: void hkArray<int, struct hkContainerTempAllocator>::setSize(int, int const &)
-//{
-//    mangled_ppc("?setSize@?$hkArray@HUhkContainerTempAllocator@@@@QAAXHABH@Z");
-//};
+    desc = &updateDescription;
+    while (desc)
+    {
+        if (desc->m_actions)
+        {
+            for (ClassAction * action = const_cast<ClassAction *>(desc->m_actions); action->oldClassName != HK_NULL; ++action)
+            {
+                if (action->oldSignature == AUTO_SIGNATURE)
+                {
+                    hkClass const * klass = classRegistry->getClassByName(action->oldClassName);
+#line 333
+                    HK_ASSERT2(0x5997db25, klass, "Failed to update signature for class " << action->oldClassName << ".\nCan not find class '" << action->oldClassName << "' of old version '" << fromVersion << "'.");
+                    action->oldSignature = klass->getSignature();
+                }
+                if (action->newSignature == AUTO_SIGNATURE)
+                {
+                    hkClass const * klass = renamed.getClassByName(action->oldClassName);
+#line 341
+                    HK_ASSERT2(0x5997db26, klass, "Failed to update signature for class " << action->oldClassName << ".\nCan not find class '" << renamed.getRename(action->oldClassName) << "' of next version '" << toVersion << "'.");
+                    action->newSignature = klass->getSignature();
+                }
+            }
+        }
+        desc = desc->m_next;
+    }
 
-//public: void hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerTempAllocator>::pushBack(struct hkVersionRegistry::Updater const *const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@PBUUpdater@hkVersionRegistry@@UhkContainerTempAllocator@@@@QAAXABQBUUpdater@hkVersionRegistry@@@Z");
-//};
+    desc = pathOut[0]->desc;
+    while (desc->m_next)
+    {
+        desc = desc->m_next;
+    }
+    desc->m_next = &updateDescription;
 
-//public: hkArray<class hkStaticClassNameRegistry const *, struct hkContainerHeapAllocator>::hkArray<class hkStaticClassNameRegistry const *, struct hkContainerHeapAllocator>(class hkStaticClassNameRegistry const **, int, int)
-//{
-//    mangled_ppc("??0?$hkArray@PBVhkStaticClassNameRegistry@@UhkContainerHeapAllocator@@@@QAA@PAPBVhkStaticClassNameRegistry@@HH@Z");
-//};
+    return HK_SUCCESS;
+}
 
-//public: hkArrayBase<struct hkVersionRegistry::Updater const *>::hkArrayBase<struct hkVersionRegistry::Updater const *>(struct hkVersionRegistry::Updater const **, int, int)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PBUUpdater@hkVersionRegistry@@@@QAA@PAPBUUpdater@hkVersionRegistry@@HH@Z");
-//};
-
-//public: struct hkVersionRegistry::Updater const *const & hkArrayBase<struct hkVersionRegistry::Updater const *>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@PBUUpdater@hkVersionRegistry@@@@QBAABQBUUpdater@hkVersionRegistry@@H@Z");
-//};
-
-//public: void hkArrayBase<struct hkVersionRegistry::Updater const *>::_pushBack(class hkMemoryAllocator &, struct hkVersionRegistry::Updater const *const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@PBUUpdater@hkVersionRegistry@@@@QAAXAAVhkMemoryAllocator@@ABQBUUpdater@hkVersionRegistry@@@Z");
-//};
-
-//public: hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerHeapAllocator>::~hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@PBUUpdater@hkVersionRegistry@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArrayBase<int>::removeAt(int)
-//{
-//    mangled_ppc("?removeAt@?$hkArrayBase@H@@QAAXH@Z");
-//};
-
-//public: void hkArrayBase<int>::_setSize(class hkMemoryAllocator &, int, int const &)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@H@@QAAXAAVhkMemoryAllocator@@HABH@Z");
-//};
-
-//public: void hkArray<int, struct hkContainerTempAllocator>::swap(class hkArray<int, struct hkContainerTempAllocator> &)
-//{
-//    mangled_ppc("?swap@?$hkArray@HUhkContainerTempAllocator@@@@QAAXAAV1@@Z");
-//};
-
-//public: hkArrayBase<class hkStaticClassNameRegistry const *>::hkArrayBase<class hkStaticClassNameRegistry const *>(class hkStaticClassNameRegistry const **, int, int)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PBVhkStaticClassNameRegistry@@@@QAA@PAPBVhkStaticClassNameRegistry@@HH@Z");
-//};
-
-//public: class hkStaticClassNameRegistry const *& hkArrayBase<class hkStaticClassNameRegistry const *>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@PBVhkStaticClassNameRegistry@@@@QAAAAPBVhkStaticClassNameRegistry@@H@Z");
-//};
-
-//public: int hkArrayBase<class hkStaticClassNameRegistry const *>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@PBVhkStaticClassNameRegistry@@@@QBAHXZ");
-//};
-
-//public: hkArray<class hkStaticClassNameRegistry const *, struct hkContainerHeapAllocator>::~hkArray<class hkStaticClassNameRegistry const *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@PBVhkStaticClassNameRegistry@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<class hkStaticClassNameRegistry const *>::~hkArrayBase<class hkStaticClassNameRegistry const *>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@PBVhkStaticClassNameRegistry@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct hkVersionRegistry::Updater const *, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@PBUUpdater@hkVersionRegistry@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<class hkStaticClassNameRegistry const *, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@PBVhkStaticClassNameRegistry@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<struct hkVersionRegistry::Updater const *>(struct hkVersionRegistry::Updater const **, int, struct hkVersionRegistry::Updater const *const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@PBUUpdater@hkVersionRegistry@@@hkArrayUtil@@SAXPAPBUUpdater@hkVersionRegistry@@HABQBU12@U?$hkTraitBool@$00@@@Z");
-//};
-
-//public: void hkArrayBase<class hkStaticClassNameRegistry const *>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@PBVhkStaticClassNameRegistry@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: int hkArrayBase<class hkStaticClassNameRegistry const *>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@PBVhkStaticClassNameRegistry@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkStaticClassNameRegistry const *>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@PBVhkStaticClassNameRegistry@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<class hkStaticClassNameRegistry const *>(class hkStaticClassNameRegistry const **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@PBVhkStaticClassNameRegistry@@@hkArrayUtil@@SAXPAPBVhkStaticClassNameRegistry@@HU?$hkTraitBool@$00@@@Z");
-//};
-
+hkReferencedObject * hkVersionRegistrycreate()
+{
+    return new hkVersionRegistry();
+}

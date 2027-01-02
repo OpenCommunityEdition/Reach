@@ -110,6 +110,7 @@ public:
     char const * getKey(Iterator it) const { return reinterpret_cast<char const *>(m_map.getKey(it)); }
     void setValue(Iterator it, T value) { m_map.setValue(it, (unsigned long)value); }
     hkBool isValid(Iterator it) const { return m_map.isValid(it); }
+    hkBool hasKey(char const * key) const { return m_map.hasKey(reinterpret_cast<unsigned long>(key)); }
     Iterator getIterator() const { return m_map.getIterator(); }
     Iterator getNext(Iterator it) const { return m_map.getNext(it); }
     void clear() { m_map.clear(); }

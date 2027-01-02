@@ -30,6 +30,8 @@ public:
 
     void reset();
     float getFriction() const;
+    float getRestitution() const;
+    float getMaxImpulsePerStep();
 
     unsigned int m_userData;
     unsigned char m_friction;

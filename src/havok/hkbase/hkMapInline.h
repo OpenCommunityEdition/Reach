@@ -11,6 +11,15 @@ struct hkMapOperations
     static int equal(Key a, Key b) { return a == b; }
 };
 
+template<>
+struct hkMapOperations<int>
+{
+    static unsigned int hash(int key, unsigned int mod) { return (static_cast<unsigned int>(key) * 0x9e3779b1u) & mod; }
+    static int isValid(int key) { return key != -1; }
+    static void invalidate(int & key) { key = -1; }
+    static int equal(int a, int b) { return a == b; }
+};
+
 template<typename T>
 struct hkMapOperations<T *>
 {

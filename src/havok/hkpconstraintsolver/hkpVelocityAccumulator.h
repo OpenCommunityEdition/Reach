@@ -8,6 +8,7 @@ class hkpVelocityAccumulator
 {
 public:
     hkVector4 const & getCenterOfMassInWorld() const;
+    hkVector4 const & getScratch0() const;
     hkVector4 & getCenterOfMassInWorld();
     hkRotation & getCoreFromWorldMatrix();
     hkpVelocityAccumulator();

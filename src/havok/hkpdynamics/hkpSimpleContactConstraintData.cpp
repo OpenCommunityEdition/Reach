@@ -1,235 +1,514 @@
-/* ---------- headers */
+#define HK_LIBRARY_BUILD
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#define __FILE_HAVOK__ ".\\Constraint\\Contact\\hkpSimpleContactConstraintData.cpp"
 
-#include "havok\hkpdynamics\hkpSimpleContactConstraintData.h"
+#include <stddef.h>
+#include <ppcintrinsics.h>
+#include "havok/hkpdynamics/hkpSimpleContactConstraintData.h"
+#include "havok/hkpdynamics/hkpSimpleConstraintContactMgr.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpCollisionListener.h"
+#include "havok/hkpdynamics/hkpConstraintAtomUtil.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpWorldConstraintUtil.h"
+#include "havok/hkpdynamics/hkpWorldCallbackUtil.h"
+#include "havok/hkpdynamics/hkpEntityCallbackUtil.h"
+#include "havok/hkpdynamics/hkpSimpleCollisionResponse.h"
+#include "havok/hkpconstraintsolver/hkpVelocityAccumulator.h"
+#include "havok/hkpconstraintsolver/hkpSimpleConstraintUtil.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkbase/hkContactPointClass.h"
+#include "havok/hkbase/hkRadixSort.h"
 
-/* ---------- constants */
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Constraint\\Contact\\hkpSimpleContactConstraintData.cpp"
 
-/* ---------- definitions */
+namespace hkMath
+{
+inline float fselectGreaterZero(float a, float trueValue, float falseValue)
+{
+    return __fsel(-a, falseValue, trueValue);
+}
+}
 
-/* ---------- prototypes */
+unsigned short hkpSimpleContactConstraintData::allocateContactPoint(
+    hkpConstraintOwner & constraintOwner,
+    hkContactPoint * * cpOut,
+    hkpContactPointProperties * * cpPropsOut)
+{
+    hkpSimpleContactConstraintAtom * pAtom = m_atom;
+    pAtom->m_info.m_flags |= hkpSimpleContactConstraintInfo::RECOMPUTE_RADIUS;
 
-/* ---------- globals */
+    int nPoints = pAtom->m_numContactPoints;
+    hkpConstraintAtom * oldA = m_atom;
+    hkPadSpu<hkBool> atomMoved = hkBool(false);
+    m_atom = hkpSimpleContactConstraintAtomUtil::expandOne(m_atom, atomMoved);
+    pAtom = m_atom;
 
-/* ---------- public code */
+    hkContactPoint * contactPoint = &pAtom->getContactPoints()[nPoints];
+    int propStride = pAtom->getContactPointPropertiesStriding();
+    hkpContactPointPropertiesStream * pCpp = hkAddByteOffset(pAtom->getContactPointPropertiesStream(), nPoints * propStride);
+    hkpContactPointPropertiesStream * oldCpp = hkAddByteOffset(pCpp, -propStride);
+    pCpp->asProperties()->init();
+    unsigned char * matFlags = &pCpp->asProperties()->m_flags;
+    *matFlags = hkContactPointMaterial::CONTACT_IS_NEW;
+    if (nPoints > 0 && !(oldCpp->asProperties()->m_flags & hkContactPointMaterial::CONTACT_USES_SOLVER_PATH2) && oldCpp->asProperties()->m_maxImpulse == 0)
+    {
+        *matFlags |= hkContactPointMaterial::CONTACT_USES_SOLVER_PATH2;
+    }
 
-/* ---------- private code */
+    *cpOut = contactPoint;
+    *cpPropsOut = pCpp->asProperties();
 
-/* ---------- reverse engineering */
+    hkpConstraintInfo localInfo;
+    localInfo.clear();
+    int np = nPoints + 1;
+    localInfo.m_maxSizeOfSchema = 16 + (np >> 1) * 112 + (np & 1) * 48 + 144;
+    if (nPoints == 1)
+    {
+        localInfo.add(32, 1, 1);
+    }
+    if ((np & 1) != 0)
+    {
+        localInfo.add(48, 1, 1);
+    }
+    else
+    {
+        localInfo.add(64, 1, 1);
+    }
+    constraintOwner.addConstraintInfo(m_constraint, localInfo);
 
-// public: unsigned short hkpSimpleContactConstraintData::allocateContactPoint(class hkpConstraintOwner &, class hkContactPoint **, class hkpContactPointProperties **);
-// private: hkpSimpleContactConstraintData::hkpSimpleContactConstraintData(class hkpConstraintInstance *, class hkpRigidBody *, class hkpRigidBody *);
-// public: virtual void hkpSimpleContactConstraintData::getConstraintInfo(struct hkpConstraintData::ConstraintInfo &) const;
-// public: virtual void hkpSimpleContactConstraintData::getRuntimeInfo(class hkBool, struct hkpConstraintData::RuntimeInfo &) const;
-// public: virtual class hkpSolverResults * hkpSimpleContactConstraintData::getSolverResults(void *);
-// public: class hkpSimpleConstraintContactMgr * hkpSimpleContactConstraintData::getSimpleConstraintContactMgr(void) const;
-// void hkSimpleContactConstraintData_fireCallbacks(class hkpSimpleContactConstraintData *, class hkpConstraintQueryIn const *, struct hkpSimpleContactConstraintAtom *, enum hkpContactPointEvent::Type);
-// void checkVelocitiesUpdated(class hkpRigidBody *, class hkpVelocityAccumulator *, class hkVector4&, class hkVector4&);
-// public: virtual void hkpSimpleContactConstraintData::collisionResponseBeginCallback(class hkContactPoint const &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &);
-// public: virtual void hkpSimpleContactConstraintData::collisionResponseEndCallback(class hkContactPoint const &, float, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &);
-// public: virtual class hkBool hkpSimpleContactConstraintData::isValid(void) const;
-// public: virtual int hkpSimpleContactConstraintData::getType(void) const;
-// public: int hkpDynamicsCpIdMgr::newId(int);
-// public: hkpDynamicsCpIdMgr::hkpDynamicsCpIdMgr(void);
-// public: class hkVector4const & hkpVelocityAccumulator::getCenterOfMassInWorld(void) const;
-// public: float hkContactPointMaterial::getMaxImpulsePerStep(void);
-// float hkMath::fselectGreaterZero(float, float, float);
-// public: class hkpVelocityAccumulator const * hkPadSpu<class hkpVelocityAccumulator const *>::operator->(void) const;
-// public: hkInplaceArray<struct hkpConstraintAtom *, 16, struct hkContainerHeapAllocator>::~hkInplaceArray<struct hkpConstraintAtom *, 16, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<struct hkpConstraintAtom *, struct hkContainerHeapAllocator>::pushBack(struct hkpConstraintAtom *const &);
-// public: hkInplaceArray<unsigned char, 8, struct hkContainerHeapAllocator>::hkInplaceArray<unsigned char, 8, struct hkContainerHeapAllocator>(int);
-// class hkpSimpleContactConstraintData const * hkAddByteOffsetConst<class hkpSimpleContactConstraintData>(class hkpSimpleContactConstraintData const *, long);
-// public: struct hkpConstraintAtom *& hkArrayBase<struct hkpConstraintAtom *>::operator[](int);
-// public: int hkArrayBase<struct hkpConstraintAtom *>::getSize(void) const;
-// public: void hkArrayBase<struct hkpConstraintAtom *>::_pushBack(class hkMemoryAllocator &, struct hkpConstraintAtom *const &);
-// public: hkArray<struct hkpConstraintAtom *, struct hkContainerHeapAllocator>::~hkArray<struct hkpConstraintAtom *, struct hkContainerHeapAllocator>(void);
-// public: hkInplaceArray<struct hkpConstraintAtom *, 16, struct hkContainerHeapAllocator>::hkInplaceArray<struct hkpConstraintAtom *, 16, struct hkContainerHeapAllocator>(int);
-// public: hkArray<struct hkpConstraintAtom *, struct hkContainerHeapAllocator>::hkArray<struct hkpConstraintAtom *, struct hkContainerHeapAllocator>(struct hkpConstraintAtom **, int, int);
-// public: void hkArray<struct hkpConstraintAtom *, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: hkArrayBase<struct hkpConstraintAtom *>::hkArrayBase<struct hkpConstraintAtom *>(struct hkpConstraintAtom **, int, int);
-// public: hkArrayBase<struct hkpConstraintAtom *>::~hkArrayBase<struct hkpConstraintAtom *>(void);
-// public: int hkArrayBase<struct hkpConstraintAtom *>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkpConstraintAtom *>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::constructWithCopy<struct hkpConstraintAtom *>(struct hkpConstraintAtom **, int, struct hkpConstraintAtom *const &, struct hkTraitBool<1>);
-// public: void hkArrayBase<struct hkpConstraintAtom *>::clear(void);
-// public: static void hkArrayUtil::destruct<struct hkpConstraintAtom *>(struct hkpConstraintAtom **, int, struct hkTraitBool<1>);
+    if (atomMoved.val())
+    {
+        hkpWorldConstraintUtil::updateFatherOfMovedAtom(m_constraint, oldA, m_atom, pAtom->m_sizeOfAllAtoms);
+        m_atomSize = pAtom->m_sizeOfAllAtoms;
+    }
 
-//public: unsigned short hkpSimpleContactConstraintData::allocateContactPoint(class hkpConstraintOwner &, class hkContactPoint **, class hkpContactPointProperties **)
-//{
-//    mangled_ppc("?allocateContactPoint@hkpSimpleContactConstraintData@@QAAGAAVhkpConstraintOwner@@PAPAVhkContactPoint@@PAPAVhkpContactPointProperties@@@Z");
-//};
+    return static_cast<unsigned short>(m_idMgrA.newId(nPoints));
+}
 
-//private: hkpSimpleContactConstraintData::hkpSimpleContactConstraintData(class hkpConstraintInstance *, class hkpRigidBody *, class hkpRigidBody *)
-//{
-//    mangled_ppc("??0hkpSimpleContactConstraintData@@AAA@PAVhkpConstraintInstance@@PAVhkpRigidBody@@1@Z");
-//};
+hkpSimpleContactConstraintData::hkpSimpleContactConstraintData(
+    hkpConstraintInstance * constraint,
+    hkpRigidBody * bodyA,
+    hkpRigidBody * bodyB)
+    : m_constraint(constraint)
+{
+    int numExtraA = bodyA->m_numShapeKeysInContactPointProperties;
+    int numExtraB = bodyB->m_numShapeKeysInContactPointProperties;
+    const int maxSize = 13312;
+    int contactSize = sizeof(hkContactPoint) + sizeof(hkpContactPointProperties) + (numExtraA + numExtraB) * sizeof(unsigned int);
+    int numMaxContactPoints = static_cast<unsigned short>(maxSize / contactSize);
+    m_atom = hkpSimpleContactConstraintAtomUtil::allocateAtom(1, numExtraA, numExtraB, numMaxContactPoints);
+    m_atom->m_info.init();
+    m_atomSize = m_atom->m_sizeOfAllAtoms;
+}
 
-//public: virtual void hkpSimpleContactConstraintData::getConstraintInfo(struct hkpConstraintData::ConstraintInfo &) const
-//{
-//    mangled_ppc("?getConstraintInfo@hkpSimpleContactConstraintData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z");
-//};
+void hkpSimpleContactConstraintData::getConstraintInfo(ConstraintInfo & info) const
+{
+    hkpConstraintData::getConstraintInfoUtil(m_atom, m_atom->m_sizeOfAllAtoms, info);
+}
 
-//public: virtual void hkpSimpleContactConstraintData::getRuntimeInfo(class hkBool, struct hkpConstraintData::RuntimeInfo &) const
-//{
-//    mangled_ppc("?getRuntimeInfo@hkpSimpleContactConstraintData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z");
-//};
+void hkpSimpleContactConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const
+{
+    info.m_sizeOfExternalRuntime = 0;
+    info.m_numSolverResults = 0;
+}
 
-//public: virtual class hkpSolverResults * hkpSimpleContactConstraintData::getSolverResults(void *)
-//{
-//    mangled_ppc("?getSolverResults@hkpSimpleContactConstraintData@@UAAPAVhkpSolverResults@@PAX@Z");
-//};
+hkpSolverResults * hkpSimpleContactConstraintData::getSolverResults(void * runtime)
+{
+    return HK_NULL;
+}
 
-//public: class hkpSimpleConstraintContactMgr * hkpSimpleContactConstraintData::getSimpleConstraintContactMgr(void) const
-//{
-//    mangled_ppc("?getSimpleConstraintContactMgr@hkpSimpleContactConstraintData@@QBAPAVhkpSimpleConstraintContactMgr@@XZ");
-//};
+hkpSimpleConstraintContactMgr * hkpSimpleContactConstraintData::getSimpleConstraintContactMgr() const
+{
+    int offset = offsetof(hkpSimpleConstraintContactMgr, m_contactConstraintData);
+    hkpSimpleContactConstraintData const * data = hkAddByteOffsetConst(this, -static_cast<long>(offsetof(hkpSimpleConstraintContactMgr, m_contactConstraintData)));
+    hkpSimpleConstraintContactMgr const * mgr = reinterpret_cast<hkpSimpleConstraintContactMgr const *>(data);
+    hkpSimpleConstraintContactMgr * contactMgr = const_cast<hkpSimpleConstraintContactMgr *>(mgr);
+    return contactMgr;
+}
 
-//void hkSimpleContactConstraintData_fireCallbacks(class hkpSimpleContactConstraintData *, class hkpConstraintQueryIn const *, struct hkpSimpleContactConstraintAtom *, enum hkpContactPointEvent::Type)
-//{
-//    mangled_ppc("?hkSimpleContactConstraintData_fireCallbacks@@YAXPAVhkpSimpleContactConstraintData@@PBVhkpConstraintQueryIn@@PAUhkpSimpleContactConstraintAtom@@W4Type@hkpContactPointEvent@@@Z");
-//};
+static void checkVelocitiesUpdated(hkpRigidBody * body, hkpVelocityAccumulator * accum, hkVector4 & savedLinVel, hkVector4 & savedAngVel)
+{
+    hkpMotion * motion = body->getMotion();
+    if (!savedLinVel.equals3(motion->m_linearVelocity, 1e-3f) || !savedAngVel.equals3(motion->m_angularVelocity, 1e-3f))
+    {
+        if (!motion->m_linearVelocity.equals3(accum->m_linearVel, 1e-3f))
+        {
+            char buf[512];
+            hkErrStream ostr(buf, sizeof(buf));
+            ostr << "motion->m_linearVelocity.equals3( accum->m_linearVel )" << "\n";
+            ostr << "You modified the linear velocity of a body during a callback without calling accessVelocities/updateVelocities.";
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x45f29ace, buf, __FILE_HAVOK__, 171))
+            {
+                __debugbreak();
+            }
+        }
+        if (motion->getType() == hkpMotion::MOTION_BOX_INERTIA || motion->getType() == hkpMotion::MOTION_THIN_BOX_INERTIA)
+        {
+            hkVector4 angVel;
+            angVel._setRotatedDir(motion->getTransform().getRotation(), accum->m_angularVel);
+            if (!motion->m_angularVelocity.equals3(angVel, 1e-3f))
+            {
+                char buf[512];
+                hkErrStream ostr(buf, sizeof(buf));
+                ostr << "motion->m_angularVelocity.equals3( angVel )" << "\n";
+                ostr << "You modified the angular velocity of a body during a callback without calling accessVelocities/updateVelocities.";
+                if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x45f29ace, buf, __FILE_HAVOK__, 176))
+                {
+                    __debugbreak();
+                }
+            }
+        }
+        else
+        {
+            if (!motion->m_angularVelocity.equals3(accum->m_angularVel, 1e-3f))
+            {
+                char buf[512];
+                hkErrStream ostr(buf, sizeof(buf));
+                ostr << "motion->m_angularVelocity.equals3( accum->m_angularVel )" << "\n";
+                ostr << "You modified the angular velocity of a body during a callback without calling accessVelocities/updateVelocities.";
+                if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x45f29ace, buf, __FILE_HAVOK__, 180))
+                {
+                    __debugbreak();
+                }
+            }
+        }
+    }
+}
 
-//void checkVelocitiesUpdated(class hkpRigidBody *, class hkpVelocityAccumulator *, class hkVector4&, class hkVector4&)
-//{
-//    mangled_ppc("?checkVelocitiesUpdated@@YAXPAVhkpRigidBody@@PAVhkpVelocityAccumulator@@AAVhkVector4@@2@Z");
-//};
+void hkSimpleContactConstraintData_fireCallbacks(
+    hkpSimpleContactConstraintData * data,
+    hkpConstraintQueryIn const * in,
+    hkpSimpleContactConstraintAtom * contactAtom,
+    hkpContactPointEvent::Type type)
+{
+    if (!((type == hkpContactPointEvent::TYPE_EXPAND_MANIFOLD) || (type == hkpContactPointEvent::TYPE_MANIFOLD)))
+    {
+        char buf[512];
+        hkErrStream ostr(buf, sizeof(buf));
+        ostr << "( type == hkpContactPointEvent::TYPE_MANIFOLD ) || ( type == hkpContactPointEvent::TYPE_EXPAND_MANIFOLD )" << "\n";
+        ostr << "This method is only intended for manifold events";
+        if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x10de67ab, buf, __FILE_HAVOK__, 188))
+        {
+            __debugbreak();
+        }
+    }
 
-//public: virtual void hkpSimpleContactConstraintData::collisionResponseBeginCallback(class hkContactPoint const &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &)
-//{
-//    mangled_ppc("?collisionResponseBeginCallback@hkpSimpleContactConstraintData@@UAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z");
-//};
+    hkpConstraintInstance * cInst = in->m_constraintInstance;
+    hkpRigidBody * bodyA = cInst->getRigidBodyA();
+    hkpRigidBody * bodyB = cInst->getRigidBodyB();
+    hkpWorld * curWorld = bodyA->getWorld();
+    hkpVelocityAccumulator * acc0 = const_cast<hkpVelocityAccumulator *>(in->m_bodyA.val());
+    hkpVelocityAccumulator * accB = const_cast<hkpVelocityAccumulator *>(in->m_bodyB.val());
 
-//public: virtual void hkpSimpleContactConstraintData::collisionResponseEndCallback(class hkContactPoint const &, float, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &)
-//{
-//    mangled_ppc("?collisionResponseEndCallback@hkpSimpleContactConstraintData@@UAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z");
-//};
+    hkBool fireManifold = (cInst->m_internal->m_callbackRequest & 8) > 0;
 
-//public: virtual class hkBool hkpSimpleContactConstraintData::isValid(void) const
-//{
-//    mangled_ppc("?isValid@hkpSimpleContactConstraintData@@UBA?AVhkBool@@XZ");
-//};
+    if (!bodyA->isFixed())
+    {
+        hkMultiThreadCheck::accessCheckWithParent(
+            bodyA->getWorld() ? &bodyA->getWorld()->getMultiThreadCheck() : HK_NULL,
+            hkMultiThreadCheck::HK_ACCESS_IGNORE,
+            bodyA->getMultiThreadCheck(),
+            hkMultiThreadCheck::HK_ACCESS_RW);
+    }
+    if (!bodyB->isFixed())
+    {
+        hkMultiThreadCheck::accessCheckWithParent(
+            bodyB->getWorld() ? &bodyB->getWorld()->getMultiThreadCheck() : HK_NULL,
+            hkMultiThreadCheck::HK_ACCESS_IGNORE,
+            bodyB->getMultiThreadCheck(),
+            hkMultiThreadCheck::HK_ACCESS_RW);
+    }
 
-//public: virtual int hkpSimpleContactConstraintData::getType(void) const
-//{
-//    mangled_ppc("?getType@hkpSimpleContactConstraintData@@UBAHXZ");
-//};
+    hkpContactPointPropertiesStream * pCpp = contactAtom->getContactPointPropertiesStream();
+    hkpContactPointPropertiesStream * lastCpp = HK_NULL;
+    int cppStriding = contactAtom->getContactPointPropertiesStriding();
+    hkContactPoint * cp = contactAtom->getContactPoints();
+    int count = contactAtom->m_numContactPoints;
 
-//public: int hkpDynamicsCpIdMgr::newId(int)
-//{
-//    mangled_ppc("?newId@hkpDynamicsCpIdMgr@@QAAHH@Z");
-//};
+    for (int i = count - 1; i >= 0; ++cp, lastCpp = pCpp, pCpp = hkAddByteOffset(pCpp, cppStriding), --i)
+    {
+        unsigned char * flags = &pCpp->asProperties()->m_flags;
+        if (*flags & hkContactPointMaterial::CONTACT_IS_NEW)
+        {
+            float sVel = hkpSimpleContactConstraintUtil::calculateSeparatingVelocity(
+                bodyA, bodyB, in->m_bodyA->getCenterOfMassInWorld(), in->m_bodyB->getCenterOfMassInWorld(), cp);
 
-//public: hkpDynamicsCpIdMgr::hkpDynamicsCpIdMgr(void)
-//{
-//    mangled_ppc("??0hkpDynamicsCpIdMgr@@QAA@XZ");
-//};
+            hkVector4 prevLinVelA;
+            prevLinVelA = bodyA->getMotion()->m_linearVelocity;
+            hkVector4 curLinVelB;
+            curLinVelB = bodyB->getMotion()->m_linearVelocity;
+            hkVector4 curAngVelA;
+            curAngVelA = bodyA->getMotion()->m_angularVelocity;
+            hkVector4 oldAngVelB;
+            oldAngVelB = bodyB->getMotion()->m_angularVelocity;
 
-//public: class hkVector4const & hkpVelocityAccumulator::getCenterOfMassInWorld(void) const
-//{
-//    mangled_ppc("?getCenterOfMassInWorld@hkpVelocityAccumulator@@QBAABVhkVector4@@XZ");
-//};
+            unsigned int * shapeKeyPtr = pCpp->asProperties()->getStartOfExtendedUserData(contactAtom);
+            hkpContactPointEvent callbackEvent(
+                hkpCollisionEvent::SOURCE_WORLD, bodyA, bodyB, data->getSimpleConstraintContactMgr(),
+                type, cp, pCpp->asProperties(), &sVel, HK_NULL,
+                fireManifold, i == count - 1, i == 0, shapeKeyPtr, acc0, accB);
 
-//public: float hkContactPointMaterial::getMaxImpulsePerStep(void)
-//{
-//    mangled_ppc("?getMaxImpulsePerStep@hkContactPointMaterial@@QAAMXZ");
-//};
+            hkpWorldCallbackUtil::fireContactPointCallback(curWorld, callbackEvent);
+            callbackEvent.m_source = hkpCollisionEvent::SOURCE_A;
+            hkpEntityCallbackUtil::fireContactPointCallback(bodyA, callbackEvent);
+            callbackEvent.m_source = hkpCollisionEvent::SOURCE_B;
+            hkpEntityCallbackUtil::fireContactPointCallback(bodyB, callbackEvent);
 
-//float hkMath::fselectGreaterZero(float, float, float)
-//{
-//    mangled_ppc("?fselectGreaterZero@hkMath@@YAMMMM@Z");
-//};
+            checkVelocitiesUpdated(bodyA, acc0, prevLinVelA, curAngVelA);
+            checkVelocitiesUpdated(bodyB, accB, curLinVelB, oldAngVelB);
 
-//public: class hkpVelocityAccumulator const * hkPadSpu<class hkpVelocityAccumulator const *>::operator->(void) const
-//{
-//    mangled_ppc("??C?$hkPadSpu@PBVhkpVelocityAccumulator@@@@QBAPBVhkpVelocityAccumulator@@XZ");
-//};
+            if (i < count - 1 && lastCpp->asProperties()->m_maxImpulse != 0)
+            {
+                *flags &= ~hkContactPointMaterial::CONTACT_USES_SOLVER_PATH2;
+            }
 
-//public: hkInplaceArray<struct hkpConstraintAtom *, 16, struct hkContainerHeapAllocator>::~hkInplaceArray<struct hkpConstraintAtom *, 16, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkInplaceArray@PAUhkpConstraintAtom@@$0BA@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
+            if (*flags & hkContactPointMaterial::CONTACT_IS_DISABLED)
+            {
+                cp->setDistance(3.40282e+38f * 0.5f);
+                pCpp->asProperties()->m_impulseApplied = 0.0f;
+                pCpp->asProperties()->m_internalSolverData = 0.0f;
+                pCpp->asProperties()->m_internalData = 0.0f;
+            }
+            else
+            {
+                hkpWorldDynamicsStepInfo * dynStepInfo = curWorld->getCollisionInput()->m_dynamicsStepInfo;
+                float restitution = pCpp->asProperties()->getRestitution();
+                float restitutionLimit = 0.3f;
+                if (sVel < -dynStepInfo->m_solverInfo.m_contactRestingVelocity && restitution > restitutionLimit)
+                {
+                    hkpSimpleConstraintUtilCollideParams params;
+                    params.m_friction = pCpp->asProperties()->getFriction();
+                    params.m_restitution = restitution;
+                    params.m_extraSeparatingVelocity = 0.0f;
+                    params.m_extraSlope = 0.0f;
+                    params.m_externalSeparatingVelocity = sVel;
+                    params.m_maxImpulse = 3.40282e+38f;
+                    if (pCpp->asProperties()->m_maxImpulse != 0)
+                    {
+                        params.m_maxImpulse = pCpp->asProperties()->getMaxImpulsePerStep();
+                    }
+                    hkpVelocityAccumulator * accumA2 = const_cast<hkpVelocityAccumulator *>(in->m_bodyA.val());
+                    hkpVelocityAccumulator * pAccB2 = const_cast<hkpVelocityAccumulator *>(in->m_bodyB.val());
+                    hkpSimpleCollisionResponse::SolveSingleOutput2 out;
+                    hkpSimpleCollisionResponse::solveSingleContact2(
+                        data, *cp, params, bodyA, bodyB, accumA2, pAccB2, out);
+                    hkpContactPointProperties * props = pCpp->asProperties();
+                    if (params.m_contactImpulseLimitBreached)
+                    {
+                        hkpContactImpulseLimitBreachedListenerInfo info;
+                        info.set(in->m_constraintInstance, props, cp, false);
+                        hkpWorldCallbackUtil::fireContactImpulseLimitBreached(curWorld, &info, 1);
+                    }
+                    pCpp->asProperties()->m_impulseApplied = 0.0f;
+                    pCpp->asProperties()->m_internalData = 0.0f;
+                }
+                else
+                {
+                    float sumMassInv = bodyA->getMassInv() + bodyB->getMassInv();
+                    float virtualMass = 1.0f / (sumMassInv + 1e-10f);
+                    pCpp->asProperties()->m_impulseApplied = (-0.2f) * virtualMass * sVel * (1.0f + pCpp->asProperties()->getRestitution());
+                    float d = restitution * sVel * in->m_invSubStepDeltaTime;
+                    d *= -1.3f;
+                    pCpp->asProperties()->m_internalSolverData = d;
+                    float predDist = cp->getDistance() + d;
+                    pCpp->asProperties()->m_internalData = hkMath::fselectGreaterZero(restitution, predDist, 0.0f);
+                }
+            }
+            *flags &= ~hkContactPointMaterial::CONTACT_IS_NEW;
+        }
+        else if (fireManifold)
+        {
+            hkVector4 prevLinVelA;
+            prevLinVelA = bodyA->getMotion()->m_linearVelocity;
+            hkVector4 curLinVelB;
+            curLinVelB = bodyB->getMotion()->m_linearVelocity;
+            hkVector4 curAngVelA;
+            curAngVelA = bodyA->getMotion()->m_angularVelocity;
+            hkVector4 oldAngVelB;
+            oldAngVelB = bodyB->getMotion()->m_angularVelocity;
 
-//public: void hkArray<struct hkpConstraintAtom *, struct hkContainerHeapAllocator>::pushBack(struct hkpConstraintAtom *const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@PAUhkpConstraintAtom@@UhkContainerHeapAllocator@@@@QAAXABQAUhkpConstraintAtom@@@Z");
-//};
+            unsigned int * shapeKeyPtr = pCpp->asProperties()->getStartOfExtendedUserData(contactAtom);
+            hkpContactPointEvent callbackEvent(
+                hkpCollisionEvent::SOURCE_WORLD, bodyA, bodyB, data->getSimpleConstraintContactMgr(),
+                type, cp, pCpp->asProperties(), HK_NULL, HK_NULL,
+                true, i == count - 1, i == 0, shapeKeyPtr, acc0, accB);
 
-//public: hkInplaceArray<unsigned char, 8, struct hkContainerHeapAllocator>::hkInplaceArray<unsigned char, 8, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkInplaceArray@E$07UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
+            hkpWorldCallbackUtil::fireContactPointCallback(curWorld, callbackEvent);
+            callbackEvent.m_source = hkpCollisionEvent::SOURCE_A;
+            hkpEntityCallbackUtil::fireContactPointCallback(bodyA, callbackEvent);
+            callbackEvent.m_source = hkpCollisionEvent::SOURCE_B;
+            hkpEntityCallbackUtil::fireContactPointCallback(bodyB, callbackEvent);
 
-//class hkpSimpleContactConstraintData const * hkAddByteOffsetConst<class hkpSimpleContactConstraintData>(class hkpSimpleContactConstraintData const *, long)
-//{
-//    mangled_ppc("??$hkAddByteOffsetConst@VhkpSimpleContactConstraintData@@@@YAPBVhkpSimpleContactConstraintData@@PBV0@J@Z");
-//};
+            checkVelocitiesUpdated(bodyA, acc0, prevLinVelA, curAngVelA);
+            checkVelocitiesUpdated(bodyB, accB, curLinVelB, oldAngVelB);
 
-//public: struct hkpConstraintAtom *& hkArrayBase<struct hkpConstraintAtom *>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@PAUhkpConstraintAtom@@@@QAAAAPAUhkpConstraintAtom@@H@Z");
-//};
+            if (i < count - 1 && lastCpp->asProperties()->m_maxImpulse != 0)
+            {
+                *flags &= ~hkContactPointMaterial::CONTACT_USES_SOLVER_PATH2;
+            }
+        }
+    }
 
-//public: int hkArrayBase<struct hkpConstraintAtom *>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@PAUhkpConstraintAtom@@@@QBAHXZ");
-//};
+    cInst->m_internal->m_callbackRequest &= ~(1 | 8);
+}
 
-//public: void hkArrayBase<struct hkpConstraintAtom *>::_pushBack(class hkMemoryAllocator &, struct hkpConstraintAtom *const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@PAUhkpConstraintAtom@@@@QAAXAAVhkMemoryAllocator@@ABQAUhkpConstraintAtom@@@Z");
-//};
+void hkpSimpleContactConstraintData::collisionResponseBeginCallback(
+    hkContactPoint const & cp,
+    hkpSimpleConstraintInfoInitInput & inA,
+    hkpBodyVelocity & velA,
+    hkpSimpleConstraintInfoInitInput & inB,
+    hkpBodyVelocity & velB)
+{
+    hkpConstraintInstance * constraint = m_constraint;
+    if (constraint->m_constraintModifiers == HK_NULL)
+    {
+        return;
+    }
+    hkpConstraintAtom * atom = constraint->m_constraintModifiers;
+    while (atom->isModifierType())
+    {
+        switch (atom->getType())
+        {
+        case hkpConstraintAtom::TYPE_MODIFIER_MASS_CHANGER:
+        {
+            hkpMassChangerModifierConstraintAtom * massChanger = static_cast<hkpMassChangerModifierConstraintAtom *>(atom);
+            massChanger->collisionResponseBeginCallback(cp, inA, velA, inB, velB);
+            break;
+        }
+        case hkpConstraintAtom::TYPE_MODIFIER_SOFT_CONTACT:
+        {
+            hkpSoftContactModifierConstraintAtom * softContact = static_cast<hkpSoftContactModifierConstraintAtom *>(atom);
+            softContact->collisionResponseBeginCallback(cp, inA, velA, inB, velB);
+            break;
+        }
+        case hkpConstraintAtom::TYPE_MODIFIER_MOVING_SURFACE:
+        {
+            hkpMovingSurfaceModifierConstraintAtom * movingSurface = static_cast<hkpMovingSurfaceModifierConstraintAtom *>(atom);
+            movingSurface->collisionResponseBeginCallback(cp, inA, velA, inB, velB);
+            break;
+        }
+        case hkpConstraintAtom::TYPE_MODIFIER_CENTER_OF_MASS_CHANGER:
+        {
+            hkpCenterOfMassChangerModifierConstraintAtom * comChanger = static_cast<hkpCenterOfMassChangerModifierConstraintAtom *>(atom);
+            comChanger->collisionResponseBeginCallback(cp, inA, velA, inB, velB);
+            break;
+        }
+        }
+        atom = static_cast<hkpModifierConstraintAtom *>(atom)->m_child;
+    }
+}
 
-//public: hkArray<struct hkpConstraintAtom *, struct hkContainerHeapAllocator>::~hkArray<struct hkpConstraintAtom *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@PAUhkpConstraintAtom@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
+void hkpSimpleContactConstraintData::collisionResponseEndCallback(
+    hkContactPoint const & cp,
+    float impulse,
+    hkpSimpleConstraintInfoInitInput & inA,
+    hkpBodyVelocity & velA,
+    hkpSimpleConstraintInfoInitInput & inB,
+    hkpBodyVelocity & velB)
+{
+    hkpConstraintInstance * constraint = m_constraint;
+    if (constraint->m_constraintModifiers == HK_NULL)
+    {
+        return;
+    }
+    hkInplaceArray<hkpConstraintAtom *, 16> modifierArray;
+    for (hkpConstraintAtom * atom = constraint->m_constraintModifiers; atom->isModifierType(); atom = static_cast<hkpModifierConstraintAtom *>(atom)->m_child)
+    {
+        modifierArray.pushBack(atom);
+    }
+    for (int i = modifierArray.getSize() - 1; i >= 0; --i)
+    {
+        hkpConstraintAtom * modifier = modifierArray[i];
+        switch (modifier->getType())
+        {
+        case hkpConstraintAtom::TYPE_MODIFIER_MASS_CHANGER:
+        {
+            hkpMassChangerModifierConstraintAtom * massChanger = static_cast<hkpMassChangerModifierConstraintAtom *>(modifier);
+            massChanger->collisionResponseEndCallback(cp, impulse, inA, velA, inB, velB);
+            break;
+        }
+        case hkpConstraintAtom::TYPE_MODIFIER_SOFT_CONTACT:
+        {
+            hkpSoftContactModifierConstraintAtom * softContact = static_cast<hkpSoftContactModifierConstraintAtom *>(modifier);
+            softContact->collisionResponseEndCallback(cp, impulse, inA, velA, inB, velB);
+            break;
+        }
+        case hkpConstraintAtom::TYPE_MODIFIER_MOVING_SURFACE:
+        {
+            hkpMovingSurfaceModifierConstraintAtom * movingSurface = static_cast<hkpMovingSurfaceModifierConstraintAtom *>(modifier);
+            movingSurface->collisionResponseEndCallback(cp, impulse, inA, velA, inB, velB);
+            break;
+        }
+        case hkpConstraintAtom::TYPE_MODIFIER_CENTER_OF_MASS_CHANGER:
+        {
+            hkpCenterOfMassChangerModifierConstraintAtom * comChanger = static_cast<hkpCenterOfMassChangerModifierConstraintAtom *>(modifier);
+            comChanger->collisionResponseEndCallback(cp, impulse, inA, velA, inB, velB);
+            break;
+        }
+        }
+    }
+}
 
-//public: hkInplaceArray<struct hkpConstraintAtom *, 16, struct hkContainerHeapAllocator>::hkInplaceArray<struct hkpConstraintAtom *, 16, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkInplaceArray@PAUhkpConstraintAtom@@$0BA@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
+hkBool hkpSimpleContactConstraintData::isValid() const
+{
+    return true;
+}
 
-//public: hkArray<struct hkpConstraintAtom *, struct hkContainerHeapAllocator>::hkArray<struct hkpConstraintAtom *, struct hkContainerHeapAllocator>(struct hkpConstraintAtom **, int, int)
-//{
-//    mangled_ppc("??0?$hkArray@PAUhkpConstraintAtom@@UhkContainerHeapAllocator@@@@QAA@PAPAUhkpConstraintAtom@@HH@Z");
-//};
+int hkpSimpleContactConstraintData::getType() const
+{
+    return CONSTRAINT_TYPE_CONTACT;
+}
 
-//public: void hkArray<struct hkpConstraintAtom *, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@PAUhkpConstraintAtom@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
+hkpDynamicsCpIdMgr::hkpDynamicsCpIdMgr()
+    : m_values(0)
+{
+}
 
-//public: hkArrayBase<struct hkpConstraintAtom *>::hkArrayBase<struct hkpConstraintAtom *>(struct hkpConstraintAtom **, int, int)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAUhkpConstraintAtom@@@@QAA@PAPAUhkpConstraintAtom@@HH@Z");
-//};
+int hkpDynamicsCpIdMgr::newId(int value)
+{
+    for (int i = m_values.getSize() - 1; i >= 0; --i)
+    {
+        if (m_values[i] == FREE_VALUE)
+        {
+            m_values[i] = static_cast<unsigned char>(value);
+            return i;
+        }
+    }
+    m_values.pushBack(static_cast<unsigned char>(value));
+    return m_values.getSize() - 1;
+}
 
-//public: hkArrayBase<struct hkpConstraintAtom *>::~hkArrayBase<struct hkpConstraintAtom *>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@PAUhkpConstraintAtom@@@@QAA@XZ");
-//};
+hkVector4 const & hkpVelocityAccumulator::getCenterOfMassInWorld() const
+{
+    return getScratch0();
+}
 
-//public: int hkArrayBase<struct hkpConstraintAtom *>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@PAUhkpConstraintAtom@@@@QBAHXZ");
-//};
+float hkContactPointMaterial::getMaxImpulsePerStep()
+{
+    return *reinterpret_cast<hkUFloat8 *>(&m_maxImpulse);
+}
 
-//public: void hkArrayBase<struct hkpConstraintAtom *>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@PAUhkpConstraintAtom@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<struct hkpConstraintAtom *>(struct hkpConstraintAtom **, int, struct hkpConstraintAtom *const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@PAUhkpConstraintAtom@@@hkArrayUtil@@SAXPAPAUhkpConstraintAtom@@HABQAU1@U?$hkTraitBool@$00@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkpConstraintAtom *>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@PAUhkpConstraintAtom@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkpConstraintAtom *>(struct hkpConstraintAtom **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@PAUhkpConstraintAtom@@@hkArrayUtil@@SAXPAPAUhkpConstraintAtom@@HU?$hkTraitBool@$00@@@Z");
-//};
-
+void _forceInstantiations(
+    hkPadSpu<hkpVelocityAccumulator const *> const & accPad,
+    hkpConstraintAtom * atom,
+    hkpRigidBody * body,
+    hkpVelocityAccumulator * acc,
+    hkVector4 & v1,
+    hkVector4 & v2,
+    hkContactPointMaterial & mat,
+    float a, float b, float c)
+{
+    (void)accPad->getCenterOfMassInWorld();
+    (void)mat.getMaxImpulsePerStep();
+    (void)hkMath::fselectGreaterZero(a, b, c);
+    checkVelocitiesUpdated(body, acc, v1, v2);
+    hkInplaceArray<hkpConstraintAtom *, 16> atoms;
+    atoms.pushBack(atom);
+    for (int i = atoms.getSize() - 1; i >= 0; --i)
+    {
+        (void)atoms[i];
+    }
+}

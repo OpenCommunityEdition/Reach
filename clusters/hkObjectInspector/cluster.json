@@ -1,0 +1,82 @@
+{
+  "cluster": "hkObjectInspector",
+  "description": "havok/hkserialize/hkObjectInspector.cpp (10 functions, 2604 bytes of .text)",
+  "tus": [
+    "src/havok/hkserialize/hkObjectInspector.cpp"
+  ],
+  "headers": [
+    "src/havok/hkserialize/hkObjectInspector.h"
+  ],
+  "functions": [
+    {
+      "name": "?getPointers@hkObjectInspector@@YA?AW4hkResult@@PBXABVhkClass@@AAV?$hkArray@UPointer@hkObjectInspector@@UhkContainerTempAllocator@@@@@Z",
+      "symbol": "?getPointers@hkObjectInspector@@YA?AW4hkResult@@PBXABVhkClass@@AAV?$hkArray@UPointer@hkObjectInspector@@UhkContainerTempAllocator@@@@@Z",
+      "rva": "0x84764858",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkserialize/hkObjectInspector.cpp"
+    },
+    {
+      "name": "?scanBody@@YA?AW4hkResult@@PBXABVhkClass@@AAV?$hkArray@UPointer@hkObjectInspector@@UhkContainerTempAllocator@@@@@Z",
+      "symbol": "?scanBody@@YA?AW4hkResult@@PBXABVhkClass@@AAV?$hkArray@UPointer@hkObjectInspector@@UhkContainerTempAllocator@@@@@Z",
+      "rva": "0x84764890",
+      "size_bytes": 956,
+      "tu_file": "src/havok/hkserialize/hkObjectInspector.cpp"
+    },
+    {
+      "name": "?calcCArraySize@@YAHABVhkClassMember@@@Z",
+      "symbol": "?calcCArraySize@@YAHABVhkClassMember@@@Z",
+      "rva": "0x84764c50",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkserialize/hkObjectInspector.cpp"
+    },
+    {
+      "name": "?scanArrayOfPointers@@YAXPBXHPBVhkClass@@AAV?$hkArray@UPointer@hkObjectInspector@@UhkContainerTempAllocator@@@@@Z",
+      "symbol": "?scanArrayOfPointers@@YAXPBXHPBVhkClass@@AAV?$hkArray@UPointer@hkObjectInspector@@UhkContainerTempAllocator@@@@@Z",
+      "rva": "0x84764ca0",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkserialize/hkObjectInspector.cpp"
+    },
+    {
+      "name": "?scanArrayOfVariants@@YAXPBXHAAV?$hkArray@UPointer@hkObjectInspector@@UhkContainerTempAllocator@@@@@Z",
+      "symbol": "?scanArrayOfVariants@@YAXPBXHAAV?$hkArray@UPointer@hkObjectInspector@@UhkContainerTempAllocator@@@@@Z",
+      "rva": "0x84764d60",
+      "size_bytes": 188,
+      "tu_file": "src/havok/hkserialize/hkObjectInspector.cpp"
+    },
+    {
+      "name": "?scanArrayOfStructs@@YA?AW4hkResult@@PBXHPBVhkClass@@AAV?$hkArray@UPointer@hkObjectInspector@@UhkContainerTempAllocator@@@@@Z",
+      "symbol": "?scanArrayOfStructs@@YA?AW4hkResult@@PBXHPBVhkClass@@AAV?$hkArray@UPointer@hkObjectInspector@@UhkContainerTempAllocator@@@@@Z",
+      "rva": "0x84764e20",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkserialize/hkObjectInspector.cpp"
+    },
+    {
+      "name": "?walkPointers@hkObjectInspector@@YA?AW4hkResult@@PBXABVhkClass@@PAVObjectListener@1@@Z",
+      "symbol": "?walkPointers@hkObjectInspector@@YA?AW4hkResult@@PBXABVhkClass@@PAVObjectListener@1@@Z",
+      "rva": "0x84764ec0",
+      "size_bytes": 560,
+      "tu_file": "src/havok/hkserialize/hkObjectInspector.cpp"
+    },
+    {
+      "name": "?expandBy@?$hkArray@UPointer@hkObjectInspector@@UhkContainerTempAllocator@@@@QAAPAUPointer@hkObjectInspector@@H@Z",
+      "symbol": "?expandBy@?$hkArray@UPointer@hkObjectInspector@@UhkContainerTempAllocator@@@@QAAPAUPointer@hkObjectInspector@@H@Z",
+      "rva": "0x847650f0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkserialize/hkObjectInspector.cpp"
+    },
+    {
+      "name": "?_expandBy@?$hkArrayBase@UPointer@hkObjectInspector@@@@QAAPAUPointer@hkObjectInspector@@AAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_expandBy@?$hkArrayBase@UPointer@hkObjectInspector@@@@QAAPAUPointer@hkObjectInspector@@AAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84765150",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkserialize/hkObjectInspector.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@UPointer@hkObjectInspector@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@UPointer@hkObjectInspector@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84765208",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkserialize/hkObjectInspector.cpp"
+    }
+  ]
+}

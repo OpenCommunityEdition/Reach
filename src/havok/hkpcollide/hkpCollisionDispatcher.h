@@ -341,8 +341,8 @@ struct hkpProcessCollisionInput : public hkpCollisionInput
     hkStepInfo m_stepInfo;
     hkPadSpu<hkpCollisionQualityInfo *> m_collisionQualityInfo;
     mutable struct hkpAgent1nSector * m_spareAgentSector;
-    // Names for the copied word and two flags are unconfirmed.
-    unsigned int m_processingData;
+    struct hkpWorldDynamicsStepInfo * m_dynamicsStepInfo;
+    // Names for the two flags are unconfirmed.
     hkBool m_processingFlagA;
     hkBool m_processingFlagB;
     hkpCollisionAgentConfig * m_config;

@@ -305,6 +305,17 @@ public:
         ++m_size;
     }
 
+    inline void _append(hkMemoryAllocator & alloc, T const * t, int numToAppend)
+    {
+        int newSize = m_size + numToAppend;
+        if (newSize > getCapacity())
+        {
+            _reserve(alloc, newSize);
+        }
+        hkArrayUtil::constructWithArray(m_data + m_size, numToAppend, t, typename hkIsPodType<T>::type());
+        m_size = newSize;
+    }
+
     inline void _pushBack(hkMemoryAllocator & alloc, T const & t)
     {
         if (m_size == getCapacity())

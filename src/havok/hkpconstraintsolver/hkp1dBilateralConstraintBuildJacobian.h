@@ -20,6 +20,7 @@ class hkpConstraintInstance;
 class hkpSolverResults
 {
 public:
+    void init();
     float getImpulseApplied() const
     {
         return m_impulseApplied;

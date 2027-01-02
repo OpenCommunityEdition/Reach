@@ -17,6 +17,8 @@ class hkpContactImpulseLimitBreachedListenerInfo;
 class hkpContactImpulseLimitBreachedListenerInfo
 {
 public:
+    void set(hkpConstraintInstance * constraintInstance, hkpContactPointProperties * properties, hkContactPoint * cp, bool toi);
+
     unsigned int m_data[4];
 };
 

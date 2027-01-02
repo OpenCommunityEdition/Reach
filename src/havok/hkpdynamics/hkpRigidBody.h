@@ -63,6 +63,7 @@ protected:
 };
 
 hkpRigidBody * hkGetRigidBody(hkpCollidable const * collidable);
+hkpRigidBody * hkGetRigidBodyUnchecked(hkpCollidable const * collidable);
 
 /* ---------- prototypes */
 

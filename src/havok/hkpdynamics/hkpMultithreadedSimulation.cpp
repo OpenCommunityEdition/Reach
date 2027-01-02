@@ -1,1022 +1,1285 @@
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
 /* ---------- headers */
 
-#include "havok\hkpdynamics\hkpMultithreadedSimulation.h"
+#include "havok/hkpdynamics/hkpMultithreadedSimulation.h"
+#include "havok/hkpdynamics/hkpContinuousSimulation.h"
+#include "havok/hkpdynamics/hkpDynamicsJobs.h"
+#include "havok/hkpdynamics/hkpCpuAgentSectorJob.h"
+#include "havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.h"
+#include "havok/hkpdynamics/hkpCpuSolveConstraintsJobs.h"
+#include "havok/hkpdynamics/hkpDefaultWorldMaintenanceMgr.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#include "havok/hkpdynamics/hkpPhantom.h"
+#include "havok/hkpdynamics/hkpRigidBody.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpdynamics/hkpWorld.h"
+#include "havok/hkpdynamics/hkpWorldAgentUtil.h"
+#include "havok/hkpdynamics/hkpWorldCallbackUtil.h"
+#include "havok/hkpdynamics/hkpWorldMemoryUtil.h"
+#include "havok/hkpdynamics/hkpWorldOperationQueue.h"
+#include "havok/hkpdynamics/hkpWorldOperationUtil.h"
+#include "havok/hkpdynamics/hkpWorldObject.h"
+#include "havok/hkpcollide/hkpAgentNnMachine.h"
+#include "havok/hkpcollide/hkpAgent1nMachineProcess.h"
+#include "havok/hkpcollide/hkpBroadPhase.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpcollide/hkpLinkedCollidable.h"
+#include "havok/hkpcollide/hkpSymmetricAgentLinearCast.h"
+#include "havok/hkpcollide/hkpTypedBroadPhaseDispatcher.h"
+#include "havok/hkpcollide/hkpTypedBroadPhaseHandleClass.h"
+#include "havok/hkpcollide/hkpWeldingUtility.h"
+#include "havok/hkbase/hkAlgorithm.h"
+#include "havok/hkbase/hkCheckDeterminismUtil.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkJobQueue.h"
+#include "havok/hkbase/hkJobThreadPool.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkPointerMap.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkUnionFind.h"
+#include "havok/hkbase/hkWin32CriticalSection.h"
 
 /* ---------- constants */
 
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\World\\Simulation\\Multithreaded\\hkpMultithreadedSimulation.cpp"
+
+/* ---------- external declarations */
+
+extern "C" void hkSolveUpload();
+
+extern hkJobQueue::JobStatus integrateJob(
+    hkpMtThreadStructure & tlStruct,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut);
+
+extern hkJobQueue::JobStatus hkCpuBuildAccumulatorsJob(
+    hkpMtThreadStructure & tlStruct,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut);
+
+extern hkJobQueue::JobStatus hkCpuBuildJacobiansJob(
+    hkpMtThreadStructure & tlStruct,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut);
+
+extern hkJobQueue::JobStatus hkCpuSolveConstraintsJob(
+    hkpMtThreadStructure & tlStruct,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut);
+
+extern hkJobQueue::JobStatus hkCpuSolveApplyGravityJob(
+    hkpMtThreadStructure & tlStruct,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut);
+
+extern hkJobQueue::JobStatus hkCpuSolveConstraintBatchJob(
+    hkpMtThreadStructure & tlStruct,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut);
+
+extern hkJobQueue::JobStatus hkCpuSolveIntegrateVelocitiesJob(
+    hkpMtThreadStructure & tlStruct,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut);
+
+extern hkJobQueue::JobStatus hkCpuSolveExportResultsJob(
+    hkpMtThreadStructure & tlStruct,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut);
+
+extern hkJobQueue::JobStatus hkCpuIntegrateMotionJob(
+    hkpMtThreadStructure & tlStruct,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut);
+
+extern hkJobQueue::JobStatus hkCpuSplitSimulationIslandJob(
+    hkpMtThreadStructure & tlStruct,
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut);
+
+extern hkJobQueue::JobStatus hkCpuPostCollideJob(
+    hkpMtThreadStructure & tlStruct,
+    hkJobQueue * jobQueue,
+    hkJobQueue::JobQueueEntry & nextJobOut);
+
 /* ---------- definitions */
 
-/* ---------- prototypes */
+template<>
+struct hkIsPodType<hkBool> : public hkTraitBool<true>
+{
+};
 
-/* ---------- globals */
+template<typename T>
+void hkAlgorithm::swap(T & a, T & b)
+{
+    T tmp = a;
+    a = b;
+    b = tmp;
+}
+
+template<typename T>
+T hkSelectOther(T a, T b, T c)
+{
+    return reinterpret_cast<T>((reinterpret_cast<hkUlong>(a) ^ reinterpret_cast<hkUlong>(b)) ^ reinterpret_cast<hkUlong>(c));
+}
+
+namespace
+{
+    struct EntryAndIsland
+    {
+        hkpAgentNnEntry * m_entry;
+        hkpSimulationIsland * m_island;
+    };
+}
+
+struct hkpIslandsAgentEntriesInfo
+{
+    static void * operator new(unsigned int n, void * ptr)
+    {
+#line 1075
+        HK_ASSERT(0x77bb90a1, n == sizeof(hkpIslandsAgentEntriesInfo));
+        return ptr;
+    }
+
+    hkpIslandsAgentEntriesInfo()
+        : m_island(HK_NULL)
+        , m_numEntries(0)
+        , m_firstEntryIdx(0)
+        , m_nextEntryIdx(0)
+        , m_job(HK_NULL)
+        , m_unused(0)
+    {
+    }
+
+    hkpSimulationIsland * m_island;
+    int m_numEntries;
+    int m_firstEntryIdx;
+    int m_nextEntryIdx;
+    hkpAgentNnEntryJob * m_job;
+    int m_unused;
+};
+
+/* ---------- inline definitions emitted in this TU */
+
+hkpTypedBroadPhaseHandle * hkpTypedBroadPhaseHandlePair::getElementA() const
+{
+    return m_a;
+}
+
+hkpTypedBroadPhaseHandle * hkpTypedBroadPhaseHandlePair::getElementB() const
+{
+    return m_b;
+}
+
+extern hkpWorldObject * hkGetWorldObject(hkpCollidable const * collidable);
+
+hkpRigidBody * hkGetRigidBodyUnchecked(hkpCollidable const * collidable)
+{
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/Entity/hkpRigidBody.inl"
+#line 25
+    HK_ASSERT2(0xad904061, collidable->getType() == hkpWorldObject::BROAD_PHASE_ENTITY, "Collidable is not of the rigid body type.");
+#pragma pop_macro("__FILE_HAVOK__")
+    return static_cast<hkpRigidBody *>(hkGetWorldObject(collidable));
+}
+
+void hkpSimulationIsland::markAllEntitiesReadOnly() const
+{
+    for (int i = 0; i < m_entities.getSize(); ++i)
+    {
+        m_entities[i]->markForRead();
+    }
+}
+
+void hkpSimulationIsland::unmarkAllEntitiesReadOnly() const
+{
+    for (int i = 0; i < m_entities.getSize(); ++i)
+    {
+        m_entities[i]->unmarkForRead();
+    }
+}
+
+hkpDynamicsJob::hkpDynamicsJob(JobSubType subType, unsigned short size, hkpDynamicsJob const & other, hkJobSpuType spuType)
+    : hkJob(HK_JOB_TYPE_DYNAMICS, subType, static_cast<unsigned char>(size), spuType)
+{
+    m_islandIndex = other.m_islandIndex;
+    m_island = other.m_island;
+    m_taskHeader = other.m_taskHeader;
+    m_simulation = other.m_simulation;
+}
+
+hkpPostCollideJob::hkpPostCollideJob(hkpAgentBaseJob const & job)
+    : hkpDynamicsJob(DYNAMICS_JOB_POST_COLLIDE, sizeof(hkpPostCollideJob), job, HK_JOB_SPU_TYPE_DISABLED)
+{
+    m_islandIndex = job.m_islandIndex;
+    m_sectorHeader = job.m_sectorHeader;
+}
+
+hkBool hkpProcessCollisionData::hasToi() const
+{
+    return m_toi.m_time != 3.40282e38f;
+}
+
+void hkCpuProcessAgentHelperFunc(
+    hkpAgentNnEntry * entry,
+    hkpProcessCollisionInput const & input,
+    hkpProcessCollisionOutput & processOutput,
+    hkpMultiThreadedSimulation * simulation)
+{
+    hkpCollidable * collA = entry->getCollidableA();
+    hkpCollidable * collB = entry->getCollidableB();
+
+    const_cast<hkpProcessCollisionInput &>(input).m_collisionQualityInfo =
+        input.m_dispatcher->getCollisionQualityInfo(entry->m_collisionQualityIndex);
+    const_cast<hkpProcessCollisionInput &>(input).m_createPredictiveAgents =
+        input.m_collisionQualityInfo->m_useContinuousPhysics;
+
+    processOutput.reset();
+    hkAgentNnMachine_ProcessAgent(entry, input, processOutput, entry->m_contactMgr);
+
+    if (!processOutput.isEmpty())
+    {
+        entry->m_contactMgr->processContact(*collA, *collB, input, processOutput);
+    }
+
+    if (processOutput.hasToi())
+    {
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/World/Simulation/Multithreaded/Cpu/hkpCpuAgentSectorJob.h"
+#line 48
+        HK_ASSERT(0xf0324354, input.m_stepInfo.m_startTime <= processOutput.m_toi.m_time);
+#line 49
+        HK_ASSERT2(0xad8765dd, processOutput.m_toi.m_time >= simulation->getCurrentTime(), "Generating a TOI event before hkpWorld->m_currentTime.");
+#pragma pop_macro("__FILE_HAVOK__")
+        hkCriticalSectionLock lock(&simulation->m_toiEventsCriticalSection);
+        simulation->addToiEvent(processOutput, *entry);
+    }
+}
+
+/* ---------- helpers */
+
+hkpAgentNnEntry * addAgentHelperFunc(
+    hkpLinkedCollidable * collA,
+    hkpLinkedCollidable * collB,
+    hkpProcessCollisionInput const * input)
+{
+    hkpCollidableQualityType qualityA = collA->getQualityType();
+    hkpCollidableQualityType qualityB = collB->getQualityType();
+    signed char qualityIndex = input->m_dispatcher->getCollisionQualityIndex(qualityA, qualityB);
+    if (qualityIndex == 0)
+    {
+        return HK_NULL;
+    }
+
+    hkpCollisionQualityInfo * collisionQualityInfo = input->m_dispatcher->getCollisionQualityInfo(qualityIndex);
+    const_cast<hkpProcessCollisionInput *>(input)->m_createPredictiveAgents = collisionQualityInfo->m_useContinuousPhysics;
+    return hkpWorldAgentUtil::addAgent(collA, collB, *input);
+}
+
+bool pairLessThan(hkpTypedBroadPhaseHandlePair const & p0, hkpTypedBroadPhaseHandlePair const & p1)
+{
+    hkpCollidable * c0 = static_cast<hkpCollidable *>(p0.getElementA()->getOwner());
+    hkpCollidable * collA1 = static_cast<hkpCollidable *>(p1.getElementA()->getOwner());
+    int uidA0 = hkGetRigidBodyUnchecked(c0)->getUid();
+    int uidA1 = hkGetRigidBodyUnchecked(collA1)->getUid();
+    if (uidA0 < uidA1)
+    {
+        return true;
+    }
+    if (uidA0 == uidA1)
+    {
+        hkpCollidable * b0 = static_cast<hkpCollidable *>(p0.getElementB()->getOwner());
+        hkpCollidable * c1 = static_cast<hkpCollidable *>(p1.getElementB()->getOwner());
+        int uidB = hkGetRigidBodyUnchecked(b0)->getUid();
+        int uid1B = hkGetRigidBodyUnchecked(c1)->getUid();
+        return uidB < uid1B;
+    }
+    return false;
+}
+
+void sortPairList(hkArray<hkpTypedBroadPhaseHandlePair> & pairs)
+{
+    hkpTypedBroadPhaseHandlePair * p = pairs.begin();
+    hkpTypedBroadPhaseHandlePair * end = pairs.end();
+    while (p < end)
+    {
+        hkpCollidable * collA = static_cast<hkpCollidable *>(p->getElementA()->getOwner());
+        hkpCollidable * collidableB = static_cast<hkpCollidable *>(p->getElementB()->getOwner());
+        int idB;
+        int broadPhaseIdA = collA->getBroadPhaseHandle()->m_id;
+        idB = collidableB->getBroadPhaseHandle()->m_id;
+        if (broadPhaseIdA > idB)
+        {
+            hkAlgorithm::swap<hkpBroadPhaseHandle *>(
+                reinterpret_cast<hkpBroadPhaseHandle *&>(p->m_a),
+                reinterpret_cast<hkpBroadPhaseHandle *&>(p->m_b));
+        }
+        ++p;
+    }
+    hkAlgorithm::quickSort(pairs.begin(), pairs.getSize(), pairLessThan);
+}
+
+hkBool less_hkSimulationIslandPtr(hkpSimulationIsland const * a, hkpSimulationIsland const * b)
+{
+    return a->m_entities[0]->getUid() < b->m_entities[0]->getUid();
+}
+
+hkpIslandsAgentEntriesInfo & getIslandEntriesInfo(
+    hkpSimulationIsland * island,
+    hkArray<hkpIslandsAgentEntriesInfo> & islandEntriesInfos)
+{
+    for (int i = 0; i < islandEntriesInfos.getSize(); ++i)
+    {
+        if (island == islandEntriesInfos[i].m_island)
+        {
+            return islandEntriesInfos[i];
+        }
+    }
+
+    new (&islandEntriesInfos.expandOne()) hkpIslandsAgentEntriesInfo();
+    islandEntriesInfos.back().m_island = island;
+    return islandEntriesInfos.back();
+}
 
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkpMultiThreadedSimulation::`RTTI Complete Object Locator'; // "??_R4hkpMultiThreadedSimulation@@6B@"
-// hkpMultiThreadedSimulation::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpMultiThreadedSimulation@@8"
-// hkpMultiThreadedSimulation::`RTTI Base Class Array'; // "??_R2hkpMultiThreadedSimulation@@8"
-// hkpMultiThreadedSimulation::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpMultiThreadedSimulation@@8"
-// hkpContinuousSimulation::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpContinuousSimulation@@8"
-// hkpContinuousSimulation::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpContinuousSimulation@@8"
-// hkpContinuousSimulation::`RTTI Base Class Array'; // "??_R2hkpContinuousSimulation@@8"
-// const hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::`RTTI Complete Object Locator'; // "??_R4MtEntityEntityBroadPhaseListener@hkpMultiThreadedSimulation@@6B@"
-// hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::`RTTI Class Hierarchy Descriptor'; // "??_R3MtEntityEntityBroadPhaseListener@hkpMultiThreadedSimulation@@8"
-// hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::`RTTI Base Class Array'; // "??_R2MtEntityEntityBroadPhaseListener@hkpMultiThreadedSimulation@@8"
-// hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@MtEntityEntityBroadPhaseListener@hkpMultiThreadedSimulation@@8"
-// const hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::`RTTI Complete Object Locator'; // "??_R4MtPhantomBroadPhaseListener@hkpMultiThreadedSimulation@@6B@"
-// hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::`RTTI Class Hierarchy Descriptor'; // "??_R3MtPhantomBroadPhaseListener@hkpMultiThreadedSimulation@@8"
-// hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::`RTTI Base Class Array'; // "??_R2MtPhantomBroadPhaseListener@hkpMultiThreadedSimulation@@8"
-// hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@MtPhantomBroadPhaseListener@hkpMultiThreadedSimulation@@8"
-// const hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::`RTTI Complete Object Locator'; // "??_R4MtBroadPhaseBorderListener@hkpMultiThreadedSimulation@@6B@"
-// hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::`RTTI Class Hierarchy Descriptor'; // "??_R3MtBroadPhaseBorderListener@hkpMultiThreadedSimulation@@8"
-// hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::`RTTI Base Class Array'; // "??_R2MtBroadPhaseBorderListener@hkpMultiThreadedSimulation@@8"
-// hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@MtBroadPhaseBorderListener@hkpMultiThreadedSimulation@@8"
-// class hkpMultiThreadedSimulation::`RTTI Type Descriptor'; // "??_R0?AVhkpMultiThreadedSimulation@@@8"
-// class hkpContinuousSimulation::`RTTI Type Descriptor'; // "??_R0?AVhkpContinuousSimulation@@@8"
-// class hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::`RTTI Type Descriptor'; // "??_R0?AVMtEntityEntityBroadPhaseListener@hkpMultiThreadedSimulation@@@8"
-// class hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::`RTTI Type Descriptor'; // "??_R0?AVMtPhantomBroadPhaseListener@hkpMultiThreadedSimulation@@@8"
-// class hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::`RTTI Type Descriptor'; // "??_R0?AVMtBroadPhaseBorderListener@hkpMultiThreadedSimulation@@@8"
-
-// public: static enum hkJobQueue::JobStatus hkpMultiThreadedSimulation::processNextJob(class hkJobQueue &, struct hkJobQueue::JobQueueEntry &);
-// public: virtual void hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::addCollisionPair(class hkpTypedBroadPhaseHandlePair &);
-// public: virtual void hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::removeCollisionPair(class hkpTypedBroadPhaseHandlePair &);
-// public: virtual void hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::addCollisionPair(class hkpTypedBroadPhaseHandlePair &);
-// public: virtual void hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::removeCollisionPair(class hkpTypedBroadPhaseHandlePair &);
-// public: virtual void hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::addCollisionPair(class hkpTypedBroadPhaseHandlePair &);
-// public: virtual void hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::removeCollisionPair(class hkpTypedBroadPhaseHandlePair &);
-// public: hkpMultiThreadedSimulation::hkpMultiThreadedSimulation(class hkpWorld *);
-// public: virtual hkpMultiThreadedSimulation::~hkpMultiThreadedSimulation(void);
-// void sortPairList(class hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator> &);
-// bool pairLessThan(class hkpTypedBroadPhaseHandlePair const &, class hkpTypedBroadPhaseHandlePair const &);
-// public: enum hkpStepResult hkpMultiThreadedSimulation::stepBeginSt(class hkJobQueue *, float);
-// public: enum hkpStepResult hkpMultiThreadedSimulation::finishMtStep(class hkJobQueue *, class hkJobThreadPool *);
-// class hkBool less_hkSimulationIslandPtr(class hkpSimulationIsland const *, class hkpSimulationIsland const *);
-// public: virtual void hkpMultiThreadedSimulation::getMultithreadConfig(struct hkpMultithreadConfig &);
-// public: virtual void hkpMultiThreadedSimulation::setMultithreadConfig(struct hkpMultithreadConfig const &, class hkJobQueue *);
-// public: virtual void hkpMultiThreadedSimulation::assertThereIsNoCollisionInformationForAgent(struct hkpAgentNnEntry *);
-// public: virtual void hkpMultiThreadedSimulation::assertThereIsNoCollisionInformationForEntities(class hkpEntity **, int, class hkpWorld *);
-// protected: virtual void hkpMultiThreadedSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(class hkpEntity **, int, struct hkpProcessCollisionInput const &, class hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator> &);
-// protected: virtual void hkpMultiThreadedSimulation::collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly(struct hkpProcessCollisionInput const &, class hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator> &);
-// struct hkpIslandsAgentEntriesInfo & getIslandEntriesInfo(class hkpSimulationIsland *, class hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator> &);
-// public: void hkpMultiThreadedSimulation::processAgentNnEntries(struct hkpAgentNnEntry **, int, struct hkpProcessCollisionInput const &, class hkpSimulationIsland *, class hkBool);
-// public: void hkpMultiThreadedSimulation::processAgentNnEntriesFromMultipleIslands(struct hkpAgentNnEntry **, int, struct hkpIslandsAgentEntriesInfo *, int, struct hkpProcessCollisionInput const &, class hkBool);
-// public: class hkpTypedBroadPhaseHandle * hkpTypedBroadPhaseHandlePair::getElementA(void) const;
-// public: class hkpTypedBroadPhaseHandle * hkpTypedBroadPhaseHandlePair::getElementB(void) const;
-// public: class hkpWorld * hkpSimulation::getWorld(void);
-// struct hkpAgentNnEntry * addAgentHelperFunc(class hkpLinkedCollidable *, class hkpLinkedCollidable *, struct hkpProcessCollisionInput const *);
-// public: hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::MtEntityEntityBroadPhaseListener(void);
-// public: hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::MtPhantomBroadPhaseListener(void);
-// public: hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::MtBroadPhaseBorderListener(void);
-// merged_8468AB30;
-// merged_8468AB78;
-// merged_8468ABC0;
-// public: virtual hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::~MtEntityEntityBroadPhaseListener(void);
-// public: virtual hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::~MtPhantomBroadPhaseListener(void);
-// public: virtual hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::~MtBroadPhaseBorderListener(void);
-// merged_8468AC80;
-// class hkpRigidBody * hkGetRigidBodyUnchecked(class hkpCollidable const *);
-// public: void hkpSimulationIsland::markAllEntitiesReadOnly(void) const;
-// public: hkpIntegrateJob::hkpIntegrateJob(int);
-// public: hkpDynamicsJob::hkpDynamicsJob(enum hkpDynamicsJob::JobSubType, unsigned short, enum hkpDynamicsJob::NoJob, enum hkJobSpuType);
-// public: void hkpSimulationIsland::unmarkAllEntitiesReadOnly(void) const;
-// void hkCpuProcessAgentHelperFunc(struct hkpAgentNnEntry *, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &, class hkpMultiThreadedSimulation *);
-// public: class hkBool hkpProcessCollisionData::hasToi(void) const;
-// public: static void * hkpIslandsAgentEntriesInfo::operator new(unsigned int, void *);
-// public: hkpIslandsAgentEntriesInfo::hkpIslandsAgentEntriesInfo(void);
-// public: hkPointerMap<struct hkpAgentNnEntry *, int, struct hkContainerHeapAllocator>::~hkPointerMap<struct hkpAgentNnEntry *, int, struct hkContainerHeapAllocator>(void);
-// public: hkpAgentNnEntryJob::hkpAgentNnEntryJob(class hkStepInfo const &, struct hkpAgentNnEntry *const *, int, int, class hkBool);
-// public: hkpAgentBaseJob::hkpAgentBaseJob(enum hkpDynamicsJob::NoJob, unsigned short, class hkStepInfo const &, void *const *, int, int, enum hkpDynamicsJob::JobSubType);
-// public: hkpPostCollideJob::hkpPostCollideJob(class hkpAgentBaseJob const &);
-// public: hkpDynamicsJob::hkpDynamicsJob(enum hkpDynamicsJob::JobSubType, unsigned short, class hkpDynamicsJob const &, enum hkJobSpuType);
-// public: static void * hkpAgentNnEntryJob::operator new(unsigned int, void *);
-// public: void hkEnum<enum hkJobType, unsigned char>::operator=(enum hkJobType);
-// public: int hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::insert(unsigned int, class hkpEntity *);
-// public: class hkpEntity * hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::getWithDefault(unsigned int, class hkpEntity *) const;
-// public: class Dummy * hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::getIterator(void) const;
-// public: class hkpEntity * hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::getValue(class Dummy *) const;
-// public: class Dummy * hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::getNext(class Dummy *) const;
-// public: class hkBool hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::isValid(class Dummy *) const;
-// public: void hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::clear(void);
-// public: hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator>::hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator>::pushBack(class hkpTypedBroadPhaseHandlePair const &);
-// public: void hkPadSpu<class hkpMultiThreadedSimulation *>::operator=(class hkpMultiThreadedSimulation *);
-// public: void hkPadSpu<struct hkpWorldDynamicsStepInfo *>::operator=(struct hkpWorldDynamicsStepInfo *);
-// public: hkLocalArray<class hkBool>::hkLocalArray<class hkBool>(int);
-// public: hkLocalArray<class hkBool>::~hkLocalArray<class hkBool>(void);
-// public: hkLocalArray<struct hkpAgentNnEntry *>::hkLocalArray<struct hkpAgentNnEntry *>(int);
-// public: hkLocalArray<struct hkpAgentNnEntry *>::~hkLocalArray<struct hkpAgentNnEntry *>(void);
-// public: hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator>(void);
-// public: struct hkpIslandsAgentEntriesInfo & hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator>::expandOne(void);
-// public: hkPointerMap<struct hkpAgentNnEntry *, int, struct hkContainerHeapAllocator>::hkPointerMap<struct hkpAgentNnEntry *, int, struct hkContainerHeapAllocator>(void);
-// public: int hkPointerMap<struct hkpAgentNnEntry *, int, struct hkContainerHeapAllocator>::insert(struct hkpAgentNnEntry *, int);
-// public: int hkPointerMap<struct hkpAgentNnEntry *, int, struct hkContainerHeapAllocator>::getWithDefault(struct hkpAgentNnEntry *, int) const;
-// public: hkArray<struct `anonymous namespace'::EntryAndIsland, struct hkContainerHeapAllocator>::hkArray<struct `anonymous namespace'::EntryAndIsland, struct hkContainerHeapAllocator>(void);
-// public: struct `anonymous namespace'::EntryAndIsland & hkArray<struct `anonymous namespace'::EntryAndIsland, struct hkContainerHeapAllocator>::expandOne(void);
-// public: int hkFixedArray<struct hkpAgentNnEntry *>::getSizeDebug(void) const;
-// public: class hkBool hkLocalArray<class hkBool>::wasReallocated(void) const;
-// public: hkArray<class hkBool, struct hkContainerHeapAllocator>::hkArray<class hkBool, struct hkContainerHeapAllocator>(void);
-// public: class hkBool hkLocalArray<struct hkpAgentNnEntry *>::wasReallocated(void) const;
-// public: hkArray<struct hkpAgentNnEntry *, struct hkContainerHeapAllocator>::hkArray<struct hkpAgentNnEntry *, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<class hkpTypedBroadPhaseHandlePair>::hkArrayBase<class hkpTypedBroadPhaseHandlePair>(void);
-// public: class hkpTypedBroadPhaseHandlePair & hkArrayBase<class hkpTypedBroadPhaseHandlePair>::operator[](int);
-// public: int hkArrayBase<class hkpTypedBroadPhaseHandlePair>::getSize(void) const;
-// public: void hkArrayBase<class hkpTypedBroadPhaseHandlePair>::clear(void);
-// public: void hkArrayBase<class hkpTypedBroadPhaseHandlePair>::_pushBack(class hkMemoryAllocator &, class hkpTypedBroadPhaseHandlePair const &);
-// public: class hkpTypedBroadPhaseHandlePair * hkArrayBase<class hkpTypedBroadPhaseHandlePair>::begin(void);
-// public: class hkpTypedBroadPhaseHandlePair * hkArrayBase<class hkpTypedBroadPhaseHandlePair>::end(void);
-// public: hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator>::~hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<class hkpTypedBroadPhaseHandlePair>::~hkArrayBase<class hkpTypedBroadPhaseHandlePair>(void);
-// void hkAlgorithm::swap<class hkpBroadPhaseHandle *>(class hkpBroadPhaseHandle *&, class hkpBroadPhaseHandle *&);
-// void hkAlgorithm::quickSort<class hkpTypedBroadPhaseHandlePair, bool (*)(class hkpTypedBroadPhaseHandlePair const &, class hkpTypedBroadPhaseHandlePair)>(class hkpTypedBroadPhaseHandlePair *, int, bool (*)(class hkpTypedBroadPhaseHandlePair const &, class hkpTypedBroadPhaseHandlePair const &));
-// public: hkArrayBase<class hkBool>::hkArrayBase<class hkBool>(void);
-// public: class hkBool & hkArrayBase<class hkBool>::operator[](int);
-// public: void hkArrayBase<class hkBool>::clear(void);
-// public: void hkArrayBase<class hkBool>::setSizeUnchecked(int);
-// public: class hkBool * hkArrayBase<class hkBool>::begin(void);
-// public: hkArray<class hkBool, struct hkContainerHeapAllocator>::~hkArray<class hkBool, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<class hkBool>::~hkArrayBase<class hkBool>(void);
-// public: hkArrayBase<struct hkpAgentNnEntry *>::hkArrayBase<struct hkpAgentNnEntry *>(void);
-// public: struct hkpAgentNnEntry *const * hkArrayBase<struct hkpAgentNnEntry *>::begin(void) const;
-// public: struct hkpAgentNnEntry ** hkArrayBase<struct hkpAgentNnEntry *>::begin(void);
-// public: hkArrayBase<struct hkpIslandsAgentEntriesInfo>::hkArrayBase<struct hkpIslandsAgentEntriesInfo>(void);
-// public: struct hkpIslandsAgentEntriesInfo & hkArrayBase<struct hkpIslandsAgentEntriesInfo>::operator[](int);
-// public: struct hkpIslandsAgentEntriesInfo & hkArrayBase<struct hkpIslandsAgentEntriesInfo>::back(void);
-// public: int hkArrayBase<struct hkpIslandsAgentEntriesInfo>::getSize(void) const;
-// public: class hkBool hkArrayBase<struct hkpIslandsAgentEntriesInfo>::isEmpty(void) const;
-// public: struct hkpIslandsAgentEntriesInfo & hkArrayBase<struct hkpIslandsAgentEntriesInfo>::_expandOne(class hkMemoryAllocator &);
-// public: struct hkpIslandsAgentEntriesInfo * hkArrayBase<struct hkpIslandsAgentEntriesInfo>::begin(void);
-// public: hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator>::~hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkpIslandsAgentEntriesInfo>::~hkArrayBase<struct hkpIslandsAgentEntriesInfo>(void);
-// public: hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::hkArrayBase<struct `anonymous namespace'::EntryAndIsland>(void);
-// public: struct `anonymous namespace'::EntryAndIsland & hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::operator[](int);
-// public: int hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::getSize(void) const;
-// public: struct `anonymous namespace'::EntryAndIsland & hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::_expandOne(class hkMemoryAllocator &);
-// public: hkArray<struct `anonymous namespace'::EntryAndIsland, struct hkContainerHeapAllocator>::~hkArray<struct `anonymous namespace'::EntryAndIsland, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::~hkArrayBase<struct `anonymous namespace'::EntryAndIsland>(void);
-// class hkpEntity const * hkSelectOther<class hkpEntity const *>(class hkpEntity const *, class hkpEntity const *, class hkpEntity const *);
-// public: struct hkpAgentNnEntry *& hkFixedArray<struct hkpAgentNnEntry *>::operator[](int);
-// public: struct hkpAgentNnEntry ** hkFixedArray<struct hkpAgentNnEntry *>::begin(void);
-// public: hkLocalBuffer<struct hkpAgentNnEntry *>::hkLocalBuffer<struct hkpAgentNnEntry *>(int, char const *);
-// public: hkLocalBuffer<struct hkpAgentNnEntry *>::~hkLocalBuffer<struct hkpAgentNnEntry *>(void);
-// public: class hkpAgentSectorJob & hkFixedArray<class hkpAgentSectorJob>::operator[](int);
-// public: hkLocalBuffer<class hkpAgentSectorJob>::hkLocalBuffer<class hkpAgentSectorJob>(int, char const *);
-// public: hkLocalBuffer<class hkpAgentSectorJob>::~hkLocalBuffer<class hkpAgentSectorJob>(void);
-// class hkBool * hkAllocateStack<class hkBool>(int, char const *);
-// void hkDeallocateStack<class hkBool>(class hkBool *);
-// struct hkpAgentNnEntry ** hkAllocateStack<struct hkpAgentNnEntry *>(int, char const *);
-// void hkDeallocateStack<struct hkpAgentNnEntry *>(struct hkpAgentNnEntry **);
-// public: void hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<class hkBool, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<struct `anonymous namespace'::EntryAndIsland, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// protected: hkFixedArray<struct hkpAgentNnEntry *>::hkFixedArray<struct hkpAgentNnEntry *>(void);
-// public: void hkPadSpu<struct hkpAgentNnEntry **>::operator=(struct hkpAgentNnEntry **);
-// public: struct hkpAgentNnEntry ** hkPadSpu<struct hkpAgentNnEntry **>::val(void) const;
-// public: struct hkpAgentNnEntry ** hkPadSpu<struct hkpAgentNnEntry **>::operator struct hkpAgentNnEntry **(void) const;
-// protected: hkFixedArray<class hkpAgentSectorJob>::hkFixedArray<class hkpAgentSectorJob>(void);
-// public: void hkPadSpu<class hkpAgentSectorJob *>::operator=(class hkpAgentSectorJob *);
-// public: class hkpAgentSectorJob * hkPadSpu<class hkpAgentSectorJob *>::val(void) const;
-// public: class hkpAgentSectorJob * hkPadSpu<class hkpAgentSectorJob *>::operator class hkpAgentSectorJob *(void) const;
-// public: hkPadSpu<struct hkpAgentNnEntry **>::hkPadSpu<struct hkpAgentNnEntry **>(void);
-// public: hkPadSpu<class hkpAgentSectorJob *>::hkPadSpu<class hkpAgentSectorJob *>(void);
-// public: int hkArrayBase<class hkpTypedBroadPhaseHandlePair>::getCapacity(void) const;
-// public: void hkArrayBase<class hkpTypedBroadPhaseHandlePair>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::destruct<class hkpTypedBroadPhaseHandlePair>(class hkpTypedBroadPhaseHandlePair *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::constructWithCopy<class hkpTypedBroadPhaseHandlePair>(class hkpTypedBroadPhaseHandlePair *, int, class hkpTypedBroadPhaseHandlePair const &, struct hkTraitBool<0>);
-// void hkAlgorithm::quickSortRecursive<class hkpTypedBroadPhaseHandlePair, bool (*)(class hkpTypedBroadPhaseHandlePair const &, class hkpTypedBroadPhaseHandlePair)>(class hkpTypedBroadPhaseHandlePair *, int, int, bool (*)(class hkpTypedBroadPhaseHandlePair const &, class hkpTypedBroadPhaseHandlePair const &));
-// public: int hkArrayBase<class hkBool>::getCapacity(void) const;
-// public: void hkArrayBase<class hkBool>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::destruct<class hkBool>(class hkBool *, int, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::construct<class hkBool>(class hkBool *, int, struct hkTraitBool<1>);
-// public: int hkArrayBase<struct hkpIslandsAgentEntriesInfo>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkpIslandsAgentEntriesInfo>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::construct<struct hkpIslandsAgentEntriesInfo>(struct hkpIslandsAgentEntriesInfo *, int, struct hkTraitBool<0>);
-// public: int hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::getCapacity(void) const;
-// public: void hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::construct<struct `anonymous namespace'::EntryAndIsland>(struct `anonymous namespace'::EntryAndIsland *, int, struct hkTraitBool<0>);
-// class hkpAgentSectorJob * hkAllocateStack<class hkpAgentSectorJob>(int, char const *);
-// void hkDeallocateStack<class hkpAgentSectorJob>(class hkpAgentSectorJob *);
-// public: void hkArrayBase<struct hkpIslandsAgentEntriesInfo>::clear(void);
-// public: void hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::clear(void);
-// public: static void hkArrayUtil::destruct<struct hkpIslandsAgentEntriesInfo>(struct hkpIslandsAgentEntriesInfo *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::destruct<struct `anonymous namespace'::EntryAndIsland>(struct `anonymous namespace'::EntryAndIsland *, int, struct hkTraitBool<0>);
-
-//public: static enum hkJobQueue::JobStatus hkpMultiThreadedSimulation::processNextJob(class hkJobQueue &, struct hkJobQueue::JobQueueEntry &)
-//{
-//    mangled_ppc("?processNextJob@hkpMultiThreadedSimulation@@SA?AW4JobStatus@hkJobQueue@@AAV3@AAUJobQueueEntry@3@@Z");
-//};
-
-//public: virtual void hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::addCollisionPair(class hkpTypedBroadPhaseHandlePair &)
-//{
-//    mangled_ppc("?addCollisionPair@MtPhantomBroadPhaseListener@hkpMultiThreadedSimulation@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z");
-//};
-
-//public: virtual void hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::removeCollisionPair(class hkpTypedBroadPhaseHandlePair &)
-//{
-//    mangled_ppc("?removeCollisionPair@MtPhantomBroadPhaseListener@hkpMultiThreadedSimulation@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z");
-//};
-
-//public: virtual void hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::addCollisionPair(class hkpTypedBroadPhaseHandlePair &)
-//{
-//    mangled_ppc("?addCollisionPair@MtEntityEntityBroadPhaseListener@hkpMultiThreadedSimulation@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z");
-//};
-
-//public: virtual void hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::removeCollisionPair(class hkpTypedBroadPhaseHandlePair &)
-//{
-//    mangled_ppc("?removeCollisionPair@MtEntityEntityBroadPhaseListener@hkpMultiThreadedSimulation@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z");
-//};
-
-//public: virtual void hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::addCollisionPair(class hkpTypedBroadPhaseHandlePair &)
-//{
-//    mangled_ppc("?addCollisionPair@MtBroadPhaseBorderListener@hkpMultiThreadedSimulation@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z");
-//};
-
-//public: virtual void hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::removeCollisionPair(class hkpTypedBroadPhaseHandlePair &)
-//{
-//    mangled_ppc("?removeCollisionPair@MtBroadPhaseBorderListener@hkpMultiThreadedSimulation@@UAAXAAVhkpTypedBroadPhaseHandlePair@@@Z");
-//};
-
-//public: hkpMultiThreadedSimulation::hkpMultiThreadedSimulation(class hkpWorld *)
-//{
-//    mangled_ppc("??0hkpMultiThreadedSimulation@@QAA@PAVhkpWorld@@@Z");
-//};
-
-//public: virtual hkpMultiThreadedSimulation::~hkpMultiThreadedSimulation(void)
-//{
-//    mangled_ppc("??1hkpMultiThreadedSimulation@@UAA@XZ");
-//};
-
-//void sortPairList(class hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?sortPairList@@YAXAAV?$hkArray@VhkpTypedBroadPhaseHandlePair@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//bool pairLessThan(class hkpTypedBroadPhaseHandlePair const &, class hkpTypedBroadPhaseHandlePair const &)
-//{
-//    mangled_ppc("?pairLessThan@@YA_NABVhkpTypedBroadPhaseHandlePair@@0@Z");
-//};
-
-//public: enum hkpStepResult hkpMultiThreadedSimulation::stepBeginSt(class hkJobQueue *, float)
-//{
-//    mangled_ppc("?stepBeginSt@hkpMultiThreadedSimulation@@QAA?AW4hkpStepResult@@PAVhkJobQueue@@M@Z");
-//};
-
-//public: enum hkpStepResult hkpMultiThreadedSimulation::finishMtStep(class hkJobQueue *, class hkJobThreadPool *)
-//{
-//    mangled_ppc("?finishMtStep@hkpMultiThreadedSimulation@@QAA?AW4hkpStepResult@@PAVhkJobQueue@@PAVhkJobThreadPool@@@Z");
-//};
-
-//class hkBool less_hkSimulationIslandPtr(class hkpSimulationIsland const *, class hkpSimulationIsland const *)
-//{
-//    mangled_ppc("?less_hkSimulationIslandPtr@@YA?AVhkBool@@PBVhkpSimulationIsland@@0@Z");
-//};
-
-//public: virtual void hkpMultiThreadedSimulation::getMultithreadConfig(struct hkpMultithreadConfig &)
-//{
-//    mangled_ppc("?getMultithreadConfig@hkpMultiThreadedSimulation@@UAAXAAUhkpMultithreadConfig@@@Z");
-//};
-
-//public: virtual void hkpMultiThreadedSimulation::setMultithreadConfig(struct hkpMultithreadConfig const &, class hkJobQueue *)
-//{
-//    mangled_ppc("?setMultithreadConfig@hkpMultiThreadedSimulation@@UAAXABUhkpMultithreadConfig@@PAVhkJobQueue@@@Z");
-//};
-
-//public: virtual void hkpMultiThreadedSimulation::assertThereIsNoCollisionInformationForAgent(struct hkpAgentNnEntry *)
-//{
-//    mangled_ppc("?assertThereIsNoCollisionInformationForAgent@hkpMultiThreadedSimulation@@UAAXPAUhkpAgentNnEntry@@@Z");
-//};
-
-//public: virtual void hkpMultiThreadedSimulation::assertThereIsNoCollisionInformationForEntities(class hkpEntity **, int, class hkpWorld *)
-//{
-//    mangled_ppc("?assertThereIsNoCollisionInformationForEntities@hkpMultiThreadedSimulation@@UAAXPAPAVhkpEntity@@HPAVhkpWorld@@@Z");
-//};
-
-//protected: virtual void hkpMultiThreadedSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(class hkpEntity **, int, struct hkpProcessCollisionInput const &, class hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly@hkpMultiThreadedSimulation@@MAAXPAPAVhkpEntity@@HABUhkpProcessCollisionInput@@AAV?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//protected: virtual void hkpMultiThreadedSimulation::collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly(struct hkpProcessCollisionInput const &, class hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly@hkpMultiThreadedSimulation@@MAAXABUhkpProcessCollisionInput@@AAV?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//struct hkpIslandsAgentEntriesInfo & getIslandEntriesInfo(class hkpSimulationIsland *, class hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?getIslandEntriesInfo@@YAAAUhkpIslandsAgentEntriesInfo@@PAVhkpSimulationIsland@@AAV?$hkArray@UhkpIslandsAgentEntriesInfo@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//public: void hkpMultiThreadedSimulation::processAgentNnEntries(struct hkpAgentNnEntry **, int, struct hkpProcessCollisionInput const &, class hkpSimulationIsland *, class hkBool)
-//{
-//    mangled_ppc("?processAgentNnEntries@hkpMultiThreadedSimulation@@QAAXPAPAUhkpAgentNnEntry@@HABUhkpProcessCollisionInput@@PAVhkpSimulationIsland@@VhkBool@@@Z");
-//};
-
-//public: void hkpMultiThreadedSimulation::processAgentNnEntriesFromMultipleIslands(struct hkpAgentNnEntry **, int, struct hkpIslandsAgentEntriesInfo *, int, struct hkpProcessCollisionInput const &, class hkBool)
-//{
-//    mangled_ppc("?processAgentNnEntriesFromMultipleIslands@hkpMultiThreadedSimulation@@QAAXPAPAUhkpAgentNnEntry@@HPAUhkpIslandsAgentEntriesInfo@@HABUhkpProcessCollisionInput@@VhkBool@@@Z");
-//};
-
-//public: class hkpTypedBroadPhaseHandle * hkpTypedBroadPhaseHandlePair::getElementA(void) const
-//{
-//    mangled_ppc("?getElementA@hkpTypedBroadPhaseHandlePair@@QBAPAVhkpTypedBroadPhaseHandle@@XZ");
-//};
-
-//public: class hkpTypedBroadPhaseHandle * hkpTypedBroadPhaseHandlePair::getElementB(void) const
-//{
-//    mangled_ppc("?getElementB@hkpTypedBroadPhaseHandlePair@@QBAPAVhkpTypedBroadPhaseHandle@@XZ");
-//};
-
-//public: class hkpWorld * hkpSimulation::getWorld(void)
-//{
-//    mangled_ppc("?getWorld@hkpSimulation@@QAAPAVhkpWorld@@XZ");
-//};
-
-//struct hkpAgentNnEntry * addAgentHelperFunc(class hkpLinkedCollidable *, class hkpLinkedCollidable *, struct hkpProcessCollisionInput const *)
-//{
-//    mangled_ppc("?addAgentHelperFunc@@YAPAUhkpAgentNnEntry@@PAVhkpLinkedCollidable@@0PBUhkpProcessCollisionInput@@@Z");
-//};
-
-//public: hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::MtEntityEntityBroadPhaseListener(void)
-//{
-//    mangled_ppc("??0MtEntityEntityBroadPhaseListener@hkpMultiThreadedSimulation@@QAA@XZ");
-//};
-
-//public: hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::MtPhantomBroadPhaseListener(void)
-//{
-//    mangled_ppc("??0MtPhantomBroadPhaseListener@hkpMultiThreadedSimulation@@QAA@XZ");
-//};
-
-//public: hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::MtBroadPhaseBorderListener(void)
-//{
-//    mangled_ppc("??0MtBroadPhaseBorderListener@hkpMultiThreadedSimulation@@QAA@XZ");
-//};
-
-//merged_8468AB30
-//{
-//    mangled_ppc("merged_8468AB30");
-//};
-
-//merged_8468AB78
-//{
-//    mangled_ppc("merged_8468AB78");
-//};
-
-//merged_8468ABC0
-//{
-//    mangled_ppc("merged_8468ABC0");
-//};
-
-//public: virtual hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::~MtEntityEntityBroadPhaseListener(void)
-//{
-//    mangled_ppc("??1MtEntityEntityBroadPhaseListener@hkpMultiThreadedSimulation@@UAA@XZ");
-//};
-
-//public: virtual hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::~MtPhantomBroadPhaseListener(void)
-//{
-//    mangled_ppc("??1MtPhantomBroadPhaseListener@hkpMultiThreadedSimulation@@UAA@XZ");
-//};
-
-//public: virtual hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::~MtBroadPhaseBorderListener(void)
-//{
-//    mangled_ppc("??1MtBroadPhaseBorderListener@hkpMultiThreadedSimulation@@UAA@XZ");
-//};
-
-//merged_8468AC80
-//{
-//    mangled_ppc("merged_8468AC80");
-//};
-
-//class hkpRigidBody * hkGetRigidBodyUnchecked(class hkpCollidable const *)
-//{
-//    mangled_ppc("?hkGetRigidBodyUnchecked@@YAPAVhkpRigidBody@@PBVhkpCollidable@@@Z");
-//};
-
-//public: void hkpSimulationIsland::markAllEntitiesReadOnly(void) const
-//{
-//    mangled_ppc("?markAllEntitiesReadOnly@hkpSimulationIsland@@QBAXXZ");
-//};
-
-//public: hkpIntegrateJob::hkpIntegrateJob(int)
-//{
-//    mangled_ppc("??0hkpIntegrateJob@@QAA@H@Z");
-//};
-
-//public: hkpDynamicsJob::hkpDynamicsJob(enum hkpDynamicsJob::JobSubType, unsigned short, enum hkpDynamicsJob::NoJob, enum hkJobSpuType)
-//{
-//    mangled_ppc("??0hkpDynamicsJob@@QAA@W4JobSubType@0@GW4NoJob@0@W4hkJobSpuType@@@Z");
-//};
-
-//public: void hkpSimulationIsland::unmarkAllEntitiesReadOnly(void) const
-//{
-//    mangled_ppc("?unmarkAllEntitiesReadOnly@hkpSimulationIsland@@QBAXXZ");
-//};
-
-//void hkCpuProcessAgentHelperFunc(struct hkpAgentNnEntry *, struct hkpProcessCollisionInput const &, struct hkpProcessCollisionOutput &, class hkpMultiThreadedSimulation *)
-//{
-//    mangled_ppc("?hkCpuProcessAgentHelperFunc@@YAXPAUhkpAgentNnEntry@@ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@PAVhkpMultiThreadedSimulation@@@Z");
-//};
-
-//public: class hkBool hkpProcessCollisionData::hasToi(void) const
-//{
-//    mangled_ppc("?hasToi@hkpProcessCollisionData@@QBA?AVhkBool@@XZ");
-//};
-
-//public: static void * hkpIslandsAgentEntriesInfo::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkpIslandsAgentEntriesInfo@@SAPAXIPAX@Z");
-//};
-
-//public: hkpIslandsAgentEntriesInfo::hkpIslandsAgentEntriesInfo(void)
-//{
-//    mangled_ppc("??0hkpIslandsAgentEntriesInfo@@QAA@XZ");
-//};
-
-//public: hkPointerMap<struct hkpAgentNnEntry *, int, struct hkContainerHeapAllocator>::~hkPointerMap<struct hkpAgentNnEntry *, int, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkPointerMap@PAUhkpAgentNnEntry@@HUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkpAgentNnEntryJob::hkpAgentNnEntryJob(class hkStepInfo const &, struct hkpAgentNnEntry *const *, int, int, class hkBool)
-//{
-//    mangled_ppc("??0hkpAgentNnEntryJob@@QAA@ABVhkStepInfo@@PBQAUhkpAgentNnEntry@@HHVhkBool@@@Z");
-//};
-
-//public: hkpAgentBaseJob::hkpAgentBaseJob(enum hkpDynamicsJob::NoJob, unsigned short, class hkStepInfo const &, void *const *, int, int, enum hkpDynamicsJob::JobSubType)
-//{
-//    mangled_ppc("??0hkpAgentBaseJob@@QAA@W4NoJob@hkpDynamicsJob@@GABVhkStepInfo@@PBQAXHHW4JobSubType@2@@Z");
-//};
-
-//public: hkpPostCollideJob::hkpPostCollideJob(class hkpAgentBaseJob const &)
-//{
-//    mangled_ppc("??0hkpPostCollideJob@@QAA@ABVhkpAgentBaseJob@@@Z");
-//};
-
-//public: hkpDynamicsJob::hkpDynamicsJob(enum hkpDynamicsJob::JobSubType, unsigned short, class hkpDynamicsJob const &, enum hkJobSpuType)
-//{
-//    mangled_ppc("??0hkpDynamicsJob@@QAA@W4JobSubType@0@GABV0@W4hkJobSpuType@@@Z");
-//};
-
-//public: static void * hkpAgentNnEntryJob::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkpAgentNnEntryJob@@SAPAXIPAX@Z");
-//};
-
-//public: void hkEnum<enum hkJobType, unsigned char>::operator=(enum hkJobType)
-//{
-//    mangled_ppc("??4?$hkEnum@W4hkJobType@@E@@QAAXW4hkJobType@@@Z");
-//};
-
-//public: int hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::insert(unsigned int, class hkpEntity *)
-//{
-//    mangled_ppc("?insert@?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@QAAHIPAVhkpEntity@@@Z");
-//};
-
-//public: class hkpEntity * hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::getWithDefault(unsigned int, class hkpEntity *) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@QBAPAVhkpEntity@@IPAV2@@Z");
-//};
-
-//public: class Dummy * hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::getIterator(void) const
-//{
-//    mangled_ppc("?getIterator@?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@QBAPAVDummy@@XZ");
-//};
-
-//public: class hkpEntity * hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::getValue(class Dummy *) const
-//{
-//    mangled_ppc("?getValue@?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@QBAPAVhkpEntity@@PAVDummy@@@Z");
-//};
-
-//public: class Dummy * hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::getNext(class Dummy *) const
-//{
-//    mangled_ppc("?getNext@?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@QBAPAVDummy@@PAV2@@Z");
-//};
-
-//public: class hkBool hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
-
-//public: void hkPointerMap<unsigned int, class hkpEntity *, struct hkContainerHeapAllocator>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator>::hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@VhkpTypedBroadPhaseHandlePair@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator>::pushBack(class hkpTypedBroadPhaseHandlePair const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@VhkpTypedBroadPhaseHandlePair@@UhkContainerHeapAllocator@@@@QAAXABVhkpTypedBroadPhaseHandlePair@@@Z");
-//};
-
-//public: void hkPadSpu<class hkpMultiThreadedSimulation *>::operator=(class hkpMultiThreadedSimulation *)
-//{
-//    mangled_ppc("??4?$hkPadSpu@PAVhkpMultiThreadedSimulation@@@@QAAXPAVhkpMultiThreadedSimulation@@@Z");
-//};
-
-//public: void hkPadSpu<struct hkpWorldDynamicsStepInfo *>::operator=(struct hkpWorldDynamicsStepInfo *)
-//{
-//    mangled_ppc("??4?$hkPadSpu@PAUhkpWorldDynamicsStepInfo@@@@QAAXPAUhkpWorldDynamicsStepInfo@@@Z");
-//};
-
-//public: hkLocalArray<class hkBool>::hkLocalArray<class hkBool>(int)
-//{
-//    mangled_ppc("??0?$hkLocalArray@VhkBool@@@@QAA@H@Z");
-//};
-
-//public: hkLocalArray<class hkBool>::~hkLocalArray<class hkBool>(void)
-//{
-//    mangled_ppc("??1?$hkLocalArray@VhkBool@@@@QAA@XZ");
-//};
-
-//public: hkLocalArray<struct hkpAgentNnEntry *>::hkLocalArray<struct hkpAgentNnEntry *>(int)
-//{
-//    mangled_ppc("??0?$hkLocalArray@PAUhkpAgentNnEntry@@@@QAA@H@Z");
-//};
-
-//public: hkLocalArray<struct hkpAgentNnEntry *>::~hkLocalArray<struct hkpAgentNnEntry *>(void)
-//{
-//    mangled_ppc("??1?$hkLocalArray@PAUhkpAgentNnEntry@@@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UhkpIslandsAgentEntriesInfo@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: struct hkpIslandsAgentEntriesInfo & hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@UhkpIslandsAgentEntriesInfo@@UhkContainerHeapAllocator@@@@QAAAAUhkpIslandsAgentEntriesInfo@@XZ");
-//};
-
-//public: hkPointerMap<struct hkpAgentNnEntry *, int, struct hkContainerHeapAllocator>::hkPointerMap<struct hkpAgentNnEntry *, int, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkPointerMap@PAUhkpAgentNnEntry@@HUhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: int hkPointerMap<struct hkpAgentNnEntry *, int, struct hkContainerHeapAllocator>::insert(struct hkpAgentNnEntry *, int)
-//{
-//    mangled_ppc("?insert@?$hkPointerMap@PAUhkpAgentNnEntry@@HUhkContainerHeapAllocator@@@@QAAHPAUhkpAgentNnEntry@@H@Z");
-//};
-
-//public: int hkPointerMap<struct hkpAgentNnEntry *, int, struct hkContainerHeapAllocator>::getWithDefault(struct hkpAgentNnEntry *, int) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkPointerMap@PAUhkpAgentNnEntry@@HUhkContainerHeapAllocator@@@@QBAHPAUhkpAgentNnEntry@@H@Z");
-//};
-
-//public: hkArray<struct `anonymous namespace'::EntryAndIsland, struct hkContainerHeapAllocator>::hkArray<struct `anonymous namespace'::EntryAndIsland, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UEntryAndIsland@?A0x6f93e410@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: struct `anonymous namespace'::EntryAndIsland & hkArray<struct `anonymous namespace'::EntryAndIsland, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@UEntryAndIsland@?A0x6f93e410@@UhkContainerHeapAllocator@@@@QAAAAUEntryAndIsland@?A0x6f93e410@@XZ");
-//};
-
-//public: int hkFixedArray<struct hkpAgentNnEntry *>::getSizeDebug(void) const
-//{
-//    mangled_ppc("?getSizeDebug@?$hkFixedArray@PAUhkpAgentNnEntry@@@@QBAHXZ");
-//};
-
-//public: class hkBool hkLocalArray<class hkBool>::wasReallocated(void) const
-//{
-//    mangled_ppc("?wasReallocated@?$hkLocalArray@VhkBool@@@@QBA?AVhkBool@@XZ");
-//};
-
-//public: hkArray<class hkBool, struct hkContainerHeapAllocator>::hkArray<class hkBool, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@VhkBool@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: class hkBool hkLocalArray<struct hkpAgentNnEntry *>::wasReallocated(void) const
-//{
-//    mangled_ppc("?wasReallocated@?$hkLocalArray@PAUhkpAgentNnEntry@@@@QBA?AVhkBool@@XZ");
-//};
-
-//public: hkArray<struct hkpAgentNnEntry *, struct hkContainerHeapAllocator>::hkArray<struct hkpAgentNnEntry *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@PAUhkpAgentNnEntry@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<class hkpTypedBroadPhaseHandlePair>::hkArrayBase<class hkpTypedBroadPhaseHandlePair>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@VhkpTypedBroadPhaseHandlePair@@@@QAA@XZ");
-//};
-
-//public: class hkpTypedBroadPhaseHandlePair & hkArrayBase<class hkpTypedBroadPhaseHandlePair>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@VhkpTypedBroadPhaseHandlePair@@@@QAAAAVhkpTypedBroadPhaseHandlePair@@H@Z");
-//};
-
-//public: int hkArrayBase<class hkpTypedBroadPhaseHandlePair>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@VhkpTypedBroadPhaseHandlePair@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkpTypedBroadPhaseHandlePair>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@VhkpTypedBroadPhaseHandlePair@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<class hkpTypedBroadPhaseHandlePair>::_pushBack(class hkMemoryAllocator &, class hkpTypedBroadPhaseHandlePair const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@VhkpTypedBroadPhaseHandlePair@@@@QAAXAAVhkMemoryAllocator@@ABVhkpTypedBroadPhaseHandlePair@@@Z");
-//};
-
-//public: class hkpTypedBroadPhaseHandlePair * hkArrayBase<class hkpTypedBroadPhaseHandlePair>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@VhkpTypedBroadPhaseHandlePair@@@@QAAPAVhkpTypedBroadPhaseHandlePair@@XZ");
-//};
-
-//public: class hkpTypedBroadPhaseHandlePair * hkArrayBase<class hkpTypedBroadPhaseHandlePair>::end(void)
-//{
-//    mangled_ppc("?end@?$hkArrayBase@VhkpTypedBroadPhaseHandlePair@@@@QAAPAVhkpTypedBroadPhaseHandlePair@@XZ");
-//};
-
-//public: hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator>::~hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@VhkpTypedBroadPhaseHandlePair@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<class hkpTypedBroadPhaseHandlePair>::~hkArrayBase<class hkpTypedBroadPhaseHandlePair>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@VhkpTypedBroadPhaseHandlePair@@@@QAA@XZ");
-//};
-
-//void hkAlgorithm::swap<class hkpBroadPhaseHandle *>(class hkpBroadPhaseHandle *&, class hkpBroadPhaseHandle *&)
-//{
-//    mangled_ppc("??$swap@PAVhkpBroadPhaseHandle@@@hkAlgorithm@@YAXAAPAVhkpBroadPhaseHandle@@0@Z");
-//};
-
-//void hkAlgorithm::quickSort<class hkpTypedBroadPhaseHandlePair, bool (*)(class hkpTypedBroadPhaseHandlePair const &, class hkpTypedBroadPhaseHandlePair)>(class hkpTypedBroadPhaseHandlePair *, int, bool (*)(class hkpTypedBroadPhaseHandlePair const &, class hkpTypedBroadPhaseHandlePair const &))
-//{
-//    mangled_ppc("??$quickSort@VhkpTypedBroadPhaseHandlePair@@P6A_NABV1@0@Z@hkAlgorithm@@YAXPAVhkpTypedBroadPhaseHandlePair@@HP6A_NABV1@1@Z@Z");
-//};
-
-//public: hkArrayBase<class hkBool>::hkArrayBase<class hkBool>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@VhkBool@@@@QAA@XZ");
-//};
-
-//public: class hkBool & hkArrayBase<class hkBool>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@VhkBool@@@@QAAAAVhkBool@@H@Z");
-//};
-
-//public: void hkArrayBase<class hkBool>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@VhkBool@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<class hkBool>::setSizeUnchecked(int)
-//{
-//    mangled_ppc("?setSizeUnchecked@?$hkArrayBase@VhkBool@@@@QAAXH@Z");
-//};
-
-//public: class hkBool * hkArrayBase<class hkBool>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@VhkBool@@@@QAAPAVhkBool@@XZ");
-//};
-
-//public: hkArray<class hkBool, struct hkContainerHeapAllocator>::~hkArray<class hkBool, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@VhkBool@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<class hkBool>::~hkArrayBase<class hkBool>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@VhkBool@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkpAgentNnEntry *>::hkArrayBase<struct hkpAgentNnEntry *>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAA@XZ");
-//};
-
-//public: struct hkpAgentNnEntry *const * hkArrayBase<struct hkpAgentNnEntry *>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QBAPBQAUhkpAgentNnEntry@@XZ");
-//};
-
-//public: struct hkpAgentNnEntry ** hkArrayBase<struct hkpAgentNnEntry *>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAAPAPAUhkpAgentNnEntry@@XZ");
-//};
-
-//public: hkArrayBase<struct hkpIslandsAgentEntriesInfo>::hkArrayBase<struct hkpIslandsAgentEntriesInfo>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UhkpIslandsAgentEntriesInfo@@@@QAA@XZ");
-//};
-
-//public: struct hkpIslandsAgentEntriesInfo & hkArrayBase<struct hkpIslandsAgentEntriesInfo>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UhkpIslandsAgentEntriesInfo@@@@QAAAAUhkpIslandsAgentEntriesInfo@@H@Z");
-//};
-
-//public: struct hkpIslandsAgentEntriesInfo & hkArrayBase<struct hkpIslandsAgentEntriesInfo>::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@UhkpIslandsAgentEntriesInfo@@@@QAAAAUhkpIslandsAgentEntriesInfo@@XZ");
-//};
-
-//public: int hkArrayBase<struct hkpIslandsAgentEntriesInfo>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UhkpIslandsAgentEntriesInfo@@@@QBAHXZ");
-//};
-
-//public: class hkBool hkArrayBase<struct hkpIslandsAgentEntriesInfo>::isEmpty(void) const
-//{
-//    mangled_ppc("?isEmpty@?$hkArrayBase@UhkpIslandsAgentEntriesInfo@@@@QBA?AVhkBool@@XZ");
-//};
-
-//public: struct hkpIslandsAgentEntriesInfo & hkArrayBase<struct hkpIslandsAgentEntriesInfo>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UhkpIslandsAgentEntriesInfo@@@@QAAAAUhkpIslandsAgentEntriesInfo@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: struct hkpIslandsAgentEntriesInfo * hkArrayBase<struct hkpIslandsAgentEntriesInfo>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@UhkpIslandsAgentEntriesInfo@@@@QAAPAUhkpIslandsAgentEntriesInfo@@XZ");
-//};
-
-//public: hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator>::~hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UhkpIslandsAgentEntriesInfo@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkpIslandsAgentEntriesInfo>::~hkArrayBase<struct hkpIslandsAgentEntriesInfo>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UhkpIslandsAgentEntriesInfo@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::hkArrayBase<struct `anonymous namespace'::EntryAndIsland>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UEntryAndIsland@?A0x6f93e410@@@@QAA@XZ");
-//};
-
-//public: struct `anonymous namespace'::EntryAndIsland & hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UEntryAndIsland@?A0x6f93e410@@@@QAAAAUEntryAndIsland@?A0x6f93e410@@H@Z");
-//};
-
-//public: int hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UEntryAndIsland@?A0x6f93e410@@@@QBAHXZ");
-//};
-
-//public: struct `anonymous namespace'::EntryAndIsland & hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UEntryAndIsland@?A0x6f93e410@@@@QAAAAUEntryAndIsland@?A0x6f93e410@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: hkArray<struct `anonymous namespace'::EntryAndIsland, struct hkContainerHeapAllocator>::~hkArray<struct `anonymous namespace'::EntryAndIsland, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UEntryAndIsland@?A0x6f93e410@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::~hkArrayBase<struct `anonymous namespace'::EntryAndIsland>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UEntryAndIsland@?A0x6f93e410@@@@QAA@XZ");
-//};
-
-//class hkpEntity const * hkSelectOther<class hkpEntity const *>(class hkpEntity const *, class hkpEntity const *, class hkpEntity const *)
-//{
-//    mangled_ppc("??$hkSelectOther@PBVhkpEntity@@@@YAPBVhkpEntity@@PBV0@00@Z");
-//};
-
-//public: struct hkpAgentNnEntry *& hkFixedArray<struct hkpAgentNnEntry *>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkFixedArray@PAUhkpAgentNnEntry@@@@QAAAAPAUhkpAgentNnEntry@@H@Z");
-//};
-
-//public: struct hkpAgentNnEntry ** hkFixedArray<struct hkpAgentNnEntry *>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkFixedArray@PAUhkpAgentNnEntry@@@@QAAPAPAUhkpAgentNnEntry@@XZ");
-//};
-
-//public: hkLocalBuffer<struct hkpAgentNnEntry *>::hkLocalBuffer<struct hkpAgentNnEntry *>(int, char const *)
-//{
-//    mangled_ppc("??0?$hkLocalBuffer@PAUhkpAgentNnEntry@@@@QAA@HPBD@Z");
-//};
-
-//public: hkLocalBuffer<struct hkpAgentNnEntry *>::~hkLocalBuffer<struct hkpAgentNnEntry *>(void)
-//{
-//    mangled_ppc("??1?$hkLocalBuffer@PAUhkpAgentNnEntry@@@@QAA@XZ");
-//};
-
-//public: class hkpAgentSectorJob & hkFixedArray<class hkpAgentSectorJob>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkFixedArray@VhkpAgentSectorJob@@@@QAAAAVhkpAgentSectorJob@@H@Z");
-//};
-
-//public: hkLocalBuffer<class hkpAgentSectorJob>::hkLocalBuffer<class hkpAgentSectorJob>(int, char const *)
-//{
-//    mangled_ppc("??0?$hkLocalBuffer@VhkpAgentSectorJob@@@@QAA@HPBD@Z");
-//};
-
-//public: hkLocalBuffer<class hkpAgentSectorJob>::~hkLocalBuffer<class hkpAgentSectorJob>(void)
-//{
-//    mangled_ppc("??1?$hkLocalBuffer@VhkpAgentSectorJob@@@@QAA@XZ");
-//};
-
-//class hkBool * hkAllocateStack<class hkBool>(int, char const *)
-//{
-//    mangled_ppc("??$hkAllocateStack@VhkBool@@@@YAPAVhkBool@@HPBD@Z");
-//};
-
-//void hkDeallocateStack<class hkBool>(class hkBool *)
-//{
-//    mangled_ppc("??$hkDeallocateStack@VhkBool@@@@YAXPAVhkBool@@@Z");
-//};
-
-//struct hkpAgentNnEntry ** hkAllocateStack<struct hkpAgentNnEntry *>(int, char const *)
-//{
-//    mangled_ppc("??$hkAllocateStack@PAUhkpAgentNnEntry@@@@YAPAPAUhkpAgentNnEntry@@HPBD@Z");
-//};
-
-//void hkDeallocateStack<struct hkpAgentNnEntry *>(struct hkpAgentNnEntry **)
-//{
-//    mangled_ppc("??$hkDeallocateStack@PAUhkpAgentNnEntry@@@@YAXPAPAUhkpAgentNnEntry@@@Z");
-//};
-
-//public: void hkArray<class hkpTypedBroadPhaseHandlePair, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@VhkpTypedBroadPhaseHandlePair@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<class hkBool, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@VhkBool@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<struct hkpIslandsAgentEntriesInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UhkpIslandsAgentEntriesInfo@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<struct `anonymous namespace'::EntryAndIsland, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UEntryAndIsland@?A0x6f93e410@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//protected: hkFixedArray<struct hkpAgentNnEntry *>::hkFixedArray<struct hkpAgentNnEntry *>(void)
-//{
-//    mangled_ppc("??0?$hkFixedArray@PAUhkpAgentNnEntry@@@@IAA@XZ");
-//};
-
-//public: void hkPadSpu<struct hkpAgentNnEntry **>::operator=(struct hkpAgentNnEntry **)
-//{
-//    mangled_ppc("??4?$hkPadSpu@PAPAUhkpAgentNnEntry@@@@QAAXPAPAUhkpAgentNnEntry@@@Z");
-//};
-
-//public: struct hkpAgentNnEntry ** hkPadSpu<struct hkpAgentNnEntry **>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkPadSpu@PAPAUhkpAgentNnEntry@@@@QBAPAPAUhkpAgentNnEntry@@XZ");
-//};
-
-//public: struct hkpAgentNnEntry ** hkPadSpu<struct hkpAgentNnEntry **>::operator struct hkpAgentNnEntry **(void) const
-//{
-//    mangled_ppc("??B?$hkPadSpu@PAPAUhkpAgentNnEntry@@@@QBAPAPAUhkpAgentNnEntry@@XZ");
-//};
-
-//protected: hkFixedArray<class hkpAgentSectorJob>::hkFixedArray<class hkpAgentSectorJob>(void)
-//{
-//    mangled_ppc("??0?$hkFixedArray@VhkpAgentSectorJob@@@@IAA@XZ");
-//};
-
-//public: void hkPadSpu<class hkpAgentSectorJob *>::operator=(class hkpAgentSectorJob *)
-//{
-//    mangled_ppc("??4?$hkPadSpu@PAVhkpAgentSectorJob@@@@QAAXPAVhkpAgentSectorJob@@@Z");
-//};
-
-//public: class hkpAgentSectorJob * hkPadSpu<class hkpAgentSectorJob *>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkPadSpu@PAVhkpAgentSectorJob@@@@QBAPAVhkpAgentSectorJob@@XZ");
-//};
-
-//public: class hkpAgentSectorJob * hkPadSpu<class hkpAgentSectorJob *>::operator class hkpAgentSectorJob *(void) const
-//{
-//    mangled_ppc("??B?$hkPadSpu@PAVhkpAgentSectorJob@@@@QBAPAVhkpAgentSectorJob@@XZ");
-//};
-
-//public: hkPadSpu<struct hkpAgentNnEntry **>::hkPadSpu<struct hkpAgentNnEntry **>(void)
-//{
-//    mangled_ppc("??0?$hkPadSpu@PAPAUhkpAgentNnEntry@@@@QAA@XZ");
-//};
-
-//public: hkPadSpu<class hkpAgentSectorJob *>::hkPadSpu<class hkpAgentSectorJob *>(void)
-//{
-//    mangled_ppc("??0?$hkPadSpu@PAVhkpAgentSectorJob@@@@QAA@XZ");
-//};
-
-//public: int hkArrayBase<class hkpTypedBroadPhaseHandlePair>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@VhkpTypedBroadPhaseHandlePair@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkpTypedBroadPhaseHandlePair>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@VhkpTypedBroadPhaseHandlePair@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<class hkpTypedBroadPhaseHandlePair>(class hkpTypedBroadPhaseHandlePair *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@VhkpTypedBroadPhaseHandlePair@@@hkArrayUtil@@SAXPAVhkpTypedBroadPhaseHandlePair@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<class hkpTypedBroadPhaseHandlePair>(class hkpTypedBroadPhaseHandlePair *, int, class hkpTypedBroadPhaseHandlePair const &, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$constructWithCopy@VhkpTypedBroadPhaseHandlePair@@@hkArrayUtil@@SAXPAVhkpTypedBroadPhaseHandlePair@@HABV1@U?$hkTraitBool@$0A@@@@Z");
-//};
-
-//void hkAlgorithm::quickSortRecursive<class hkpTypedBroadPhaseHandlePair, bool (*)(class hkpTypedBroadPhaseHandlePair const &, class hkpTypedBroadPhaseHandlePair)>(class hkpTypedBroadPhaseHandlePair *, int, int, bool (*)(class hkpTypedBroadPhaseHandlePair const &, class hkpTypedBroadPhaseHandlePair const &))
-//{
-//    mangled_ppc("??$quickSortRecursive@VhkpTypedBroadPhaseHandlePair@@P6A_NABV1@0@Z@hkAlgorithm@@YAXPAVhkpTypedBroadPhaseHandlePair@@HHP6A_NABV1@1@Z@Z");
-//};
-
-//public: int hkArrayBase<class hkBool>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@VhkBool@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkBool>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@VhkBool@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<class hkBool>(class hkBool *, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@VhkBool@@@hkArrayUtil@@SAXPAVhkBool@@HU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<class hkBool>(class hkBool *, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$construct@VhkBool@@@hkArrayUtil@@SAXPAVhkBool@@HU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: int hkArrayBase<struct hkpIslandsAgentEntriesInfo>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UhkpIslandsAgentEntriesInfo@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkpIslandsAgentEntriesInfo>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UhkpIslandsAgentEntriesInfo@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkpIslandsAgentEntriesInfo>(struct hkpIslandsAgentEntriesInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UhkpIslandsAgentEntriesInfo@@@hkArrayUtil@@SAXPAUhkpIslandsAgentEntriesInfo@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: int hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UEntryAndIsland@?A0x6f93e410@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UEntryAndIsland@?A0x6f93e410@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct `anonymous namespace'::EntryAndIsland>(struct `anonymous namespace'::EntryAndIsland *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UEntryAndIsland@?A0x6f93e410@@@hkArrayUtil@@SAXPAUEntryAndIsland@?A0x6f93e410@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//class hkpAgentSectorJob * hkAllocateStack<class hkpAgentSectorJob>(int, char const *)
-//{
-//    mangled_ppc("??$hkAllocateStack@VhkpAgentSectorJob@@@@YAPAVhkpAgentSectorJob@@HPBD@Z");
-//};
-
-//void hkDeallocateStack<class hkpAgentSectorJob>(class hkpAgentSectorJob *)
-//{
-//    mangled_ppc("??$hkDeallocateStack@VhkpAgentSectorJob@@@@YAXPAVhkpAgentSectorJob@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkpIslandsAgentEntriesInfo>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UhkpIslandsAgentEntriesInfo@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct `anonymous namespace'::EntryAndIsland>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UEntryAndIsland@?A0x6f93e410@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkpIslandsAgentEntriesInfo>(struct hkpIslandsAgentEntriesInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UhkpIslandsAgentEntriesInfo@@@hkArrayUtil@@SAXPAUhkpIslandsAgentEntriesInfo@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct `anonymous namespace'::EntryAndIsland>(struct `anonymous namespace'::EntryAndIsland *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UEntryAndIsland@?A0x6f93e410@@@hkArrayUtil@@SAXPAUEntryAndIsland@?A0x6f93e410@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
+hkJobQueue::JobStatus hkpMultiThreadedSimulation::processNextJob(
+    hkJobQueue & jobQueue,
+    hkJobQueue::JobQueueEntry & jobQueueEntry)
+{
+    hkpDynamicsJob & dynamicsJob = reinterpret_cast<hkpDynamicsJob &>(jobQueueEntry);
+    hkJobQueue::JobStatus jobStatus;
+    switch (dynamicsJob.m_jobSubType)
+    {
+    case hkpDynamicsJob::DYNAMICS_JOB_INTEGRATE:
+        jobStatus = integrateJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_BUILD_ACCUMULATORS:
+        jobStatus = hkCpuBuildAccumulatorsJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_FIRE_JACOBIAN_SETUP_CALLBACK:
+        jobStatus = hkpSingleThreadedJobsOnIsland::cpuFireJacobianSetupCallbackJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_BUILD_JACOBIANS:
+        jobStatus = hkCpuBuildJacobiansJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_SOLVE_CONSTRAINTS:
+        jobStatus = hkCpuSolveConstraintsJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_SOLVE_APPLY_GRAVITY:
+        jobStatus = hkCpuSolveApplyGravityJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_SOLVE_CONSTRAINT_BATCH:
+        jobStatus = hkCpuSolveConstraintBatchJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_SOLVE_INTEGRATE_VELOCITIES:
+        jobStatus = hkCpuSolveIntegrateVelocitiesJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_SOLVE_EXPORT_RESULTS:
+        jobStatus = hkCpuSolveExportResultsJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_INTEGRATE_MOTION:
+        jobStatus = hkCpuIntegrateMotionJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_SPLIT_ISLAND:
+        jobStatus = hkCpuSplitSimulationIslandJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_BROAD_PHASE:
+        jobStatus = hkpSingleThreadedJobsOnIsland::cpuBroadPhaseJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_AGENT_SECTOR:
+    case hkpDynamicsJob::DYNAMICS_JOB_AGENT_NN_ENTRY:
+        jobStatus = hkCpuAgentSectorJob(*dynamicsJob.m_simulation, jobQueue, jobQueueEntry);
+        break;
+    case hkpDynamicsJob::DYNAMICS_JOB_POST_COLLIDE:
+        jobStatus = hkCpuPostCollideJob(*dynamicsJob.m_simulation, &jobQueue, jobQueueEntry);
+        break;
+    default:
+#line 213
+        HK_ASSERT2(0xafe1a256, 0, "Internal error - unknown job type");
+        jobStatus = hkJobQueue::NO_JOBS_AVAILABLE;
+        break;
+    }
+    return jobStatus;
+}
+
+void hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::addCollisionPair(hkpTypedBroadPhaseHandlePair & pair)
+{
+    if (pair.getElementA()->getType() == hkpWorldObject::BROAD_PHASE_PHANTOM)
+    {
+        hkpCollidable * collA = static_cast<hkpCollidable *>(pair.m_a->getOwner());
+        hkpCollidable * collB = static_cast<hkpCollidable *>(pair.m_b->getOwner());
+        hkpPhantom * phantom = static_cast<hkpPhantom *>(collA->getOwner());
+        phantom->markForWrite();
+        phantom->addOverlappingCollidable(collB);
+        phantom->unmarkForWrite();
+    }
+    if (pair.getElementB()->getType() == hkpWorldObject::BROAD_PHASE_PHANTOM)
+    {
+        hkpCollidable * collA = static_cast<hkpCollidable *>(pair.m_a->getOwner());
+        hkpCollidable * collB = static_cast<hkpCollidable *>(pair.m_b->getOwner());
+        hkpPhantom * phantom = static_cast<hkpPhantom *>(collB->getOwner());
+        phantom->markForWrite();
+        phantom->addOverlappingCollidable(collA);
+        phantom->unmarkForWrite();
+    }
+}
+
+void hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair)
+{
+    if (pair.getElementA()->getType() == hkpWorldObject::BROAD_PHASE_PHANTOM)
+    {
+        hkpCollidable * collA = static_cast<hkpCollidable *>(pair.m_a->getOwner());
+        hkpCollidable * collB = static_cast<hkpCollidable *>(pair.m_b->getOwner());
+        hkpPhantom * phantom = static_cast<hkpPhantom *>(collA->getOwner());
+        phantom->markForWrite();
+        phantom->removeOverlappingCollidable(collB);
+        phantom->unmarkForWrite();
+    }
+    if (pair.getElementB()->getType() == hkpWorldObject::BROAD_PHASE_PHANTOM)
+    {
+        hkpCollidable * collA = static_cast<hkpCollidable *>(pair.m_a->getOwner());
+        hkpCollidable * collB = static_cast<hkpCollidable *>(pair.m_b->getOwner());
+        hkpPhantom * phantom = static_cast<hkpPhantom *>(collB->getOwner());
+        phantom->markForWrite();
+        phantom->removeOverlappingCollidable(collA);
+        phantom->unmarkForWrite();
+    }
+}
+
+void hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::addCollisionPair(hkpTypedBroadPhaseHandlePair & pair)
+{
+    hkpLinkedCollidable * collA = static_cast<hkpLinkedCollidable *>(pair.m_a->getOwner());
+    hkpLinkedCollidable * collB = static_cast<hkpLinkedCollidable *>(pair.m_b->getOwner());
+    hkpEntity * entityA = static_cast<hkpEntity *>(collA->getOwner());
+    hkpEntity * entityB = static_cast<hkpEntity *>(collB->getOwner());
+
+    if (m_simulation->m_useBroadPhaseBorder &&
+        !entityA->isFixed() &&
+        !entityB->isFixed() &&
+        entityA->getSimulationIsland() != entityB->getSimulationIsland())
+    {
+        m_simulation->m_newPairs.pushBack(pair);
+        return;
+    }
+
+    hkCheckDeterminismUtil::checkMt(0xf00000a0, 0xad765433U);
+    hkCheckDeterminismUtil::checkMt(0xf00000a1, entityA->m_storageIndex);
+    hkCheckDeterminismUtil::checkMt(0xf00000a2, entityB->m_storageIndex);
+    hkCheckDeterminismUtil::checkMt(0xf00000a3, entityA->getUid());
+    hkCheckDeterminismUtil::checkMt(0xf00000a4, entityB->getUid());
+
+    addAgentHelperFunc(collA, collB, m_simulation->getWorld()->getCollisionInput());
+}
+
+void hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair)
+{
+    hkpLinkedCollidable * collA = static_cast<hkpLinkedCollidable *>(pair.m_a->getOwner());
+    hkpLinkedCollidable * collB = static_cast<hkpLinkedCollidable *>(pair.m_b->getOwner());
+    hkpEntity * entityA = static_cast<hkpEntity *>(collA->getOwner());
+    hkpEntity * entityB = static_cast<hkpEntity *>(collB->getOwner());
+
+    if (m_simulation->m_useBroadPhaseBorder &&
+        !entityA->isFixed() &&
+        !entityB->isFixed() &&
+        entityA->getSimulationIsland() != entityB->getSimulationIsland())
+    {
+        m_simulation->m_deletedPairs.pushBack(pair);
+        return;
+    }
+
+    hkCheckDeterminismUtil::checkMt(0xf00000a5, 0xad765434U);
+    hkCheckDeterminismUtil::checkMt(0xf00000a6, entityA->m_storageIndex);
+    hkCheckDeterminismUtil::checkMt(0xf00000a7, entityB->m_storageIndex);
+    hkCheckDeterminismUtil::checkMt(0xf00000a8, entityA->getUid());
+    hkCheckDeterminismUtil::checkMt(0xf00000a9, entityB->getUid());
+
+    if (hkpAgentNnEntry * entry = hkAgentNnMachine_FindAgent(collA, collB))
+    {
+        hkpWorldAgentUtil::removeAgent(entry);
+    }
+}
+
+void hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::addCollisionPair(hkpTypedBroadPhaseHandlePair & pair)
+{
+    if (pair.getElementA()->getType() == hkpWorldObject::BROAD_PHASE_BORDER &&
+        pair.getElementB()->getType() == hkpWorldObject::BROAD_PHASE_BORDER)
+    {
+        return;
+    }
+    if (pair.getElementA()->getType() == hkpWorldObject::BROAD_PHASE_BORDER)
+    {
+        hkpCollidable * collA = static_cast<hkpCollidable *>(pair.m_a->getOwner());
+        hkpCollidable * collB = static_cast<hkpCollidable *>(pair.m_b->getOwner());
+        hkpPhantom * phantom = static_cast<hkpPhantom *>(collA->getOwner());
+        phantom->markForWrite();
+        phantom->addOverlappingCollidable(collB);
+        phantom->unmarkForWrite();
+    }
+    if (pair.getElementB()->getType() == hkpWorldObject::BROAD_PHASE_BORDER)
+    {
+        hkpCollidable * collA = static_cast<hkpCollidable *>(pair.m_a->getOwner());
+        hkpCollidable * collB = static_cast<hkpCollidable *>(pair.m_b->getOwner());
+        hkpPhantom * phantom = static_cast<hkpPhantom *>(collB->getOwner());
+        phantom->markForWrite();
+        phantom->addOverlappingCollidable(collA);
+        phantom->unmarkForWrite();
+    }
+}
+
+void hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair)
+{
+    if (pair.getElementA()->getType() == hkpWorldObject::BROAD_PHASE_BORDER &&
+        pair.getElementB()->getType() == hkpWorldObject::BROAD_PHASE_BORDER)
+    {
+        return;
+    }
+    if (pair.getElementA()->getType() == hkpWorldObject::BROAD_PHASE_BORDER)
+    {
+        hkpCollidable * collA = static_cast<hkpCollidable *>(pair.m_a->getOwner());
+        hkpCollidable * collB = static_cast<hkpCollidable *>(pair.m_b->getOwner());
+        hkpPhantom * phantom = static_cast<hkpPhantom *>(collA->getOwner());
+        phantom->markForWrite();
+        phantom->removeOverlappingCollidable(collB);
+        phantom->unmarkForWrite();
+    }
+    if (pair.getElementB()->getType() == hkpWorldObject::BROAD_PHASE_BORDER)
+    {
+        hkpCollidable * collA = static_cast<hkpCollidable *>(pair.m_a->getOwner());
+        hkpCollidable * collB = static_cast<hkpCollidable *>(pair.m_b->getOwner());
+        hkpPhantom * phantom = static_cast<hkpPhantom *>(collB->getOwner());
+        phantom->markForWrite();
+        phantom->removeOverlappingCollidable(collA);
+        phantom->unmarkForWrite();
+    }
+}
+
+hkpMultiThreadedSimulation::hkpMultiThreadedSimulation(hkpWorld * world)
+    : hkpContinuousSimulation(world)
+    , m_newPairsCriticalSection(4000)
+    , m_deletedPairsCriticalSection(4000)
+    , m_toiEventsCriticalSection(4000)
+    , m_phantomBroadPhaseCriticalSection(4000)
+{
+    m_jobQueueHandleForToiSolve = HK_NULL;
+    m_useBroadPhaseBorder = false;
+
+#line 441
+    HK_ASSERT(0x1aa46876, m_world->m_broadPhaseDispatcher != HK_NULL);
+
+    m_world->getBroadPhase()->enableMultiThreading(10000);
+
+    m_entityEntityListener.m_simulation = this;
+    m_phantomListener.m_criticalSection = &m_phantomBroadPhaseCriticalSection;
+    world->m_broadPhaseDispatcher->setBroadPhaseListener(&m_entityEntityListener, hkpWorldObject::BROAD_PHASE_ENTITY, hkpWorldObject::BROAD_PHASE_ENTITY);
+    world->m_broadPhaseDispatcher->setBroadPhaseListener(&m_phantomListener, hkpWorldObject::BROAD_PHASE_PHANTOM, hkpWorldObject::BROAD_PHASE_ENTITY);
+    world->m_broadPhaseDispatcher->setBroadPhaseListener(&m_phantomListener, hkpWorldObject::BROAD_PHASE_ENTITY, hkpWorldObject::BROAD_PHASE_PHANTOM);
+    world->m_broadPhaseDispatcher->setBroadPhaseListener(&m_phantomListener, hkpWorldObject::BROAD_PHASE_PHANTOM, hkpWorldObject::BROAD_PHASE_PHANTOM);
+
+    m_borderListener.m_criticalSection = &m_phantomBroadPhaseCriticalSection;
+    world->m_broadPhaseDispatcher->setBroadPhaseListener(&m_borderListener, hkpWorldObject::BROAD_PHASE_ENTITY, hkpWorldObject::BROAD_PHASE_BORDER);
+    world->m_broadPhaseDispatcher->setBroadPhaseListener(&m_borderListener, hkpWorldObject::BROAD_PHASE_BORDER, hkpWorldObject::BROAD_PHASE_ENTITY);
+    world->m_broadPhaseDispatcher->setBroadPhaseListener(&m_borderListener, hkpWorldObject::BROAD_PHASE_PHANTOM, hkpWorldObject::BROAD_PHASE_BORDER);
+    world->m_broadPhaseDispatcher->setBroadPhaseListener(&m_borderListener, hkpWorldObject::BROAD_PHASE_BORDER, hkpWorldObject::BROAD_PHASE_PHANTOM);
+    world->m_broadPhaseDispatcher->setBroadPhaseListener(&m_borderListener, hkpWorldObject::BROAD_PHASE_BORDER, hkpWorldObject::BROAD_PHASE_BORDER);
+}
+
+hkpMultiThreadedSimulation::~hkpMultiThreadedSimulation()
+{
+}
+
+hkpStepResult hkpMultiThreadedSimulation::stepBeginSt(hkJobQueue * jobQueue, float deltaTime)
+{
+    m_world->markForWrite();
+    HK_MONITOR_TIMER_LIST("LtPhysics", "StInit");
+
+#line 552
+    HK_ASSERT2(0xad000070, !m_world->areCriticalOperationsLocked(), "The world cannot be locked when calling stepWorldInitST()");
+#line 553
+    HK_ASSERT2(0xadef876d, !m_world->m_pendingOperationsCount, "No operatio\xe6ns may be pending on the hkpWorld::m_pendingOperations queue when calling stepWorldInitST");
+#line 554
+    HK_ASSERT2(0xadfefed7, hkGetOutOfMemoryState() == hkMemoryRouter::Allocator::MEMORY_STATE_OK, "All memory exceptions must be handled and the memory state flag must be set back to hkMemoryRouter::MEMORY_STATE_OK");
+#line 555
+    HK_ASSERT2(0xa0750079, isSimulationAtPsi(), "You may only call stepBeginSt when the simulation is at a PSI. Use isSimulationAtPsi() to check for this.");
+
+    m_useBroadPhaseBorder = true;
+    m_world->lockCriticalOperations();
+    checkDeltaTimeIsOk(deltaTime);
+    m_physicsDeltaTime = deltaTime;
+
+    hkStepInfo stepInfo(m_currentPsiTime, m_currentPsiTime + m_physicsDeltaTime);
+    m_world->m_dynamicsStepInfo.m_stepInfo = stepInfo;
+    m_world->m_collisionInput->m_stepInfo = stepInfo;
+
+    m_world->m_maintenanceMgr->performMaintenanceNoSplit(m_world, stepInfo);
+    hkpWorldOperationUtil::cleanupDirtyIslands(m_world);
+
+    hkpWorld::MemUsageInfo memInfo;
+    m_world->getMemUsageForIntegration(memInfo);
+    if (!hkMemoryRouter::getInstance().solver().canAllocSingleBlock(memInfo.m_maxRuntimeBlockSize))
+    {
+        if (m_world->getMemoryWatchDog() != HK_NULL)
+        {
+            m_world->unlockAndAttemptToExecutePendingOperations();
+            m_world->unmarkForWrite();
+            hkpWorldMemoryUtil::checkMemoryForIntegration(m_world);
+            m_world->markForWrite();
+            m_world->lockCriticalOperations();
+            m_world->getMemUsageForIntegration(memInfo);
+#line 592
+            HK_ASSERT2(0xad907071, hkMemoryRouter::getInstance().solver().canAllocSingleBlock(memInfo.m_maxRuntimeBlockSize), "Still not enough memory for integration.");
+        }
+        else
+        {
+            m_world->unmarkForWrite();
+            if (m_world->m_assertOnRunningOutOfSolverMemory)
+            {
+#line 600
+                HK_ASSERT2(0xf0324565, false, "Your solver memory is too small, increase it or use a hkWorldMemoryAvailableWatchDog().");
+                __debugbreak();
+            }
+            m_previousStepResult = HK_STEP_RESULT_MEMORY_FAILURE_BEFORE_INTEGRATION;
+            return HK_STEP_RESULT_MEMORY_FAILURE_BEFORE_INTEGRATION;
+        }
+    }
+
+    hkSolveUpload();
+
+    m_world->m_dynamicsStepInfo.m_stepInfo = stepInfo;
+    {
+        hkpSolverInfo & solverInfo = m_world->m_dynamicsStepInfo.m_solverInfo;
+        solverInfo.m_deltaTime = stepInfo.m_deltaTime * solverInfo.m_invNumSteps;
+        solverInfo.m_invDeltaTime = stepInfo.m_invDeltaTime * static_cast<float>(solverInfo.m_numSteps);
+        solverInfo.m_globalAccelerationPerSubStep.setMul4(static_cast<float>(solverInfo.m_deltaTime), m_world->m_gravity);
+        float fullStepDeltaTime = stepInfo.m_deltaTime;
+        solverInfo.m_globalAccelerationPerStep.setMul4(fullStepDeltaTime, m_world->m_gravity);
+
+        hkpMtThreadStructure * tl = reinterpret_cast<hkpMtThreadStructure *>(m_world->m_multithreadedSimulationJobData);
+        tl->m_dynamicsStepInfo = &m_world->m_dynamicsStepInfo;
+        tl->m_collisionInput = *m_world->m_collisionInput;
+        tl->m_constraintQueryIn.set(m_world->m_dynamicsStepInfo.m_solverInfo, m_world->m_dynamicsStepInfo.m_stepInfo);
+        tl->m_simulation = this;
+        tl->m_deltaTime = m_world->m_collisionInput->getTolerance();
+        tl->m_scratchBuffer = hkpWeldingUtility::m_sinCosTable;
+        tl->m_world = m_world;
+    }
+
+    int numActiveIslands = m_world->getActiveSimulationIslands().getSize();
+    if (numActiveIslands > 0)
+    {
+        if (m_world->m_processActionsInSingleThread)
+        {
+            HK_MONITOR_TIMER("StActions");
+            m_world->unlockCriticalOperationsForPhantoms();
+            applyActions();
+            m_world->lockCriticalOperationsForPhantoms();
+        }
+
+        hkpIntegrateJob job(numActiveIslands);
+        job.m_simulation = reinterpret_cast<hkpMtThreadStructure *>(m_world->m_multithreadedSimulationJobData);
+        jobQueue->setQueueCapacityForJobType(HK_JOB_TYPE_DYNAMICS, numActiveIslands);
+        jobQueue->setQueueCapacityForJobType(HK_JOB_TYPE_COLLIDE, numActiveIslands);
+        jobQueue->addJob(job, hkJobQueue::JOB_PRIORITY_LOW);
+    }
+
+    m_world->m_dynamicsStepInfo.m_solverInfo.incrementDeactivationFlags();
+    m_numActiveIslandsAtBeginningOfStep = m_world->getActiveSimulationIslands().getSize();
+    m_numInactiveIslandsAtBeginningOfStep = m_world->getInactiveSimulationIslands().getSize();
+    m_world->checkDeterminism();
+    m_world->unmarkForWrite();
+    m_world->m_multiThreadCheck.markForRead(static_cast<hkMultiThreadCheck::ReadMode>(0));
+    m_world->getFixedIsland()->markAllEntitiesReadOnly();
+
+    HK_MONITOR_TIMER("lt");
+    return HK_STEP_RESULT_SUCCESS;
+}
+
+hkpStepResult hkpMultiThreadedSimulation::finishMtStep(hkJobQueue * jobQueue, hkJobThreadPool * threadPool)
+{
+    hkCheckDeterminismUtil::checkMt(0xf00000b0, 0xad983361U);
+    HK_MONITOR_TIMER("TtPhysics");
+
+    m_world->getFixedIsland()->unmarkAllEntitiesReadOnly();
+    m_world->m_multiThreadCheck.unmarkForRead();
+    m_world->lock();
+
+    int masterThreadFinishingFlags = 0;
+#line 699
+    HK_ASSERT2(0x67f55435, threadPool == HK_NULL || jobQueue != HK_NULL, "If you specify HK_NULL for the jobQueue you must specify HK_NULL for the threadPool");
+    if (jobQueue != HK_NULL)
+    {
+        if (threadPool != HK_NULL)
+        {
+            masterThreadFinishingFlags = jobQueue->getMasterThreadFinishingFlags();
+#line 706
+            HK_ASSERT2(0x09873e45, threadPool->isProcessing() == false, "If you specify a thread pool you must not be currently running any jobs with it");
+            jobQueue->setWaitPolicy(hkJobQueue::WAIT_INDEFINITELY);
+            jobQueue->setMasterThreadFinishingFlags(2);
+            threadPool->processAllJobs(jobQueue, HK_JOB_TYPE_ALL);
+        }
+        else
+        {
+#line 713
+            HK_ASSERT2(0x67f55434, jobQueue->m_data->m_waitPolicy == hkJobQueue::WAIT_INDEFINITELY, "If you are managing the processing of jobs yourself (i.e. no threadPool specified) you should set the queue to not release threads");
+        }
+    }
+
+    {
+        int numNewActiveIslands = m_world->getActiveSimulationIslands().getSize() - m_numActiveIslandsAtBeginningOfStep;
+#line 722
+        HK_ASSERT2(0xad78644d, m_world->getInactiveSimulationIslands().getSize() == m_numInactiveIslandsAtBeginningOfStep, "Num of inactive islands changed ?!?");
+        hkAlgorithm::quickSort(m_world->m_activeSimulationIslands.begin() + m_numActiveIslandsAtBeginningOfStep, numNewActiveIslands, less_hkSimulationIslandPtr);
+        for (int i = m_numActiveIslandsAtBeginningOfStep; i < m_world->m_activeSimulationIslands.getSize(); ++i)
+        {
+            m_world->m_activeSimulationIslands[i]->m_storageIndex = static_cast<hkUint16>(i);
+        }
+    }
+
+    m_world->checkDeterminism();
+
+    if (m_newPairs.getSize() + m_deletedPairs.getSize() != 0)
+    {
+        HK_MONITOR_TIMER_LIST("LtInterIsland", "Stduplicates");
+        hkpTypedBroadPhaseDispatcher::removeDuplicates(
+            reinterpret_cast<hkArray<hkpBroadPhaseHandlePair> &>(m_newPairs),
+            reinterpret_cast<hkArray<hkpBroadPhaseHandlePair> &>(m_deletedPairs));
+
+        hkCheckDeterminismUtil::checkMt(0xf00000cc, m_newPairs.getSize());
+        for (int i = 0; i < m_newPairs.getSize(); ++i)
+        {
+            for (int j = i + 1; j < m_newPairs.getSize(); ++j)
+            {
+                hkpTypedBroadPhaseHandlePair & p0 = m_newPairs[i];
+                hkpTypedBroadPhaseHandlePair & p1 = m_newPairs[j];
+#line 773
+                HK_ASSERT2(0xad8355dd, p0.m_a != p1.m_a || p0.m_b != p1.m_b, "Duplicated entries in m_addedCrossIslandPairs.");
+            }
+        }
+        for (int i = 0; i < m_deletedPairs.getSize(); ++i)
+        {
+            for (int j = i + 1; j < m_deletedPairs.getSize(); ++j)
+            {
+                hkpTypedBroadPhaseHandlePair & p0 = m_deletedPairs[i];
+                hkpTypedBroadPhaseHandlePair & p1 = m_deletedPairs[j];
+#line 782
+                HK_ASSERT2(0xad8255dd, p0.m_a != p1.m_a || p0.m_b != p1.m_b, "Duplicated entries in m_removedCrossIslandPairs.");
+            }
+        }
+
+        HK_MONITOR_TIMER("StsortPairs");
+        sortPairList(m_newPairs);
+        sortPairList(m_deletedPairs);
+
+        {
+            HK_MONITOR_TIMER("StaddAgt");
+            hkpProcessCollisionOutput processOutput(HK_NULL);
+            hkCheckDeterminismUtil::checkMt(0xf00000d0, m_newPairs.getSize());
+            for (int i = 0; i < m_newPairs.getSize(); ++i)
+            {
+                hkpLinkedCollidable * collidable0 = static_cast<hkpLinkedCollidable *>(m_newPairs[i].m_a->getOwner());
+                hkpLinkedCollidable * collidableB = static_cast<hkpLinkedCollidable *>(m_newPairs[i].m_b->getOwner());
+                hkpEntity * entityA = static_cast<hkpEntity *>(collidable0->getOwner());
+                hkpEntity * entityB = static_cast<hkpEntity *>(collidableB->getOwner());
+
+                hkCheckDeterminismUtil::checkMt(0xf00000d1, 0xad983361U);
+                hkCheckDeterminismUtil::checkMt(0xf00000d2, entityA->m_storageIndex);
+                hkCheckDeterminismUtil::checkMt(0xf00000d3, entityB->m_storageIndex);
+
+                hkpSimulationIsland * islandA = entityA->getSimulationIsland();
+                hkpSimulationIsland * islandB = entityB->getSimulationIsland();
+                hkCheckDeterminismUtil::checkMt(0xf00000d4, islandA->m_storageIndex);
+                hkCheckDeterminismUtil::checkMt(0xf00000d5, islandB->m_storageIndex);
+
+                if (islandA != islandB)
+                {
+                    hkpWorldOperationUtil::internalMergeTwoIslands(m_world, islandA, islandB);
+                    islandA = entityA->getSimulationIsland();
+#line 819
+                    HK_ASSERT2(0xad903251, entityB->getSimulationIsland() == islandA, "Internal error: Merged island lost !?");
+                }
+
+                processOutput.m_constraintOwner = islandA;
+                hkpAgentNnEntry * newEntry = addAgentHelperFunc(collidable0, collidableB, m_world->getCollisionInput());
+                if (newEntry != HK_NULL)
+                {
+                    hkCpuProcessAgentHelperFunc(newEntry, *m_world->getCollisionInput(), processOutput, this);
+                }
+
+                if (hkMemoryStateIsOutOfMemory(6))
+                {
+                    break;
+                }
+            }
+        }
+        m_newPairs.clear();
+
+        HK_MONITOR_TIMER("StremoveAgt");
+        if (m_world != HK_NULL)
+        {
+            m_world->m_multiThreadCheck.accessCheck(hkMultiThreadCheck::HK_ACCESS_RW);
+        }
+        for (int i = 0; i < m_deletedPairs.getSize(); ++i)
+        {
+            hkpLinkedCollidable * collA = static_cast<hkpLinkedCollidable *>(m_deletedPairs[i].m_a->getOwner());
+            hkpLinkedCollidable * collB = static_cast<hkpLinkedCollidable *>(m_deletedPairs[i].m_b->getOwner());
+            hkpAgentNnEntry * entry = hkAgentNnMachine_FindAgent(collA, collB);
+            if (entry != HK_NULL)
+            {
+                hkpEntity * entityA = static_cast<hkpEntity *>(collA->getOwner());
+                hkpEntity * entityB = static_cast<hkpEntity *>(collB->getOwner());
+                hkCheckDeterminismUtil::checkMt(0xf00000e0, entityA->m_storageIndex);
+                hkCheckDeterminismUtil::checkMt(0xf00000e1, entityB->m_storageIndex);
+                hkpSimulationIsland * islandA = entityA->getSimulationIsland();
+                hkpSimulationIsland * islandB = entityB->getSimulationIsland();
+                hkCheckDeterminismUtil::checkMt(0xf00000e2, islandA->m_storageIndex);
+                hkCheckDeterminismUtil::checkMt(0xf00000e3, islandB->m_storageIndex);
+                hkpWorldAgentUtil::removeAgentAndItsToiEvents(entry);
+            }
+        }
+        m_deletedPairs.clear();
+
+        HK_MONITOR_TIMER("lt");
+    }
+
+    m_useBroadPhaseBorder = false;
+
+    if (m_world->m_pendingOperations->m_pending.getSize() != 0)
+    {
+#line 877
+        HK_WARN_ONCE(0x20096aae, "Critical operations generated during simulation's step. They're not deterministically ordered, and therefore the world may behave nondeterministically from here on.");
+    }
+
+    hkCheckDeterminismUtil::checkMt(0xf00000e4, 0xad983361U);
+    m_currentPsiTime = m_currentPsiTime + m_physicsDeltaTime;
+    m_world->unlockAndAttemptToExecutePendingOperations();
+    hkCheckDeterminismUtil::checkMt(0xf00000e5, 0xad983361U);
+
+    hkpStepResult stepResult = HK_STEP_RESULT_SUCCESS;
+    if (hkMemoryStateIsOutOfMemory(7))
+    {
+        stepResult = HK_STEP_RESULT_MEMORY_FAILURE_DURING_COLLIDE;
+        m_currentPsiTime = m_currentPsiTime - m_physicsDeltaTime;
+        m_world->unlock();
+        HK_MONITOR_TIMER("Et");
+    }
+    else
+    {
+        if (m_world->m_worldPostCollideListeners.getSize() != 0)
+        {
+            HK_MONITOR_TIMER("TtPostCollideCB");
+            hkStepInfo stepInfo(m_currentPsiTime - m_physicsDeltaTime, m_currentPsiTime);
+            hkpWorldCallbackUtil::firePostCollideCallback(m_world, stepInfo);
+            HK_MONITOR_TIMER("Et");
+        }
+
+        hkCheckDeterminismUtil::checkMt(0xf00000e6, 0xad983361U);
+        m_world->checkDeterminism();
+        HK_MONITOR_TIMER("Et");
+
+#line 919
+        HK_ASSERT(0x098dd745, m_jobQueueHandleForToiSolve == HK_NULL);
+        if (m_world->m_processToisMultithreaded)
+        {
+            m_jobQueueHandleForToiSolve = jobQueue;
+        }
+        m_world->unlock();
+        m_world->markForWrite();
+        advanceTime();
+        m_jobQueueHandleForToiSolve = HK_NULL;
+        m_world->unmarkForWrite();
+
+        if (hkMemoryStateIsOutOfMemory(8))
+        {
+            stepResult = HK_STEP_RESULT_MEMORY_FAILURE_DURING_TOI_SOLVE;
+        }
+    }
+
+    if (threadPool != HK_NULL)
+    {
+        HK_MONITOR_TIMER("TtWaitForWorkerThreads");
+        jobQueue->setWaitPolicy(hkJobQueue::WAIT_UNTIL_ALL_WORK_COMPLETE);
+        jobQueue->setMasterThreadFinishingFlags(masterThreadFinishingFlags);
+        threadPool->waitForCompletion();
+        HK_MONITOR_TIMER("Et");
+    }
+
+    m_previousStepResult = stepResult;
+    m_world->markForWrite();
+    if (m_previousStepResult != HK_STEP_RESULT_SUCCESS && m_world->getMemoryWatchDog() != HK_NULL)
+    {
+        hkpWorldMemoryUtil::tryToRecoverFromMemoryErrors(m_world);
+    }
+    m_world->unmarkForWrite();
+    return static_cast<hkpStepResult>(m_previousStepResult);
+}
+
+void hkpMultiThreadedSimulation::getMultithreadConfig(hkpMultithreadConfig & config)
+{
+    config = m_config;
+}
+
+void hkpMultiThreadedSimulation::setMultithreadConfig(hkpMultithreadConfig const & config, hkJobQueue * jobQueue)
+{
+    m_config = config;
+}
+
+void hkpMultiThreadedSimulation::assertThereIsNoCollisionInformationForAgent(hkpAgentNnEntry * entry)
+{
+    hkCriticalSectionLock lock(&m_toiEventsCriticalSection);
+    hkpContinuousSimulation::assertThereIsNoCollisionInformationForAgent(entry);
+}
+
+void hkpMultiThreadedSimulation::assertThereIsNoCollisionInformationForEntities(hkpEntity ** entities, int numEntities, hkpWorld * world)
+{
+#line 986
+    HK_ASSERT(0xad44bb3e, numEntities && entities[0]->getWorld());
+    hkCriticalSectionLock lock(&m_toiEventsCriticalSection);
+    hkpContinuousSimulation::assertThereIsNoCollisionInformationForEntities(entities, numEntities, world);
+}
+
+void hkpMultiThreadedSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(
+    hkpEntity ** entities,
+    int numEntities,
+    hkpProcessCollisionInput const & input,
+    hkPointerMap<unsigned int, hkpEntity *> & toiEntities)
+{
+    if (m_jobQueueHandleForToiSolve != HK_NULL)
+    {
+#line 999
+        HK_ASSERT(0xf0ff0044, numEntities > 0);
+#line 1000
+        HK_ASSERT(0xad63ee33, entities[0]->getWorld()->areCriticalOperationsLocked());
+
+        hkpSimulationIsland * commonIsland = entities[0]->getSimulationIsland();
+        for (int i = 0; i < numEntities; ++i)
+        {
+#line 1005
+            HK_ASSERT(0xf0ff0045, entities[i]->getSimulationIsland() == commonIsland);
+        }
+
+        int islandEntityCount = commonIsland->m_entities.getSize();
+        hkLocalArray<hkBool> checked(islandEntityCount);
+        checked.setSizeUnchecked(islandEntityCount);
+        hkString::memSet(checked.begin(), 0, islandEntityCount);
+
+        hkLocalArray<hkpAgentNnEntry *> entries(1000);
+        hkArray<hkpLinkedCollidable::CollisionEntry> collisionEntries;
+
+        for (int i = 0; i < numEntities; ++i)
+        {
+            hkpEntity & entity = *entities[i];
+#line 1020
+            HK_ASSERT(0xad0987fe, entity.getSimulationIsland() == commonIsland);
+            hkpLinkedCollidable * linkedCollidable = entity.getLinkedCollidable();
+            checked[entity.m_storageIndex] = true;
+            linkedCollidable->getCollisionEntriesSorted(collisionEntries);
+
+            hkArray<hkpLinkedCollidable::CollisionEntry> const & sortedEntries = collisionEntries;
+            for (int j = 0; j < sortedEntries.getSize(); ++j)
+            {
+                hkpLinkedCollidable::CollisionEntry const & collisionEntry = sortedEntries[j];
+                hkpEntity * other = static_cast<hkpEntity *>(collisionEntry.m_partner->getOwner());
+#line 1038
+                HK_ASSERT(0xf0321245, hkGetRigidBody(collisionEntry.m_partner));
+                if (other->getSimulationIsland() == commonIsland && checked[other->m_storageIndex])
+                {
+                    continue;
+                }
+
+                int useContinuous = m_world->getCollisionDispatcher()->getCollisionQualityInfo(collisionEntry.m_agentEntry->m_collisionQualityIndex)->m_useContinuousPhysics;
+                hkBool useSimple = m_world->getCollisionDispatcher()->getCollisionQualityInfo(collisionEntry.m_agentEntry->m_collisionQualityIndex)->m_useSimpleToiHandling;
+                if (useContinuous && !useSimple)
+                {
+                    entries.pushBack(collisionEntry.m_agentEntry);
+                }
+                else
+                {
+                    if (toiEntities.getWithDefault(entity.getUid(), HK_NULL) == HK_NULL)
+                    {
+                        entity.addReference();
+                        toiEntities.insert(entity.getUid(), &entity);
+                    }
+                }
+            }
+        }
+
+        if (entries.getSize() != 0)
+        {
+            processAgentNnEntries(entries.begin(), entries.getSize(), input, commonIsland, false);
+        }
+    }
+    else
+    {
+        hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(entities, numEntities, input, m_toiEntities);
+    }
+}
+
+void hkpMultiThreadedSimulation::collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly(
+    hkpProcessCollisionInput const & input,
+    hkPointerMap<unsigned int, hkpEntity *> & toiEntities)
+{
+    HK_MONITOR_TIMER("TtRecollide PSI");
+    m_world->lockCriticalOperations();
+
+    hkPointerMap<hkpAgentNnEntry *, int> marked;
+    hkArray<EntryAndIsland> entryAndIsland;
+    hkArray<hkpIslandsAgentEntriesInfo> islandEntriesInfos;
+    int totalNumEntries = 0;
+
+    {
+        hkPointerMap<unsigned int, hkpEntity *>::Iterator it = toiEntities.getIterator();
+        while (toiEntities.isValid(it))
+        {
+            hkpEntity * entity = toiEntities.getValue(it);
+            hkCheckDeterminismUtil::checkMt(0xad000006, entity->getUid());
+            hkCheckDeterminismUtil::checkMt(0xad000007, entity->m_storageIndex);
+
+            hkArray<hkpLinkedCollidable::CollisionEntry> entriesList;
+            static_cast<hkpEntity const *>(entity)->getLinkedCollidable()->getCollisionEntriesSorted(entriesList);
+            hkArray<hkpLinkedCollidable::CollisionEntry> const & sortedEntries = entriesList;
+            int numCollisionEntries = sortedEntries.getSize();
+            for (int i = 0; i < numCollisionEntries; ++i)
+            {
+                hkpAgentNnEntry * entry = sortedEntries[i].m_agentEntry;
+                if (marked.getWithDefault(entry, 0) == 0)
+                {
+                    int isContinuous = m_world->getCollisionDispatcher()->getCollisionQualityInfo(entry->m_collisionQualityIndex)->m_useContinuousPhysics;
+                    hkBool simple = m_world->getCollisionDispatcher()->getCollisionQualityInfo(entry->m_collisionQualityIndex)->m_useSimpleToiHandling;
+                    bool isStopped = static_cast<hkpRigidBody *>(entity)->getRigidMotion()->getMotionState()->getSweptTransform().getInvDeltaTime() == 0.0f;
+                    if (!isContinuous || (simple && isStopped))
+                    {
+                        hkpSimulationIsland * island = entity->getSimulationIsland();
+                        if (entity->isFixed())
+                        {
+                            hkpRigidBody * bodyA = hkGetRigidBodyUnchecked(entry->m_collidable[0]);
+                            hkpRigidBody * bodyB = hkGetRigidBodyUnchecked(entry->m_collidable[1]);
+                            hkpEntity const * other = hkSelectOther<hkpEntity const *>(entity, bodyA, bodyB);
+                            island = other->getSimulationIsland();
+#define m_agentTrack m_agentNnTrack
+#line 1168
+                            HK_ASSERT2(0xad903062, hkAgentNnMachine_IsEntryOnTrack(island->m_agentTrack, entry), "Agent entry not found in the island, as expected.");
+#undef m_agentTrack
+                        }
+
+                        marked.insert(entry, 1);
+                        EntryAndIsland & entriesInfo = entryAndIsland.expandOne();
+                        entriesInfo.m_entry = entry;
+                        entriesInfo.m_island = island;
+                        getIslandEntriesInfo(island, islandEntriesInfos).m_numEntries++;
+                        totalNumEntries++;
+                    }
+                }
+            }
+
+            entity->removeReference();
+            it = toiEntities.getNext(it);
+        }
+    }
+
+    toiEntities.clear();
+
+    {
+        int offset = 0;
+        for (int i = 0; i < islandEntriesInfos.getSize(); ++i)
+        {
+            islandEntriesInfos[i].m_firstEntryIdx = offset;
+            islandEntriesInfos[i].m_nextEntryIdx = offset;
+            offset += islandEntriesInfos[i].m_numEntries;
+        }
+    }
+
+    hkLocalBuffer<hkpAgentNnEntry *> entries(totalNumEntries, HK_NULL);
+    for (int i = 0; i < entryAndIsland.getSize(); ++i)
+    {
+        hkpAgentNnEntry * entry = entryAndIsland[i].m_entry;
+        hkpSimulationIsland * island = entryAndIsland[i].m_island;
+        int size = islandEntriesInfos.getSize();
+        hkpIslandsAgentEntriesInfo & info = getIslandEntriesInfo(island, islandEntriesInfos);
+#line 1206
+        HK_ASSERT(0xad810211, islandEntriesInfos.getSize() == size);
+        int entryIdx = info.m_nextEntryIdx++;
+        entries[entryIdx] = entry;
+    }
+
+    for (int i = 0; i < islandEntriesInfos.getSize() - 1; ++i)
+    {
+#line 1214
+        HK_ASSERT2(0xad810168, islandEntriesInfos[i].m_nextEntryIdx == islandEntriesInfos[i+1].m_firstEntryIdx, "Not all agent entries were filled in.");
+    }
+#line 1216
+    HK_ASSERT2(0xad810168, islandEntriesInfos.isEmpty() || islandEntriesInfos.back().m_nextEntryIdx == entries.getSizeDebug(), "Not all agent entries were filled in.");
+
+    processAgentNnEntriesFromMultipleIslands(
+        entries.begin(),
+        totalNumEntries,
+        islandEntriesInfos.begin(),
+        islandEntriesInfos.getSize(),
+        *m_world->getCollisionInput(),
+        false);
+
+    m_world->unlockAndAttemptToExecutePendingOperations();
+    HK_MONITOR_TIMER("Et");
+}
+
+void hkpMultiThreadedSimulation::processAgentNnEntries(
+    hkpAgentNnEntry ** entries,
+    int numEntries,
+    hkpProcessCollisionInput const & input,
+    hkpSimulationIsland * island,
+    hkBool isToi)
+{
+    if (m_jobQueueHandleForToiSolve != HK_NULL && numEntries > m_world->m_maxNumToiCollisionPairsSinglethreaded)
+    {
+        int maxEntriesPerAgentNnEntryTask = m_world->m_maxEntriesPerToiCollideTask;
+#line 1241
+        HK_ASSERT2(0xafe14231, maxEntriesPerAgentNnEntryTask <= hkpAgentBaseJob::MAX_AGENT_NN_ENTRIES_PER_TASK, "hkpWorld::m_maxElementsPerAgentNnEntryTask may not exceed " << 16 << ".");
+
+        if (m_world != HK_NULL)
+        {
+            m_world->m_multiThreadCheck.accessCheck(hkMultiThreadCheck::HK_ACCESS_RW);
+        }
+        m_world->unmarkForWrite();
+        m_world->markForRead();
+
+        hkArray<hkpAgentNnEntry *> const entriesArr(entries, numEntries, numEntries);
+        hkpAgentNnEntryJob job(input.m_stepInfo, entriesArr.begin(), entriesArr.getSize(), maxEntriesPerAgentNnEntryTask, isToi);
+        job.m_simulation = reinterpret_cast<hkpMtThreadStructure *>(m_world->m_multithreadedSimulationJobData);
+        if (entriesArr.getSize() > 0)
+        {
+            int numSectors = (entriesArr.getSize() - 1) / maxEntriesPerAgentNnEntryTask + 1;
+            job.m_sectorHeader = hkpAgentSectorHeader::allocate(numSectors, maxEntriesPerAgentNnEntryTask);
+            job.m_jobSpuType = HK_JOB_SPU_TYPE_DISABLED;
+            job.m_islandIndex = island->m_storageIndex;
+            m_jobQueueHandleForToiSolve->addJob(job, hkJobQueue::JOB_PRIORITY_LOW);
+        }
+
+        m_jobQueueHandleForToiSolve->processAllJobs();
+        m_world->unmarkForRead();
+        m_world->markForWrite();
+
+        if (entriesArr.getSize() > 0)
+        {
+            hkpPostCollideJob postCollideJob(job);
+            postCollideJob.m_island = island;
+
+            hkpMtThreadStructure tl;
+            tl.m_dynamicsStepInfo = &m_world->m_dynamicsStepInfo;
+            tl.m_collisionInput = *m_world->m_collisionInput;
+            tl.m_constraintQueryIn.set(m_world->m_dynamicsStepInfo.m_solverInfo, m_world->m_dynamicsStepInfo.m_stepInfo);
+            tl.m_simulation = this;
+            tl.m_deltaTime = m_world->m_collisionInput->getTolerance();
+            tl.m_scratchBuffer = hkpWeldingUtility::m_sinCosTable;
+            tl.m_world = m_world;
+
+            hkCpuPostCollideJob(tl, HK_NULL, reinterpret_cast<hkJobQueue::JobQueueEntry &>(postCollideJob));
+        }
+    }
+    else
+    {
+        hkpContinuousSimulation::processAgentNnEntries(entries, numEntries, input, island, isToi);
+    }
+}
+
+void hkpMultiThreadedSimulation::processAgentNnEntriesFromMultipleIslands(
+    hkpAgentNnEntry ** entries,
+    int numEntries,
+    hkpIslandsAgentEntriesInfo * islandEntriesInfos,
+    int numIslands,
+    hkpProcessCollisionInput const & input,
+    hkBool isToi)
+{
+    if (m_jobQueueHandleForToiSolve == HK_NULL || numEntries <= m_world->m_maxNumToiCollisionPairsSinglethreaded)
+    {
+        for (int i = 0; i < numIslands; ++i)
+        {
+            hkpIslandsAgentEntriesInfo * info = &islandEntriesInfos[i];
+            hkpContinuousSimulation::processAgentNnEntries(
+                entries + info->m_firstEntryIdx,
+                info->m_numEntries,
+                input,
+                info->m_island,
+                isToi);
+        }
+        return;
+    }
+
+    int maxEntriesPerAgentNnEntryTask = m_world->m_maxEntriesPerToiCollideTask;
+#line 1379
+    HK_ASSERT2(0xafe14231, maxEntriesPerAgentNnEntryTask <= hkpAgentBaseJob::MAX_AGENT_NN_ENTRIES_PER_TASK, "hkpWorld::m_maxElementsPerAgentNnEntryTask may not exceed " << 16 << ".");
+
+    hkpIslandsAgentEntriesInfo * fixedIslandInfo = HK_NULL;
+    hkLocalBuffer<hkpAgentSectorJob> jobs(numIslands, HK_NULL);
+
+    if (m_world != HK_NULL)
+    {
+        m_world->m_multiThreadCheck.accessCheck(hkMultiThreadCheck::HK_ACCESS_RW);
+    }
+    m_world->unmarkForWrite();
+    m_world->markForRead();
+
+    for (int i = 0; i < numIslands; ++i)
+    {
+        hkpIslandsAgentEntriesInfo * info = &islandEntriesInfos[i];
+        if (info->m_island == m_world->getFixedIsland())
+        {
+#line 1426
+            HK_ASSERT2(0x00908131, fixedIslandInfo == HK_NULL, "Multiple infos pointing to a fixed island. There can be only one!");
+            fixedIslandInfo = info;
+            continue;
+        }
+
+        hkpAgentNnEntry ** islandEntries = entries + info->m_firstEntryIdx;
+        int numIslandEntries = info->m_numEntries;
+        hkpAgentNnEntryJob * job = new (&jobs[i]) hkpAgentNnEntryJob(input.m_stepInfo, islandEntries, numIslandEntries, maxEntriesPerAgentNnEntryTask, isToi);
+        job->m_simulation = reinterpret_cast<hkpMtThreadStructure *>(m_world->m_multithreadedSimulationJobData);
+        if (numIslandEntries > 0)
+        {
+            int numSectors = (numIslandEntries - 1) / maxEntriesPerAgentNnEntryTask + 1;
+            job->m_sectorHeader = hkpAgentSectorHeader::allocate(numSectors, maxEntriesPerAgentNnEntryTask);
+            job->m_jobSpuType = HK_JOB_SPU_TYPE_DISABLED;
+            job->m_islandIndex = info->m_island->m_storageIndex;
+            m_jobQueueHandleForToiSolve->addJob(*job, hkJobQueue::JOB_PRIORITY_LOW);
+            info->m_job = job;
+        }
+    }
+
+    m_jobQueueHandleForToiSolve->processAllJobs();
+    m_world->unmarkForRead();
+    m_world->markForWrite();
+
+    for (int i = 0; i < numIslands; ++i)
+    {
+        hkpIslandsAgentEntriesInfo * info = &islandEntriesInfos[i];
+        if (info->m_job != HK_NULL)
+        {
+            hkpPostCollideJob postCollideJob(*info->m_job);
+            postCollideJob.m_island = info->m_island;
+
+            hkpMtThreadStructure tl;
+            tl.m_dynamicsStepInfo = &m_world->m_dynamicsStepInfo;
+            tl.m_collisionInput = *m_world->m_collisionInput;
+            tl.m_constraintQueryIn.set(m_world->m_dynamicsStepInfo.m_solverInfo, m_world->m_dynamicsStepInfo.m_stepInfo);
+            tl.m_simulation = this;
+            tl.m_deltaTime = m_world->m_collisionInput->getTolerance();
+            tl.m_scratchBuffer = hkpWeldingUtility::m_sinCosTable;
+            tl.m_world = m_world;
+
+            hkCpuPostCollideJob(tl, HK_NULL, reinterpret_cast<hkJobQueue::JobQueueEntry &>(postCollideJob));
+        }
+    }
+
+    if (fixedIslandInfo != HK_NULL)
+    {
+        hkpContinuousSimulation::processAgentNnEntries(
+            entries + fixedIslandInfo->m_firstEntryIdx,
+            fixedIslandInfo->m_numEntries,
+            input,
+            fixedIslandInfo->m_island,
+            false);
+    }
+}

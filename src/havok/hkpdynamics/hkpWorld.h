@@ -174,6 +174,8 @@ public:
     hkArray<hkpSimulationIsland *> const & getInactiveSimulationIslands() const;
     void removeActionImmediately(class hkpAction * action);
     void lockCriticalOperations();
+    void lockCriticalOperationsForPhantoms();
+    void unlockCriticalOperationsForPhantoms();
     void unlockAndAttemptToExecutePendingOperations();
     int areCriticalOperationsLocked() const;
     int areCriticalOperationsLockedUnchecked() const;

@@ -45,6 +45,7 @@ struct hkStackMemory
 class hkMemoryRouter
 {
 public:
+    typedef hkMemoryAllocator Allocator;
     hkMemoryRouter();
     static void replaceInstance(hkMemoryRouter * router);
     static hkMemoryRouter * getInstancePtr();

@@ -16,6 +16,7 @@
 #include "havok/hkpconstraintsolver/hkpVelocityAccumulator.h"
 #include "havok/hkpdynamics/hkpConstraintConstructionKit.h"
 #include "havok/hkpdynamics/hkpConstraintSolverSetup.h"
+#include "havok/hkpdynamics/hkpMultithreadConfig.h"
 #include "havok/hkpdynamics/hkpSimulation.h"
 
 /* ---------- constants */
@@ -35,18 +36,37 @@ struct hkpProcessCollisionInput;
 struct hkpProcessCollisionOutput;
 class hkpTypedBroadPhaseHandlePair;
 class hkJobThreadPool;
+class hkStatisticsCollector;
+class hkClass;
+struct hkpIslandsAgentEntriesInfo;
 class hkpContinuousSimulation : public hkpSimulation
 {
 public:
-    hkpContinuousSimulation(hkpWorld * world);
+    explicit hkpContinuousSimulation(hkpWorld * world);
+    virtual ~hkpContinuousSimulation();
+protected:
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+public:
+    virtual hkpStepResult advanceTime();
+    virtual void resetCollisionInformationForEntities(hkpEntity ** entities, int count, hkpWorld * world, ResetCollisionInformation reset);
+    virtual void assertThereIsNoCollisionInformationForEntities(hkpEntity ** entities, int count, hkpWorld * world);
+    virtual void removeCollisionInformationForAgent(hkpAgentNnEntry * entry);
+    virtual void assertThereIsNoCollisionInformationForAgent(hkpAgentNnEntry * entry);
+    virtual void reintegrateAndRecollideEntities(hkpEntity ** entities, int count, hkpWorld * world, int flags);
+protected:
+    virtual void collideInternal(hkStepInfo const & stepInfo);
+public:
+    virtual void warpTime(float deltaTime);
+protected:
+    virtual void collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(hkpEntity ** entities, int numEntities, hkpProcessCollisionInput const & input, hkPointerMap<unsigned int, hkpEntity *> & toiEntities);
+    virtual void collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly(hkpProcessCollisionInput const & input, hkPointerMap<unsigned int, hkpEntity *> & toiEntities);
+    virtual void simulateToi(hkpWorld * world, hkpToiEvent & event, float deltaTime, float startTime);
+public:
+    virtual void processAgentNnEntries(hkpAgentNnEntry * const * entries, int numEntries, hkpProcessCollisionInput const & input, hkpSimulationIsland * island, hkBool isToi);
     void collideEntitiesBroadPhaseContinuousFindPairs(hkpEntity ** entities, int numEntities, hkpWorld * world, hkArray<hkpBroadPhaseHandlePair> & newPairs, hkArray<hkpBroadPhaseHandlePair> & deletedPairs);
     void waitForSolverExport(signed char * state);
     void removeAndAddPairs(hkpWorld * world, hkpEntity ** entities, hkArray<hkpBroadPhaseHandlePair> & deletedPairs, hkArray<hkpBroadPhaseHandlePair> & newPairs);
     void addToiEvent(hkpProcessCollisionOutput const & output, hkpAgentNnEntry const & entry);
-    virtual void collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(hkpEntity **, int, hkpProcessCollisionInput const &, void *);
-    virtual void collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly(hkpProcessCollisionInput const &, void *);
-    virtual void simulateToi(hkpWorld *, struct hkpToiEvent &, float, float);
-    virtual void processAgentNnEntries(hkpAgentNnEntry * const *, int, hkpProcessCollisionInput const &, hkpSimulationIsland *, hkBool);
 
     __declspec(align(16)) hkArray<hkpToiEvent> m_toiEvents;
     hkPointerMap<unsigned int, hkpEntity *> m_toiEntities;
@@ -57,16 +77,10 @@ public:
 class hkpMultiThreadedSimulation : public hkpContinuousSimulation
 {
 public:
-    hkpMultiThreadedSimulation(hkpWorld * world);
-    virtual void getMultithreadConfig(struct hkpMultithreadConfig & config);
-    virtual void setMultithreadConfig(struct hkpMultithreadConfig const & config, hkJobQueue * jobQueue);
-    static hkJobQueue::JobStatus processNextJob(hkJobQueue & jobQueue, hkJobQueue::JobQueueEntry & nextJobOut);
-    enum hkpStepResult stepMultithreaded(hkJobQueue * jobQueue, hkJobThreadPool * threadPool, float physicsDeltaTime);
-    enum hkpStepResult stepBeginSt(hkJobQueue * jobQueue, float physicsDeltaTime);
-    enum hkpStepResult finishMtStep(hkJobQueue * jobQueue, hkJobThreadPool * threadPool);
     class MtEntityEntityBroadPhaseListener : public hkpBroadPhaseListener
     {
     public:
+        MtEntityEntityBroadPhaseListener() : m_simulation(HK_NULL) {}
         virtual void addCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
         virtual void removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
         hkpMultiThreadedSimulation * m_simulation;
@@ -75,6 +89,7 @@ public:
     class MtPhantomBroadPhaseListener : public hkpBroadPhaseListener
     {
     public:
+        MtPhantomBroadPhaseListener() : m_criticalSection(HK_NULL) {}
         virtual void addCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
         virtual void removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
         hkCriticalSection * m_criticalSection;
@@ -83,10 +98,28 @@ public:
     class MtBroadPhaseBorderListener : public hkpBroadPhaseListener
     {
     public:
+        MtBroadPhaseBorderListener() : m_criticalSection(HK_NULL) {}
         virtual void addCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
         virtual void removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair);
-        hkpMultiThreadedSimulation * m_simulation;
+        hkCriticalSection * m_criticalSection;
     };
+
+    explicit hkpMultiThreadedSimulation(hkpWorld * world);
+    virtual ~hkpMultiThreadedSimulation();
+    virtual void getMultithreadConfig(struct hkpMultithreadConfig & config);
+    virtual void setMultithreadConfig(struct hkpMultithreadConfig const & config, hkJobQueue * jobQueue);
+    virtual void assertThereIsNoCollisionInformationForAgent(hkpAgentNnEntry * entry);
+    virtual void assertThereIsNoCollisionInformationForEntities(hkpEntity ** entities, int numEntities, hkpWorld * world);
+protected:
+    virtual void collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(hkpEntity ** entities, int numEntities, hkpProcessCollisionInput const & input, hkPointerMap<unsigned int, hkpEntity *> & toiEntities);
+    virtual void collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly(hkpProcessCollisionInput const & input, hkPointerMap<unsigned int, hkpEntity *> & toiEntities);
+public:
+    void processAgentNnEntries(hkpAgentNnEntry ** entries, int numEntries, hkpProcessCollisionInput const & input, hkpSimulationIsland * island, hkBool isToi);
+    void processAgentNnEntriesFromMultipleIslands(hkpAgentNnEntry ** entries, int numEntries, hkpIslandsAgentEntriesInfo * islandEntriesInfos, int numIslands, hkpProcessCollisionInput const & input, hkBool isToi);
+    static hkJobQueue::JobStatus processNextJob(hkJobQueue & jobQueue, hkJobQueue::JobQueueEntry & nextJobOut);
+    enum hkpStepResult stepMultithreaded(hkJobQueue * jobQueue, hkJobThreadPool * threadPool, float physicsDeltaTime);
+    enum hkpStepResult stepBeginSt(hkJobQueue * jobQueue, float physicsDeltaTime);
+    enum hkpStepResult finishMtStep(hkJobQueue * jobQueue, hkJobThreadPool * threadPool);
 
     __declspec(align(32)) MtEntityEntityBroadPhaseListener m_entityEntityListener;
     MtPhantomBroadPhaseListener m_phantomListener;
@@ -96,10 +129,10 @@ public:
     hkCriticalSection m_newPairsCriticalSection;
     hkArray<hkpTypedBroadPhaseHandlePair> m_deletedPairs;
     hkCriticalSection m_deletedPairsCriticalSection;
-    int m_config;
-    hkJobQueue * m_jobQueue;
-    hkJobThreadPool * m_threadPool;
-    int m_numJobs;
+    hkpMultithreadConfig m_config;
+    int m_numActiveIslandsAtBeginningOfStep;
+    int m_numInactiveIslandsAtBeginningOfStep;
+    hkJobQueue * m_jobQueueHandleForToiSolve;
     __declspec(align(64)) hkCriticalSection m_toiEventsCriticalSection;
     __declspec(align(64)) hkCriticalSection m_phantomBroadPhaseCriticalSection;
 };
@@ -290,6 +323,13 @@ public:
         NO_JOB
     };
 
+    hkpDynamicsJob(JobSubType subType, unsigned short size, NoJob, hkJobSpuType spuType)
+        : hkJob(HK_JOB_TYPE_DYNAMICS, subType, static_cast<unsigned char>(size), spuType)
+    {
+        m_islandIndex = HK_INVALID_OBJECT_INDEX;
+        m_island = HK_NULL;
+        m_taskHeader = HK_NULL;
+    }
     hkpDynamicsJob(JobSubType subType, unsigned short size, hkpDynamicsJob const & other, hkJobSpuType spuType);
     hkJobQueue::JobPopFuncResult popDynamicsJobTask(hkpDynamicsJob & out);
 
@@ -313,6 +353,12 @@ public:
 class hkpIntegrateJob : public hkpDynamicsJob
 {
 public:
+    hkpIntegrateJob(int numIslands)
+        : hkpDynamicsJob(DYNAMICS_JOB_INTEGRATE, sizeof(hkpIntegrateJob), NO_JOB, HK_JOB_SPU_TYPE_DISABLED)
+    {
+        m_islandIndex = 0;
+        m_numIslands = numIslands;
+    }
     hkJobQueue::JobPopFuncResult popJobTask(hkpIntegrateJob & out);
 
     int m_numIslands;
@@ -550,6 +596,17 @@ public:
         MAX_AGENT_NN_ENTRIES_PER_TASK = 16
     };
 
+    hkpAgentBaseJob(NoJob noJob, unsigned short size, hkStepInfo const & stepInfo, void *const * elements, int numElements, int maxElementsPerTask, hkpDynamicsJob::JobSubType subType)
+        : hkpDynamicsJob(subType, size, noJob, HK_JOB_SPU_TYPE_ENABLED)
+        , m_stepInfo(stepInfo)
+    {
+        m_islandIndex = 0;
+        m_sectorIndex = 0;
+        m_entries = elements;
+        m_numEntries = static_cast<hkUint16>(numElements);
+        m_maxEntriesPerJob = static_cast<hkUint16>(maxElementsPerTask);
+        m_sectorHeader = HK_NULL;
+    }
     hkpAgentBaseJob(hkpDynamicsJob const & other, unsigned short size, hkStepInfo const & stepInfo, void *const * elements, int numElements, int maxElementsPerTask, hkpDynamicsJob::JobSubType subType)
         : hkpDynamicsJob(subType, size, other, HK_JOB_SPU_TYPE_ENABLED)
         , m_stepInfo(stepInfo)
@@ -602,6 +659,18 @@ public:
 class __declspec(align(16)) hkpAgentNnEntryJob : public hkpAgentBaseJob
 {
 public:
+    static void * operator new(unsigned int n, void * ptr)
+    {
+#line 412
+        HK_ASSERT(0x77bb90a1, n == sizeof(hkpAgentNnEntryJob));
+        return ptr;
+    }
+    hkpAgentNnEntryJob(hkStepInfo const & stepInfo, hkpAgentNnEntry *const * entries, int numEntries, int maxEntriesPerTask, hkBool isToi)
+        : hkpAgentBaseJob(NO_JOB, sizeof(hkpAgentNnEntryJob), stepInfo, reinterpret_cast<void *const *>(entries), numEntries, maxEntriesPerTask, DYNAMICS_JOB_AGENT_NN_ENTRY)
+    {
+        m_jobType = HK_JOB_TYPE_COLLIDE;
+        m_isToi = isToi;
+    }
     hkJobQueue::JobPopFuncResult popJobTask(hkpAgentNnEntryJob & out);
 
     hkBool m_isToi;

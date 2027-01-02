@@ -20,6 +20,7 @@ class hkpConstraintInstance;
 class hkpSolverResults
 {
 public:
+    hkpSolverResults();
     void init();
     float getImpulseApplied() const
     {
@@ -50,6 +51,7 @@ class hkpConstraintQueryIn : public hkpConstraintQueryStepInfo
 {
 public:
     hkpConstraintQueryIn() {}
+    void set(struct hkpSolverInfo const & info, class hkStepInfo const & stepInfo);
     __declspec(align(16))
     hkPadSpu<hkpVelocityAccumulator const *> m_bodyA;
     hkPadSpu<hkpVelocityAccumulator const *> m_bodyB;

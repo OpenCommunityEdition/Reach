@@ -75,6 +75,13 @@ public:
     void setFrameTimeMarker(float frameDeltaTime);
     bool isSimulationAtMarker();
     bool isSimulationAtPsi() const;
+    hkpWorld * getWorld() { return m_world; }
+
+protected:
+    void checkDeltaTimeIsOk(float deltaTime);
+    void applyActions();
+
+public:
     void setCurrentTime(float time) { m_currentTime = time; }
     void setCurrentPsiTime(float time) { m_currentPsiTime = time; }
     float getSimulateUntilTime() { return m_simulateUntilTime; }

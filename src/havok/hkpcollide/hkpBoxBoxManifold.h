@@ -10,6 +10,7 @@
 
 #include "havok/hkbase/hkBaseTypes.h"
 #include "havok/hkbase/hkVector4.h"
+#include "havok/hkbase/hkError.h"
 
 class hkpCdBody;
 
@@ -28,6 +29,17 @@ class hkpBoxBoxManifold
 public:
     enum { MAX_POINTS = 8 };
 
+    static void * operator new(unsigned int n, void * p)
+    {
+        if (n != sizeof(hkpBoxBoxManifold) && hkSingleton<hkError>::getInstance().message(
+            hkError::MESSAGE_ASSERT, 0x77bb90a1, "n == sizeof(hkpBoxBoxManifold)",
+            "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/BoxBox/hkpBoxBoxManifold.h", 26))
+        {
+            __debugbreak();
+        }
+        return p;
+    }
+
     hkpBoxBoxManifold();
     int addPoint(hkpCdBody const & bodyA, hkpCdBody const & bodyB, hkpFeatureContactPoint & point);
     void removePoint(int index);
@@ -44,6 +56,11 @@ public:
     int getNumPoints();
     hkpFeatureContactPoint & operator[](int index);
 };
+
+inline int hkpBoxBoxManifold::getNumPoints()
+{
+    return m_numPoints;
+}
 
 /* ---------- prototypes */
 

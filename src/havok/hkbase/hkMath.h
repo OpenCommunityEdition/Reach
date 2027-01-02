@@ -4,6 +4,8 @@
 
 /* ---------- headers */
 
+#include <vectorintrinsics.h>
+
 #ifndef __HAVOK_BASE_H__
 #include "havok/hkbase/hkBaseTypes.h"
 #endif
@@ -49,6 +51,7 @@ namespace hkMath
     {
         return a > b ? a : b;
     }
+    __vector4 quadReciprocalSquareRoot(__vector4 value);
 }
 
 /* ---------- prototypes */

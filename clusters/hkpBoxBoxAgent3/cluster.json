@@ -1,0 +1,103 @@
+{
+  "cluster": "hkpBoxBoxAgent3",
+  "description": "havok/hkpcollide/hkpBoxBoxAgent3.cpp (12 functions, 1988 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpBoxBoxAgent3.h",
+    "src/havok/hkpcollide/hkpBoxBoxCollisionDetection.h",
+    "src/havok/hkpcollide/hkpBoxBoxManifold.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?initAgentFunc@hkBoxBoxAgent3@@YAXAAUAgent3Funcs@hkpCollisionDispatcher@@@Z",
+      "symbol": "?initAgentFunc@hkBoxBoxAgent3@@YAXAAUAgent3Funcs@hkpCollisionDispatcher@@@Z",
+      "rva": "0x83fb72b0",
+      "size_bytes": 184,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+    },
+    {
+      "name": "?registerAgent3@hkBoxBoxAgent3@@YAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?registerAgent3@hkBoxBoxAgent3@@YAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fb7368",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+    },
+    {
+      "name": "?create@hkBoxBoxAgent3@@YAPAXABUhkpAgent3Input@@PAUhkpAgentEntry@@PAX@Z",
+      "symbol": "?create@hkBoxBoxAgent3@@YAPAXABUhkpAgent3Input@@PAUhkpAgentEntry@@PAX@Z",
+      "rva": "0x83fb73b0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+    },
+    {
+      "name": "?cleanup@hkBoxBoxAgent3@@YAPAXPAUhkpAgentEntry@@PAXPAVhkpContactMgr@@AAVhkpConstraintOwner@@@Z",
+      "symbol": "?cleanup@hkBoxBoxAgent3@@YAPAXPAUhkpAgentEntry@@PAXPAVhkpContactMgr@@AAVhkpConstraintOwner@@@Z",
+      "rva": "0x83fb7418",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+    },
+    {
+      "name": "?removePoint@hkBoxBoxAgent3@@YAXPAUhkpAgentEntry@@PAXG@Z",
+      "symbol": "?removePoint@hkBoxBoxAgent3@@YAXPAUhkpAgentEntry@@PAXG@Z",
+      "rva": "0x83fb74e0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+    },
+    {
+      "name": "?commitPotential@hkBoxBoxAgent3@@YAXPAUhkpAgentEntry@@PAXG@Z",
+      "symbol": "?commitPotential@hkBoxBoxAgent3@@YAXPAUhkpAgentEntry@@PAXG@Z",
+      "rva": "0x83fb7588",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+    },
+    {
+      "name": "?createZombie@hkBoxBoxAgent3@@YAXPAUhkpAgentEntry@@PAXG@Z",
+      "symbol": "?createZombie@hkBoxBoxAgent3@@YAXPAUhkpAgentEntry@@PAXG@Z",
+      "rva": "0x83fb7620",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+    },
+    {
+      "name": "?destroy@hkBoxBoxAgent3@@YAXPAUhkpAgentEntry@@PAXPAVhkpContactMgr@@AAVhkpConstraintOwner@@PAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?destroy@hkBoxBoxAgent3@@YAXPAUhkpAgentEntry@@PAXPAVhkpContactMgr@@AAVhkpConstraintOwner@@PAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fb7630",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+    },
+    {
+      "name": "?process@hkBoxBoxAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?process@hkBoxBoxAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x83fb7678",
+      "size_bytes": 584,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+    },
+    {
+      "name": "??2hkpBoxBoxManifold@@SAPAXIPAX@Z",
+      "symbol": "??2hkpBoxBoxManifold@@SAPAXIPAX@Z",
+      "rva": "0x83fb78c0",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+    },
+    {
+      "name": "?getNumPoints@hkpBoxBoxManifold@@QAAHXZ",
+      "symbol": "?getNumPoints@hkpBoxBoxManifold@@QAAHXZ",
+      "rva": "0x83fb7940",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+    },
+    {
+      "name": "??0hkpBoxBoxCollisionDetection@@QAA@ABVhkpCdBody@@0PBUhkpProcessCollisionInput@@PAVhkpContactMgr@@PAUhkpProcessCollisionOutput@@ABVhkTransform@@4ABVhkVector4@@45M@Z",
+      "symbol": "??0hkpBoxBoxCollisionDetection@@QAA@ABVhkpCdBody@@0PBUhkpProcessCollisionInput@@PAVhkpContactMgr@@PAUhkpProcessCollisionOutput@@ABVhkTransform@@4ABVhkVector4@@45M@Z",
+      "rva": "0x83fb7950",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkpcollide/hkpBoxBoxAgent3.cpp"
+    }
+  ]
+}

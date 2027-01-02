@@ -1,6 +1,12 @@
 /* ---------- headers */
 
-#include "havok\hkpcollide\hkpBoxBoxAgent3.h"
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#include "havok/hkpcollide/hkpBoxBoxAgent3.h"
+#include "havok/hkpcollide/hkpAgentNnMachine.h"
+#include "havok/hkpcollide/hkpBoxShapeClass.h"
+#include "havok/hkpcollide/hkpBoxBoxManifold.h"
+#include "havok/hkpcollide/hkpBoxBoxCollisionDetection.h"
+#include "havok/hkbase/hkMonitorStream.h"
 
 /* ---------- constants */
 
@@ -12,80 +18,119 @@
 
 /* ---------- public code */
 
+void hkBoxBoxAgent3::initAgentFunc(hkpCollisionDispatcher::Agent3Funcs & funcs)
+{
+    funcs.m_createFunc = create;
+    funcs.m_processFunc = process;
+    funcs.m_sepNormalFunc = HK_NULL;
+    funcs.m_cleanupFunc = cleanup;
+    funcs.m_removePointFunc = removePoint;
+    funcs.m_commitPotentialFunc = commitPotential;
+    funcs.m_createZombieFunc = createZombie;
+    funcs.m_updateFilterFunc = HK_NULL;
+    funcs.m_destroyFunc = destroy;
+    funcs.m_isPredictive = false;
+}
+
+void hkBoxBoxAgent3::registerAgent3(hkpCollisionDispatcher * dispatcher)
+{
+    hkpCollisionDispatcher::Agent3Funcs funcs;
+    initAgentFunc(funcs);
+    dispatcher->registerAgent3(funcs, HK_SHAPE_BOX, HK_SHAPE_BOX);
+}
+
+void * hkBoxBoxAgent3::create(hkpAgent3Input const & input, hkpAgentEntry * entry, void * agentData)
+{
+    new (agentData) hkpBoxBoxManifold();
+    return hkAddByteOffset(agentData, sizeof(hkpBoxBoxManifold));
+}
+
+void * hkBoxBoxAgent3::cleanup(hkpAgentEntry * entry, void * agentData, hkpContactMgr * mgr, hkpConstraintOwner & owner)
+{
+    hkpBoxBoxManifold * manifold = static_cast<hkpBoxBoxManifold *>(agentData);
+    for (int i = 0; i < manifold->getNumPoints(); ++i)
+    {
+        if (manifold->m_contactPoints[i].m_contactPointId != 0xffff)
+        {
+            mgr->removeContactPoint(manifold->m_contactPoints[i].m_contactPointId, owner);
+        }
+    }
+    manifold->m_numPoints = 0;
+    entry->m_numContactPoints = 0;
+    return hkAddByteOffset(agentData, sizeof(hkpBoxBoxManifold));
+}
+
+void hkBoxBoxAgent3::removePoint(hkpAgentEntry * entry, void * agentData, unsigned short idToRemove)
+{
+    hkpBoxBoxManifold * manifold = static_cast<hkpBoxBoxManifold *>(agentData);
+    for (int i = 0; i < manifold->getNumPoints(); ++i)
+    {
+        if (manifold->m_contactPoints[i].m_contactPointId == idToRemove)
+        {
+            manifold->removePoint(i);
+            entry->m_numContactPoints--;
+            break;
+        }
+    }
+}
+
+void hkBoxBoxAgent3::commitPotential(hkpAgentEntry * entry, void * agentData, unsigned short idToCommit)
+{
+    hkpBoxBoxManifold * manifold = static_cast<hkpBoxBoxManifold *>(agentData);
+    for (int i = 0; i < manifold->getNumPoints(); ++i)
+    {
+        if (manifold->m_contactPoints[i].m_contactPointId == 0xffff)
+        {
+            manifold->m_contactPoints[i].m_contactPointId = idToCommit;
+            break;
+        }
+    }
+}
+
+void hkBoxBoxAgent3::createZombie(hkpAgentEntry * entry, void * agentData, unsigned short idToConvert)
+{
+}
+
+void hkBoxBoxAgent3::destroy(hkpAgentEntry * entry, void * agentData, hkpContactMgr * mgr, hkpConstraintOwner & owner, hkpCollisionDispatcher * dispatcher)
+{
+    cleanup(entry, agentData, mgr, owner);
+}
+
+void * hkBoxBoxAgent3::process(hkpAgent3ProcessInput const & input, hkpAgentEntry * entry, void * agentData, hkVector4 * separatingNormal, hkpProcessCollisionOutput & output)
+{
+    HK_MONITOR_TIMER("TtBoxBox3");
+    hkpBoxBoxManifold * manifold_ptr = static_cast<hkpBoxBoxManifold *>(agentData);
+    hkpBoxShape const * aShape = static_cast<hkpBoxShape const *>(input.m_bodyA->getShape());
+    hkpBoxShape const * shapeBPtr = static_cast<hkpBoxShape const *>(input.m_bodyB->getShape());
+    hkVector4 const & boxExtentsA = aShape->getHalfExtents();
+    hkVector4 const & extentsOfB = shapeBPtr->getHalfExtents();
+
+    hkVector4 radiusAVec;
+    radiusAVec.setAll3(aShape->getRadius());
+    hkVector4 extentsWithRadiusA;
+    extentsWithRadiusA.setAdd4(boxExtentsA, radiusAVec);
+    hkVector4 radiusB4;
+    radiusB4.setAll3(shapeBPtr->getRadius());
+    hkVector4 halfExtentsBRadius;
+    halfExtentsBRadius.setAdd4(extentsOfB, radiusB4);
+    float collisionTolerance = input.m_input->getTolerance();
+
+    hkpBoxBoxCollisionDetection boxDetector(
+        *input.m_bodyA,
+        *input.m_bodyB,
+        input.m_input,
+        input.m_contactMgr,
+        &output,
+        input.m_aTb,
+        input.m_bodyA->getTransform(),
+        extentsWithRadiusA,
+        input.m_bodyB->getTransform(),
+        halfExtentsBRadius,
+        collisionTolerance);
+    boxDetector.calcManifold(*manifold_ptr);
+    entry->m_numContactPoints = manifold_ptr->m_numPoints;
+    HK_MONITOR_TIMER("Et");
+    return hkAddByteOffset(agentData, sizeof(hkpBoxBoxManifold));
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// void hkBoxBoxAgent3::initAgentFunc(struct hkpCollisionDispatcher::Agent3Funcs &);
-// void hkBoxBoxAgent3::registerAgent3(class hkpCollisionDispatcher *);
-// void * hkBoxBoxAgent3::create(struct hkpAgent3Input const &, struct hkpAgentEntry *, void *);
-// void * hkBoxBoxAgent3::cleanup(struct hkpAgentEntry *, void *, class hkpContactMgr *, class hkpConstraintOwner &);
-// void hkBoxBoxAgent3::removePoint(struct hkpAgentEntry *, void *, unsigned short);
-// void hkBoxBoxAgent3::commitPotential(struct hkpAgentEntry *, void *, unsigned short);
-// void hkBoxBoxAgent3::createZombie(struct hkpAgentEntry *, void *, unsigned short);
-// void hkBoxBoxAgent3::destroy(struct hkpAgentEntry *, void *, class hkpContactMgr *, class hkpConstraintOwner &, class hkpCollisionDispatcher *);
-// void * hkBoxBoxAgent3::process(struct hkpAgent3ProcessInput const &, struct hkpAgentEntry *, void *, class hkVector4*, struct hkpProcessCollisionOutput &);
-// public: static void * hkpBoxBoxManifold::operator new(unsigned int, void *);
-// public: int hkpBoxBoxManifold::getNumPoints(void);
-// public: hkpBoxBoxCollisionDetection::hkpBoxBoxCollisionDetection(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const *, class hkpContactMgr *, struct hkpProcessCollisionOutput *, class hkTransform const &, class hkTransform const &, class hkVector4const &, class hkTransform const &, class hkVector4const &, float);
-
-//void hkBoxBoxAgent3::initAgentFunc(struct hkpCollisionDispatcher::Agent3Funcs &)
-//{
-//    mangled_ppc("?initAgentFunc@hkBoxBoxAgent3@@YAXAAUAgent3Funcs@hkpCollisionDispatcher@@@Z");
-//};
-
-//void hkBoxBoxAgent3::registerAgent3(class hkpCollisionDispatcher *)
-//{
-//    mangled_ppc("?registerAgent3@hkBoxBoxAgent3@@YAXPAVhkpCollisionDispatcher@@@Z");
-//};
-
-//void * hkBoxBoxAgent3::create(struct hkpAgent3Input const &, struct hkpAgentEntry *, void *)
-//{
-//    mangled_ppc("?create@hkBoxBoxAgent3@@YAPAXABUhkpAgent3Input@@PAUhkpAgentEntry@@PAX@Z");
-//};
-
-//void * hkBoxBoxAgent3::cleanup(struct hkpAgentEntry *, void *, class hkpContactMgr *, class hkpConstraintOwner &)
-//{
-//    mangled_ppc("?cleanup@hkBoxBoxAgent3@@YAPAXPAUhkpAgentEntry@@PAXPAVhkpContactMgr@@AAVhkpConstraintOwner@@@Z");
-//};
-
-//void hkBoxBoxAgent3::removePoint(struct hkpAgentEntry *, void *, unsigned short)
-//{
-//    mangled_ppc("?removePoint@hkBoxBoxAgent3@@YAXPAUhkpAgentEntry@@PAXG@Z");
-//};
-
-//void hkBoxBoxAgent3::commitPotential(struct hkpAgentEntry *, void *, unsigned short)
-//{
-//    mangled_ppc("?commitPotential@hkBoxBoxAgent3@@YAXPAUhkpAgentEntry@@PAXG@Z");
-//};
-
-//void hkBoxBoxAgent3::createZombie(struct hkpAgentEntry *, void *, unsigned short)
-//{
-//    mangled_ppc("?createZombie@hkBoxBoxAgent3@@YAXPAUhkpAgentEntry@@PAXG@Z");
-//};
-
-//void hkBoxBoxAgent3::destroy(struct hkpAgentEntry *, void *, class hkpContactMgr *, class hkpConstraintOwner &, class hkpCollisionDispatcher *)
-//{
-//    mangled_ppc("?destroy@hkBoxBoxAgent3@@YAXPAUhkpAgentEntry@@PAXPAVhkpContactMgr@@AAVhkpConstraintOwner@@PAVhkpCollisionDispatcher@@@Z");
-//};
-
-//void * hkBoxBoxAgent3::process(struct hkpAgent3ProcessInput const &, struct hkpAgentEntry *, void *, class hkVector4*, struct hkpProcessCollisionOutput &)
-//{
-//    mangled_ppc("?process@hkBoxBoxAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z");
-//};
-
-//public: static void * hkpBoxBoxManifold::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkpBoxBoxManifold@@SAPAXIPAX@Z");
-//};
-
-//public: int hkpBoxBoxManifold::getNumPoints(void)
-//{
-//    mangled_ppc("?getNumPoints@hkpBoxBoxManifold@@QAAHXZ");
-//};
-
-//public: hkpBoxBoxCollisionDetection::hkpBoxBoxCollisionDetection(class hkpCdBody const &, class hkpCdBody const &, struct hkpProcessCollisionInput const *, class hkpContactMgr *, struct hkpProcessCollisionOutput *, class hkTransform const &, class hkTransform const &, class hkVector4const &, class hkTransform const &, class hkVector4const &, float)
-//{
-//    mangled_ppc("??0hkpBoxBoxCollisionDetection@@QAA@ABVhkpCdBody@@0PBUhkpProcessCollisionInput@@PAVhkpContactMgr@@PAUhkpProcessCollisionOutput@@ABVhkTransform@@4ABVhkVector4@@45M@Z");
-//};
-

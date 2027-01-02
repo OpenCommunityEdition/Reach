@@ -1,0 +1,180 @@
+{
+  "cluster": "hkpTriangleShape",
+  "description": "havok/hkpcollide/hkpTriangleShape.cpp (23 functions, 8180 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpTriangleShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkVector4Comparison.h",
+    "src/havok/hkpcollide/hkpTriangleShapeInternal.h",
+    "src/havok/hkpcollide/hkpWeldingUtility.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpTriangleShape.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?getFirstVertex@hkpTriangleShape@@UBAXAAVhkVector4@@@Z",
+      "symbol": "?getFirstVertex@hkpTriangleShape@@UBAXAAVhkVector4@@@Z",
+      "rva": "0x83f99fa0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpTriangleShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpTriangleShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x83f99fe0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?getSupportingVertexImpl@hkpTriangleShape@@UBAXABVhkVector4@@AAVhkpCdVertex@@@Z",
+      "symbol": "?getSupportingVertexImpl@hkpTriangleShape@@UBAXABVhkVector4@@AAVhkpCdVertex@@@Z",
+      "rva": "0x83f9a020",
+      "size_bytes": 360,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?convertVertexIdsToVerticesImpl@hkpTriangleShape@@UBAXPBGHPAVhkpCdVertex@@@Z",
+      "symbol": "?convertVertexIdsToVerticesImpl@hkpTriangleShape@@UBAXPBGHPAVhkpCdVertex@@@Z",
+      "rva": "0x83f9a188",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?getCentreImpl@hkpTriangleShape@@UBAXAAVhkVector4@@@Z",
+      "symbol": "?getCentreImpl@hkpTriangleShape@@UBAXAAVhkVector4@@@Z",
+      "rva": "0x83f9a288",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?weldContactPointImpl@hkpTriangleShape@@UBAHPAGAAEAAVhkVector4@@PBVhkTransform@@PBVhkpConvexShape@@32@Z",
+      "symbol": "?weldContactPointImpl@hkpTriangleShape@@UBAHPAGAAEAAVhkVector4@@PBVhkTransform@@PBVhkpConvexShape@@32@Z",
+      "rva": "0x83f9a300",
+      "size_bytes": 1540,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?getSingleEdgeBitcode@@YAHGH@Z",
+      "symbol": "?getSingleEdgeBitcode@@YAHGH@Z",
+      "rva": "0x83f9a908",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?calcAntiClockwiseTriangleNormal@@YAXABVhkVector4@@00AAV1@@Z",
+      "symbol": "?calcAntiClockwiseTriangleNormal@@YAXABVhkVector4@@00AAV1@@Z",
+      "rva": "0x83f9a930",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?getAabbImpl@hkpTriangleShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "symbol": "?getAabbImpl@hkpTriangleShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83f9a9a0",
+      "size_bytes": 348,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?getNumCollisionSpheresImpl@hkpTriangleShape@@UBAHXZ",
+      "symbol": "?getNumCollisionSpheresImpl@hkpTriangleShape@@UBAHXZ",
+      "rva": "0x83f9ab00",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?getCollisionSpheresImpl@hkpTriangleShape@@UBAPBVhkSphere@@PAV2@@Z",
+      "symbol": "?getCollisionSpheresImpl@hkpTriangleShape@@UBAPBVhkSphere@@PAV2@@Z",
+      "rva": "0x83f9ab20",
+      "size_bytes": 488,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?castRayImpl@hkpTriangleShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?castRayImpl@hkpTriangleShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x83f9ad08",
+      "size_bytes": 1132,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?castRayBundleImpl@hkpTriangleShape@@UBA?AVhkVector4Comparison@@ABUhkpShapeRayBundleCastInput@@AAUhkpShapeRayBundleCastOutput@@ABV2@@Z",
+      "symbol": "?castRayBundleImpl@hkpTriangleShape@@UBA?AVhkVector4Comparison@@ABUhkpShapeRayBundleCastInput@@AAUhkpShapeRayBundleCastOutput@@ABV2@@Z",
+      "rva": "0x83f9b178",
+      "size_bytes": 1680,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?diffCrossDiffDotNormal@@YAXABVhkVector4@@0PBV1@0AAV1@@Z",
+      "symbol": "?diffCrossDiffDotNormal@@YAXABVhkVector4@@0PBV1@0AAV1@@Z",
+      "rva": "0x83f9b808",
+      "size_bytes": 556,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?getVertices@hkpTriangleShape@@QBAPBVhkVector4@@XZ",
+      "symbol": "?getVertices@hkpTriangleShape@@QBAPBVhkVector4@@XZ",
+      "rva": "0x83f9ba38",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?getSector@hkpWeldingUtility@@SA?AW4SectorType@1@ABVhkVector4@@0H@Z",
+      "symbol": "?getSector@hkpWeldingUtility@@SA?AW4SectorType@1@ABVhkVector4@@0H@Z",
+      "rva": "0x83f9ba48",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?shouldSnapOneSided@hkpWeldingUtility@@SA?AVhkBool@@W4WeldingType@1@ABVhkVector4@@1H@Z",
+      "symbol": "?shouldSnapOneSided@hkpWeldingUtility@@SA?AVhkBool@@W4WeldingType@1@ABVhkVector4@@1H@Z",
+      "rva": "0x83f9bb48",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?snapCollisionNormal@hkpWeldingUtility@@SAXABVhkVector4@@0HW4SectorType@1@AAV2@@Z",
+      "symbol": "?snapCollisionNormal@hkpWeldingUtility@@SAXABVhkVector4@@0HW4SectorType@1@AAV2@@Z",
+      "rva": "0x83f9bc40",
+      "size_bytes": 492,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?equal@hkMath@@YA?AVhkBool@@MMM@Z",
+      "symbol": "?equal@hkMath@@YA?AVhkBool@@MMM@Z",
+      "rva": "0x83f9be30",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?setOr@hkVector4Comparison@@QAAXABV1@0@Z",
+      "symbol": "?setOr@hkVector4Comparison@@QAAXABV1@0@Z",
+      "rva": "0x83f9bea0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "?setNot@hkVector4Comparison@@QAAXABV1@@Z",
+      "symbol": "?setNot@hkVector4Comparison@@QAAXABV1@@Z",
+      "rva": "0x83f9bee0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@H@@QAA@H@Z",
+      "symbol": "??0?$hkPadSpu@H@@QAA@H@Z",
+      "rva": "0x83f9bf18",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    },
+    {
+      "name": "??__Emod3Table@@YAXXZ",
+      "symbol": "??__Emod3Table@@YAXXZ",
+      "rva": "0x8501cc10",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpcollide/hkpTriangleShape.cpp"
+    }
+  ]
+}

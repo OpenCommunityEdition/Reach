@@ -294,5 +294,5 @@ void hkpPhantom::fireCollidableRemoved(hkpCollidable const * collidable, hkBool 
 
 void hkTransform::setRotation(hkRotation const & rotation)
 {
-    *reinterpret_cast<hkRotation *>(m_rotation) = rotation;
+    m_rotation = rotation;
 }

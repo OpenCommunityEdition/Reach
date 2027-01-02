@@ -51,6 +51,36 @@ protected:
     mutable hkVector4 m_edgeSeparations[3];
 };
 
+inline hkpBoxBoxCollisionDetection::hkpBoxBoxCollisionDetection(
+    hkpCdBody const & bodyA,
+    hkpCdBody const & bodyB,
+    hkpProcessCollisionInput const * input,
+    hkpContactMgr * mgr,
+    hkpProcessCollisionOutput * output,
+    hkTransform const & aTb,
+    hkTransform const & transformA,
+    hkVector4 const & halfExtentsA,
+    hkTransform const & transformB,
+    hkVector4 const & halfExtentsB,
+    float tolerance)
+    : m_bodyA(bodyA)
+    , m_bodyB(bodyB)
+    , m_input(input)
+    , m_contactMgr(mgr)
+    , m_output(output)
+    , m_transformA(transformA)
+    , m_transformB(transformB)
+    , m_aTb(aTb)
+{
+    reinterpret_cast<__vector4 &>(m_halfExtentsA) = reinterpret_cast<__vector4 const &>(halfExtentsA);
+    reinterpret_cast<__vector4 &>(m_halfExtentsB) = reinterpret_cast<__vector4 const &>(halfExtentsB);
+    m_contactTolerance = tolerance;
+    m_edgeTolerance = 0.01f;
+    m_tolerance.setAll3(tolerance);
+    m_halfExtentsAWithTolerance.setAdd4(m_tolerance, m_halfExtentsA);
+    m_halfExtentsBWithTolerance.setAdd4(m_tolerance, m_halfExtentsB);
+}
+
 /* ---------- prototypes */
 
 /* ---------- globals */

@@ -10,6 +10,7 @@
 
 class hkVector4;
 class hkClass;
+class hkBool;
 
 class hkpWeldingUtility
 {
@@ -44,6 +45,9 @@ public:
     static void calcSnapVectorOneSided(hkVector4 const & normal, hkVector4 const & edge, int code, WeldingType type, hkVector4 & result);
     static void initWeldingTable(float snapCollisionToConvexEdgeThreshold, float snapCollisionToConcaveEdgeThreshold);
     static void calcSnapVector(hkVector4 const & normal, hkVector4 const & edge, int code, SectorType sector, hkVector4 & result);
+    static SectorType getSector(hkVector4 const & triangleNormal, hkVector4 const & collisionNormal, int edgeBitcode);
+    static hkBool shouldSnapOneSided(WeldingType weldingType, hkVector4 const & triangleNormal, hkVector4 const & collisionNormal, int edgeBitcode);
+    static void snapCollisionNormal(hkVector4 const & triangleNormal, hkVector4 const & edge, int edgeBitcode, SectorType sector, hkVector4 & collisionNormalInOut);
 
     static hkClass const & staticClass();
 };

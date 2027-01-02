@@ -33,6 +33,9 @@ public:
     }
     void setAnd(hkVector4Comparison const & a, hkVector4Comparison const & b);
     int getMask() const;
+    void setNot(hkVector4Comparison const & a);
+    void setOr(hkVector4Comparison const & a, hkVector4Comparison const & b);
+    int anyIsSet() const;
     int getMask(Mask mask) const
     {
         return getMask() & mask;

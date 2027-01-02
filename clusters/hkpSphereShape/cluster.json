@@ -1,0 +1,133 @@
+{
+  "cluster": "hkpSphereShape",
+  "description": "havok/hkpcollide/hkpSphereShape.cpp (16 functions, 4052 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpSphereShape.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkVector4Comparison.h",
+    "src/havok/hkpcollide/hkpSphereShape.h",
+    "src/havok/hkpcollide/hkpSphereShapeClass.h",
+    "src/havok/hkpcollide/hkpSphereShapeInternal.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpcollide/hkpSphereShape.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?calcContentStatistics@hkpSphereShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpSphereShape@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x83f68520",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "??0hkpSphereShape@@QAA@M@Z",
+      "symbol": "??0hkpSphereShape@@QAA@M@Z",
+      "rva": "0x83f68560",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?getSupportingVertexImpl@hkpSphereShape@@UBAXABVhkVector4@@AAVhkpCdVertex@@@Z",
+      "symbol": "?getSupportingVertexImpl@hkpSphereShape@@UBAXABVhkVector4@@AAVhkpCdVertex@@@Z",
+      "rva": "0x83f685a8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?convertVertexIdsToVerticesImpl@hkpSphereShape@@UBAXPBGHPAVhkpCdVertex@@@Z",
+      "symbol": "?convertVertexIdsToVerticesImpl@hkpSphereShape@@UBAXPBGHPAVhkpCdVertex@@@Z",
+      "rva": "0x83f685d8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?getCentreImpl@hkpSphereShape@@UBAXAAVhkVector4@@@Z",
+      "symbol": "?getCentreImpl@hkpSphereShape@@UBAXAAVhkVector4@@@Z",
+      "rva": "0x83f68648",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?getFirstVertex@hkpSphereShape@@UBAXAAVhkVector4@@@Z",
+      "symbol": "?getFirstVertex@hkpSphereShape@@UBAXAAVhkVector4@@@Z",
+      "rva": "0x83f68678",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?getAabbImpl@hkpSphereShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "symbol": "?getAabbImpl@hkpSphereShape@@UBAXABVhkTransform@@MAAVhkAabb@@@Z",
+      "rva": "0x83f686a8",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?getNumCollisionSpheresImpl@hkpSphereShape@@UBAHXZ",
+      "symbol": "?getNumCollisionSpheresImpl@hkpSphereShape@@UBAHXZ",
+      "rva": "0x83f68738",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?getCollisionSpheresImpl@hkpSphereShape@@UBAPBVhkSphere@@PAV2@@Z",
+      "symbol": "?getCollisionSpheresImpl@hkpSphereShape@@UBAPBVhkSphere@@PAV2@@Z",
+      "rva": "0x83f68748",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?castRayImpl@hkpSphereShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?castRayImpl@hkpSphereShape@@UBA?AVhkBool@@ABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x83f687b0",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?castRayBundleImpl@hkpSphereShape@@UBA?AVhkVector4Comparison@@ABUhkpShapeRayBundleCastInput@@AAUhkpShapeRayBundleCastOutput@@ABV2@@Z",
+      "symbol": "?castRayBundleImpl@hkpSphereShape@@UBA?AVhkVector4Comparison@@ABUhkpShapeRayBundleCastInput@@AAUhkpShapeRayBundleCastOutput@@ABV2@@Z",
+      "rva": "0x83f688c0",
+      "size_bytes": 2244,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?castRayUtil@hkpSphereUtil@@SA?AVhkBool@@MABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "symbol": "?castRayUtil@hkpSphereUtil@@SA?AVhkBool@@MABUhkpShapeRayCastInput@@AAUhkpShapeRayCastOutput@@@Z",
+      "rva": "0x83f69188",
+      "size_bytes": 680,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?anyIsSet@hkVector4Comparison@@QBAHXZ",
+      "symbol": "?anyIsSet@hkVector4Comparison@@QBAHXZ",
+      "rva": "0x83f69430",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?compareGreaterThan4@hkVector4@@QBA?AVhkVector4Comparison@@ABV1@@Z",
+      "symbol": "?compareGreaterThan4@hkVector4@@QBA?AVhkVector4Comparison@@ABV1@@Z",
+      "rva": "0x83f69478",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?compareGreaterThanEqual4@hkVector4@@QBA?AVhkVector4Comparison@@ABV1@@Z",
+      "symbol": "?compareGreaterThanEqual4@hkVector4@@QBA?AVhkVector4Comparison@@ABV1@@Z",
+      "rva": "0x83f694b8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    },
+    {
+      "name": "?setKey@hkpShapeRayCastOutput@@QAAXI@Z",
+      "symbol": "?setKey@hkpShapeRayCastOutput@@QAAXI@Z",
+      "rva": "0x83f694f8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpcollide/hkpSphereShape.cpp"
+    }
+  ]
+}

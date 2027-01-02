@@ -13,6 +13,7 @@
 #include "havok/hkbase/hkReferencedObject.h"
 
 class hkgpConvexHullImpl;
+struct hkGeometry;
 
 class hkgpConvexHull : public hkReferencedObject
 {
@@ -51,6 +52,9 @@ public:
     hkVector4 const & getCenterOfMass() const;
     class hkMatrix3 const & getWorldInertia() const;
     void fetchPositions(Inputs inputs, hkArray<hkVector4> & positions) const;
+    void generateGeometry(Inputs inputs, hkGeometry & geometry) const;
+    void buildIndices(float minCosFaceAngle, bool setSourceIndices = false);
+    void fetchPlanes(hkArray<hkVector4> & planes) const;
 
 private:
     hkgpConvexHullImpl * m_impl;

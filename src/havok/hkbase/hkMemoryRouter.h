@@ -27,6 +27,7 @@ private:
 
 struct hkStackMemory
 {
+    static hkStackMemory & getInstance();
     hkStackMemory();
     ~hkStackMemory();
     void initMemory(void * p, int size);

@@ -19,6 +19,9 @@ public:
 
     hkSphere(hkVector4 const & center, float radius);
     hkSphere();
+#ifdef HK_GEOMETRY_UTILITY_INTERNAL
+    hkSphere & operator=(hkSphere const & sphere);
+#endif
     hkVector4 const & getPosition() const;
     hkVector4 & getPositionAndRadius();
     hkVector4 const & getPositionAndRadius() const;

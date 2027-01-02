@@ -24,6 +24,8 @@
 
 namespace hkAabbTreeData
 {
+    struct Ray;
+
     struct hkAabbTreeAabb : public hkAabb
     {
         struct Metric
@@ -72,6 +74,9 @@ namespace hkAabbTreeData
             result.m_max = box.m_max;
             result.m_min = box.m_min;
         }
+
+        int overlaps(Ray const & r, hkVector4 const & earlyOutHitFraction) const;
+        static void restoreAabb(hkAabbTreeAabb const & in, hkVector4 const & bitScaleInv, hkVector4 const & bitOffsetLow, hkAabb & out);
     };
 
     struct hkAabbTreeAabb16
@@ -160,6 +165,8 @@ namespace hkAabbTreeData
                 result.m_min[i] = static_cast<unsigned short>(box.m_min[i] >> 15);
             }
         }
+
+        static void restoreAabb(hkAabbTreeAabb16 const & in, hkVector4 const & bitScaleInv, hkVector4 const & bitOffsetLow, hkAabb & out);
     };
 
     struct Ray
@@ -177,8 +184,12 @@ namespace hkAabbTreeData
 #define __FILE_HAVOK__ HK_SOURCE_ROOT "Common/Internal/Collide/Tree/AabbTree/hkAabbTree.h"
 
 template<class Aabb, class hkIdxType>
+struct hkAabbTreeRayCastUtil;
+
+template<class Aabb, class hkIdxType>
 class hkAabbTree
 {
+    friend struct hkAabbTreeRayCastUtil<Aabb, hkIdxType>;
 public:
 #line 19
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkAabbTree)
@@ -413,6 +424,13 @@ struct OptimizeStruct
 template<class Aabb, class Index>
 void splitInto2(hkAabb const & bounds, Aabb * boxes, hkArray<Index> & order, Index start, int count,
     hkAabb & leftBounds, hkAabb & rightBounds, int & numLeft, int & numRight);
+
+struct hkAabbTreeUtil
+{
+    template<class Aabb, class hkIdxType>
+    static typename hkAabbTree<Aabb, hkIdxType>::Node const * getNode(
+        typename hkAabbTree<Aabb, hkIdxType>::Node const * node, int cacheIdx, bool isRoot);
+};
 
 /* ---------- prototypes */
 

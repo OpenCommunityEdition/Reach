@@ -29,6 +29,7 @@ namespace hkAabbTreeData
 
     struct RayBundle
     {
+        RayBundle() {}
         Bundle m_from;
         Bundle m_invDir;
         hkVector4Comparison::Mask m_mask;
@@ -63,6 +64,10 @@ struct hkAabbTreeQueryUtils
         hkVector4 const & to, Collector & collector, float earlyOutHitFraction = 1.0f);
 
     static void castRayBundle(hkAabbTree<Aabb, hkIdxType> const * tree, typename hkAabbTree<Aabb, hkIdxType>::Node const * node,
+        typename hkAabbTree<Aabb, hkIdxType>::Node const * escapeNode, hkAabbTreeData::RayBundle const & rayBundle,
+        Collector * collectors[4], float earlyHitFractions[4]);
+
+    static void castRayBundleSpu(hkAabbTree<Aabb, hkIdxType> const * tree, typename hkAabbTree<Aabb, hkIdxType>::Node const * node,
         typename hkAabbTree<Aabb, hkIdxType>::Node const * escapeNode, hkAabbTreeData::RayBundle const & rayBundle,
         Collector * collectors[4], float earlyHitFractions[4]);
 };

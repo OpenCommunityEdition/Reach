@@ -1,589 +1,313 @@
 /* ---------- headers */
 
-#include "havok\hkpcollide\hkAabbTreeRaycastUtil.h"
-
-/* ---------- constants */
-
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
-
-/* ---------- public code */
-
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// struct hkAabbTreeData::RayBundle bundleRaysWithInvDir(class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, enum hkVector4Comparison::Mask);
-// void setCollector(class hkCpuWorldRayCastCollector *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *);
-// public: hkAabbTreeData::RayBundle::RayBundle(void);
-// public: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::castRayFiltering(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> const *, struct hkAabbTreeData::Ray const *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, int);
-// private: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::filterRays(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const *, struct hkAabbTreeData::Ray const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, float *, int *, int, int, int, int, int *, int &, int *, int &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node &);
-// public: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::castRayFiltering(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> const *, struct hkAabbTreeData::Ray const *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, int);
-// private: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::filterRays(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const *, struct hkAabbTreeData::Ray const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, float *, int *, int, int, int, int, int *, int &, int *, int &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node &);
-// public: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::castRayFiltering(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> const *, struct hkAabbTreeData::Ray const *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, int);
-// private: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::filterRays(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const *, struct hkAabbTreeData::Ray const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, float *, int *, int, int, int, int, int *, int &, int *, int &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node &);
-// public: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::castRayFiltering(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> const *, struct hkAabbTreeData::Ray const *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, int);
-// private: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::filterRays(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const *, struct hkAabbTreeData::Ray const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, float *, int *, int, int, int, int, int *, int &, int *, int &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node &);
-// public: hkLocalArray<float>::hkLocalArray<float>(int);
-// public: hkLocalArray<float>::~hkLocalArray<float>(void);
-// public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(int);
-// public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::~hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(void);
-// public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(int);
-// public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::~hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(void);
-// public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(int);
-// public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::~hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(void);
-// public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(int);
-// public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::~hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(void);
-// public: class hkBool hkLocalArray<float>::wasReallocated(void) const;
-// public: class hkBool hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::wasReallocated(void) const;
-// public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>, struct hkContainerHeapAllocator>::hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>, struct hkContainerHeapAllocator>(void);
-// public: class hkBool hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::wasReallocated(void) const;
-// public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>, struct hkContainerHeapAllocator>::hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>, struct hkContainerHeapAllocator>(void);
-// public: class hkBool hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::wasReallocated(void) const;
-// public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>, struct hkContainerHeapAllocator>::hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>, struct hkContainerHeapAllocator>(void);
-// public: class hkBool hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::wasReallocated(void) const;
-// public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>, struct hkContainerHeapAllocator>::hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>, struct hkContainerHeapAllocator>(void);
-// public: void hkArrayBase<float>::pushBackUnchecked(float const &);
-// public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(void);
-// public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> & hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::back(void);
-// public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::getSize(void) const;
-// public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::clear(void);
-// public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::popBack(int);
-// public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> * hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::expandByUnchecked(int);
-// public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>, struct hkContainerHeapAllocator>::~hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::~hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(void);
-// public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(void);
-// public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> & hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::back(void);
-// public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::getSize(void) const;
-// public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::clear(void);
-// public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::popBack(int);
-// public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> * hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::expandByUnchecked(int);
-// public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>, struct hkContainerHeapAllocator>::~hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::~hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(void);
-// public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(void);
-// public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> & hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::back(void);
-// public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::getSize(void) const;
-// public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::clear(void);
-// public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::popBack(int);
-// public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> * hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::expandByUnchecked(int);
-// public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>, struct hkContainerHeapAllocator>::~hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::~hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(void);
-// public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(void);
-// public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> & hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::back(void);
-// public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::getSize(void) const;
-// public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::clear(void);
-// public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::popBack(int);
-// public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> * hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::expandByUnchecked(int);
-// public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>, struct hkContainerHeapAllocator>::~hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::~hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(void);
-// struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> * hkAllocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(int, char const *);
-// void hkDeallocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> *);
-// struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> * hkAllocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(int, char const *);
-// void hkDeallocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> *);
-// struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> * hkAllocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(int, char const *);
-// void hkDeallocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> *);
-// struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> * hkAllocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(int, char const *);
-// void hkDeallocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> *);
-// public: void hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::destruct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::construct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> *, int, struct hkTraitBool<0>);
-// public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::destruct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::construct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> *, int, struct hkTraitBool<0>);
-// public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::destruct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::construct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> *, int, struct hkTraitBool<0>);
-// public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::destruct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::construct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> *, int, struct hkTraitBool<0>);
-// public: Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>(void);
-// public: Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>(void);
-// public: Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>(void);
-// public: Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>(void);
-// public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::getCapacity(void) const;
-// public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::getCapacity(void) const;
-// public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::getCapacity(void) const;
-// public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::getCapacity(void) const;
-
-//struct hkAabbTreeData::RayBundle bundleRaysWithInvDir(class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, enum hkVector4Comparison::Mask)
-//{
-//    mangled_ppc("?bundleRaysWithInvDir@@YA?AURayBundle@hkAabbTreeData@@ABVhkVector4@@0000000W4Mask@hkVector4Comparison@@@Z");
-//};
-
-//void setCollector(class hkCpuWorldRayCastCollector *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *)
-//{
-//    mangled_ppc("?setCollector@@YAXPAVhkCpuWorldRayCastCollector@@PAUhkpWorldRayCastCommand@@PBVhkpCollisionFilter@@@Z");
-//};
-
-//public: hkAabbTreeData::RayBundle::RayBundle(void)
-//{
-//    mangled_ppc("??0RayBundle@hkAabbTreeData@@QAA@XZ");
-//};
-
-//public: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::castRayFiltering(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> const *, struct hkAabbTreeData::Ray const *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, int)
-//{
-//    mangled_ppc("?castRayFiltering@?$hkAabbTreeRayCastUtil@UhkAabbTreeAabb@hkAabbTreeData@@G@@SAXPBV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@PBURay@hkAabbTreeData@@PAUhkpWorldRayCastCommand@@PBVhkpCollisionFilter@@QAVhkCpuWorldRayCastCollector@@PAVhkpFixedBufferRayHitCollector@@H@Z");
-//};
-
-//private: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::filterRays(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node const *, struct hkAabbTreeData::Ray const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, float *, int *, int, int, int, int, int *, int &, int *, int &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Node &)
-//{
-//    mangled_ppc("?filterRays@?$hkAabbTreeRayCastUtil@UhkAabbTreeAabb@hkAabbTreeData@@G@@CAXPBV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@PBUNode@2@1PBURay@hkAabbTreeData@@QAVhkCpuWorldRayCastCollector@@PAVhkpFixedBufferRayHitCollector@@PAUhkpWorldRayCastCommand@@PBVhkpCollisionFilter@@PAMPAHHHHH8AAH89AAU32@AAU32@@Z");
-//};
-
-//public: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::castRayFiltering(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> const *, struct hkAabbTreeData::Ray const *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, int)
-//{
-//    mangled_ppc("?castRayFiltering@?$hkAabbTreeRayCastUtil@UhkAabbTreeAabb16@hkAabbTreeData@@G@@SAXPBV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PBURay@hkAabbTreeData@@PAUhkpWorldRayCastCommand@@PBVhkpCollisionFilter@@QAVhkCpuWorldRayCastCollector@@PAVhkpFixedBufferRayHitCollector@@H@Z");
-//};
-
-//private: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::filterRays(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node const *, struct hkAabbTreeData::Ray const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, float *, int *, int, int, int, int, int *, int &, int *, int &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Node &)
-//{
-//    mangled_ppc("?filterRays@?$hkAabbTreeRayCastUtil@UhkAabbTreeAabb16@hkAabbTreeData@@G@@CAXPBV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@PBUNode@2@1PBURay@hkAabbTreeData@@QAVhkCpuWorldRayCastCollector@@PAVhkpFixedBufferRayHitCollector@@PAUhkpWorldRayCastCommand@@PBVhkpCollisionFilter@@PAMPAHHHHH8AAH89AAU32@AAU32@@Z");
-//};
-
-//public: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::castRayFiltering(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> const *, struct hkAabbTreeData::Ray const *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, int)
-//{
-//    mangled_ppc("?castRayFiltering@?$hkAabbTreeRayCastUtil@UhkAabbTreeAabb@hkAabbTreeData@@I@@SAXPBV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@PBURay@hkAabbTreeData@@PAUhkpWorldRayCastCommand@@PBVhkpCollisionFilter@@QAVhkCpuWorldRayCastCollector@@PAVhkpFixedBufferRayHitCollector@@H@Z");
-//};
-
-//private: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::filterRays(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node const *, struct hkAabbTreeData::Ray const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, float *, int *, int, int, int, int, int *, int &, int *, int &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Node &)
-//{
-//    mangled_ppc("?filterRays@?$hkAabbTreeRayCastUtil@UhkAabbTreeAabb@hkAabbTreeData@@I@@CAXPBV?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@PBUNode@2@1PBURay@hkAabbTreeData@@QAVhkCpuWorldRayCastCollector@@PAVhkpFixedBufferRayHitCollector@@PAUhkpWorldRayCastCommand@@PBVhkpCollisionFilter@@PAMPAHHHHH8AAH89AAU32@AAU32@@Z");
-//};
-
-//public: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::castRayFiltering(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> const *, struct hkAabbTreeData::Ray const *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, int)
-//{
-//    mangled_ppc("?castRayFiltering@?$hkAabbTreeRayCastUtil@UhkAabbTreeAabb16@hkAabbTreeData@@I@@SAXPBV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@PBURay@hkAabbTreeData@@PAUhkpWorldRayCastCommand@@PBVhkpCollisionFilter@@QAVhkCpuWorldRayCastCollector@@PAVhkpFixedBufferRayHitCollector@@H@Z");
-//};
-
-//private: static void hkAabbTreeRayCastUtil<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::filterRays(class hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const *, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node const *, struct hkAabbTreeData::Ray const *, class hkCpuWorldRayCastCollector *const, class hkpFixedBufferRayHitCollector *, struct hkpWorldRayCastCommand *, class hkpCollisionFilter const *, float *, int *, int, int, int, int, int *, int &, int *, int &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node &, struct hkAabbTree<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Node &)
-//{
-//    mangled_ppc("?filterRays@?$hkAabbTreeRayCastUtil@UhkAabbTreeAabb16@hkAabbTreeData@@I@@CAXPBV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@PBUNode@2@1PBURay@hkAabbTreeData@@QAVhkCpuWorldRayCastCollector@@PAVhkpFixedBufferRayHitCollector@@PAUhkpWorldRayCastCommand@@PBVhkpCollisionFilter@@PAMPAHHHHH8AAH89AAU32@AAU32@@Z");
-//};
-
-//public: hkLocalArray<float>::hkLocalArray<float>(int)
-//{
-//    mangled_ppc("??0?$hkLocalArray@M@@QAA@H@Z");
-//};
-
-//public: hkLocalArray<float>::~hkLocalArray<float>(void)
-//{
-//    mangled_ppc("??1?$hkLocalArray@M@@QAA@XZ");
-//};
-
-//public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(int)
-//{
-//    mangled_ppc("??0?$hkLocalArray@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@QAA@H@Z");
-//};
-
-//public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::~hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(void)
-//{
-//    mangled_ppc("??1?$hkLocalArray@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@QAA@XZ");
-//};
-
-//public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(int)
-//{
-//    mangled_ppc("??0?$hkLocalArray@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@QAA@H@Z");
-//};
-
-//public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::~hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(void)
-//{
-//    mangled_ppc("??1?$hkLocalArray@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@QAA@XZ");
-//};
-
-//public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(int)
-//{
-//    mangled_ppc("??0?$hkLocalArray@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@QAA@H@Z");
-//};
-
-//public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::~hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(void)
-//{
-//    mangled_ppc("??1?$hkLocalArray@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@QAA@XZ");
-//};
-
-//public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(int)
-//{
-//    mangled_ppc("??0?$hkLocalArray@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@QAA@H@Z");
-//};
-
-//public: hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::~hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(void)
-//{
-//    mangled_ppc("??1?$hkLocalArray@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@QAA@XZ");
-//};
-
-//public: class hkBool hkLocalArray<float>::wasReallocated(void) const
-//{
-//    mangled_ppc("?wasReallocated@?$hkLocalArray@M@@QBA?AVhkBool@@XZ");
-//};
-
-//public: class hkBool hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::wasReallocated(void) const
-//{
-//    mangled_ppc("?wasReallocated@?$hkLocalArray@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@QBA?AVhkBool@@XZ");
-//};
-
-//public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>, struct hkContainerHeapAllocator>::hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: class hkBool hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::wasReallocated(void) const
-//{
-//    mangled_ppc("?wasReallocated@?$hkLocalArray@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@QBA?AVhkBool@@XZ");
-//};
-
-//public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>, struct hkContainerHeapAllocator>::hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: class hkBool hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::wasReallocated(void) const
-//{
-//    mangled_ppc("?wasReallocated@?$hkLocalArray@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@QBA?AVhkBool@@XZ");
-//};
-
-//public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>, struct hkContainerHeapAllocator>::hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: class hkBool hkLocalArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::wasReallocated(void) const
-//{
-//    mangled_ppc("?wasReallocated@?$hkLocalArray@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@QBA?AVhkBool@@XZ");
-//};
-
-//public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>, struct hkContainerHeapAllocator>::hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArrayBase<float>::pushBackUnchecked(float const &)
-//{
-//    mangled_ppc("?pushBackUnchecked@?$hkArrayBase@M@@QAAXABM@Z");
-//};
-
-//public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@QAA@XZ");
-//};
-
-//public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> & hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@QAAAAU?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@XZ");
-//};
-
-//public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::popBack(int)
-//{
-//    mangled_ppc("?popBack@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@QAAXH@Z");
-//};
-
-//public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> * hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::expandByUnchecked(int)
-//{
-//    mangled_ppc("?expandByUnchecked@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@QAAPAU?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@H@Z");
-//};
-
-//public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>, struct hkContainerHeapAllocator>::~hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::~hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@QAA@XZ");
-//};
-
-//public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> & hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@QAAAAU?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@XZ");
-//};
-
-//public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::popBack(int)
-//{
-//    mangled_ppc("?popBack@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@QAAXH@Z");
-//};
-
-//public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> * hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::expandByUnchecked(int)
-//{
-//    mangled_ppc("?expandByUnchecked@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@QAAPAU?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@H@Z");
-//};
-
-//public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>, struct hkContainerHeapAllocator>::~hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::~hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@QAA@XZ");
-//};
-
-//public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> & hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@QAAAAU?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@XZ");
-//};
-
-//public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::popBack(int)
-//{
-//    mangled_ppc("?popBack@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@QAAXH@Z");
-//};
-
-//public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> * hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::expandByUnchecked(int)
-//{
-//    mangled_ppc("?expandByUnchecked@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@QAAPAU?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@H@Z");
-//};
-
-//public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>, struct hkContainerHeapAllocator>::~hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::~hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@QAA@XZ");
-//};
-
-//public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> & hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@QAAAAU?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@XZ");
-//};
-
-//public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::popBack(int)
-//{
-//    mangled_ppc("?popBack@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@QAAXH@Z");
-//};
-
-//public: struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> * hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::expandByUnchecked(int)
-//{
-//    mangled_ppc("?expandByUnchecked@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@QAAPAU?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@H@Z");
-//};
-
-//public: hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>, struct hkContainerHeapAllocator>::~hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::~hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@QAA@XZ");
-//};
-
-//struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> * hkAllocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(int, char const *)
-//{
-//    mangled_ppc("??$hkAllocateStack@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@YAPAU?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@HPBD@Z");
-//};
-
-//void hkDeallocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> *)
-//{
-//    mangled_ppc("??$hkDeallocateStack@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@YAXPAU?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@Z");
-//};
-
-//struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> * hkAllocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(int, char const *)
-//{
-//    mangled_ppc("??$hkAllocateStack@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@YAPAU?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@HPBD@Z");
-//};
-
-//void hkDeallocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> *)
-//{
-//    mangled_ppc("??$hkDeallocateStack@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@YAXPAU?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@Z");
-//};
-
-//struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> * hkAllocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(int, char const *)
-//{
-//    mangled_ppc("??$hkAllocateStack@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@YAPAU?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@HPBD@Z");
-//};
-
-//void hkDeallocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> *)
-//{
-//    mangled_ppc("??$hkDeallocateStack@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@YAXPAU?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z");
-//};
-
-//struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> * hkAllocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(int, char const *)
-//{
-//    mangled_ppc("??$hkAllocateStack@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@YAPAU?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@HPBD@Z");
-//};
-
-//void hkDeallocateStack<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> *)
-//{
-//    mangled_ppc("??$hkDeallocateStack@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@YAXPAU?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z");
-//};
-
-//public: void hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@hkArrayUtil@@SAXPAU?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@hkArrayUtil@@SAXPAU?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@hkArrayUtil@@SAXPAU?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@hkArrayUtil@@SAXPAU?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@hkArrayUtil@@SAXPAU?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@hkArrayUtil@@SAXPAU?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@hkArrayUtil@@SAXPAU?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >(struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@hkArrayUtil@@SAXPAU?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>::Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short>(void)
-//{
-//    mangled_ppc("??0?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@QAA@XZ");
-//};
-
-//public: Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short>(void)
-//{
-//    mangled_ppc("??0?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@QAA@XZ");
-//};
-
-//public: Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>::Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int>(void)
-//{
-//    mangled_ppc("??0?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@QAA@XZ");
-//};
-
-//public: Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>::Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int>(void)
-//{
-//    mangled_ppc("??0?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QAA@XZ");
-//};
-
-//public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned short> >::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@QBAHXZ");
-//};
-
-//public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned short> >::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@QBAHXZ");
-//};
-
-//public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb, unsigned int> >::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@U?$Task@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@QBAHXZ");
-//};
-
-//public: int hkArrayBase<struct Task<struct hkAabbTreeData::hkAabbTreeAabb16, unsigned int> >::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@U?$Task@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@QBAHXZ");
-//};
-
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_AABB_TREE_RAYCAST_UTIL_INTERNAL
+
+#include "havok/hkpcollide/hkAabbTreeRaycastUtil.h"
+#include "havok/hkpcollide/hkAabbTreeRaycastUtilInternal.h"
+#include "havok/hkinternal/hkAabbTreeQueryUtils.h"
+#include "havok/hkpcollide/hkpCpuWorldRaycastJob.h"
+#include "havok/hkpcollide/hkpFixedBufferRayHitCollector.h"
+#include "havok/hkpcollide/hkpCollisionFilter.h"
+#include "havok/hkpcollide/hkpRayCastQueryJobs.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkMath.h"
+
+/* ---------- private helpers */
+
+#define HK_TRANSPOSE4(v0, v1, v2, v3)                \
+    do {                                             \
+        __vector4 tmp0 = __vmrghw((v0), (v2));       \
+        __vector4 tmp1 = __vmrghw((v1), (v3));       \
+        __vector4 tmp2 = __vmrglw((v0), (v2));       \
+        __vector4 tmp3 = __vmrglw((v1), (v3));       \
+        (v0) = __vmrghw(tmp0, tmp1);                 \
+        (v1) = __vmrglw(tmp0, tmp1);                 \
+        (v2) = __vmrghw(tmp2, tmp3);                 \
+        (v3) = __vmrglw(tmp2, tmp3);                 \
+    } while (0)
+
+hkAabbTreeData::RayBundle bundleRaysWithInvDir(
+    hkVector4 const & from0, hkVector4 const & invDir0,
+    hkVector4 const & from1, hkVector4 const & invDir1,
+    hkVector4 const & from2, hkVector4 const & invDir2,
+    hkVector4 const & from3, hkVector4 const & invDir3,
+    hkVector4Comparison::Mask mask)
+{
+    hkAabbTreeData::Bundle from;
+    hkVector4 fromW;
+    from.m_data[0] = from0;
+    from.m_data[1] = from1;
+    from.m_data[2] = from2;
+    fromW = from3;
+
+    hkAabbTreeData::Bundle inv;
+    hkVector4 invW;
+    inv.m_data[0] = invDir0;
+    inv.m_data[1] = invDir1;
+    inv.m_data[2] = invDir2;
+    invW = invDir3;
+
+    HK_TRANSPOSE4(from.m_data[0], from.m_data[1], from.m_data[2], fromW);
+    HK_TRANSPOSE4(inv.m_data[0], inv.m_data[1], inv.m_data[2], invW);
+
+    hkAabbTreeData::RayBundle rayBundle;
+    rayBundle.m_from = from;
+    rayBundle.m_invDir = inv;
+    rayBundle.m_mask = mask;
+    return rayBundle;
+}
+
+void setCollector(hkCpuWorldRayCastCollector * collector, hkpWorldRayCastCommand * command, hkpCollisionFilter const * filter)
+{
+    collector->resetHitInfo();
+    collector->m_result = command->m_results;
+    collector->m_nextFreeResult = command->m_results;
+    collector->m_input = &command->m_rayInput;
+    collector->m_shapeInput.m_filterInfo = command->m_rayInput.m_filterInfo;
+    collector->m_command = command;
+    collector->m_shapeInput.m_rayShapeCollectionFilter = command->m_rayInput.m_enableShapeCollectionFilter ? filter : HK_NULL;
+}
+
+/* ---------- template definitions */
+
+template<class Aabb, class hkIdxType>
+void hkAabbTreeRayCastUtil<Aabb, hkIdxType>::castRayFiltering(
+    hkAabbTree<Aabb, hkIdxType> const * tree,
+    hkAabbTreeData::Ray const * rays,
+    hkpWorldRayCastCommand * commandArray,
+    hkpCollisionFilter const * filter,
+    hkCpuWorldRayCastCollector * const collectors,
+    hkpFixedBufferRayHitCollector * fixedBufferCollectors,
+    int numRays)
+{
+    if (!tree)
+    {
+        return;
+    }
+
+    int raysIdxStack[2][ACTIVESTACK_MAX];
+    hkLocalArray<float> earlyHitFractionArray(numRays);
+    for (int i = 0; i < numRays; i++)
+    {
+        earlyHitFractionArray.pushBackUnchecked(1.0f);
+    }
+
+    int maxTaskNum = hkStackMemory::getInstance().getFreeStackSize();
+    int numActiveRays[2];
+    numActiveRays[0] = 0;
+    numActiveRays[1] = 0;
+    maxTaskNum = hkStackMemory::getInstance().getFreeStackSize();
+
+    hkLocalArray<Task<Aabb, hkIdxType> > taskArray(TASK_MAX);
+    int freeMem = 0;
+
+    {
+    Task<Aabb, hkIdxType> * rootTask = taskArray.expandByUnchecked(1);
+    rootTask->m_node = *hkAabbTreeUtil::getNode<Aabb, hkIdxType>(tree->getRootNode(), 0, true);
+    rootTask->m_skipNode = HK_NULL;
+    rootTask->m_activeStackIdx = 0;
+    rootTask->m_numRays = numRays;
+    }
+
+    for (int i = 0; i < numRays; i++)
+    {
+        raysIdxStack[0][numActiveRays[0]++] = i;
+    }
+
+    int iterations = 0;
+    while (taskArray.getSize())
+    {
+        iterations++;
+        Task<Aabb, hkIdxType> curTask = taskArray.back();
+        taskArray.popBack(1);
+
+        typename hkAabbTree<Aabb, hkIdxType>::Node curNode = curTask.m_node;
+        typename hkAabbTree<Aabb, hkIdxType>::Node childNodes[2];
+        int numRaysOut0;
+        int raysOut1;
+
+        numActiveRays[curTask.m_activeStackIdx] -= curTask.m_numRays;
+        int rayIdxTop = numActiveRays[curTask.m_activeStackIdx];
+
+        filterRays(
+            tree,
+            &curNode,
+            curTask.m_skipNode,
+            rays,
+            collectors,
+            fixedBufferCollectors,
+            commandArray,
+            filter,
+            earlyHitFractionArray.begin(),
+            &raysIdxStack[curTask.m_activeStackIdx][rayIdxTop],
+            curTask.m_numRays,
+            TASK_MAX - taskArray.getSize(),
+            ACTIVESTACK_MAX - numActiveRays[0],
+            ACTIVESTACK_MAX - numActiveRays[1],
+            &raysIdxStack[0][numActiveRays[0]],
+            numRaysOut0,
+            &raysIdxStack[1][numActiveRays[1]],
+            raysOut1,
+            childNodes[0],
+            childNodes[1]);
+
+        numActiveRays[0] += numRaysOut0;
+        numActiveRays[1] += raysOut1;
+
+        if (numRaysOut0)
+        {
+            Task<Aabb, hkIdxType> * task0 = taskArray.expandByUnchecked(1);
+            task0->m_node = childNodes[0];
+            task0->m_skipNode = tree->getChild(&curNode, 1);
+            task0->m_activeStackIdx = 0;
+            task0->m_numRays = numRaysOut0;
+        }
+        if (raysOut1)
+        {
+            Task<Aabb, hkIdxType> * task1 = taskArray.expandByUnchecked(1);
+            task1->m_node = childNodes[1];
+            task1->m_skipNode = tree->getSkipNode(&curNode);
+            task1->m_activeStackIdx = 1;
+            task1->m_numRays = raysOut1;
+        }
+        freeMem = hkMath::max2(freeMem, taskArray.getSize());
+    }
+    freeMem++;
+}
+
+template<class Aabb, class hkIdxType>
+void hkAabbTreeRayCastUtil<Aabb, hkIdxType>::filterRays(
+    hkAabbTree<Aabb, hkIdxType> const * tree,
+    typename hkAabbTree<Aabb, hkIdxType>::Node const * node,
+    typename hkAabbTree<Aabb, hkIdxType>::Node const * skipNode,
+    hkAabbTreeData::Ray const * rays,
+    hkCpuWorldRayCastCollector * const collectors,
+    hkpFixedBufferRayHitCollector * fixedBufferCollectors,
+    hkpWorldRayCastCommand * commandArray,
+    hkpCollisionFilter const * filter,
+    float * earlyHitFractionArray,
+    int * raysIdx,
+    int numRays,
+    int taskCap,
+    int raysIdxOutCap0,
+    int raysIdxOutCap1,
+    int * raysIdxOut0,
+    int & numRaysOut0,
+    int * raysIdxOut1,
+    int & numRaysOut1,
+    typename hkAabbTree<Aabb, hkIdxType>::Node & child0Out,
+    typename hkAabbTree<Aabb, hkIdxType>::Node & child1Out)
+{
+    numRaysOut1 = 0;
+    numRaysOut0 = 0;
+    hkVector4 const & bitScaleInv = tree->m_invScale;
+    hkVector4 const & bitOffsetLow = tree->m_offsetLow;
+    typename hkAabbTree<Aabb, hkIdxType>::Node const * child0;
+    typename hkAabbTree<Aabb, hkIdxType>::Node const * child1;
+
+    if (node->isLeaf())
+    {
+        hkAabbTreeData::hkAabbTreeAabb volume;
+        Aabb::restoreAabb(node->m_volume, bitScaleInv, bitOffsetLow, volume);
+        for (int i = 0; i < numRays; i++)
+        {
+            int rayIdx = raysIdx[i];
+            hkCpuWorldRayCastCollector * collector = collectors;
+            hkVector4 earlyOut;
+            earlyOut.setAll(1.0f);
+            if (volume.overlaps(rays[rayIdx], earlyOut))
+            {
+                setCollector(collector, &commandArray[rayIdx], filter);
+                collector->addLeaf(node);
+            }
+        }
+    }
+    else if (raysIdxOutCap0 < numRays || raysIdxOutCap1 < numRays || taskCap < 2 || numRays <= 4)
+    {
+        int numBundles = (numRays + 3) >> 2;
+        int idx[4] = { 0, 0, 0, 0 };
+        for (int i = 0; i < numBundles; i++)
+        {
+            int numActiveRays = hkMath::min2(numRays - i * 4, 4);
+            float earlyHitFractions[4];
+            for (int j = 0; j < numActiveRays; j++)
+            {
+                idx[j] = raysIdx[i * 4 + j];
+                hkpWorldRayCastCommand * command = &commandArray[idx[j]];
+                setCollector(&collectors[j], command, filter);
+                collectors[j].m_earlyOutHitFraction.setAll(earlyHitFractionArray[idx[j]]);
+                earlyHitFractions[j] = earlyHitFractionArray[idx[j]];
+
+                if (command->m_useCollector)
+                {
+                    collectors[j].m_fixedBufferCollector = new (&fixedBufferCollectors[j]) hkpFixedBufferRayHitCollector(command->m_results, command->m_resultsCapacity);
+                    registerFixedBufferRayHitCollectorAddRayHitCallbackFunction(hkpFixedBufferRayHitCollector::addRayHitImplementation);
+                }
+                else
+                {
+                    collectors[j].m_fixedBufferCollector = HK_NULL;
+                }
+            }
+
+            hkAabbTreeData::RayBundle rayBundle = bundleRaysWithInvDir(
+                rays[idx[0]].m_origin, rays[idx[0]].m_invDirection,
+                rays[idx[1]].m_origin, rays[idx[1]].m_invDirection,
+                rays[idx[2]].m_origin, rays[idx[2]].m_invDirection,
+                rays[idx[3]].m_origin, rays[idx[3]].m_invDirection,
+                hkAabbTreeQueryUtilsData::s_numRaysToMask[numActiveRays]);
+
+            typename hkAabbTreeQueryUtils<Aabb, hkIdxType>::Collector * bundleCollectors[4];
+            bundleCollectors[0] = &collectors[0];
+            bundleCollectors[1] = &collectors[1];
+            bundleCollectors[2] = &collectors[2];
+            bundleCollectors[3] = &collectors[3];
+
+            hkAabbTreeQueryUtils<Aabb, hkIdxType>::castRayBundleSpu(tree, node, skipNode, rayBundle, bundleCollectors, earlyHitFractions);
+
+            for (int j = 0; j < numActiveRays; j++)
+            {
+                earlyHitFractionArray[idx[j]] = collectors[j].m_earlyOutHitFraction(0);
+            }
+        }
+    }
+    else
+    {
+    child0 = hkAabbTreeUtil::getNode<Aabb, hkIdxType>(tree->getChild(node, 0), 0, false);
+    child1 = hkAabbTreeUtil::getNode<Aabb, hkIdxType>(tree->getChild(node, 1), 1, false);
+    child0Out = *child0;
+    child1Out = *child1;
+
+    hkAabbTreeData::hkAabbTreeAabb aabb0;
+    hkAabbTreeData::hkAabbTreeAabb aabb1;
+    Aabb::restoreAabb(child0Out.m_volume, bitScaleInv, bitOffsetLow, aabb0);
+    Aabb::restoreAabb(child1Out.m_volume, bitScaleInv, bitOffsetLow, aabb1);
+
+    hkVector4 earlyOut;
+    earlyOut.setAll(1.0f);
+
+    for (int i = 0; i < numRays; i++)
+    {
+        int rayIdx = raysIdx[i];
+        if (aabb0.overlaps(rays[rayIdx], earlyOut))
+        {
+            *raysIdxOut0++ = rayIdx;
+            numRaysOut0++;
+        }
+        if (aabb1.overlaps(rays[rayIdx], earlyOut))
+        {
+            *raysIdxOut1++ = rayIdx;
+            numRaysOut1++;
+        }
+    }
+    }
+}
+
+/* ---------- explicit instantiations */
+
+template struct hkAabbTreeRayCastUtil<hkAabbTreeData::hkAabbTreeAabb, unsigned short>;
+template struct hkAabbTreeRayCastUtil<hkAabbTreeData::hkAabbTreeAabb16, unsigned short>;
+template struct hkAabbTreeRayCastUtil<hkAabbTreeData::hkAabbTreeAabb, unsigned int>;
+template struct hkAabbTreeRayCastUtil<hkAabbTreeData::hkAabbTreeAabb16, unsigned int>;

@@ -15,6 +15,7 @@ public:
     void setSeed(int seed) { m_seed = seed; m_current = m_seed; }
     unsigned int getRand32();
     float getRandReal01();
+    void getRandomVector01(class hkVector4 & v);
     float getRandRange(float min, float max);
 
 private:

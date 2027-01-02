@@ -35,6 +35,7 @@ public:
     void setBroadcast(hkVector4 const & value, int component);
     hkSimdReal dot4(hkVector4 const & value) const;
     hkSimdReal normalizeWithLength3();
+    hkSimdReal fastNormalizeWithLength3();
     hkSimdReal lengthSquared3() const;
     __vector4 & getQuad();
     __vector4 const & getQuad() const;

@@ -263,6 +263,41 @@ struct hkpAutoRayBundleJob : public hkpRayCastQueryJob
     void const * m_extraTree;
 };
 
+
+struct hkpWorldRayCastWithAutoBundleJob : public hkpRayCastQueryJob
+{
+public:
+    inline hkpWorldRayCastWithAutoBundleJob()
+        : hkpRayCastQueryJob(RAYCAST_QUERY_AUTO_RAY_BUNDLE, sizeof(hkpWorldRayCastWithAutoBundleJob))
+    {
+        m_aabbTreeFp = HK_NULL;
+        m_aabbTreeInt16 = HK_NULL;
+    }
+
+    int * m_rayIndices;
+    int m_octantIdx;
+    int m_numIndices;
+    hkVector4 const * m_rayFrom;
+    hkVector4 const * m_rayTo;
+    int m_numRays;
+    float m_angleVariance;
+    float m_distanceVariance2;
+    hkpWorldRayCastOutput * m_resultBuffer;
+
+    hkpWorldRayCastCommand * m_singleCommands;
+    int m_numSingleCommands;
+    hkpWorldRayCastBundleCommand * m_bundledCommands;
+    int m_numBundledCommands;
+
+    hkpProcessCollisionInput const * m_collisionInput;
+    hkpCollisionQueryJobHeader * m_jobHeader;
+    hkSemaphore * m_semaphore;
+    hkpBroadPhase const * m_broadPhase;
+    void const * m_aabbTreeFp;
+    void const * m_aabbTreeInt16;
+    hkKdTree const * m_kdTree;
+};
+
 /* ---------- prototypes */
 
 /* ---------- globals */

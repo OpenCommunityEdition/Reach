@@ -31,6 +31,9 @@ public:
     ~hkKdTreeNode() {}
 
     void setEmpty();
+    hkBool isLeaf() const;
+    hkKdTreeNode * getLeft() const;
+    void setLeftAndRightByteOffset(unsigned long offset);
     int getSplitAxis() const;
     hkUint16 getSplitMin() const;
     hkUint16 getSplitMax() const;
@@ -48,6 +51,7 @@ struct __declspec(align(16)) hkKdTreeProjectedEntry
     void operator=(hkKdTreeProjectedEntry const & other);
     unsigned long getPrimitiveId() const;
     void invalidate();
+    void setPrimitiveId(unsigned long primId);
 
     hkUint16 m_min[4];
     hkUint16 m_max[4];
@@ -89,6 +93,8 @@ public:
     void invalidatePrimitive(unsigned long primitiveId);
 
     hkKdTreeNode * getRoot() { return m_nodes.begin(); }
+    hkArray<hkKdTreeNode> & getNodes() { return m_nodes; }
+    friend class hkKdTreeBuildingUtils;
     friend class hkKdTreeAabbQueryUtils;
     hkKdTreeNode const * getRoot() const;
     int getNumPrimitives() const { return m_numPrimitives; }
@@ -132,6 +138,19 @@ inline void hkKdTreeNode::setEmpty()
     m_data = 0x7FFFFFFF;
 }
 
+inline void hkKdTreeNode::setLeftAndRightByteOffset(unsigned long offset)
+{
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "d:\\build\\20090926_024535\\Source\\Common/Internal/KdTree/hkKdTree.inl"
+#line 150
+    HK_ASSERT(0x7006becc, (offset & 0x3) == 0);
+    HK_ASSERT(0x77fc899b, (offset & 0x80000000) == 0);
+#undef __FILE_HAVOK__
+#pragma pop_macro("__FILE_HAVOK__")
+    m_data = (m_data & 0x80000003) | static_cast<hkUint32>(offset);
+}
+
 inline unsigned long hkKdTreeProjectedEntry::getPrimitiveId() const
 {
     union PointerHalfUnion
@@ -149,6 +168,30 @@ inline void hkKdTreeProjectedEntry::invalidate()
 {
     m_min[0] = m_min[1] = m_min[2] = hkUint16(-1);
     m_max[0] = m_max[1] = m_max[2] = hkUint16(0);
+}
+
+inline void hkKdTreeProjectedEntry::reset()
+{
+    m_min[0] = m_min[1] = m_min[2] = 0;
+    m_max[0] = m_max[1] = m_max[2] = hkUint16(-1);
+}
+
+inline void hkKdTreeProjectedEntry::operator=(hkKdTreeProjectedEntry const & other)
+{
+    *reinterpret_cast<__vector4 *>(this) = *reinterpret_cast<__vector4 const *>(&other);
+}
+
+inline void hkKdTreeProjectedEntry::setPrimitiveId(unsigned long primId)
+{
+    union PointerHalfUnion
+    {
+        unsigned long m_ulong;
+        hkUint16 m_halfPointer[2];
+    };
+    PointerHalfUnion u;
+    u.m_ulong = primId;
+    m_min[3] = u.m_halfPointer[0];
+    m_max[3] = u.m_halfPointer[1];
 }
 
 inline void hkKdTree::setNumPrimitives(int n)

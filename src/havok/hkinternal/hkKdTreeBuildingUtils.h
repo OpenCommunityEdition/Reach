@@ -67,11 +67,18 @@ public:
     static void buildTree(hkKdTreeBuildInput::WorkingSet & buffers, hkKdTree * treeOut);
     static void buildTree(hkKdTreeBuildInput::WorkingSet & buffers, hkKdTreeNode * nodesOut, hkKdTreeProjectedEntry * projEntOut, int numPrimitives, int maxNodeIdx, int numAvailableEmptyNodes, int & numNodesOut);
     static void completeDistributedBuild(hkKdTree * tree, int numPrimitives, int * numNodes, int * numEntries);
+    static void buildTreeDistributed(hkKdTreeBuildInput::Mediator & mediator, hkKdTree * tree);
 };
 
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+inline hkKdTreeBuildInput::BuildRecursiveInput::BuildRecursiveInput()
+    : m_currentNodeIdx(-1)
+{
+    m_splitAxisMask.set(hkVector4Comparison::MASK_XYZ);
+}
 
 /* ---------- public code */
 

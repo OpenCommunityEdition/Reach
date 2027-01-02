@@ -23,6 +23,7 @@ namespace hkMath
     float sqrtInverse(float value);
     float sin(float angle);
     float cos(float angle);
+    float pow(float x, float y);
     float max2(float a, float b);
     float min2(float a, float b);
     float clamp(float value, float minVal, float maxVal);

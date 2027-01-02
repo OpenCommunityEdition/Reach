@@ -15,6 +15,9 @@ class hkKdTreeBuilderSparseWriter
 public:
     hkKdTreeBuilderSparseWriter();
     ~hkKdTreeBuilderSparseWriter();
+protected:
+    void flush();
+public:
 
     hkKdTreeProjectedEntry m_cache[16];
     int m_numCached;
@@ -32,6 +35,11 @@ public:
 /* ---------- prototypes */
 
 /* ---------- globals */
+
+inline hkKdTreeBuilderSparseWriter::~hkKdTreeBuilderSparseWriter()
+{
+    flush();
+}
 
 /* ---------- public code */
 

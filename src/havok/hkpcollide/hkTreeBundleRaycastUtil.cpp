@@ -1,307 +1,413 @@
 /* ---------- headers */
 
-#include "havok\hkpcollide\hkTreeBundleRaycastUtil.h"
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_TREE_BUNDLE_RAYCAST_UTIL_INTERNAL
 
-/* ---------- constants */
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Query\\Multithreaded\\RayCastQuery\\Util\\hkTreeBundleRaycastUtil.cpp"
 
-/* ---------- definitions */
+#include "havok/hkpcollide/hkTreeBundleRaycastUtil.h"
+#include "havok/hkpcollide/hkTreeBundleRaycastUtilInternal.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkJobQueue.h"
+#include "havok/hkbase/hkJobThreadPool.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkMathTypes.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkWin32Semaphore.h"
+#include "havok/hkpcollide/hkpRayCastQueryJobs.h"
+#include "havok/hkpcollide/hkpRayHitCollector.h"
 
-/* ---------- prototypes */
-
-/* ---------- globals */
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Query\\Multithreaded\\RayCastQuery\\Util\\hkTreeBundleRaycastUtil.cpp"
 
 /* ---------- public code */
 
-/* ---------- private code */
+inline hkSimdReal hkVector4::fastNormalizeWithLength3()
+{
+    return normalizeWithLength3();
+}
 
-/* ---------- reverse engineering */
+void hkTreeBundleRayCastUtil::startWorldRayCastWithAutoBundleJobs(
+    hkVector4 const * rayFrom,
+    hkVector4 const * rayTo,
+    int numRays,
+    float angleVariance,
+    float distanceVariance2,
+    hkpWorldRayCastJob * worldRayCastJob,
+    hkJobQueue * jobQueue,
+    hkJobThreadPool * jobThreadPool,
+    hkpWorldRayCastOutput * resultBuffer,
+    bool scanAllInJobs)
+{
+    if (scanAllInJobs)
+    {
+        HK_MONITOR_TIMER_LIST("LtAutoJob", "StAddJobs");
+        hkpWorldRayCastCommand * singleCommands = const_cast<hkpWorldRayCastCommand *>(worldRayCastJob->m_commandArray);
+        hkpWorldRayCastBundleCommand * bundledCommands = reinterpret_cast<hkpWorldRayCastBundleCommand *>(const_cast<void *>(worldRayCastJob->m_rayBundleThreshold));
 
-// public: static void hkTreeBundleRayCastUtil::startWorldRayCastWithAutoBundleJobs(class hkVector4const *, class hkVector4const *, int, float, float, struct hkpWorldRayCastJob *, class hkJobQueue *, class hkJobThreadPool *, struct hkpWorldRayCastOutput *, bool);
-// public: static void hkTreeBundleRayCastUtil::splitToOctant(class hkVector4const *, class hkVector4const *, int, class hkVector4*, class hkSimdReal *, class hkArray<int, struct hkContainerHeapAllocator> *, int *);
-// void writeCommands(class hkLocalArray<struct int4> const &, class hkVector4const *, class hkVector4const *, struct hkpWorldRayCastOutput *, struct hkpWorldRayCastCommand *, int &, struct hkpWorldRayCastBundleCommand *, int &);
-// public: static void hkTreeBundleRayCastUtil::autoBundleFromList(int *, int, class hkVector4const *, class hkVector4const *, int, float, float, struct hkpWorldRayCastOutput *, struct hkpWorldRayCastCommand *, int &, struct hkpWorldRayCastBundleCommand *, int &);
-// public: static void hkTreeBundleRayCastUtil::autoBundleScanAll(int, class hkVector4const *, class hkVector4const *, int, float, float, struct hkpWorldRayCastOutput *, struct hkpWorldRayCastCommand *, int &, struct hkpWorldRayCastBundleCommand *, int &);
-// private: static bool hkTreeBundleRayCastUtil::similaritiy(class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, float, float);
-// public: hkpWorldRayCastWithAutoBundleJob::hkpWorldRayCastWithAutoBundleJob(void);
-// public: class hkSimdReal hkVector4::fastNormalizeWithLength3(void);
-// public: int const & int4::operator[](int) const;
-// public: int int4::getSize(void) const;
-// public: int4::int4(void);
-// public: int & int4::operator[](int);
-// public: void int4::pushBack(int);
-// public: bool int4::isFull(void) const;
-// public: hkLocalArray<struct int4>::hkLocalArray<struct int4>(int);
-// public: hkLocalArray<struct int4>::~hkLocalArray<struct int4>(void);
-// public: class hkBool hkLocalArray<struct int4>::wasReallocated(void) const;
-// public: hkArray<struct int4, struct hkContainerHeapAllocator>::hkArray<struct int4, struct hkContainerHeapAllocator>(void);
-// public: class hkArray<int, struct hkContainerHeapAllocator> * hkArrayBase<class hkArray<int, struct hkContainerHeapAllocator> >::begin(void);
-// public: hkArray<class hkArray<int, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator>::hkArray<class hkArray<int, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator>(int);
-// public: class hkSimdReal * hkArrayBase<class hkSimdReal>::begin(void);
-// public: hkArray<class hkSimdReal, struct hkContainerHeapAllocator>::hkArray<class hkSimdReal, struct hkContainerHeapAllocator>(int);
-// public: hkArray<class hkSimdReal, struct hkContainerHeapAllocator>::~hkArray<class hkSimdReal, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct int4>::hkArrayBase<struct int4>(void);
-// public: struct int4const & hkArrayBase<struct int4>::operator[](int) const;
-// public: struct int4& hkArrayBase<struct int4>::operator[](int);
-// public: int hkArrayBase<struct int4>::getSize(void) const;
-// public: void hkArrayBase<struct int4>::clear(void);
-// public: void hkArrayBase<struct int4>::pushBackUnchecked(struct int4const &);
-// public: hkArray<struct int4, struct hkContainerHeapAllocator>::~hkArray<struct int4, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct int4>::~hkArrayBase<struct int4>(void);
-// struct int4* hkAllocateStack<struct int4>(int, char const *);
-// void hkDeallocateStack<struct int4>(struct int4*);
-// public: void hkArray<class hkSimdReal, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<struct int4, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArrayBase<class hkArray<int, struct hkContainerHeapAllocator> >::setOwnedData(class hkArray<int, struct hkContainerHeapAllocator> *, int, int);
-// public: hkArrayBase<class hkSimdReal>::hkArrayBase<class hkSimdReal>(void);
-// public: hkArrayBase<class hkSimdReal>::~hkArrayBase<class hkSimdReal>(void);
-// public: void hkArrayBase<class hkSimdReal>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkArrayBase<class hkSimdReal>::setOwnedData(class hkSimdReal *, int, int);
-// public: static void hkArrayUtil::construct<class hkSimdReal>(class hkSimdReal *, int, struct hkTraitBool<0>);
-// public: int hkArrayBase<struct int4>::getCapacity(void) const;
-// public: void hkArrayBase<struct int4>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::destruct<struct int4>(struct int4*, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::constructWithCopy<struct int4>(struct int4*, int, struct int4const &, struct hkTraitBool<0>);
-// public: int hkArrayBase<class hkSimdReal>::getCapacity(void) const;
-// public: void hkArrayBase<class hkSimdReal>::clear(void);
-// public: static void hkArrayUtil::destruct<class hkSimdReal>(class hkSimdReal *, int, struct hkTraitBool<0>);
+        for (int i = 0; i < 8; i++)
+        {
+            hkpWorldRayCastWithAutoBundleJob autoJob;
+            autoJob.m_rayIndices = HK_NULL;
+            autoJob.m_octantIdx = i;
+            autoJob.m_numIndices = 0;
+            autoJob.m_rayFrom = rayFrom;
+            autoJob.m_rayTo = rayTo;
+            autoJob.m_numRays = numRays;
+            autoJob.m_angleVariance = angleVariance;
+            autoJob.m_distanceVariance2 = distanceVariance2;
+            autoJob.m_resultBuffer = resultBuffer;
+            autoJob.m_singleCommands = singleCommands;
+            autoJob.m_bundledCommands = bundledCommands;
+            autoJob.m_collisionInput = worldRayCastJob->m_collisionInput;
+            autoJob.m_jobHeader = worldRayCastJob->m_jobHeader;
+            autoJob.m_semaphore = worldRayCastJob->m_semaphore;
+            autoJob.m_broadPhase = worldRayCastJob->m_broadPhase;
+            autoJob.m_aabbTreeFp = worldRayCastJob->m_kdTree;
+            autoJob.m_aabbTreeInt16 = worldRayCastJob->m_aabbTree;
+            autoJob.m_kdTree = static_cast<hkKdTree const *>(worldRayCastJob->m_extraTree);
+            jobQueue->addJob(autoJob, hkJobQueue::JOB_PRIORITY_LOW);
+            singleCommands += numRays;
+            bundledCommands += numRays;
+        }
 
-//public: static void hkTreeBundleRayCastUtil::startWorldRayCastWithAutoBundleJobs(class hkVector4const *, class hkVector4const *, int, float, float, struct hkpWorldRayCastJob *, class hkJobQueue *, class hkJobThreadPool *, struct hkpWorldRayCastOutput *, bool)
-//{
-//    mangled_ppc("?startWorldRayCastWithAutoBundleJobs@hkTreeBundleRayCastUtil@@SAXPBVhkVector4@@0HMMPAUhkpWorldRayCastJob@@PAVhkJobQueue@@PAVhkJobThreadPool@@PAUhkpWorldRayCastOutput@@_N@Z");
-//};
+        jobThreadPool->processAllJobs(jobQueue);
+        HK_MONITOR_TIMER("StWaitThreads");
+        jobThreadPool->waitForCompletion();
+        HK_MONITOR_TIMER("lt");
+        worldRayCastJob->m_semaphore->acquire();
+        return;
+    }
 
-//public: static void hkTreeBundleRayCastUtil::splitToOctant(class hkVector4const *, class hkVector4const *, int, class hkVector4*, class hkSimdReal *, class hkArray<int, struct hkContainerHeapAllocator> *, int *)
-//{
-//    mangled_ppc("?splitToOctant@hkTreeBundleRayCastUtil@@SAXPBVhkVector4@@0HPAV2@PAVhkSimdReal@@PAV?$hkArray@HUhkContainerHeapAllocator@@@@PAH@Z");
-//};
+    HK_MONITOR_TIMER("TtCPUSplit");
+    hkArray<hkVector4> rayVectorNormalized(numRays);
+    hkArray<hkSimdReal> rayLength(numRays);
+    hkArray<hkArray<int> > divided(8);
+    int octCounts[8];
 
-//void writeCommands(class hkLocalArray<struct int4> const &, class hkVector4const *, class hkVector4const *, struct hkpWorldRayCastOutput *, struct hkpWorldRayCastCommand *, int &, struct hkpWorldRayCastBundleCommand *, int &)
-//{
-//    mangled_ppc("?writeCommands@@YAXABV?$hkLocalArray@Uint4@@@@PBVhkVector4@@1PAUhkpWorldRayCastOutput@@PAUhkpWorldRayCastCommand@@AAHPAUhkpWorldRayCastBundleCommand@@4@Z");
-//};
+    splitToOctant(rayFrom, rayTo, numRays, rayVectorNormalized.begin(), rayLength.begin(), divided.begin(), octCounts);
 
-//public: static void hkTreeBundleRayCastUtil::autoBundleFromList(int *, int, class hkVector4const *, class hkVector4const *, int, float, float, struct hkpWorldRayCastOutput *, struct hkpWorldRayCastCommand *, int &, struct hkpWorldRayCastBundleCommand *, int &)
-//{
-//    mangled_ppc("?autoBundleFromList@hkTreeBundleRayCastUtil@@SAXPAHHPBVhkVector4@@1HMMPAUhkpWorldRayCastOutput@@PAUhkpWorldRayCastCommand@@AAHPAUhkpWorldRayCastBundleCommand@@4@Z");
-//};
+    hkArray<int> numSingleCommands(8);
+    hkArray<int> numBundledCommands(8);
 
-//public: static void hkTreeBundleRayCastUtil::autoBundleScanAll(int, class hkVector4const *, class hkVector4const *, int, float, float, struct hkpWorldRayCastOutput *, struct hkpWorldRayCastCommand *, int &, struct hkpWorldRayCastBundleCommand *, int &)
-//{
-//    mangled_ppc("?autoBundleScanAll@hkTreeBundleRayCastUtil@@SAXHPBVhkVector4@@0HMMPAUhkpWorldRayCastOutput@@PAUhkpWorldRayCastCommand@@AAHPAUhkpWorldRayCastBundleCommand@@3@Z");
-//};
+    hkpWorldRayCastCommand * curSingle = const_cast<hkpWorldRayCastCommand *>(worldRayCastJob->m_commandArray);
+    hkpWorldRayCastBundleCommand * bundleArr = reinterpret_cast<hkpWorldRayCastBundleCommand *>(const_cast<void *>(worldRayCastJob->m_rayBundleThreshold));
 
-//private: static bool hkTreeBundleRayCastUtil::similaritiy(class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, class hkVector4const &, float, float)
-//{
-//    mangled_ppc("?similaritiy@hkTreeBundleRayCastUtil@@CA_NABVhkVector4@@00000MM@Z");
-//};
+    for (int i = 0; i < 8; i++)
+    {
+        if (divided[i].getSize() == 0)
+        {
+            continue;
+        }
+        hkpWorldRayCastWithAutoBundleJob autoJob;
+        autoJob.m_rayIndices = divided[i].begin();
+        autoJob.m_numIndices = divided[i].getSize();
+        autoJob.m_rayFrom = rayFrom;
+        autoJob.m_rayTo = rayTo;
+        autoJob.m_numRays = numRays;
+        autoJob.m_angleVariance = angleVariance;
+        autoJob.m_distanceVariance2 = distanceVariance2;
+        autoJob.m_resultBuffer = resultBuffer;
+        autoJob.m_singleCommands = curSingle;
+        autoJob.m_bundledCommands = bundleArr;
+        autoJob.m_collisionInput = worldRayCastJob->m_collisionInput;
+        autoJob.m_jobHeader = worldRayCastJob->m_jobHeader;
+        autoJob.m_semaphore = worldRayCastJob->m_semaphore;
+        autoJob.m_broadPhase = worldRayCastJob->m_broadPhase;
+        autoJob.m_aabbTreeFp = worldRayCastJob->m_kdTree;
+        autoJob.m_aabbTreeInt16 = worldRayCastJob->m_aabbTree;
+        autoJob.m_kdTree = static_cast<hkKdTree const *>(worldRayCastJob->m_extraTree);
+        jobQueue->addJob(autoJob, hkJobQueue::JOB_PRIORITY_LOW);
+        curSingle += numRays;
+        bundleArr += numRays;
+    }
 
-//public: hkpWorldRayCastWithAutoBundleJob::hkpWorldRayCastWithAutoBundleJob(void)
-//{
-//    mangled_ppc("??0hkpWorldRayCastWithAutoBundleJob@@QAA@XZ");
-//};
+    HK_MONITOR_TIMER("Et");
+    HK_MONITOR_TIMER("TtAutoBundleJobs");
+    jobThreadPool->processAllJobs(jobQueue);
+    jobThreadPool->waitForCompletion();
+    worldRayCastJob->m_semaphore->acquire();
+    HK_MONITOR_TIMER("Et");
+}
 
-//public: class hkSimdReal hkVector4::fastNormalizeWithLength3(void)
-//{
-//    mangled_ppc("?fastNormalizeWithLength3@hkVector4@@QAA?AVhkSimdReal@@XZ");
-//};
+void hkTreeBundleRayCastUtil::splitToOctant(
+    hkVector4 const * rayFrom,
+    hkVector4 const * rayTo,
+    int numRays,
+    hkVector4 * rayVectorNormalized,
+    hkSimdReal * rayLength,
+    hkArray<int> * dividedRayIdx,
+    int * numRaysEachOctant)
+{
+    for (int i = 0; i < numRays; i++)
+    {
+        hkVector4 * rayVec = &rayVectorNormalized[i];
+        rayVec->setSub4(rayTo[i], rayFrom[i]);
+        rayLength[i] = rayVec->fastNormalizeWithLength3();
+        rayLength[i] = hkMath::pow(rayLength[i], 2.0f);
+    }
 
-//public: int const & int4::operator[](int) const
-//{
-//    mangled_ppc("??Aint4@@QBAABHH@Z");
-//};
+    for (int i = 0; i < 8; i++)
+    {
+        numRaysEachOctant[i] = 0;
+        dividedRayIdx[i].reserve(numRays);
+    }
 
-//public: int int4::getSize(void) const
-//{
-//    mangled_ppc("?getSize@int4@@QBAHXZ");
-//};
+    for (int i = 0; i < numRays; i++)
+    {
+        hkVector4Comparison comp = rayVectorNormalized[i].compareLessThanZero4();
+        int octIdx = 0;
+        octIdx += comp.anyIsSet(hkVector4Comparison::MASK_X) ? 1 : 0;
+        octIdx += comp.anyIsSet(hkVector4Comparison::MASK_Y) ? 2 : 0;
+        octIdx += comp.anyIsSet(hkVector4Comparison::MASK_Z) ? 4 : 0;
+        numRaysEachOctant[octIdx]++;
+        dividedRayIdx[octIdx].pushBackUnchecked(i);
+    }
+}
 
-//public: int4::int4(void)
-//{
-//    mangled_ppc("??0int4@@QAA@XZ");
-//};
+void writeCommands(
+    hkLocalArray<int4> const & clusters,
+    hkVector4 const * rayFrom,
+    hkVector4 const * rayTo,
+    hkpWorldRayCastOutput * resultBuffer,
+    hkpWorldRayCastCommand * singleCommandsOut,
+    int & numSingleCommandsOut,
+    hkpWorldRayCastBundleCommand * bundledCommandsOut,
+    int & nBundledCommandsOut)
+{
+    hkpWorldRayCastOutput * resultPtr = resultBuffer;
+    int numSingle = 0;
+    int nBundled = 0;
+    hkpWorldRayCastCommand * singleOut = singleCommandsOut;
+    hkpWorldRayCastBundleCommand * curBundle = bundledCommandsOut;
+    int nClusters = clusters.getSize();
 
-//public: int & int4::operator[](int)
-//{
-//    mangled_ppc("??Aint4@@QAAAAHH@Z");
-//};
+    for (int i = 0; i < nClusters; i++)
+    {
+        int4 const & cluster = clusters[i];
+        if (cluster.getSize() == 1)
+        {
+            int rayIdx = cluster[0];
+            singleOut->m_rayInput.m_from = rayFrom[rayIdx];
+            singleOut->m_rayInput.m_to = rayTo[rayIdx];
+            singleOut->m_rayInput.m_filterInfo = 0;
+            singleOut->m_rayInput.m_enableShapeCollectionFilter = false;
+            singleOut->m_results = resultPtr + rayIdx;
+            singleOut->m_resultsCapacity = 1;
+            singleOut->m_numResultsOut = 0;
+            singleOut->m_stopAfterFirstHit = false;
+            singleOut++;
+            numSingle++;
+        }
+        else
+        {
+            int numActiveRays = cluster.getSize();
+#line 257
+            HK_ASSERT(0x52b99457, numActiveRays <= 4);
+#line 258
+            HK_ASSERT(0x04961824, numActiveRays > 0);
+            for (int j = 0; j < numActiveRays; j++)
+            {
+                int rayIdx = cluster[j];
+                curBundle->m_rayInput[j].m_from = rayFrom[rayIdx];
+                curBundle->m_rayInput[j].m_to = rayTo[rayIdx];
+                curBundle->m_rayInput[j].m_filterInfo = 0;
+                curBundle->m_rayInput[j].m_enableShapeCollectionFilter = false;
+                curBundle->m_results[j] = resultPtr + rayIdx;
+                curBundle->m_numResultsOut[j] = 0;
+            }
+            curBundle->m_numActiveRays = numActiveRays;
+            curBundle->m_stopAfterFirstHit = false;
+            curBundle++;
+            nBundled++;
+        }
+    }
 
-//public: void int4::pushBack(int)
-//{
-//    mangled_ppc("?pushBack@int4@@QAAXH@Z");
-//};
+    numSingleCommandsOut = numSingle;
+    nBundledCommandsOut = nBundled;
+}
 
-//public: bool int4::isFull(void) const
-//{
-//    mangled_ppc("?isFull@int4@@QBA_NXZ");
-//};
+void hkTreeBundleRayCastUtil::autoBundleFromList(
+    int * indices,
+    int numIndices,
+    hkVector4 const * rayFrom,
+    hkVector4 const * rayTo,
+    int numRays,
+    float angleVariance,
+    float distanceVariance2,
+    hkpWorldRayCastOutput * resultBuffer,
+    hkpWorldRayCastCommand * singleCommandsOut,
+    int & numSingleCommandsOut,
+    hkpWorldRayCastBundleCommand * bundledCommandsOut,
+    int & numBundledCommandsOut)
+{
+    float angleAllowance = hkMath::fabs(hkMath::cos(angleVariance));
+    hkLocalArray<int4> clusters(numIndices);
+    int * indexPtr = indices;
 
-//public: hkLocalArray<struct int4>::hkLocalArray<struct int4>(int)
-//{
-//    mangled_ppc("??0?$hkLocalArray@Uint4@@@@QAA@H@Z");
-//};
+    for (int i = 0; i < numIndices; i++)
+    {
+        int rayIdx = *indexPtr++;
+        hkVector4 pStart;
+        reinterpret_cast<__vector4 &>(pStart) = reinterpret_cast<__vector4 const &>(rayFrom[rayIdx]);
+        hkVector4 pEnd0;
+        reinterpret_cast<__vector4 &>(pEnd0) = reinterpret_cast<__vector4 const &>(rayTo[rayIdx]);
+        hkVector4 ray;
+        ray.setSub4(pEnd0, pStart);
+        hkSimdReal rayLength2 = hkMath::pow(ray.fastNormalizeWithLength3(), 2.0f);
 
-//public: hkLocalArray<struct int4>::~hkLocalArray<struct int4>(void)
-//{
-//    mangled_ppc("??1?$hkLocalArray@Uint4@@@@QAA@XZ");
-//};
+        for (int j = 0; j < clusters.getSize(); j++)
+        {
+            int4 & cluster = clusters[j];
+            if (cluster.isFull())
+            {
+                continue;
+            }
+#line 337
+            HK_ASSERT(0x4c5c2bed, cluster.getSize() < 4);
+            for (int k = 0; k < 1; k++)
+            {
+                int otherIdx = cluster[k];
+                hkVector4 a0;
+                reinterpret_cast<__vector4 &>(a0) = reinterpret_cast<__vector4 const &>(rayFrom[otherIdx]);
+                hkVector4 otherN;
+                reinterpret_cast<__vector4 &>(otherN) = reinterpret_cast<__vector4 const &>(rayTo[otherIdx]);
+                hkVector4 otherVec;
+                otherVec.setSub4(otherN, a0);
+                otherVec.fastNormalize3();
+                bool isClose = similaritiy(pStart, pEnd0, ray, a0, otherN, otherVec, angleAllowance, rayLength2 * hkSimdReal(distanceVariance2));
+                if (isClose)
+                {
+                    cluster.pushBack(rayIdx);
+                    goto next_ray;
+                }
+            }
+        }
+        {
+            int4 newCluster;
+            newCluster.pushBack(rayIdx);
+            clusters.pushBackUnchecked(newCluster);
+        }
+    next_ray:;
+    }
 
-//public: class hkBool hkLocalArray<struct int4>::wasReallocated(void) const
-//{
-//    mangled_ppc("?wasReallocated@?$hkLocalArray@Uint4@@@@QBA?AVhkBool@@XZ");
-//};
+    writeCommands(clusters, rayFrom, rayTo, resultBuffer, singleCommandsOut, numSingleCommandsOut, bundledCommandsOut, numBundledCommandsOut);
+}
 
-//public: hkArray<struct int4, struct hkContainerHeapAllocator>::hkArray<struct int4, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@Uint4@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
+void hkTreeBundleRayCastUtil::autoBundleScanAll(
+    int octIdx,
+    hkVector4 const * rayFrom,
+    hkVector4 const * rayTo,
+    int numRays,
+    float angleVariance,
+    float distanceVariance2,
+    hkpWorldRayCastOutput * resultBuffer,
+    hkpWorldRayCastCommand * singleCommandsOut,
+    int & numSingleCommandsOut,
+    hkpWorldRayCastBundleCommand * bundledCommandsOut,
+    int & numBundledCommandsOut)
+{
+    float angleAllowance = hkMath::fabs(hkMath::cos(angleVariance));
+    hkLocalArray<int4> clusters(numRays);
+    hkVector4 const * fromPtr = rayFrom;
+    hkVector4 const * curT = rayTo;
 
-//public: class hkArray<int, struct hkContainerHeapAllocator> * hkArrayBase<class hkArray<int, struct hkContainerHeapAllocator> >::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@V?$hkArray@HUhkContainerHeapAllocator@@@@@@QAAPAV?$hkArray@HUhkContainerHeapAllocator@@@@XZ");
-//};
+    for (int i = 0; i < numRays; i++, fromPtr++, curT++)
+    {
+        hkVector4 srcFrom;
+        reinterpret_cast<__vector4 &>(srcFrom) = reinterpret_cast<__vector4 const &>(*fromPtr);
+        hkVector4 pEnd;
+        reinterpret_cast<__vector4 &>(pEnd) = reinterpret_cast<__vector4 const &>(*curT);
+        hkVector4 rayV;
+        rayV.setSub4(pEnd, srcFrom);
+        hkVector4Comparison comp = rayV.compareLessThanZero4();
+        int octant = 0;
+        octant += comp.anyIsSet(hkVector4Comparison::MASK_X) ? 1 : 0;
+        octant += comp.anyIsSet(hkVector4Comparison::MASK_Y) ? 2 : 0;
+        octant += comp.anyIsSet(hkVector4Comparison::MASK_Z) ? 4 : 0;
 
-//public: hkArray<class hkArray<int, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator>::hkArray<class hkArray<int, struct hkContainerHeapAllocator>, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkArray@V?$hkArray@HUhkContainerHeapAllocator@@@@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
+        if (octant == octIdx)
+        {
+            int rayIdx = i;
+            hkVector4 const * rayP0 = &srcFrom;
+            hkVector4 const * v0 = &pEnd;
+            hkSimdReal rayLength2 = hkMath::pow(rayV.fastNormalizeWithLength3(), 2.0f);
+            hkVector4 const * refDir = &rayV;
 
-//public: class hkSimdReal * hkArrayBase<class hkSimdReal>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@VhkSimdReal@@@@QAAPAVhkSimdReal@@XZ");
-//};
+            for (int j = 0; j < clusters.getSize(); j++)
+            {
+                int4 & cluster = clusters[j];
+                if (cluster.isFull())
+                {
+                    continue;
+                }
+#line 433
+                HK_ASSERT(0x1171cb81, cluster.getSize() < 4);
+                for (int k = 0; k < 1; k++)
+                {
+                    int otherIdx = cluster[k];
+                    hkVector4 a0;
+                    reinterpret_cast<__vector4 &>(a0) = reinterpret_cast<__vector4 const &>(rayFrom[otherIdx]);
+                    hkVector4 otherN;
+                    reinterpret_cast<__vector4 &>(otherN) = reinterpret_cast<__vector4 const &>(rayTo[otherIdx]);
+                    hkVector4 otherVec;
+                    otherVec.setSub4(otherN, a0);
+                    otherVec.fastNormalize3();
+                    bool isClose = similaritiy(*rayP0, *v0, *refDir, a0, otherN, otherVec, angleAllowance, rayLength2 * hkSimdReal(distanceVariance2));
+                    if (isClose)
+                {
+                    cluster.pushBack(rayIdx);
+                    goto next_ray;
+                }
+            }
+        }
+        {
+            int4 newCluster;
+            newCluster.pushBack(rayIdx);
+            clusters.pushBackUnchecked(newCluster);
+        }
+        next_ray:;
+        }
+    }
 
-//public: hkArray<class hkSimdReal, struct hkContainerHeapAllocator>::hkArray<class hkSimdReal, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkArray@VhkSimdReal@@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
+    writeCommands(clusters, rayFrom, rayTo, resultBuffer, singleCommandsOut, numSingleCommandsOut, bundledCommandsOut, numBundledCommandsOut);
+}
 
-//public: hkArray<class hkSimdReal, struct hkContainerHeapAllocator>::~hkArray<class hkSimdReal, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@VhkSimdReal@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
+bool hkTreeBundleRayCastUtil::similaritiy(
+    hkVector4 const & points00,
+    hkVector4 const & points01,
+    hkVector4 const & rayVector0,
+    hkVector4 const & points10,
+    hkVector4 const & points11,
+    hkVector4 const & rayVector1,
+    float angleAllowance,
+    float distanceAllowance)
+{
+    float dot = rayVector0.dot3(rayVector1);
+    if (dot < angleAllowance)
+    {
+        return false;
+    }
 
-//public: hkArrayBase<struct int4>::hkArrayBase<struct int4>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@Uint4@@@@QAA@XZ");
-//};
+    hkSimdReal maxDist(distanceAllowance);
+    hkVector4 ab[2];
+    hkSimdReal d;
+    ab[0].setSub4(points10, points00);
+    ab[1].setSub4(points11, points01);
 
-//public: struct int4const & hkArrayBase<struct int4>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@Uint4@@@@QBAABUint4@@H@Z");
-//};
+    d = ab[0].dot3(ab[0]);
+    if (static_cast<float>(d) > static_cast<float>(maxDist))
+    {
+        return false;
+    }
 
-//public: struct int4& hkArrayBase<struct int4>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@Uint4@@@@QAAAAUint4@@H@Z");
-//};
+    d = ab[1].dot3(ab[1]);
+    if (static_cast<float>(d) > static_cast<float>(maxDist))
+    {
+        return false;
+    }
 
-//public: int hkArrayBase<struct int4>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@Uint4@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct int4>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@Uint4@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct int4>::pushBackUnchecked(struct int4const &)
-//{
-//    mangled_ppc("?pushBackUnchecked@?$hkArrayBase@Uint4@@@@QAAXABUint4@@@Z");
-//};
-
-//public: hkArray<struct int4, struct hkContainerHeapAllocator>::~hkArray<struct int4, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@Uint4@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct int4>::~hkArrayBase<struct int4>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@Uint4@@@@QAA@XZ");
-//};
-
-//struct int4* hkAllocateStack<struct int4>(int, char const *)
-//{
-//    mangled_ppc("??$hkAllocateStack@Uint4@@@@YAPAUint4@@HPBD@Z");
-//};
-
-//void hkDeallocateStack<struct int4>(struct int4*)
-//{
-//    mangled_ppc("??$hkDeallocateStack@Uint4@@@@YAXPAUint4@@@Z");
-//};
-
-//public: void hkArray<class hkSimdReal, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@VhkSimdReal@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<struct int4, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@Uint4@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<class hkArray<int, struct hkContainerHeapAllocator> >::setOwnedData(class hkArray<int, struct hkContainerHeapAllocator> *, int, int)
-//{
-//    mangled_ppc("?setOwnedData@?$hkArrayBase@V?$hkArray@HUhkContainerHeapAllocator@@@@@@QAAXPAV?$hkArray@HUhkContainerHeapAllocator@@@@HH@Z");
-//};
-
-//public: hkArrayBase<class hkSimdReal>::hkArrayBase<class hkSimdReal>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@VhkSimdReal@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<class hkSimdReal>::~hkArrayBase<class hkSimdReal>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@VhkSimdReal@@@@QAA@XZ");
-//};
-
-//public: void hkArrayBase<class hkSimdReal>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@VhkSimdReal@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkArrayBase<class hkSimdReal>::setOwnedData(class hkSimdReal *, int, int)
-//{
-//    mangled_ppc("?setOwnedData@?$hkArrayBase@VhkSimdReal@@@@QAAXPAVhkSimdReal@@HH@Z");
-//};
-
-//public: static void hkArrayUtil::construct<class hkSimdReal>(class hkSimdReal *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@VhkSimdReal@@@hkArrayUtil@@SAXPAVhkSimdReal@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: int hkArrayBase<struct int4>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@Uint4@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct int4>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@Uint4@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct int4>(struct int4*, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@Uint4@@@hkArrayUtil@@SAXPAUint4@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<struct int4>(struct int4*, int, struct int4const &, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$constructWithCopy@Uint4@@@hkArrayUtil@@SAXPAUint4@@HABU1@U?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: int hkArrayBase<class hkSimdReal>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@VhkSimdReal@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkSimdReal>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@VhkSimdReal@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<class hkSimdReal>(class hkSimdReal *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@VhkSimdReal@@@hkArrayUtil@@SAXPAVhkSimdReal@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
+    return true;
+}

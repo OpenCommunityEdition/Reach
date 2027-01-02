@@ -100,6 +100,7 @@ public:
         Iterator(hkMemChunk * chunk, hkMemPage * page, hkMemChunk * end);
         hkBool isValid() const;
         unsigned int getSize() const;
+        void * getAddress() const;
         hkBool isInuse() const;
 
         hkMemChunk * m_chunk;
@@ -116,6 +117,8 @@ public:
     };
 
     explicit hkLargeBlockAllocator(hkMemoryBlockServer * server);
+    void init(hkMemoryBlockServer * server);
+    unsigned int getSumAllocatedSize() const;
     static void operator delete(void *) {}
     int getNumPotentialChunksAvailable(unsigned int size);
     void freeAll();
@@ -186,6 +189,51 @@ protected:
     unsigned int m_used;
     unsigned int m_payload;
 };
+
+inline unsigned int hkMemChunk::getChunkSize() const
+{
+    return m_head & ~INUSE_BITS;
+}
+
+inline void * hkMemChunk::getPayload()
+{
+    return reinterpret_cast<char *>(this) + PAYLOAD_OFFSET;
+}
+
+inline bool hkMemChunk::isInuse() const
+{
+    return (m_head & CINUSE_BIT) != 0;
+}
+
+inline hkBool hkLargeBlockAllocator::Iterator::isValid() const
+{
+    return m_chunk != HK_NULL;
+}
+
+inline unsigned int hkLargeBlockAllocator::Iterator::getSize() const
+{
+    return m_chunk->getChunkSize();
+}
+
+inline void * hkLargeBlockAllocator::Iterator::getAddress() const
+{
+    return m_chunk->getPayload();
+}
+
+inline hkBool hkLargeBlockAllocator::Iterator::isInuse() const
+{
+    return m_chunk->isInuse();
+}
+
+inline void hkLargeBlockAllocator::init(hkMemoryBlockServer * server)
+{
+    m_server = server;
+}
+
+inline unsigned int hkLargeBlockAllocator::getSumAllocatedSize() const
+{
+    return m_payload;
+}
 
 /* ---------- prototypes */
 

@@ -273,6 +273,7 @@ public:
         }
     }
 
+    T * _expandAt(hkMemoryAllocator & alloc, int index, int count);
     inline T * _expandBy(hkMemoryAllocator & alloc, int numElements)
     {
         int oldSize = m_size;

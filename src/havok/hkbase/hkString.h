@@ -211,6 +211,15 @@ inline void hkString::memSet16(void * dst, void const * value, int numQuads)
 
 #pragma pop_macro("__FILE_HAVOK__")
 
+inline void hkString::memSet4(void * dst, int value, int numWords)
+{
+    int * ptr = static_cast<int *>(dst);
+    for (int i = numWords - 1; i >= 0; --i)
+    {
+        *ptr++ = value;
+    }
+}
+
 #endif
 #endif // __HKSTRING_H__
 

@@ -15,12 +15,18 @@
 /* ---------- definitions */
 
 class hkOstream;
+enum hkResult;
 
 class hkFreeListAllocator : public hkMemoryAllocator
 {
 public:
     enum { NUM_FREELISTS = 41 };
+    enum { SOFT_LIMIT_MAX = 0x7fffffff };
+    static void operator delete(void *) {}
     explicit hkFreeListAllocator(hkMemoryBlockServer * server);
+    void init(hkMemoryBlockServer * server);
+    int getNumPotentialFreeListExpansions(int minFree);
+    int getNumPotentialChunksAvailable(unsigned int size);
     virtual ~hkFreeListAllocator();
     virtual void * blockAlloc(int numBytes);
     virtual void blockFree(void * p, int numBytes);
@@ -43,7 +49,14 @@ public:
     virtual hkBool isOk() const;
     virtual hkResult walkMemory(void (*callback)(void *, unsigned int, hkBool, int, void *), void * userData);
 
+    static unsigned int s_fillReturnedToUser;
+
 protected:
+    hkFreeList * _newFreeList(unsigned int elementSize, unsigned int alignment, unsigned int blockSize);
+    void _deleteFreeList(hkFreeList * freeList);
+    static hkBool _comparePointers(void * a, void * b);
+    bool _hasMemoryAvailable(unsigned int size);
+
     hkCriticalSection m_criticalSection;
     unsigned int m_totalAvailable;
     unsigned int m_peakInUse;

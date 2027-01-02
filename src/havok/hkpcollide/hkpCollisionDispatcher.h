@@ -140,6 +140,10 @@ public:
     typedef void (*UpdateFilterFunc)(hkpAgentEntry *, void *, hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpContactMgr *, hkpConstraintOwner &);
     typedef void (*InvalidateTimFunc)(hkpAgentEntry *, void *, hkpCollisionInput const &);
     typedef void (*WarpTimeFunc)(hkpAgentEntry *, void *, float, float, hkpCollisionInput const &);
+    typedef void (*PointFunc)(hkpAgentEntry *, void *, unsigned short);
+    PointFunc getAgent3RemovePointFunc(int type);
+    PointFunc getAgent3CommitPotentialFunc(int type);
+    PointFunc getAgent3CreateZombieFunc(int type);
     UpdateFilterFunc getAgent3UpdateFilterFunc(int type) const;
     InvalidateTimFunc getAgent3InvalidateTimFunc(int type);
     WarpTimeFunc getAgent3WarpTimeFunc(int type);

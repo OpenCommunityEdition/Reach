@@ -1,10 +1,34 @@
 /* ---------- headers */
 
-#include "havok\hkpcollide\hkpMoppUtility.h"
+#define HK_LIBRARY_BUILD
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkpcollide/hkpMoppUtility.h"
+#include "havok/hkpinternal/hkpMoppCachedShapeMediator.h"
+#include "havok/hkpinternal/hkpMoppCompiler.h"
+#include "havok/hkpinternal/hkpMoppShapeMediator.h"
 
 /* ---------- constants */
 
+#define __FILE_HAVOK__ ".\\Shape\\Compound\\Tree\\Mopp\\hkpMoppUtility.cpp"
+
 /* ---------- definitions */
+
+template<typename T>
+inline T * hkMemTempBlockAlloc(int numBytes)
+{
+    return static_cast<T *>(hkMemoryRouter::getInstance().temp().blockAlloc(numBytes * sizeof(T)));
+}
+
+template<typename T>
+inline void hkMemTempBlockFree(T * ptr, int numBytes)
+{
+    hkMemoryRouter::getInstance().temp().blockFree(ptr, numBytes * sizeof(T));
+}
 
 /* ---------- prototypes */
 
@@ -12,206 +36,129 @@
 
 /* ---------- public code */
 
-/* ---------- private code */
+hkpMoppCode * hkpMoppUtility::buildCode(
+    hkpShapeContainer const * shapeContainer,
+    hkpMoppCompilerInput const & req,
+    hkArray<hkpMoppCodeReindexedTerminal> * reindexInfoOut)
+{
+    hkpMoppCode * code;
+    if (req.m_cachePrimitiveExtents)
+    {
+        hkpMoppCachedShapeMediator mediator(shapeContainer);
+        code = buildCodeInternal(mediator, shapeContainer, req, reindexInfoOut);
+    }
+    else
+    {
+        hkpMoppShapeMediator mediator(shapeContainer);
+        code = buildCodeInternal(mediator, shapeContainer, req, reindexInfoOut);
+    }
 
-/* ---------- reverse engineering */
+    if (req.m_enableChunkSubdivision)
+    {
+        code->m_buildType = hkpMoppCode::BUILT_WITH_CHUNK_SUBDIVISION;
+    }
+    else
+    {
+        code->m_buildType = hkpMoppCode::BUILT_WITHOUT_CHUNK_SUBDIVISION;
+    }
 
-// public: static class hkpMoppCode * hkpMoppUtility::buildCode(class hkpShapeContainer const *, class hkpMoppCompilerInput const &, class hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator> *);
-// protected: static class hkpMoppCode * hkpMoppUtility::buildCodeInternal(class hkpMoppMediator &, class hkpShapeContainer const *, class hkpMoppCompilerInput const &, class hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator> *);
-// public: hkpMoppAssembler::hkpMoppAssemblerParams::hkpMoppAssemblerParams(void);
-// public: hkpMoppCompilerChunkInfo::hkpMoppCompilerChunkInfo(int);
-// public: hkpMoppCompilerChunkInfo::~hkpMoppCompilerChunkInfo(void);
-// public: void hkEnum<enum hkpMoppCode::BuildType, signed char>::operator=(enum hkpMoppCode::BuildType);
-// public: hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator>::hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator>::insertAt(int, struct hkpMoppCodeReindexedTerminal const *, int);
-// public: hkArray<struct hkpMoppCompilerChunkInfo::Chunk, struct hkContainerHeapAllocator>::hkArray<struct hkpMoppCompilerChunkInfo::Chunk, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkpMoppCodeReindexedTerminal>::hkArrayBase<struct hkpMoppCodeReindexedTerminal>(void);
-// public: int hkArrayBase<struct hkpMoppCodeReindexedTerminal>::getSize(void) const;
-// public: void hkArrayBase<struct hkpMoppCodeReindexedTerminal>::_insertAt(class hkMemoryAllocator &, int, struct hkpMoppCodeReindexedTerminal const *, int);
-// public: struct hkpMoppCodeReindexedTerminal * hkArrayBase<struct hkpMoppCodeReindexedTerminal>::begin(void);
-// public: hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator>::~hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkpMoppCodeReindexedTerminal>::~hkArrayBase<struct hkpMoppCodeReindexedTerminal>(void);
-// public: hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>(void);
-// public: hkArray<struct hkpMoppCompilerChunkInfo::Chunk, struct hkContainerHeapAllocator>::~hkArray<struct hkpMoppCompilerChunkInfo::Chunk, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::~hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>(void);
-// char * hkMemTempBlockAlloc<char>(int);
-// void hkMemTempBlockFree<char>(char *, int);
-// public: void hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<struct hkpMoppCompilerChunkInfo::Chunk, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArrayBase<struct hkpMoppCodeReindexedTerminal>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkArrayBase<struct hkpMoppCodeReindexedTerminal>::_spliceInto(class hkMemoryAllocator &, int, int, struct hkpMoppCodeReindexedTerminal const *, int);
-// public: void hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: int hkArrayBase<struct hkpMoppCodeReindexedTerminal>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkpMoppCodeReindexedTerminal>::clear(void);
-// public: void hkArrayBase<struct hkpMoppCodeReindexedTerminal>::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::destruct<struct hkpMoppCodeReindexedTerminal>(struct hkpMoppCodeReindexedTerminal *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::constructWithArray<struct hkpMoppCodeReindexedTerminal>(struct hkpMoppCodeReindexedTerminal *, int, struct hkpMoppCodeReindexedTerminal const *, struct hkTraitBool<0>);
-// public: int hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::clear(void);
-// public: static void hkArrayUtil::destruct<struct hkpMoppCompilerChunkInfo::Chunk>(struct hkpMoppCompilerChunkInfo::Chunk *, int, struct hkTraitBool<0>);
+    return code;
+}
 
-//public: static class hkpMoppCode * hkpMoppUtility::buildCode(class hkpShapeContainer const *, class hkpMoppCompilerInput const &, class hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator> *)
-//{
-//    mangled_ppc("?buildCode@hkpMoppUtility@@SAPAVhkpMoppCode@@PBVhkpShapeContainer@@ABVhkpMoppCompilerInput@@PAV?$hkArray@UhkpMoppCodeReindexedTerminal@@UhkContainerHeapAllocator@@@@@Z");
-//};
+hkpMoppCode * hkpMoppUtility::buildCodeInternal(
+    hkpMoppMediator & mediator,
+    hkpShapeContainer const * shapeContainer,
+    hkpMoppCompilerInput const & moppInput,
+    hkArray<hkpMoppCodeReindexedTerminal> * reindexInfo)
+{
+#line 45
+    HK_WARN(0x6e8d163b, "Building Mopp code at runtime can be slow. Mopp code \nis a platform independent byte code. It can be preprocessed \nand saved on PC and loaded on the required platform at runtime. \n");
 
-//protected: static class hkpMoppCode * hkpMoppUtility::buildCodeInternal(class hkpMoppMediator &, class hkpShapeContainer const *, class hkpMoppCompilerInput const &, class hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator> *)
-//{
-//    mangled_ppc("?buildCodeInternal@hkpMoppUtility@@KAPAVhkpMoppCode@@AAVhkpMoppMediator@@PBVhkpShapeContainer@@ABVhkpMoppCompilerInput@@PAV?$hkArray@UhkpMoppCodeReindexedTerminal@@UhkContainerHeapAllocator@@@@@Z");
-//};
+    hkpMoppCompiler compiler(HK_MOPP_MESH_TYPE_DEFAULT);
 
-//public: hkpMoppAssembler::hkpMoppAssemblerParams::hkpMoppAssemblerParams(void)
-//{
-//    mangled_ppc("??0hkpMoppAssemblerParams@hkpMoppAssembler@@QAA@XZ");
-//};
+    {
+        hkpMoppCostFunction::hkpMoppSplitCostParams costParams(HK_MOPP_MESH_TYPE_DEFAULT);
+        costParams.m_weightPrimitiveSplits = 1.0f;
+        if (moppInput.m_useShapeKeys == false || moppInput.m_enableChunkSubdivision)
+        {
+            costParams.m_weightPrimitiveIdSpread = 0.0f;
+        }
+        compiler.setCostParams(costParams);
+    }
 
-//public: hkpMoppCompilerChunkInfo::hkpMoppCompilerChunkInfo(int)
-//{
-//    mangled_ppc("??0hkpMoppCompilerChunkInfo@@QAA@H@Z");
-//};
+    bool useInterleaved = moppInput.m_enableInterleavedBuilding;
+    if (moppInput.m_enableChunkSubdivision)
+    {
+        useInterleaved = false;
+    }
 
-//public: hkpMoppCompilerChunkInfo::~hkpMoppCompilerChunkInfo(void)
-//{
-//    mangled_ppc("??1hkpMoppCompilerChunkInfo@@QAA@XZ");
-//};
+    {
+        hkpMoppAssembler::hkpMoppAssemblerParams assemblerParams;
+        assemblerParams.m_relativeFitToleranceOfInternalNodes = moppInput.getRelativeFitToleranceOfInternalNodes();
+        assemblerParams.m_absoluteFitToleranceOfInternalNodes = moppInput.getAbsoluteFitToleranceOfInternalNodes();
+        assemblerParams.m_absoluteFitToleranceOfTriangles = moppInput.getAbsoluteFitToleranceOfTriangles();
+        assemblerParams.m_absoluteFitToleranceOfAxisAlignedTriangles = moppInput.getAbsoluteFitToleranceOfAxisAlignedTriangles();
+        assemblerParams.m_interleavedBuilding = useInterleaved;
+        compiler.setAssemblerParams(assemblerParams);
+    }
 
-//public: void hkEnum<enum hkpMoppCode::BuildType, signed char>::operator=(enum hkpMoppCode::BuildType)
-//{
-//    mangled_ppc("??4?$hkEnum@W4BuildType@hkpMoppCode@@C@@QAAXW4BuildType@hkpMoppCode@@@Z");
-//};
+    {
+        hkpMoppSplitter::hkpMoppSplitParams splitParams(HK_MOPP_MESH_TYPE_DEFAULT);
+        if (moppInput.m_enablePrimitiveSplitting)
+        {
+            splitParams.m_maxLeafPrimitives = 50;
+        }
+        else
+        {
+            splitParams.m_extraPrimitives = 0;
+            splitParams.m_maxLeafPrimitives = 0;
+        }
+        splitParams.m_maxDepth = 5;
+        splitParams.m_interleavedBuilding = useInterleaved;
+        compiler.setSplitParams(splitParams);
+    }
 
-//public: hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator>::hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UhkpMoppCodeReindexedTerminal@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
+    int bufferSize = compiler.calculateRequiredBufferSize(&mediator);
+    char * buffer = hkMemTempBlockAlloc<char>(bufferSize);
 
-//public: void hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator>::insertAt(int, struct hkpMoppCodeReindexedTerminal const *, int)
-//{
-//    mangled_ppc("?insertAt@?$hkArray@UhkpMoppCodeReindexedTerminal@@UhkContainerHeapAllocator@@@@QAAXHPBUhkpMoppCodeReindexedTerminal@@H@Z");
-//};
+    hkpMoppCompilerChunkInfo chunkInfo(HK_MOPP_CHUNK_SIZE);
+    if (moppInput.m_enableChunkSubdivision)
+    {
+        compiler.m_chunkInfo = &chunkInfo;
+    }
 
-//public: hkArray<struct hkpMoppCompilerChunkInfo::Chunk, struct hkContainerHeapAllocator>::hkArray<struct hkpMoppCompilerChunkInfo::Chunk, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UChunk@hkpMoppCompilerChunkInfo@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
+    hkBool origEnabled = hkSingleton<hkError>::getInstance().isEnabled(0x7dd65995);
+    hkSingleton<hkError>::getInstance().setEnabled(0x7dd65995, false);
+    hkpMoppCode * code = compiler.compile(&mediator, buffer, bufferSize);
+    hkSingleton<hkError>::getInstance().setEnabled(0x7dd65995, origEnabled);
 
-//public: hkArrayBase<struct hkpMoppCodeReindexedTerminal>::hkArrayBase<struct hkpMoppCodeReindexedTerminal>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UhkpMoppCodeReindexedTerminal@@@@QAA@XZ");
-//};
+    if (reindexInfo != HK_NULL)
+    {
+        reindexInfo->insertAt(0, chunkInfo.m_reindexedTerminals.begin(), chunkInfo.m_reindexedTerminals.getSize());
+    }
 
-//public: int hkArrayBase<struct hkpMoppCodeReindexedTerminal>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UhkpMoppCodeReindexedTerminal@@@@QBAHXZ");
-//};
+    hkMemTempBlockFree(buffer, bufferSize);
 
-//public: void hkArrayBase<struct hkpMoppCodeReindexedTerminal>::_insertAt(class hkMemoryAllocator &, int, struct hkpMoppCodeReindexedTerminal const *, int)
-//{
-//    mangled_ppc("?_insertAt@?$hkArrayBase@UhkpMoppCodeReindexedTerminal@@@@QAAXAAVhkMemoryAllocator@@HPBUhkpMoppCodeReindexedTerminal@@H@Z");
-//};
+    return code;
+}
 
-//public: struct hkpMoppCodeReindexedTerminal * hkArrayBase<struct hkpMoppCodeReindexedTerminal>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@UhkpMoppCodeReindexedTerminal@@@@QAAPAUhkpMoppCodeReindexedTerminal@@XZ");
-//};
+hkpMoppAssembler::hkpMoppAssemblerParams::hkpMoppAssemblerParams()
+    : m_relativeFitToleranceOfInternalNodes(0.5f)
+    , m_absoluteFitToleranceOfInternalNodes(0.2f)
+    , m_absoluteFitToleranceOfTriangles(1.0f)
+    , m_maxBitOffset(5)
+{
+    m_absoluteFitToleranceOfAxisAlignedTriangles.set(0.2f, 0.2f, 0.05f, 0.0f);
+    m_interleavedBuilding = true;
+}
 
-//public: hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator>::~hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UhkpMoppCodeReindexedTerminal@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
+hkpMoppCompilerChunkInfo::hkpMoppCompilerChunkInfo(int maxChunkSize)
+    : m_maxChunkSize(maxChunkSize)
+{
+    m_interleaved = 0;
+    m_numPrimitivesInChunk = 20;
+}
 
-//public: hkArrayBase<struct hkpMoppCodeReindexedTerminal>::~hkArrayBase<struct hkpMoppCodeReindexedTerminal>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UhkpMoppCodeReindexedTerminal@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UChunk@hkpMoppCompilerChunkInfo@@@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkpMoppCompilerChunkInfo::Chunk, struct hkContainerHeapAllocator>::~hkArray<struct hkpMoppCompilerChunkInfo::Chunk, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UChunk@hkpMoppCompilerChunkInfo@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::~hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UChunk@hkpMoppCompilerChunkInfo@@@@QAA@XZ");
-//};
-
-//char * hkMemTempBlockAlloc<char>(int)
-//{
-//    mangled_ppc("??$hkMemTempBlockAlloc@D@@YAPADH@Z");
-//};
-
-//void hkMemTempBlockFree<char>(char *, int)
-//{
-//    mangled_ppc("??$hkMemTempBlockFree@D@@YAXPADH@Z");
-//};
-
-//public: void hkArray<struct hkpMoppCodeReindexedTerminal, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UhkpMoppCodeReindexedTerminal@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<struct hkpMoppCompilerChunkInfo::Chunk, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UChunk@hkpMoppCompilerChunkInfo@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct hkpMoppCodeReindexedTerminal>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UhkpMoppCodeReindexedTerminal@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkpMoppCodeReindexedTerminal>::_spliceInto(class hkMemoryAllocator &, int, int, struct hkpMoppCodeReindexedTerminal const *, int)
-//{
-//    mangled_ppc("?_spliceInto@?$hkArrayBase@UhkpMoppCodeReindexedTerminal@@@@QAAXAAVhkMemoryAllocator@@HHPBUhkpMoppCodeReindexedTerminal@@H@Z");
-//};
-
-//public: void hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UChunk@hkpMoppCompilerChunkInfo@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: int hkArrayBase<struct hkpMoppCodeReindexedTerminal>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UhkpMoppCodeReindexedTerminal@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkpMoppCodeReindexedTerminal>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UhkpMoppCodeReindexedTerminal@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<struct hkpMoppCodeReindexedTerminal>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@UhkpMoppCodeReindexedTerminal@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkpMoppCodeReindexedTerminal>(struct hkpMoppCodeReindexedTerminal *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UhkpMoppCodeReindexedTerminal@@@hkArrayUtil@@SAXPAUhkpMoppCodeReindexedTerminal@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithArray<struct hkpMoppCodeReindexedTerminal>(struct hkpMoppCodeReindexedTerminal *, int, struct hkpMoppCodeReindexedTerminal const *, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$constructWithArray@UhkpMoppCodeReindexedTerminal@@@hkArrayUtil@@SAXPAUhkpMoppCodeReindexedTerminal@@HPBU1@U?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: int hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UChunk@hkpMoppCompilerChunkInfo@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkpMoppCompilerChunkInfo::Chunk>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UChunk@hkpMoppCompilerChunkInfo@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkpMoppCompilerChunkInfo::Chunk>(struct hkpMoppCompilerChunkInfo::Chunk *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UChunk@hkpMoppCompilerChunkInfo@@@hkArrayUtil@@SAXPAUChunk@hkpMoppCompilerChunkInfo@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
+hkpMoppCompilerChunkInfo::~hkpMoppCompilerChunkInfo()
+{
+}

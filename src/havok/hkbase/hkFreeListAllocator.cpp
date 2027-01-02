@@ -1,410 +1,549 @@
 /* ---------- headers */
 
-#include "havok\hkbase\hkFreeListAllocator.h"
+#include "havok/hkbase/hkSystemMemoryBlockServer.h"
+#include "havok/hkbase/hkFreeListAllocator.h"
+
+#include "havok/hkbase/hkAlgorithm.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMath.h"
+#include "havok/hkbase/hkMemoryExceptionTestingUtil.h"
+#include "havok/hkbase/hkOstream.h"
+#include "havok/hkbase/hkResult.h"
+#include "havok/hkbase/hkString.h"
 
 /* ---------- constants */
+
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Memory\\Allocator\\FreeList\\hkFreeListAllocator.cpp"
 
 /* ---------- definitions */
 
 /* ---------- prototypes */
 
+void MEMORY_SCRUB(void * ptr, int value, int numBytes);
+void MEMORY_SCRUB_BATCH(void ** ptrs, int numPtrs, int value, int numBytes);
+
 /* ---------- globals */
 
+unsigned int hkFreeListAllocator::s_fillReturnedToUser = 0x7ffa110c;
+
 /* ---------- public code */
+
+hkFreeListAllocator::hkFreeListAllocator(hkMemoryBlockServer * server)
+    : m_criticalSection(4000)
+    , m_blockServer(server)
+    , m_largeAllocator(server)
+    , m_numFreeLists(0)
+{
+    m_incrementalFreeListIndex = 0;
+    m_totalAvailable = 0;
+    m_peakInUse = 0;
+    setMemorySoftLimit(SOFT_LIMIT_MAX);
+    m_topFreeList = m_freeListMemory;
+    m_lastFreeList = m_topFreeList + NUM_FREELISTS;
+
+    for (int i = 0; i < NUM_FREELISTS; ++i)
+    {
+        m_sizeToFreeList[i] = HK_NULL;
+    }
+
+    unsigned int blockSize = 64 * 1024;
+    m_sizeToFreeList[512 >> 4] = _newFreeList(512, 128, blockSize);
+    m_sizeToFreeList[256 >> 4] = _newFreeList(256, 32, blockSize);
+    m_sizeToFreeList[0 >> 4] = _newFreeList(0, 4, 256);
+
+    hkFreeList * freeList640 = _newFreeList(544, 128, blockSize);
+#line 104
+    HK_ASSERT(0x23a32a23, freeList640->getElementSize() == 640);
+
+    for (int size = 528; size <= 640; ++size)
+    {
+        m_sizeToFreeList[size >> 4] = freeList640;
+    }
+
+    for (int size = 640; size >= 16; size -= 16)
+    {
+        if (m_sizeToFreeList[size >> 4])
+        {
+            continue;
+        }
+        int align = 16;
+        if (size >= 64)
+        {
+            align = 32;
+        }
+        m_sizeToFreeList[size >> 4] = _newFreeList(size, align, blockSize);
+    }
+}
+
+int hkFreeListAllocator::getNumPotentialFreeListExpansions(int minFree)
+{
+    int count = 0;
+    for (int i = 0; i < NUM_FREELISTS; ++i)
+    {
+        if (m_sizeToFreeList[i]->getTotalNumElements() != 0)
+        {
+            if (static_cast<int>(m_sizeToFreeList[i]->getNumFreeElements()) - minFree < 0)
+            {
+                ++count;
+            }
+        }
+    }
+    return count;
+}
+
+int hkFreeListAllocator::getNumPotentialChunksAvailable(unsigned int size)
+{
+    return m_largeAllocator.getNumPotentialChunksAvailable(size);
+}
+
+void hkFreeListAllocator::init(hkMemoryBlockServer * server)
+{
+    m_blockServer = server;
+    m_largeAllocator.init(server);
+}
+
+void hkFreeListAllocator::quit()
+{
+    for (int i = 0; i < m_numFreeLists; ++i)
+    {
+        hkFreeList * freeList = m_freeLists[i];
+        if (freeList)
+        {
+            _deleteFreeList(freeList);
+            for (int j = i + 1; j < m_numFreeLists; ++j)
+            {
+                if (m_freeLists[j] == freeList)
+                {
+                    m_freeLists[j] = HK_NULL;
+                }
+            }
+        }
+    }
+    m_largeAllocator.freeAll();
+}
+
+hkFreeListAllocator::~hkFreeListAllocator()
+{
+    quit();
+}
+
+bool hkFreeListAllocator::canAllocTotal(int numBytes)
+{
+    bool ret = _hasMemoryAvailable(numBytes);
+    return ret;
+}
+
+void hkFreeListAllocator::getMemoryStatistics(MemoryStatistics & stats)
+{
+    m_criticalSection.enter();
+    m_largeAllocator.calculateStatistics(stats);
+
+    MemoryStatistics total;
+    total.m_allocated = 0;
+    total.m_inUse = 0;
+    total.m_available = 0;
+
+    for (int i = 0; i < m_numFreeLists; ++i)
+    {
+        MemoryStatistics freeListStats;
+        hkFreeList * freeList = m_freeLists[i];
+        freeList->calculateStatistics(freeListStats);
+        if (freeList->isFreeElementAvailable() && freeList->getElementSize() > stats.m_largestBlock)
+        {
+            stats.m_largestBlock = freeList->getElementSize();
+        }
+        total.m_available += freeListStats.m_available;
+        total.m_inUse += freeListStats.m_inUse;
+        total.m_allocated += freeListStats.m_allocated;
+    }
+
+    stats.m_available += total.m_available;
+    stats.m_inUse = stats.m_inUse - total.m_allocated + total.m_inUse;
+    stats.m_peakInUse = m_peakInUse;
+
+    unsigned int serverAvailable = m_blockServer->getTotalAvailableMemory();
+    if (serverAvailable == static_cast<unsigned int>(-1))
+    {
+        stats.m_totalAvailable = static_cast<unsigned int>(-1);
+    }
+    else
+    {
+        stats.m_totalAvailable = serverAvailable + stats.m_available;
+    }
+    m_criticalSection.leave();
+}
+
+void hkFreeListAllocator::resetPeakMemoryStatistics()
+{
+    MemoryStatistics stats;
+    getMemoryStatistics(stats);
+    m_peakInUse = stats.m_inUse;
+}
+
+hkBool hkFreeListAllocator::isOk() const
+{
+    const_cast<hkCriticalSection &>(m_criticalSection).enter();
+    hkBool ok = true;
+    for (int i = 0; i < m_numFreeLists; ++i)
+    {
+        if (!m_freeLists[i]->isOk())
+        {
+            ok = false;
+            break;
+        }
+    }
+    const_cast<hkCriticalSection &>(m_criticalSection).leave();
+    return ok;
+}
+
+hkFreeList * hkFreeListAllocator::_newFreeList(unsigned int elementSize, unsigned int alignment, unsigned int blockSize)
+{
+    if (m_topFreeList >= m_lastFreeList)
+    {
+#line 278
+        HK_ASSERT(0x32432423, "Too many freelists have been allocated -> MAX_UNIQUE_FREELISTS isn't big enough to cope");
+        __debugbreak();
+    }
+    hkFreeList * freeList = m_topFreeList;
+    m_topFreeList = m_topFreeList + 1;
+    new (freeList) hkFreeList(elementSize, alignment, blockSize, &m_largeAllocator);
+    for (int i = 0; i < m_numFreeLists; ++i)
+    {
+        if (m_freeLists[i]->getElementSize() == freeList->getElementSize())
+        {
+            _deleteFreeList(freeList);
+            return m_freeLists[i];
+        }
+    }
+    m_freeLists[m_numFreeLists] = freeList;
+    m_numFreeLists = m_numFreeLists + 1;
+    return freeList;
+}
+
+void hkFreeListAllocator::_deleteFreeList(hkFreeList * freeList)
+{
+    freeList->~hkFreeList();
+    if (freeList + 1 == m_topFreeList)
+    {
+        m_topFreeList = m_topFreeList - 1;
+    }
+}
+
+int hkFreeListAllocator::getAllocatedSize(void const * p, int numBytes)
+{
+    if (numBytes <= 640)
+    {
+        if (numBytes == 0)
+        {
+            return 0;
+        }
+        hkFreeList * freeList = m_sizeToFreeList[(numBytes + 16 - 1) >> 4];
+        if (freeList)
+        {
+            return freeList->getElementSize();
+        }
+    }
+    return m_largeAllocator.getAllocatedSize(p, numBytes);
+}
+
+void hkFreeListAllocator::printStatistics(hkOstream * c)
+{
+#line 329
+    HK_ASSERT(0x675bd4a3, c != HK_NULL);
+    c->printf("printStatistics is not supported on hkFreeListAllocator - use hkDebugMemory or hkPoolMemory\n");
+}
+
+void * hkFreeListAllocator::bufAlloc(int & reqNumElemInOut, int elemSize)
+{
+    int numBytes = reqNumElemInOut * elemSize;
+    void * ptr;
+    m_criticalSection.enter();
+    if (numBytes <= 640)
+    {
+        hkFreeList * fl = m_sizeToFreeList[(numBytes + 16 - 1) >> 4];
+        unsigned int oldNumFree = fl->m_numFreeElements;
+        ptr = fl->alloc();
+        unsigned int newNumFree = fl->m_numFreeElements;
+        m_totalAvailable += (newNumFree - oldNumFree) * fl->getElementSize();
+        reqNumElemInOut = static_cast<int>(fl->getElementSize()) / elemSize;
+    }
+    else
+    {
+        ptr = m_largeAllocator.alloc(numBytes);
+    }
+    if (!_hasMemoryAvailable(0))
+    {
+        hkSetOutOfMemoryState(hkMemoryAllocator::MEMORY_STATE_OUT_OF_MEMORY);
+    }
+    MEMORY_SCRUB(ptr, s_fillReturnedToUser, reqNumElemInOut * elemSize);
+    m_criticalSection.leave();
+    return ptr;
+}
+
+void MEMORY_SCRUB(void * ptr, int value, int numBytes)
+{
+    if (ptr)
+    {
+        hkString::memSet4(ptr, value, numBytes / 4);
+    }
+}
+
+void * hkFreeListAllocator::blockAlloc(int numBytes)
+{
+    return bufAlloc(numBytes, 1);
+}
+
+void hkFreeListAllocator::blockAllocBatch(void ** blocks, int numBlocks, int blockSize)
+{
+    m_criticalSection.enter();
+    if (blockSize <= 640)
+    {
+        hkFreeList * fl = m_sizeToFreeList[(blockSize + 16 - 1) >> 4];
+        unsigned int oldNumFree = fl->m_numFreeElements;
+        fl->allocBatch(blocks, numBlocks);
+        unsigned int newNumFree = fl->m_numFreeElements;
+        m_totalAvailable += (newNumFree - oldNumFree) * fl->getElementSize();
+        MEMORY_SCRUB_BATCH(blocks, numBlocks, s_fillReturnedToUser, blockSize);
+    }
+    else
+    {
+        for (int i = 0; i < numBlocks; ++i)
+        {
+            void * ptr = m_largeAllocator.alloc(blockSize);
+            MEMORY_SCRUB(ptr, s_fillReturnedToUser, blockSize);
+            blocks[i] = ptr;
+        }
+    }
+    if (!_hasMemoryAvailable(0))
+    {
+        hkError::Message msg = hkError::MESSAGE_REPORT;
+        if (hkGetOutOfMemoryState() != hkMemoryAllocator::MEMORY_STATE_OUT_OF_MEMORY)
+        {
+            msg = hkError::MESSAGE_ASSERT;
+        }
+        hkSetOutOfMemoryState(hkMemoryAllocator::MEMORY_STATE_OUT_OF_MEMORY);
+    }
+    m_criticalSection.leave();
+}
+
+void MEMORY_SCRUB_BATCH(void ** ptrs, int numPtrs, int value, int numBytes)
+{
+    for (int i = 0; i < numPtrs; ++i)
+    {
+        void * ptr = ptrs[i];
+        if (ptr)
+        {
+            hkString::memSet4(ptr, value, numBytes / 4);
+        }
+    }
+}
+
+void hkFreeListAllocator::blockFree(void * p, int numBytes)
+{
+    if (p)
+    {
+        m_criticalSection.enter();
+        if (numBytes <= 640)
+        {
+            hkFreeList * fl = m_sizeToFreeList[(numBytes + 16 - 1) >> 4];
+            unsigned int oldNumFree = fl->m_numFreeElements;
+            fl->free(p);
+            unsigned int newNumFree = fl->m_numFreeElements;
+            m_totalAvailable += (newNumFree - oldNumFree) * fl->getElementSize();
+        }
+        else
+        {
+            m_largeAllocator.free(p);
+        }
+        m_criticalSection.leave();
+    }
+}
+
+void hkFreeListAllocator::blockFreeBatch(void ** blocks, int numBlocks, int blockSize)
+{
+    m_criticalSection.enter();
+    if (blockSize <= 640)
+    {
+        hkFreeList * fl = m_sizeToFreeList[(blockSize + 16 - 1) >> 4];
+        unsigned int oldNumFree = fl->m_numFreeElements;
+        fl->freeBatch(blocks, numBlocks);
+        unsigned int newNumFree = fl->m_numFreeElements;
+        m_totalAvailable += (newNumFree - oldNumFree) * fl->getElementSize();
+    }
+    else
+    {
+        for (int i = 0; i < numBlocks; ++i)
+        {
+            void * ptr = blocks[i];
+            if (ptr)
+            {
+                m_largeAllocator.free(ptr);
+            }
+        }
+    }
+    m_criticalSection.leave();
+}
+
+hkResult hkFreeListAllocator::walkMemory(void (*callback)(void *, unsigned int, hkBool, int, void *), void * userData)
+{
+    int numBlocks = 0;
+    for (int i = 0; i < m_numFreeLists; ++i)
+    {
+        numBlocks += m_freeLists[i]->getTotalNumBlocks();
+    }
+    void ** blocks = static_cast<void **>(m_blockServer->criticalAlloc(numBlocks * sizeof(void *)));
+    if (!blocks)
+    {
+        return HK_FAILURE;
+    }
+    void ** cur = blocks;
+    for (int i = 0; i < m_numFreeLists; ++i)
+    {
+        hkFreeList * freeList = m_freeLists[i];
+        int n = freeList->getTotalNumBlocks();
+        freeList->getBlocks(cur, n);
+        cur += n;
+    }
+    hkAlgorithm::quickSort(blocks, numBlocks, _comparePointers);
+    cur = blocks;
+    hkLargeBlockAllocator::Iterator iter = m_largeAllocator.getIterator();
+    for (; iter.isValid(); m_largeAllocator.nextBlock(iter))
+    {
+        void * address = iter.getAddress();
+        if (address == *cur)
+        {
+            ++cur;
+        }
+        else
+        {
+            callback(address, iter.getSize(), iter.isInuse(), 0, userData);
+        }
+    }
+    m_blockServer->criticalFree(blocks, numBlocks * sizeof(void *));
+    for (int i = 0; i < m_numFreeLists; ++i)
+    {
+        hkFreeList * freeList = m_freeLists[i];
+        freeList->walkMemory(callback, i + 1, userData);
+    }
+    return HK_SUCCESS;
+}
+
+void hkFreeListAllocator::reservePagesFromSystemMemory(int)
+{
+}
+
+void hkFreeListAllocator::garbageCollect()
+{
+    m_criticalSection.enter();
+    hkBool allDone = false;
+    hkBool outOfMemory = false;
+    int num = 0;
+    do
+    {
+        allDone = false;
+        for (int i = 0; i < m_numFreeLists; ++i)
+        {
+            hkFreeList * fl = m_freeLists[i];
+            unsigned int oldNumFree = fl->m_numFreeElements;
+            if (fl->findGarbage() < 0)
+            {
+                outOfMemory = true;
+            }
+            if (fl->hasFreeBlocks())
+            {
+                allDone = true;
+            }
+            num += fl->freeAllFreeBlocks();
+            unsigned int newNumFree = fl->m_numFreeElements;
+            m_totalAvailable += (newNumFree - oldNumFree) * fl->getElementSize();
+        }
+    } while (allDone && outOfMemory);
+    if (!m_blockServer->isSingleBlockServer())
+    {
+        m_largeAllocator.garbageCollect();
+    }
+    m_criticalSection.leave();
+}
+
+void hkFreeListAllocator::incrementalGarbageCollect(int maxBlocks)
+{
+    m_criticalSection.enter();
+    maxBlocks = hkMath::max2(1, maxBlocks);
+    int startIndex = m_incrementalFreeListIndex;
+    int index = startIndex;
+    do
+    {
+        int count;
+        hkFreeList * fl = m_freeLists[index];
+        unsigned int oldNumFree = fl->m_numFreeElements;
+        if (fl->incrementalFindGarbage(maxBlocks, count))
+        {
+            index++;
+            if (index >= m_numFreeLists)
+            {
+                index = 0;
+            }
+        }
+        fl->freeAllFreeBlocks();
+        maxBlocks -= count;
+        unsigned int newNumFree = fl->m_numFreeElements;
+        m_totalAvailable += (newNumFree - oldNumFree) * fl->getElementSize();
+    } while (maxBlocks > 0 && index != startIndex);
+    m_incrementalFreeListIndex = index;
+    m_criticalSection.leave();
+}
+
+void hkFreeListAllocator::setMemorySoftLimit(unsigned int maxMemory)
+{
+    hkCriticalSectionLock lock(&m_criticalSection);
+    m_softLimit = maxMemory;
+}
+
+unsigned int hkFreeListAllocator::getMemorySoftLimit()
+{
+    return m_softLimit;
+}
+
+void hkFreeListAllocator::optimize()
+{
+    m_criticalSection.enter();
+    for (int i = 0; i < m_numFreeLists; ++i)
+    {
+        hkFreeList * fl = m_freeLists[i];
+        unsigned int oldNumFree = fl->m_numFreeElements;
+        int found = fl->findGarbage();
+        if (found > 0)
+        {
+            unsigned int blockSize = fl->getBlockSize();
+            fl->freeSmallFreeBlocks(blockSize - blockSize / 10);
+        }
+        unsigned int newNumFree = fl->m_numFreeElements;
+        m_totalAvailable += (newNumFree - oldNumFree) * fl->getElementSize();
+    }
+    m_criticalSection.leave();
+}
+
+void hkFreeListAllocator::releaseUnusedPagesToSystemMemory()
+{
+    garbageCollect();
+}
+
+bool hkFreeListAllocator::_hasMemoryAvailable(unsigned int size)
+{
+    unsigned int allocated = m_largeAllocator.getSumAllocatedSize();
+    unsigned int totalAvailable = m_totalAvailable;
+    unsigned int numUsed = allocated - totalAvailable;
+    m_peakInUse = hkMath::max2(numUsed, m_peakInUse);
+    bool ret = numUsed < m_softLimit - size;
+    return ret;
+}
+
+hkBool hkFreeListAllocator::_comparePointers(void * a, void * b)
+{
+    return a < b;
+}
 
 /* ---------- private code */
 
 /* ---------- reverse engineering */
-
-// const hkFreeListAllocator::`RTTI Complete Object Locator'; // "??_R4hkFreeListAllocator@@6B@"
-// hkFreeListAllocator::`RTTI Class Hierarchy Descriptor'; // "??_R3hkFreeListAllocator@@8"
-// hkFreeListAllocator::`RTTI Base Class Array'; // "??_R2hkFreeListAllocator@@8"
-// hkFreeListAllocator::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkFreeListAllocator@@8"
-// public: static unsigned int hkFreeListAllocator::s_fillReturnedToUser; // "?s_fillReturnedToUser@hkFreeListAllocator@@2IA"
-// class hkFreeListAllocator::`RTTI Type Descriptor'; // "??_R0?AVhkFreeListAllocator@@@8"
-
-// public: hkFreeListAllocator::hkFreeListAllocator(class hkMemoryBlockServer *);
-// public: int hkFreeListAllocator::getNumPotentialFreeListExpansions(int);
-// public: int hkFreeListAllocator::getNumPotentialChunksAvailable(unsigned int);
-// public: void hkFreeListAllocator::init(class hkMemoryBlockServer *);
-// public: virtual void hkFreeListAllocator::quit(void);
-// public: virtual hkFreeListAllocator::~hkFreeListAllocator(void);
-// public: virtual bool hkFreeListAllocator::canAllocTotal(int);
-// public: virtual void hkFreeListAllocator::getMemoryStatistics(struct hkMemoryAllocator::MemoryStatistics &);
-// public: virtual void hkFreeListAllocator::resetPeakMemoryStatistics(void);
-// public: virtual class hkBool hkFreeListAllocator::isOk(void) const;
-// protected: class hkFreeList * hkFreeListAllocator::_newFreeList(unsigned int, unsigned int, unsigned int);
-// protected: void hkFreeListAllocator::_deleteFreeList(class hkFreeList *);
-// public: virtual int hkFreeListAllocator::getAllocatedSize(void const *, int);
-// public: virtual void hkFreeListAllocator::printStatistics(class hkOstream *);
-// public: virtual void * hkFreeListAllocator::bufAlloc(int &, int);
-// void MEMORY_SCRUB(void *, int, int);
-// public: virtual void * hkFreeListAllocator::blockAlloc(int);
-// public: virtual void hkFreeListAllocator::blockAllocBatch(void **, int, int);
-// void MEMORY_SCRUB_BATCH(void **, int, int, int);
-// public: virtual void hkFreeListAllocator::blockFree(void *, int);
-// public: virtual void hkFreeListAllocator::blockFreeBatch(void **, int, int);
-// public: virtual enum hkResult hkFreeListAllocator::walkMemory(void (*)(void *, unsigned int, class hkBool, int, void *), void *);
-// public: virtual void hkFreeListAllocator::reservePagesFromSystemMemory(int);
-// public: virtual void hkFreeListAllocator::garbageCollect(void);
-// public: virtual void hkFreeListAllocator::incrementalGarbageCollect(int);
-// public: virtual void hkFreeListAllocator::setMemorySoftLimit(unsigned int);
-// public: virtual unsigned int hkFreeListAllocator::getMemorySoftLimit(void);
-// public: virtual void hkFreeListAllocator::optimize(void);
-// public: virtual void hkFreeListAllocator::releaseUnusedPagesToSystemMemory(void);
-// public: unsigned int hkFreeList::getElementSize(void) const;
-// merged_83EBFD78;
-// public: static void hkFreeListAllocator::operator delete(void *);
-// public: unsigned int hkFreeList::getNumFreeElements(void) const;
-// public: unsigned int hkFreeList::getTotalNumElements(void) const;
-// public: void hkLargeBlockAllocator::init(class hkMemoryBlockServer *);
-// public: hkFreeList::~hkFreeList(void);
-// protected: bool hkFreeListAllocator::_hasMemoryAvailable(unsigned int);
-// public: unsigned int hkLargeBlockAllocator::getSumAllocatedSize(void) const;
-// public: class hkBool hkFreeList::isFreeElementAvailable(void) const;
-// public: class hkBool hkFreeList::isOk(void);
-// public: static void * hkFreeList::operator new(unsigned int, void *);
-// public: void * hkFreeList::`scalar deleting destructor'(unsigned int);
-// public: static void hkFreeList::operator delete(void *);
-// public: void * hkFreeList::alloc(void);
-// public: static void hkString::memSet4(void *, int, int);
-// public: void hkFreeList::allocBatch(void **, int);
-// enum hkMemoryAllocator::MemoryState hkGetOutOfMemoryState(void);
-// public: void hkFreeList::free(void *);
-// public: void hkFreeList::freeBatch(void **, int);
-// public: int hkFreeList::getTotalNumBlocks(void) const;
-// public: int hkFreeList::_getTotalNumBlocks(struct hkFreeList::Block *) const;
-// public: class hkBool hkLargeBlockAllocator::Iterator::isValid(void) const;
-// public: unsigned int hkLargeBlockAllocator::Iterator::getSize(void) const;
-// public: unsigned int hkMemChunk::getChunkSize(void) const;
-// public: void * hkLargeBlockAllocator::Iterator::getAddress(void) const;
-// public: void * hkMemChunk::getPayload(void);
-// public: class hkBool hkLargeBlockAllocator::Iterator::isInuse(void) const;
-// public: bool hkMemChunk::isInuse(void) const;
-// protected: static class hkBool hkFreeListAllocator::_comparePointers(void *, void *);
-// public: class hkBool hkFreeList::hasFreeBlocks(void) const;
-// public: unsigned int hkFreeList::getBlockSize(void) const;
-// void hkAlgorithm::quickSort<void *, class hkBool (*)(void *, void *)>(void **, int, class hkBool (*)(void *, void *));
-// int hkMath::max2<int>(int, int);
-// void hkAlgorithm::quickSortRecursive<void *, class hkBool (*)(void *, void *)>(void **, int, int, class hkBool (*)(void *, void *));
-
-//public: hkFreeListAllocator::hkFreeListAllocator(class hkMemoryBlockServer *)
-//{
-//    mangled_ppc("??0hkFreeListAllocator@@QAA@PAVhkMemoryBlockServer@@@Z");
-//};
-
-//public: int hkFreeListAllocator::getNumPotentialFreeListExpansions(int)
-//{
-//    mangled_ppc("?getNumPotentialFreeListExpansions@hkFreeListAllocator@@QAAHH@Z");
-//};
-
-//public: int hkFreeListAllocator::getNumPotentialChunksAvailable(unsigned int)
-//{
-//    mangled_ppc("?getNumPotentialChunksAvailable@hkFreeListAllocator@@QAAHI@Z");
-//};
-
-//public: void hkFreeListAllocator::init(class hkMemoryBlockServer *)
-//{
-//    mangled_ppc("?init@hkFreeListAllocator@@QAAXPAVhkMemoryBlockServer@@@Z");
-//};
-
-//public: virtual void hkFreeListAllocator::quit(void)
-//{
-//    mangled_ppc("?quit@hkFreeListAllocator@@UAAXXZ");
-//};
-
-//public: virtual hkFreeListAllocator::~hkFreeListAllocator(void)
-//{
-//    mangled_ppc("??1hkFreeListAllocator@@UAA@XZ");
-//};
-
-//public: virtual bool hkFreeListAllocator::canAllocTotal(int)
-//{
-//    mangled_ppc("?canAllocTotal@hkFreeListAllocator@@UAA_NH@Z");
-//};
-
-//public: virtual void hkFreeListAllocator::getMemoryStatistics(struct hkMemoryAllocator::MemoryStatistics &)
-//{
-//    mangled_ppc("?getMemoryStatistics@hkFreeListAllocator@@UAAXAAUMemoryStatistics@hkMemoryAllocator@@@Z");
-//};
-
-//public: virtual void hkFreeListAllocator::resetPeakMemoryStatistics(void)
-//{
-//    mangled_ppc("?resetPeakMemoryStatistics@hkFreeListAllocator@@UAAXXZ");
-//};
-
-//public: virtual class hkBool hkFreeListAllocator::isOk(void) const
-//{
-//    mangled_ppc("?isOk@hkFreeListAllocator@@UBA?AVhkBool@@XZ");
-//};
-
-//protected: class hkFreeList * hkFreeListAllocator::_newFreeList(unsigned int, unsigned int, unsigned int)
-//{
-//    mangled_ppc("?_newFreeList@hkFreeListAllocator@@IAAPAVhkFreeList@@III@Z");
-//};
-
-//protected: void hkFreeListAllocator::_deleteFreeList(class hkFreeList *)
-//{
-//    mangled_ppc("?_deleteFreeList@hkFreeListAllocator@@IAAXPAVhkFreeList@@@Z");
-//};
-
-//public: virtual int hkFreeListAllocator::getAllocatedSize(void const *, int)
-//{
-//    mangled_ppc("?getAllocatedSize@hkFreeListAllocator@@UAAHPBXH@Z");
-//};
-
-//public: virtual void hkFreeListAllocator::printStatistics(class hkOstream *)
-//{
-//    mangled_ppc("?printStatistics@hkFreeListAllocator@@UAAXPAVhkOstream@@@Z");
-//};
-
-//public: virtual void * hkFreeListAllocator::bufAlloc(int &, int)
-//{
-//    mangled_ppc("?bufAlloc@hkFreeListAllocator@@UAAPAXAAHH@Z");
-//};
-
-//void MEMORY_SCRUB(void *, int, int)
-//{
-//    mangled_ppc("?MEMORY_SCRUB@@YAXPAXHH@Z");
-//};
-
-//public: virtual void * hkFreeListAllocator::blockAlloc(int)
-//{
-//    mangled_ppc("?blockAlloc@hkFreeListAllocator@@UAAPAXH@Z");
-//};
-
-//public: virtual void hkFreeListAllocator::blockAllocBatch(void **, int, int)
-//{
-//    mangled_ppc("?blockAllocBatch@hkFreeListAllocator@@UAAXPAPAXHH@Z");
-//};
-
-//void MEMORY_SCRUB_BATCH(void **, int, int, int)
-//{
-//    mangled_ppc("?MEMORY_SCRUB_BATCH@@YAXPAPAXHHH@Z");
-//};
-
-//public: virtual void hkFreeListAllocator::blockFree(void *, int)
-//{
-//    mangled_ppc("?blockFree@hkFreeListAllocator@@UAAXPAXH@Z");
-//};
-
-//public: virtual void hkFreeListAllocator::blockFreeBatch(void **, int, int)
-//{
-//    mangled_ppc("?blockFreeBatch@hkFreeListAllocator@@UAAXPAPAXHH@Z");
-//};
-
-//public: virtual enum hkResult hkFreeListAllocator::walkMemory(void (*)(void *, unsigned int, class hkBool, int, void *), void *)
-//{
-//    mangled_ppc("?walkMemory@hkFreeListAllocator@@UAA?AW4hkResult@@P6AXPAXIVhkBool@@H0@Z0@Z");
-//};
-
-//public: virtual void hkFreeListAllocator::reservePagesFromSystemMemory(int)
-//{
-//    mangled_ppc("?reservePagesFromSystemMemory@hkFreeListAllocator@@UAAXH@Z");
-//};
-
-//public: virtual void hkFreeListAllocator::garbageCollect(void)
-//{
-//    mangled_ppc("?garbageCollect@hkFreeListAllocator@@UAAXXZ");
-//};
-
-//public: virtual void hkFreeListAllocator::incrementalGarbageCollect(int)
-//{
-//    mangled_ppc("?incrementalGarbageCollect@hkFreeListAllocator@@UAAXH@Z");
-//};
-
-//public: virtual void hkFreeListAllocator::setMemorySoftLimit(unsigned int)
-//{
-//    mangled_ppc("?setMemorySoftLimit@hkFreeListAllocator@@UAAXI@Z");
-//};
-
-//public: virtual unsigned int hkFreeListAllocator::getMemorySoftLimit(void)
-//{
-//    mangled_ppc("?getMemorySoftLimit@hkFreeListAllocator@@UAAIXZ");
-//};
-
-//public: virtual void hkFreeListAllocator::optimize(void)
-//{
-//    mangled_ppc("?optimize@hkFreeListAllocator@@UAAXXZ");
-//};
-
-//public: virtual void hkFreeListAllocator::releaseUnusedPagesToSystemMemory(void)
-//{
-//    mangled_ppc("?releaseUnusedPagesToSystemMemory@hkFreeListAllocator@@UAAXXZ");
-//};
-
-//public: unsigned int hkFreeList::getElementSize(void) const
-//{
-//    mangled_ppc("?getElementSize@hkFreeList@@QBAIXZ");
-//};
-
-//merged_83EBFD78
-//{
-//    mangled_ppc("merged_83EBFD78");
-//};
-
-//public: static void hkFreeListAllocator::operator delete(void *)
-//{
-//    mangled_ppc("??3hkFreeListAllocator@@SAXPAX@Z");
-//};
-
-//public: unsigned int hkFreeList::getNumFreeElements(void) const
-//{
-//    mangled_ppc("?getNumFreeElements@hkFreeList@@QBAIXZ");
-//};
-
-//public: unsigned int hkFreeList::getTotalNumElements(void) const
-//{
-//    mangled_ppc("?getTotalNumElements@hkFreeList@@QBAIXZ");
-//};
-
-//public: void hkLargeBlockAllocator::init(class hkMemoryBlockServer *)
-//{
-//    mangled_ppc("?init@hkLargeBlockAllocator@@QAAXPAVhkMemoryBlockServer@@@Z");
-//};
-
-//public: hkFreeList::~hkFreeList(void)
-//{
-//    mangled_ppc("??1hkFreeList@@QAA@XZ");
-//};
-
-//protected: bool hkFreeListAllocator::_hasMemoryAvailable(unsigned int)
-//{
-//    mangled_ppc("?_hasMemoryAvailable@hkFreeListAllocator@@IAA_NI@Z");
-//};
-
-//public: unsigned int hkLargeBlockAllocator::getSumAllocatedSize(void) const
-//{
-//    mangled_ppc("?getSumAllocatedSize@hkLargeBlockAllocator@@QBAIXZ");
-//};
-
-//public: class hkBool hkFreeList::isFreeElementAvailable(void) const
-//{
-//    mangled_ppc("?isFreeElementAvailable@hkFreeList@@QBA?AVhkBool@@XZ");
-//};
-
-//public: class hkBool hkFreeList::isOk(void)
-//{
-//    mangled_ppc("?isOk@hkFreeList@@QAA?AVhkBool@@XZ");
-//};
-
-//public: static void * hkFreeList::operator new(unsigned int, void *)
-//{
-//    mangled_ppc("??2hkFreeList@@SAPAXIPAX@Z");
-//};
-
-//public: void * hkFreeList::`scalar deleting destructor'(unsigned int)
-//{
-//    mangled_ppc("??_GhkFreeList@@QAAPAXI@Z");
-//};
-
-//public: static void hkFreeList::operator delete(void *)
-//{
-//    mangled_ppc("??3hkFreeList@@SAXPAX@Z");
-//};
-
-//public: void * hkFreeList::alloc(void)
-//{
-//    mangled_ppc("?alloc@hkFreeList@@QAAPAXXZ");
-//};
-
-//public: static void hkString::memSet4(void *, int, int)
-//{
-//    mangled_ppc("?memSet4@hkString@@SAXPAXHH@Z");
-//};
-
-//public: void hkFreeList::allocBatch(void **, int)
-//{
-//    mangled_ppc("?allocBatch@hkFreeList@@QAAXPAPAXH@Z");
-//};
-
-//enum hkMemoryAllocator::MemoryState hkGetOutOfMemoryState(void)
-//{
-//    mangled_ppc("?hkGetOutOfMemoryState@@YA?AW4MemoryState@hkMemoryAllocator@@XZ");
-//};
-
-//public: void hkFreeList::free(void *)
-//{
-//    mangled_ppc("?free@hkFreeList@@QAAXPAX@Z");
-//};
-
-//public: void hkFreeList::freeBatch(void **, int)
-//{
-//    mangled_ppc("?freeBatch@hkFreeList@@QAAXPAPAXH@Z");
-//};
-
-//public: int hkFreeList::getTotalNumBlocks(void) const
-//{
-//    mangled_ppc("?getTotalNumBlocks@hkFreeList@@QBAHXZ");
-//};
-
-//public: int hkFreeList::_getTotalNumBlocks(struct hkFreeList::Block *) const
-//{
-//    mangled_ppc("?_getTotalNumBlocks@hkFreeList@@QBAHPAUBlock@1@@Z");
-//};
-
-//public: class hkBool hkLargeBlockAllocator::Iterator::isValid(void) const
-//{
-//    mangled_ppc("?isValid@Iterator@hkLargeBlockAllocator@@QBA?AVhkBool@@XZ");
-//};
-
-//public: unsigned int hkLargeBlockAllocator::Iterator::getSize(void) const
-//{
-//    mangled_ppc("?getSize@Iterator@hkLargeBlockAllocator@@QBAIXZ");
-//};
-
-//public: unsigned int hkMemChunk::getChunkSize(void) const
-//{
-//    mangled_ppc("?getChunkSize@hkMemChunk@@QBAIXZ");
-//};
-
-//public: void * hkLargeBlockAllocator::Iterator::getAddress(void) const
-//{
-//    mangled_ppc("?getAddress@Iterator@hkLargeBlockAllocator@@QBAPAXXZ");
-//};
-
-//public: void * hkMemChunk::getPayload(void)
-//{
-//    mangled_ppc("?getPayload@hkMemChunk@@QAAPAXXZ");
-//};
-
-//public: class hkBool hkLargeBlockAllocator::Iterator::isInuse(void) const
-//{
-//    mangled_ppc("?isInuse@Iterator@hkLargeBlockAllocator@@QBA?AVhkBool@@XZ");
-//};
-
-//public: bool hkMemChunk::isInuse(void) const
-//{
-//    mangled_ppc("?isInuse@hkMemChunk@@QBA_NXZ");
-//};
-
-//protected: static class hkBool hkFreeListAllocator::_comparePointers(void *, void *)
-//{
-//    mangled_ppc("?_comparePointers@hkFreeListAllocator@@KA?AVhkBool@@PAX0@Z");
-//};
-
-//public: class hkBool hkFreeList::hasFreeBlocks(void) const
-//{
-//    mangled_ppc("?hasFreeBlocks@hkFreeList@@QBA?AVhkBool@@XZ");
-//};
-
-//public: unsigned int hkFreeList::getBlockSize(void) const
-//{
-//    mangled_ppc("?getBlockSize@hkFreeList@@QBAIXZ");
-//};
-
-//void hkAlgorithm::quickSort<void *, class hkBool (*)(void *, void *)>(void **, int, class hkBool (*)(void *, void *))
-//{
-//    mangled_ppc("??$quickSort@PAXP6A?AVhkBool@@PAX0@Z@hkAlgorithm@@YAXPAPAXHP6A?AVhkBool@@PAX1@Z@Z");
-//};
-
-//int hkMath::max2<int>(int, int)
-//{
-//    mangled_ppc("??$max2@H@hkMath@@YAHHH@Z");
-//};
-
-//void hkAlgorithm::quickSortRecursive<void *, class hkBool (*)(void *, void *)>(void **, int, int, class hkBool (*)(void *, void *))
-//{
-//    mangled_ppc("??$quickSortRecursive@PAXP6A?AVhkBool@@PAX0@Z@hkAlgorithm@@YAXPAPAXHHP6A?AVhkBool@@PAX1@Z@Z");
-//};
-

@@ -53,6 +53,29 @@ inline T & hkArrayBase<T>::operator[](int i)
     return m_data[i];
 }
 
+template<typename T, typename Allocator>
+inline T * hkArray<T, Allocator>::expandAt(int index, int count)
+{
+    return hkArrayBase<T>::_expandAt(Allocator().get(this), index, count);
+}
+
+template<typename T>
+inline T * hkArrayBase<T>::_expandAt(hkMemoryAllocator & alloc, int index, int count)
+{
+#line 405
+    HK_ASSERT(0x2723cc08, index >= 0 && index <= m_size);
+    const int newsize = count + m_size;
+    const int numtomove = m_size - index;
+    if (newsize > getCapacity())
+    {
+        _reserve(alloc, newsize);
+    }
+    hkMemUtil::memMove(m_data + index + count, m_data + index, numtomove * sizeof(T));
+    hkArrayUtil::construct(m_data + index, count, typename hkIsPodType<T>::type());
+    m_size = newsize;
+    return m_data + index;
+}
+
 template<typename T>
 inline void hkArrayBase<T>::removeAt(int index)
 {

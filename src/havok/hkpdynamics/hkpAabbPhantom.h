@@ -18,11 +18,18 @@ class hkpAabbPhantom : public hkpPhantom
 public:
     hkpAabbPhantom(hkAabb const & aabb, unsigned int filterInfo);
     hkArray<hkpCollidable *> & getOverlappingCollidables();
+    void castRay(struct hkpWorldRayCastInput const & input, class hkpRayHitCollector & collector) const;
     void castRay(struct hkpWorldRayCastInput const & input, struct hkpWorldRayCastOutput & output) const;
     void linearCast(hkpCollidable const * const collidable, struct hkpLinearCastInput const & input,
         class hkpCdPointCollector & collector, class hkpCdPointCollector * startCollector) const;
     hkAabb const & getAabb() const;
     void setAabb(hkAabb const & aabb);
+    class OrderByUid
+    {
+    public:
+        hkBool operator()(hkpCollidable const * a, hkpCollidable const * b);
+    };
+
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];
 
@@ -72,6 +79,11 @@ private:
 #pragma pop_macro("__FILE_HAVOK__")
     }
 };
+
+inline hkBool hkpAabbPhantom::OrderByUid::operator()(hkpCollidable const * a, hkpCollidable const * b)
+{
+    return a->getBroadPhaseHandle()->m_id < b->getBroadPhaseHandle()->m_id;
+}
 
 /* ---------- prototypes */
 

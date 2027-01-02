@@ -12,7 +12,11 @@ class hkMemoryAllocator
 {
 public:
     struct MemoryStatistics;
-    enum MemoryState;
+    enum MemoryState
+    {
+        MEMORY_STATE_OK,
+        MEMORY_STATE_OUT_OF_MEMORY
+    };
 
     static void operator delete(void * p);
 

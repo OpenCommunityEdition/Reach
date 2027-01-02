@@ -11,6 +11,8 @@
 #include "havok/hkpcollide/hkpIterativeLinearCastAgent.h"
 #include "havok/hkpinternal/hkpGskCache.h"
 
+class hkpGsk;
+
 class hkpGskBaseAgent : public hkpIterativeLinearCastAgent
 {
 public:
@@ -23,12 +25,14 @@ public:
     virtual void cleanup(hkpConstraintOwner &);
 
 protected:
+    static void calcSeparatingNormal(hkpCdBody const &, hkpCdBody const &, float, hkpGsk &, hkVector4 &);
     virtual ~hkpGskBaseAgent() {}
     virtual void invalidateTim(hkpCollisionInput const &);
     virtual void warpTime(float, float, hkpCollisionInput const &);
 
     hkpGskCache m_cache;
     float m_timeOfSeparatingNormal;
+    float m_allowedPenetration;
     hkVector4 m_separatingNormal;
 };
 

@@ -56,6 +56,7 @@ public:
     unsigned short addContactPoint(hkpCdBody const & a, hkpCdBody const & b, hkpProcessCollisionInput const & input,
                                    struct hkpProcessCollisionOutput & output, class hkpGskCache const * cache, class hkContactPoint & point);
     void processContact(hkpCollidable const &, hkpCollidable const &, hkpProcessCollisionInput const &, hkpProcessCollisionData &);
+    hkResult reserveContactPoints(int count);
     void removeContactPoint(unsigned short id, class hkpConstraintOwner & owner);
 };
 

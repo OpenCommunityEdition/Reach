@@ -10,7 +10,17 @@
 #include "havok\hkbase\hkReferencedObject.h"
 #include "havok\hkbase\hkVector4.h"
 
+/* ---------- constants */
+
+#define HK_MOPP_CHUNK_SIZE 512
+
 /* ---------- definitions */
+
+struct hkpMoppCodeReindexedTerminal
+{
+    hkUint32 m_origShapeKey;
+    hkUint32 m_reindexedShapeKey;
+};
 
 class hkpMoppCode : public hkReferencedObject
 {

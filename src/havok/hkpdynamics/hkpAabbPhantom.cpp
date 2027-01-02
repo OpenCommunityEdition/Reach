@@ -1,5 +1,8 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
 #include "havok\hkpdynamics\hkpAabbPhantom.h"
 
 /* ---------- constants */
@@ -14,198 +17,272 @@
 
 /* ---------- private code */
 
-/* ---------- reverse engineering */
+#include "havok/hkbase/hkAlgorithm.h"
+#include "havok/hkbase/hkArrayInline.h"
+#include "havok/hkbase/hkMonitorStream.h"
+#include "havok/hkbase/hkRotation.h"
+#include "havok/hkbase/hkStatisticsCollector.h"
+#include "havok/hkbase/hkTransform.h"
+#include "havok/hkpcollide/hkpCollisionDispatcher.h"
+#include "havok/hkpcollide/hkpCollisionFilter.h"
+#include "havok/hkpcollide/hkpKdTreeWorldLinearCaster.h"
+#include "havok/hkpcollide/hkpRayHitCollector.h"
+#include "havok/hkpcollide/hkpShape.h"
+#include "havok/hkpdynamics/hkpWorld.h"
 
-// public: hkpAabbPhantom::hkpAabbPhantom(class hkAabb const &, unsigned int);
-// public: virtual hkpAabbPhantom::~hkpAabbPhantom(void);
-// public: virtual enum hkpPhantomType hkpAabbPhantom::getType(void) const;
-// public: virtual class hkpPhantom * hkpAabbPhantom::clone(void) const;
-// public: virtual void hkpAabbPhantom::calcAabb(class hkAabb &);
-// public: void hkpAabbPhantom::setAabb(class hkAabb const &);
-// public: void hkpAabbPhantom::castRay(struct hkpWorldRayCastInput const &, class hkpRayHitCollector &) const;
-// public: void hkpAabbPhantom::castRay(struct hkpWorldRayCastInput const &, struct hkpWorldRayCastOutput &) const;
-// public: void hkpAabbPhantom::linearCast(class hkpCollidable const *const, struct hkpLinearCastInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *) const;
-// public: virtual class hkBool hkpAabbPhantom::isOverlappingCollidableAdded(class hkpCollidable const *);
-// public: virtual void hkpAabbPhantom::addOverlappingCollidable(class hkpCollidable *);
-// public: virtual void hkpAabbPhantom::removeOverlappingCollidable(class hkpCollidable *);
-// public: virtual void hkpAabbPhantom::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const;
-// public: virtual void hkpAabbPhantom::deallocateInternalArrays(void);
-// public: virtual void hkpAabbPhantom::ensureDeterministicOrder(void);
-// public: void hkArray<class hkpCollidable *, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: void hkArray<class hkpCollidable *, struct hkContainerHeapAllocator>::pushBack(class hkpCollidable *const &);
-// public: class hkpCollidable *& hkArrayBase<class hkpCollidable *>::operator[](int);
-// public: void hkArrayBase<class hkpCollidable *>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkArrayBase<class hkpCollidable *>::removeAt(int);
-// public: int hkArrayBase<class hkpCollidable *>::indexOf(class hkpCollidable *const &, int, int) const;
-// public: void hkArrayBase<class hkpCollidable *>::_pushBack(class hkMemoryAllocator &, class hkpCollidable *const &);
-// public: class hkpCollidable *const * hkArrayBase<class hkpCollidable *>::begin(void) const;
-// public: hkArray<class hkpCollidable *, struct hkContainerHeapAllocator>::~hkArray<class hkpCollidable *, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<class hkpCollidable *>::~hkArrayBase<class hkpCollidable *>(void);
-// public: void hkStatisticsCollector::addArray<class hkpCollidable *>(char const *, class hkArray<class hkpCollidable *, struct hkContainerHeapAllocator> const &);
-// void hkAlgorithm::quickSort<class hkpCollidable *, class hkpAabbPhantom::OrderByUid>(class hkpCollidable **, int, class hkpAabbPhantom::OrderByUid);
-// public: void hkArrayBase<class hkpCollidable *>::clear(void);
-// public: static void hkArrayUtil::destruct<class hkpCollidable *>(class hkpCollidable **, int, struct hkTraitBool<1>);
-// public: static void hkArrayUtil::constructWithCopy<class hkpCollidable *>(class hkpCollidable **, int, class hkpCollidable *const &, struct hkTraitBool<1>);
-// void hkAlgorithm::quickSortRecursive<class hkpCollidable *, class hkpAabbPhantom::OrderByUid>(class hkpCollidable **, int, int, class hkpAabbPhantom::OrderByUid);
-// public: class hkBool hkpAabbPhantom::OrderByUid::operator()(class hkpCollidable const *, class hkpCollidable const *);
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Phantom\\hkpAabbPhantom.cpp"
 
-//public: hkpAabbPhantom::hkpAabbPhantom(class hkAabb const &, unsigned int)
-//{
-//    mangled_ppc("??0hkpAabbPhantom@@QAA@ABVhkAabb@@I@Z");
-//};
+hkpAabbPhantom::hkpAabbPhantom(hkAabb const & aabb, unsigned int collisionFilterInfo)
+    : hkpPhantom(HK_NULL), m_orderDirty(false)
+{
+    m_aabb = aabb;
+#line 35
+    HK_ASSERT(0x16b2d783, m_aabb.isValid());
+    m_collidable.setCollisionFilterInfo(collisionFilterInfo);
+    ensureSpuAlignment();
+}
 
-//public: virtual hkpAabbPhantom::~hkpAabbPhantom(void)
-//{
-//    mangled_ppc("??1hkpAabbPhantom@@UAA@XZ");
-//};
+hkpAabbPhantom::~hkpAabbPhantom()
+{
+}
 
-//public: virtual enum hkpPhantomType hkpAabbPhantom::getType(void) const
-//{
-//    mangled_ppc("?getType@hkpAabbPhantom@@UBA?AW4hkpPhantomType@@XZ");
-//};
+hkpPhantomType hkpAabbPhantom::getType() const
+{
+    return HK_PHANTOM_AABB;
+}
 
-//public: virtual class hkpPhantom * hkpAabbPhantom::clone(void) const
-//{
-//    mangled_ppc("?clone@hkpAabbPhantom@@UBAPAVhkpPhantom@@XZ");
-//};
+hkpPhantom * hkpAabbPhantom::clone() const
+{
+    hkpCollidable const * collidable = getCollidable();
+    hkpAabbPhantom * phantom = new hkpAabbPhantom(m_aabb, collidable->getCollisionFilterInfo());
+    phantom->m_overlapListeners = m_overlapListeners;
+    phantom->m_phantomListeners = m_phantomListeners;
+    phantom->copyProperties(this);
+    return phantom;
+}
 
-//public: virtual void hkpAabbPhantom::calcAabb(class hkAabb &)
-//{
-//    mangled_ppc("?calcAabb@hkpAabbPhantom@@UAAXAAVhkAabb@@@Z");
-//};
+void hkpAabbPhantom::calcAabb(hkAabb & aabb)
+{
+    aabb = m_aabb;
+}
 
-//public: void hkpAabbPhantom::setAabb(class hkAabb const &)
-//{
-//    mangled_ppc("?setAabb@hkpAabbPhantom@@QAAXABVhkAabb@@@Z");
-//};
+void hkpAabbPhantom::setAabb(hkAabb const & newAabb)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    m_aabb = newAabb;
+#line 73
+    HK_ASSERT(0x270ca8e7, m_aabb.isValid());
+    updateBroadPhase(m_aabb);
+}
 
-//public: void hkpAabbPhantom::castRay(struct hkpWorldRayCastInput const &, class hkpRayHitCollector &) const
-//{
-//    mangled_ppc("?castRay@hkpAabbPhantom@@QBAXABUhkpWorldRayCastInput@@AAVhkpRayHitCollector@@@Z");
-//};
+void hkpAabbPhantom::castRay(hkpWorldRayCastInput const & input, hkpRayHitCollector & collector) const
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+#line 82
+    HK_ASSERT2(0x5fc4e16f, collector.m_earlyOutHitFraction == 1.0f, "Your collector is not reset");
+#line 83
+    HK_ASSERT2(0x16656fd2, input.m_from.isOk3(), "Input 'from' vector is invalid.");
+#line 84
+    HK_ASSERT2(0x1d9b6f86, input.m_to.isOk3(), "Input 'to' vector is invalid.");
+    {
+        hkAabb rayAabb;
+        rayAabb.m_min.setMin4(input.m_from, input.m_to);
+        rayAabb.m_max.setMax4(input.m_from, input.m_to);
+#line 94
+        HK_ASSERT2(0x7a3770bc, m_aabb.contains(rayAabb ), "The aabb of the hkpAabbPhantom does not include the ray. Did you forget to call setAabb");
+    }
+    HK_MONITOR_TIMER("TtrcPhantom");
+    hkpShapeRayCastInput shapeInput;
+    shapeInput.m_filterInfo = input.m_filterInfo;
+    if (input.m_enableShapeCollectionFilter)
+    {
+        shapeInput.m_rayShapeCollectionFilter = m_world->getCollisionFilter();
+    }
+    else
+    {
+        shapeInput.m_rayShapeCollectionFilter = HK_NULL;
+    }
+    hkpCollidable * const * collidable = m_overlappingCollidables.begin();
+    for (int i = m_overlappingCollidables.getSize() - 1; i >= 0; --i)
+    {
+        hkpShape const * shape = (*collidable)->getShape();
+        if (shape)
+        {
+            hkTransform const & transform = (*collidable)->getTransform();
+            shapeInput.m_from._setTransformedInversePos(transform, input.m_from);
+            shapeInput.m_to._setTransformedInversePos(transform, input.m_to);
+            hkpCdBody const & cdBody = **collidable;
+            shape->castRayWithCollector(shapeInput, cdBody, collector);
+        }
+        ++collidable;
+    }
+    HK_MONITOR_TIMER("Et");
+}
 
-//public: void hkpAabbPhantom::castRay(struct hkpWorldRayCastInput const &, struct hkpWorldRayCastOutput &) const
-//{
-//    mangled_ppc("?castRay@hkpAabbPhantom@@QBAXABUhkpWorldRayCastInput@@AAUhkpWorldRayCastOutput@@@Z");
-//};
+void hkpAabbPhantom::castRay(hkpWorldRayCastInput const & input, hkpWorldRayCastOutput & output) const
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+#line 136
+    HK_ASSERT2(0x1344cc46, output.m_rootCollidable == HK_NULL, "Your output has not been reset");
+#line 137
+    HK_ASSERT2(0x16656fd2, input.m_from.isOk3(), "Input 'from' vector is invalid.");
+#line 138
+    HK_ASSERT2(0x1d9b6f86, input.m_to.isOk3(), "Input 'to' vector is invalid.");
+    {
+        hkAabb rayAabb;
+        rayAabb.m_min.setMin4(input.m_from, input.m_to);
+        rayAabb.m_max.setMax4(input.m_from, input.m_to);
+#line 148
+        HK_ASSERT2(0x26c49b67, m_aabb.contains(rayAabb ), "The aabb of the hkpAabbPhantom does not include the ray. Did you forget to call setAabb");
+    }
+    HK_MONITOR_TIMER("TtrcPhantom");
+    hkpShapeRayCastOutput soutput;
+    hkpShapeRayCastInput shapeInput;
+    shapeInput.m_filterInfo = input.m_filterInfo;
+    if (input.m_enableShapeCollectionFilter)
+    {
+        shapeInput.m_rayShapeCollectionFilter = m_world->getCollisionFilter();
+    }
+    else
+    {
+        shapeInput.m_rayShapeCollectionFilter = HK_NULL;
+    }
+    hkpCollidable * const * collidable = m_overlappingCollidables.begin();
+    for (int i = m_overlappingCollidables.getSize() - 1; i >= 0; --i)
+    {
+        hkpShape const * shape = (*collidable)->getShape();
+        if (shape)
+        {
+            hkTransform const & transform = (*collidable)->getTransform();
+            shapeInput.m_from._setTransformedInversePos(transform, input.m_from);
+            shapeInput.m_to._setTransformedInversePos(transform, input.m_to);
+            hkBool hit = shape->castRay(shapeInput, output);
+            if (hit)
+            {
+                output.m_rootCollidable = *collidable;
+            }
+        }
+        ++collidable;
+    }
+    if (output.m_rootCollidable != HK_NULL)
+    {
+        hkTransform const & transform = output.m_rootCollidable->getTransform();
+        output.m_normal.setRotatedDir(transform.getRotation(), output.m_normal);
+    }
+    HK_MONITOR_TIMER("Et");
+}
 
-//public: void hkpAabbPhantom::linearCast(class hkpCollidable const *const, struct hkpLinearCastInput const &, class hkpCdPointCollector &, class hkpCdPointCollector *) const
-//{
-//    mangled_ppc("?linearCast@hkpAabbPhantom@@QBAXQBVhkpCollidable@@ABUhkpLinearCastInput@@AAVhkpCdPointCollector@@PAV4@@Z");
-//};
+void hkpAabbPhantom::linearCast(hkpCollidable const * const toBeCast, hkpLinearCastInput const & input,
+    hkpCdPointCollector & collector, hkpCdPointCollector * startCollector) const
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+#line 198
+    HK_ASSERT2(0xdbc00004, toBeCast, "hkpCollidable toBeCast is null.");
+    HK_MONITOR_TIMER("TthkpAabbPhantom::linearCast");
+    hkTimeFunctionHelper timeHelper;
+    hkVector4 path;
+    path.setSub4(input.m_to, toBeCast->getTransform().getTranslation());
+    hkpLinearCastCollisionInput lCastColInput;
+    lCastColInput.set(*m_world->getCollisionInput());
+    lCastColInput.setPathAndTolerance(path, input.m_startPointTolerance);
+    lCastColInput.m_maxExtraPenetration = input.m_maxExtraPenetration;
+    hkpCollisionDispatcher * dispatcher = m_world->getCollisionDispatcher();
+    hkpCollisionFilter const * filter = m_world->getCollisionFilter();
+#line 214
+    HK_ASSERT2(0xdbc00001, dispatcher, "World's collision dispatcher is null.");
+#line 215
+    HK_ASSERT2(0xdbc00002, filter, "World's collision filter is null");
+    int numCollidables = m_overlappingCollidables.getSize();
+    for (int i = 0; i < numCollidables; ++i)
+    {
+        hkpCollidable * target = m_overlappingCollidables[i];
+#line 221
+        HK_ASSERT2(0xdbc00003, target, "An overlapping collidable is null.");
+        const bool filterOk = filter->isCollisionEnabled(*toBeCast, *target);
+        const bool isNotSame = (target != toBeCast);
+        if (target->getShape() && filterOk && isNotSame)
+        {
+            hkpShapeType typeA = toBeCast->getShape()->getType();
+            hkpShapeType typeB = target->getShape()->getType();
+            hkpCollisionDispatcher::LinearCastFunc func = dispatcher->getLinearCastFunc(typeA, typeB);
+            func(*toBeCast, *target, lCastColInput, collector, startCollector);
+        }
+    }
+}
 
-//public: virtual class hkBool hkpAabbPhantom::isOverlappingCollidableAdded(class hkpCollidable const *)
-//{
-//    mangled_ppc("?isOverlappingCollidableAdded@hkpAabbPhantom@@UAA?AVhkBool@@PBVhkpCollidable@@@Z");
-//};
+hkBool hkpAabbPhantom::isOverlappingCollidableAdded(hkpCollidable const * collidable)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_IGNORE, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+    for (int i = 0; i < m_overlappingCollidables.getSize(); ++i)
+    {
+        if (m_overlappingCollidables[i] == collidable)
+        {
+            return true;
+        }
+    }
+    return false;
+}
 
-//public: virtual void hkpAabbPhantom::addOverlappingCollidable(class hkpCollidable *)
-//{
-//    mangled_ppc("?addOverlappingCollidable@hkpAabbPhantom@@UAAXPAVhkpCollidable@@@Z");
-//};
+void hkpAabbPhantom::addOverlappingCollidable(hkpCollidable * collidable)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    hkpCollidableAccept accept = fireCollidableAdded(collidable);
+    if (accept == HK_COLLIDABLE_ACCEPT)
+    {
+        m_overlappingCollidables.pushBack(collidable);
+        m_orderDirty = true;
+    }
+}
 
-//public: virtual void hkpAabbPhantom::removeOverlappingCollidable(class hkpCollidable *)
-//{
-//    mangled_ppc("?removeOverlappingCollidable@hkpAabbPhantom@@UAAXPAVhkpCollidable@@@Z");
-//};
+void hkpAabbPhantom::removeOverlappingCollidable(hkpCollidable * collidable)
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    int index = m_overlappingCollidables.indexOf(collidable);
+    fireCollidableRemoved(collidable, index >= 0);
+    if (index >= 0)
+    {
+        m_overlappingCollidables.removeAt(index);
+        m_orderDirty = true;
+    }
+}
 
-//public: virtual void hkpAabbPhantom::calcContentStatistics(class hkStatisticsCollector *, class hkClass const *) const
-//{
-//    mangled_ppc("?calcContentStatistics@hkpAabbPhantom@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z");
-//};
+void hkpAabbPhantom::calcContentStatistics(hkStatisticsCollector * collector, hkClass const *) const
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RO);
+    collector->addArray("OvrlpCollPtr", m_overlappingCollidables);
+    hkpPhantom::calcContentStatistics(collector, &hkpPhantomClass);
+}
 
-//public: virtual void hkpAabbPhantom::deallocateInternalArrays(void)
-//{
-//    mangled_ppc("?deallocateInternalArrays@hkpAabbPhantom@@UAAXXZ");
-//};
+void hkpAabbPhantom::deallocateInternalArrays()
+{
+    hkMultiThreadCheck::accessCheckWithParent(m_world ? &m_world->getMultiThreadCheck() : HK_NULL,
+        hkMultiThreadCheck::HK_ACCESS_RO, getMultiThreadCheck(), hkMultiThreadCheck::HK_ACCESS_RW);
+    if (m_overlappingCollidables.getSize() == 0)
+    {
+        m_overlappingCollidables.clearAndDeallocate();
+    }
+    else
+    {
+#line 305
+        HK_WARN(0x234f224e, "Phantom at address " << this << " has non-zero m_overlappingCollidables array.\nPlease call in-place destructor to deallocate.\n");
+    }
+    hkpPhantom::deallocateInternalArrays();
+}
 
-//public: virtual void hkpAabbPhantom::ensureDeterministicOrder(void)
-//{
-//    mangled_ppc("?ensureDeterministicOrder@hkpAabbPhantom@@UAAXXZ");
-//};
-
-//public: void hkArray<class hkpCollidable *, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: void hkArray<class hkpCollidable *, struct hkContainerHeapAllocator>::pushBack(class hkpCollidable *const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpCollidable@@@Z");
-//};
-
-//public: class hkpCollidable *& hkArrayBase<class hkpCollidable *>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@PAVhkpCollidable@@@@QAAAAPAVhkpCollidable@@H@Z");
-//};
-
-//public: void hkArrayBase<class hkpCollidable *>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@PAVhkpCollidable@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkArrayBase<class hkpCollidable *>::removeAt(int)
-//{
-//    mangled_ppc("?removeAt@?$hkArrayBase@PAVhkpCollidable@@@@QAAXH@Z");
-//};
-
-//public: int hkArrayBase<class hkpCollidable *>::indexOf(class hkpCollidable *const &, int, int) const
-//{
-//    mangled_ppc("?indexOf@?$hkArrayBase@PAVhkpCollidable@@@@QBAHABQAVhkpCollidable@@HH@Z");
-//};
-
-//public: void hkArrayBase<class hkpCollidable *>::_pushBack(class hkMemoryAllocator &, class hkpCollidable *const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@PAVhkpCollidable@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpCollidable@@@Z");
-//};
-
-//public: class hkpCollidable *const * hkArrayBase<class hkpCollidable *>::begin(void) const
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@PAVhkpCollidable@@@@QBAPBQAVhkpCollidable@@XZ");
-//};
-
-//public: hkArray<class hkpCollidable *, struct hkContainerHeapAllocator>::~hkArray<class hkpCollidable *, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<class hkpCollidable *>::~hkArrayBase<class hkpCollidable *>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@PAVhkpCollidable@@@@QAA@XZ");
-//};
-
-//public: void hkStatisticsCollector::addArray<class hkpCollidable *>(char const *, class hkArray<class hkpCollidable *, struct hkContainerHeapAllocator> const &)
-//{
-//    mangled_ppc("??$addArray@PAVhkpCollidable@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//void hkAlgorithm::quickSort<class hkpCollidable *, class hkpAabbPhantom::OrderByUid>(class hkpCollidable **, int, class hkpAabbPhantom::OrderByUid)
-//{
-//    mangled_ppc("??$quickSort@PAVhkpCollidable@@VOrderByUid@hkpAabbPhantom@@@hkAlgorithm@@YAXPAPAVhkpCollidable@@HVOrderByUid@hkpAabbPhantom@@@Z");
-//};
-
-//public: void hkArrayBase<class hkpCollidable *>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@PAVhkpCollidable@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<class hkpCollidable *>(class hkpCollidable **, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$destruct@PAVhkpCollidable@@@hkArrayUtil@@SAXPAPAVhkpCollidable@@HU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<class hkpCollidable *>(class hkpCollidable **, int, class hkpCollidable *const &, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$constructWithCopy@PAVhkpCollidable@@@hkArrayUtil@@SAXPAPAVhkpCollidable@@HABQAV1@U?$hkTraitBool@$00@@@Z");
-//};
-
-//void hkAlgorithm::quickSortRecursive<class hkpCollidable *, class hkpAabbPhantom::OrderByUid>(class hkpCollidable **, int, int, class hkpAabbPhantom::OrderByUid)
-//{
-//    mangled_ppc("??$quickSortRecursive@PAVhkpCollidable@@VOrderByUid@hkpAabbPhantom@@@hkAlgorithm@@YAXPAPAVhkpCollidable@@HHVOrderByUid@hkpAabbPhantom@@@Z");
-//};
-
-//public: class hkBool hkpAabbPhantom::OrderByUid::operator()(class hkpCollidable const *, class hkpCollidable const *)
-//{
-//    mangled_ppc("??ROrderByUid@hkpAabbPhantom@@QAA?AVhkBool@@PBVhkpCollidable@@0@Z");
-//};
-
+void hkpAabbPhantom::ensureDeterministicOrder()
+{
+    if (m_orderDirty)
+    {
+        hkAlgorithm::quickSort(m_overlappingCollidables.begin(), m_overlappingCollidables.getSize(), OrderByUid());
+        m_orderDirty = false;
+    }
+}

@@ -1,0 +1,41 @@
+{
+  "cluster": "hkpPredGskfAgent",
+  "description": "havok/hkpcollide/hkpPredGskfAgent.cpp (4 functions, 1836 bytes of .text)",
+  "tus": [
+    "src/havok/hkpcollide/hkpPredGskfAgent.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpGskBaseAgent.h",
+    "src/havok/hkpcollide/hkpPredGskfAgent.h"
+  ],
+  "functions": [
+    {
+      "name": "?registerAgent@hkpPredGskfAgent@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?registerAgent@hkpPredGskfAgent@@SAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x83fed400",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskfAgent.cpp"
+    },
+    {
+      "name": "?createPredGskfAgent@hkpPredGskfAgent@@SAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "symbol": "?createPredGskfAgent@hkpPredGskfAgent@@SAPAVhkpCollisionAgent@@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z",
+      "rva": "0x83fed488",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskfAgent.cpp"
+    },
+    {
+      "name": "?processCollision@hkpPredGskfAgent@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "symbol": "?processCollision@hkpPredGskfAgent@@UAAXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z",
+      "rva": "0x83fed558",
+      "size_bytes": 1488,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskfAgent.cpp"
+    },
+    {
+      "name": "?getInstance@?$hkSingleton@VhkTraceStream@@@@SAAAVhkTraceStream@@XZ",
+      "symbol": "?getInstance@?$hkSingleton@VhkTraceStream@@@@SAAAVhkTraceStream@@XZ",
+      "rva": "0x83fedb28",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpcollide/hkpPredGskfAgent.cpp"
+    }
+  ]
+}

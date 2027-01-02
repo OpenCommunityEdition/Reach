@@ -1,0 +1,237 @@
+{
+  "cluster": "hkpAabbPhantom",
+  "description": "havok/hkpdynamics/hkpAabbPhantom.cpp (32 functions, 8772 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpRayHitCollector.h",
+    "src/havok/hkpdynamics/hkpAabbPhantom.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpAabbPhantom@@QAA@ABVhkAabb@@I@Z",
+      "symbol": "??0hkpAabbPhantom@@QAA@ABVhkAabb@@I@Z",
+      "rva": "0x8464a968",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "??1hkpAabbPhantom@@UAA@XZ",
+      "symbol": "??1hkpAabbPhantom@@UAA@XZ",
+      "rva": "0x8464aa70",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?getType@hkpAabbPhantom@@UBA?AW4hkpPhantomType@@XZ",
+      "symbol": "?getType@hkpAabbPhantom@@UBA?AW4hkpPhantomType@@XZ",
+      "rva": "0x8464aab8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?clone@hkpAabbPhantom@@UBAPAVhkpPhantom@@XZ",
+      "symbol": "?clone@hkpAabbPhantom@@UBAPAVhkpPhantom@@XZ",
+      "rva": "0x8464aac8",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?calcAabb@hkpAabbPhantom@@UAAXAAVhkAabb@@@Z",
+      "symbol": "?calcAabb@hkpAabbPhantom@@UAAXAAVhkAabb@@@Z",
+      "rva": "0x8464ab78",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?setAabb@hkpAabbPhantom@@QAAXABVhkAabb@@@Z",
+      "symbol": "?setAabb@hkpAabbPhantom@@QAAXABVhkAabb@@@Z",
+      "rva": "0x8464abb0",
+      "size_bytes": 248,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?castRay@hkpAabbPhantom@@QBAXABUhkpWorldRayCastInput@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRay@hkpAabbPhantom@@QBAXABUhkpWorldRayCastInput@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x8464aca8",
+      "size_bytes": 1348,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?castRay@hkpAabbPhantom@@QBAXABUhkpWorldRayCastInput@@AAUhkpWorldRayCastOutput@@@Z",
+      "symbol": "?castRay@hkpAabbPhantom@@QBAXABUhkpWorldRayCastInput@@AAUhkpWorldRayCastOutput@@@Z",
+      "rva": "0x8464b1f0",
+      "size_bytes": 1432,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?linearCast@hkpAabbPhantom@@QBAXQBVhkpCollidable@@ABUhkpLinearCastInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "symbol": "?linearCast@hkpAabbPhantom@@QBAXQBVhkpCollidable@@ABUhkpLinearCastInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "rva": "0x8464b788",
+      "size_bytes": 1256,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?isOverlappingCollidableAdded@hkpAabbPhantom@@UAA?AVhkBool@@PBVhkpCollidable@@@Z",
+      "symbol": "?isOverlappingCollidableAdded@hkpAabbPhantom@@UAA?AVhkBool@@PBVhkpCollidable@@@Z",
+      "rva": "0x8464bc70",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?addOverlappingCollidable@hkpAabbPhantom@@UAAXPAVhkpCollidable@@@Z",
+      "symbol": "?addOverlappingCollidable@hkpAabbPhantom@@UAAXPAVhkpCollidable@@@Z",
+      "rva": "0x8464bd58",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?removeOverlappingCollidable@hkpAabbPhantom@@UAAXPAVhkpCollidable@@@Z",
+      "symbol": "?removeOverlappingCollidable@hkpAabbPhantom@@UAAXPAVhkpCollidable@@@Z",
+      "rva": "0x8464be00",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpAabbPhantom@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpAabbPhantom@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x8464bee8",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?deallocateInternalArrays@hkpAabbPhantom@@UAAXXZ",
+      "symbol": "?deallocateInternalArrays@hkpAabbPhantom@@UAAXXZ",
+      "rva": "0x8464bf88",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?ensureDeterministicOrder@hkpAabbPhantom@@UAAXXZ",
+      "symbol": "?ensureDeterministicOrder@hkpAabbPhantom@@UAAXXZ",
+      "rva": "0x8464c0b0",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x8464c148",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpCollidable@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpCollidable@@@Z",
+      "rva": "0x8464c198",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpCollidable@@@@QAAAAPAVhkpCollidable@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpCollidable@@@@QAAAAPAVhkpCollidable@@H@Z",
+      "rva": "0x8464c1f8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpCollidable@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpCollidable@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x8464c2a0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkArrayBase@PAVhkpCollidable@@@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkArrayBase@PAVhkpCollidable@@@@QAAXH@Z",
+      "rva": "0x8464c328",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpCollidable@@@@QBAHABQAVhkpCollidable@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpCollidable@@@@QBAHABQAVhkpCollidable@@HH@Z",
+      "rva": "0x8464c448",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpCollidable@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpCollidable@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpCollidable@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpCollidable@@@Z",
+      "rva": "0x8464c4d0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpCollidable@@@@QBAPBQAVhkpCollidable@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpCollidable@@@@QBAPBQAVhkpCollidable@@XZ",
+      "rva": "0x8464c640",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8464c650",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpCollidable@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpCollidable@@@@QAA@XZ",
+      "rva": "0x8464c680",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpCollidable@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpCollidable@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpCollidable@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8464c7f0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "??$quickSort@PAVhkpCollidable@@VOrderByUid@hkpAabbPhantom@@@hkAlgorithm@@YAXPAPAVhkpCollidable@@HVOrderByUid@hkpAabbPhantom@@@Z",
+      "symbol": "??$quickSort@PAVhkpCollidable@@VOrderByUid@hkpAabbPhantom@@@hkAlgorithm@@YAXPAPAVhkpCollidable@@HVOrderByUid@hkpAabbPhantom@@@Z",
+      "rva": "0x8464c8a0",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpCollidable@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpCollidable@@@@QAAXXZ",
+      "rva": "0x8464c900",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpCollidable@@@hkArrayUtil@@SAXPAPAVhkpCollidable@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpCollidable@@@hkArrayUtil@@SAXPAPAVhkpCollidable@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x8464c958",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpCollidable@@@hkArrayUtil@@SAXPAPAVhkpCollidable@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpCollidable@@@hkArrayUtil@@SAXPAPAVhkpCollidable@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x8464c968",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "??$quickSortRecursive@PAVhkpCollidable@@VOrderByUid@hkpAabbPhantom@@@hkAlgorithm@@YAXPAPAVhkpCollidable@@HHVOrderByUid@hkpAabbPhantom@@@Z",
+      "symbol": "??$quickSortRecursive@PAVhkpCollidable@@VOrderByUid@hkpAabbPhantom@@@hkAlgorithm@@YAXPAPAVhkpCollidable@@HHVOrderByUid@hkpAabbPhantom@@@Z",
+      "rva": "0x8464c9c0",
+      "size_bytes": 436,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    },
+    {
+      "name": "??ROrderByUid@hkpAabbPhantom@@QAA?AVhkBool@@PBVhkpCollidable@@0@Z",
+      "symbol": "??ROrderByUid@hkpAabbPhantom@@QAA?AVhkBool@@PBVhkpCollidable@@0@Z",
+      "rva": "0x8464cb78",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpAabbPhantom.cpp"
+    }
+  ]
+}

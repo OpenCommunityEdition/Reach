@@ -47,6 +47,8 @@ private:
 class hkFreeList
 {
 public:
+    static void * operator new(unsigned int, void * p) { return p; }
+    static void operator delete(void *) {}
     typedef void (*MemoryWalkCallback)(void * address, unsigned int size, hkBool allocated, int pool, void * param);
 
     hkFreeList();
@@ -62,7 +64,25 @@ public:
     void getBlocks(void ** blocks, int numBlocks);
     unsigned int getNumFreeElements() const;
     unsigned int getTotalNumElements() const;
+    struct Block;
     int getTotalNumBlocks() const;
+    int _getTotalNumBlocks(Block * blocks) const
+    {
+        int num = 0;
+        while (blocks)
+        {
+            num++;
+            blocks = blocks->m_next;
+        }
+        return num;
+    }
+    unsigned int getElementSize() const { return m_elementSize; }
+    hkBool isOk();
+    hkBool isFreeElementAvailable() const { return m_free || m_top < m_blockEnd; }
+    hkBool hasFreeBlocks() const { return m_freeBlocks != HK_NULL; }
+    unsigned int getBlockSize() const { return m_blockSize; }
+    void allocBatch(void ** out, int sizeIn);
+    void freeBatch(void ** in, int sizeIn);
 
     hkFreeList(unsigned int elementSize, unsigned int alignment, unsigned int blockSize,
         hkFreeListAllocatorServer * server);
@@ -72,6 +92,7 @@ public:
     void freeAll();
 
 protected:
+    friend class hkFreeListAllocator;
     struct Element;
     struct Block;
 
@@ -116,6 +137,115 @@ protected:
     unsigned int m_totalNumElements;
     hkFreeListAllocatorServer * m_memoryServer;
 };
+
+inline hkFreeList::~hkFreeList()
+{
+    freeAllMemory();
+}
+
+inline unsigned int hkFreeList::getNumFreeElements() const
+{
+    return m_numFreeElements;
+}
+
+inline unsigned int hkFreeList::getTotalNumElements() const
+{
+    return m_totalNumElements;
+}
+
+inline int hkFreeList::getTotalNumBlocks() const
+{
+    return _getTotalNumBlocks(m_freeBlocks) + _getTotalNumBlocks(m_blocks);
+}
+
+inline hkBool hkFreeList::isOk()
+{
+    return _checkFreeBlocks();
+}
+
+inline void * hkFreeList::alloc()
+{
+    if (m_free)
+    {
+        m_numFreeElements--;
+        void * data = reinterpret_cast<void *>(m_free);
+        m_free = m_free->m_next;
+        return data;
+    }
+
+    if (m_top >= m_blockEnd)
+    {
+        return addSpace();
+    }
+
+    m_numFreeElements--;
+    void * data = reinterpret_cast<void *>(m_top);
+    m_top += m_elementSize;
+    return data;
+}
+
+inline void hkFreeList::free(void * data)
+{
+    m_numFreeElements++;
+    Element * ele = reinterpret_cast<Element *>(data);
+    ele->m_next = m_free;
+    m_free = ele;
+}
+
+inline void hkFreeList::allocBatch(void ** out, int sizeIn)
+{
+    void ** end = out + sizeIn;
+    void ** cur = out;
+
+    Element * head = m_free;
+    while (cur < end && head)
+    {
+        *cur++ = reinterpret_cast<void *>(head);
+        head = head->m_next;
+    }
+    m_free = head;
+    m_numFreeElements -= (cur - out);
+
+    out = cur;
+    while (cur < end)
+    {
+        if (m_top < m_blockEnd)
+        {
+            while (m_top < m_blockEnd && cur < end)
+            {
+                *cur++ = m_top;
+                m_top += m_elementSize;
+            }
+            m_numFreeElements -= (cur - out);
+            out = cur;
+        }
+        else
+        {
+            *cur++ = addSpace();
+            out = cur;
+        }
+    }
+}
+
+inline void hkFreeList::freeBatch(void ** in, int sizeIn)
+{
+    m_numFreeElements += sizeIn;
+    Element * head = m_free;
+    while (--sizeIn >= 0)
+    {
+        Element * ele = reinterpret_cast<Element *>(*in++);
+        if (ele)
+        {
+            ele->m_next = head;
+            head = ele;
+        }
+        else
+        {
+            m_numFreeElements--;
+        }
+    }
+    m_free = head;
+}
 
 /* ---------- prototypes */
 

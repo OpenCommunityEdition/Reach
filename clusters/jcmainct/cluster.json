@@ -1,0 +1,31 @@
+{
+  "cluster": "jcmainct",
+  "description": "libjpeg/libjpeg/jcmainct.c (3 functions, 908 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jcmainct.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_c_main_controller",
+      "symbol": "jinit_c_main_controller",
+      "rva": "0x84cdfff8",
+      "size_bytes": 336,
+      "tu_file": "src/libjpeg/libjpeg/jcmainct.c"
+    },
+    {
+      "name": "start_pass_main",
+      "symbol": "start_pass_main",
+      "rva": "0x84ce0148",
+      "size_bytes": 200,
+      "tu_file": "src/libjpeg/libjpeg/jcmainct.c"
+    },
+    {
+      "name": "process_data_simple_main",
+      "symbol": "process_data_simple_main",
+      "rva": "0x84ce0210",
+      "size_bytes": 372,
+      "tu_file": "src/libjpeg/libjpeg/jcmainct.c"
+    }
+  ]
+}

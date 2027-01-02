@@ -1,0 +1,87 @@
+{
+  "cluster": "jcarith",
+  "description": "libjpeg/libjpeg/jcarith.c (11 functions, 9456 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jcarith.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_arith_encoder",
+      "symbol": "jinit_arith_encoder",
+      "rva": "0x84ce4908",
+      "size_bytes": 200,
+      "tu_file": "src/libjpeg/libjpeg/jcarith.c"
+    },
+    {
+      "name": "finish_pass",
+      "symbol": "finish_pass",
+      "rva": "0x84ce49d0",
+      "size_bytes": 860,
+      "tu_file": "src/libjpeg/libjpeg/jcarith.c"
+    },
+    {
+      "name": "emit_byte",
+      "symbol": "emit_byte",
+      "rva": "0x84ce4d30",
+      "size_bytes": 196,
+      "tu_file": "src/libjpeg/libjpeg/jcarith.c"
+    },
+    {
+      "name": "start_pass",
+      "symbol": "start_pass",
+      "rva": "0x84ce4df8",
+      "size_bytes": 968,
+      "tu_file": "src/libjpeg/libjpeg/jcarith.c"
+    },
+    {
+      "name": "encode_mcu_DC_first",
+      "symbol": "encode_mcu_DC_first",
+      "rva": "0x84ce51c0",
+      "size_bytes": 1044,
+      "tu_file": "src/libjpeg/libjpeg/jcarith.c"
+    },
+    {
+      "name": "arith_encode",
+      "symbol": "arith_encode",
+      "rva": "0x84ce55d8",
+      "size_bytes": 1088,
+      "tu_file": "src/libjpeg/libjpeg/jcarith.c"
+    },
+    {
+      "name": "emit_restart",
+      "symbol": "emit_restart",
+      "rva": "0x84ce5a18",
+      "size_bytes": 428,
+      "tu_file": "src/libjpeg/libjpeg/jcarith.c"
+    },
+    {
+      "name": "encode_mcu_AC_first",
+      "symbol": "encode_mcu_AC_first",
+      "rva": "0x84ce5bc8",
+      "size_bytes": 1272,
+      "tu_file": "src/libjpeg/libjpeg/jcarith.c"
+    },
+    {
+      "name": "encode_mcu_DC_refine",
+      "symbol": "encode_mcu_DC_refine",
+      "rva": "0x84ce60c0",
+      "size_bytes": 292,
+      "tu_file": "src/libjpeg/libjpeg/jcarith.c"
+    },
+    {
+      "name": "encode_mcu_AC_refine",
+      "symbol": "encode_mcu_AC_refine",
+      "rva": "0x84ce61e8",
+      "size_bytes": 1184,
+      "tu_file": "src/libjpeg/libjpeg/jcarith.c"
+    },
+    {
+      "name": "encode_mcu",
+      "symbol": "encode_mcu",
+      "rva": "0x84ce6688",
+      "size_bytes": 1924,
+      "tu_file": "src/libjpeg/libjpeg/jcarith.c"
+    }
+  ]
+}

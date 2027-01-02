@@ -1,0 +1,129 @@
+{
+  "cluster": "jquant1",
+  "description": "libjpeg/libjpeg/jquant1.c (17 functions, 6376 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jquant1.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_1pass_quantizer",
+      "symbol": "jinit_1pass_quantizer",
+      "rva": "0x84ccf0e0",
+      "size_bytes": 336,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "create_colormap",
+      "symbol": "create_colormap",
+      "rva": "0x84ccf230",
+      "size_bytes": 668,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "select_ncolors",
+      "symbol": "select_ncolors",
+      "rva": "0x84ccf4d0",
+      "size_bytes": 612,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "output_value",
+      "symbol": "output_value",
+      "rva": "0x84ccf738",
+      "size_bytes": 72,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "create_colorindex",
+      "symbol": "create_colorindex",
+      "rva": "0x84ccf780",
+      "size_bytes": 620,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "largest_input_value",
+      "symbol": "largest_input_value",
+      "rva": "0x84ccf9f0",
+      "size_bytes": 76,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "alloc_fs_workspace",
+      "symbol": "alloc_fs_workspace",
+      "rva": "0x84ccfa40",
+      "size_bytes": 164,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "start_pass_1_quant",
+      "symbol": "start_pass_1_quant",
+      "rva": "0x84ccfae8",
+      "size_bytes": 504,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "create_odither_tables",
+      "symbol": "create_odither_tables",
+      "rva": "0x84ccfce0",
+      "size_bytes": 280,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "make_odither_array",
+      "symbol": "make_odither_array",
+      "rva": "0x84ccfdf8",
+      "size_bytes": 344,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "color_quantize",
+      "symbol": "color_quantize",
+      "rva": "0x84ccff50",
+      "size_bytes": 324,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "color_quantize3",
+      "symbol": "color_quantize3",
+      "rva": "0x84cd0098",
+      "size_bytes": 356,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "quantize_ord_dither",
+      "symbol": "quantize_ord_dither",
+      "rva": "0x84cd0200",
+      "size_bytes": 492,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "quantize3_ord_dither",
+      "symbol": "quantize3_ord_dither",
+      "rva": "0x84cd03f0",
+      "size_bytes": 552,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "quantize_fs_dither",
+      "symbol": "quantize_fs_dither",
+      "rva": "0x84cd0618",
+      "size_bytes": 896,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "finish_pass_1_quant",
+      "symbol": "finish_pass_1_quant",
+      "rva": "0x84cd0998",
+      "size_bytes": 8,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    },
+    {
+      "name": "new_color_map_1_quant",
+      "symbol": "new_color_map_1_quant",
+      "rva": "0x84cd09a0",
+      "size_bytes": 72,
+      "tu_file": "src/libjpeg/libjpeg/jquant1.c"
+    }
+  ]
+}

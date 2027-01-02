@@ -1,0 +1,73 @@
+{
+  "cluster": "jdmainct",
+  "description": "libjpeg/libjpeg/jdmainct.c (9 functions, 3644 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdmainct.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_d_main_controller",
+      "symbol": "jinit_d_main_controller",
+      "rva": "0x84cc16d8",
+      "size_bytes": 476,
+      "tu_file": "src/libjpeg/libjpeg/jdmainct.c"
+    },
+    {
+      "name": "alloc_funny_pointers",
+      "symbol": "alloc_funny_pointers",
+      "rva": "0x84cc18b8",
+      "size_bytes": 424,
+      "tu_file": "src/libjpeg/libjpeg/jdmainct.c"
+    },
+    {
+      "name": "start_pass_main",
+      "symbol": "start_pass_main",
+      "rva": "0x84cc1a60",
+      "size_bytes": 272,
+      "tu_file": "src/libjpeg/libjpeg/jdmainct.c"
+    },
+    {
+      "name": "make_funny_pointers",
+      "symbol": "make_funny_pointers",
+      "rva": "0x84cc1b70",
+      "size_bytes": 612,
+      "tu_file": "src/libjpeg/libjpeg/jdmainct.c"
+    },
+    {
+      "name": "process_data_simple_main",
+      "symbol": "process_data_simple_main",
+      "rva": "0x84cc1dd8",
+      "size_bytes": 240,
+      "tu_file": "src/libjpeg/libjpeg/jdmainct.c"
+    },
+    {
+      "name": "process_data_context_main",
+      "symbol": "process_data_context_main",
+      "rva": "0x84cc1ec8",
+      "size_bytes": 652,
+      "tu_file": "src/libjpeg/libjpeg/jdmainct.c"
+    },
+    {
+      "name": "set_wraparound_pointers",
+      "symbol": "set_wraparound_pointers",
+      "rva": "0x84cc2158",
+      "size_bytes": 476,
+      "tu_file": "src/libjpeg/libjpeg/jdmainct.c"
+    },
+    {
+      "name": "set_bottom_pointers",
+      "symbol": "set_bottom_pointers",
+      "rva": "0x84cc2338",
+      "size_bytes": 400,
+      "tu_file": "src/libjpeg/libjpeg/jdmainct.c"
+    },
+    {
+      "name": "process_data_crank_post",
+      "symbol": "process_data_crank_post",
+      "rva": "0x84cc24c8",
+      "size_bytes": 92,
+      "tu_file": "src/libjpeg/libjpeg/jdmainct.c"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "cluster": "jdcolor",
+  "description": "libjpeg/libjpeg/jdcolor.c (8 functions, 3180 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdcolor.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_color_deconverter",
+      "symbol": "jinit_color_deconverter",
+      "rva": "0x84ccae28",
+      "size_bytes": 1092,
+      "tu_file": "src/libjpeg/libjpeg/jdcolor.c"
+    },
+    {
+      "name": "build_ycc_rgb_table",
+      "symbol": "build_ycc_rgb_table",
+      "rva": "0x84ccb270",
+      "size_bytes": 444,
+      "tu_file": "src/libjpeg/libjpeg/jdcolor.c"
+    },
+    {
+      "name": "ycc_rgb_convert",
+      "symbol": "ycc_rgb_convert",
+      "rva": "0x84ccb430",
+      "size_bytes": 492,
+      "tu_file": "src/libjpeg/libjpeg/jdcolor.c"
+    },
+    {
+      "name": "null_convert",
+      "symbol": "null_convert",
+      "rva": "0x84ccb620",
+      "size_bytes": 280,
+      "tu_file": "src/libjpeg/libjpeg/jdcolor.c"
+    },
+    {
+      "name": "grayscale_convert",
+      "symbol": "grayscale_convert",
+      "rva": "0x84ccb738",
+      "size_bytes": 84,
+      "tu_file": "src/libjpeg/libjpeg/jdcolor.c"
+    },
+    {
+      "name": "gray_rgb_convert",
+      "symbol": "gray_rgb_convert",
+      "rva": "0x84ccb790",
+      "size_bytes": 232,
+      "tu_file": "src/libjpeg/libjpeg/jdcolor.c"
+    },
+    {
+      "name": "ycck_cmyk_convert",
+      "symbol": "ycck_cmyk_convert",
+      "rva": "0x84ccb878",
+      "size_bytes": 548,
+      "tu_file": "src/libjpeg/libjpeg/jdcolor.c"
+    },
+    {
+      "name": "start_pass_dcolor",
+      "symbol": "start_pass_dcolor",
+      "rva": "0x84ccbaa0",
+      "size_bytes": 8,
+      "tu_file": "src/libjpeg/libjpeg/jdcolor.c"
+    }
+  ]
+}

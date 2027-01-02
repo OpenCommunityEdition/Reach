@@ -1,0 +1,52 @@
+{
+  "cluster": "jcprepct",
+  "description": "libjpeg/libjpeg/jcprepct.c (6 functions, 2960 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jcprepct.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_c_prep_controller",
+      "symbol": "jinit_c_prep_controller",
+      "rva": "0x84ce7f48",
+      "size_bytes": 408,
+      "tu_file": "src/libjpeg/libjpeg/jcprepct.c"
+    },
+    {
+      "name": "start_pass_prep",
+      "symbol": "start_pass_prep",
+      "rva": "0x84ce80e0",
+      "size_bytes": 160,
+      "tu_file": "src/libjpeg/libjpeg/jcprepct.c"
+    },
+    {
+      "name": "pre_process_data",
+      "symbol": "pre_process_data",
+      "rva": "0x84ce8180",
+      "size_bytes": 840,
+      "tu_file": "src/libjpeg/libjpeg/jcprepct.c"
+    },
+    {
+      "name": "expand_bottom_edge",
+      "symbol": "expand_bottom_edge",
+      "rva": "0x84ce84c8",
+      "size_bytes": 120,
+      "tu_file": "src/libjpeg/libjpeg/jcprepct.c"
+    },
+    {
+      "name": "pre_process_context",
+      "symbol": "pre_process_context",
+      "rva": "0x84ce8540",
+      "size_bytes": 916,
+      "tu_file": "src/libjpeg/libjpeg/jcprepct.c"
+    },
+    {
+      "name": "create_context_buffer",
+      "symbol": "create_context_buffer",
+      "rva": "0x84ce88d8",
+      "size_bytes": 516,
+      "tu_file": "src/libjpeg/libjpeg/jcprepct.c"
+    }
+  ]
+}

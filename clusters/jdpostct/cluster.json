@@ -1,0 +1,45 @@
+{
+  "cluster": "jdpostct",
+  "description": "libjpeg/libjpeg/jdpostct.c (5 functions, 1884 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdpostct.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_d_post_controller",
+      "symbol": "jinit_d_post_controller",
+      "rva": "0x84cc9c30",
+      "size_bytes": 340,
+      "tu_file": "src/libjpeg/libjpeg/jdpostct.c"
+    },
+    {
+      "name": "start_pass_dpost",
+      "symbol": "start_pass_dpost",
+      "rva": "0x84cc9d88",
+      "size_bytes": 444,
+      "tu_file": "src/libjpeg/libjpeg/jdpostct.c"
+    },
+    {
+      "name": "post_process_1pass",
+      "symbol": "post_process_1pass",
+      "rva": "0x84cc9f48",
+      "size_bytes": 260,
+      "tu_file": "src/libjpeg/libjpeg/jdpostct.c"
+    },
+    {
+      "name": "post_process_prepass",
+      "symbol": "post_process_prepass",
+      "rva": "0x84cca050",
+      "size_bytes": 396,
+      "tu_file": "src/libjpeg/libjpeg/jdpostct.c"
+    },
+    {
+      "name": "post_process_2pass",
+      "symbol": "post_process_2pass",
+      "rva": "0x84cca1e0",
+      "size_bytes": 444,
+      "tu_file": "src/libjpeg/libjpeg/jdpostct.c"
+    }
+  ]
+}

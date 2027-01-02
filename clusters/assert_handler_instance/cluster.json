@@ -1,0 +1,166 @@
+{
+  "cluster": "assert_handler_instance",
+  "description": "source/foundation/baselib/errors/asserts/assert_handler_instance.cpp (22 functions, 2600 bytes of .text)",
+  "tus": [
+    "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+  ],
+  "headers": [
+    "src/source/foundation/baselib/errors/asserts/assert_handler_instance.h"
+  ],
+  "functions": [
+    {
+      "name": "?assert_handler_initialize@@YAXPAVc_engine_assert_interface@@@Z",
+      "symbol": "?assert_handler_initialize@@YAXPAVc_engine_assert_interface@@@Z",
+      "rva": "0x83732860",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?assert_handler_force_crash_report@@YAX_N@Z",
+      "symbol": "?assert_handler_force_crash_report@@YAX_N@Z",
+      "rva": "0x837328d8",
+      "size_bytes": 20,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?assert_handler_force_debugger_not_present@@YAX_N@Z",
+      "symbol": "?assert_handler_force_debugger_not_present@@YAX_N@Z",
+      "rva": "0x837328f0",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?assert_handler_force_debugger_always_present@@YAX_N@Z",
+      "symbol": "?assert_handler_force_debugger_always_present@@YAX_N@Z",
+      "rva": "0x83732920",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?assert_handler_should_pass_exceptions_to_os@@YA_NXZ",
+      "symbol": "?assert_handler_should_pass_exceptions_to_os@@YA_NXZ",
+      "rva": "0x83732950",
+      "size_bytes": 88,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?assert_handler_dispose@@YAXXZ",
+      "symbol": "?assert_handler_dispose@@YAXXZ",
+      "rva": "0x837329a8",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?register_tracked_assert@c_assert_handler_instance@@EAAJPBDJ@Z",
+      "symbol": "?register_tracked_assert@c_assert_handler_instance@@EAAJPBDJ@Z",
+      "rva": "0x837329d0",
+      "size_bytes": 52,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?assert_tracker_register_assert@@YAJPBDJ@Z",
+      "symbol": "?assert_tracker_register_assert@@YAJPBDJ@Z",
+      "rva": "0x83732a08",
+      "size_bytes": 16,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?log_tracked_assert@c_assert_handler_instance@@EAAXJ@Z",
+      "symbol": "?log_tracked_assert@c_assert_handler_instance@@EAAXJ@Z",
+      "rva": "0x83732a18",
+      "size_bytes": 44,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?assert_tracker_log_assert@@YAXJ@Z",
+      "symbol": "?assert_tracker_log_assert@@YAXJ@Z",
+      "rva": "0x83732a48",
+      "size_bytes": 8,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?debugger_present@c_assert_handler_instance@@EAA_NXZ",
+      "symbol": "?debugger_present@c_assert_handler_instance@@EAA_NXZ",
+      "rva": "0x83732a50",
+      "size_bytes": 124,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?handle_assert@c_assert_handler_instance@@EAA_NPBD0J@Z",
+      "symbol": "?handle_assert@c_assert_handler_instance@@EAA_NPBD0J@Z",
+      "rva": "0x83732ad0",
+      "size_bytes": 740,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?halt_execution@c_assert_handler_instance@@EAAXXZ",
+      "symbol": "?halt_execution@c_assert_handler_instance@@EAAXXZ",
+      "rva": "0x83732db8",
+      "size_bytes": 76,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?handle_slim_assert_constant@c_assert_handler_instance@@EAAXPBUs_slim_assert_info@@@Z",
+      "symbol": "?handle_slim_assert_constant@c_assert_handler_instance@@EAAXPBUs_slim_assert_info@@@Z",
+      "rva": "0x83732e08",
+      "size_bytes": 120,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?handle_slim_assert_dynamic@c_assert_handler_instance@@EAAXPBUs_slim_assert_info@@ABVc_assert_string@@@Z",
+      "symbol": "?handle_slim_assert_dynamic@c_assert_handler_instance@@EAAXPBUs_slim_assert_info@@ABVc_assert_string@@@Z",
+      "rva": "0x83732e80",
+      "size_bytes": 108,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?report_assertion@c_assert_handler_instance@@AAAXPBD0J@Z",
+      "symbol": "?report_assertion@c_assert_handler_instance@@AAAXPBD0J@Z",
+      "rva": "0x83732ef0",
+      "size_bytes": 720,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "?get_string@?$s_static_string@$0EIE@@@QBAPBDXZ",
+      "symbol": "?get_string@?$s_static_string@$0EIE@@@QBAPBDXZ",
+      "rva": "0x837331c0",
+      "size_bytes": 12,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "??0c_assert_handler_instance@@QAA@XZ",
+      "symbol": "??0c_assert_handler_instance@@QAA@XZ",
+      "rva": "0x837331d0",
+      "size_bytes": 60,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "??0c_assert_handler@@QAA@XZ",
+      "symbol": "??0c_assert_handler@@QAA@XZ",
+      "rva": "0x83733210",
+      "size_bytes": 28,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "??__Eg_assert_handler_instance@@YAXXZ",
+      "symbol": "??__Eg_assert_handler_instance@@YAXXZ",
+      "rva": "0x84ff84a0",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "??__Eg_assert_handler_global_entry_gate@@YAXXZ",
+      "symbol": "??__Eg_assert_handler_global_entry_gate@@YAXXZ",
+      "rva": "0x84ff84c8",
+      "size_bytes": 56,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    },
+    {
+      "name": "??__Fg_assert_handler_global_entry_gate@@YAXXZ",
+      "symbol": "??__Fg_assert_handler_global_entry_gate@@YAXXZ",
+      "rva": "0x85180a38",
+      "size_bytes": 40,
+      "tu_file": "src/source/foundation/baselib/errors/asserts/assert_handler_instance.cpp"
+    }
+  ]
+}

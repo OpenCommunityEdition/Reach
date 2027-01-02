@@ -1,0 +1,73 @@
+{
+  "cluster": "jcapimin",
+  "description": "libjpeg/libjpeg/jcapimin.c (9 functions, 2188 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jcapimin.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jpeg_CreateCompress",
+      "symbol": "jpeg_CreateCompress",
+      "rva": "0x84cb6f38",
+      "size_bytes": 556,
+      "tu_file": "src/libjpeg/libjpeg/jcapimin.c"
+    },
+    {
+      "name": "jpeg_destroy_compress",
+      "symbol": "jpeg_destroy_compress",
+      "rva": "0x84cb7168",
+      "size_bytes": 40,
+      "tu_file": "src/libjpeg/libjpeg/jcapimin.c"
+    },
+    {
+      "name": "jpeg_abort_compress",
+      "symbol": "jpeg_abort_compress",
+      "rva": "0x84cb7190",
+      "size_bytes": 40,
+      "tu_file": "src/libjpeg/libjpeg/jcapimin.c"
+    },
+    {
+      "name": "jpeg_suppress_tables",
+      "symbol": "jpeg_suppress_tables",
+      "rva": "0x84cb71b8",
+      "size_bytes": 236,
+      "tu_file": "src/libjpeg/libjpeg/jcapimin.c"
+    },
+    {
+      "name": "jpeg_finish_compress",
+      "symbol": "jpeg_finish_compress",
+      "rva": "0x84cb72a8",
+      "size_bytes": 564,
+      "tu_file": "src/libjpeg/libjpeg/jcapimin.c"
+    },
+    {
+      "name": "jpeg_write_marker",
+      "symbol": "jpeg_write_marker",
+      "rva": "0x84cb74e0",
+      "size_bytes": 280,
+      "tu_file": "src/libjpeg/libjpeg/jcapimin.c"
+    },
+    {
+      "name": "jpeg_write_m_header",
+      "symbol": "jpeg_write_m_header",
+      "rva": "0x84cb75f8",
+      "size_bytes": 196,
+      "tu_file": "src/libjpeg/libjpeg/jcapimin.c"
+    },
+    {
+      "name": "jpeg_write_m_byte",
+      "symbol": "jpeg_write_m_byte",
+      "rva": "0x84cb76c0",
+      "size_bytes": 64,
+      "tu_file": "src/libjpeg/libjpeg/jcapimin.c"
+    },
+    {
+      "name": "jpeg_write_tables",
+      "symbol": "jpeg_write_tables",
+      "rva": "0x84cb7700",
+      "size_bytes": 212,
+      "tu_file": "src/libjpeg/libjpeg/jcapimin.c"
+    }
+  ]
+}

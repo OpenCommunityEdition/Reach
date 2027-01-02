@@ -1,0 +1,52 @@
+{
+  "cluster": "jccoefct",
+  "description": "libjpeg/libjpeg/jccoefct.c (6 functions, 3780 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jccoefct.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_c_coef_controller",
+      "symbol": "jinit_c_coef_controller",
+      "rva": "0x84ce0388",
+      "size_bytes": 444,
+      "tu_file": "src/libjpeg/libjpeg/jccoefct.c"
+    },
+    {
+      "name": "start_pass_coef",
+      "symbol": "start_pass_coef",
+      "rva": "0x84ce0548",
+      "size_bytes": 384,
+      "tu_file": "src/libjpeg/libjpeg/jccoefct.c"
+    },
+    {
+      "name": "start_iMCU_row",
+      "symbol": "start_iMCU_row",
+      "rva": "0x84ce06c8",
+      "size_bytes": 148,
+      "tu_file": "src/libjpeg/libjpeg/jccoefct.c"
+    },
+    {
+      "name": "compress_data",
+      "symbol": "compress_data",
+      "rva": "0x84ce0760",
+      "size_bytes": 1048,
+      "tu_file": "src/libjpeg/libjpeg/jccoefct.c"
+    },
+    {
+      "name": "compress_first_pass",
+      "symbol": "compress_first_pass",
+      "rva": "0x84ce0b78",
+      "size_bytes": 1020,
+      "tu_file": "src/libjpeg/libjpeg/jccoefct.c"
+    },
+    {
+      "name": "compress_output",
+      "symbol": "compress_output",
+      "rva": "0x84ce0f78",
+      "size_bytes": 736,
+      "tu_file": "src/libjpeg/libjpeg/jccoefct.c"
+    }
+  ]
+}

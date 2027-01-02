@@ -1,0 +1,136 @@
+{
+  "cluster": "jquant2",
+  "description": "libjpeg/libjpeg/jquant2.c (18 functions, 10428 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jquant2.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_2pass_quantizer",
+      "symbol": "jinit_2pass_quantizer",
+      "rva": "0x84ccc810",
+      "size_bytes": 676,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "init_error_limit",
+      "symbol": "init_error_limit",
+      "rva": "0x84cccab8",
+      "size_bytes": 400,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "start_pass_2_quant",
+      "symbol": "start_pass_2_quant",
+      "rva": "0x84cccc48",
+      "size_bytes": 600,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "prescan_quantize",
+      "symbol": "prescan_quantize",
+      "rva": "0x84cccea0",
+      "size_bytes": 296,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "pass2_no_dither",
+      "symbol": "pass2_no_dither",
+      "rva": "0x84cccfc8",
+      "size_bytes": 404,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "fill_inverse_cmap",
+      "symbol": "fill_inverse_cmap",
+      "rva": "0x84ccd160",
+      "size_bytes": 484,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "find_nearby_colors",
+      "symbol": "find_nearby_colors",
+      "rva": "0x84ccd348",
+      "size_bytes": 1336,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "find_best_colors",
+      "symbol": "find_best_colors",
+      "rva": "0x84ccd880",
+      "size_bytes": 716,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "pass2_fs_dither",
+      "symbol": "pass2_fs_dither",
+      "rva": "0x84ccdb50",
+      "size_bytes": 1464,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "finish_pass1",
+      "symbol": "finish_pass1",
+      "rva": "0x84cce108",
+      "size_bytes": 88,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "select_colors",
+      "symbol": "select_colors",
+      "rva": "0x84cce160",
+      "size_bytes": 336,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "update_box",
+      "symbol": "update_box",
+      "rva": "0x84cce2b0",
+      "size_bytes": 1928,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "median_cut",
+      "symbol": "median_cut",
+      "rva": "0x84ccea38",
+      "size_bytes": 700,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "find_biggest_color_pop",
+      "symbol": "find_biggest_color_pop",
+      "rva": "0x84ccecf8",
+      "size_bytes": 152,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "find_biggest_volume",
+      "symbol": "find_biggest_volume",
+      "rva": "0x84cced90",
+      "size_bytes": 136,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "compute_color",
+      "symbol": "compute_color",
+      "rva": "0x84ccee18",
+      "size_bytes": 672,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "finish_pass2",
+      "symbol": "finish_pass2",
+      "rva": "0x84ccf0b8",
+      "size_bytes": 8,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    },
+    {
+      "name": "new_color_map_2_quant",
+      "symbol": "new_color_map_2_quant",
+      "rva": "0x84ccf0c0",
+      "size_bytes": 32,
+      "tu_file": "src/libjpeg/libjpeg/jquant2.c"
+    }
+  ]
+}

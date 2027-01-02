@@ -1,0 +1,66 @@
+{
+  "cluster": "jdsample",
+  "description": "libjpeg/libjpeg/jdsample.c (8 functions, 2684 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdsample.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_upsampler",
+      "symbol": "jinit_upsampler",
+      "rva": "0x84cca3a0",
+      "size_bytes": 1056,
+      "tu_file": "src/libjpeg/libjpeg/jdsample.c"
+    },
+    {
+      "name": "start_pass_upsample",
+      "symbol": "start_pass_upsample",
+      "rva": "0x84cca7c0",
+      "size_bytes": 52,
+      "tu_file": "src/libjpeg/libjpeg/jdsample.c"
+    },
+    {
+      "name": "sep_upsample",
+      "symbol": "sep_upsample",
+      "rva": "0x84cca7f8",
+      "size_bytes": 568,
+      "tu_file": "src/libjpeg/libjpeg/jdsample.c"
+    },
+    {
+      "name": "fullsize_upsample",
+      "symbol": "fullsize_upsample",
+      "rva": "0x84ccaa30",
+      "size_bytes": 32,
+      "tu_file": "src/libjpeg/libjpeg/jdsample.c"
+    },
+    {
+      "name": "noop_upsample",
+      "symbol": "noop_upsample",
+      "rva": "0x84ccaa50",
+      "size_bytes": 32,
+      "tu_file": "src/libjpeg/libjpeg/jdsample.c"
+    },
+    {
+      "name": "int_upsample",
+      "symbol": "int_upsample",
+      "rva": "0x84ccaa70",
+      "size_bytes": 404,
+      "tu_file": "src/libjpeg/libjpeg/jdsample.c"
+    },
+    {
+      "name": "h2v1_upsample",
+      "symbol": "h2v1_upsample",
+      "rva": "0x84ccac08",
+      "size_bytes": 232,
+      "tu_file": "src/libjpeg/libjpeg/jdsample.c"
+    },
+    {
+      "name": "h2v2_upsample",
+      "symbol": "h2v2_upsample",
+      "rva": "0x84ccacf0",
+      "size_bytes": 308,
+      "tu_file": "src/libjpeg/libjpeg/jdsample.c"
+    }
+  ]
+}

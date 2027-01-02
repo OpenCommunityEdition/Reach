@@ -1,0 +1,73 @@
+{
+  "cluster": "jdapimin",
+  "description": "libjpeg/libjpeg/jdapimin.c (9 functions, 2916 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdapimin.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jpeg_CreateDecompress",
+      "symbol": "jpeg_CreateDecompress",
+      "rva": "0x84cb4c78",
+      "size_bytes": 520,
+      "tu_file": "src/libjpeg/libjpeg/jdapimin.c"
+    },
+    {
+      "name": "jpeg_destroy_decompress",
+      "symbol": "jpeg_destroy_decompress",
+      "rva": "0x84cb4e80",
+      "size_bytes": 40,
+      "tu_file": "src/libjpeg/libjpeg/jdapimin.c"
+    },
+    {
+      "name": "jpeg_abort_decompress",
+      "symbol": "jpeg_abort_decompress",
+      "rva": "0x84cb4ea8",
+      "size_bytes": 40,
+      "tu_file": "src/libjpeg/libjpeg/jdapimin.c"
+    },
+    {
+      "name": "jpeg_read_header",
+      "symbol": "jpeg_read_header",
+      "rva": "0x84cb4ed0",
+      "size_bytes": 260,
+      "tu_file": "src/libjpeg/libjpeg/jdapimin.c"
+    },
+    {
+      "name": "jpeg_consume_input",
+      "symbol": "jpeg_consume_input",
+      "rva": "0x84cb4fd8",
+      "size_bytes": 380,
+      "tu_file": "src/libjpeg/libjpeg/jdapimin.c"
+    },
+    {
+      "name": "default_decompress_parms",
+      "symbol": "default_decompress_parms",
+      "rva": "0x84cb5158",
+      "size_bytes": 1012,
+      "tu_file": "src/libjpeg/libjpeg/jdapimin.c"
+    },
+    {
+      "name": "jpeg_input_complete",
+      "symbol": "jpeg_input_complete",
+      "rva": "0x84cb5550",
+      "size_bytes": 136,
+      "tu_file": "src/libjpeg/libjpeg/jdapimin.c"
+    },
+    {
+      "name": "jpeg_has_multiple_scans",
+      "symbol": "jpeg_has_multiple_scans",
+      "rva": "0x84cb55d8",
+      "size_bytes": 136,
+      "tu_file": "src/libjpeg/libjpeg/jdapimin.c"
+    },
+    {
+      "name": "jpeg_finish_decompress",
+      "symbol": "jpeg_finish_decompress",
+      "rva": "0x84cb5660",
+      "size_bytes": 392,
+      "tu_file": "src/libjpeg/libjpeg/jdapimin.c"
+    }
+  ]
+}

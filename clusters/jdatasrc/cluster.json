@@ -1,0 +1,45 @@
+{
+  "cluster": "jdatasrc",
+  "description": "libjpeg/libjpeg/jdatasrc.c (5 functions, 744 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdatasrc.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jpeg_stdio_src",
+      "symbol": "jpeg_stdio_src",
+      "rva": "0x84cb7ef0",
+      "size_bytes": 272,
+      "tu_file": "src/libjpeg/libjpeg/jdatasrc.c"
+    },
+    {
+      "name": "init_source",
+      "symbol": "init_source",
+      "rva": "0x84cb8000",
+      "size_bytes": 32,
+      "tu_file": "src/libjpeg/libjpeg/jdatasrc.c"
+    },
+    {
+      "name": "fill_input_buffer",
+      "symbol": "fill_input_buffer",
+      "rva": "0x84cb8020",
+      "size_bytes": 272,
+      "tu_file": "src/libjpeg/libjpeg/jdatasrc.c"
+    },
+    {
+      "name": "skip_input_data",
+      "symbol": "skip_input_data",
+      "rva": "0x84cb8130",
+      "size_bytes": 160,
+      "tu_file": "src/libjpeg/libjpeg/jdatasrc.c"
+    },
+    {
+      "name": "term_source",
+      "symbol": "term_source",
+      "rva": "0x84cb81d0",
+      "size_bytes": 8,
+      "tu_file": "src/libjpeg/libjpeg/jdatasrc.c"
+    }
+  ]
+}

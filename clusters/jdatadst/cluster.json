@@ -1,0 +1,38 @@
+{
+  "cluster": "jdatadst",
+  "description": "libjpeg/libjpeg/jdatadst.c (4 functions, 652 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdatadst.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jpeg_stdio_dest",
+      "symbol": "jpeg_stdio_dest",
+      "rva": "0x84cb77d8",
+      "size_bytes": 164,
+      "tu_file": "src/libjpeg/libjpeg/jdatadst.c"
+    },
+    {
+      "name": "init_destination",
+      "symbol": "init_destination",
+      "rva": "0x84cb7880",
+      "size_bytes": 112,
+      "tu_file": "src/libjpeg/libjpeg/jdatadst.c"
+    },
+    {
+      "name": "empty_output_buffer",
+      "symbol": "empty_output_buffer",
+      "rva": "0x84cb78f0",
+      "size_bytes": 152,
+      "tu_file": "src/libjpeg/libjpeg/jdatadst.c"
+    },
+    {
+      "name": "term_destination",
+      "symbol": "term_destination",
+      "rva": "0x84cb7988",
+      "size_bytes": 224,
+      "tu_file": "src/libjpeg/libjpeg/jdatadst.c"
+    }
+  ]
+}

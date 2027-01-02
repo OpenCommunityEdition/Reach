@@ -1,0 +1,66 @@
+{
+  "cluster": "jccolor",
+  "description": "libjpeg/libjpeg/jccolor.c (8 functions, 3812 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jccolor.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_color_converter",
+      "symbol": "jinit_color_converter",
+      "rva": "0x84ce9f40",
+      "size_bytes": 1444,
+      "tu_file": "src/libjpeg/libjpeg/jccolor.c"
+    },
+    {
+      "name": "rgb_ycc_start",
+      "symbol": "rgb_ycc_start",
+      "rva": "0x84cea4e8",
+      "size_bytes": 396,
+      "tu_file": "src/libjpeg/libjpeg/jccolor.c"
+    },
+    {
+      "name": "rgb_ycc_convert",
+      "symbol": "rgb_ycc_convert",
+      "rva": "0x84cea678",
+      "size_bytes": 548,
+      "tu_file": "src/libjpeg/libjpeg/jccolor.c"
+    },
+    {
+      "name": "rgb_gray_convert",
+      "symbol": "rgb_gray_convert",
+      "rva": "0x84cea8a0",
+      "size_bytes": 324,
+      "tu_file": "src/libjpeg/libjpeg/jccolor.c"
+    },
+    {
+      "name": "cmyk_ycck_convert",
+      "symbol": "cmyk_ycck_convert",
+      "rva": "0x84cea9e8",
+      "size_bytes": 604,
+      "tu_file": "src/libjpeg/libjpeg/jccolor.c"
+    },
+    {
+      "name": "grayscale_convert",
+      "symbol": "grayscale_convert",
+      "rva": "0x84ceac48",
+      "size_bytes": 216,
+      "tu_file": "src/libjpeg/libjpeg/jccolor.c"
+    },
+    {
+      "name": "null_convert",
+      "symbol": "null_convert",
+      "rva": "0x84cead20",
+      "size_bytes": 272,
+      "tu_file": "src/libjpeg/libjpeg/jccolor.c"
+    },
+    {
+      "name": "null_method",
+      "symbol": "null_method",
+      "rva": "0x84ceae30",
+      "size_bytes": 8,
+      "tu_file": "src/libjpeg/libjpeg/jccolor.c"
+    }
+  ]
+}

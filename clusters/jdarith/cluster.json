@@ -1,0 +1,80 @@
+{
+  "cluster": "jdarith",
+  "description": "libjpeg/libjpeg/jdarith.c (10 functions, 8228 bytes of .text)",
+  "tus": [
+    "src/libjpeg/libjpeg/jdarith.c"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "jinit_arith_decoder",
+      "symbol": "jinit_arith_decoder",
+      "rva": "0x84cc71e8",
+      "size_bytes": 376,
+      "tu_file": "src/libjpeg/libjpeg/jdarith.c"
+    },
+    {
+      "name": "start_pass",
+      "symbol": "start_pass",
+      "rva": "0x84cc7360",
+      "size_bytes": 1704,
+      "tu_file": "src/libjpeg/libjpeg/jdarith.c"
+    },
+    {
+      "name": "decode_mcu_DC_first",
+      "symbol": "decode_mcu_DC_first",
+      "rva": "0x84cc7a08",
+      "size_bytes": 968,
+      "tu_file": "src/libjpeg/libjpeg/jdarith.c"
+    },
+    {
+      "name": "arith_decode",
+      "symbol": "arith_decode",
+      "rva": "0x84cc7dd0",
+      "size_bytes": 804,
+      "tu_file": "src/libjpeg/libjpeg/jdarith.c"
+    },
+    {
+      "name": "get_byte",
+      "symbol": "get_byte",
+      "rva": "0x84cc80f8",
+      "size_bytes": 192,
+      "tu_file": "src/libjpeg/libjpeg/jdarith.c"
+    },
+    {
+      "name": "process_restart",
+      "symbol": "process_restart",
+      "rva": "0x84cc81b8",
+      "size_bytes": 444,
+      "tu_file": "src/libjpeg/libjpeg/jdarith.c"
+    },
+    {
+      "name": "decode_mcu_AC_first",
+      "symbol": "decode_mcu_AC_first",
+      "rva": "0x84cc8378",
+      "size_bytes": 928,
+      "tu_file": "src/libjpeg/libjpeg/jdarith.c"
+    },
+    {
+      "name": "decode_mcu_DC_refine",
+      "symbol": "decode_mcu_DC_refine",
+      "rva": "0x84cc8718",
+      "size_bytes": 264,
+      "tu_file": "src/libjpeg/libjpeg/jdarith.c"
+    },
+    {
+      "name": "decode_mcu_AC_refine",
+      "symbol": "decode_mcu_AC_refine",
+      "rva": "0x84cc8820",
+      "size_bytes": 840,
+      "tu_file": "src/libjpeg/libjpeg/jdarith.c"
+    },
+    {
+      "name": "decode_mcu",
+      "symbol": "decode_mcu",
+      "rva": "0x84cc8b68",
+      "size_bytes": 1708,
+      "tu_file": "src/libjpeg/libjpeg/jdarith.c"
+    }
+  ]
+}

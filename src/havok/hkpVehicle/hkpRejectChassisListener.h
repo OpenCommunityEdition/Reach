@@ -6,6 +6,7 @@
 
 #include "havok/hkbase/hkReferencedObject.h"
 #include "havok/hkbase/hkFinishLoadedObjectFlag.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 
 class hkpRigidBody;
 class hkpCollidable;
@@ -30,8 +31,17 @@ public:
         return storage;
     }
 
+    static void operator delete(void * p)
+    {
+        hkpRejectChassisListener * object = static_cast<hkpRejectChassisListener *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
     hkpRejectChassisListener();
-    explicit hkpRejectChassisListener(hkFinishLoadedObjectFlag flag);
+    explicit hkpRejectChassisListener(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag)
+    {
+    }
     virtual ~hkpRejectChassisListener();
     virtual void collidableAddedCallback(hkpCollidableAddedEvent const & event);
     virtual void collidableRemovedCallback(hkpCollidableRemovedEvent const & event);

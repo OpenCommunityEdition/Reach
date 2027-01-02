@@ -25,14 +25,36 @@ class hkpVehicleLinearCastWheelCollide : public hkpVehicleWheelCollide
 public:
     struct WheelState
     {
+        static hkClass const & staticClass();
+
         hkpAabbPhantom * m_phantom;
         hkpShape * m_shape;
         hkTransform m_transform;
         hkVector4 m_to;
     };
 
+    static hkClass const & staticClass();
     static void * operator new(unsigned int size);
+    static void * operator new(unsigned int, void * storage)
+    {
+        return storage;
+    }
+
+    static void operator delete(void * p)
+    {
+        hkpVehicleLinearCastWheelCollide * object = static_cast<hkpVehicleLinearCastWheelCollide *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
     hkpVehicleLinearCastWheelCollide();
+    explicit hkpVehicleLinearCastWheelCollide(hkFinishLoadedObjectFlag flag)
+        : hkpVehicleWheelCollide(flag), m_wheelStates(flag), m_rejectChassisListener(flag)
+    {
+        if (flag.m_finishing)
+        {
+            m_type = LINEAR_CAST_WHEEL_COLLIDE;
+        }
+    }
     virtual ~hkpVehicleLinearCastWheelCollide();
     void setWheelShapes(hkpVehicleInstance const * vehicle, hkArray<hkpShape *> const & shapes);
     hkpCylinderShape * createWheelShape(float width, float radius);

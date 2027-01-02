@@ -7,6 +7,7 @@
 #include "havok/hkbase/hkReferencedObject.h"
 
 #include "havok/hkbase/hkArrayUtil.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 
 class hkpVehicleInstance;
 class hkpRigidBody;
@@ -28,8 +29,24 @@ public:
         LINEAR_CAST_WHEEL_COLLIDE
     };
 
-    explicit hkpVehicleWheelCollide(hkFinishLoadedObjectFlag flag);
-    virtual ~hkpVehicleWheelCollide();
+    static void operator delete(void * p)
+    {
+        hkpVehicleWheelCollide * object = static_cast<hkpVehicleWheelCollide *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
+    explicit hkpVehicleWheelCollide(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag)
+    {
+        if (flag.m_finishing)
+        {
+            m_type = INVALID_WHEEL_COLLIDE;
+        }
+    }
+
+    virtual ~hkpVehicleWheelCollide()
+    {
+    }
 
     virtual void init(hkpVehicleInstance const * vehicle) = 0;
     virtual void collideWheels(float deltaTime, hkpVehicleInstance const * vehicle, CollisionDetectionWheelOutput * output) = 0;
@@ -39,7 +56,9 @@ public:
     virtual void addToWorld(hkpWorld * world) = 0;
     virtual void removeFromWorld() = 0;
     virtual void setCollisionFilterInfo(unsigned int filterInfo) = 0;
-    virtual void wheelCollideCallback(hkpVehicleInstance const * vehicle, hkUint8 wheel, CollisionDetectionWheelOutput & output);
+    virtual void wheelCollideCallback(hkpVehicleInstance const * vehicle, hkUint8 wheel, CollisionDetectionWheelOutput & output)
+    {
+    }
     WheelCollideType getType() const { return m_type; }
 
     hkBool m_alreadyUsed;

@@ -754,6 +754,8 @@ struct hkpSoftContactModifierConstraintAtom : public hkpModifierConstraintAtom
     void collisionResponseBeginCallback(hkContactPoint const & cp, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
     void collisionResponseEndCallback(hkContactPoint const & cp, float impulseApplied, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
 
+    int getConstraintInfo(hkpConstraintInfo & info) const;
+
     float m_tau;
     float m_maxAcceleration;
 };
@@ -781,6 +783,8 @@ struct hkpMassChangerModifierConstraintAtom : public hkpModifierConstraintAtom
 
     void collisionResponseBeginCallback(hkContactPoint const & cp, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
     void collisionResponseEndCallback(hkContactPoint const & cp, float impulseApplied, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
+
+    int getConstraintInfo(hkpConstraintInfo & info) const;
 
     hkVector4 m_factorA;
     hkVector4 m_factorB;
@@ -823,6 +827,8 @@ struct hkpCenterOfMassChangerModifierConstraintAtom : public hkpModifierConstrai
 
     void collisionResponseBeginCallback(hkContactPoint const & cp, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
     void collisionResponseEndCallback(hkContactPoint const & cp, float impulseApplied, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
+
+    int getConstraintInfo(hkpConstraintInfo & info) const;
 
     hkVector4 m_displacementA;
     hkVector4 m_displacementB;
@@ -867,6 +873,8 @@ struct hkpMovingSurfaceModifierConstraintAtom : public hkpModifierConstraintAtom
 
     void collisionResponseBeginCallback(hkContactPoint const & cp, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
     void collisionResponseEndCallback(hkContactPoint const & cp, float impulseApplied, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
+
+    int getConstraintInfo(hkpConstraintInfo & info) const;
 
     hkVector4 m_velocity;
 };
@@ -927,6 +935,7 @@ struct hkpViscousSurfaceModifierConstraintAtom : public hkpModifierConstraintAto
         return storage;
     }
     explicit hkpViscousSurfaceModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
+    int getConstraintInfo(hkpConstraintInfo & info) const;
 };
 
 struct hkpIgnoreModifierConstraintAtom : public hkpModifierConstraintAtom
@@ -963,6 +972,7 @@ struct hkpIgnoreModifierConstraintAtom : public hkpModifierConstraintAtom
         return storage;
     }
     explicit hkpIgnoreModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
+    int getConstraintInfo(hkpConstraintInfo & info) const;
 };
 
 /* ---------- prototypes */

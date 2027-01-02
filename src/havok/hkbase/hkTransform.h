@@ -36,6 +36,11 @@ public:
     hkVector4 const & getTranslation() const;
     void setMul(hkTransform const & a, hkTransform const & b);
     void setRows4(hkVector4 const & r0, hkVector4 const & r1, hkVector4 const & r2, hkVector4 const & r3);
+    void get4x4ColumnMajor(float * d) const;
+    void setMul(class hkQsTransform const & a, hkTransform const & b);
+    class hkBool isOk() const;
+    void setMulMulInverse(hkTransform const & a, hkTransform const & b);
+    class hkBool isApproximatelyEqual(hkTransform const & t, float epsilon = 1e-3f) const;
 
     hkVector4 m_rotation[3];
     hkVector4 m_translation;

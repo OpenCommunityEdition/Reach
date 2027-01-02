@@ -1,5 +1,8 @@
 /* ---------- headers */
 
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#include "havok/hkbase/hkGeometryClass.h"
+
 #include "havok\hkvisualize\hkDisplayBox.h"
 
 /* ---------- constants */
@@ -12,56 +15,98 @@
 
 /* ---------- public code */
 
+hkDisplayBox::hkDisplayBox(hkVector4 const & halfExtents)
+    : hkDisplayGeometry(HK_DISPLAY_BOX)
+{
+    reinterpret_cast<__vector4 &>(m_halfExtents) = reinterpret_cast<__vector4 const &>(halfExtents);
+    m_halfExtents = halfExtents;
+}
+
+hkDisplayBox::hkDisplayBox()
+    : hkDisplayGeometry(HK_DISPLAY_BOX)
+{
+    m_halfExtents.setZero4();
+}
+
+void hkDisplayBox::setParameters(hkVector4 const & halfExtents, hkTransform const & transform)
+{
+    m_halfExtents = halfExtents;
+    m_transform = transform;
+}
+
+void hkDisplayBox::buildGeometry()
+{
+    m_geometry = new hkGeometry;
+
+    m_geometry->m_vertices.expandBy(1)->set(-m_halfExtents(0), m_halfExtents(1), m_halfExtents(2), 0.0f);
+    m_geometry->m_vertices.expandBy(1)->set(m_halfExtents(0), m_halfExtents(1), m_halfExtents(2), 0.0f);
+    m_geometry->m_vertices.expandBy(1)->set(m_halfExtents(0), -m_halfExtents(1), m_halfExtents(2), 0.0f);
+    m_geometry->m_vertices.expandBy(1)->set(-m_halfExtents(0), -m_halfExtents(1), m_halfExtents(2), 0.0f);
+    m_geometry->m_vertices.expandBy(1)->set(-m_halfExtents(0), m_halfExtents(1), -m_halfExtents(2), 0.0f);
+    m_geometry->m_vertices.expandBy(1)->set(m_halfExtents(0), m_halfExtents(1), -m_halfExtents(2), 0.0f);
+    m_geometry->m_vertices.expandBy(1)->set(m_halfExtents(0), -m_halfExtents(1), -m_halfExtents(2), 0.0f);
+    m_geometry->m_vertices.expandBy(1)->set(-m_halfExtents(0), -m_halfExtents(1), -m_halfExtents(2), 0.0f);
+
+    for (int i = 0; i < m_geometry->m_vertices.getSize(); ++i)
+    {
+        m_geometry->m_vertices[i].setTransformedPos(m_transform, m_geometry->m_vertices[i]);
+    }
+
+    m_geometry->m_triangles.expandBy(1)->set(3, 2, 1);
+    m_geometry->m_triangles.expandBy(1)->set(3, 1, 0);
+
+    m_geometry->m_triangles.expandBy(1)->set(6, 7, 4);
+    m_geometry->m_triangles.expandBy(1)->set(6, 4, 5);
+
+    m_geometry->m_triangles.expandBy(1)->set(4, 7, 3);
+    m_geometry->m_triangles.expandBy(1)->set(4, 3, 0);
+
+    m_geometry->m_triangles.expandBy(1)->set(2, 6, 5);
+    m_geometry->m_triangles.expandBy(1)->set(2, 5, 1);
+
+    m_geometry->m_triangles.expandBy(1)->set(7, 6, 2);
+    m_geometry->m_triangles.expandBy(1)->set(7, 2, 3);
+
+    m_geometry->m_triangles.expandBy(1)->set(1, 5, 4);
+    m_geometry->m_triangles.expandBy(1)->set(1, 4, 0);
+}
+
+void hkDisplayBox::getWireframeGeometry(hkArray<hkVector4> & lines)
+{
+    lines.setSize(24);
+
+    hkVector4 vertices[8];
+    for (int i = 0; i < 8; ++i)
+    {
+        hkVector4 v;
+        reinterpret_cast<__vector4 &>(v) = reinterpret_cast<__vector4 const &>(m_halfExtents);
+        if (i & 1)
+        {
+            v(0) *= -1.0f;
+        }
+        if (i & 2)
+        {
+            v(1) *= -1.0f;
+        }
+        if (i & 4)
+        {
+            v(2) *= -1.0f;
+        }
+        vertices[i].setTransformedPos(m_transform, v);
+    }
+
+    for (int lineIndex = 0, i = 0; i < 8; ++i)
+    {
+        for (int j = 1; j < 8; j <<= 1)
+        {
+            int other = i ^ j;
+            if (i < other)
+            {
+                lines[lineIndex++] = vertices[i];
+                lines[lineIndex++] = vertices[other];
+            }
+        }
+    }
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkDisplayBox::`RTTI Complete Object Locator'; // "??_R4hkDisplayBox@@6B@"
-// hkDisplayBox::`RTTI Class Hierarchy Descriptor'; // "??_R3hkDisplayBox@@8"
-// hkDisplayBox::`RTTI Base Class Array'; // "??_R2hkDisplayBox@@8"
-// hkDisplayBox::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkDisplayBox@@8"
-// class hkDisplayBox::`RTTI Type Descriptor'; // "??_R0?AVhkDisplayBox@@@8"
-
-// public: hkDisplayBox::hkDisplayBox(class hkVector4const &);
-// public: hkDisplayBox::hkDisplayBox(void);
-// public: void hkDisplayBox::setParameters(class hkVector4const &, class hkTransform const &);
-// public: virtual void hkDisplayBox::buildGeometry(void);
-// public: virtual void hkDisplayBox::getWireframeGeometry(class hkArray<class hkVector4, struct hkContainerHeapAllocator> &);
-// merged_84819B28;
-// public: virtual hkDisplayBox::~hkDisplayBox(void);
-
-//public: hkDisplayBox::hkDisplayBox(class hkVector4const &)
-//{
-//    mangled_ppc("??0hkDisplayBox@@QAA@ABVhkVector4@@@Z");
-//};
-
-//public: hkDisplayBox::hkDisplayBox(void)
-//{
-//    mangled_ppc("??0hkDisplayBox@@QAA@XZ");
-//};
-
-//public: void hkDisplayBox::setParameters(class hkVector4const &, class hkTransform const &)
-//{
-//    mangled_ppc("?setParameters@hkDisplayBox@@QAAXABVhkVector4@@ABVhkTransform@@@Z");
-//};
-
-//public: virtual void hkDisplayBox::buildGeometry(void)
-//{
-//    mangled_ppc("?buildGeometry@hkDisplayBox@@UAAXXZ");
-//};
-
-//public: virtual void hkDisplayBox::getWireframeGeometry(class hkArray<class hkVector4, struct hkContainerHeapAllocator> &)
-//{
-//    mangled_ppc("?getWireframeGeometry@hkDisplayBox@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//merged_84819B28
-//{
-//    mangled_ppc("merged_84819B28");
-//};
-
-//public: virtual hkDisplayBox::~hkDisplayBox(void)
-//{
-//    mangled_ppc("??1hkDisplayBox@@UAA@XZ");
-//};
-

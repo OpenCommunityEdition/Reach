@@ -1,0 +1,64 @@
+{
+  "cluster": "hkDisplayBox",
+  "description": "havok/hkvisualize/hkDisplayBox.cpp (7 functions, 2516 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkDisplayBox.cpp"
+  ],
+  "headers": [],
+  "tu_compile_flags": {
+    "src/havok/hkvisualize/hkDisplayBox.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkDisplayBox@@QAA@ABVhkVector4@@@Z",
+      "symbol": "??0hkDisplayBox@@QAA@ABVhkVector4@@@Z",
+      "rva": "0x848191c0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkvisualize/hkDisplayBox.cpp"
+    },
+    {
+      "name": "??0hkDisplayBox@@QAA@XZ",
+      "symbol": "??0hkDisplayBox@@QAA@XZ",
+      "rva": "0x84819228",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkvisualize/hkDisplayBox.cpp"
+    },
+    {
+      "name": "?setParameters@hkDisplayBox@@QAAXABVhkVector4@@ABVhkTransform@@@Z",
+      "symbol": "?setParameters@hkDisplayBox@@QAAXABVhkVector4@@ABVhkTransform@@@Z",
+      "rva": "0x84819278",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDisplayBox.cpp"
+    },
+    {
+      "name": "?buildGeometry@hkDisplayBox@@UAAXXZ",
+      "symbol": "?buildGeometry@hkDisplayBox@@UAAXXZ",
+      "rva": "0x848192c0",
+      "size_bytes": 1592,
+      "tu_file": "src/havok/hkvisualize/hkDisplayBox.cpp"
+    },
+    {
+      "name": "?getWireframeGeometry@hkDisplayBox@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getWireframeGeometry@hkDisplayBox@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x848198f8",
+      "size_bytes": 560,
+      "tu_file": "src/havok/hkvisualize/hkDisplayBox.cpp"
+    },
+    {
+      "name": "merged_84819B28",
+      "symbol": "merged_84819B28",
+      "rva": "0x84819b28",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDisplayBox.cpp"
+    },
+    {
+      "name": "??1hkDisplayBox@@UAA@XZ",
+      "symbol": "??1hkDisplayBox@@UAA@XZ",
+      "rva": "0x84819b70",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkvisualize/hkDisplayBox.cpp"
+    }
+  ]
+}

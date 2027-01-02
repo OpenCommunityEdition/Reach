@@ -1,0 +1,75 @@
+{
+  "cluster": "hkMathTypes",
+  "description": "havok/hkbase/hkMathTypes.cpp (8 functions, 3720 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkMathTypes.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMath.h",
+    "src/havok/hkbase/hkMathTypesInternal.h",
+    "src/havok/hkbase/hkVector4Comparison.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkbase/hkMathTypes.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "hkMath_atan2fApproximation",
+      "symbol": "hkMath_atan2fApproximation",
+      "rva": "0x83ebc3b8",
+      "size_bytes": 440,
+      "tu_file": "src/havok/hkbase/hkMathTypes.cpp"
+    },
+    {
+      "name": "?hkFloor@hkMath@@YAMM@Z",
+      "symbol": "?hkFloor@hkMath@@YAMM@Z",
+      "rva": "0x83ebc570",
+      "size_bytes": 420,
+      "tu_file": "src/havok/hkbase/hkMathTypes.cpp"
+    },
+    {
+      "name": "?hkFloorToInt@hkMath@@YAHM@Z",
+      "symbol": "?hkFloorToInt@hkMath@@YAHM@Z",
+      "rva": "0x83ebc718",
+      "size_bytes": 576,
+      "tu_file": "src/havok/hkbase/hkMathTypes.cpp"
+    },
+    {
+      "name": "?hkFloatToInt@hkMath@@YAHM@Z",
+      "symbol": "?hkFloatToInt@hkMath@@YAHM@Z",
+      "rva": "0x83ebc958",
+      "size_bytes": 436,
+      "tu_file": "src/havok/hkbase/hkMathTypes.cpp"
+    },
+    {
+      "name": "?QUAD@@YA?AU__vector4@@IIII@Z",
+      "symbol": "?QUAD@@YA?AU__vector4@@IIII@Z",
+      "rva": "0x83ebcb10",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkbase/hkMathTypes.cpp"
+    },
+    {
+      "name": "?INV_QUAD@@YA?AU__vector4@@IIII@Z",
+      "symbol": "?INV_QUAD@@YA?AU__vector4@@IIII@Z",
+      "rva": "0x83ebcb50",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkMathTypes.cpp"
+    },
+    {
+      "name": "??__E?s_maskFromBits@hkVector4Comparison@@2QBU__vector4@@B@@YAXXZ",
+      "symbol": "??__E?s_maskFromBits@hkVector4Comparison@@2QBU__vector4@@B@@YAXXZ",
+      "rva": "0x850121f0",
+      "size_bytes": 856,
+      "tu_file": "src/havok/hkbase/hkMathTypes.cpp"
+    },
+    {
+      "name": "??__E?s_invMaskFromBits@hkVector4Comparison@@2QBU__vector4@@B@@YAXXZ",
+      "symbol": "??__E?s_invMaskFromBits@hkVector4Comparison@@2QBU__vector4@@B@@YAXXZ",
+      "rva": "0x85012548",
+      "size_bytes": 856,
+      "tu_file": "src/havok/hkbase/hkMathTypes.cpp"
+    }
+  ]
+}

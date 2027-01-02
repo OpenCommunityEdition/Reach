@@ -80,6 +80,7 @@ public:
         }
     }
 
+    hkpGenericConstraintDataScheme() {}
     explicit hkpGenericConstraintDataScheme(hkFinishLoadedObjectFlag flag);
 
     // The serialized member and the solver use the same four counters.
@@ -102,4 +103,5 @@ public:
 /* ---------- public code */
 
 #endif // __HKPGENERICCONSTRAINTSCHEME_H__
+
 

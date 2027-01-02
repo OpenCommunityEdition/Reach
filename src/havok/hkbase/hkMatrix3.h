@@ -49,6 +49,12 @@ public:
     void _sub(hkMatrix3 const & other);
     void _setMul(hkMatrix3 const & a, hkMatrix3 const & b);
     void setTranspose(hkMatrix3 const & other);
+    void addMul(hkSimdReal const & scale, hkMatrix3 const & a);
+    void invertSymmetric();
+    void mul(hkMatrix3 const & other);
+    hkSimdReal getDeterminant();
+    hkResult diagonalizeSymmetric(hkMatrix3 & vectors, hkVector4 & values, int maxIterations, float epsilon) const;
+    void getRows(hkVector4 & row0, hkVector4 & row1, hkVector4 & row2) const;
 
 private:
     hkVector4 m_col0;

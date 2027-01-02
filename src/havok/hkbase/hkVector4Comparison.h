@@ -18,6 +18,8 @@ public:
     };
 
     static Mask const s_components[4];
+    static __vector4 const s_maskFromBits[16];
+    static __vector4 const s_invMaskFromBits[16];
 
     void set(Mask mask);
     int anyIsSet(Mask mask) const;

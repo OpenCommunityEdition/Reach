@@ -1,0 +1,94 @@
+{
+  "cluster": "hkDisplayPlane",
+  "description": "havok/hkvisualize/hkDisplayPlane.cpp (11 functions, 1540 bytes of .text)",
+  "tus": [
+    "src/havok/hkvisualize/hkDisplayPlane.cpp"
+  ],
+  "headers": [
+    "src/havok/hkvisualize/hkDisplayPlane.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkvisualize/hkDisplayPlane.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkDisplayPlane@@QAA@ABVhkVector4@@000@Z",
+      "symbol": "??0hkDisplayPlane@@QAA@ABVhkVector4@@000@Z",
+      "rva": "0x8481a4b8",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkvisualize/hkDisplayPlane.cpp"
+    },
+    {
+      "name": "??0hkDisplayPlane@@QAA@XZ",
+      "symbol": "??0hkDisplayPlane@@QAA@XZ",
+      "rva": "0x8481a558",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkvisualize/hkDisplayPlane.cpp"
+    },
+    {
+      "name": "?createPlanePoints@hkDisplayPlane@@IAAXPAVhkVector4@@@Z",
+      "symbol": "?createPlanePoints@hkDisplayPlane@@IAAXPAVhkVector4@@@Z",
+      "rva": "0x8481a5c8",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkvisualize/hkDisplayPlane.cpp"
+    },
+    {
+      "name": "?getNormal@hkDisplayPlane@@QAAAAVhkVector4@@XZ",
+      "symbol": "?getNormal@hkDisplayPlane@@QAAAAVhkVector4@@XZ",
+      "rva": "0x8481a6f0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkDisplayPlane.cpp"
+    },
+    {
+      "name": "?getCenter@hkDisplayPlane@@QAAAAVhkVector4@@XZ",
+      "symbol": "?getCenter@hkDisplayPlane@@QAAAAVhkVector4@@XZ",
+      "rva": "0x8481a700",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkDisplayPlane.cpp"
+    },
+    {
+      "name": "?getPerpToNormal@hkDisplayPlane@@QAAAAVhkVector4@@XZ",
+      "symbol": "?getPerpToNormal@hkDisplayPlane@@QAAAAVhkVector4@@XZ",
+      "rva": "0x8481a710",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkDisplayPlane.cpp"
+    },
+    {
+      "name": "?getExtents@hkDisplayPlane@@QAAAAVhkVector4@@XZ",
+      "symbol": "?getExtents@hkDisplayPlane@@QAAAAVhkVector4@@XZ",
+      "rva": "0x8481a720",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkvisualize/hkDisplayPlane.cpp"
+    },
+    {
+      "name": "?setParameters@hkDisplayPlane@@QAAXABVhkVector4@@000@Z",
+      "symbol": "?setParameters@hkDisplayPlane@@QAAXABVhkVector4@@000@Z",
+      "rva": "0x8481a730",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkvisualize/hkDisplayPlane.cpp"
+    },
+    {
+      "name": "?buildGeometry@hkDisplayPlane@@UAAXXZ",
+      "symbol": "?buildGeometry@hkDisplayPlane@@UAAXXZ",
+      "rva": "0x8481a7a0",
+      "size_bytes": 336,
+      "tu_file": "src/havok/hkvisualize/hkDisplayPlane.cpp"
+    },
+    {
+      "name": "?getWireframeGeometry@hkDisplayPlane@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getWireframeGeometry@hkDisplayPlane@@UAAXAAV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x8481a8f0",
+      "size_bytes": 392,
+      "tu_file": "src/havok/hkvisualize/hkDisplayPlane.cpp"
+    },
+    {
+      "name": "merged_8481AA78",
+      "symbol": "merged_8481AA78",
+      "rva": "0x8481aa78",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkvisualize/hkDisplayPlane.cpp"
+    }
+  ]
+}

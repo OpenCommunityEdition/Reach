@@ -28,6 +28,8 @@ namespace hkMath
     hkBool equal(float a, float b, float tolerance = 1e-5f);
 #endif
     int hkFloatToInt(float x);
+    float hkFloor(float x);
+    int hkFloorToInt(float x);
 
     int hkToIntFast(float value);
     float floor(float x);

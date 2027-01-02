@@ -1,6 +1,13 @@
 /* ---------- headers */
 
-#include "havok\hkpdynamics\hkpConstraintAtom.h"
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define __FILE_HAVOK__ ".\\Constraint\\Atom\\hkpConstraintAtom.cpp"
+
+#include "havok/hkpdynamics/hkpConstraintAtom.h"
+#include "havok/hkpdynamics/hkpConstraintData.h"
+#include "havok/hkpdynamics/hkpSimpleContactConstraintData.h"
+#include "havok/hkpconstraintsolver/hkpSimpleConstraintUtil.h"
+#include "havok/hkbase/hkContactPointClass.h"
 
 /* ---------- constants */
 
@@ -10,136 +17,310 @@
 
 /* ---------- globals */
 
+static hkpBodyVelocity s_bodyVelocities[2];
+static hkBool s_bodyVelocitiesInitialized = false;
+
 /* ---------- public code */
 
-/* ---------- private code */
+void hkBridgeConstraintAtom_callData(hkpConstraintData * data, hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out)
+{
+    data->buildJacobian(in, out);
+}
 
-/* ---------- reverse engineering */
+void hkpBridgeConstraintAtom::init(hkpConstraintData * data)
+{
+    m_constraintData = data;
+    m_buildJacobianFunc = hkBridgeConstraintAtom_callData;
+}
 
-// void hkBridgeConstraintAtom_callData(class hkpConstraintData *, class hkpConstraintQueryIn const &, class hkpConstraintQueryOut &);
-// public: void hkpBridgeConstraintAtom::init(class hkpConstraintData *);
-// public: hkpSimpleContactConstraintAtom::hkpSimpleContactConstraintAtom(class hkFinishLoadedObjectFlag);
-// public: void hkpMassChangerModifierConstraintAtom::collisionResponseBeginCallback(class hkContactPoint const &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &);
-// public: void hkpMassChangerModifierConstraintAtom::collisionResponseEndCallback(class hkContactPoint const &, float, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &);
-// public: void hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseBeginCallback(class hkContactPoint const &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &);
-// public: void hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseEndCallback(class hkContactPoint const &, float, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &);
-// public: void hkpSoftContactModifierConstraintAtom::collisionResponseBeginCallback(class hkContactPoint const &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &);
-// public: void hkpSoftContactModifierConstraintAtom::collisionResponseEndCallback(class hkContactPoint const &, float, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &);
-// public: void hkpMovingSurfaceModifierConstraintAtom::collisionResponseBeginCallback(class hkContactPoint const &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &);
-// public: void hkpMovingSurfaceModifierConstraintAtom::collisionResponseEndCallback(class hkContactPoint const &, float, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &);
-// public: int hkpIgnoreModifierConstraintAtom::getConstraintInfo(struct hkpConstraintInfo &) const;
-// public: int hkpModifierConstraintAtom::addModifierDataToConstraintInfo(struct hkpConstraintInfo &, unsigned char &) const;
-// public: static int hkpModifierConstraintAtom::addAllModifierDataToConstraintInfo(struct hkpModifierConstraintAtom *, struct hkpConstraintInfo &, unsigned char &);
-// public: struct hkpBodyVelocity & hkpBodyVelocity::operator=(struct hkpBodyVelocity const &);
-// public: class hkVector4& hkpMovingSurfaceModifierConstraintAtom::getVelocity(void);
-// public: int hkpSoftContactModifierConstraintAtom::getConstraintInfo(struct hkpConstraintInfo &) const;
-// public: int hkpMassChangerModifierConstraintAtom::getConstraintInfo(struct hkpConstraintInfo &) const;
-// public: int hkpCenterOfMassChangerModifierConstraintAtom::getConstraintInfo(struct hkpConstraintInfo &) const;
-// public: int hkpViscousSurfaceModifierConstraintAtom::getConstraintInfo(struct hkpConstraintInfo &) const;
-// public: int hkpMovingSurfaceModifierConstraintAtom::getConstraintInfo(struct hkpConstraintInfo &) const;
+hkpSimpleContactConstraintAtom::hkpSimpleContactConstraintAtom(hkFinishLoadedObjectFlag flag)
+    : hkpConstraintAtom(flag)
+    , m_info(flag)
+{
+    if (flag.m_finishing)
+    {
+        m_contactPointPropertiesStriding = static_cast<unsigned char>(4 * (m_numUserDatasForBodyA + m_numUserDatasForBodyB) + 20);
+    }
+}
 
-//void hkBridgeConstraintAtom_callData(class hkpConstraintData *, class hkpConstraintQueryIn const &, class hkpConstraintQueryOut &)
-//{
-//    mangled_ppc("?hkBridgeConstraintAtom_callData@@YAXPAVhkpConstraintData@@ABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z");
-//};
+void hkpMassChangerModifierConstraintAtom::collisionResponseBeginCallback(
+    hkContactPoint const & cp,
+    hkpSimpleConstraintInfoInitInput & inA,
+    hkpBodyVelocity & velA,
+    hkpSimpleConstraintInfoInitInput & inB,
+    hkpBodyVelocity & velB)
+{
+    hkVector4 factor;
+    reinterpret_cast<__vector4 &>(factor) = reinterpret_cast<__vector4 const &>(m_factorA);
+    hkpSimpleConstraintInfoInitInput * in = &inA;
+    for (int i = 0; i < 2; ++i)
+    {
+        in->m_inertiaAndMassInv.mul4(factor);
+        if (factor(0) == factor(1) && factor(1) == factor(2))
+        {
+            in->m_inertiaInv.mul(factor.getSimdAt(0));
+        }
+        else
+        {
+            hkRotation const & r = in->m_transform->getRotation();
+            hkMatrix3 tmp;
+            tmp.setMulInverseMul(r, in->m_inertiaInv);
+            hkMatrix3 localInertia;
+            localInertia.setMul(tmp, r);
+            localInertia(0, 0) *= factor(0);
+            localInertia(1, 1) *= factor(1);
+            localInertia(2, 2) *= factor(2);
+            tmp.setMulInverse(localInertia, r);
+            in->m_inertiaInv.setMul(r, tmp);
+        }
+        factor = m_factorB;
+        in = &inB;
+    }
+}
 
-//public: void hkpBridgeConstraintAtom::init(class hkpConstraintData *)
-//{
-//    mangled_ppc("?init@hkpBridgeConstraintAtom@@QAAXPAVhkpConstraintData@@@Z");
-//};
+void hkpMassChangerModifierConstraintAtom::collisionResponseEndCallback(
+    hkContactPoint const & cp,
+    float impulseApplied,
+    hkpSimpleConstraintInfoInitInput & inA,
+    hkpBodyVelocity & velA,
+    hkpSimpleConstraintInfoInitInput & inB,
+    hkpBodyVelocity & velB)
+{
+}
 
-//public: hkpSimpleContactConstraintAtom::hkpSimpleContactConstraintAtom(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpSimpleContactConstraintAtom@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
+void hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseBeginCallback(
+    hkContactPoint const & cp,
+    hkpSimpleConstraintInfoInitInput & inA,
+    hkpBodyVelocity & velA,
+    hkpSimpleConstraintInfoInitInput & inB,
+    hkpBodyVelocity & velB)
+{
+    hkVector4 worldDispA;
+    worldDispA._setRotatedDir(inA.m_transform->getRotation(), m_displacementA);
+    hkVector4 worldDispB;
+    worldDispB._setRotatedDir(inB.m_transform->getRotation(), m_displacementB);
+    inA.m_massRelativePos.sub4(worldDispA);
+    inB.m_massRelativePos.sub4(worldDispB);
+    hkVector4 vA;
+    vA.setCross(worldDispA, velA.m_angular);
+    hkVector4 vB;
+    vB.setCross(worldDispB, velB.m_angular);
+    velA.m_linear.sub4(vA);
+    velB.m_linear.sub4(vB);
+}
 
-//public: void hkpMassChangerModifierConstraintAtom::collisionResponseBeginCallback(class hkContactPoint const &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &)
-//{
-//    mangled_ppc("?collisionResponseBeginCallback@hkpMassChangerModifierConstraintAtom@@QAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z");
-//};
+void hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseEndCallback(
+    hkContactPoint const & cp,
+    float impulseApplied,
+    hkpSimpleConstraintInfoInitInput & inA,
+    hkpBodyVelocity & velA,
+    hkpSimpleConstraintInfoInitInput & inB,
+    hkpBodyVelocity & velB)
+{
+    hkVector4 worldDispA;
+    worldDispA._setRotatedDir(inA.m_transform->getRotation(), m_displacementA);
+    hkVector4 worldDispB;
+    worldDispB._setRotatedDir(inB.m_transform->getRotation(), m_displacementB);
+    hkVector4 vA;
+    vA.setCross(worldDispA, velA.m_angular);
+    hkVector4 vB;
+    vB.setCross(worldDispB, velB.m_angular);
+    velA.m_linear.add4(vA);
+    velB.m_linear.add4(vB);
+}
 
-//public: void hkpMassChangerModifierConstraintAtom::collisionResponseEndCallback(class hkContactPoint const &, float, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &)
-//{
-//    mangled_ppc("?collisionResponseEndCallback@hkpMassChangerModifierConstraintAtom@@QAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z");
-//};
+void hkpSoftContactModifierConstraintAtom::collisionResponseBeginCallback(
+    hkContactPoint const & cp,
+    hkpSimpleConstraintInfoInitInput & inA,
+    hkpBodyVelocity & velA,
+    hkpSimpleConstraintInfoInitInput & inB,
+    hkpBodyVelocity & velB)
+{
+#line 111
+    HK_WARN_ONCE(0x12015a6e, "Using soft contacts (scaling of response force) in TOI events. This may cause a significant performance drop. This pair of bodies should not use continuous collision detection. Reduce the quality type of either of the bodies.");
+#line 112
+    HK_ASSERT2(0x172400f2, s_bodyVelocitiesInitialized == false, "hkSoftContactConstraintData uses static variables for processing of TOI collision. It assumed that TOI are always processed in series one after another. If that's changed this class has to be rewritten. ");
+    s_bodyVelocities[0] = velA;
+    s_bodyVelocities[1] = velB;
+}
 
-//public: void hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseBeginCallback(class hkContactPoint const &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &)
-//{
-//    mangled_ppc("?collisionResponseBeginCallback@hkpCenterOfMassChangerModifierConstraintAtom@@QAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z");
-//};
+void hkpSoftContactModifierConstraintAtom::collisionResponseEndCallback(
+    hkContactPoint const & cp,
+    float impulseApplied,
+    hkpSimpleConstraintInfoInitInput & inA,
+    hkpBodyVelocity & velA,
+    hkpSimpleConstraintInfoInitInput & inB,
+    hkpBodyVelocity & velB)
+{
+    float tau = m_tau;
+    hkpBodyVelocity & oldVelA = s_bodyVelocities[0];
+    hkpBodyVelocity & oldVelB = s_bodyVelocities[1];
+    velA.m_linear.setInterpolate4(oldVelA.m_linear, velA.m_linear, tau);
+    velA.m_angular.setInterpolate4(oldVelA.m_angular, velA.m_angular, tau);
+    velB.m_linear.setInterpolate4(oldVelB.m_linear, velB.m_linear, tau);
+    velB.m_angular.setInterpolate4(oldVelB.m_angular, velB.m_angular, tau);
+}
 
-//public: void hkpCenterOfMassChangerModifierConstraintAtom::collisionResponseEndCallback(class hkContactPoint const &, float, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &)
-//{
-//    mangled_ppc("?collisionResponseEndCallback@hkpCenterOfMassChangerModifierConstraintAtom@@QAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z");
-//};
+hkVector4 & hkpMovingSurfaceModifierConstraintAtom::getVelocity()
+{
+    return m_velocity;
+}
 
-//public: void hkpSoftContactModifierConstraintAtom::collisionResponseBeginCallback(class hkContactPoint const &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &)
-//{
-//    mangled_ppc("?collisionResponseBeginCallback@hkpSoftContactModifierConstraintAtom@@QAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z");
-//};
+void hkpMovingSurfaceModifierConstraintAtom::collisionResponseBeginCallback(
+    hkContactPoint const & cp,
+    hkpSimpleConstraintInfoInitInput & inA,
+    hkpBodyVelocity & velA,
+    hkpSimpleConstraintInfoInitInput & inB,
+    hkpBodyVelocity & velB)
+{
+    hkVector4 velocity;
+    reinterpret_cast<__vector4 &>(velocity) = reinterpret_cast<__vector4 const &>(getVelocity());
+    hkSimdReal dot = velocity.dot3(cp.getNormal());
+    hkVector4 normalVelocity;
+    normalVelocity.setMul4(dot, velocity);
+    velocity.sub4(normalVelocity);
+    velB.m_linear.add4(velocity);
+}
 
-//public: void hkpSoftContactModifierConstraintAtom::collisionResponseEndCallback(class hkContactPoint const &, float, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &)
-//{
-//    mangled_ppc("?collisionResponseEndCallback@hkpSoftContactModifierConstraintAtom@@QAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z");
-//};
+void hkpMovingSurfaceModifierConstraintAtom::collisionResponseEndCallback(
+    hkContactPoint const & cp,
+    float impulseApplied,
+    hkpSimpleConstraintInfoInitInput & inA,
+    hkpBodyVelocity & velA,
+    hkpSimpleConstraintInfoInitInput & inB,
+    hkpBodyVelocity & velB)
+{
+    hkVector4 velocity;
+    reinterpret_cast<__vector4 &>(velocity) = reinterpret_cast<__vector4 const &>(getVelocity());
+    hkSimdReal dot = velocity.dot3(cp.getNormal());
+    hkVector4 normalVelocity;
+    normalVelocity.setMul4(dot, velocity);
+    velocity.sub4(normalVelocity);
+    velB.m_linear.sub4(velocity);
+}
 
-//public: void hkpMovingSurfaceModifierConstraintAtom::collisionResponseBeginCallback(class hkContactPoint const &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &)
-//{
-//    mangled_ppc("?collisionResponseBeginCallback@hkpMovingSurfaceModifierConstraintAtom@@QAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z");
-//};
+int hkpSoftContactModifierConstraintAtom::getConstraintInfo(hkpConstraintInfo & info) const
+{
+    return 0;
+}
 
-//public: void hkpMovingSurfaceModifierConstraintAtom::collisionResponseEndCallback(class hkContactPoint const &, float, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &, struct hkpSimpleConstraintInfoInitInput &, struct hkpBodyVelocity &)
-//{
-//    mangled_ppc("?collisionResponseEndCallback@hkpMovingSurfaceModifierConstraintAtom@@QAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z");
-//};
+int hkpMassChangerModifierConstraintAtom::getConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.m_sizeOfSchemas += 80;
+    return 0;
+}
 
-//public: int hkpIgnoreModifierConstraintAtom::getConstraintInfo(struct hkpConstraintInfo &) const
-//{
-//    mangled_ppc("?getConstraintInfo@hkpIgnoreModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z");
-//};
+int hkpCenterOfMassChangerModifierConstraintAtom::getConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.m_sizeOfSchemas += 208;
+    return 0;
+}
 
-//public: int hkpModifierConstraintAtom::addModifierDataToConstraintInfo(struct hkpConstraintInfo &, unsigned char &) const
-//{
-//    mangled_ppc("?addModifierDataToConstraintInfo@hkpModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@AAE@Z");
-//};
+int hkpViscousSurfaceModifierConstraintAtom::getConstraintInfo(hkpConstraintInfo & info) const
+{
+    return 0;
+}
 
-//public: static int hkpModifierConstraintAtom::addAllModifierDataToConstraintInfo(struct hkpModifierConstraintAtom *, struct hkpConstraintInfo &, unsigned char &)
-//{
-//    mangled_ppc("?addAllModifierDataToConstraintInfo@hkpModifierConstraintAtom@@SAHPAU1@AAUhkpConstraintInfo@@AAE@Z");
-//};
+int hkpMovingSurfaceModifierConstraintAtom::getConstraintInfo(hkpConstraintInfo & info) const
+{
+    info.m_sizeOfSchemas += 80;
+    return 0;
+}
 
-//public: struct hkpBodyVelocity & hkpBodyVelocity::operator=(struct hkpBodyVelocity const &)
-//{
-//    mangled_ppc("??4hkpBodyVelocity@@QAAAAU0@ABU0@@Z");
-//};
+int hkpIgnoreModifierConstraintAtom::getConstraintInfo(hkpConstraintInfo & info) const
+{
+    hkpConstraintAtom const * leaf = this;
+    int leafSize = 0;
+    while (leaf->isModifierType())
+    {
+        leafSize = static_cast<hkpModifierConstraintAtom const *>(leaf)->m_childSize;
+        leaf = static_cast<hkpModifierConstraintAtom const *>(leaf)->m_child;
+#line 161
+        HK_ASSERT2(0xad3423ab, leaf, "This function can only be called once the modifier is attached to a constraint.");
+    }
+#line 164
+    HK_ASSERT2(0xad875533, leafSize, "Leaf atoms size is zero.");
 
-//public: class hkVector4& hkpMovingSurfaceModifierConstraintAtom::getVelocity(void)
-//{
-//    mangled_ppc("?getVelocity@hkpMovingSurfaceModifierConstraintAtom@@QAAAAVhkVector4@@XZ");
-//};
+    if (leaf->getType() != TYPE_CONTACT && leaf->getType() != TYPE_BRIDGE)
+    {
+        hkpConstraintData::ConstraintInfo cinfo;
+        hkpConstraintData::getConstraintInfoUtil(leaf, leafSize, cinfo);
+        info.m_numSolverElemTemps -= cinfo.m_numSolverElemTemps;
+        info.m_numSolverResults -= cinfo.m_numSolverResults;
+        info.m_sizeOfSchemas -= cinfo.m_sizeOfSchemas;
+    }
 
-//public: int hkpSoftContactModifierConstraintAtom::getConstraintInfo(struct hkpConstraintInfo &) const
-//{
-//    mangled_ppc("?getConstraintInfo@hkpSoftContactModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z");
-//};
+    return 0;
+}
 
-//public: int hkpMassChangerModifierConstraintAtom::getConstraintInfo(struct hkpConstraintInfo &) const
-//{
-//    mangled_ppc("?getConstraintInfo@hkpMassChangerModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z");
-//};
+int hkpModifierConstraintAtom::addModifierDataToConstraintInfo(hkpConstraintInfo & info, hkUint8 & usedFlags) const
+{
+    int callbackRequest = 0;
+    hkpConstraintAtom const * atom = this;
+    switch (atom->getType())
+    {
+    case TYPE_MODIFIER_VISCOUS_SURFACE:
+    {
+        hkpViscousSurfaceModifierConstraintAtom const * mod = static_cast<hkpViscousSurfaceModifierConstraintAtom const *>(atom);
+        callbackRequest |= mod->getConstraintInfo(info);
+        usedFlags |= 0x10;
+        break;
+    }
+    case TYPE_MODIFIER_SOFT_CONTACT:
+    {
+        hkpSoftContactModifierConstraintAtom const * mod = static_cast<hkpSoftContactModifierConstraintAtom const *>(atom);
+        callbackRequest |= mod->getConstraintInfo(info);
+        usedFlags |= 0x8;
+        break;
+    }
+    case TYPE_MODIFIER_MASS_CHANGER:
+    {
+        hkpMassChangerModifierConstraintAtom const * mod = static_cast<hkpMassChangerModifierConstraintAtom const *>(atom);
+        callbackRequest |= mod->getConstraintInfo(info);
+        usedFlags |= 0x1;
+        break;
+    }
+    case TYPE_MODIFIER_MOVING_SURFACE:
+    {
+        hkpMovingSurfaceModifierConstraintAtom const * mod = static_cast<hkpMovingSurfaceModifierConstraintAtom const *>(atom);
+        callbackRequest |= mod->getConstraintInfo(info);
+        usedFlags |= 0x4;
+        break;
+    }
+    case TYPE_MODIFIER_IGNORE:
+    {
+        hkpIgnoreModifierConstraintAtom const * mod = static_cast<hkpIgnoreModifierConstraintAtom const *>(atom);
+        callbackRequest |= mod->getConstraintInfo(info);
+        break;
+    }
+    case TYPE_MODIFIER_CENTER_OF_MASS_CHANGER:
+    {
+        hkpCenterOfMassChangerModifierConstraintAtom const * mod = static_cast<hkpCenterOfMassChangerModifierConstraintAtom const *>(atom);
+        callbackRequest |= mod->getConstraintInfo(info);
+        usedFlags |= 0x2;
+        break;
+    }
+    default:
+#line 237
+        HK_ASSERT2(0xaf673682, 0, "Unknown constraint modifier type.");
+        break;
+    }
+    return callbackRequest;
+}
 
-//public: int hkpCenterOfMassChangerModifierConstraintAtom::getConstraintInfo(struct hkpConstraintInfo &) const
-//{
-//    mangled_ppc("?getConstraintInfo@hkpCenterOfMassChangerModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z");
-//};
-
-//public: int hkpViscousSurfaceModifierConstraintAtom::getConstraintInfo(struct hkpConstraintInfo &) const
-//{
-//    mangled_ppc("?getConstraintInfo@hkpViscousSurfaceModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z");
-//};
-
-//public: int hkpMovingSurfaceModifierConstraintAtom::getConstraintInfo(struct hkpConstraintInfo &) const
-//{
-//    mangled_ppc("?getConstraintInfo@hkpMovingSurfaceModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z");
-//};
-
+int hkpModifierConstraintAtom::addAllModifierDataToConstraintInfo(hkpModifierConstraintAtom * modifier, hkpConstraintInfo & info, unsigned char & usedFlags)
+{
+    int callbackRequest = 0;
+    hkpConstraintAtom * atom = modifier;
+    while (true)
+    {
+        if (!atom->isModifierType())
+        {
+            break;
+        }
+        hkpModifierConstraintAtom * mod = static_cast<hkpModifierConstraintAtom *>(atom);
+        callbackRequest |= mod->addModifierDataToConstraintInfo(info, usedFlags);
+        atom = mod->m_child;
+    }
+    return callbackRequest;
+}

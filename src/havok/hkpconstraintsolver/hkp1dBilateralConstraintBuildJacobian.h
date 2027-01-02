@@ -118,6 +118,16 @@ public:
     hkVector4 m_axisB;
 };
 
+class hkp1dAngularLimitInfo
+{
+public:
+    hkVector4 m_constrainedAxis;
+    hkPadSpu<float> m_minAngle;
+    hkPadSpu<float> m_maxAngle;
+    hkPadSpu<float> m_currentAngle;
+    hkPadSpu<float> m_angularLimitsTauFactor;
+};
+
 class hkp1dAngularFrictionInfo
 {
 public:
@@ -135,6 +145,44 @@ public:
     hkVector4 m_direction;
     hkPadSpu<float> m_maxFrictionForce;
     hkPadSpu<hkpSolverResults *> m_results;
+};
+
+class hkp1dBilateralConstraintStatus
+{
+public:
+    hkp1dBilateralConstraintStatus();
+
+    hkPadSpu<float> m_invJacDiag;
+};
+
+class hkp1dConstraintMotorInfo
+{
+public:
+    hkp1dConstraintMotorInfo();
+
+    hkPadSpu<float> m_targetVelocity;
+    hkPadSpu<float> m_maxForce;
+    hkPadSpu<float> m_minForce;
+    hkPadSpu<float> m_tau;
+    hkPadSpu<float> m_damping;
+    hkPadSpu<float> m_invVirtualMass;
+};
+
+class hkpConstraintMotorInput : public hkp1dBilateralConstraintStatus
+{
+public:
+    hkpConstraintMotorInput();
+
+    hkPadSpu<hkpConstraintQueryStepInfo const *> m_stepInfo;
+    hkpSolverResults m_lastResults;
+    hkPadSpu<float> m_deltaTarget;
+    hkPadSpu<float> m_positionError;
+};
+
+class hkpConstraintMotorOutput : public hkp1dConstraintMotorInfo
+{
+public:
+    hkpConstraintMotorOutput();
 };
 
 inline hkp1dLinearBilateralConstraintInfo::hkp1dLinearBilateralConstraintInfo() {}
@@ -270,6 +318,21 @@ extern "C" void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs(hkp1dLin
 extern "C" void hk1dLinearBilateralConstraintUserTauBuildJacobian(hkp1dLinearBilateralUserTauConstraintInfo const & info, hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out);
 
 extern "C" void hk1dLinearLimitBuildJacobian(hkp1dLinearLimitConstraintInfo const & info, hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out);
+
+extern "C" void hk1dAngularLimitBuildJacobian(hkp1dAngularLimitInfo const & info, hkpConstraintQueryIn const & in, hkpConstraintQueryOut & out);
+
+extern "C" void hk1dAngularVelocityMotorBeginJacobian(hkVector4 const & axis, hkpConstraintQueryIn const & in, hkp2AngJacobian & jac, hkp1dBilateralConstraintStatus & status);
+
+extern "C" void hk1dAngularVelocityMotorCommitJacobian(hkp1dConstraintMotorInfo const & info, hkpConstraintQueryIn const & in, hkp2AngJacobian & jac, hkpConstraintQueryOut & out);
+
+extern "C" void hk1dLinearVelocityMotorBeginJacobian(hkVector4 const & dir, hkVector4 const & pivot, hkpConstraintQueryIn const & in, hkp1Lin2AngJacobian & jac, hkp1dBilateralConstraintStatus & status);
+
+extern "C" void hk1dLinearVelocityMotorCommitJacobian(hkp1dConstraintMotorInfo const & info, hkpConstraintQueryIn const & in, hkp1Lin2AngJacobian & jac, hkpConstraintQueryOut & out);
+
+class hkpConstraintMotor;
+extern "C" void hkCalcMotorData(hkpConstraintMotor const * motor, hkpConstraintMotorInput const & input, hkpConstraintMotorOutput & output);
+
+extern "C" void hkInternalConstraintUtils_calcRelativeAngle(hkVector4 const & axisA, hkVector4 const & axisB, hkVector4 const & refAxisA, hkVector4 const & refAxisB, hkVector4 & resultAxis, hkPadSpu<float> & angleOut);
 
 extern "C" void hkStabilizedBallSocketConstraintBuildJacobian_noSchema(hkVector4 const & pivotA, hkVector4 const & pivotB,
     float maxDistance, hkpConstraintQueryIn const & in, hkp1Lin2AngJacobian * jacobians);

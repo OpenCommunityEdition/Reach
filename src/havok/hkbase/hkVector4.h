@@ -87,6 +87,7 @@ public:
 #if !defined(HK_DISABLE_MATH_CONSTRUCTORS)
     hkVector4(hkVector4 const & other);
     hkVector4();
+    hkVector4(__vector4 const & q);
 #endif
     hkSimdReal length3() const;
     void normalize3();
@@ -121,6 +122,8 @@ public:
     void setRotatedInverseDir(class hkQuaternion const & rotation, hkVector4 const & dir);
     void setAddMul4(hkVector4 const & a, hkVector4 const & b, hkVector4 const & c);
     void broadcast(int component);
+    void load4a(float const * p);
+    void store4a(float * p) const;
 
 private:
     float m_quad[4];

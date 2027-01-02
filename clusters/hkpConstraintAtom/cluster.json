@@ -1,0 +1,171 @@
+{
+  "cluster": "hkpConstraintAtom",
+  "description": "havok/hkpdynamics/hkpConstraintAtom.cpp (22 functions, 3840 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintAtom.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpdynamics/hkpConstraintAtom.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?hkBridgeConstraintAtom_callData@@YAXPAVhkpConstraintData@@ABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "symbol": "?hkBridgeConstraintAtom_callData@@YAXPAVhkpConstraintData@@ABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "rva": "0x8465cf40",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?init@hkpBridgeConstraintAtom@@QAAXPAVhkpConstraintData@@@Z",
+      "symbol": "?init@hkpBridgeConstraintAtom@@QAAXPAVhkpConstraintData@@@Z",
+      "rva": "0x8465cf88",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "??0hkpSimpleContactConstraintAtom@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpSimpleContactConstraintAtom@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x8465cfb0",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?collisionResponseBeginCallback@hkpMassChangerModifierConstraintAtom@@QAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "symbol": "?collisionResponseBeginCallback@hkpMassChangerModifierConstraintAtom@@QAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "rva": "0x8465d028",
+      "size_bytes": 564,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?collisionResponseEndCallback@hkpMassChangerModifierConstraintAtom@@QAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "symbol": "?collisionResponseEndCallback@hkpMassChangerModifierConstraintAtom@@QAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "rva": "0x8465d260",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?collisionResponseBeginCallback@hkpCenterOfMassChangerModifierConstraintAtom@@QAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "symbol": "?collisionResponseBeginCallback@hkpCenterOfMassChangerModifierConstraintAtom@@QAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "rva": "0x8465d280",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?collisionResponseEndCallback@hkpCenterOfMassChangerModifierConstraintAtom@@QAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "symbol": "?collisionResponseEndCallback@hkpCenterOfMassChangerModifierConstraintAtom@@QAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "rva": "0x8465d360",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?collisionResponseBeginCallback@hkpSoftContactModifierConstraintAtom@@QAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "symbol": "?collisionResponseBeginCallback@hkpSoftContactModifierConstraintAtom@@QAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "rva": "0x8465d428",
+      "size_bytes": 504,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?collisionResponseEndCallback@hkpSoftContactModifierConstraintAtom@@QAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "symbol": "?collisionResponseEndCallback@hkpSoftContactModifierConstraintAtom@@QAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "rva": "0x8465d620",
+      "size_bytes": 248,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?collisionResponseBeginCallback@hkpMovingSurfaceModifierConstraintAtom@@QAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "symbol": "?collisionResponseBeginCallback@hkpMovingSurfaceModifierConstraintAtom@@QAAXABVhkContactPoint@@AAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "rva": "0x8465d718",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?collisionResponseEndCallback@hkpMovingSurfaceModifierConstraintAtom@@QAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "symbol": "?collisionResponseEndCallback@hkpMovingSurfaceModifierConstraintAtom@@QAAXABVhkContactPoint@@MAAUhkpSimpleConstraintInfoInitInput@@AAUhkpBodyVelocity@@12@Z",
+      "rva": "0x8465d7a0",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpIgnoreModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z",
+      "symbol": "?getConstraintInfo@hkpIgnoreModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8465d830",
+      "size_bytes": 540,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?addModifierDataToConstraintInfo@hkpModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@AAE@Z",
+      "symbol": "?addModifierDataToConstraintInfo@hkpModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@AAE@Z",
+      "rva": "0x8465da50",
+      "size_bytes": 620,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?addAllModifierDataToConstraintInfo@hkpModifierConstraintAtom@@SAHPAU1@AAUhkpConstraintInfo@@AAE@Z",
+      "symbol": "?addAllModifierDataToConstraintInfo@hkpModifierConstraintAtom@@SAHPAU1@AAUhkpConstraintInfo@@AAE@Z",
+      "rva": "0x8465dcc0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "??4hkpBodyVelocity@@QAAAAU0@ABU0@@Z",
+      "symbol": "??4hkpBodyVelocity@@QAAAAU0@ABU0@@Z",
+      "rva": "0x8465dd48",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?getVelocity@hkpMovingSurfaceModifierConstraintAtom@@QAAAAVhkVector4@@XZ",
+      "symbol": "?getVelocity@hkpMovingSurfaceModifierConstraintAtom@@QAAAAVhkVector4@@XZ",
+      "rva": "0x8465dd90",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpSoftContactModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z",
+      "symbol": "?getConstraintInfo@hkpSoftContactModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8465dda0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpMassChangerModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z",
+      "symbol": "?getConstraintInfo@hkpMassChangerModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8465ddb0",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpCenterOfMassChangerModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z",
+      "symbol": "?getConstraintInfo@hkpCenterOfMassChangerModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8465ddd8",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpViscousSurfaceModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z",
+      "symbol": "?getConstraintInfo@hkpViscousSurfaceModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8465de00",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpMovingSurfaceModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z",
+      "symbol": "?getConstraintInfo@hkpMovingSurfaceModifierConstraintAtom@@QBAHAAUhkpConstraintInfo@@@Z",
+      "rva": "0x8465de10",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    },
+    {
+      "name": "??__Es_bodyVelocitiesInitialized@@YAXXZ",
+      "symbol": "??__Es_bodyVelocitiesInitialized@@YAXXZ",
+      "rva": "0x85025af0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpConstraintAtom.cpp"
+    }
+  ]
+}

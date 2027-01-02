@@ -1,0 +1,151 @@
+{
+  "cluster": "hkQuaternion",
+  "description": "havok/hkbase/hkQuaternion.cpp (19 functions, 4532 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkQuaternion.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkMathTypes.h",
+    "src/havok/hkbase/hkQuaternion.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkbase/hkQuaternion.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?setAxisAngle@hkQuaternion@@QAAXABVhkVector4@@M@Z",
+      "symbol": "?setAxisAngle@hkQuaternion@@QAAXABVhkVector4@@M@Z",
+      "rva": "0x83ebb230",
+      "size_bytes": 344,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?isOk@hkQuaternion@@QBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkQuaternion@@QBA?AVhkBool@@XZ",
+      "rva": "0x83ebb388",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?set@hkQuaternion@@QAAXABVhkRotation@@@Z",
+      "symbol": "?set@hkQuaternion@@QAAXABVhkRotation@@@Z",
+      "rva": "0x83ebb470",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?quaternionFromRotatation@@YAXAAU__vector4@@ABVhkRotation@@@Z",
+      "symbol": "?quaternionFromRotatation@@YAXAAU__vector4@@ABVhkRotation@@@Z",
+      "rva": "0x83ebb560",
+      "size_bytes": 964,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?setFlippedRotation@hkQuaternion@@IAAXABVhkVector4@@@Z",
+      "symbol": "?setFlippedRotation@hkQuaternion@@IAAXABVhkVector4@@@Z",
+      "rva": "0x83ebb928",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?setAndNormalize@hkQuaternion@@QAAXABVhkRotation@@@Z",
+      "symbol": "?setAndNormalize@hkQuaternion@@QAAXABVhkRotation@@@Z",
+      "rva": "0x83ebb990",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?setSlerp@hkQuaternion@@QAAXABV1@0M@Z",
+      "symbol": "?setSlerp@hkQuaternion@@QAAXABV1@0M@Z",
+      "rva": "0x83ebba88",
+      "size_bytes": 584,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?removeAxisComponent@hkQuaternion@@QAAXABVhkVector4@@@Z",
+      "symbol": "?removeAxisComponent@hkQuaternion@@QAAXABVhkVector4@@@Z",
+      "rva": "0x83ebbcd0",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?decomposeRestAxis@hkQuaternion@@QBAXABVhkVector4@@AAV1@AAM@Z",
+      "symbol": "?decomposeRestAxis@hkQuaternion@@QBAXABVhkVector4@@AAV1@AAM@Z",
+      "rva": "0x83ebbdd8",
+      "size_bytes": 392,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?calculatePerpendicularVector@hkVector4Util@@YAXABVhkVector4@@AAV2@@Z",
+      "symbol": "?calculatePerpendicularVector@hkVector4Util@@YAXABVhkVector4@@AAV2@@Z",
+      "rva": "0x83ebbf60",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "??D@YA?BVhkSimdReal@@V0@0@Z",
+      "symbol": "??D@YA?BVhkSimdReal@@V0@0@Z",
+      "rva": "0x83ebc090",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?sqrtInverse@hkMath@@YAMM@Z",
+      "symbol": "?sqrtInverse@hkMath@@YAMM@Z",
+      "rva": "0x83ebc148",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?sin@hkMath@@YAMM@Z",
+      "symbol": "?sin@hkMath@@YAMM@Z",
+      "rva": "0x83ebc168",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?cos@hkMath@@YAMM@Z",
+      "symbol": "?cos@hkMath@@YAMM@Z",
+      "rva": "0x83ebc190",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?lengthSquared4@hkVector4@@QBA?AVhkSimdReal@@XZ",
+      "symbol": "?lengthSquared4@hkVector4@@QBA?AVhkSimdReal@@XZ",
+      "rva": "0x83ebc1b8",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?getReal@hkQuaternion@@QBAMXZ",
+      "symbol": "?getReal@hkQuaternion@@QBAMXZ",
+      "rva": "0x83ebc248",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "?setIdentity@hkQuaternion@@QAAXXZ",
+      "symbol": "?setIdentity@hkQuaternion@@QAAXXZ",
+      "rva": "0x83ebc278",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "??0hkQuaternion@@QAA@MMMM@Z",
+      "symbol": "??0hkQuaternion@@QAA@MMMM@Z",
+      "rva": "0x83ebc2b0",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    },
+    {
+      "name": "??__EhkQuaternionIdentity@@YAXXZ",
+      "symbol": "??__EhkQuaternionIdentity@@YAXXZ",
+      "rva": "0x850121a8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkQuaternion.cpp"
+    }
+  ]
+}

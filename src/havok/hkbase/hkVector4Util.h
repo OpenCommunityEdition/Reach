@@ -35,7 +35,10 @@ namespace hkVector4Util
     void convertToUint16(hkVector4 const & position, hkVector4 const & offset, hkVector4 const & scale, hkIntUnion64 & result);
     void mulSigns4(hkVector4 & value, hkVector4 const & signs);
     void transformPoints(hkTransform const & transform, hkVector4 const * points, int count, hkVector4 * result);
+    void rotatePoints(hkMatrix3 const & t, hkVector4 const * vectorsIn, int numVectors, hkVector4 * vectorsOut);
+    void checkRegisters(unsigned int regs);
     void rotateInversePoints(hkRotation const & rotation, hkVector4 const * points, int count, hkVector4 * result);
+    void rotatePoints(hkMatrix3 const & rotation, hkVector4 const * in, int count, hkVector4 * out);
     void calculatePerpendicularVector(hkVector4 const & direction, hkVector4 & perpendicular);
     void dot3_1vs4(hkVector4 const & v, hkVector4 const & a0, hkVector4 const & a1, hkVector4 const & a2, hkVector4 const & a3, hkVector4 & dotsOut);
     void dot3_2vs2(hkVector4 const & a0, hkVector4 const & a1, hkVector4 const & b0, hkVector4 const & b1, hkVector4 & dotsOut);

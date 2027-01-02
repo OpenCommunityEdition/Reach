@@ -24,6 +24,8 @@ public:
     virtual void buildGeometry();
 
 protected:
+    void createPlanePoints(hkVector4 * points);
+
     hkVector4 m_normal;
     hkVector4 m_center;
     hkVector4 m_perpToNormal;

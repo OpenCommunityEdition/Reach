@@ -1,0 +1,187 @@
+{
+  "cluster": "hkTransform",
+  "description": "havok/hkbase/hkTransform.cpp (24 functions, 4140 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkTransform.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkTransform.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkbase/hkVector4Util.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkbase/hkTransform.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?get4x4ColumnMajor@hkTransform@@QBAXPAM@Z",
+      "symbol": "?get4x4ColumnMajor@hkTransform@@QBAXPAM@Z",
+      "rva": "0x83eba218",
+      "size_bytes": 420,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?set4x4ColumnMajor@hkTransform@@QAAXPBM@Z",
+      "symbol": "?set4x4ColumnMajor@hkTransform@@QAAXPBM@Z",
+      "rva": "0x83eba3c0",
+      "size_bytes": 420,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?setInverse@hkTransform@@QAAXABV1@@Z",
+      "symbol": "?setInverse@hkTransform@@QAAXABV1@@Z",
+      "rva": "0x83eba568",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?setMul@hkTransform@@QAAXABV1@0@Z",
+      "symbol": "?setMul@hkTransform@@QAAXABV1@0@Z",
+      "rva": "0x83eba5d0",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?setMul@hkTransform@@QAAXABVhkQsTransform@@ABV1@@Z",
+      "symbol": "?setMul@hkTransform@@QAAXABVhkQsTransform@@ABV1@@Z",
+      "rva": "0x83eba6b8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?setMulInverseMul@hkTransform@@QAAXABV1@0@Z",
+      "symbol": "?setMulInverseMul@hkTransform@@QAAXABV1@0@Z",
+      "rva": "0x83eba708",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?setMulEq@hkTransform@@QAAXABV1@@Z",
+      "symbol": "?setMulEq@hkTransform@@QAAXABV1@@Z",
+      "rva": "0x83eba7b8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?isOk@hkTransform@@QBA?AVhkBool@@XZ",
+      "symbol": "?isOk@hkTransform@@QBA?AVhkBool@@XZ",
+      "rva": "0x83eba7f8",
+      "size_bytes": 160,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?setMulMulInverse@hkTransform@@QAAXABV1@0@Z",
+      "symbol": "?setMulMulInverse@hkTransform@@QAAXABV1@0@Z",
+      "rva": "0x83eba898",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?isApproximatelyEqual@hkTransform@@QBA?AVhkBool@@ABV1@M@Z",
+      "symbol": "?isApproximatelyEqual@hkTransform@@QBA?AVhkBool@@ABV1@M@Z",
+      "rva": "0x83eba8e8",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "__lvx",
+      "symbol": "__lvx",
+      "rva": "0x83eba998",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "__stvx",
+      "symbol": "__stvx",
+      "rva": "0x83eba9b0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?rotatePoints@hkVector4Util@@YAXABVhkMatrix3@@PBVhkVector4@@HPAV3@@Z",
+      "symbol": "?rotatePoints@hkVector4Util@@YAXABVhkMatrix3@@PBVhkVector4@@HPAV3@@Z",
+      "rva": "0x83eba9d8",
+      "size_bytes": 304,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?checkRegisters@hkVector4Util@@YAXI@Z",
+      "symbol": "?checkRegisters@hkVector4Util@@YAXI@Z",
+      "rva": "0x83ebab08",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?rotateInversePoints@hkVector4Util@@YAXABVhkRotation@@PBVhkVector4@@HPAV3@@Z",
+      "symbol": "?rotateInversePoints@hkVector4Util@@YAXABVhkRotation@@PBVhkVector4@@HPAV3@@Z",
+      "rva": "0x83ebab10",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?_setMul3@hkVector4@@QAAXABVhkMatrix3@@ABV1@@Z",
+      "symbol": "?_setMul3@hkVector4@@QAAXABVhkMatrix3@@ABV1@@Z",
+      "rva": "0x83ebac38",
+      "size_bytes": 416,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?_setRotatedDir@hkVector4@@QAAXABVhkRotation@@ABV1@@Z",
+      "symbol": "?_setRotatedDir@hkVector4@@QAAXABVhkRotation@@ABV1@@Z",
+      "rva": "0x83ebadd8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?_setRotatedInverseDir@hkVector4@@QAAXABVhkRotation@@ABV1@@Z",
+      "symbol": "?_setRotatedInverseDir@hkVector4@@QAAXABVhkRotation@@ABV1@@Z",
+      "rva": "0x83ebae10",
+      "size_bytes": 380,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?getQuad@hkVector4@@QBAABU__vector4@@XZ",
+      "symbol": "?getQuad@hkVector4@@QBAABU__vector4@@XZ",
+      "rva": "0x83ebaf90",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?load4a@hkVector4@@QAAXPBM@Z",
+      "symbol": "?load4a@hkVector4@@QAAXPBM@Z",
+      "rva": "0x83ebafa0",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?store4a@hkVector4@@QBAXPAM@Z",
+      "symbol": "?store4a@hkVector4@@QBAXPAM@Z",
+      "rva": "0x83ebb090",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "?equals3@hkVector4@@QBAHABV1@M@Z",
+      "symbol": "?equals3@hkVector4@@QBAHABV1@M@Z",
+      "rva": "0x83ebb170",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "??RhkMatrix3@@QBAABMHH@Z",
+      "symbol": "??RhkMatrix3@@QBAABMHH@Z",
+      "rva": "0x83ebb1e8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    },
+    {
+      "name": "??__EhkTransformIdentity@@YAXXZ",
+      "symbol": "??__EhkTransformIdentity@@YAXXZ",
+      "rva": "0x85012178",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkbase/hkTransform.cpp"
+    }
+  ]
+}

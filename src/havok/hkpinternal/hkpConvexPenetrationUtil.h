@@ -38,6 +38,12 @@ struct hkpGskOut
     hkPadSpu<float> m_distance;
 };
 
+struct hkpExtendedGskOut : public hkpGskOut
+{
+    hkVector4 m_pointBinB;
+    hkVector4 m_normalInWorld;
+};
+
 class hkpConvexPenetrationUtil
 {
 public:

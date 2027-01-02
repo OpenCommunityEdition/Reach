@@ -18,6 +18,7 @@ public:
     hkpVelocityAccumulator(hkpVelocityAccumulator const & other);
     hkpVelocityAccumulator & operator=(hkpVelocityAccumulator const & other);
     hkVector4 const & getSumAngularVel() const;
+    hkVector4 & getSumAngularVel();
     hkVector4 const & getSumLinearVel() const;
     hkVector4 & getSumLinearVel();
 

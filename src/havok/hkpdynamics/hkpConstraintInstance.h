@@ -142,6 +142,7 @@ public:
     hkpEntity * getEntityA() const;
     hkpEntity * getEntityB() const;
     hkpEntity * getMasterEntity() const;
+    hkpEntity * getSlaveEntity() const;
     hkConstraintInternal * getInternal() { return m_internal; }
 
     hkpConstraintOwner * m_owner;
@@ -264,6 +265,25 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline hkpEntity * hkConstraintInternal::getOtherEntity(hkpEntity const * entity) const
+{
+    unsigned int a = reinterpret_cast<unsigned int>(m_entities[0]);
+    unsigned int b = reinterpret_cast<unsigned int>(m_entities[1]);
+    unsigned int e = reinterpret_cast<unsigned int>(entity);
+    return reinterpret_cast<hkpEntity *>((a ^ b) ^ e);
+}
+
+inline hkpEntity * hkpConstraintInstance::getSlaveEntity() const
+{
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/Constraint/hkpConstraintInstance.inl"
+#line 56
+    HK_ASSERT2(0xf056d145, m_internal, "You cannot access the slave entity, this constraint is not added to the world yet");
+#pragma pop_macro("__FILE_HAVOK__")
+    return m_internal->getSlaveEntity();
+}
 
 #endif // __HKPCONSTRAINTINSTANCE_H__
 

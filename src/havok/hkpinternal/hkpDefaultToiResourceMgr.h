@@ -8,6 +8,10 @@
 
 /* ---------- definitions */
 
+class hkContactPoint;
+struct hkpContactPointProperties;
+class hkpConstraintInstance;
+
 #include "havok/hkbase/hkArrayUtil.h"
 #include "havok/hkbase/hkClass.h"
 
@@ -17,11 +21,25 @@ struct hkpToiEvent;
 enum hkpToiResourceMgrResponse
 {
     TOI_RESPONSE_CONTINUE,
-    TOI_RESPONSE_STOP
+    HK_TOI_RESOURCE_MGR_RESPONSE_CONTINUE = 0,
+    TOI_RESPONSE_STOP,
+    HK_TOI_RESOURCE_MGR_RESPONSE_BACKSTEP = 2
 };
 
 struct hkpToiResources
 {
+    hkpToiResources()
+        : m_minPriorityToProcess(3)
+        , m_maxNumEntities(1000)
+        , m_maxNumActiveEntities(1000)
+        , m_maxNumConstraints(1000)
+        , m_numToiSolverIterations(4)
+        , m_numToiSolverMicrosteps(4)
+        , m_scratchpad(HK_NULL)
+        , m_scratchpadSize(0)
+    {
+    }
+
     int m_minPriorityToProcess;
     int m_maxNumEntities;
     int m_maxNumActiveEntities;
@@ -35,7 +53,13 @@ struct hkpToiResources
 class hkpToiResourceMgr : public hkReferencedObject
 {
 public:
-    struct ConstraintViolationInfo;
+    struct ConstraintViolationInfo
+    {
+        // fwd decls checked below
+        hkpConstraintInstance * m_constraint;
+        hkContactPoint * m_contactPoint;
+        hkpContactPointProperties * m_contactPointProperties;
+    };
 
     virtual hkResult beginToiAndSetupResources(hkpToiEvent const & event, hkArray<hkpToiEvent> const & events, hkpToiResources & resourcesOut) = 0;
     virtual ~hkpToiResourceMgr() {}

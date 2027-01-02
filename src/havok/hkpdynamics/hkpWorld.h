@@ -120,6 +120,7 @@ public:
     void updateCollisionFilterOnPhantom(hkpPhantom * phantom, hkpUpdateCollectionFilterMode updateShapeCollectionFilter);
     hkpCollisionDispatcher * getCollisionDispatcher() const;
     hkpProcessCollisionInput const * getCollisionInput() const;
+    inline hkpProcessCollisionInput * getCollisionInputRw();
     hkMultiThreadCheck & getMultiThreadCheck() const;
 
     hkpPhantom * addPhantom(hkpPhantom * phantom);

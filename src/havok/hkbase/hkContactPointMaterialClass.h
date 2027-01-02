@@ -50,5 +50,15 @@ public:
 
 /* ---------- public code */
 
+inline float hkContactPointMaterial::getFriction() const
+{
+    return m_friction;
+}
+
+inline float hkContactPointMaterial::getRestitution() const
+{
+    return float(m_restitution) * (1.0f / 128.0f);
+}
+
 #endif // __HKCONTACTPOINTMATERIALCLASS_H__
 

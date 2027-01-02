@@ -8,6 +8,7 @@
 #include "havok/hkbase/hkBaseTypes.h"
 #include "havok/hkbase/hkError.h"
 #include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkVector4.h"
 
 /* ---------- constants */
 
@@ -159,12 +160,66 @@ class hkStepInfo;
 struct hkpSolverInfo;
 class hkpConstraintQueryIn;
 
+class hkpConstraintInstance;
+class hkpConstraintQueryIn;
+
+struct hkpVelocityAccumulatorBackup
+{
+    hkVector4 m_linearVel;
+    hkVector4 m_angularVel;
+};
+
+struct hkpConstraintSchemaInfo
+{
+    hkpConstraintInstance * m_constraint;
+    hkpJacobianSchema * m_schema;
+    float m_maxAllowedVelocity;
+};
+
+struct hkpConstraintSolverResources
+{
+    hkStepInfo * m_stepInfo;
+    hkpSolverInfo * m_solverInfo;
+    hkpConstraintQueryIn * m_constraintQueryIn;
+    hkpVelocityAccumulator * m_accumulatorsBase;
+    hkpVelocityAccumulator * m_accumulatorsEnd;
+    hkpVelocityAccumulator * m_accumulatorsCapacityEnd;
+    hkpVelocityAccumulatorBackup * m_accumulatorsBackupBase;
+    void * m_backupEnd;
+    void * m_backupCapacityEnd;
+    void * m_solverTempBase;
+    void * m_solverTempEnd;
+    void * m_solverTempCapacityEnd;
+    hkpJacobianSchema * m_jacobiansBase;
+    hkpJacobianSchema * m_jacobiansCurrent;
+    hkpJacobianSchema * m_jacobiansEnd;
+    void * m_jacobiansCapacityEnd;
+    hkpSolverElemTemp * m_elemTempBase;
+    hkpSolverElemTemp * m_elemTempCurrent;
+    hkpSolverElemTemp * m_elemTempEnd;
+    void * m_elemTempCapacityEnd;
+};
+
 class hkpConstraintSolverSetup
 {
 public:
+    enum SolverMode
+    {
+        SOLVER_MODE_FULL = 0,
+        SOLVER_MODE_INCREMENTAL = 1
+    };
+
     static int calcBufferSize(hkpSimulationIsland & island);
     static int calcBufferOffsetsForSolve(hkpSimulationIsland const & island, char * buffer, int bufferSize, hkpBuildJacobianTaskHeader & taskHeader);
     static int solve(hkStepInfo const & stepInfo, hkpSolverInfo const & solverInfo, hkpConstraintQueryIn & constraintQueryIn, hkpSimulationIsland & island, void * buffer, int bufferSize, hkpEntity *const * entities, int numEntities);
+    static void oneStepIntegrate(hkpSolverInfo const & solverInfo, hkStepInfo const & stepInfo, hkpVelocityAccumulator const * accumulators, hkpEntity *const * entities, int numEntities);
+    static void initializeSolverState(hkStepInfo & stepInfo, hkpSolverInfo & solverInfo, hkpConstraintQueryIn & queryIn, char * buffer, int bufferSize, hkpConstraintSolverResources & resources);
+    static void shutdownSolver(hkpConstraintSolverResources & resources);
+    static void internalAddAccumulators(hkpConstraintSolverResources & resources, hkpEntity *const * entities, int numEntities);
+    static void internalAddJacobianSchemas(hkpConstraintSolverResources & resources, hkpConstraintInstance ** constraints, int numConstraints, hkArray<hkpConstraintSchemaInfo> & schemaInfos);
+    static hkBool internalIsMemoryOkForNewAccumulators(hkpConstraintSolverResources & resources, hkpEntity ** entities, int numEntities);
+    static hkBool internalIsMemoryOkForNewJacobianSchemas(hkpConstraintSolverResources & resources, hkpConstraintInstance ** constraints, int numConstraints);
+    static void subSolve(hkpConstraintSolverResources & resources, SolverMode mode);
 };
 
 /* ---------- prototypes */

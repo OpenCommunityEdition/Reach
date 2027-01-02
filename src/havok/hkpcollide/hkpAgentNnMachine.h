@@ -67,7 +67,7 @@ struct __declspec(align(16)) hkpAgentNnEntry : hkpAgentEntry
 {
     unsigned short m_agentIndexOnCollidable[2];
     hkpContactMgr * m_contactMgr;
-    signed char m_collisionQualityIndex;
+    unsigned char m_collisionQualityIndex;
     unsigned char m_nnTrackType;
     hkpLinkedCollidable * m_collidable[2];
     float m_timeOfSeparatingNormal;

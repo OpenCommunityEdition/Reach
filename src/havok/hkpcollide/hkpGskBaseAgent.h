@@ -12,6 +12,7 @@
 #include "havok/hkpinternal/hkpGskCache.h"
 
 class hkpGsk;
+struct hkpExtendedGskOut;
 
 class hkpGskBaseAgent : public hkpIterativeLinearCastAgent
 {
@@ -25,7 +26,10 @@ public:
     virtual void cleanup(hkpConstraintOwner &);
 
 protected:
+    hkBool _getClosestPoint(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpExtendedGskOut &);
     static void calcSeparatingNormal(hkpCdBody const &, hkpCdBody const &, float, hkpGsk &, hkVector4 &);
+    hkBool getClosestPoint(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpExtendedGskOut &);
+    static hkBool staticGetClosestPoint(hkpCdBody const &, hkpCdBody const &, hkTransform const &, hkpCollisionInput const &, hkpGskCache &, hkpExtendedGskOut &);
     virtual ~hkpGskBaseAgent() {}
     virtual void invalidateTim(hkpCollisionInput const &);
     virtual void warpTime(float, float, hkpCollisionInput const &);

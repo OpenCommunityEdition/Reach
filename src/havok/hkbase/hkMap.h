@@ -138,6 +138,9 @@ public:
     int getSize() const;
     void clear();
 
+    int getMemSize() const { return m_map.getMemSize(); }
+    void * getMemStart() const { return m_map.getMemStart(); }
+
 private:
     struct Pair
     {

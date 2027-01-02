@@ -144,5 +144,14 @@ inline hkpIslandActivationListener::~hkpIslandActivationListener()
 {
 }
 
+inline void hkpContactImpulseLimitBreachedListenerInfo::set(hkpConstraintInstance * constraintInstance, hkpContactPointProperties * properties, hkContactPoint * cp, bool toi)
+{
+    reinterpret_cast<unsigned short *>(m_data)[0] = static_cast<unsigned short>(toi + 1);
+    reinterpret_cast<unsigned short *>(m_data)[1] = 1;
+    m_data[1] = reinterpret_cast<unsigned int>(constraintInstance);
+    m_data[3] = reinterpret_cast<unsigned int>(cp);
+    m_data[2] = reinterpret_cast<unsigned int>(properties);
+}
+
 #endif // __HKPWORLDCALLBACKUTIL_H__
 

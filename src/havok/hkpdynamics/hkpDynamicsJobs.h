@@ -39,6 +39,7 @@ class hkJobThreadPool;
 class hkStatisticsCollector;
 class hkClass;
 struct hkpIslandsAgentEntriesInfo;
+template<typename T> class hkFixedArray;
 class hkpContinuousSimulation : public hkpSimulation
 {
 public:
@@ -67,6 +68,32 @@ public:
     void waitForSolverExport(signed char * state);
     void removeAndAddPairs(hkpWorld * world, hkpEntity ** entities, hkArray<hkpBroadPhaseHandlePair> & deletedPairs, hkArray<hkpBroadPhaseHandlePair> & newPairs);
     void addToiEvent(hkpProcessCollisionOutput const & output, hkpAgentNnEntry const & entry);
+
+    class LockCriticalOperationsScope
+    {
+    public:
+        LockCriticalOperationsScope(hkpWorld * world);
+        ~LockCriticalOperationsScope();
+        hkpWorld * m_world;
+    };
+
+    void collideEntitiesBroadPhaseContinuous(hkpEntity ** entities, int numEntities, hkpWorld * world, signed char * waitFlag);
+    void collideIslandNarrowPhaseContinuous(hkpSimulationIsland * island, hkpProcessCollisionInput const & processInput);
+    void collideEntitiesNarrowPhaseContinuous(hkpEntity ** entities, int numEntities, hkpProcessCollisionInput const & processInput);
+
+protected:
+    hkBool fireEarliestToiCallbacksAndCheckEnabled(hkpToiEvent & event, float & rotateNormal);
+    hkpStepResult handleAllToisTill(float endTime);
+    hkpStepResult advanceTimeInternal();
+    void processAgentCollideContinuous(hkpAgentNnEntry * agent, hkpProcessCollisionInput const & processInput, hkpProcessCollisionOutput & processOutput);
+    void removeToiEventsOfEntities(hkpEntity ** entities, int numEntities);
+    void removeToiEventsOfEntity(hkpEntity * entity);
+    void handleSimpleToi(hkpWorld * world, hkpToiEvent & event, float maxAllowedPenetration, float minAllowedPenetration);
+    void fireToiEventRemoved(hkpToiEvent & event);
+    void collideEntitiesOfOneIslandContinuous_toiOnly(hkpEntity ** entities, int numEntities, hkpWorld * world, hkpProcessCollisionInput const & processInput, hkPointerMap<unsigned int, hkpEntity *> & entitiesMap);
+    void deleteToiEventsForActiveEntitiesInIsland(hkpSimulationIsland const * island, hkFixedArray<unsigned char> const & entityFlags, hkArray<hkpToiEvent> & toiEvents);
+
+public:
 
     __declspec(align(16)) hkArray<hkpToiEvent> m_toiEvents;
     hkPointerMap<unsigned int, hkpEntity *> m_toiEntities;

@@ -66,6 +66,16 @@ public:
         }
     }
 
+#ifdef HK_CONTINUOUS_SIMULATION_INTERNAL
+    template<typename K, typename V>
+    void addPointerMap(char const * name, hkPointerMap<K, V> const & map)
+    {
+        int used = map.getMemSize();
+        int allocated = getAllocatedSize(map.getMemStart(), used);
+        addChunk(MEMORY_NORMAL, name, map.getMemStart(), used, allocated);
+    }
+#endif
+
     hkClass const * findClassType(hkReferencedObject const * object);
     static int getAllocatedSize(void const * ptr, int size);
     void addNormalChunk(char const * name, void const * ptr, int size, int allocated);

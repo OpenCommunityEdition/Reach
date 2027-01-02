@@ -22,8 +22,16 @@ public:
     struct SolveSingleOutput
     {
         float m_impulse;
-        float m_velocityA;
-        float m_velocityB;
+        union
+        {
+            float m_velocityA;
+            float m_velocityKeyframedA;
+        };
+        union
+        {
+            float m_velocityB;
+            float m_velocityKeyframedB;
+        };
     };
 
     struct SolveSingleOutput2

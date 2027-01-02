@@ -127,5 +127,15 @@ void hkSimpleContactConstraintData_fireCallbacks(
 
 /* ---------- public code */
 
+#ifdef HK_CONTINUOUS_SIMULATION_INTERNAL
+inline hkpContactPointPropertiesStream * hkpSimpleContactConstraintAtom::getContactPointPropertiesStream(int index) const
+{
+    hkContactPoint const * endContactPoint = hkAddByteOffsetConst(getContactPoints(), m_numReservedContactPoints * sizeof(hkContactPoint));
+    hkpContactPointPropertiesStream const * beginningOfProperties = reinterpret_cast<hkpContactPointPropertiesStream const *>(endContactPoint);
+    return const_cast<hkpContactPointPropertiesStream *>(
+        hkAddByteOffsetConst(beginningOfProperties, short(short(index)) * short(short(getContactPointPropertiesStriding()))));
+}
+#endif
+
 #endif // __HKPSIMPLECONTACTCONSTRAINTDATA_H__
 

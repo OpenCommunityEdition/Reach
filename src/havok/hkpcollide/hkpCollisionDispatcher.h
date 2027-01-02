@@ -168,7 +168,12 @@ public:
     enum CollisionQualityLevel
     {
         COLLISION_QUALITY_INVALID = 0,
-        COLLISION_QUALITY_PSI = 1
+        COLLISION_QUALITY_PSI = 1,
+        COLLISION_QUALITY_SIMPLIFIED_TOI = 2,
+        COLLISION_QUALITY_TOI = 3,
+        COLLISION_QUALITY_TOI_HIGHER = 4,
+        COLLISION_QUALITY_TOI_FORCED = 5,
+        COLLISION_QUALITY_CHARACTER = 6
     };
     signed char getCollisionQualityIndex(hkpCollidableQualityType qualityA, hkpCollidableQualityType qualityB);
     struct hkpCollisionQualityInfo * getCollisionQualityInfo(signed char index);

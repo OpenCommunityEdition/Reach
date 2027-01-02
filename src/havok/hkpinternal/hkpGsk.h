@@ -16,6 +16,7 @@
 
 enum hkpGskStatus;
 enum hkResult;
+struct hkpGskOut;
 
 class hkpGsk
 {
@@ -35,10 +36,12 @@ public:
     void init(hkpConvexShape const *, hkpConvexShape const *, hkpGskCache const &);
     hkpGskStatus getClosestFeature(hkpConvexShape const *, hkpConvexShape const *, hkTransform const &, hkVector4 &);
     void checkForChangesAndUpdateCache(hkpGskCache & cache) const;
+    void convertFeatureToClosestDistance(hkVector4 const & closestFeature, hkpGskOut & out);
 
     void exitAndExportCacheImpl(hkpGskCache & cache) const;
 
 protected:
+    friend class hkpGskBaseAgent;
     hkPadSpu<int> m_dimA;
     hkPadSpu<int> m_dimB;
     hkPadSpu<int> m_maxDimA;

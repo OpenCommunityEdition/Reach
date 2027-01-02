@@ -76,11 +76,13 @@ private:
 
 /* ---------- public code */
 
+#ifndef HK_CONTINUOUS_SIMULATION_INTERNAL
 template<typename T>
 inline void hkPadSpu<T>::operator=(T value)
 {
     m_value = value;
 }
+#endif
 
 template<typename T>
 inline T & hkFixedArray<T>::operator[](int i)
@@ -96,6 +98,24 @@ inline T & hkFixedArray<T>::operator[](int i)
 #endif
 #line 82
     HK_ASSERT(0x394e9c6c, i >= 0 && i < m_debugSize);
+#pragma pop_macro("__FILE_HAVOK__")
+    return m_data[i];
+}
+
+template<typename T>
+inline T const & hkFixedArray<T>::operator[](int i) const
+{
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#if defined(HK_SOURCE_ROOT)
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Common/Base/Container/LocalArray/hkLocalBuffer.h"
+#elif defined(HK_LIBRARY_BUILD)
+#define __FILE_HAVOK__ "r:\\depot\\Other\\DevRel\\Clients\\Bungie\\Reach\\700\\700_Release\\Source\\Common/Base/Container/LocalArray/hkLocalBuffer.h"
+#else
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/LocalArray/hkLocalBuffer.h"
+#endif
+#line 89
+    HK_ASSERT(0x264718f3, i >= 0 && i < m_debugSize);
 #pragma pop_macro("__FILE_HAVOK__")
     return m_data[i];
 }

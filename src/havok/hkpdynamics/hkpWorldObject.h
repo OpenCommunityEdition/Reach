@@ -85,6 +85,7 @@ public:
 
     friend class hkpSimulationIsland;
     friend class hkpWorldOperationUtil;
+    friend class hkpWorld;
 
 protected:
     hkpWorldObject(hkpShape const * shape, BroadPhaseType type);
@@ -103,6 +104,8 @@ protected:
 };
 
 /* ---------- prototypes */
+
+hkpWorldObject * hkGetWorldObject(hkpCollidable const * collidable);
 
 /* ---------- globals */
 

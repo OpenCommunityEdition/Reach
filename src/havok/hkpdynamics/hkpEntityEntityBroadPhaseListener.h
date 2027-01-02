@@ -19,6 +19,14 @@ class hkpEntityEntityBroadPhaseListener : public hkReferencedObject, public hkpB
 public:
     explicit hkpEntityEntityBroadPhaseListener(hkpWorld * world);
 
+    static void * operator new(unsigned int nbytes)
+    {
+        extern void HK_ASSERT_OBJECT_SIZE_OK_FUNC(unsigned int size);
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(nbytes);
+        hkpEntityEntityBroadPhaseListener * obj = static_cast<hkpEntityEntityBroadPhaseListener *>(hkMemoryRouter::getInstance().heap().blockAlloc(nbytes));
+        obj->m_memSizeAndFlags = static_cast<unsigned short>(nbytes);
+        return obj;
+    }
     static void operator delete(void * memory)
     {
         hkpEntityEntityBroadPhaseListener * listener = static_cast<hkpEntityEntityBroadPhaseListener *>(memory);

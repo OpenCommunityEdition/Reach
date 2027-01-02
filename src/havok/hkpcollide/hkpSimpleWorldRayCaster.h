@@ -13,6 +13,8 @@
 
 struct hkpWorldRayCastOutput;
 
+#ifndef __HKPBROADPHASECASTCOLLECTOR_DEFINED__
+#define __HKPBROADPHASECASTCOLLECTOR_DEFINED__
 class hkpBroadPhaseCastCollector
 {
 public:
@@ -21,6 +23,10 @@ public:
     virtual float addBroadPhaseHandle(hkpBroadPhaseHandle const * broadPhaseHandle, int castIndex) = 0;
 };
 
+#endif
+
+#ifndef __HKPCASTRAYINPUT_DEFINED__
+#define __HKPCASTRAYINPUT_DEFINED__
 struct hkpBroadPhase::hkpCastRayInput
 {
     hkpCastRayInput();
@@ -32,11 +38,13 @@ struct hkpBroadPhase::hkpCastRayInput
     char const * m_aabbCacheInfo;
 };
 
+#endif
+
 class hkpSimpleWorldRayCaster : public hkpBroadPhaseCastCollector
 {
 public:
-    hkpSimpleWorldRayCaster();
-    virtual ~hkpSimpleWorldRayCaster();
+    hkpSimpleWorldRayCaster() {}
+    virtual ~hkpSimpleWorldRayCaster() {}
 
     void castRay(hkpBroadPhase const & broadPhase, hkpWorldRayCastInput const & input, hkpCollisionFilter const * filter, hkpWorldRayCastOutput & output);
     void castRay(hkpBroadPhase const & broadPhase, hkpWorldRayCastInput const & input, hkpCollisionFilter const * filter, char const * aabbCacheInfo, hkpWorldRayCastOutput & output);

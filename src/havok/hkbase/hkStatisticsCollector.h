@@ -86,6 +86,7 @@ protected:
     friend void hkAgent3Bridge::calcStatistics(hkpAgentEntry *, void *, hkpCollisionInput const &, hkStatisticsCollector *);
 
     friend class hkpConvexListAgent;
+    friend class hkpWorld;
     void const * m_currentObject;
     hkVtableClassRegistry * m_registry;
     bool m_useClassSize;

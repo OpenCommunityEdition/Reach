@@ -23,6 +23,7 @@ class hkpConstraintData : public hkReferencedObject
 public:
     static void * operator new(unsigned int size);
     explicit hkpConstraintData(hkFinishLoadedObjectFlag flag);
+    unsigned long getUserData() const { return m_userData; }
     virtual ~hkpConstraintData();
 
     static void * operator new(unsigned int size, void * storage);

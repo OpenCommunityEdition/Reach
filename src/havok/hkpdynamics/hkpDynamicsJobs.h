@@ -31,16 +31,22 @@ class hkpEntity;
 class hkpBroadPhaseHandlePair;
 struct hkpToiEvent;
 class hkpToiResourceMgr;
+struct hkpProcessCollisionInput;
 struct hkpProcessCollisionOutput;
 class hkpTypedBroadPhaseHandlePair;
 class hkJobThreadPool;
 class hkpContinuousSimulation : public hkpSimulation
 {
 public:
+    hkpContinuousSimulation(hkpWorld * world);
     void collideEntitiesBroadPhaseContinuousFindPairs(hkpEntity ** entities, int numEntities, hkpWorld * world, hkArray<hkpBroadPhaseHandlePair> & newPairs, hkArray<hkpBroadPhaseHandlePair> & deletedPairs);
     void waitForSolverExport(signed char * state);
     void removeAndAddPairs(hkpWorld * world, hkpEntity ** entities, hkArray<hkpBroadPhaseHandlePair> & deletedPairs, hkArray<hkpBroadPhaseHandlePair> & newPairs);
     void addToiEvent(hkpProcessCollisionOutput const & output, hkpAgentNnEntry const & entry);
+    virtual void collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(hkpEntity **, int, hkpProcessCollisionInput const &, void *);
+    virtual void collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly(hkpProcessCollisionInput const &, void *);
+    virtual void simulateToi(hkpWorld *, struct hkpToiEvent &, float, float);
+    virtual void processAgentNnEntries(hkpAgentNnEntry * const *, int, hkpProcessCollisionInput const &, hkpSimulationIsland *, hkBool);
 
     __declspec(align(16)) hkArray<hkpToiEvent> m_toiEvents;
     hkPointerMap<unsigned int, hkpEntity *> m_toiEntities;
@@ -51,6 +57,13 @@ public:
 class hkpMultiThreadedSimulation : public hkpContinuousSimulation
 {
 public:
+    hkpMultiThreadedSimulation(hkpWorld * world);
+    virtual void getMultithreadConfig(struct hkpMultithreadConfig & config);
+    virtual void setMultithreadConfig(struct hkpMultithreadConfig const & config, hkJobQueue * jobQueue);
+    static hkJobQueue::JobStatus processNextJob(hkJobQueue & jobQueue, hkJobQueue::JobQueueEntry & nextJobOut);
+    enum hkpStepResult stepMultithreaded(hkJobQueue * jobQueue, hkJobThreadPool * threadPool, float physicsDeltaTime);
+    enum hkpStepResult stepBeginSt(hkJobQueue * jobQueue, float physicsDeltaTime);
+    enum hkpStepResult finishMtStep(hkJobQueue * jobQueue, hkJobThreadPool * threadPool);
     class MtEntityEntityBroadPhaseListener : public hkpBroadPhaseListener
     {
     public:

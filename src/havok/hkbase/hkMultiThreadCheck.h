@@ -24,7 +24,7 @@ public:
     enum AccessType { HK_ACCESS_IGNORE, HK_ACCESS_RO, HK_ACCESS_RW };
 
     hkMultiThreadCheck();
-    bool isMarkedForReadRecursive();
+    bool isMarkedForReadRecursive() { return static_cast<hkUint32>(MARKED_RO) == m_threadId; }
     void markForRead(ReadMode mode = RECURSIVE);
     void markForWrite();
     void unmarkForRead();
@@ -38,7 +38,7 @@ public:
     void disableChecks();
     void enableChecks();
     bool isCheckingEnabled() const;
-    bool isMarkedForWrite();
+    bool isMarkedForWrite() { return isMarkedForWriteImpl(); }
 
     friend class hkpWorldOperationQueue;
 

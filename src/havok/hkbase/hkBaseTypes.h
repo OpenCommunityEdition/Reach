@@ -30,7 +30,11 @@ class hkHalf
 public:
     operator float() const;
     hkHalf();
-    hkHalf(float const & value);
+    hkHalf(float const & value)
+    {
+        int t = *reinterpret_cast<int const *>(&value);
+        m_value = static_cast<short>(t >> 16);
+    }
     hkHalf & operator=(float const & value);
 
 private:

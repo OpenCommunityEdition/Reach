@@ -46,6 +46,8 @@ struct hkpShapeRayCastCommand
 
 struct hkpWorldRayCastCommand
 {
+    enum { MAXIMUM_RESULTS_CAPACITY = 32 };
+
     hkpWorldRayCastCommand();
     hkpWorldRayCastInput m_rayInput;
     hkpWorldRayCastOutput * m_results;
@@ -81,7 +83,14 @@ struct hkpRayCastQueryJob : public hkJob
     };
 
 protected:
-    hkpRayCastQueryJob(JobSubType subType, hkUint16 size);
+    hkpRayCastQueryJob(JobSubType subType, hkUint16 size)
+        : hkJob(HK_JOB_TYPE_RAYCAST_QUERY, subType, size, HK_JOB_SPU_TYPE_DISABLED)
+        , m_semaphore(HK_NULL)
+        , m_jobDoneFlag(HK_NULL)
+    {
+        m_jobSpuType = HK_JOB_SPU_TYPE_ENABLED;
+        m_jobHeader = HK_NULL;
+    }
 
 public:
     __declspec(align(16)) hkSemaphore * m_semaphore;
@@ -117,6 +126,8 @@ struct hkpWorldRayCastJob
     : public hkpRayCastQueryJob
 {
 public:
+    enum { MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK = 64 };
+
     hkpWorldRayCastJob(hkpProcessCollisionInput const * input, hkpCollisionQueryJobHeader * jobHeader,
         hkpWorldRayCastCommand const * commandArray, int numCommands, hkpBroadPhase const * broadPhase,
         hkSemaphore * semaphore, int numCommandsPerTask = 64);
@@ -319,3 +330,39 @@ inline hkpKdTreeBuildDistributedJob::hkpKdTreeBuildDistributedJob(hkpCollisionQu
 
 #endif // __HKPRAYCASTQUERYJOBS_H__
 
+
+inline hkpWorldRayCastJob::hkpWorldRayCastJob(hkpProcessCollisionInput const * input, hkpCollisionQueryJobHeader * jobHeader,
+    hkpWorldRayCastCommand const * commandArray, int numCommands, hkpBroadPhase const * broadPhase,
+    hkSemaphore * semaphore, int numCommandsPerTask)
+    : hkpRayCastQueryJob(RAYCAST_QUERY_WORLD_RAYCAST, sizeof(hkpWorldRayCastJob))
+{
+    do { if (!(jobHeader && ((hkUlong)jobHeader & 0xf) == 0)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "jobHeader && ((hkUlong)jobHeader & 0xf) == 0" << "\n"; ostr << "jobHeader has to be set and be 16 byte aligned."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf236152), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/RayCastQuery/hkpRayCastQueryJobs.inl", 117)) { __debugbreak(); } } } while (0);
+    do { if (!((numCommands == 0) || (commandArray && ((hkUlong)commandArray & 0xf)) == 0)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "(numCommands == 0) || (commandArray && ((hkUlong)commandArray & 0xf)) == 0" << "\n"; ostr << "commandArray has to be set and 16 byte aligned."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf3647f7), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/RayCastQuery/hkpRayCastQueryJobs.inl", 120)) { __debugbreak(); } } } while (0);
+    do { if (!(numCommandsPerTask > 0 && numCommandsPerTask <= MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "numCommandsPerTask > 0 && numCommandsPerTask <= MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK" << "\n"; ostr << "numCommandsPerTask has to be > 0 and <= " << MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK << "."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf3647fd), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/RayCastQuery/hkpRayCastQueryJobs.inl", 121)) { __debugbreak(); } } } while (0);
+
+    for (int i = 0; i < numCommands; i++)
+    {
+        hkpWorldRayCastCommand const * command = &commandArray[i];
+        do { if (!(command->m_results && ((hkUlong)command->m_results & 0xf) == 0)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "command->m_results && ((hkUlong)command->m_results & 0xf) == 0" << "\n"; ostr << "hkpWorldRayCastCommand::m_results has to be set and 16 byte aligned."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf3647fe), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/RayCastQuery/hkpRayCastQueryJobs.inl", 129)) { __debugbreak(); } } } while (0);
+        do { if (!(command->m_resultsCapacity > 0 && command->m_resultsCapacity <= hkpWorldRayCastCommand::MAXIMUM_RESULTS_CAPACITY)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "command->m_resultsCapacity > 0 && command->m_resultsCapacity <= hkpWorldRayCastCommand::MAXIMUM_RESULTS_CAPACITY" << "\n"; ostr << "hkpWorldRayCastCommand::m_resultsCapacity has to be > 0 and <= " << hkpWorldRayCastCommand::MAXIMUM_RESULTS_CAPACITY << "."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf3638e2), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/RayCastQuery/hkpRayCastQueryJobs.inl", 131)) { __debugbreak(); } } } while (0);
+    }
+
+    if (numCommands > 1)
+    {
+        do { if (!(commandArray[0].m_results != commandArray[1].m_results)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "commandArray[0].m_results != commandArray[1].m_results" << "\n"; ostr << "You are not allowed to re-use the same results buffer for two different query commands."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf253412), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/RayCastQuery/hkpRayCastQueryJobs.inl", 140)) { __debugbreak(); } } } while (0);
+    }
+
+    m_collisionInput = input;
+    m_jobHeader = jobHeader;
+    m_numCommandsPerTask = numCommandsPerTask;
+    m_semaphore = semaphore;
+    m_commandArray = commandArray;
+    m_numCommands = numCommands;
+    m_broadPhase = broadPhase;
+    m_jobHeader->m_openJobs = numCommands == 0 ? 1 : ((numCommands - 1) / numCommandsPerTask) + 1;
+    m_kdTree = HK_NULL;
+    m_aabbTree = HK_NULL;
+    m_extraTree = HK_NULL;
+    m_rayBundleThreshold = HK_NULL;
+    m_useRayBundles = 0;
+}

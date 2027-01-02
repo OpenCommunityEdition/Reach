@@ -56,6 +56,7 @@ namespace hkAgent3
 
 #include "havok/hkbase/hkMemoryRouter.h"
 #include "havok/hkbase/hkVector4.h"
+#include <float.h>
 
 __declspec(align(16))
 struct hkpCollisionQualityInfo
@@ -84,6 +85,7 @@ struct hkpCollisionQualityInfo
 class hkpCollisionDispatcher : public hkReferencedObject
 {
 public:
+    friend class hkpWorld;
     typedef void (*GetClosestPointsFunc)(hkpCdBody const &, hkpCdBody const &, hkpCollisionInput const &, hkpCdPointCollector &);
     GetClosestPointsFunc getGetClosestPointsFunc(hkpShapeType typeA, hkpShapeType typeB) const;
     struct AgentFuncs
@@ -170,6 +172,7 @@ public:
 
     struct InitCollisionQualityInfo
     {
+        InitCollisionQualityInfo() {}
         float m_gravityLength;
         float m_collisionTolerance;
         float m_minDeltaTime;
@@ -204,6 +207,14 @@ public:
 
     hkpCollisionDispatcher(CreateAgentFunc createNullAgent, hkpContactMgrFactory * factory);
     virtual ~hkpCollisionDispatcher();
+    static void * operator new(unsigned int nbytes)
+    {
+        extern void HK_ASSERT_OBJECT_SIZE_OK_FUNC(unsigned int size);
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(nbytes);
+        hkpCollisionDispatcher * obj = static_cast<hkpCollisionDispatcher *>(hkMemoryRouter::getInstance().heap().blockAlloc(nbytes));
+        obj->m_memSizeAndFlags = static_cast<unsigned short>(nbytes);
+        return obj;
+    }
     static void operator delete(void * object);
     virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
     void initCollisionQualityInfo(InitCollisionQualityInfo & info);
@@ -313,7 +324,25 @@ struct hkpCollisionInput
 
 __declspec(align(16)) struct hkpCollisionAgentConfig
 {
-    hkpCollisionAgentConfig();
+    static void * operator new(unsigned int nbytes)
+    {
+        if (nbytes != sizeof(hkpCollisionAgentConfig) && hkSingleton<hkError>::getInstance().message(
+                hkError::MESSAGE_ASSERT, 0x6c787b7f, "nbytes == sizeof(hkpCollisionAgentConfig)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Agent/hkpCollisionAgentConfig.h", 19))
+        {
+            __debugbreak();
+        }
+        void * p = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return p;
+    }
+    static void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpCollisionAgentConfig));
+        }
+    }
+    hkpCollisionAgentConfig() : m_iterativeLinearCastEarlyOutDistance(0.01f), m_iterativeLinearCastMaxIterations(20) {}
 
     float m_iterativeLinearCastEarlyOutDistance;
     int m_iterativeLinearCastMaxIterations;
@@ -321,7 +350,7 @@ __declspec(align(16)) struct hkpCollisionAgentConfig
 
 struct hkpLinearCastCollisionInput : public hkpCollisionInput
 {
-    hkpLinearCastCollisionInput();
+    hkpLinearCastCollisionInput() : m_maxExtraPenetration(FLT_EPSILON) {}
     void set(struct hkpProcessCollisionInput const & input);
     void setPathAndTolerance(hkVector4 const & path, float tolerance);
 
@@ -337,7 +366,25 @@ struct hkpCollisionQualityInfo;
 
 struct hkpProcessCollisionInput : public hkpCollisionInput
 {
-    hkpProcessCollisionInput();
+    static void * operator new(unsigned int nbytes)
+    {
+        if (nbytes != sizeof(hkpProcessCollisionInput) && hkSingleton<hkError>::getInstance().message(
+                hkError::MESSAGE_ASSERT, 0x6c787b7f, "nbytes == sizeof(hkpProcessCollisionInput)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Agent/hkpProcessCollisionInput.h", 27))
+        {
+            __debugbreak();
+        }
+        void * p = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return p;
+    }
+    static void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpProcessCollisionInput));
+        }
+    }
+    hkpProcessCollisionInput() : m_spareAgentSector(HK_NULL) {}
     hkpProcessCollisionInput(hkpProcessCollisionInput const & other);
     hkpProcessCollisionInput & operator=(hkpProcessCollisionInput const & other);
     ~hkpProcessCollisionInput();

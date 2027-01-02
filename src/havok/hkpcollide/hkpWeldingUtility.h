@@ -42,6 +42,7 @@ public:
     };
     static SinCosTableEntry m_sinCosTable[];
     static void calcSnapVectorOneSided(hkVector4 const & normal, hkVector4 const & edge, int code, WeldingType type, hkVector4 & result);
+    static void initWeldingTable(float snapCollisionToConvexEdgeThreshold, float snapCollisionToConcaveEdgeThreshold);
     static void calcSnapVector(hkVector4 const & normal, hkVector4 const & edge, int code, SectorType sector, hkVector4 & result);
 
     static hkClass const & staticClass();

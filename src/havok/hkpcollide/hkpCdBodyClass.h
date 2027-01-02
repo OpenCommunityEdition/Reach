@@ -17,7 +17,7 @@ class hkpShape;
 class hkpCdBody
 {
 public:
-    void setMotionState(class hkMotionState const * state);
+    void setMotionState(class hkMotionState const * state) { m_motion = state; }
     hkpCdBody(hkpShape const * shape, class hkTransform const * transform);
 
     class hkTransform const & getTransform() const;

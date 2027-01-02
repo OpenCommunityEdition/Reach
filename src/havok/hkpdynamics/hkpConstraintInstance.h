@@ -111,6 +111,8 @@ public:
     void setName(char const * name);
     hkpConstraintOwner * getOwner() const;
     void setOwner(hkpConstraintOwner * owner);
+    void setFixedRigidBodyPointersToZero(hkpWorld * world);
+    void pointNullsToFixedRigidBody();
     class hkpSimulationIsland * getSimulationIsland();
     virtual ~hkpConstraintInstance();
     virtual void entityAddedCallback(hkpEntity * entity);
@@ -122,6 +124,7 @@ public:
         return TYPE_NORMAL;
     }
 
+    void setUserData(unsigned long data) { m_userData = data; }
     hkpConstraintData const * getData() const;
     hkBool isConstrainedToWorld() const;
     hkpConstraintInstance * clone(hkpEntity * bodyA, hkpEntity * bodyB, CloningMode mode = CLONE_INSTANCES_ONLY) const;

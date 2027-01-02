@@ -78,7 +78,7 @@ public:
     explicit hkpConstraintAtom(hkFinishLoadedObjectFlag flag) {}
 
     AtomType getType() const { return m_type; }
-    int isModifierType() const;
+    int isModifierType() const { return m_type >= TYPE_MODIFIER_SOFT_CONTACT ? 1 : 0; }
 
     hkEnum<AtomType, unsigned short> m_type;
 };

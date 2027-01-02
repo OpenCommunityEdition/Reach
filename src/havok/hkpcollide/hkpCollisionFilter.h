@@ -9,6 +9,7 @@
 /* ---------- definitions */
 
 #include "havok/hkbase/hkReferencedObject.h"
+#include "havok/hkbase/hkMemoryRouter.h"
 
 class hkpCollidable;
 class hkpCdBody;
@@ -76,6 +77,14 @@ public:
     hkpCollisionFilter();
     explicit hkpCollisionFilter(hkFinishLoadedObjectFlag flag);
     virtual ~hkpCollisionFilter();
+    static void * operator new(unsigned int size)
+    {
+        extern void HK_ASSERT_OBJECT_SIZE_OK_FUNC(unsigned int size);
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+        hkReferencedObject * obj = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(size)));
+        obj->m_memSizeAndFlags = static_cast<unsigned short>(size);
+        return obj;
+    }
     static void operator delete(void * memory);
     using hkpCollidableCollidableFilter::isCollisionEnabled;
     using hkpShapeCollectionFilter::isCollisionEnabled;
@@ -96,6 +105,7 @@ public:
 struct hkpShapeRayCastInput
 {
     hkpShapeRayCastInput();
+
     hkVector4 m_from;
     hkVector4 m_to;
     unsigned int m_filterInfo;

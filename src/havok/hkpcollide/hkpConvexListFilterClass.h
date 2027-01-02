@@ -25,6 +25,9 @@ public:
         TREAT_CONVEX_LIST_AS_CONVEX
     };
 
+protected:
+    hkpConvexListFilter() {}
+public:
     explicit hkpConvexListFilter(hkFinishLoadedObjectFlag flag)
         : hkReferencedObject(flag)
     {
@@ -35,6 +38,14 @@ public:
         return storage;
     }
 
+    static void * operator new(unsigned int nbytes)
+    {
+        extern void HK_ASSERT_OBJECT_SIZE_OK_FUNC(unsigned int size);
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(nbytes);
+        hkpConvexListFilter * obj = static_cast<hkpConvexListFilter *>(hkMemoryRouter::getInstance().heap().blockAlloc(nbytes));
+        obj->m_memSizeAndFlags = static_cast<unsigned short>(nbytes);
+        return obj;
+    }
     static void operator delete(void * object)
     {
         hkReferencedObject * referenced = static_cast<hkReferencedObject *>(object);

@@ -25,6 +25,7 @@ public:
 
     static void * operator new(unsigned int size);
     hkpWorld * getWorld() { return m_world; }
+    void setWorld(hkpWorld * world) { m_world = world; }
     hkpSimulationIsland * getSimulationIsland() { return m_island; }
     void setSimulationIsland(hkpSimulationIsland * island) { m_island = island; }
 

@@ -23,7 +23,18 @@ public:
         hkHalf m_maxRotSqrd[2];
     };
 
-    void setTauAndDamping(float tau, float damping);
+    void setTauAndDamping(float tau, float damping)
+    {
+        m_tau = tau;
+        m_frictionTau = 0.5f * tau;
+        m_damping = damping;
+        m_dampDivTau = damping / tau;
+        m_dampDivFrictionTau = damping / m_frictionTau;
+        m_tauDivDamp = tau / damping;
+        m_frictionTauDivDamp = m_frictionTau / damping;
+        m_integrateVelocityFactor.setAll3(m_tauDivDamp);
+        m_invIntegrateVelocityFactor.setAll3(m_dampDivTau);
+    }
     void incrementDeactivationFlags();
 
     float m_one;

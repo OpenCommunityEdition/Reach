@@ -6,6 +6,7 @@
 
 #include "havok/hkbase/hkBaseTypes.h"
 #include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkError.h"
 #include "havok/hkbase/hkArrayUtil.h"
 #include "havok/hkbase/hkArrayInline.h"
 #include "havok/hkbase/hkPadSpuInline.h"
@@ -61,7 +62,21 @@ enum hkJobSpuType
 struct hkJob
 {
     inline hkJob() {}
-    hkJob(hkJobType type, unsigned char subType, unsigned short size, hkJobSpuType spuType = HK_JOB_SPU_TYPE_DISABLED);
+    hkJob(hkJobType type, unsigned int subType, unsigned short size, hkJobSpuType spuType = HK_JOB_SPU_TYPE_DISABLED)
+        : m_jobSubType(static_cast<unsigned char>(subType))
+        , m_jobType(type)
+        , m_jobSpuType(spuType)
+        , m_size(size)
+        , m_threadAffinity(-1)
+    {
+        if (!(size <= 128))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x1c5baaa7, "size <= hkJobQueue::JOB_QUEUE_ENTRY_SIZE", "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Thread/JobQueue/hkJobQueue.inl", 16))
+            {
+                __debugbreak();
+            }
+        }
+    }
 
     unsigned char m_jobSubType;
     hkEnum<hkJobType, unsigned char> m_jobType;
@@ -207,8 +222,28 @@ public:
         PopJobFunc m_popJobFunc;
         FinishJobFunc m_finishJobFunc;
 
-        void initProcessJobFuncs(JobFunc * funcs, int count);
-        void registerProcessJobFunc(unsigned char subtype, JobFunc func);
+        void initProcessJobFuncs(JobFunc * processJobFuncs, int numProcessJobFuncs)
+        {
+            m_processJobFuncs = processJobFuncs;
+            m_numProcessJobFuncs = numProcessJobFuncs;
+        }
+        void registerProcessJobFunc(unsigned char jobId, JobFunc func)
+        {
+            if (!((jobId & 0xff) < m_numProcessJobFuncs))
+            {
+                char buf[512];
+                hkErrStream stream(buf, 512);
+                stream << "(jobId & 0xff) < m_numProcessJobFuncs" << "\n";
+                stream << " Job ID out of range for registerd function table";
+                if (hkSingleton<hkError>::getInstance().message(
+                        hkError::MESSAGE_ASSERT, 0x543e432e, buf,
+                        "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Thread/JobQueue/hkJobQueue.h", 252))
+                {
+                    __debugbreak();
+                }
+            }
+            m_processJobFuncs[(jobId & 0xff)] = func;
+        }
     };
 
     void registerJobHandler(hkJobType type, hkJobHandlerFuncs funcs);

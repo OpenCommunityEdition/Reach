@@ -48,7 +48,15 @@ class hkpSimulationIsland
     : public hkpConstraintOwner
 {
 public:
-    static void * operator new(unsigned int size);
+    friend class hkpWorld;
+    static void * operator new(unsigned int nbytes)
+    {
+        extern void HK_ASSERT_OBJECT_SIZE_OK_FUNC(unsigned int size);
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(nbytes);
+        hkpSimulationIsland * island = static_cast<hkpSimulationIsland *>(hkMemoryRouter::getInstance().heap().blockAlloc(nbytes));
+        island->m_memSizeAndFlags = static_cast<unsigned short>(nbytes);
+        return island;
+    }
     static void operator delete(void * p)
     {
         hkpSimulationIsland * island = static_cast<hkpSimulationIsland *>(p);
@@ -79,11 +87,13 @@ protected:
 
 public:
 
-    hkBool isFixed() const;
+    hkBool isFixed() const { return m_storageIndex == 0xffff; }
     void markForWrite();
-    void unmarkForWrite();
+    void unmarkForWrite() { m_multiThreadCheck.unmarkForWrite(); }
     hkMultiThreadCheck & getMultiThreadCheck() const;
-    hkpWorld * getWorld();
+    hkArray<hkpAction *> const & getActions() const { return m_actions; }
+    int getMemUsageForIntegration();
+    hkpWorld * getWorld() { return m_world; }
     int getStorageIndex();
     friend class hkpWorldOperationUtil;
     void markAllEntitiesReadOnly() const;

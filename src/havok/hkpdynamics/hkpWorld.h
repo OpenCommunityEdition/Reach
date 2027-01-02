@@ -91,6 +91,19 @@ enum hkpUpdateCollectionFilterMode
 };
 
 class hkpPhysicsSystem;
+class hkJobQueue;
+class hkJobThreadPool;
+class hkSemaphore;
+class hkpBodyOperation;
+class hkpConstraintData;
+class hkpCdBodyPairCollector;
+struct hkpMultithreadConfig;
+struct hkpWorldRayCastOutput;
+struct hkpWorldRayCastCommand;
+struct hkpWorldLinearCastCommand;
+struct hkpCollisionInput;
+enum hkpStepResult;
+namespace hkWorldOperation { class UserCallback; }
 
 class hkpWorld : public hkReferencedObject
 {
@@ -171,7 +184,7 @@ public:
     void blockExecutingPendingOperations(hkBool block);
     void allowCriticalOperations(hkBool allow);
     void unlockCriticalOperations();
-    void attemptToExecutePendingOperations(bool execute);
+    void attemptToExecutePendingOperations(bool execute = false);
     void queueOperation(hkWorldOperation::BaseOperation const & operation);
     void reenableCollisionBetweenEntityPair(hkpEntity * a, hkpEntity * b);
 
@@ -191,6 +204,86 @@ public:
     void unlock();
     void lockReadOnly();
     void unlockReadOnly();
+    virtual ~hkpWorld();
+    virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
+    static void operator delete(void * p);
+
+    enum ReintegrationRecollideMode
+    {
+        RR_MODE_REINTEGRATE = 1,
+        RR_MODE_RECOLLIDE_BROADPHASE = 2,
+        RR_MODE_RECOLLIDE_NARROWPHASE = 4,
+        RR_MODE_ALL = 7
+    };
+
+    enum CachedAabbUpdate
+    {
+        SHIFT_BROADPHASE_UPDATE_ENTITY_AABBS,
+        SHIFT_BROADPHASE_IGNORE_ENTITY_AABBS
+    };
+
+    enum MtAccessChecking
+    {
+        MT_ACCESS_CHECKING_ENABLED = 0,
+        MT_ACCESS_CHECKING_DISABLED = 1
+    };
+
+    static hkBool m_forceMultithreadedSimulation;
+
+    void removeAll();
+    void reintegrateAndRecollideEntities(hkpEntity ** entityBatch, int numEntities, ReintegrationRecollideMode mode);
+    hkpConstraintInstance * createAndAddConstraintInstance(hkpRigidBody * bodyA, hkpRigidBody * bodyB, hkpConstraintData * constraintData);
+    void removePhysicsSystem(hkpPhysicsSystem const * sys);
+    void setGravity(hkVector4 const & gravity);
+    void addWorldPostCollideListener(hkpWorldPostCollideListener * worldListener);
+    void removeWorldPostCollideListener(hkpWorldPostCollideListener * worldListener);
+    void addWorldPostIntegrateListener(hkpWorldPostIntegrateListener * worldListener);
+    void removeWorldPostIntegrateListener(hkpWorldPostIntegrateListener * worldListener);
+    void addIslandPostCollideListener(hkpIslandPostCollideListener * worldListener);
+    void removeIslandPostCollideListener(hkpIslandPostCollideListener * worldListener);
+    void addIslandPostIntegrateListener(hkpIslandPostIntegrateListener * worldListener);
+    void removeIslandPostIntegrateListener(hkpIslandPostIntegrateListener * worldListener);
+    void addContactImpulseLimitBreachedListener(hkpContactImpulseLimitBreachedListener * worldListener);
+    void removeContactImpulseLimitBreachedListener(hkpContactImpulseLimitBreachedListener * worldListener);
+    float getCurrentPsiTime() const;
+    hkpStepResult stepDeltaTime(float physicsDeltaTime);
+    hkpStepResult integrate(float physicsDeltaTime);
+    hkpStepResult collide();
+    hkpStepResult advanceTime();
+    void setFrameTimeMarker(float frameDeltaTime);
+    bool isSimulationAtMarker() const;
+    bool isSimulationAtPsi() const;
+    static void registerWithJobQueue(hkJobQueue * jobQueue);
+    hkpStepResult stepMultithreaded(hkJobQueue * jobQueue, hkJobThreadPool * threadPool, float physicsDeltaTime);
+    hkpStepResult initMtStep(hkJobQueue * jobQueue, float physicsDeltaTime);
+    hkpStepResult finishMtStep(hkJobQueue * jobQueue, hkJobThreadPool * threadPool);
+    void getMultithreadConfig(hkpMultithreadConfig & config);
+    void setMultithreadConfig(hkpMultithreadConfig const & config, hkJobQueue * jobQueue);
+    void setCompressedMeshShapeOnSpu(hkJobQueue * jobQueue, hkBool enable);
+    void setMemoryWatchDog(hkWorldMemoryAvailableWatchDog * watchDog);
+    void shiftBroadPhase(hkVector4 const & shiftDistance, hkVector4 & effectiveShiftDistanceOut, CachedAabbUpdate aabbUpdate);
+    void setCollisionFilter(hkpCollisionFilter * filter, hkBool updateWorld, hkpUpdateCollisionFilterOnWorldMode mode, hkpUpdateCollectionFilterMode collectionMode);
+    void checkAccessGetActiveSimulationIslands() const;
+    void setBroadPhaseBorder(hkpBroadPhaseBorder * bpb);
+    hkpBroadPhaseBorder * getBroadPhaseBorder() const;
+    void castRay(hkpWorldRayCastInput const & input, hkpWorldRayCastOutput & output) const;
+    void castRayMt(hkpWorldRayCastCommand * commandArray, int numCommands, hkJobQueue * jobQueue, hkJobThreadPool * threadPool, hkSemaphore * semaphore, int numCommandsPerTask) const;
+    void getClosestPoints(hkpCollidable const * collA, hkpCollisionInput const & input, hkpCdPointCollector & output) const;
+    void getPenetrations(hkpCollidable const * collA, hkpCollisionInput const & input, hkpCdBodyPairCollector & output) const;
+    void linearCastMt(hkpWorldLinearCastCommand * commandArray, int numCommands, hkJobQueue * jobQueue, hkJobThreadPool * threadPool, hkSemaphore * semaphore, int numCommandsPerTask) const;
+    void addBodyOperation(hkpRigidBody * body, hkpBodyOperation * operation, int priority, int executionState);
+    hkWorldOperation::UserCallback * queueCallback(hkWorldOperation::UserCallback * callback, hkUlong userData);
+    void findInitialContactPoints(hkpEntity ** entities, int numEntities);
+    void findInitialContactPointsOfAllEntities();
+    bool checkUnmarked();
+    void markTreeDirty();
+    void updateKdTree(hkJobQueue * jobQueue, hkJobThreadPool * threadPool);
+    void setMultithreadedAccessChecking(MtAccessChecking accessChecking);
+    MtAccessChecking getMultithreadedAccessChecking() const;
+private:
+    void internal_executePendingOperations();
+    void internal_executePendingBodyOperations();
+public:
     void lockIslandForConstraintUpdate(hkpSimulationIsland * island);
     void unlockIslandForConstraintUpdate(hkpSimulationIsland * island);
 

@@ -35,6 +35,14 @@ public:
     }
 
     hkpAabbTreeWorldManager(hkpWorld * world, hkpWorldCinfo::TreeUpdateType updateType, float rebuildRate);
+    static void * operator new(unsigned int nbytes)
+    {
+        extern void HK_ASSERT_OBJECT_SIZE_OK_FUNC(unsigned int size);
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(nbytes);
+        hkpAabbTreeWorldManager * obj = static_cast<hkpAabbTreeWorldManager *>(hkMemoryRouter::getInstance().heap().blockAlloc(nbytes));
+        obj->m_memSizeAndFlags = static_cast<unsigned short>(nbytes);
+        return obj;
+    }
     virtual ~hkpAabbTreeWorldManager();
 
     void reset();

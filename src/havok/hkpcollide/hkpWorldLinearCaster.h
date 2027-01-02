@@ -26,6 +26,8 @@ struct hkpBroadPhase::hkpCastAabbInput
     char * m_aabbCacheInfo;
 };
 
+#ifndef __HKPBROADPHASECASTCOLLECTOR_DEFINED__
+#define __HKPBROADPHASECASTCOLLECTOR_DEFINED__
 class hkpBroadPhaseCastCollector
 {
 public:
@@ -35,10 +37,13 @@ public:
 protected:
     virtual float addBroadPhaseHandle(hkpBroadPhaseHandle const * broadphaseHandle, int castIndex) = 0;
 };
+#endif
 
 class hkpWorldLinearCaster : public hkpBroadPhaseCastCollector
 {
 public:
+    virtual ~hkpWorldLinearCaster() {}
+
     void linearCast(hkpBroadPhase const & broadphase, hkpCollidable const * collA,
         hkpLinearCastInput const & input, hkpCollidableCollidableFilter const * filter,
         hkpCollisionInput const & collisionInput, hkpCollisionAgentConfig * config,

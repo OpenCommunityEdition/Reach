@@ -146,6 +146,7 @@ extern "C" void hkAgentNnMachine_WarpTimeInAgent(hkpAgentNnEntry * entry, float 
     struct hkpCollisionInput const & input);
 extern "C" void hkAgentNnMachine_ProcessAgent(hkpAgentNnEntry * entry, hkpProcessCollisionInput const & input,
     hkpProcessCollisionOutput & output, hkpContactMgr * mgr);
+extern "C" void hkAgentNnMachine_UpdateShapeCollectionFilter(hkpAgentNnEntry * entry, hkpCollisionInput const & input, class hkpConstraintOwner & owner);
 
 /* ---------- globals */
 

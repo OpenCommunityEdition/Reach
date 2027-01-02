@@ -69,6 +69,8 @@ public:
     void setAll(hkSimdReal const & value);
     void _setTransformedPos(hkTransform const & transform, hkVector4 const & position);
     void setAll(float value);
+    int allLessThan3(hkVector4 const & other) const;
+    void setW(hkVector4 const & value);
     void setMax4(hkVector4 const & a, hkVector4 const & b);
     void setMin4(hkVector4 const & a, hkVector4 const & b);
     void setCross(hkVector4 const & a, hkVector4 const & b);

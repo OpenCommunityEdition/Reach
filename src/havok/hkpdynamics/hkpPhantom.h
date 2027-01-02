@@ -24,6 +24,7 @@ enum hkpPhantomType;
 class hkpPhantom : public hkpWorldObject
 {
 public:
+    friend class hkpWorld;
     static void * operator new(unsigned int size);
     hkReferencedObject const * iMustBeDerivedFromReferencedObject() const { return this; }
     static void * operator new(unsigned int, void * storage)

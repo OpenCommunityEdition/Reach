@@ -13,6 +13,7 @@
 class hkpDefaultConvexListFilter : public hkpConvexListFilter
 {
 public:
+    hkpDefaultConvexListFilter() {}
     static hkClass const & staticClass();
 
     explicit hkpDefaultConvexListFilter(hkFinishLoadedObjectFlag flag)

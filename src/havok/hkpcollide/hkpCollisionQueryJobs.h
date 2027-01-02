@@ -51,7 +51,14 @@ struct hkpCollisionQueryJob : public hkJob
     void atomicIncrementAndReleaseSemaphore() const;
 
 protected:
-    hkpCollisionQueryJob(JobSubType subType, unsigned short size);
+    hkpCollisionQueryJob(JobSubType subType, unsigned short size)
+        : hkJob(HK_JOB_TYPE_COLLISION_QUERY, subType, size, HK_JOB_SPU_TYPE_DISABLED)
+        , m_semaphore(HK_NULL)
+        , m_jobDoneFlag(HK_NULL)
+    {
+        m_jobHeader = HK_NULL;
+        m_collisionInput = HK_NULL;
+    }
 };
 
 class hkpMoppPrimitiveInfo;
@@ -216,6 +223,17 @@ struct hkpWorldLinearCastJob
     : public hkpCollisionQueryJob
 {
 public:
+    enum { MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK = 64 };
+
+    inline hkpWorldLinearCastJob(
+        hkpProcessCollisionInput const * input,
+        hkpCollisionQueryJobHeader * jobHeader,
+        hkpWorldLinearCastCommand const * commandArray,
+        int numCommands,
+        hkpBroadPhase const * broadPhase,
+        hkSemaphore * semaphore,
+        int numCommandsPerTask = MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK);
+
     void setRunsOnSpuOrPpu();
 
     int m_numCommandsPerTask;
@@ -291,6 +309,46 @@ public:
 /* ---------- globals */
 
 /* ---------- public code */
+
+inline hkpWorldLinearCastJob::hkpWorldLinearCastJob(
+    hkpProcessCollisionInput const * input,
+    hkpCollisionQueryJobHeader * jobHeader,
+    hkpWorldLinearCastCommand const * commandArray,
+    int numCommands,
+    hkpBroadPhase const * broadPhase,
+    hkSemaphore * semaphore,
+    int numCommandsPerTask)
+    : hkpCollisionQueryJob(WORLD_LINEAR_CAST, sizeof(hkpWorldLinearCastJob))
+{
+    do { if (!(jobHeader && ((hkUlong)jobHeader & 0xf) == 0)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "jobHeader && ((hkUlong)jobHeader & 0xf) == 0" << "\n"; ostr << "jobHeader has to be set and be 16 byte aligned."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf736152), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/CollisionQuery/hkpCollisionQueryJobs.inl", 152)) { __debugbreak(); } } } while (0);
+    do { if (!(numCommands > 0)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "numCommands > 0" << "\n"; ostr << "numCommands has to be > 0."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf7647f6), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/CollisionQuery/hkpCollisionQueryJobs.inl", 153)) { __debugbreak(); } } } while (0);
+    do { if (!(commandArray && ((hkUlong)commandArray & 0xf) == 0)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "commandArray && ((hkUlong)commandArray & 0xf) == 0" << "\n"; ostr << "commandArray has to be set and 16 byte aligned."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf7647f7), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/CollisionQuery/hkpCollisionQueryJobs.inl", 154)) { __debugbreak(); } } } while (0);
+    do { if (!(numCommandsPerTask > 0 && numCommandsPerTask <= MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "numCommandsPerTask > 0 && numCommandsPerTask <= MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK" << "\n"; ostr << "numCommandsPerTask has to be > 0 and <= " << MAXIMUM_NUMBER_OF_COMMANDS_PER_TASK << "."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf7647f8), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/CollisionQuery/hkpCollisionQueryJobs.inl", 155)) { __debugbreak(); } } } while (0);
+
+    for (int i = 0; i < numCommands; ++i)
+    {
+        hkpWorldLinearCastCommand const * command = &commandArray[i];
+        do { if (!(command->m_results && ((hkUlong)command->m_results & 0xf) == 0)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "command->m_results && ((hkUlong)command->m_results & 0xf) == 0" << "\n"; ostr << "hkpWorldLinearCastCommand::m_results has to be set and 16 byte aligned."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf7647f9), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/CollisionQuery/hkpCollisionQueryJobs.inl", 162)) { __debugbreak(); } } } while (0);
+        do { if (!(command->m_resultsCapacity > 0 && command->m_resultsCapacity <= hkpWorldLinearCastCommand::MAXIMUM_RESULTS_CAPACITY)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "command->m_resultsCapacity > 0 && command->m_resultsCapacity <= hkpWorldLinearCastCommand::MAXIMUM_RESULTS_CAPACITY" << "\n"; ostr << "hkpWorldLinearCastCommand::m_resultsCapacity has to be > 0 and <= " << hkpWorldLinearCastCommand::MAXIMUM_RESULTS_CAPACITY << "."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf7647fb), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/CollisionQuery/hkpCollisionQueryJobs.inl", 164)) { __debugbreak(); } } } while (0);
+    }
+
+    if (numCommands > 1)
+    {
+        do { if (!(commandArray[0].m_results != commandArray[1].m_results)) { char buf[512]; hkErrStream ostr(buf, sizeof(buf)); ostr << "commandArray[0].m_results != commandArray[1].m_results" << "\n"; ostr << "You are not allowed to re-use the same results buffer for two different query commands."; if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, static_cast<int>(0xaf253414), buf, "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Collide/Query/Multithreaded/CollisionQuery/hkpCollisionQueryJobs.inl", 188)) { __debugbreak(); } } } while (0);
+    }
+
+    m_collisionInput = input;
+    m_jobHeader = jobHeader;
+    m_numCommandsPerTask = numCommandsPerTask;
+    m_semaphore = semaphore;
+    m_commandArray = commandArray;
+    m_numCommands = numCommands;
+    m_broadPhase = broadPhase;
+    m_jobHeader->m_openJobs = ((numCommands - 1) / numCommandsPerTask) + 1;
+    m_aabbTree = HK_NULL;
+    m_aabbTree16 = HK_NULL;
+    m_kdTree = HK_NULL;
+}
 
 #endif // __HKPCOLLISIONQUERYJOBS_H__
 

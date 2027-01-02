@@ -30,9 +30,10 @@ public:
     float m_internalSolverData;
 };
 
-class hkpConstraintQueryIn
+class hkpConstraintQueryStepInfo
 {
 public:
+    hkpConstraintQueryStepInfo() {}
     hkPadSpu<float> m_invSubStepDeltaTime;
     hkPadSpu<float> m_microStepDeltaTime;
     hkPadSpu<float> m_invMicroStepDeltaTime;
@@ -43,8 +44,12 @@ public:
     hkPadSpu<float> m_rhsFactor;
     hkPadSpu<float> m_virtualMassFactor;
     hkPadSpu<float> m_tau;
-    hkPadSpu<float> m_damping;
-    hkPadSpu<float> m_frictionRhsFactor;
+};
+
+class hkpConstraintQueryIn : public hkpConstraintQueryStepInfo
+{
+public:
+    hkpConstraintQueryIn() {}
     __declspec(align(16))
     hkPadSpu<hkpVelocityAccumulator const *> m_bodyA;
     hkPadSpu<hkpVelocityAccumulator const *> m_bodyB;

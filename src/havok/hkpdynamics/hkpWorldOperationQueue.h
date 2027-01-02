@@ -269,6 +269,7 @@ namespace hkWorldOperation
         hkpEntity ** m_entities;
         hkUint16 m_numEntities;
         hkUint8 m_mode;
+        hkEnum<hkpEntityActivation, unsigned char> m_activation;
     };
 
     struct SetRigidBodyPositionAndRotation : public BaseOperation
@@ -420,6 +421,24 @@ struct hkpDebugInfoOnPendingOperationQueues
 class hkpWorldOperationQueue
 {
 public:
+    static void * operator new(unsigned int nbytes)
+    {
+        if (nbytes != sizeof(hkpWorldOperationQueue) && hkSingleton<hkError>::getInstance().message(
+                hkError::MESSAGE_ASSERT, 0x6c787b7f, "nbytes == sizeof(hkpWorldOperationQueue)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/Dynamics/World/Util/hkpWorldOperationQueue.h", 458))
+        {
+            __debugbreak();
+        }
+        void * p = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return p;
+    }
+    static void operator delete(void * p)
+    {
+        if (p)
+        {
+            hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkpWorldOperationQueue));
+        }
+    }
     explicit hkpWorldOperationQueue(hkpWorld * world);
     ~hkpWorldOperationQueue();
 

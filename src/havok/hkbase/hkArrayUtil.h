@@ -308,6 +308,13 @@ public:
         return m_data[m_size - 1];
     }
 
+    inline T const & back() const
+    {
+#line 35
+        HK_ASSERT(0x6e984e36, m_size);
+        return m_data[m_size - 1];
+    }
+
     inline void popBack(int numToRemove = 1)
     {
 #line 283

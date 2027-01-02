@@ -27,6 +27,7 @@ public:
     struct hkpCastRayInput;
     struct hkpCastAabbInput;
 
+    static hkpBroadPhase * (*m_defaultCreationFunction)(hkVector4 const &, hkVector4 const &, int);
     hkpBroadPhase();
     virtual ~hkpBroadPhase();
     static void operator delete(void * object);
@@ -61,8 +62,9 @@ public:
     void lock();
     void unlock();
     void enableMultiThreading(int spinCount);
-    void markForRead() const;
-    void unmarkForRead() const;
+    hkMultiThreadCheck & getMultiThreadCheck() { return m_multiThreadCheck; }
+    void markForRead() const { const_cast<hkMultiThreadCheck &>(m_multiThreadCheck).markForRead(hkMultiThreadCheck::RECURSIVE); }
+    void unmarkForRead() const { const_cast<hkMultiThreadCheck &>(m_multiThreadCheck).unmarkForRead(); }
     void markForWrite() { m_multiThreadCheck.markForWrite(); }
     void unmarkForWrite() { m_multiThreadCheck.unmarkForWrite(); }
 

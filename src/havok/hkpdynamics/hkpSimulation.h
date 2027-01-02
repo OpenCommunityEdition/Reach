@@ -20,6 +20,7 @@ enum hkpStepResult;
 
 class hkpSimulation : public hkReferencedObject
 {
+    friend class hkpWorld;
 public:
     enum FindContacts
     {
@@ -69,8 +70,11 @@ protected:
 public:
     virtual void warpTime(float) {}
 
-    float getCurrentTime();
-    float getCurrentPsiTime();
+    float getCurrentTime() { return m_currentTime; }
+    float getCurrentPsiTime() { return m_currentPsiTime; }
+    void setFrameTimeMarker(float frameDeltaTime);
+    bool isSimulationAtMarker();
+    bool isSimulationAtPsi() const;
     void setCurrentTime(float time) { m_currentTime = time; }
     void setCurrentPsiTime(float time) { m_currentPsiTime = time; }
     float getSimulateUntilTime() { return m_simulateUntilTime; }

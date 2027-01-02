@@ -1,0 +1,4556 @@
+{
+  "cluster": "hkpWorld",
+  "description": "havok/hkpdynamics/hkpWorld.cpp (642 functions, 115848 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpWorld.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkArrayUtil.h",
+    "src/havok/hkbase/hkBaseTypes.h",
+    "src/havok/hkbase/hkJobQueue.h",
+    "src/havok/hkbase/hkMultiThreadCheck.h",
+    "src/havok/hkbase/hkSmallArray.h",
+    "src/havok/hkbase/hkStatisticsCollector.h",
+    "src/havok/hkbase/hkStepInfo.h",
+    "src/havok/hkbase/hkVector4.h",
+    "src/havok/hkpcollide/hkpAgentNnMachine.h",
+    "src/havok/hkpcollide/hkpBroadPhase.h",
+    "src/havok/hkpcollide/hkpBroadPhaseListener.h",
+    "src/havok/hkpcollide/hkpCdBodyClass.h",
+    "src/havok/hkpcollide/hkpCollisionDispatcher.h",
+    "src/havok/hkpcollide/hkpCollisionFilter.h",
+    "src/havok/hkpcollide/hkpCollisionQueryJobs.h",
+    "src/havok/hkpcollide/hkpContactMgrFactory.h",
+    "src/havok/hkpcollide/hkpConvexListFilterClass.h",
+    "src/havok/hkpcollide/hkpDefaultConvexListFilter.h",
+    "src/havok/hkpcollide/hkpNullCollisionFilter.h",
+    "src/havok/hkpcollide/hkpRayCastQueryJobs.h",
+    "src/havok/hkpcollide/hkpSimpleWorldRayCaster.h",
+    "src/havok/hkpcollide/hkpTypedBroadPhaseDispatcher.h",
+    "src/havok/hkpcollide/hkpWeldingUtility.h",
+    "src/havok/hkpcollide/hkpWorldLinearCaster.h",
+    "src/havok/hkpcollide/hkpWorldRayCaster.h",
+    "src/havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpChainBuildJacobian.h",
+    "src/havok/hkpconstraintsolver/hkpSolverInfo.h",
+    "src/havok/hkpdynamics/hkpAabbTreeWorldManager.h",
+    "src/havok/hkpdynamics/hkpActionClass.h",
+    "src/havok/hkpdynamics/hkpBroadPhaseBorder.h",
+    "src/havok/hkpdynamics/hkpBroadPhaseBorderListener.h",
+    "src/havok/hkpdynamics/hkpConstraintAtom.h",
+    "src/havok/hkpdynamics/hkpConstraintData.h",
+    "src/havok/hkpdynamics/hkpConstraintInstance.h",
+    "src/havok/hkpdynamics/hkpCpuFireJacobianSetupCallbackJob.h",
+    "src/havok/hkpdynamics/hkpDynamicsJobs.h",
+    "src/havok/hkpdynamics/hkpEntityEntityBroadPhaseListener.h",
+    "src/havok/hkpdynamics/hkpKdTreeWorldManager.h",
+    "src/havok/hkpdynamics/hkpMultithreadConfig.h",
+    "src/havok/hkpdynamics/hkpMultithreadedSimulation.h",
+    "src/havok/hkpdynamics/hkpNullContactMgr.h",
+    "src/havok/hkpdynamics/hkpNullContactMgrFactory.h",
+    "src/havok/hkpdynamics/hkpPhantom.h",
+    "src/havok/hkpdynamics/hkpPhantomBroadPhaseListener.h",
+    "src/havok/hkpdynamics/hkpReportContactMgr.h",
+    "src/havok/hkpdynamics/hkpSimulation.h",
+    "src/havok/hkpdynamics/hkpSimulationIsland.h",
+    "src/havok/hkpdynamics/hkpWorld.h",
+    "src/havok/hkpdynamics/hkpWorldObject.h",
+    "src/havok/hkpdynamics/hkpWorldOperationQueue.h"
+  ],
+  "functions": [
+    {
+      "name": "??0hkpMultithreadConfig@@QAA@XZ",
+      "symbol": "??0hkpMultithreadConfig@@QAA@XZ",
+      "rva": "0x84017f28",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpWorld@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpWorld@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84017f40",
+      "size_bytes": 464,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeAll@hkpWorld@@QAAXXZ",
+      "symbol": "?removeAll@hkpWorld@@QAAXXZ",
+      "rva": "0x84018110",
+      "size_bytes": 704,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1hkpWorld@@UAA@XZ",
+      "symbol": "??1hkpWorld@@UAA@XZ",
+      "rva": "0x840183d0",
+      "size_bytes": 1672,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?updateCollisionFilterOnWorld@hkpWorld@@QAAXW4hkpUpdateCollisionFilterOnWorldMode@@W4hkpUpdateCollectionFilterMode@@@Z",
+      "symbol": "?updateCollisionFilterOnWorld@hkpWorld@@QAAXW4hkpUpdateCollisionFilterOnWorldMode@@W4hkpUpdateCollectionFilterMode@@@Z",
+      "rva": "0x84018a58",
+      "size_bytes": 1568,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?updateCollisionFilterOnPhantom@hkpWorld@@QAAXPAVhkpPhantom@@W4hkpUpdateCollectionFilterMode@@@Z",
+      "symbol": "?updateCollisionFilterOnPhantom@hkpWorld@@QAAXPAVhkpPhantom@@W4hkpUpdateCollectionFilterMode@@@Z",
+      "rva": "0x84019078",
+      "size_bytes": 1156,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?hkWorld_updateFilterOnSinglePhantom@@YAXPAVhkpPhantom@@PAVhkpCollidable@@PAVhkpCollisionFilter@@@Z",
+      "symbol": "?hkWorld_updateFilterOnSinglePhantom@@YAXPAVhkpPhantom@@PAVhkpCollidable@@PAVhkpCollisionFilter@@@Z",
+      "rva": "0x84019500",
+      "size_bytes": 480,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?reenableCollisionBetweenEntityPair@hkpWorld@@QAAXPAVhkpEntity@@0@Z",
+      "symbol": "?reenableCollisionBetweenEntityPair@hkpWorld@@QAAXPAVhkpEntity@@0@Z",
+      "rva": "0x840196e0",
+      "size_bytes": 612,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?updateCollisionFilterOnEntity@hkpWorld@@QAAXPAVhkpEntity@@W4hkpUpdateCollisionFilterOnEntityMode@@W4hkpUpdateCollectionFilterMode@@@Z",
+      "symbol": "?updateCollisionFilterOnEntity@hkpWorld@@QAAXPAVhkpEntity@@W4hkpUpdateCollisionFilterOnEntityMode@@W4hkpUpdateCollectionFilterMode@@@Z",
+      "rva": "0x84019948",
+      "size_bytes": 2188,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?reintegrateAndRecollideEntities@hkpWorld@@QAAXPAPAVhkpEntity@@HW4ReintegrationRecollideMode@1@@Z",
+      "symbol": "?reintegrateAndRecollideEntities@hkpWorld@@QAAXPAPAVhkpEntity@@HW4ReintegrationRecollideMode@1@@Z",
+      "rva": "0x8401a1d8",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addEntity@hkpWorld@@QAAPAVhkpEntity@@PAV2@W4hkpEntityActivation@@@Z",
+      "symbol": "?addEntity@hkpWorld@@QAAPAVhkpEntity@@PAV2@W4hkpEntityActivation@@@Z",
+      "rva": "0x8401a2a0",
+      "size_bytes": 1148,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addEntityBatch@hkpWorld@@QAAXPBQAVhkpEntity@@HW4hkpEntityActivation@@@Z",
+      "symbol": "?addEntityBatch@hkpWorld@@QAAXPBQAVhkpEntity@@HW4hkpEntityActivation@@@Z",
+      "rva": "0x8401a720",
+      "size_bytes": 2448,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeEntity@hkpWorld@@QAA?AVhkBool@@PAVhkpEntity@@@Z",
+      "symbol": "?removeEntity@hkpWorld@@QAA?AVhkBool@@PAVhkpEntity@@@Z",
+      "rva": "0x8401b0b0",
+      "size_bytes": 1104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeEntityBatch@hkpWorld@@QAAXPBQAVhkpEntity@@H@Z",
+      "symbol": "?removeEntityBatch@hkpWorld@@QAAXPBQAVhkpEntity@@H@Z",
+      "rva": "0x8401b500",
+      "size_bytes": 1536,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?activateRegion@hkpWorld@@QAAXABVhkAabb@@@Z",
+      "symbol": "?activateRegion@hkpWorld@@QAAXABVhkAabb@@@Z",
+      "rva": "0x8401bb00",
+      "size_bytes": 472,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addConstraint@hkpWorld@@QAAPAVhkpConstraintInstance@@PAV2@@Z",
+      "symbol": "?addConstraint@hkpWorld@@QAAPAVhkpConstraintInstance@@PAV2@@Z",
+      "rva": "0x8401bcd8",
+      "size_bytes": 1816,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?warnIfConstrainedDynamicBodiesCanCollide@@YAXPBVhkpConstraintInstance@@VhkBool@@1@Z",
+      "symbol": "?warnIfConstrainedDynamicBodiesCanCollide@@YAXPBVhkpConstraintInstance@@VhkBool@@1@Z",
+      "rva": "0x8401c3f0",
+      "size_bytes": 756,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?constrainedDynamicBodiesCanCollide@@YA_NPBVhkpWorld@@PBVhkpConstraintInstance@@@Z",
+      "symbol": "?constrainedDynamicBodiesCanCollide@@YA_NPBVhkpWorld@@PBVhkpConstraintInstance@@@Z",
+      "rva": "0x8401c6e8",
+      "size_bytes": 456,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?createAndAddConstraintInstance@hkpWorld@@QAAPAVhkpConstraintInstance@@PAVhkpRigidBody@@0PAVhkpConstraintData@@@Z",
+      "symbol": "?createAndAddConstraintInstance@hkpWorld@@QAAPAVhkpConstraintInstance@@PAVhkpRigidBody@@0PAVhkpConstraintData@@@Z",
+      "rva": "0x8401c8b0",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeConstraint@hkpWorld@@QAA?AVhkBool@@PAVhkpConstraintInstance@@@Z",
+      "symbol": "?removeConstraint@hkpWorld@@QAA?AVhkBool@@PAVhkpConstraintInstance@@@Z",
+      "rva": "0x8401c948",
+      "size_bytes": 668,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addAction@hkpWorld@@QAAPAVhkpAction@@PAV2@@Z",
+      "symbol": "?addAction@hkpWorld@@QAAPAVhkpAction@@PAV2@@Z",
+      "rva": "0x8401cbe8",
+      "size_bytes": 1028,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeAction@hkpWorld@@QAAXPAVhkpAction@@@Z",
+      "symbol": "?removeAction@hkpWorld@@QAAXPAVhkpAction@@@Z",
+      "rva": "0x8401cff0",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeActionImmediately@hkpWorld@@QAAXPAVhkpAction@@@Z",
+      "symbol": "?removeActionImmediately@hkpWorld@@QAAXPAVhkpAction@@@Z",
+      "rva": "0x8401d118",
+      "size_bytes": 840,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?attachActionToEntity@hkpWorld@@QAAXPAVhkpAction@@PAVhkpEntity@@@Z",
+      "symbol": "?attachActionToEntity@hkpWorld@@QAAXPAVhkpAction@@PAVhkpEntity@@@Z",
+      "rva": "0x8401d460",
+      "size_bytes": 788,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?detachActionFromEntity@hkpWorld@@QAAXPAVhkpAction@@PAVhkpEntity@@@Z",
+      "symbol": "?detachActionFromEntity@hkpWorld@@QAAXPAVhkpAction@@PAVhkpEntity@@@Z",
+      "rva": "0x8401d778",
+      "size_bytes": 1204,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addPhantom@hkpWorld@@QAAPAVhkpPhantom@@PAV2@@Z",
+      "symbol": "?addPhantom@hkpWorld@@QAAPAVhkpPhantom@@PAV2@@Z",
+      "rva": "0x8401dc30",
+      "size_bytes": 588,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addPhantomBatch@hkpWorld@@QAAXPBQAVhkpPhantom@@H@Z",
+      "symbol": "?addPhantomBatch@hkpWorld@@QAAXPBQAVhkpPhantom@@H@Z",
+      "rva": "0x8401de80",
+      "size_bytes": 984,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removePhantom@hkpWorld@@QAAXPAVhkpPhantom@@@Z",
+      "symbol": "?removePhantom@hkpWorld@@QAAXPAVhkpPhantom@@@Z",
+      "rva": "0x8401e258",
+      "size_bytes": 588,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removePhantomBatch@hkpWorld@@QAAXPBQAVhkpPhantom@@H@Z",
+      "symbol": "?removePhantomBatch@hkpWorld@@QAAXPBQAVhkpPhantom@@H@Z",
+      "rva": "0x8401e4a8",
+      "size_bytes": 888,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addPhysicsSystem@hkpWorld@@QAAXPBVhkpPhysicsSystem@@@Z",
+      "symbol": "?addPhysicsSystem@hkpWorld@@QAAXPBVhkpPhysicsSystem@@@Z",
+      "rva": "0x8401e820",
+      "size_bytes": 1292,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removePhysicsSystem@hkpWorld@@QAAXPBVhkpPhysicsSystem@@@Z",
+      "symbol": "?removePhysicsSystem@hkpWorld@@QAAXPBVhkpPhysicsSystem@@@Z",
+      "rva": "0x8401ed30",
+      "size_bytes": 828,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setGravity@hkpWorld@@QAAXABVhkVector4@@@Z",
+      "symbol": "?setGravity@hkpWorld@@QAAXABVhkVector4@@@Z",
+      "rva": "0x8401f070",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addActionListener@hkpWorld@@QAAXPAVhkpActionListener@@@Z",
+      "symbol": "?addActionListener@hkpWorld@@QAAXPAVhkpActionListener@@@Z",
+      "rva": "0x8401f0c0",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeActionListener@hkpWorld@@QAAXPAVhkpActionListener@@@Z",
+      "symbol": "?removeActionListener@hkpWorld@@QAAXPAVhkpActionListener@@@Z",
+      "rva": "0x8401f1c8",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addConstraintListener@hkpWorld@@QAAXPAVhkpConstraintListener@@@Z",
+      "symbol": "?addConstraintListener@hkpWorld@@QAAXPAVhkpConstraintListener@@@Z",
+      "rva": "0x8401f2e0",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeConstraintListener@hkpWorld@@QAAXPAVhkpConstraintListener@@@Z",
+      "symbol": "?removeConstraintListener@hkpWorld@@QAAXPAVhkpConstraintListener@@@Z",
+      "rva": "0x8401f3e8",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addEntityListener@hkpWorld@@QAAXPAVhkpEntityListener@@@Z",
+      "symbol": "?addEntityListener@hkpWorld@@QAAXPAVhkpEntityListener@@@Z",
+      "rva": "0x8401f500",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeEntityListener@hkpWorld@@QAAXPAVhkpEntityListener@@@Z",
+      "symbol": "?removeEntityListener@hkpWorld@@QAAXPAVhkpEntityListener@@@Z",
+      "rva": "0x8401f608",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addPhantomListener@hkpWorld@@QAAXPAVhkpPhantomListener@@@Z",
+      "symbol": "?addPhantomListener@hkpWorld@@QAAXPAVhkpPhantomListener@@@Z",
+      "rva": "0x8401f720",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removePhantomListener@hkpWorld@@QAAXPAVhkpPhantomListener@@@Z",
+      "symbol": "?removePhantomListener@hkpWorld@@QAAXPAVhkpPhantomListener@@@Z",
+      "rva": "0x8401f828",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addIslandActivationListener@hkpWorld@@QAAXPAVhkpIslandActivationListener@@@Z",
+      "symbol": "?addIslandActivationListener@hkpWorld@@QAAXPAVhkpIslandActivationListener@@@Z",
+      "rva": "0x8401f940",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeIslandActivationListener@hkpWorld@@QAAXPAVhkpIslandActivationListener@@@Z",
+      "symbol": "?removeIslandActivationListener@hkpWorld@@QAAXPAVhkpIslandActivationListener@@@Z",
+      "rva": "0x8401fa48",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addWorldPostCollideListener@hkpWorld@@QAAXPAVhkpWorldPostCollideListener@@@Z",
+      "symbol": "?addWorldPostCollideListener@hkpWorld@@QAAXPAVhkpWorldPostCollideListener@@@Z",
+      "rva": "0x8401fb60",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeWorldPostCollideListener@hkpWorld@@QAAXPAVhkpWorldPostCollideListener@@@Z",
+      "symbol": "?removeWorldPostCollideListener@hkpWorld@@QAAXPAVhkpWorldPostCollideListener@@@Z",
+      "rva": "0x8401fc68",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addWorldPostSimulationListener@hkpWorld@@QAAXPAVhkpWorldPostSimulationListener@@@Z",
+      "symbol": "?addWorldPostSimulationListener@hkpWorld@@QAAXPAVhkpWorldPostSimulationListener@@@Z",
+      "rva": "0x8401fd80",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeWorldPostSimulationListener@hkpWorld@@QAAXPAVhkpWorldPostSimulationListener@@@Z",
+      "symbol": "?removeWorldPostSimulationListener@hkpWorld@@QAAXPAVhkpWorldPostSimulationListener@@@Z",
+      "rva": "0x8401fe88",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addWorldPostIntegrateListener@hkpWorld@@QAAXPAVhkpWorldPostIntegrateListener@@@Z",
+      "symbol": "?addWorldPostIntegrateListener@hkpWorld@@QAAXPAVhkpWorldPostIntegrateListener@@@Z",
+      "rva": "0x8401ffa0",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeWorldPostIntegrateListener@hkpWorld@@QAAXPAVhkpWorldPostIntegrateListener@@@Z",
+      "symbol": "?removeWorldPostIntegrateListener@hkpWorld@@QAAXPAVhkpWorldPostIntegrateListener@@@Z",
+      "rva": "0x840200a8",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addIslandPostCollideListener@hkpWorld@@QAAXPAVhkpIslandPostCollideListener@@@Z",
+      "symbol": "?addIslandPostCollideListener@hkpWorld@@QAAXPAVhkpIslandPostCollideListener@@@Z",
+      "rva": "0x840201c0",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeIslandPostCollideListener@hkpWorld@@QAAXPAVhkpIslandPostCollideListener@@@Z",
+      "symbol": "?removeIslandPostCollideListener@hkpWorld@@QAAXPAVhkpIslandPostCollideListener@@@Z",
+      "rva": "0x840202c8",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addIslandPostIntegrateListener@hkpWorld@@QAAXPAVhkpIslandPostIntegrateListener@@@Z",
+      "symbol": "?addIslandPostIntegrateListener@hkpWorld@@QAAXPAVhkpIslandPostIntegrateListener@@@Z",
+      "rva": "0x840203e0",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeIslandPostIntegrateListener@hkpWorld@@QAAXPAVhkpIslandPostIntegrateListener@@@Z",
+      "symbol": "?removeIslandPostIntegrateListener@hkpWorld@@QAAXPAVhkpIslandPostIntegrateListener@@@Z",
+      "rva": "0x840204e8",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addContactListener@hkpWorld@@QAAXPAVhkpContactListener@@@Z",
+      "symbol": "?addContactListener@hkpWorld@@QAAXPAVhkpContactListener@@@Z",
+      "rva": "0x84020600",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeContactListener@hkpWorld@@QAAXPAVhkpContactListener@@@Z",
+      "symbol": "?removeContactListener@hkpWorld@@QAAXPAVhkpContactListener@@@Z",
+      "rva": "0x84020708",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addWorldDeletionListener@hkpWorld@@QAAXPAVhkpWorldDeletionListener@@@Z",
+      "symbol": "?addWorldDeletionListener@hkpWorld@@QAAXPAVhkpWorldDeletionListener@@@Z",
+      "rva": "0x84020820",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeWorldDeletionListener@hkpWorld@@QAAXPAVhkpWorldDeletionListener@@@Z",
+      "symbol": "?removeWorldDeletionListener@hkpWorld@@QAAXPAVhkpWorldDeletionListener@@@Z",
+      "rva": "0x84020928",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addContactImpulseLimitBreachedListener@hkpWorld@@QAAXPAVhkpContactImpulseLimitBreachedListener@@@Z",
+      "symbol": "?addContactImpulseLimitBreachedListener@hkpWorld@@QAAXPAVhkpContactImpulseLimitBreachedListener@@@Z",
+      "rva": "0x84020a40",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeContactImpulseLimitBreachedListener@hkpWorld@@QAAXPAVhkpContactImpulseLimitBreachedListener@@@Z",
+      "symbol": "?removeContactImpulseLimitBreachedListener@hkpWorld@@QAAXPAVhkpContactImpulseLimitBreachedListener@@@Z",
+      "rva": "0x84020b48",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCurrentTime@hkpWorld@@QBAMXZ",
+      "symbol": "?getCurrentTime@hkpWorld@@QBAMXZ",
+      "rva": "0x84020c60",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCurrentPsiTime@hkpWorld@@QBAMXZ",
+      "symbol": "?getCurrentPsiTime@hkpWorld@@QBAMXZ",
+      "rva": "0x84020ca8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?stepDeltaTime@hkpWorld@@QAA?AW4hkpStepResult@@M@Z",
+      "symbol": "?stepDeltaTime@hkpWorld@@QAA?AW4hkpStepResult@@M@Z",
+      "rva": "0x84020cf0",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?integrate@hkpWorld@@QAA?AW4hkpStepResult@@M@Z",
+      "symbol": "?integrate@hkpWorld@@QAA?AW4hkpStepResult@@M@Z",
+      "rva": "0x84020da0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?collide@hkpWorld@@QAA?AW4hkpStepResult@@XZ",
+      "symbol": "?collide@hkpWorld@@QAA?AW4hkpStepResult@@XZ",
+      "rva": "0x84020e00",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?advanceTime@hkpWorld@@QAA?AW4hkpStepResult@@XZ",
+      "symbol": "?advanceTime@hkpWorld@@QAA?AW4hkpStepResult@@XZ",
+      "rva": "0x84020e58",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setFrameTimeMarker@hkpWorld@@QAAXM@Z",
+      "symbol": "?setFrameTimeMarker@hkpWorld@@QAAXM@Z",
+      "rva": "0x84020eb0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?isSimulationAtMarker@hkpWorld@@QBA_NXZ",
+      "symbol": "?isSimulationAtMarker@hkpWorld@@QBA_NXZ",
+      "rva": "0x84020ee8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?isSimulationAtPsi@hkpWorld@@QBA_NXZ",
+      "symbol": "?isSimulationAtPsi@hkpWorld@@QBA_NXZ",
+      "rva": "0x84020f18",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?registerWithJobQueue@hkpWorld@@SAXPAVhkJobQueue@@@Z",
+      "symbol": "?registerWithJobQueue@hkpWorld@@SAXPAVhkJobQueue@@@Z",
+      "rva": "0x84020f48",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?stepMultithreaded@hkpWorld@@QAA?AW4hkpStepResult@@PAVhkJobQueue@@PAVhkJobThreadPool@@M@Z",
+      "symbol": "?stepMultithreaded@hkpWorld@@QAA?AW4hkpStepResult@@PAVhkJobQueue@@PAVhkJobThreadPool@@M@Z",
+      "rva": "0x84021038",
+      "size_bytes": 172,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?initMtStep@hkpWorld@@QAA?AW4hkpStepResult@@PAVhkJobQueue@@M@Z",
+      "symbol": "?initMtStep@hkpWorld@@QAA?AW4hkpStepResult@@PAVhkJobQueue@@M@Z",
+      "rva": "0x840210e8",
+      "size_bytes": 292,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?finishMtStep@hkpWorld@@QAA?AW4hkpStepResult@@PAVhkJobQueue@@PAVhkJobThreadPool@@@Z",
+      "symbol": "?finishMtStep@hkpWorld@@QAA?AW4hkpStepResult@@PAVhkJobQueue@@PAVhkJobThreadPool@@@Z",
+      "rva": "0x84021210",
+      "size_bytes": 360,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getMultithreadConfig@hkpWorld@@QAAXAAUhkpMultithreadConfig@@@Z",
+      "symbol": "?getMultithreadConfig@hkpWorld@@QAAXAAUhkpMultithreadConfig@@@Z",
+      "rva": "0x84021378",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setMultithreadConfig@hkpWorld@@QAAXABUhkpMultithreadConfig@@PAVhkJobQueue@@@Z",
+      "symbol": "?setMultithreadConfig@hkpWorld@@QAAXABUhkpMultithreadConfig@@PAVhkJobQueue@@@Z",
+      "rva": "0x84021480",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setCompressedMeshShapeOnSpu@hkpWorld@@QAAXPAVhkJobQueue@@VhkBool@@@Z",
+      "symbol": "?setCompressedMeshShapeOnSpu@hkpWorld@@QAAXPAVhkJobQueue@@VhkBool@@@Z",
+      "rva": "0x84021590",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpWorld@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpWorld@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x840215b0",
+      "size_bytes": 1916,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?checkDeterminismOfIslandBroadPhase@hkpWorld@@QAAXPBVhkpSimulationIsland@@@Z",
+      "symbol": "?checkDeterminismOfIslandBroadPhase@hkpWorld@@QAAXPBVhkpSimulationIsland@@@Z",
+      "rva": "0x84021d30",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?checkDeterminism@hkpWorld@@QAAXXZ",
+      "symbol": "?checkDeterminism@hkpWorld@@QAAXXZ",
+      "rva": "0x84021d40",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCinfo@hkpWorld@@QBAXAAVhkpWorldCinfo@@@Z",
+      "symbol": "?getCinfo@hkpWorld@@QBAXAAVhkpWorldCinfo@@@Z",
+      "rva": "0x84021d48",
+      "size_bytes": 1092,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getMemoryWatchDog@hkpWorld@@QBAPAVhkWorldMemoryAvailableWatchDog@@XZ",
+      "symbol": "?getMemoryWatchDog@hkpWorld@@QBAPAVhkWorldMemoryAvailableWatchDog@@XZ",
+      "rva": "0x84022190",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setMemoryWatchDog@hkpWorld@@QAAXPAVhkWorldMemoryAvailableWatchDog@@@Z",
+      "symbol": "?setMemoryWatchDog@hkpWorld@@QAAXPAVhkWorldMemoryAvailableWatchDog@@@Z",
+      "rva": "0x840221d8",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpWorld@@QAA@ABVhkpWorldCinfo@@I@Z",
+      "symbol": "??0hkpWorld@@QAA@ABVhkpWorldCinfo@@I@Z",
+      "rva": "0x84022228",
+      "size_bytes": 8536,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?hkWorld_setupContactMgrFactories@@YAXPAVhkpWorld@@PAVhkpCollisionDispatcher@@@Z",
+      "symbol": "?hkWorld_setupContactMgrFactories@@YAXPAVhkpWorld@@PAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x84024380",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?shiftBroadPhase@hkpWorld@@QAAXABVhkVector4@@AAV2@W4CachedAabbUpdate@1@@Z",
+      "symbol": "?shiftBroadPhase@hkpWorld@@QAAXABVhkVector4@@AAV2@W4CachedAabbUpdate@1@@Z",
+      "rva": "0x840244a0",
+      "size_bytes": 1704,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setCollisionFilter@hkpWorld@@QAAXPAVhkpCollisionFilter@@VhkBool@@W4hkpUpdateCollisionFilterOnWorldMode@@W4hkpUpdateCollectionFilterMode@@@Z",
+      "symbol": "?setCollisionFilter@hkpWorld@@QAAXPAVhkpCollisionFilter@@VhkBool@@W4hkpUpdateCollisionFilterOnWorldMode@@W4hkpUpdateCollectionFilterMode@@@Z",
+      "rva": "0x84024b48",
+      "size_bytes": 384,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?checkAccessGetActiveSimulationIslands@hkpWorld@@QBAXXZ",
+      "symbol": "?checkAccessGetActiveSimulationIslands@hkpWorld@@QBAXXZ",
+      "rva": "0x84024cc8",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setBroadPhaseBorder@hkpWorld@@QAAXPAVhkpBroadPhaseBorder@@@Z",
+      "symbol": "?setBroadPhaseBorder@hkpWorld@@QAAXPAVhkpBroadPhaseBorder@@@Z",
+      "rva": "0x84024da8",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getBroadPhaseBorder@hkpWorld@@QBAPAVhkpBroadPhaseBorder@@XZ",
+      "symbol": "?getBroadPhaseBorder@hkpWorld@@QBAPAVhkpBroadPhaseBorder@@XZ",
+      "rva": "0x84024e48",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?castRay@hkpWorld@@QBAXABUhkpWorldRayCastInput@@AAVhkpRayHitCollector@@@Z",
+      "symbol": "?castRay@hkpWorld@@QBAXABUhkpWorldRayCastInput@@AAVhkpRayHitCollector@@@Z",
+      "rva": "0x84024e90",
+      "size_bytes": 592,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?castRay@hkpWorld@@QBAXABUhkpWorldRayCastInput@@AAUhkpWorldRayCastOutput@@@Z",
+      "symbol": "?castRay@hkpWorld@@QBAXABUhkpWorldRayCastInput@@AAUhkpWorldRayCastOutput@@@Z",
+      "rva": "0x840250e0",
+      "size_bytes": 592,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?castRayMt@hkpWorld@@QBAXPAUhkpWorldRayCastCommand@@HPAVhkJobQueue@@PAVhkJobThreadPool@@PAVhkSemaphore@@H@Z",
+      "symbol": "?castRayMt@hkpWorld@@QBAXPAUhkpWorldRayCastCommand@@HPAVhkJobQueue@@PAVhkJobThreadPool@@PAVhkSemaphore@@H@Z",
+      "rva": "0x84025330",
+      "size_bytes": 584,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getClosestPoints@hkpWorld@@QBAXPBVhkpCollidable@@ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "symbol": "?getClosestPoints@hkpWorld@@QBAXPBVhkpCollidable@@ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z",
+      "rva": "0x84025578",
+      "size_bytes": 836,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getPenetrations@hkpWorld@@QBAXPBVhkpCollidable@@ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "symbol": "?getPenetrations@hkpWorld@@QBAXPBVhkpCollidable@@ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z",
+      "rva": "0x840258c0",
+      "size_bytes": 880,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?linearCast@hkpWorld@@QBAXPBVhkpCollidable@@ABUhkpLinearCastInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "symbol": "?linearCast@hkpWorld@@QBAXPBVhkpCollidable@@ABUhkpLinearCastInput@@AAVhkpCdPointCollector@@PAV4@@Z",
+      "rva": "0x84025c30",
+      "size_bytes": 780,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?linearCastMt@hkpWorld@@QBAXPAUhkpWorldLinearCastCommand@@HPAVhkJobQueue@@PAVhkJobThreadPool@@PAVhkSemaphore@@H@Z",
+      "symbol": "?linearCastMt@hkpWorld@@QBAXPAUhkpWorldLinearCastCommand@@HPAVhkJobQueue@@PAVhkJobThreadPool@@PAVhkSemaphore@@H@Z",
+      "rva": "0x84025f40",
+      "size_bytes": 492,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getWorldAsOneSystem@hkpWorld@@QBAPAVhkpPhysicsSystem@@XZ",
+      "symbol": "?getWorldAsOneSystem@hkpWorld@@QBAPAVhkpPhysicsSystem@@XZ",
+      "rva": "0x84026130",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?enumerateAllEntitiesInWorld@@YAXPBVhkpWorld@@PAVhkpPhysicsSystem@@@Z",
+      "symbol": "?enumerateAllEntitiesInWorld@@YAXPBVhkpWorld@@PAVhkpPhysicsSystem@@@Z",
+      "rva": "0x840261d8",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?enumerateAllInactiveEntitiesInWorld@@YA?AVhkBool@@PBVhkpWorld@@PAVhkpPhysicsSystem@@@Z",
+      "symbol": "?enumerateAllInactiveEntitiesInWorld@@YA?AVhkBool@@PBVhkpWorld@@PAVhkpPhysicsSystem@@@Z",
+      "rva": "0x84026228",
+      "size_bytes": 476,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?enumerateAllActiveEntitiesInWorld@@YA?AVhkBool@@PBVhkpWorld@@PAVhkpPhysicsSystem@@@Z",
+      "symbol": "?enumerateAllActiveEntitiesInWorld@@YA?AVhkBool@@PBVhkpWorld@@PAVhkpPhysicsSystem@@@Z",
+      "rva": "0x84026408",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?enumerateAllConstraintsInWorld@@YAXPBVhkpWorld@@PAVhkpPhysicsSystem@@@Z",
+      "symbol": "?enumerateAllConstraintsInWorld@@YAXPBVhkpWorld@@PAVhkpPhysicsSystem@@@Z",
+      "rva": "0x84026500",
+      "size_bytes": 196,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?enumerateAllConstraintsInIsland@@YAXPAVhkpSimulationIsland@@PAVhkpPhysicsSystem@@@Z",
+      "symbol": "?enumerateAllConstraintsInIsland@@YAXPAVhkpSimulationIsland@@PAVhkpPhysicsSystem@@@Z",
+      "rva": "0x840265c8",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?enumerateAllActionsInWorld@@YAXPBVhkpWorld@@PAVhkpPhysicsSystem@@@Z",
+      "symbol": "?enumerateAllActionsInWorld@@YAXPBVhkpWorld@@PAVhkpPhysicsSystem@@@Z",
+      "rva": "0x840266c8",
+      "size_bytes": 340,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?enumerateAllPhantomsInWorld@@YAXPBVhkpWorld@@PAVhkpPhysicsSystem@@@Z",
+      "symbol": "?enumerateAllPhantomsInWorld@@YAXPBVhkpWorld@@PAVhkpPhysicsSystem@@@Z",
+      "rva": "0x84026820",
+      "size_bytes": 372,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getWorldAsSystems@hkpWorld@@QBAXAAV?$hkArray@PAVhkpPhysicsSystem@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getWorldAsSystems@hkpWorld@@QBAXAAV?$hkArray@PAVhkpPhysicsSystem@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84026998",
+      "size_bytes": 356,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?internal_executePendingOperations@hkpWorld@@AAAXXZ",
+      "symbol": "?internal_executePendingOperations@hkpWorld@@AAAXXZ",
+      "rva": "0x84026b00",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?internal_executePendingBodyOperations@hkpWorld@@AAAXXZ",
+      "symbol": "?internal_executePendingBodyOperations@hkpWorld@@AAAXXZ",
+      "rva": "0x84026b58",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?queueOperation@hkpWorld@@QAAXABUBaseOperation@hkWorldOperation@@@Z",
+      "symbol": "?queueOperation@hkpWorld@@QAAXABUBaseOperation@hkWorldOperation@@@Z",
+      "rva": "0x84026bb0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addBodyOperation@hkpWorld@@QAAXPAVhkpRigidBody@@PAVhkpBodyOperation@@HH@Z",
+      "symbol": "?addBodyOperation@hkpWorld@@QAAXPAVhkpRigidBody@@PAVhkpBodyOperation@@HH@Z",
+      "rva": "0x84026be8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?queueCallback@hkpWorld@@QAAPAVUserCallback@hkWorldOperation@@PAV23@K@Z",
+      "symbol": "?queueCallback@hkpWorld@@QAAPAVUserCallback@hkWorldOperation@@PAV23@K@Z",
+      "rva": "0x84026c38",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?findInitialContactPoints@hkpWorld@@QAAXPAPAVhkpEntity@@H@Z",
+      "symbol": "?findInitialContactPoints@hkpWorld@@QAAXPAPAVhkpEntity@@H@Z",
+      "rva": "0x84026cc0",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?findInitialContactPointsOfAllEntities@hkpWorld@@QAAXXZ",
+      "symbol": "?findInitialContactPointsOfAllEntities@hkpWorld@@QAAXXZ",
+      "rva": "0x84026d98",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getMemUsageForIntegration@hkpWorld@@QAAXAAUMemUsageInfo@1@@Z",
+      "symbol": "?getMemUsageForIntegration@hkpWorld@@QAAXAAUMemUsageInfo@1@@Z",
+      "rva": "0x84026ec0",
+      "size_bytes": 356,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?lock@hkpWorld@@QAAXXZ",
+      "symbol": "?lock@hkpWorld@@QAAXXZ",
+      "rva": "0x84027028",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?unlock@hkpWorld@@QAAXXZ",
+      "symbol": "?unlock@hkpWorld@@QAAXXZ",
+      "rva": "0x84027068",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?lockReadOnly@hkpWorld@@QAAXXZ",
+      "symbol": "?lockReadOnly@hkpWorld@@QAAXXZ",
+      "rva": "0x840270a8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?unlockReadOnly@hkpWorld@@QAAXXZ",
+      "symbol": "?unlockReadOnly@hkpWorld@@QAAXXZ",
+      "rva": "0x840270d0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?checkUnmarked@hkpWorld@@QAA_NXZ",
+      "symbol": "?checkUnmarked@hkpWorld@@QAA_NXZ",
+      "rva": "0x840270f8",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?lockIslandForConstraintUpdate@hkpWorld@@QAAXPAVhkpSimulationIsland@@@Z",
+      "symbol": "?lockIslandForConstraintUpdate@hkpWorld@@QAAXPAVhkpSimulationIsland@@@Z",
+      "rva": "0x84027200",
+      "size_bytes": 288,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?lockForIslandSplit@hkpWorld@@QAAXPAVhkpSimulationIsland@@@Z",
+      "symbol": "?lockForIslandSplit@hkpWorld@@QAAXPAVhkpSimulationIsland@@@Z",
+      "rva": "0x84027320",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?unlockIslandForConstraintUpdate@hkpWorld@@QAAXPAVhkpSimulationIsland@@@Z",
+      "symbol": "?unlockIslandForConstraintUpdate@hkpWorld@@QAAXPAVhkpSimulationIsland@@@Z",
+      "rva": "0x84027378",
+      "size_bytes": 288,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?unlockForIslandSplit@hkpWorld@@QAAXPAVhkpSimulationIsland@@@Z",
+      "symbol": "?unlockForIslandSplit@hkpWorld@@QAAXPAVhkpSimulationIsland@@@Z",
+      "rva": "0x84027498",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?markTreeDirty@hkpWorld@@QAAXXZ",
+      "symbol": "?markTreeDirty@hkpWorld@@QAAXXZ",
+      "rva": "0x840274f0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?updateKdTree@hkpWorld@@QAAXPAVhkJobQueue@@PAVhkJobThreadPool@@@Z",
+      "symbol": "?updateKdTree@hkpWorld@@QAAXPAVhkJobQueue@@PAVhkJobThreadPool@@@Z",
+      "rva": "0x84027548",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setMultithreadedAccessChecking@hkpWorld@@QAAXW4MtAccessChecking@1@@Z",
+      "symbol": "?setMultithreadedAccessChecking@hkpWorld@@QAAXW4MtAccessChecking@1@@Z",
+      "rva": "0x84027598",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getMultithreadedAccessChecking@hkpWorld@@QBA?AW4MtAccessChecking@1@XZ",
+      "symbol": "?getMultithreadedAccessChecking@hkpWorld@@QBA?AW4MtAccessChecking@1@XZ",
+      "rva": "0x84027608",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?markForRead@hkpWorld@@QBAXXZ",
+      "symbol": "?markForRead@hkpWorld@@QBAXXZ",
+      "rva": "0x84027718",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?markForWrite@hkpWorld@@QAAXXZ",
+      "symbol": "?markForWrite@hkpWorld@@QAAXXZ",
+      "rva": "0x84027758",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?unmarkForRead@hkpWorld@@QBAXXZ",
+      "symbol": "?unmarkForRead@hkpWorld@@QBAXXZ",
+      "rva": "0x84027790",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?unmarkForWrite@hkpWorld@@QAAXXZ",
+      "symbol": "?unmarkForWrite@hkpWorld@@QAAXXZ",
+      "rva": "0x840277c8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "merged_84027800",
+      "symbol": "merged_84027800",
+      "rva": "0x84027800",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??3hkpWorld@@SAXPAX@Z",
+      "symbol": "??3hkpWorld@@SAXPAX@Z",
+      "rva": "0x84027848",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpWorldDynamicsStepInfo@@QAA@XZ",
+      "symbol": "??0hkpWorldDynamicsStepInfo@@QAA@XZ",
+      "rva": "0x840278a0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpSolverInfo@@QAA@XZ",
+      "symbol": "??0hkpSolverInfo@@QAA@XZ",
+      "rva": "0x840278d8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0DeactivationInfo@hkpSolverInfo@@QAA@XZ",
+      "symbol": "??0DeactivationInfo@hkpSolverInfo@@QAA@XZ",
+      "rva": "0x84027928",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??3hkpCollisionAgentConfig@@SAXPAX@Z",
+      "symbol": "??3hkpCollisionAgentConfig@@SAXPAX@Z",
+      "rva": "0x84027968",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??_GhkpMtThreadStructure@@QAAPAXI@Z",
+      "symbol": "??_GhkpMtThreadStructure@@QAAPAXI@Z",
+      "rva": "0x840279c0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??3hkpMtThreadStructure@@SAXPAX@Z",
+      "symbol": "??3hkpMtThreadStructure@@SAXPAX@Z",
+      "rva": "0x84027a08",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??_GhkpTypedBroadPhaseDispatcher@@QAAPAXI@Z",
+      "symbol": "??_GhkpTypedBroadPhaseDispatcher@@QAAPAXI@Z",
+      "rva": "0x84027a60",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??3hkpTypedBroadPhaseDispatcher@@SAXPAX@Z",
+      "symbol": "??3hkpTypedBroadPhaseDispatcher@@SAXPAX@Z",
+      "rva": "0x84027aa8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??_GhkpProcessCollisionInput@@QAAPAXI@Z",
+      "symbol": "??_GhkpProcessCollisionInput@@QAAPAXI@Z",
+      "rva": "0x84027b00",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??3hkpProcessCollisionInput@@SAXPAX@Z",
+      "symbol": "??3hkpProcessCollisionInput@@SAXPAX@Z",
+      "rva": "0x84027b48",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??_GhkpWorldOperationQueue@@QAAPAXI@Z",
+      "symbol": "??_GhkpWorldOperationQueue@@QAAPAXI@Z",
+      "rva": "0x84027ba0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??3hkpWorldOperationQueue@@SAXPAX@Z",
+      "symbol": "??3hkpWorldOperationQueue@@SAXPAX@Z",
+      "rva": "0x84027be8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1hkpMtThreadStructure@@QAA@XZ",
+      "symbol": "??1hkpMtThreadStructure@@QAA@XZ",
+      "rva": "0x84027c40",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0UpdateFilterOnWorld@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0UpdateFilterOnWorld@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84027c70",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0UpdateFilterOnPhantom@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0UpdateFilterOnPhantom@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84027cb8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0UpdateFilterOnEntityPair@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0UpdateFilterOnEntityPair@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84027cf8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?hkGetPhantom@@YAPAVhkpPhantom@@PBVhkpCollidable@@@Z",
+      "symbol": "?hkGetPhantom@@YAPAVhkpPhantom@@PBVhkpCollidable@@@Z",
+      "rva": "0x84027d28",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0UpdateFilterOnEntity@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0UpdateFilterOnEntity@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84027d68",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0ReintegrateAndRecollideEntityBatch@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0ReintegrateAndRecollideEntityBatch@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84027db0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setMotionState@hkpCdBody@@QAAXPBVhkMotionState@@@Z",
+      "symbol": "?setMotionState@hkpCdBody@@QAAXPBVhkMotionState@@@Z",
+      "rva": "0x84027df0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?allowCriticalOperations@hkpWorld@@QAAXVhkBool@@@Z",
+      "symbol": "?allowCriticalOperations@hkpWorld@@QAAXVhkBool@@@Z",
+      "rva": "0x84027e08",
+      "size_bytes": 268,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0AddEntity@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0AddEntity@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84027f18",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setWorld@hkpWorldObject@@IAAXPAVhkpWorld@@@Z",
+      "symbol": "?setWorld@hkpWorldObject@@IAAXPAVhkpWorld@@@Z",
+      "rva": "0x84027f48",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpSimulationIsland@@SAPAXI@Z",
+      "symbol": "??2hkpSimulationIsland@@SAPAXI@Z",
+      "rva": "0x84027f60",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0AddEntityBatch@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0AddEntityBatch@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84027fc8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0RemoveEntity@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0RemoveEntity@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84028008",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0RemoveEntityBatch@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0RemoveEntityBatch@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84028038",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0ActivateRegion@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0ActivateRegion@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84028068",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0AddConstraint@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0AddConstraint@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84028098",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getUserData@hkpConstraintData@@QBAKXZ",
+      "symbol": "?getUserData@hkpConstraintData@@QBAKXZ",
+      "rva": "0x840280c8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setUserData@hkpConstraintInstance@@QAAXK@Z",
+      "symbol": "?setUserData@hkpConstraintInstance@@QAAXK@Z",
+      "rva": "0x840280d8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getWorld@hkpSimulationIsland@@QAAPAVhkpWorld@@XZ",
+      "symbol": "?getWorld@hkpSimulationIsland@@QAAPAVhkpWorld@@XZ",
+      "rva": "0x840280f0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0RemoveConstraint@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0RemoveConstraint@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84028100",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setWorld@hkpAction@@QAAXPAVhkpWorld@@@Z",
+      "symbol": "?setWorld@hkpAction@@QAAXPAVhkpWorld@@@Z",
+      "rva": "0x84028130",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?isFixed@hkpSimulationIsland@@QBA?AVhkBool@@XZ",
+      "symbol": "?isFixed@hkpSimulationIsland@@QBA?AVhkBool@@XZ",
+      "rva": "0x84028148",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0AddAction@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0AddAction@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84028198",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0RemoveAction@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0RemoveAction@hkWorldOperation@@QAA@XZ",
+      "rva": "0x840281c8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSimulationIsland@hkpAction@@QAAPAVhkpSimulationIsland@@XZ",
+      "symbol": "?getSimulationIsland@hkpAction@@QAAPAVhkpSimulationIsland@@XZ",
+      "rva": "0x840281f8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?putIslandOnDirtyList@hkpWorldOperationUtil@@SAXPAVhkpWorld@@PAVhkpSimulationIsland@@@Z",
+      "symbol": "?putIslandOnDirtyList@hkpWorldOperationUtil@@SAXPAVhkpWorld@@PAVhkpSimulationIsland@@@Z",
+      "rva": "0x84028208",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?areCriticalOperationsLockedForPhantoms@hkpWorld@@QBAHXZ",
+      "symbol": "?areCriticalOperationsLockedForPhantoms@hkpWorld@@QBAHXZ",
+      "rva": "0x84028308",
+      "size_bytes": 356,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0AddPhantom@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0AddPhantom@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84028470",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0AddPhantomBatch@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0AddPhantomBatch@hkWorldOperation@@QAA@XZ",
+      "rva": "0x840284a0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0RemovePhantom@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0RemovePhantom@hkWorldOperation@@QAA@XZ",
+      "rva": "0x840284d0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0RemovePhantomBatch@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0RemovePhantomBatch@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84028500",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCurrentTime@hkpSimulation@@QAAMXZ",
+      "symbol": "?getCurrentTime@hkpSimulation@@QAAMXZ",
+      "rva": "0x84028530",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCurrentPsiTime@hkpSimulation@@QAAMXZ",
+      "symbol": "?getCurrentPsiTime@hkpSimulation@@QAAMXZ",
+      "rva": "0x84028540",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?initProcessJobFuncs@hkJobHandlerFuncs@hkJobQueue@@QAAXPAP6A?AW4JobStatus@2@AAV2@AAUJobQueueEntry@2@@ZH@Z",
+      "symbol": "?initProcessJobFuncs@hkJobHandlerFuncs@hkJobQueue@@QAAXPAP6A?AW4JobStatus@2@AAV2@AAUJobQueueEntry@2@@ZH@Z",
+      "rva": "0x84028550",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?registerProcessJobFunc@hkJobHandlerFuncs@hkJobQueue@@QAAXEP6A?AW4JobStatus@2@AAV2@AAUJobQueueEntry@2@@Z@Z",
+      "symbol": "?registerProcessJobFunc@hkJobHandlerFuncs@hkJobQueue@@QAAXEP6A?AW4JobStatus@2@AAV2@AAUJobQueueEntry@2@@Z@Z",
+      "rva": "0x84028578",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getBroadPhase@hkpWorld@@QBAPBVhkpBroadPhase@@XZ",
+      "symbol": "?getBroadPhase@hkpWorld@@QBAPBVhkpBroadPhase@@XZ",
+      "rva": "0x84028670",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkHalf@@QAA@ABM@Z",
+      "symbol": "??0hkHalf@@QAA@ABM@Z",
+      "rva": "0x840286b8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setTauAndDamping@hkpSolverInfo@@QAAXMM@Z",
+      "symbol": "?setTauAndDamping@hkpSolverInfo@@QAAXMM@Z",
+      "rva": "0x840286e8",
+      "size_bytes": 216,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?set@hkStepInfo@@QAAXMM@Z",
+      "symbol": "?set@hkStepInfo@@QAAXMM@Z",
+      "rva": "0x840287c0",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpCollisionDispatcher@@SAPAXI@Z",
+      "symbol": "??2hkpCollisionDispatcher@@SAPAXI@Z",
+      "rva": "0x84028878",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpContactMgrFactory@@SAPAXI@Z",
+      "symbol": "??2hkpContactMgrFactory@@SAPAXI@Z",
+      "rva": "0x840288e0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpTypedBroadPhaseDispatcher@@SAPAXI@Z",
+      "symbol": "??2hkpTypedBroadPhaseDispatcher@@SAPAXI@Z",
+      "rva": "0x84028948",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setBroadPhaseListener@hkpTypedBroadPhaseDispatcher@@QAAXPAVhkpBroadPhaseListener@@HH@Z",
+      "symbol": "?setBroadPhaseListener@hkpTypedBroadPhaseDispatcher@@QAAXPAVhkpBroadPhaseListener@@HH@Z",
+      "rva": "0x840289f0",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpCollisionFilter@@SAPAXI@Z",
+      "symbol": "??2hkpCollisionFilter@@SAPAXI@Z",
+      "rva": "0x84028af0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpNullCollisionFilter@@QAA@XZ",
+      "symbol": "??0hkpNullCollisionFilter@@QAA@XZ",
+      "rva": "0x84028b58",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpConvexListFilter@@SAPAXI@Z",
+      "symbol": "??2hkpConvexListFilter@@SAPAXI@Z",
+      "rva": "0x84028be8",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpDefaultConvexListFilter@@QAA@XZ",
+      "symbol": "??0hkpDefaultConvexListFilter@@QAA@XZ",
+      "rva": "0x84028c50",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpConvexListFilter@@IAA@XZ",
+      "symbol": "??0hkpConvexListFilter@@IAA@XZ",
+      "rva": "0x84028c90",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpProcessCollisionInput@@SAPAXI@Z",
+      "symbol": "??2hkpProcessCollisionInput@@SAPAXI@Z",
+      "rva": "0x84028cd0",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpProcessCollisionInput@@QAA@XZ",
+      "symbol": "??0hkpProcessCollisionInput@@QAA@XZ",
+      "rva": "0x84028d78",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpCollisionInput@@QAA@XZ",
+      "symbol": "??0hkpCollisionInput@@QAA@XZ",
+      "rva": "0x84028de0",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpCollisionAgentConfig@@SAPAXI@Z",
+      "symbol": "??2hkpCollisionAgentConfig@@SAPAXI@Z",
+      "rva": "0x84028e48",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpCollisionAgentConfig@@QAA@XZ",
+      "symbol": "??0hkpCollisionAgentConfig@@QAA@XZ",
+      "rva": "0x84028ef0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpPhantomBroadPhaseListener@@SAPAXI@Z",
+      "symbol": "??2hkpPhantomBroadPhaseListener@@SAPAXI@Z",
+      "rva": "0x84028f18",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpPhantomBroadPhaseListener@@QAA@XZ",
+      "symbol": "??0hkpPhantomBroadPhaseListener@@QAA@XZ",
+      "rva": "0x84028f80",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpBroadPhaseListener@@QAA@XZ",
+      "symbol": "??0hkpBroadPhaseListener@@QAA@XZ",
+      "rva": "0x84028fd8",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "merged_84028FF8",
+      "symbol": "merged_84028FF8",
+      "rva": "0x84028ff8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1hkpBroadPhaseListener@@UAA@XZ",
+      "symbol": "??1hkpBroadPhaseListener@@UAA@XZ",
+      "rva": "0x84029040",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "merged_84029058",
+      "symbol": "merged_84029058",
+      "rva": "0x84029058",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??3hkpPhantomBroadPhaseListener@@SAXPAX@Z",
+      "symbol": "??3hkpPhantomBroadPhaseListener@@SAXPAX@Z",
+      "rva": "0x840290a0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1hkpPhantomBroadPhaseListener@@UAA@XZ",
+      "symbol": "??1hkpPhantomBroadPhaseListener@@UAA@XZ",
+      "rva": "0x840290f8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpEntityEntityBroadPhaseListener@@SAPAXI@Z",
+      "symbol": "??2hkpEntityEntityBroadPhaseListener@@SAPAXI@Z",
+      "rva": "0x84029130",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpBroadPhaseBorderListener@@SAPAXI@Z",
+      "symbol": "??2hkpBroadPhaseBorderListener@@SAPAXI@Z",
+      "rva": "0x84029198",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpBroadPhaseBorderListener@@QAA@XZ",
+      "symbol": "??0hkpBroadPhaseBorderListener@@QAA@XZ",
+      "rva": "0x84029200",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "merged_84029258",
+      "symbol": "merged_84029258",
+      "rva": "0x84029258",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??3hkpBroadPhaseBorderListener@@SAXPAX@Z",
+      "symbol": "??3hkpBroadPhaseBorderListener@@SAXPAX@Z",
+      "rva": "0x840292a0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1hkpBroadPhaseBorderListener@@UAA@XZ",
+      "symbol": "??1hkpBroadPhaseBorderListener@@UAA@XZ",
+      "rva": "0x840292f8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpKdTreeWorldManager@@SAPAXI@Z",
+      "symbol": "??2hkpKdTreeWorldManager@@SAPAXI@Z",
+      "rva": "0x84029330",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpAabbTreeWorldManager@@SAPAXI@Z",
+      "symbol": "??2hkpAabbTreeWorldManager@@SAPAXI@Z",
+      "rva": "0x84029398",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpMtThreadStructure@@SAPAXI@Z",
+      "symbol": "??2hkpMtThreadStructure@@SAPAXI@Z",
+      "rva": "0x84029400",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpWorldOperationQueue@@SAPAXI@Z",
+      "symbol": "??2hkpWorldOperationQueue@@SAPAXI@Z",
+      "rva": "0x840294a8",
+      "size_bytes": 168,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??2hkpNullContactMgrFactory@@SAPAXI@Z",
+      "symbol": "??2hkpNullContactMgrFactory@@SAPAXI@Z",
+      "rva": "0x84029550",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpNullContactMgrFactory@@QAA@XZ",
+      "symbol": "??0hkpNullContactMgrFactory@@QAA@XZ",
+      "rva": "0x840295b8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?calcContentStatistics@hkpContactMgrFactory@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "symbol": "?calcContentStatistics@hkpContactMgrFactory@@UBAXPAVhkStatisticsCollector@@PBVhkClass@@@Z",
+      "rva": "0x84029600",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpNullContactMgr@@QAA@XZ",
+      "symbol": "??0hkpNullContactMgr@@QAA@XZ",
+      "rva": "0x84029660",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addContactPointImpl@hkpNullContactMgr@@UAAGABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@PBVhkpGskCache@@AAVhkContactPoint@@@Z",
+      "symbol": "?addContactPointImpl@hkpNullContactMgr@@UAAGABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@PBVhkpGskCache@@AAVhkContactPoint@@@Z",
+      "rva": "0x840296a0",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeContactPointImpl@hkpNullContactMgr@@UAAXGAAVhkpConstraintOwner@@@Z",
+      "symbol": "?removeContactPointImpl@hkpNullContactMgr@@UAAXGAAVhkpConstraintOwner@@@Z",
+      "rva": "0x840296c8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?processContactImpl@hkpNullContactMgr@@UAAXABVhkpCollidable@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionData@@@Z",
+      "symbol": "?processContactImpl@hkpNullContactMgr@@UAAXABVhkpCollidable@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionData@@@Z",
+      "rva": "0x840296d8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?addToiImpl@hkpNullContactMgr@@UAA?AW4ToiAccept@hkpContactMgr@@ABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@MAAVhkContactPoint@@PBVhkpGskCache@@AAMAAVhkpContactPointProperties@@@Z",
+      "symbol": "?addToiImpl@hkpNullContactMgr@@UAA?AW4ToiAccept@hkpContactMgr@@ABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@MAAVhkContactPoint@@PBVhkpGskCache@@AAMAAVhkpContactPointProperties@@@Z",
+      "rva": "0x840296f0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeToiImpl@hkpNullContactMgr@@UAAXAAVhkpConstraintOwner@@AAVhkpContactPointProperties@@@Z",
+      "symbol": "?removeToiImpl@hkpNullContactMgr@@UAAXAAVhkpConstraintOwner@@AAVhkpContactPointProperties@@@Z",
+      "rva": "0x84029718",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?reserveContactPointsImpl@hkpNullContactMgr@@UAA?AW4hkResult@@H@Z",
+      "symbol": "?reserveContactPointsImpl@hkpNullContactMgr@@UAA?AW4hkResult@@H@Z",
+      "rva": "0x84029728",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?cleanup@hkpNullContactMgr@@UAAXXZ",
+      "symbol": "?cleanup@hkpNullContactMgr@@UAAXXZ",
+      "rva": "0x84029738",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "merged_84029740",
+      "symbol": "merged_84029740",
+      "rva": "0x84029740",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1hkpNullContactMgr@@UAA@XZ",
+      "symbol": "??1hkpNullContactMgr@@UAA@XZ",
+      "rva": "0x84029788",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?createContactMgr@hkpNullContactMgrFactory@@UAAPAVhkpContactMgr@@ABVhkpCollidable@@0ABUhkpCollisionInput@@@Z",
+      "symbol": "?createContactMgr@hkpNullContactMgrFactory@@UAAPAVhkpContactMgr@@ABVhkpCollidable@@0ABUhkpCollisionInput@@@Z",
+      "rva": "0x840297b0",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "merged_840297D0",
+      "symbol": "merged_840297D0",
+      "rva": "0x840297d0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??3hkpNullContactMgrFactory@@SAXPAX@Z",
+      "symbol": "??3hkpNullContactMgrFactory@@SAXPAX@Z",
+      "rva": "0x84029818",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpContactMgrFactory@@QAA@XZ",
+      "symbol": "??0hkpContactMgrFactory@@QAA@XZ",
+      "rva": "0x84029870",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1hkpNullContactMgrFactory@@UAA@XZ",
+      "symbol": "??1hkpNullContactMgrFactory@@UAA@XZ",
+      "rva": "0x840298b0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1hkpContactMgrFactory@@UAA@XZ",
+      "symbol": "??1hkpContactMgrFactory@@UAA@XZ",
+      "rva": "0x840298e8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "merged_84029910",
+      "symbol": "merged_84029910",
+      "rva": "0x84029910",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??3hkpContactMgrFactory@@SAXPAX@Z",
+      "symbol": "??3hkpContactMgrFactory@@SAXPAX@Z",
+      "rva": "0x84029958",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0InitCollisionQualityInfo@hkpCollisionDispatcher@@QAA@XZ",
+      "symbol": "??0InitCollisionQualityInfo@hkpCollisionDispatcher@@QAA@XZ",
+      "rva": "0x840299b0",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpMtThreadStructure@@QAA@XZ",
+      "symbol": "??0hkpMtThreadStructure@@QAA@XZ",
+      "rva": "0x84029a08",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpConstraintQueryIn@@QAA@XZ",
+      "symbol": "??0hkpConstraintQueryIn@@QAA@XZ",
+      "rva": "0x84029a78",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpConstraintQueryStepInfo@@QAA@XZ",
+      "symbol": "??0hkpConstraintQueryStepInfo@@QAA@XZ",
+      "rva": "0x84029b28",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?isMarkedForWrite@hkMultiThreadCheck@@QAA_NXZ",
+      "symbol": "?isMarkedForWrite@hkMultiThreadCheck@@QAA_NXZ",
+      "rva": "0x84029bc0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?isMarkedForReadRecursive@hkMultiThreadCheck@@QAA_NXZ",
+      "symbol": "?isMarkedForReadRecursive@hkMultiThreadCheck@@QAA_NXZ",
+      "rva": "0x84029be8",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpWorldRayCaster@@QAA@XZ",
+      "symbol": "??0hkpWorldRayCaster@@QAA@XZ",
+      "rva": "0x84029c10",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpBroadPhaseCastCollector@@QAA@XZ",
+      "symbol": "??0hkpBroadPhaseCastCollector@@QAA@XZ",
+      "rva": "0x84029c58",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "merged_84029C78",
+      "symbol": "merged_84029C78",
+      "rva": "0x84029c78",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1hkpBroadPhaseCastCollector@@UAA@XZ",
+      "symbol": "??1hkpBroadPhaseCastCollector@@UAA@XZ",
+      "rva": "0x84029cc0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1hkpWorldRayCaster@@UAA@XZ",
+      "symbol": "??1hkpWorldRayCaster@@UAA@XZ",
+      "rva": "0x84029cd8",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "merged_84029D10",
+      "symbol": "merged_84029D10",
+      "rva": "0x84029d10",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpSimpleWorldRayCaster@@QAA@XZ",
+      "symbol": "??0hkpSimpleWorldRayCaster@@QAA@XZ",
+      "rva": "0x84029d58",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1hkpSimpleWorldRayCaster@@UAA@XZ",
+      "symbol": "??1hkpSimpleWorldRayCaster@@UAA@XZ",
+      "rva": "0x84029da0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "merged_84029DD8",
+      "symbol": "merged_84029DD8",
+      "rva": "0x84029dd8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpWorldRayCastJob@@QAA@PBUhkpProcessCollisionInput@@PAUhkpCollisionQueryJobHeader@@PBUhkpWorldRayCastCommand@@HPBVhkpBroadPhase@@PAVhkSemaphore@@H@Z",
+      "symbol": "??0hkpWorldRayCastJob@@QAA@PBUhkpProcessCollisionInput@@PAUhkpCollisionQueryJobHeader@@PBUhkpWorldRayCastCommand@@HPBVhkpBroadPhase@@PAVhkSemaphore@@H@Z",
+      "rva": "0x84029e20",
+      "size_bytes": 1520,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpRayCastQueryJob@@IAA@W4JobSubType@0@G@Z",
+      "symbol": "??0hkpRayCastQueryJob@@IAA@W4JobSubType@0@G@Z",
+      "rva": "0x8402a410",
+      "size_bytes": 120,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkJob@@QAA@W4hkJobType@@IGW4hkJobSpuType@@@Z",
+      "symbol": "??0hkJob@@QAA@W4hkJobType@@IGW4hkJobSpuType@@@Z",
+      "rva": "0x8402a488",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getKdTree@hkpTreeWorldManager@@QBAPBVhkKdTree@@XZ",
+      "symbol": "?getKdTree@hkpTreeWorldManager@@QBAPBVhkKdTree@@XZ",
+      "rva": "0x8402a560",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getAabbTree@hkpTreeWorldManager@@QBAPBV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@XZ",
+      "symbol": "?getAabbTree@hkpTreeWorldManager@@QBAPBV?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@XZ",
+      "rva": "0x8402a570",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpWorldLinearCaster@@QAA@XZ",
+      "symbol": "??0hkpWorldLinearCaster@@QAA@XZ",
+      "rva": "0x8402a580",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpLinearCastCollisionInput@@QAA@XZ",
+      "symbol": "??0hkpLinearCastCollisionInput@@QAA@XZ",
+      "rva": "0x8402a5c8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1hkpWorldLinearCaster@@UAA@XZ",
+      "symbol": "??1hkpWorldLinearCaster@@UAA@XZ",
+      "rva": "0x8402a608",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "merged_8402A640",
+      "symbol": "merged_8402A640",
+      "rva": "0x8402a640",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpWorldLinearCastJob@@QAA@PBUhkpProcessCollisionInput@@PAUhkpCollisionQueryJobHeader@@PBUhkpWorldLinearCastCommand@@HPBVhkpBroadPhase@@PAVhkSemaphore@@H@Z",
+      "symbol": "??0hkpWorldLinearCastJob@@QAA@PBUhkpProcessCollisionInput@@PAUhkpCollisionQueryJobHeader@@PBUhkpWorldLinearCastCommand@@HPBVhkpBroadPhase@@PAVhkSemaphore@@H@Z",
+      "rva": "0x8402a688",
+      "size_bytes": 1576,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkpCollisionQueryJob@@IAA@W4JobSubType@0@G@Z",
+      "symbol": "??0hkpCollisionQueryJob@@IAA@W4JobSubType@0@G@Z",
+      "rva": "0x8402acb0",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getType@hkpConstraintAtom@@QBA?AW4AtomType@1@XZ",
+      "symbol": "?getType@hkpConstraintAtom@@QBA?AW4AtomType@1@XZ",
+      "rva": "0x8402ad28",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getTerminalAtom@hkpWorldConstraintUtil@@SAPAUhkpConstraintAtom@@PBUhkConstraintInternal@@@Z",
+      "symbol": "?getTerminalAtom@hkpWorldConstraintUtil@@SAPAUhkpConstraintAtom@@PBUhkConstraintInternal@@@Z",
+      "rva": "0x8402ad50",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?isModifierType@hkpConstraintAtom@@QBAHXZ",
+      "symbol": "?isModifierType@hkpConstraintAtom@@QBAHXZ",
+      "rva": "0x8402adb0",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getActions@hkpSimulationIsland@@QBAABV?$hkArray@PAVhkpAction@@UhkContainerHeapAllocator@@@@XZ",
+      "symbol": "?getActions@hkpSimulationIsland@@QBAABV?$hkArray@PAVhkpAction@@UhkContainerHeapAllocator@@@@XZ",
+      "rva": "0x8402adf8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0UserCallbackOperation@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0UserCallbackOperation@hkWorldOperation@@QAA@XZ",
+      "rva": "0x8402ae08",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0hkStepInfo@@QAA@MM@Z",
+      "symbol": "??0hkStepInfo@@QAA@MM@Z",
+      "rva": "0x8402ae38",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?unmarkForWrite@hkpSimulationIsland@@QAAXXZ",
+      "symbol": "?unmarkForWrite@hkpSimulationIsland@@QAAXXZ",
+      "rva": "0x8402aea0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getMultiThreadCheck@hkpBroadPhase@@QAAAAVhkMultiThreadCheck@@XZ",
+      "symbol": "?getMultiThreadCheck@hkpBroadPhase@@QAAAAVhkMultiThreadCheck@@XZ",
+      "rva": "0x8402aed0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?markForRead@hkpBroadPhase@@QBAXXZ",
+      "symbol": "?markForRead@hkpBroadPhase@@QBAXXZ",
+      "rva": "0x8402aee0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?unmarkForRead@hkpBroadPhase@@QBAXXZ",
+      "symbol": "?unmarkForRead@hkpBroadPhase@@QBAXXZ",
+      "rva": "0x8402af10",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4hkJobType@@E@@QAA@W4hkJobType@@@Z",
+      "symbol": "??0?$hkEnum@W4hkJobType@@E@@QAA@W4hkJobType@@@Z",
+      "rva": "0x8402af40",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4hkJobSpuType@@E@@QAA@W4hkJobSpuType@@@Z",
+      "symbol": "??0?$hkEnum@W4hkJobSpuType@@E@@QAA@W4hkJobSpuType@@@Z",
+      "rva": "0x8402af60",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4hkJobSpuType@@E@@QAAXW4hkJobSpuType@@@Z",
+      "symbol": "??4?$hkEnum@W4hkJobSpuType@@E@@QAAXW4hkJobSpuType@@@Z",
+      "rva": "0x8402af80",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAVhkpCollisionDispatcher@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAVhkpCollisionDispatcher@@@@QAA@XZ",
+      "rva": "0x8402afa0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PAVhkpCollisionDispatcher@@@@QAAXPAVhkpCollisionDispatcher@@@Z",
+      "symbol": "??4?$hkPadSpu@PAVhkpCollisionDispatcher@@@@QAAXPAVhkpCollisionDispatcher@@@Z",
+      "rva": "0x8402afb0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@VhkBool@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@VhkBool@@@@QAA@XZ",
+      "rva": "0x8402afc8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@VhkBool@@@@QAAXVhkBool@@@Z",
+      "symbol": "??4?$hkPadSpu@VhkBool@@@@QAAXVhkBool@@@Z",
+      "rva": "0x8402aff8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PBVhkpCollisionFilter@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PBVhkpCollisionFilter@@@@QAA@XZ",
+      "rva": "0x8402b010",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PBVhkpCollisionFilter@@@@QAAXPBVhkpCollisionFilter@@@Z",
+      "symbol": "??4?$hkPadSpu@PBVhkpCollisionFilter@@@@QAAXPBVhkpCollisionFilter@@@Z",
+      "rva": "0x8402b020",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PBVhkpConvexListFilter@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PBVhkpConvexListFilter@@@@QAA@XZ",
+      "rva": "0x8402b038",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PBVhkpConvexListFilter@@@@QAAXPBVhkpConvexListFilter@@@Z",
+      "symbol": "??4?$hkPadSpu@PBVhkpConvexListFilter@@@@QAAXPBVhkpConvexListFilter@@@Z",
+      "rva": "0x8402b048",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4AtomType@hkpConstraintAtom@@G@@QBA?AW4AtomType@hkpConstraintAtom@@XZ",
+      "symbol": "??B?$hkEnum@W4AtomType@hkpConstraintAtom@@G@@QBA?AW4AtomType@hkpConstraintAtom@@XZ",
+      "rva": "0x8402b060",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4BroadPhaseBorderBehaviour@hkpWorldCinfo@@C@@QBA?AW4BroadPhaseBorderBehaviour@hkpWorldCinfo@@XZ",
+      "symbol": "??B?$hkEnum@W4BroadPhaseBorderBehaviour@hkpWorldCinfo@@C@@QBA?AW4BroadPhaseBorderBehaviour@hkpWorldCinfo@@XZ",
+      "rva": "0x8402b070",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??9?$hkEnum@W4BroadPhaseBorderBehaviour@hkpWorldCinfo@@C@@QBA?AVhkBool@@W4BroadPhaseBorderBehaviour@hkpWorldCinfo@@@Z",
+      "symbol": "??9?$hkEnum@W4BroadPhaseBorderBehaviour@hkpWorldCinfo@@C@@QBA?AVhkBool@@W4BroadPhaseBorderBehaviour@hkpWorldCinfo@@@Z",
+      "rva": "0x8402b088",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4TreeUpdateType@hkpWorldCinfo@@C@@QBA?AW4TreeUpdateType@hkpWorldCinfo@@XZ",
+      "symbol": "??B?$hkEnum@W4TreeUpdateType@hkpWorldCinfo@@C@@QBA?AW4TreeUpdateType@hkpWorldCinfo@@XZ",
+      "rva": "0x8402b0e8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4ContactPointGeneration@hkpWorldCinfo@@C@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4ContactPointGeneration@hkpWorldCinfo@@C@@QAA@XZ",
+      "rva": "0x8402b100",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4ContactPointGeneration@hkpWorldCinfo@@C@@QBA?AW4ContactPointGeneration@hkpWorldCinfo@@XZ",
+      "symbol": "??B?$hkEnum@W4ContactPointGeneration@hkpWorldCinfo@@C@@QBA?AW4ContactPointGeneration@hkpWorldCinfo@@XZ",
+      "rva": "0x8402b110",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??8?$hkEnum@W4ContactPointGeneration@hkpWorldCinfo@@C@@QBA?AVhkBool@@W4ContactPointGeneration@hkpWorldCinfo@@@Z",
+      "symbol": "??8?$hkEnum@W4ContactPointGeneration@hkpWorldCinfo@@C@@QBA?AVhkBool@@W4ContactPointGeneration@hkpWorldCinfo@@@Z",
+      "rva": "0x8402b128",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4SimulationType@hkpWorldCinfo@@C@@QBA?AW4SimulationType@hkpWorldCinfo@@XZ",
+      "symbol": "??B?$hkEnum@W4SimulationType@hkpWorldCinfo@@C@@QBA?AW4SimulationType@hkpWorldCinfo@@XZ",
+      "rva": "0x8402b180",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??9?$hkEnum@W4SimulationType@hkpWorldCinfo@@C@@QBA?AVhkBool@@W4SimulationType@hkpWorldCinfo@@@Z",
+      "symbol": "??9?$hkEnum@W4SimulationType@hkpWorldCinfo@@C@@QBA?AVhkBool@@W4SimulationType@hkpWorldCinfo@@@Z",
+      "rva": "0x8402b198",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpSimulationIsland@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpSimulationIsland@@@Z",
+      "rva": "0x8402b1f8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4SimulationType@hkpWorldCinfo@@H@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4SimulationType@hkpWorldCinfo@@H@@QAA@XZ",
+      "rva": "0x8402b258",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4SimulationType@hkpWorldCinfo@@H@@QBA?AW4SimulationType@hkpWorldCinfo@@XZ",
+      "symbol": "??B?$hkEnum@W4SimulationType@hkpWorldCinfo@@H@@QBA?AW4SimulationType@hkpWorldCinfo@@XZ",
+      "rva": "0x8402b268",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4SimulationType@hkpWorldCinfo@@H@@QAAXW4SimulationType@hkpWorldCinfo@@@Z",
+      "symbol": "??4?$hkEnum@W4SimulationType@hkpWorldCinfo@@H@@QAAXW4SimulationType@hkpWorldCinfo@@@Z",
+      "rva": "0x8402b278",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??8?$hkEnum@W4SimulationType@hkpWorldCinfo@@H@@QBA?AVhkBool@@W4SimulationType@hkpWorldCinfo@@@Z",
+      "symbol": "??8?$hkEnum@W4SimulationType@hkpWorldCinfo@@H@@QBA?AVhkBool@@W4SimulationType@hkpWorldCinfo@@@Z",
+      "rva": "0x8402b290",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402b2e0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpPhantom@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpPhantom@@@Z",
+      "rva": "0x8402b310",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpActionListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpActionListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402b370",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpActionListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpActionListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpActionListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpActionListener@@@Z",
+      "rva": "0x8402b3a0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpEntityListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpEntityListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402b400",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpEntityListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpEntityListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpEntityListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpEntityListener@@@Z",
+      "rva": "0x8402b430",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpPhantomListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpPhantomListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpPhantomListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpPhantomListener@@@Z",
+      "rva": "0x8402b490",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpConstraintListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpConstraintListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402b4f0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpConstraintListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpConstraintListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpConstraintListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpConstraintListener@@@Z",
+      "rva": "0x8402b520",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpWorldDeletionListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpWorldDeletionListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402b580",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpWorldDeletionListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpWorldDeletionListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpWorldDeletionListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpWorldDeletionListener@@@Z",
+      "rva": "0x8402b5b0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpIslandActivationListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpIslandActivationListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402b610",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpIslandActivationListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpIslandActivationListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpIslandActivationListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpIslandActivationListener@@@Z",
+      "rva": "0x8402b640",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpWorldPostSimulationListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpWorldPostSimulationListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402b6a0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpWorldPostSimulationListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpWorldPostSimulationListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpWorldPostSimulationListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpWorldPostSimulationListener@@@Z",
+      "rva": "0x8402b6d0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpWorldPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpWorldPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402b730",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpWorldPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpWorldPostIntegrateListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpWorldPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpWorldPostIntegrateListener@@@Z",
+      "rva": "0x8402b760",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpWorldPostCollideListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpWorldPostCollideListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402b7c0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpWorldPostCollideListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpWorldPostCollideListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpWorldPostCollideListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpWorldPostCollideListener@@@Z",
+      "rva": "0x8402b7f0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpIslandPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpIslandPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402b850",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpIslandPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpIslandPostIntegrateListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpIslandPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpIslandPostIntegrateListener@@@Z",
+      "rva": "0x8402b880",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpIslandPostCollideListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpIslandPostCollideListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402b8e0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpIslandPostCollideListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpIslandPostCollideListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpIslandPostCollideListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpIslandPostCollideListener@@@Z",
+      "rva": "0x8402b910",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpContactListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpContactListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402b970",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpContactListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpContactListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpContactListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpContactListener@@@Z",
+      "rva": "0x8402b9a0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpContactImpulseLimitBreachedListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpContactImpulseLimitBreachedListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402ba00",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAVhkpContactImpulseLimitBreachedListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpContactImpulseLimitBreachedListener@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAVhkpContactImpulseLimitBreachedListener@@UhkContainerHeapAllocator@@@@QAAXABQAVhkpContactImpulseLimitBreachedListener@@@Z",
+      "rva": "0x8402ba30",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PBVhkpVelocityAccumulator@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PBVhkpVelocityAccumulator@@@@QAA@XZ",
+      "rva": "0x8402ba90",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAVhkpConstraintInstance@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAVhkpConstraintInstance@@@@QAA@XZ",
+      "rva": "0x8402baa0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?reserve@?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?reserve@?$hkArray@PAVhkpEntity@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x8402bab0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAVhkpMultiThreadedSimulation@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAVhkpMultiThreadedSimulation@@@@QAA@XZ",
+      "rva": "0x8402bb10",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PAUhkpWorldDynamicsStepInfo@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PAUhkpWorldDynamicsStepInfo@@@@QAA@XZ",
+      "rva": "0x8402bb20",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4hkpEntityActivation@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4hkpEntityActivation@@E@@QAA@XZ",
+      "rva": "0x8402bb30",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4hkpEntityActivation@@E@@QAAXW4hkpEntityActivation@@@Z",
+      "symbol": "??4?$hkEnum@W4hkpEntityActivation@@E@@QAAXW4hkpEntityActivation@@@Z",
+      "rva": "0x8402bb40",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4hkpUpdateCollisionFilterOnEntityMode@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4hkpUpdateCollisionFilterOnEntityMode@@E@@QAA@XZ",
+      "rva": "0x8402bb60",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4hkpUpdateCollisionFilterOnEntityMode@@E@@QAAXW4hkpUpdateCollisionFilterOnEntityMode@@@Z",
+      "symbol": "??4?$hkEnum@W4hkpUpdateCollisionFilterOnEntityMode@@E@@QAAXW4hkpUpdateCollisionFilterOnEntityMode@@@Z",
+      "rva": "0x8402bb70",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4hkpUpdateCollectionFilterMode@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4hkpUpdateCollectionFilterMode@@E@@QAA@XZ",
+      "rva": "0x8402bb90",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4hkpUpdateCollectionFilterMode@@E@@QAAXW4hkpUpdateCollectionFilterMode@@@Z",
+      "symbol": "??4?$hkEnum@W4hkpUpdateCollectionFilterMode@@E@@QAAXW4hkpUpdateCollectionFilterMode@@@Z",
+      "rva": "0x8402bba0",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkEnum@W4hkpUpdateCollisionFilterOnWorldMode@@E@@QAA@XZ",
+      "symbol": "??0?$hkEnum@W4hkpUpdateCollisionFilterOnWorldMode@@E@@QAA@XZ",
+      "rva": "0x8402bbc0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4hkpUpdateCollisionFilterOnWorldMode@@E@@QAAXW4hkpUpdateCollisionFilterOnWorldMode@@@Z",
+      "symbol": "??4?$hkEnum@W4hkpUpdateCollisionFilterOnWorldMode@@E@@QAAXW4hkpUpdateCollisionFilterOnWorldMode@@@Z",
+      "rva": "0x8402bbd0",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@PAUhkpAgentNnEntry@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@PAUhkpAgentNnEntry@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402bbf0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PAUhkpAgentNnEntry@@UhkContainerHeapAllocator@@@@QAAXABQAUhkpAgentNnEntry@@@Z",
+      "symbol": "?pushBack@?$hkArray@PAUhkpAgentNnEntry@@UhkContainerHeapAllocator@@@@QAAXABQAUhkpAgentNnEntry@@@Z",
+      "rva": "0x8402bc18",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkLocalArray@VhkpBroadPhaseHandlePair@@@@QAA@H@Z",
+      "symbol": "??0?$hkLocalArray@VhkpBroadPhaseHandlePair@@@@QAA@H@Z",
+      "rva": "0x8402bc78",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkLocalArray@VhkpBroadPhaseHandlePair@@@@QAA@XZ",
+      "symbol": "??1?$hkLocalArray@VhkpBroadPhaseHandlePair@@@@QAA@XZ",
+      "rva": "0x8402bce0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@VhkpBroadPhaseHandlePair@@$0IA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@VhkpBroadPhaseHandlePair@@$0IA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402bd38",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkLocalArray@PAVhkpBroadPhaseHandle@@@@QAA@H@Z",
+      "symbol": "??0?$hkLocalArray@PAVhkpBroadPhaseHandle@@@@QAA@H@Z",
+      "rva": "0x8402bd60",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkLocalArray@PAVhkpBroadPhaseHandle@@@@QAA@XZ",
+      "symbol": "??1?$hkLocalArray@PAVhkpBroadPhaseHandle@@@@QAA@XZ",
+      "rva": "0x8402bdc8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkLocalArray@VhkAabb@@@@QAA@H@Z",
+      "symbol": "??0?$hkLocalArray@VhkAabb@@@@QAA@H@Z",
+      "rva": "0x8402be20",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkLocalArray@VhkAabb@@@@QAA@XZ",
+      "symbol": "??1?$hkLocalArray@VhkAabb@@@@QAA@XZ",
+      "rva": "0x8402be88",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@PAVhkpEntity@@$03UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@PAVhkpEntity@@$03UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402bee0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?wasReallocated@?$hkLocalArray@VhkpBroadPhaseHandlePair@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?wasReallocated@?$hkLocalArray@VhkpBroadPhaseHandlePair@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x8402bf08",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?wasReallocated@?$hkLocalArray@PAVhkpBroadPhaseHandle@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?wasReallocated@?$hkLocalArray@PAVhkpBroadPhaseHandle@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x8402bf58",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAVhkpBroadPhaseHandle@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PAVhkpBroadPhaseHandle@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402bfa8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?wasReallocated@?$hkLocalArray@VhkAabb@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?wasReallocated@?$hkLocalArray@VhkAabb@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x8402bfd8",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@VhkAabb@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@VhkAabb@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402c028",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkRefPtr@VhkpCollisionFilter@@@@QAAXPAVhkpCollisionFilter@@@Z",
+      "symbol": "??4?$hkRefPtr@VhkpCollisionFilter@@@@QAAXPAVhkpCollisionFilter@@@Z",
+      "rva": "0x8402c058",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkRefPtr@VhkpConvexListFilter@@@@QAAXPAVhkpConvexListFilter@@@Z",
+      "symbol": "??4?$hkRefPtr@VhkpConvexListFilter@@@@QAAXPAVhkpConvexListFilter@@@Z",
+      "rva": "0x8402c0b8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??B?$hkRefPtr@VhkpConvexListFilter@@@@QBAPAVhkpConvexListFilter@@XZ",
+      "symbol": "??B?$hkRefPtr@VhkpConvexListFilter@@@@QBAPAVhkpConvexListFilter@@XZ",
+      "rva": "0x8402c118",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkRefPtr@VhkWorldMemoryAvailableWatchDog@@@@QAA@XZ",
+      "symbol": "??0?$hkRefPtr@VhkWorldMemoryAvailableWatchDog@@@@QAA@XZ",
+      "rva": "0x8402c140",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkRefPtr@VhkWorldMemoryAvailableWatchDog@@@@QAAXPAVhkWorldMemoryAvailableWatchDog@@@Z",
+      "symbol": "??4?$hkRefPtr@VhkWorldMemoryAvailableWatchDog@@@@QAAXPAVhkWorldMemoryAvailableWatchDog@@@Z",
+      "rva": "0x8402c158",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??4?$hkRefPtr@VhkWorldMemoryAvailableWatchDog@@@@QAAXABV0@@Z",
+      "symbol": "??4?$hkRefPtr@VhkWorldMemoryAvailableWatchDog@@@@QAAXABV0@@Z",
+      "rva": "0x8402c1b8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??B?$hkRefPtr@VhkWorldMemoryAvailableWatchDog@@@@QBAPAVhkWorldMemoryAvailableWatchDog@@XZ",
+      "symbol": "??B?$hkRefPtr@VhkWorldMemoryAvailableWatchDog@@@@QBAPAVhkWorldMemoryAvailableWatchDog@@XZ",
+      "rva": "0x8402c228",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?back@?$hkArrayBase@PAVhkpSimulationIsland@@@@QBAABQAVhkpSimulationIsland@@XZ",
+      "symbol": "?back@?$hkArrayBase@PAVhkpSimulationIsland@@@@QBAABQAVhkpSimulationIsland@@XZ",
+      "rva": "0x8402c250",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?back@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAAAPAVhkpSimulationIsland@@XZ",
+      "symbol": "?back@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAAAPAVhkpSimulationIsland@@XZ",
+      "rva": "0x8402c2e8",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?popBack@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXH@Z",
+      "symbol": "?popBack@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXH@Z",
+      "rva": "0x8402c380",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpSimulationIsland@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpSimulationIsland@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpSimulationIsland@@@Z",
+      "rva": "0x8402c460",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?end@?$hkArrayBase@PAVhkpSimulationIsland@@@@QBAPBQAVhkpSimulationIsland@@XZ",
+      "symbol": "?end@?$hkArrayBase@PAVhkpSimulationIsland@@@@QBAPBQAVhkpSimulationIsland@@XZ",
+      "rva": "0x8402c5d0",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpPhantom@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpPhantom@@@@QAA@XZ",
+      "rva": "0x8402c5f0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpPhantom@@@@QAAAAPAVhkpPhantom@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpPhantom@@@@QAAAAPAVhkpPhantom@@H@Z",
+      "rva": "0x8402c620",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkArrayBase@PAVhkpPhantom@@@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkArrayBase@PAVhkpPhantom@@@@QAAXH@Z",
+      "rva": "0x8402c6c8",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpPhantom@@@@QBAHABQAVhkpPhantom@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpPhantom@@@@QBAHABQAVhkpPhantom@@HH@Z",
+      "rva": "0x8402c7e8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpPhantom@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpPhantom@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpPhantom@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpPhantom@@@Z",
+      "rva": "0x8402c870",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpPhantom@@@@QBAPBQAVhkpPhantom@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpPhantom@@@@QBAPBQAVhkpPhantom@@XZ",
+      "rva": "0x8402c9e0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402c9f0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpPhantom@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpPhantom@@@@QAA@XZ",
+      "rva": "0x8402ca20",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpActionListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpActionListener@@@@QAA@XZ",
+      "rva": "0x8402cb90",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpActionListener@@@@QAAAAPAVhkpActionListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpActionListener@@@@QAAAAPAVhkpActionListener@@H@Z",
+      "rva": "0x8402cbc0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpActionListener@@@@QBAHABQAVhkpActionListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpActionListener@@@@QBAHABQAVhkpActionListener@@HH@Z",
+      "rva": "0x8402cc68",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpActionListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpActionListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpActionListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpActionListener@@@Z",
+      "rva": "0x8402ccf0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpActionListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpActionListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402ce60",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpActionListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpActionListener@@@@QAA@XZ",
+      "rva": "0x8402ce90",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpEntityListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpEntityListener@@@@QAA@XZ",
+      "rva": "0x8402d000",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpEntityListener@@@@QAAAAPAVhkpEntityListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpEntityListener@@@@QAAAAPAVhkpEntityListener@@H@Z",
+      "rva": "0x8402d030",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpEntityListener@@@@QBAHABQAVhkpEntityListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpEntityListener@@@@QBAHABQAVhkpEntityListener@@HH@Z",
+      "rva": "0x8402d0d8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpEntityListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpEntityListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpEntityListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpEntityListener@@@Z",
+      "rva": "0x8402d160",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpEntityListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpEntityListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402d2d0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpEntityListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpEntityListener@@@@QAA@XZ",
+      "rva": "0x8402d300",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpPhantomListener@@@@QAAAAPAVhkpPhantomListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpPhantomListener@@@@QAAAAPAVhkpPhantomListener@@H@Z",
+      "rva": "0x8402d470",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpPhantomListener@@@@QBAHABQAVhkpPhantomListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpPhantomListener@@@@QBAHABQAVhkpPhantomListener@@HH@Z",
+      "rva": "0x8402d518",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpPhantomListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpPhantomListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpPhantomListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpPhantomListener@@@Z",
+      "rva": "0x8402d5a0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpPhantomListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpPhantomListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402d710",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpPhantomListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpPhantomListener@@@@QAA@XZ",
+      "rva": "0x8402d740",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpConstraintListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpConstraintListener@@@@QAA@XZ",
+      "rva": "0x8402d8b0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpConstraintListener@@@@QAAAAPAVhkpConstraintListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpConstraintListener@@@@QAAAAPAVhkpConstraintListener@@H@Z",
+      "rva": "0x8402d8e0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpConstraintListener@@@@QBAHABQAVhkpConstraintListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpConstraintListener@@@@QBAHABQAVhkpConstraintListener@@HH@Z",
+      "rva": "0x8402d988",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpConstraintListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpConstraintListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpConstraintListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpConstraintListener@@@Z",
+      "rva": "0x8402da10",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpConstraintListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpConstraintListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402db80",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpConstraintListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpConstraintListener@@@@QAA@XZ",
+      "rva": "0x8402dbb0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QAA@XZ",
+      "rva": "0x8402dd20",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QAAAAPAVhkpWorldDeletionListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QAAAAPAVhkpWorldDeletionListener@@H@Z",
+      "rva": "0x8402dd50",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QBAHABQAVhkpWorldDeletionListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QBAHABQAVhkpWorldDeletionListener@@HH@Z",
+      "rva": "0x8402ddf8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpWorldDeletionListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpWorldDeletionListener@@@Z",
+      "rva": "0x8402de80",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpWorldDeletionListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpWorldDeletionListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402dff0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QAA@XZ",
+      "rva": "0x8402e020",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpIslandActivationListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpIslandActivationListener@@@@QAA@XZ",
+      "rva": "0x8402e190",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpIslandActivationListener@@@@QAAAAPAVhkpIslandActivationListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpIslandActivationListener@@@@QAAAAPAVhkpIslandActivationListener@@H@Z",
+      "rva": "0x8402e1c0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QBAHABQAVhkpIslandActivationListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QBAHABQAVhkpIslandActivationListener@@HH@Z",
+      "rva": "0x8402e268",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpIslandActivationListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpIslandActivationListener@@@Z",
+      "rva": "0x8402e2f0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpIslandActivationListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpIslandActivationListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402e460",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpIslandActivationListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpIslandActivationListener@@@@QAA@XZ",
+      "rva": "0x8402e490",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QAA@XZ",
+      "rva": "0x8402e600",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QAAAAPAVhkpWorldPostSimulationListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QAAAAPAVhkpWorldPostSimulationListener@@H@Z",
+      "rva": "0x8402e630",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QBAHABQAVhkpWorldPostSimulationListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QBAHABQAVhkpWorldPostSimulationListener@@HH@Z",
+      "rva": "0x8402e6d8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpWorldPostSimulationListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpWorldPostSimulationListener@@@Z",
+      "rva": "0x8402e760",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpWorldPostSimulationListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpWorldPostSimulationListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402e8d0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QAA@XZ",
+      "rva": "0x8402e900",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QAA@XZ",
+      "rva": "0x8402ea70",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QAAAAPAVhkpWorldPostIntegrateListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QAAAAPAVhkpWorldPostIntegrateListener@@H@Z",
+      "rva": "0x8402eaa0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QBAHABQAVhkpWorldPostIntegrateListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QBAHABQAVhkpWorldPostIntegrateListener@@HH@Z",
+      "rva": "0x8402eb48",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpWorldPostIntegrateListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpWorldPostIntegrateListener@@@Z",
+      "rva": "0x8402ebd0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpWorldPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpWorldPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402ed40",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QAA@XZ",
+      "rva": "0x8402ed70",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QAA@XZ",
+      "rva": "0x8402eee0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QAAAAPAVhkpWorldPostCollideListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QAAAAPAVhkpWorldPostCollideListener@@H@Z",
+      "rva": "0x8402ef10",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QBAHABQAVhkpWorldPostCollideListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QBAHABQAVhkpWorldPostCollideListener@@HH@Z",
+      "rva": "0x8402efb8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpWorldPostCollideListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpWorldPostCollideListener@@@Z",
+      "rva": "0x8402f040",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpWorldPostCollideListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpWorldPostCollideListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402f1b0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QAA@XZ",
+      "rva": "0x8402f1e0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QAA@XZ",
+      "rva": "0x8402f350",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QAAAAPAVhkpIslandPostIntegrateListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QAAAAPAVhkpIslandPostIntegrateListener@@H@Z",
+      "rva": "0x8402f380",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QBAHABQAVhkpIslandPostIntegrateListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QBAHABQAVhkpIslandPostIntegrateListener@@HH@Z",
+      "rva": "0x8402f428",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpIslandPostIntegrateListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpIslandPostIntegrateListener@@@Z",
+      "rva": "0x8402f4b0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpIslandPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpIslandPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402f620",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QAA@XZ",
+      "rva": "0x8402f650",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QAA@XZ",
+      "rva": "0x8402f7c0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QAAAAPAVhkpIslandPostCollideListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QAAAAPAVhkpIslandPostCollideListener@@H@Z",
+      "rva": "0x8402f7f0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QBAHABQAVhkpIslandPostCollideListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QBAHABQAVhkpIslandPostCollideListener@@HH@Z",
+      "rva": "0x8402f898",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpIslandPostCollideListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpIslandPostCollideListener@@@Z",
+      "rva": "0x8402f920",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpIslandPostCollideListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpIslandPostCollideListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402fa90",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QAA@XZ",
+      "rva": "0x8402fac0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpContactListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpContactListener@@@@QAA@XZ",
+      "rva": "0x8402fc30",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpContactListener@@@@QAAAAPAVhkpContactListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpContactListener@@@@QAAAAPAVhkpContactListener@@H@Z",
+      "rva": "0x8402fc60",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpContactListener@@@@QBAHABQAVhkpContactListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpContactListener@@@@QBAHABQAVhkpContactListener@@HH@Z",
+      "rva": "0x8402fd08",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpContactListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpContactListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpContactListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpContactListener@@@Z",
+      "rva": "0x8402fd90",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpContactListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpContactListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x8402ff00",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpContactListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpContactListener@@@@QAA@XZ",
+      "rva": "0x8402ff30",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QAA@XZ",
+      "rva": "0x840300a0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QAAAAPAVhkpContactImpulseLimitBreachedListener@@H@Z",
+      "symbol": "??A?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QAAAAPAVhkpContactImpulseLimitBreachedListener@@H@Z",
+      "rva": "0x840300d0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QBAHABQAVhkpContactImpulseLimitBreachedListener@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QBAHABQAVhkpContactImpulseLimitBreachedListener@@HH@Z",
+      "rva": "0x84030178",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpContactImpulseLimitBreachedListener@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QAAXAAVhkMemoryAllocator@@ABQAVhkpContactImpulseLimitBreachedListener@@@Z",
+      "rva": "0x84030200",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpContactImpulseLimitBreachedListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpContactImpulseLimitBreachedListener@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84030370",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QAA@XZ",
+      "rva": "0x840303a0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkArrayBase@PAVhkpEntity@@@@QBAHABQAVhkpEntity@@HH@Z",
+      "symbol": "?indexOf@?$hkArrayBase@PAVhkpEntity@@@@QBAHABQAVhkpEntity@@HH@Z",
+      "rva": "0x84030510",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpEntity@@@@QAAPAPAVhkpEntity@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpEntity@@@@QAAPAPAVhkpEntity@@XZ",
+      "rva": "0x84030598",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpRigidBody@@@@QBAPBQAVhkpRigidBody@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpRigidBody@@@@QBAPBQAVhkpRigidBody@@XZ",
+      "rva": "0x840305a8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAXH@Z",
+      "rva": "0x840305b8",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAPAVhkpBroadPhaseHandlePair@@XZ",
+      "symbol": "?begin@?$hkArrayBase@VhkpBroadPhaseHandlePair@@@@QAAPAVhkpBroadPhaseHandlePair@@XZ",
+      "rva": "0x840306d8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?back@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAAAAPAUhkpAgentNnEntry@@XZ",
+      "symbol": "?back@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAAAAPAUhkpAgentNnEntry@@XZ",
+      "rva": "0x840306e8",
+      "size_bytes": 152,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QBAHXZ",
+      "rva": "0x84030780",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAAXXZ",
+      "rva": "0x84030790",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?popBack@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAAXH@Z",
+      "symbol": "?popBack@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAAXH@Z",
+      "rva": "0x840307e8",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAAXAAVhkMemoryAllocator@@ABQAUhkpAgentNnEntry@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAAXAAVhkMemoryAllocator@@ABQAUhkpAgentNnEntry@@@Z",
+      "rva": "0x840308c8",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAUhkpAgentNnEntry@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAUhkpAgentNnEntry@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84030a38",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@PAUhkpAgentNnEntry@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@PAUhkpAgentNnEntry@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x84030a68",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@VhkpBroadPhaseHandlePair@@$0IA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@VhkpBroadPhaseHandlePair@@$0IA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x84030aa8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkSmallArray@PAVhkpAction@@@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkSmallArray@PAVhkpAction@@@@QAAXH@Z",
+      "rva": "0x84030ae8",
+      "size_bytes": 208,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?indexOf@?$hkSmallArray@PAVhkpAction@@@@QBAHABQAVhkpAction@@@Z",
+      "symbol": "?indexOf@?$hkSmallArray@PAVhkpAction@@@@QBAHABQAVhkpAction@@@Z",
+      "rva": "0x84030bb8",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkSmallArray@PAVhkpAction@@@@QAAXABQAVhkpAction@@@Z",
+      "symbol": "?pushBack@?$hkSmallArray@PAVhkpAction@@@@QAAXABQAVhkpAction@@@Z",
+      "rva": "0x84030c28",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QAA@XZ",
+      "rva": "0x84030d30",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QAAXXZ",
+      "rva": "0x84030d60",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?pushBackUnchecked@?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QAAXABQAVhkpBroadPhaseHandle@@@Z",
+      "symbol": "?pushBackUnchecked@?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QAAXABQAVhkpBroadPhaseHandle@@@Z",
+      "rva": "0x84030db8",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setSizeUnchecked@?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QAAXH@Z",
+      "symbol": "?setSizeUnchecked@?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QAAXH@Z",
+      "rva": "0x84030e98",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PAVhkpBroadPhaseHandle@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PAVhkpBroadPhaseHandle@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84030fb0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QAA@XZ",
+      "rva": "0x84030fe0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?expandByUnchecked@?$hkArrayBase@VhkAabb@@@@QAAPAVhkAabb@@H@Z",
+      "symbol": "?expandByUnchecked@?$hkArrayBase@VhkAabb@@@@QAAPAVhkAabb@@H@Z",
+      "rva": "0x84031150",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$hkAllocateChunk@VhkAabb@@@@YAPAVhkAabb@@HH@Z",
+      "symbol": "??$hkAllocateChunk@VhkAabb@@@@YAPAVhkAabb@@HH@Z",
+      "rva": "0x84031240",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@PAVhkpEntity@@$03UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@PAVhkpEntity@@$03UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x84031290",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpSimulationIsland@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpSimulationIsland@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x840312d0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpPhantom@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpPhantom@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84031380",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@UBiggestOperation@hkWorldOperation@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UBiggestOperation@hkWorldOperation@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@UBiggestOperation@hkWorldOperation@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UBiggestOperation@hkWorldOperation@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84031430",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@UMergeIslands@hkWorldOperation@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UMergeIslands@hkWorldOperation@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@UMergeIslands@hkWorldOperation@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UMergeIslands@hkWorldOperation@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x840314e0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@UhkpBodyOperationEntry@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UhkpBodyOperationEntry@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@UhkpBodyOperationEntry@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@UhkpBodyOperationEntry@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84031590",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpEntityListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpEntityListener@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpEntityListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpEntityListener@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84031640",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpPhantomListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpPhantomListener@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpPhantomListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpPhantomListener@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x840316f0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpConstraintListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpConstraintListener@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpConstraintListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpConstraintListener@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x840317a0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpWorldDeletionListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpWorldDeletionListener@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpWorldDeletionListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpWorldDeletionListener@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84031850",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpIslandActivationListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpIslandActivationListener@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpIslandActivationListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpIslandActivationListener@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84031900",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpWorldPostSimulationListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpWorldPostSimulationListener@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpWorldPostSimulationListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpWorldPostSimulationListener@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x840319b0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpWorldPostIntegrateListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpWorldPostIntegrateListener@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpWorldPostIntegrateListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpWorldPostIntegrateListener@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84031a60",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpWorldPostCollideListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpWorldPostCollideListener@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpWorldPostCollideListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpWorldPostCollideListener@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84031b10",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpIslandPostIntegrateListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpIslandPostIntegrateListener@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpIslandPostIntegrateListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpIslandPostIntegrateListener@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84031bc0",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$addArray@PAVhkpContactListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpContactListener@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??$addArray@PAVhkpContactListener@@@hkStatisticsCollector@@QAAXPBDABV?$hkArray@PAVhkpContactListener@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84031c70",
+      "size_bytes": 176,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PBVhkpSimulationIsland@@@@QAAAAPBVhkpSimulationIsland@@H@Z",
+      "symbol": "??A?$hkArrayBase@PBVhkpSimulationIsland@@@@QAAAAPBVhkpSimulationIsland@@H@Z",
+      "rva": "0x84031d20",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PBVhkpSimulationIsland@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PBVhkpSimulationIsland@@@@QBAHXZ",
+      "rva": "0x84031dc8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PBVhkpSimulationIsland@@@@QAAPAPBVhkpSimulationIsland@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PBVhkpSimulationIsland@@@@QAAPAPBVhkpSimulationIsland@@XZ",
+      "rva": "0x84031dd8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@PBVhkpSimulationIsland@@@@SAXPAPBVhkpSimulationIsland@@PBQBV2@H@Z",
+      "symbol": "?copy@?$hkArrayBase@PBVhkpSimulationIsland@@@@SAXPAPBVhkpSimulationIsland@@PBQBV2@H@Z",
+      "rva": "0x84031de8",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PBVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkArray@PBVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x84031ed8",
+      "size_bytes": 252,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PBVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PBVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84031fd8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$hkAllocateChunk@UhkpCollisionQueryJobHeader@@@@YAPAUhkpCollisionQueryJobHeader@@HH@Z",
+      "symbol": "??$hkAllocateChunk@UhkpCollisionQueryJobHeader@@@@YAPAUhkpCollisionQueryJobHeader@@HH@Z",
+      "rva": "0x84032008",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$hkDeallocateChunk@UhkpCollisionQueryJobHeader@@@@YAXPAUhkpCollisionQueryJobHeader@@HH@Z",
+      "symbol": "??$hkDeallocateChunk@UhkpCollisionQueryJobHeader@@@@YAXPAUhkpCollisionQueryJobHeader@@HH@Z",
+      "rva": "0x84032058",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$hkAllocateStack@VhkpBroadPhaseHandlePair@@@@YAPAVhkpBroadPhaseHandlePair@@HPBD@Z",
+      "symbol": "??$hkAllocateStack@VhkpBroadPhaseHandlePair@@@@YAPAVhkpBroadPhaseHandlePair@@HPBD@Z",
+      "rva": "0x840320b0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$hkDeallocateStack@VhkpBroadPhaseHandlePair@@@@YAXPAVhkpBroadPhaseHandlePair@@@Z",
+      "symbol": "??$hkDeallocateStack@VhkpBroadPhaseHandlePair@@@@YAXPAVhkpBroadPhaseHandlePair@@@Z",
+      "rva": "0x84032108",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$hkAllocateStack@PAVhkpBroadPhaseHandle@@@@YAPAPAVhkpBroadPhaseHandle@@HPBD@Z",
+      "symbol": "??$hkAllocateStack@PAVhkpBroadPhaseHandle@@@@YAPAPAVhkpBroadPhaseHandle@@HPBD@Z",
+      "rva": "0x84032148",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$hkDeallocateStack@PAVhkpBroadPhaseHandle@@@@YAXPAPAVhkpBroadPhaseHandle@@@Z",
+      "symbol": "??$hkDeallocateStack@PAVhkpBroadPhaseHandle@@@@YAXPAPAVhkpBroadPhaseHandle@@@Z",
+      "rva": "0x840321a0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$hkAllocateStack@VhkAabb@@@@YAPAVhkAabb@@HPBD@Z",
+      "symbol": "??$hkAllocateStack@VhkAabb@@@@YAPAVhkAabb@@HPBD@Z",
+      "rva": "0x840321e0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$hkDeallocateStack@VhkAabb@@@@YAXPAVhkAabb@@@Z",
+      "symbol": "??$hkDeallocateStack@VhkAabb@@@@YAXPAVhkAabb@@@Z",
+      "rva": "0x84032238",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpPhantom@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84032278",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpActionListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpActionListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x840322c8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpEntityListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpEntityListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84032318",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpPhantomListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpPhantomListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84032368",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpConstraintListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpConstraintListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x840323b8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpWorldDeletionListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpWorldDeletionListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84032408",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpIslandActivationListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpIslandActivationListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84032458",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpWorldPostSimulationListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpWorldPostSimulationListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x840324a8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpWorldPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpWorldPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x840324f8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpWorldPostCollideListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpWorldPostCollideListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84032548",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpIslandPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpIslandPostIntegrateListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84032598",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpIslandPostCollideListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpIslandPostCollideListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x840325e8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpContactListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpContactListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84032638",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpContactImpulseLimitBreachedListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpContactImpulseLimitBreachedListener@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84032688",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PAUhkpAgentNnEntry@@UhkContainerHeapAllocator@@@@QAA@PAPAUhkpAgentNnEntry@@HH@Z",
+      "symbol": "??0?$hkArray@PAUhkpAgentNnEntry@@UhkContainerHeapAllocator@@@@QAA@PAPAUhkpAgentNnEntry@@HH@Z",
+      "rva": "0x840326d8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAUhkpAgentNnEntry@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAUhkpAgentNnEntry@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84032720",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PAVhkpBroadPhaseHandle@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PAVhkpBroadPhaseHandle@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84032770",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PBVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PBVhkpSimulationIsland@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x840327c0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?val@?$hkRefPtr@VhkpConvexListFilter@@@@QBAPAVhkpConvexListFilter@@XZ",
+      "symbol": "?val@?$hkRefPtr@VhkpConvexListFilter@@@@QBAPAVhkpConvexListFilter@@XZ",
+      "rva": "0x84032810",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?val@?$hkRefPtr@VhkWorldMemoryAvailableWatchDog@@@@QBAPAVhkWorldMemoryAvailableWatchDog@@XZ",
+      "symbol": "?val@?$hkRefPtr@VhkWorldMemoryAvailableWatchDog@@@@QBAPAVhkWorldMemoryAvailableWatchDog@@XZ",
+      "rva": "0x84032820",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpSimulationIsland@@@hkArrayUtil@@SAXPAPAVhkpSimulationIsland@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpSimulationIsland@@@hkArrayUtil@@SAXPAPAVhkpSimulationIsland@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84032830",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpPhantom@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpPhantom@@@@QBAHXZ",
+      "rva": "0x84032888",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpPhantom@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpPhantom@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x840328a0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpPhantom@@@hkArrayUtil@@SAXPAPAVhkpPhantom@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpPhantom@@@hkArrayUtil@@SAXPAPAVhkpPhantom@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84032928",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpPhantom@@@hkArrayUtil@@SAXPAPAVhkpPhantom@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpPhantom@@@hkArrayUtil@@SAXPAPAVhkpPhantom@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84032938",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpActionListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpActionListener@@@@QBAHXZ",
+      "rva": "0x84032990",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpActionListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpActionListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x840329a8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpActionListener@@@hkArrayUtil@@SAXPAPAVhkpActionListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpActionListener@@@hkArrayUtil@@SAXPAPAVhkpActionListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84032a30",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpEntityListener@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpEntityListener@@@@QBAHXZ",
+      "rva": "0x84032a88",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpEntityListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpEntityListener@@@@QBAHXZ",
+      "rva": "0x84032a98",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpEntityListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpEntityListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84032ab0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpEntityListener@@@@QBAPBQAVhkpEntityListener@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpEntityListener@@@@QBAPBQAVhkpEntityListener@@XZ",
+      "rva": "0x84032b38",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpEntityListener@@@hkArrayUtil@@SAXPAPAVhkpEntityListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpEntityListener@@@hkArrayUtil@@SAXPAPAVhkpEntityListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84032b48",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpPhantomListener@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpPhantomListener@@@@QBAHXZ",
+      "rva": "0x84032ba0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpPhantomListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpPhantomListener@@@@QBAHXZ",
+      "rva": "0x84032bb0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpPhantomListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpPhantomListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84032bc8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpPhantomListener@@@@QBAPBQAVhkpPhantomListener@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpPhantomListener@@@@QBAPBQAVhkpPhantomListener@@XZ",
+      "rva": "0x84032c50",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpPhantomListener@@@hkArrayUtil@@SAXPAPAVhkpPhantomListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpPhantomListener@@@hkArrayUtil@@SAXPAPAVhkpPhantomListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84032c60",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpConstraintListener@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpConstraintListener@@@@QBAHXZ",
+      "rva": "0x84032cb8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpConstraintListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpConstraintListener@@@@QBAHXZ",
+      "rva": "0x84032cc8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpConstraintListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpConstraintListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84032ce0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpConstraintListener@@@@QBAPBQAVhkpConstraintListener@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpConstraintListener@@@@QBAPBQAVhkpConstraintListener@@XZ",
+      "rva": "0x84032d68",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpConstraintListener@@@hkArrayUtil@@SAXPAPAVhkpConstraintListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpConstraintListener@@@hkArrayUtil@@SAXPAPAVhkpConstraintListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84032d78",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QBAHXZ",
+      "rva": "0x84032dd0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QBAHXZ",
+      "rva": "0x84032de0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84032df8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QBAPBQAVhkpWorldDeletionListener@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QBAPBQAVhkpWorldDeletionListener@@XZ",
+      "rva": "0x84032e80",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpWorldDeletionListener@@@hkArrayUtil@@SAXPAPAVhkpWorldDeletionListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpWorldDeletionListener@@@hkArrayUtil@@SAXPAPAVhkpWorldDeletionListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84032e90",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QBAHXZ",
+      "rva": "0x84032ee8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QBAHXZ",
+      "rva": "0x84032ef8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84032f10",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QBAPBQAVhkpIslandActivationListener@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QBAPBQAVhkpIslandActivationListener@@XZ",
+      "rva": "0x84032f98",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpIslandActivationListener@@@hkArrayUtil@@SAXPAPAVhkpIslandActivationListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpIslandActivationListener@@@hkArrayUtil@@SAXPAPAVhkpIslandActivationListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84032fa8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QBAHXZ",
+      "rva": "0x84033000",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QBAHXZ",
+      "rva": "0x84033010",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84033028",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QBAPBQAVhkpWorldPostSimulationListener@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QBAPBQAVhkpWorldPostSimulationListener@@XZ",
+      "rva": "0x840330b0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpWorldPostSimulationListener@@@hkArrayUtil@@SAXPAPAVhkpWorldPostSimulationListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpWorldPostSimulationListener@@@hkArrayUtil@@SAXPAPAVhkpWorldPostSimulationListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x840330c0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QBAHXZ",
+      "rva": "0x84033118",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QBAHXZ",
+      "rva": "0x84033128",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84033140",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QBAPBQAVhkpWorldPostIntegrateListener@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QBAPBQAVhkpWorldPostIntegrateListener@@XZ",
+      "rva": "0x840331c8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpWorldPostIntegrateListener@@@hkArrayUtil@@SAXPAPAVhkpWorldPostIntegrateListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpWorldPostIntegrateListener@@@hkArrayUtil@@SAXPAPAVhkpWorldPostIntegrateListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x840331d8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QBAHXZ",
+      "rva": "0x84033230",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QBAHXZ",
+      "rva": "0x84033240",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84033258",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QBAPBQAVhkpWorldPostCollideListener@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QBAPBQAVhkpWorldPostCollideListener@@XZ",
+      "rva": "0x840332e0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpWorldPostCollideListener@@@hkArrayUtil@@SAXPAPAVhkpWorldPostCollideListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpWorldPostCollideListener@@@hkArrayUtil@@SAXPAPAVhkpWorldPostCollideListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x840332f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QBAHXZ",
+      "rva": "0x84033348",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QBAHXZ",
+      "rva": "0x84033358",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84033370",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QBAPBQAVhkpIslandPostIntegrateListener@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QBAPBQAVhkpIslandPostIntegrateListener@@XZ",
+      "rva": "0x840333f8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpIslandPostIntegrateListener@@@hkArrayUtil@@SAXPAPAVhkpIslandPostIntegrateListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpIslandPostIntegrateListener@@@hkArrayUtil@@SAXPAPAVhkpIslandPostIntegrateListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84033408",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QBAHXZ",
+      "rva": "0x84033460",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84033478",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpIslandPostCollideListener@@@hkArrayUtil@@SAXPAPAVhkpIslandPostCollideListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpIslandPostCollideListener@@@hkArrayUtil@@SAXPAPAVhkpIslandPostCollideListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84033500",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PAVhkpContactListener@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PAVhkpContactListener@@@@QBAHXZ",
+      "rva": "0x84033558",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpContactListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpContactListener@@@@QBAHXZ",
+      "rva": "0x84033568",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpContactListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpContactListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84033580",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@PAVhkpContactListener@@@@QBAPBQAVhkpContactListener@@XZ",
+      "symbol": "?begin@?$hkArrayBase@PAVhkpContactListener@@@@QBAPBQAVhkpContactListener@@XZ",
+      "rva": "0x84033608",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpContactListener@@@hkArrayUtil@@SAXPAPAVhkpContactListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpContactListener@@@hkArrayUtil@@SAXPAPAVhkpContactListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84033618",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QBAHXZ",
+      "rva": "0x84033670",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84033688",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpContactImpulseLimitBreachedListener@@@hkArrayUtil@@SAXPAPAVhkpContactImpulseLimitBreachedListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpContactImpulseLimitBreachedListener@@@hkArrayUtil@@SAXPAPAVhkpContactImpulseLimitBreachedListener@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84033710",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UBiggestOperation@hkWorldOperation@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UBiggestOperation@hkWorldOperation@@@@QBAHXZ",
+      "rva": "0x84033768",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@UBiggestOperation@hkWorldOperation@@@@QBAPBUBiggestOperation@hkWorldOperation@@XZ",
+      "symbol": "?begin@?$hkArrayBase@UBiggestOperation@hkWorldOperation@@@@QBAPBUBiggestOperation@hkWorldOperation@@XZ",
+      "rva": "0x84033778",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UMergeIslands@hkWorldOperation@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UMergeIslands@hkWorldOperation@@@@QBAHXZ",
+      "rva": "0x84033788",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@UMergeIslands@hkWorldOperation@@@@QBAPBUMergeIslands@hkWorldOperation@@XZ",
+      "symbol": "?begin@?$hkArrayBase@UMergeIslands@hkWorldOperation@@@@QBAPBUMergeIslands@hkWorldOperation@@XZ",
+      "rva": "0x84033798",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UhkpBodyOperationEntry@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UhkpBodyOperationEntry@@@@QBAHXZ",
+      "rva": "0x840337a8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@UhkpBodyOperationEntry@@@@QBAPBUhkpBodyOperationEntry@@XZ",
+      "symbol": "?begin@?$hkArrayBase@UhkpBodyOperationEntry@@@@QBAPBUhkpBodyOperationEntry@@XZ",
+      "rva": "0x840337b8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAA@PAPAUhkpAgentNnEntry@@HH@Z",
+      "symbol": "??0?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAA@PAPAUhkpAgentNnEntry@@HH@Z",
+      "rva": "0x840337c8",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAA@XZ",
+      "rva": "0x84033970",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QBAHXZ",
+      "rva": "0x84033ae0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAUhkpAgentNnEntry@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84033af8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAUhkpAgentNnEntry@@@hkArrayUtil@@SAXPAPAUhkpAgentNnEntry@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAUhkpAgentNnEntry@@@hkArrayUtil@@SAXPAPAUhkpAgentNnEntry@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84033b80",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAUhkpAgentNnEntry@@@hkArrayUtil@@SAXPAPAUhkpAgentNnEntry@@HABQAU1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAUhkpAgentNnEntry@@@hkArrayUtil@@SAXPAPAUhkpAgentNnEntry@@HABQAU1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84033b90",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?isLocked@?$hkSmallArray@PAVhkpAction@@@@QAA?AVhkBool@@XZ",
+      "symbol": "?isLocked@?$hkSmallArray@PAVhkpAction@@@@QAA?AVhkBool@@XZ",
+      "rva": "0x84033be8",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QBAHXZ",
+      "rva": "0x84033c30",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PAVhkpBroadPhaseHandle@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84033c48",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpBroadPhaseHandle@@@hkArrayUtil@@SAXPAPAVhkpBroadPhaseHandle@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpBroadPhaseHandle@@@hkArrayUtil@@SAXPAPAVhkpBroadPhaseHandle@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84033cd0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PAVhkpBroadPhaseHandle@@@hkArrayUtil@@SAXPAPAVhkpBroadPhaseHandle@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PAVhkpBroadPhaseHandle@@@hkArrayUtil@@SAXPAPAVhkpBroadPhaseHandle@@HABQAV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x84033ce0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$construct@PAVhkpBroadPhaseHandle@@@hkArrayUtil@@SAXPAPAVhkpBroadPhaseHandle@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@PAVhkpBroadPhaseHandle@@@hkArrayUtil@@SAXPAPAVhkpBroadPhaseHandle@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84033d38",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PBVhkpSimulationIsland@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PBVhkpSimulationIsland@@@@QAA@XZ",
+      "rva": "0x84033d48",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PBVhkpSimulationIsland@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PBVhkpSimulationIsland@@@@QAA@XZ",
+      "rva": "0x84033d78",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PBVhkpSimulationIsland@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PBVhkpSimulationIsland@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84033ee8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?setOwnedData@?$hkArrayBase@PBVhkpSimulationIsland@@@@QAAXPAPBVhkpSimulationIsland@@HH@Z",
+      "symbol": "?setOwnedData@?$hkArrayBase@PBVhkpSimulationIsland@@@@QAAXPAPBVhkpSimulationIsland@@HH@Z",
+      "rva": "0x84033f70",
+      "size_bytes": 264,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$construct@PBVhkpSimulationIsland@@@hkArrayUtil@@SAXPAPBVhkpSimulationIsland@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@PBVhkpSimulationIsland@@@hkArrayUtil@@SAXPAPBVhkpSimulationIsland@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84034078",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpPhantom@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpPhantom@@@@QAAXXZ",
+      "rva": "0x84034088",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpActionListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpActionListener@@@@QAAXXZ",
+      "rva": "0x840340e0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpEntityListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpEntityListener@@@@QAAXXZ",
+      "rva": "0x84034138",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpPhantomListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpPhantomListener@@@@QAAXXZ",
+      "rva": "0x84034190",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpConstraintListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpConstraintListener@@@@QAAXXZ",
+      "rva": "0x840341e8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpWorldDeletionListener@@@@QAAXXZ",
+      "rva": "0x84034240",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpIslandActivationListener@@@@QAAXXZ",
+      "rva": "0x84034298",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpWorldPostSimulationListener@@@@QAAXXZ",
+      "rva": "0x840342f0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpWorldPostIntegrateListener@@@@QAAXXZ",
+      "rva": "0x84034348",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpWorldPostCollideListener@@@@QAAXXZ",
+      "rva": "0x840343a0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpIslandPostIntegrateListener@@@@QAAXXZ",
+      "rva": "0x840343f8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpIslandPostCollideListener@@@@QAAXXZ",
+      "rva": "0x84034450",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpContactListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpContactListener@@@@QAAXXZ",
+      "rva": "0x840344a8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PAVhkpContactImpulseLimitBreachedListener@@@@QAAXXZ",
+      "rva": "0x84034500",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PBVhkpSimulationIsland@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PBVhkpSimulationIsland@@@@QBAHXZ",
+      "rva": "0x84034558",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PBVhkpSimulationIsland@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PBVhkpSimulationIsland@@@@QAAXXZ",
+      "rva": "0x84034570",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpActionListener@@@hkArrayUtil@@SAXPAPAVhkpActionListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpActionListener@@@hkArrayUtil@@SAXPAPAVhkpActionListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x840345c8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpEntityListener@@@hkArrayUtil@@SAXPAPAVhkpEntityListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpEntityListener@@@hkArrayUtil@@SAXPAPAVhkpEntityListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x840345d8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpPhantomListener@@@hkArrayUtil@@SAXPAPAVhkpPhantomListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpPhantomListener@@@hkArrayUtil@@SAXPAPAVhkpPhantomListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x840345e8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpConstraintListener@@@hkArrayUtil@@SAXPAPAVhkpConstraintListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpConstraintListener@@@hkArrayUtil@@SAXPAPAVhkpConstraintListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x840345f8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpWorldDeletionListener@@@hkArrayUtil@@SAXPAPAVhkpWorldDeletionListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpWorldDeletionListener@@@hkArrayUtil@@SAXPAPAVhkpWorldDeletionListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84034608",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpIslandActivationListener@@@hkArrayUtil@@SAXPAPAVhkpIslandActivationListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpIslandActivationListener@@@hkArrayUtil@@SAXPAPAVhkpIslandActivationListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84034618",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpWorldPostSimulationListener@@@hkArrayUtil@@SAXPAPAVhkpWorldPostSimulationListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpWorldPostSimulationListener@@@hkArrayUtil@@SAXPAPAVhkpWorldPostSimulationListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84034628",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpWorldPostIntegrateListener@@@hkArrayUtil@@SAXPAPAVhkpWorldPostIntegrateListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpWorldPostIntegrateListener@@@hkArrayUtil@@SAXPAPAVhkpWorldPostIntegrateListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84034638",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpWorldPostCollideListener@@@hkArrayUtil@@SAXPAPAVhkpWorldPostCollideListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpWorldPostCollideListener@@@hkArrayUtil@@SAXPAPAVhkpWorldPostCollideListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84034648",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpIslandPostIntegrateListener@@@hkArrayUtil@@SAXPAPAVhkpIslandPostIntegrateListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpIslandPostIntegrateListener@@@hkArrayUtil@@SAXPAPAVhkpIslandPostIntegrateListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84034658",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpIslandPostCollideListener@@@hkArrayUtil@@SAXPAPAVhkpIslandPostCollideListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpIslandPostCollideListener@@@hkArrayUtil@@SAXPAPAVhkpIslandPostCollideListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84034668",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpContactListener@@@hkArrayUtil@@SAXPAPAVhkpContactListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpContactListener@@@hkArrayUtil@@SAXPAPAVhkpContactListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84034678",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PAVhkpContactImpulseLimitBreachedListener@@@hkArrayUtil@@SAXPAPAVhkpContactImpulseLimitBreachedListener@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PAVhkpContactImpulseLimitBreachedListener@@@hkArrayUtil@@SAXPAPAVhkpContactImpulseLimitBreachedListener@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84034688",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??$destruct@PBVhkpSimulationIsland@@@hkArrayUtil@@SAXPAPBVhkpSimulationIsland@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PBVhkpSimulationIsland@@@hkArrayUtil@@SAXPAPBVhkpSimulationIsland@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x84034698",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??_EhkpPhantomBroadPhaseListener@@W7AAPAXI@Z",
+      "symbol": "??_EhkpPhantomBroadPhaseListener@@W7AAPAXI@Z",
+      "rva": "0x840346a8",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??_EhkpBroadPhaseBorderListener@@W7AAPAXI@Z",
+      "symbol": "??_EhkpBroadPhaseBorderListener@@W7AAPAXI@Z",
+      "rva": "0x840346b0",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    },
+    {
+      "name": "??__E?m_forceMultithreadedSimulation@hkpWorld@@2VhkBool@@A@@YAXXZ",
+      "symbol": "??__E?m_forceMultithreadedSimulation@hkpWorld@@2VhkBool@@A@@YAXXZ",
+      "rva": "0x85025ac0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpWorld.cpp"
+    }
+  ]
+}

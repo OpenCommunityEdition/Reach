@@ -25,6 +25,7 @@ public:
     };
 
     int getSize() const;
+    hkBool isEmpty() const;
     T * begin() { return m_data; }
     T const * begin() const { return m_data; }
     T & operator[](int index);
@@ -35,7 +36,9 @@ public:
     void reserve(int numElements);
     hkBool isLocked();
     T const & operator[](int index) const;
+    void removeAt(int index);
     void removeAtAndCopy(int index);
+    void pushBack(T const & t);
 
     int indexOf(T const & value) const
     {
@@ -98,6 +101,12 @@ template<typename T>
 inline int hkSmallArray<T>::getSize() const
 {
     return m_size;
+}
+
+template<typename T>
+inline hkBool hkSmallArray<T>::isEmpty() const
+{
+    return m_size == 0;
 }
 
 template<typename T>
@@ -187,6 +196,31 @@ inline void hkSmallArray<T>::removeAtAndCopy(int index)
     {
         m_data[i] = m_data[i + 1];
     }
+}
+
+template<typename T>
+inline void hkSmallArray<T>::removeAt(int i)
+{
+#line 111
+    HK_ASSERT(0x63bab20a, i >= 0 && i < m_size);
+    --m_size;
+    m_data[i] = m_data[m_size];
+}
+
+template<typename T>
+inline void hkSmallArray<T>::pushBack(T const & t)
+{
+    if (m_size == getCapacity())
+    {
+        if (isLocked())
+        {
+#line 165
+            HK_WARN(0xf3768206, "hkArray::pushBack on locked array. Destructor (memory dealloc) will not be called.");
+        }
+        hkSmallArrayUtil::_reserveMore(this, sizeof(T));
+    }
+    m_data[m_size] = t;
+    ++m_size;
 }
 
 #pragma pop_macro("__FILE_HAVOK__")

@@ -14,7 +14,10 @@
 class hkpNullCollisionFilter : public hkpCollisionFilter
 {
 public:
-    hkpNullCollisionFilter();
+    hkpNullCollisionFilter()
+    {
+        m_type = HK_FILTER_NULL;
+    }
 
     static hkClass const & staticClass();
 

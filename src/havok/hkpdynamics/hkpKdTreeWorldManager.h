@@ -3,6 +3,7 @@
 #define __HKPKDTREEWORLDMANAGER_H__
 
 /* ---------- headers */
+#include "havok/hkbase/hkMemoryRouter.h"
 
 /* ---------- constants */
 
@@ -61,6 +62,12 @@ public:
     Type m_type;
     hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned short> * m_aabbTree;
     hkKdTree * m_tree;
+
+    hkKdTree const * getKdTree() const { return m_tree; }
+    hkAabbTree<hkAabbTreeData::hkAabbTreeAabb16, unsigned short> const * getAabbTree() const
+    {
+        return m_aabbTree;
+    }
 };
 
 class hkpKdTreeWorldManager : public hkpTreeWorldManager, public hkpEntityListener, public hkpPhantomListener
@@ -79,6 +86,14 @@ public:
     }
 
     hkpKdTreeWorldManager(hkpWorld * world, ObjectRemovedBehavior objectRemovedBehavior = BEHAVIOR_SET_OUT_OF_DATE);
+    static void * operator new(unsigned int nbytes)
+    {
+        extern void HK_ASSERT_OBJECT_SIZE_OK_FUNC(unsigned int size);
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(nbytes);
+        hkpKdTreeWorldManager * obj = static_cast<hkpKdTreeWorldManager *>(hkMemoryRouter::getInstance().heap().blockAlloc(nbytes));
+        obj->m_memSizeAndFlags = static_cast<unsigned short>(nbytes);
+        return obj;
+    }
     virtual ~hkpKdTreeWorldManager();
 
     virtual void entityAddedCallback(hkpEntity * entity);

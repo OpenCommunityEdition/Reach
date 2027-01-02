@@ -14,6 +14,8 @@
 class hkpRayHitCollector;
 struct hkpWorldRayCastInput;
 
+#ifndef __HKPCASTRAYINPUT_DEFINED__
+#define __HKPCASTRAYINPUT_DEFINED__
 struct hkpBroadPhase::hkpCastRayInput
 {
     hkpCastRayInput()
@@ -29,7 +31,10 @@ struct hkpBroadPhase::hkpCastRayInput
     int m_toStriding;
     char const * m_aabbCacheInfo;
 };
+#endif
 
+#ifndef __HKPBROADPHASECASTCOLLECTOR_DEFINED__
+#define __HKPBROADPHASECASTCOLLECTOR_DEFINED__
 class hkpBroadPhaseCastCollector
 {
 public:
@@ -39,6 +44,7 @@ public:
 protected:
     virtual float addBroadPhaseHandle(hkpBroadPhaseHandle const * broadPhaseHandle, int castIndex) = 0;
 };
+#endif
 
 class hkpWorldRayCaster : public hkpBroadPhaseCastCollector
 {

@@ -14,6 +14,8 @@
 struct hkpCollisionInput;
 class hkpWorld;
 
+#ifndef __HKPCONTACTMGRFACTORY_DEFINED__
+#define __HKPCONTACTMGRFACTORY_DEFINED__
 class hkpContactMgrFactory : public hkReferencedObject
 {
 public:
@@ -23,6 +25,7 @@ public:
     static void operator delete(void * p);
     virtual hkpContactMgr * createContactMgr(hkpCollidable const &, hkpCollidable const &, hkpCollisionInput const &) = 0;
 };
+#endif
 
 class hkpReportContactMgr : public hkpDynamicsContactMgr
 {

@@ -24,6 +24,7 @@ namespace hkMath
 class hkpJacobianSchema
 {
 public:
+    static void verifySchemaInfoArrays();
     enum SchemaType
     {
         SCHEMA_TYPE_END = 0,

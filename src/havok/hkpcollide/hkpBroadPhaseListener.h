@@ -7,7 +7,7 @@ class hkpTypedBroadPhaseHandlePair;
 class hkpBroadPhaseListener
 {
 public:
-    virtual ~hkpBroadPhaseListener();
+    virtual ~hkpBroadPhaseListener() {}
     virtual void addCollisionPair(hkpTypedBroadPhaseHandlePair & pair) = 0;
     virtual void removeCollisionPair(hkpTypedBroadPhaseHandlePair & pair) = 0;
 };

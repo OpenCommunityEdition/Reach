@@ -1,0 +1,791 @@
+{
+  "cluster": "hkpInertiaTensorComputer",
+  "description": "havok/hkputilities/hkpInertiaTensorComputer.cpp (110 functions, 41732 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkError.h",
+    "src/havok/hkbase/hkMatrix3.h",
+    "src/havok/hkbase/hkQuaternion.h",
+    "src/havok/hkbase/hkVector4Util.h",
+    "src/havok/hkinternal/hkGeometryUtility.h",
+    "src/havok/hkinternal/hkgpConvexHull.h",
+    "src/havok/hkpcollide/hkpCylinderShapeClass.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkputilities/hkpInertiaTensorComputer.h",
+    "src/havok/hkputilities/hkpInertiaTensorComputerInternal.h"
+  ],
+  "functions": [
+    {
+      "name": "?computeSphereVolumeMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@MMAAUhkpMassProperties@@@Z",
+      "symbol": "?computeSphereVolumeMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@MMAAUhkpMassProperties@@@Z",
+      "rva": "0x83f19a10",
+      "size_bytes": 632,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeSphereSurfaceMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@MMMAAUhkpMassProperties@@@Z",
+      "symbol": "?computeSphereSurfaceMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@MMMAAUhkpMassProperties@@@Z",
+      "rva": "0x83f19c88",
+      "size_bytes": 920,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeBoxSurfaceMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABVhkVector4@@MMAAUhkpMassProperties@@@Z",
+      "symbol": "?computeBoxSurfaceMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABVhkVector4@@MMAAUhkpMassProperties@@@Z",
+      "rva": "0x83f1a020",
+      "size_bytes": 1236,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeTriangleSurfaceMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABVhkVector4@@00MMAAUhkpMassProperties@@@Z",
+      "symbol": "?computeTriangleSurfaceMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABVhkVector4@@00MMAAUhkpMassProperties@@@Z",
+      "rva": "0x83f1a4f8",
+      "size_bytes": 3796,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeBoxVolumeMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABVhkVector4@@MAAUhkpMassProperties@@@Z",
+      "symbol": "?computeBoxVolumeMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABVhkVector4@@MAAUhkpMassProperties@@@Z",
+      "rva": "0x83f1b3d0",
+      "size_bytes": 588,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeConvexHullMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABUhkStridedVertices@@MAAUhkpMassProperties@@@Z",
+      "symbol": "?computeConvexHullMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABUhkStridedVertices@@MAAUhkpMassProperties@@@Z",
+      "rva": "0x83f1b620",
+      "size_bytes": 616,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeVertexHullVolumeMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@PBMHHMAAUhkpMassProperties@@@Z",
+      "symbol": "?computeVertexHullVolumeMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@PBMHHMAAUhkpMassProperties@@@Z",
+      "rva": "0x83f1b888",
+      "size_bytes": 336,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeVertexCloudMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@PBMHHMAAUhkpMassProperties@@@Z",
+      "symbol": "?computeVertexCloudMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@PBMHHMAAUhkpMassProperties@@@Z",
+      "rva": "0x83f1b9d8",
+      "size_bytes": 1524,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeCapsuleVolumeMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABVhkVector4@@0MMAAUhkpMassProperties@@@Z",
+      "symbol": "?computeCapsuleVolumeMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABVhkVector4@@0MMAAUhkpMassProperties@@@Z",
+      "rva": "0x83f1bfd0",
+      "size_bytes": 1968,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeCylinderVolumeMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABVhkVector4@@0MMAAUhkpMassProperties@@@Z",
+      "symbol": "?computeCylinderVolumeMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABVhkVector4@@0MMAAUhkpMassProperties@@@Z",
+      "rva": "0x83f1c780",
+      "size_bytes": 1376,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeGeometrySurfaceMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@PBUhkGeometry@@MVhkBool@@MAAUhkpMassProperties@@@Z",
+      "symbol": "?computeGeometrySurfaceMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@PBUhkGeometry@@MVhkBool@@MAAUhkpMassProperties@@@Z",
+      "rva": "0x83f1cce0",
+      "size_bytes": 1376,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?combineMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABV?$hkArray@UhkpMassElement@@UhkContainerHeapAllocator@@@@AAUhkpMassProperties@@@Z",
+      "symbol": "?combineMassProperties@hkpInertiaTensorComputer@@SA?AW4hkResult@@ABV?$hkArray@UhkpMassElement@@UhkContainerHeapAllocator@@@@AAUhkpMassProperties@@@Z",
+      "rva": "0x83f1d240",
+      "size_bytes": 804,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?setShapeVolumeMassProperties@hkpInertiaTensorComputer@@SAXPBVhkpShape@@MAAVhkpRigidBodyCinfo@@@Z",
+      "symbol": "?setShapeVolumeMassProperties@hkpInertiaTensorComputer@@SAXPBVhkpShape@@MAAVhkpRigidBodyCinfo@@@Z",
+      "rva": "0x83f1d568",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?setMassProperties@hkpInertiaTensorComputer@@SAXABUhkpMassProperties@@AAVhkpRigidBodyCinfo@@@Z",
+      "symbol": "?setMassProperties@hkpInertiaTensorComputer@@SAXABUhkpMassProperties@@AAVhkpRigidBodyCinfo@@@Z",
+      "rva": "0x83f1d678",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?setAndScaleToMass@hkpInertiaTensorComputer@@SAXABUhkpMassProperties@@MAAVhkpRigidBodyCinfo@@@Z",
+      "symbol": "?setAndScaleToMass@hkpInertiaTensorComputer@@SAXABUhkpMassProperties@@MAAVhkpRigidBodyCinfo@@@Z",
+      "rva": "0x83f1d6d8",
+      "size_bytes": 316,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?setAndScaleToDensity@hkpInertiaTensorComputer@@SAXABUhkpMassProperties@@MAAVhkpRigidBodyCinfo@@@Z",
+      "symbol": "?setAndScaleToDensity@hkpInertiaTensorComputer@@SAXABUhkpMassProperties@@MAAVhkpRigidBodyCinfo@@@Z",
+      "rva": "0x83f1d818",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?clipInertia@hkpInertiaTensorComputer@@SAXMAAVhkpRigidBodyCinfo@@@Z",
+      "symbol": "?clipInertia@hkpInertiaTensorComputer@@SAXMAAVhkpRigidBodyCinfo@@@Z",
+      "rva": "0x83f1d868",
+      "size_bytes": 352,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeShapeVolumeMassProperties@hkpInertiaTensorComputer@@SAXPBVhkpShape@@MAAUhkpMassProperties@@@Z",
+      "symbol": "?computeShapeVolumeMassProperties@hkpInertiaTensorComputer@@SAXPBVhkpShape@@MAAUhkpMassProperties@@@Z",
+      "rva": "0x83f1d9c8",
+      "size_bytes": 640,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeRecursiveShapeVolumeMassProperties@@YAXPBVhkpShape@@ABVhkTransform@@MAAUhkpMassProperties@@@Z",
+      "symbol": "?computeRecursiveShapeVolumeMassProperties@@YAXPBVhkpShape@@ABVhkTransform@@MAAUhkpMassProperties@@@Z",
+      "rva": "0x83f1dc48",
+      "size_bytes": 3164,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?shiftInertiaToCom@hkpInertiaTensorComputer@@SAXAAVhkVector4@@MAAVhkMatrix3@@@Z",
+      "symbol": "?shiftInertiaToCom@hkpInertiaTensorComputer@@SAXAAVhkVector4@@MAAVhkMatrix3@@@Z",
+      "rva": "0x83f1e8a8",
+      "size_bytes": 788,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?shiftInertiaFromCom@hkpInertiaTensorComputer@@SAXAAVhkVector4@@MAAVhkMatrix3@@@Z",
+      "symbol": "?shiftInertiaFromCom@hkpInertiaTensorComputer@@SAXAAVhkVector4@@MAAVhkMatrix3@@@Z",
+      "rva": "0x83f1ebc0",
+      "size_bytes": 788,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?scaleMassProperties@@YAXMAAUhkpMassProperties@@@Z",
+      "symbol": "?scaleMassProperties@@YAXMAAUhkpMassProperties@@@Z",
+      "rva": "0x83f1eed8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?simplifyInertiaTensorToOrientedParticle@hkpInertiaTensorComputer@@SAXAAVhkMatrix3@@@Z",
+      "symbol": "?simplifyInertiaTensorToOrientedParticle@hkpInertiaTensorComputer@@SAXAAVhkMatrix3@@@Z",
+      "rva": "0x83f1ef30",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?compProjectionIntegrals@InternalInertiaTensorComputer@@QAAXPBVhkVector4@@@Z",
+      "symbol": "?compProjectionIntegrals@InternalInertiaTensorComputer@@QAAXPBVhkVector4@@@Z",
+      "rva": "0x83f1efc8",
+      "size_bytes": 1804,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?compFaceIntegrals@InternalInertiaTensorComputer@@QAAXPBVhkVector4@@ABV2@@Z",
+      "symbol": "?compFaceIntegrals@InternalInertiaTensorComputer@@QAAXPBVhkVector4@@ABV2@@Z",
+      "rva": "0x83f1f6d8",
+      "size_bytes": 1808,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?compVolumeIntegrals@InternalInertiaTensorComputer@@QAAXPBUhkGeometry@@ABVhkVector4@@@Z",
+      "symbol": "?compVolumeIntegrals@InternalInertiaTensorComputer@@QAAXPBUhkGeometry@@ABVhkVector4@@@Z",
+      "rva": "0x83f1fde8",
+      "size_bytes": 2048,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeInertialTensorInternal@InternalInertiaTensorComputer@@QAAXMMAAVhkVector4@@AAVhkMatrix3@@@Z",
+      "symbol": "?computeInertialTensorInternal@InternalInertiaTensorComputer@@QAAXMMAAVhkVector4@@AAVhkMatrix3@@@Z",
+      "rva": "0x83f205e8",
+      "size_bytes": 1276,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?compGeometryAabb@InternalInertiaTensorComputer@@SAXPBVhkVector4@@HAAV2@1@Z",
+      "symbol": "?compGeometryAabb@InternalInertiaTensorComputer@@SAXPBVhkVector4@@HAAV2@1@Z",
+      "rva": "0x83f20ae8",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeGeometryVolumeMassProperties@hkpInertiaTensorComputer@@SAXPBUhkGeometry@@MAAUhkpMassProperties@@@Z",
+      "symbol": "?computeGeometryVolumeMassProperties@hkpInertiaTensorComputer@@SAXPBUhkGeometry@@MAAUhkpMassProperties@@@Z",
+      "rva": "0x83f20c00",
+      "size_bytes": 948,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?computeGeometryVolumeMassPropertiesChecked@hkpInertiaTensorComputer@@SA?AW4hkResult@@PBUhkGeometry@@MAAUhkpMassProperties@@@Z",
+      "symbol": "?computeGeometryVolumeMassPropertiesChecked@hkpInertiaTensorComputer@@SA?AW4hkResult@@PBUhkGeometry@@MAAUhkpMassProperties@@@Z",
+      "rva": "0x83f20fb8",
+      "size_bytes": 676,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?optimizeInertiasOfConstraintTree@hkpInertiaTensorComputer@@SAXPBQAVhkpConstraintInstance@@HPAVhkpRigidBody@@M@Z",
+      "symbol": "?optimizeInertiasOfConstraintTree@hkpInertiaTensorComputer@@SAXPBQAVhkpConstraintInstance@@HPAVhkpRigidBody@@M@Z",
+      "rva": "0x83f21260",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt@@YAMAAV?$hkArray@PBVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@PAVhkpRigidBody@@M@Z",
+      "symbol": "?hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt@@YAMAAV?$hkArray@PBVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@PAVhkpRigidBody@@M@Z",
+      "rva": "0x83f212f8",
+      "size_bytes": 924,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?convertInertiaTensorToPrincipleAxis@hkpInertiaTensorComputer@@SAXAAVhkMatrix3@@AAVhkRotation@@@Z",
+      "symbol": "?convertInertiaTensorToPrincipleAxis@hkpInertiaTensorComputer@@SAXAAVhkMatrix3@@AAVhkRotation@@@Z",
+      "rva": "0x83f21698",
+      "size_bytes": 984,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?scaleToMass@hkpMassProperties@@QAAXM@Z",
+      "symbol": "?scaleToMass@hkpMassProperties@@QAAXM@Z",
+      "rva": "0x83f21a70",
+      "size_bytes": 272,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?scaleToDensity@hkpMassProperties@@QAAXM@Z",
+      "symbol": "?scaleToDensity@hkpMassProperties@@QAAXM@Z",
+      "rva": "0x83f21b80",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?calculatePrincipalAxis@hkpInertiaTensorComputer@@SAXPBVhkpShape@@ABVhkMatrix3@@AAVhkVector4@@2@Z",
+      "symbol": "?calculatePrincipalAxis@hkpInertiaTensorComputer@@SAXPBVhkpShape@@ABVhkMatrix3@@AAVhkVector4@@2@Z",
+      "rva": "0x83f21bc8",
+      "size_bytes": 332,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0hkGeometry@@QAA@XZ",
+      "symbol": "??0hkGeometry@@QAA@XZ",
+      "rva": "0x83f21d18",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0hkQuaternion@@QAA@ABVhkVector4@@M@Z",
+      "symbol": "??0hkQuaternion@@QAA@ABVhkVector4@@M@Z",
+      "rva": "0x83f21d50",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?getColumn@hkTransform@@QBAABVhkVector4@@H@Z",
+      "symbol": "?getColumn@hkTransform@@QBAABVhkVector4@@H@Z",
+      "rva": "0x83f21d98",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??4hkpMassProperties@@QAAAAU0@ABU0@@Z",
+      "symbol": "??4hkpMassProperties@@QAAAAU0@ABU0@@Z",
+      "rva": "0x83f21dc8",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0hkStridedVertices@@QAA@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "??0hkStridedVertices@@QAA@ABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f21e38",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?set@hkStridedVertices@@QAAXABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?set@hkStridedVertices@@QAAXABV?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x83f21e70",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?getVertex@hkpCylinderShape@@QBAABVhkVector4@@H@Z",
+      "symbol": "?getVertex@hkpCylinderShape@@QBAABVhkVector4@@H@Z",
+      "rva": "0x83f21ec0",
+      "size_bytes": 232,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?getVertices@hkpCylinderShape@@QBAPBVhkVector4@@XZ",
+      "symbol": "?getVertices@hkpCylinderShape@@QBAPBVhkVector4@@XZ",
+      "rva": "0x83f21fa8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?sqr@InternalInertiaTensorComputer@@QAAMM@Z",
+      "symbol": "?sqr@InternalInertiaTensorComputer@@QAAMM@Z",
+      "rva": "0x83f21fb8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?cube@InternalInertiaTensorComputer@@QAAMM@Z",
+      "symbol": "?cube@InternalInertiaTensorComputer@@QAAMM@Z",
+      "rva": "0x83f21fd0",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?min2@hkMath@@YAMMM@Z",
+      "symbol": "?min2@hkMath@@YAMMM@Z",
+      "rva": "0x83f21ff0",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?getMajorAxis@hkVector4@@QBAHXZ",
+      "symbol": "?getMajorAxis@hkVector4@@QBAHXZ",
+      "rva": "0x83f22040",
+      "size_bytes": 256,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?getColumn@hkTransform@@QAAAAVhkVector4@@H@Z",
+      "symbol": "?getColumn@hkTransform@@QAAAAVhkVector4@@H@Z",
+      "rva": "0x83f22140",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f22170",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f221a0",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UTriangle@hkGeometry@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UTriangle@hkGeometry@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f22200",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@VhkVector4@@$05UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@VhkVector4@@$05UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f22230",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@UhkpMassElement@@$02UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@UhkpMassElement@@$02UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f22258",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@UhkpMassElement@@UhkContainerHeapAllocator@@@@QAAXABUhkpMassElement@@@Z",
+      "symbol": "?pushBack@?$hkArray@UhkpMassElement@@UhkContainerHeapAllocator@@@@QAAXABUhkpMassElement@@@Z",
+      "rva": "0x83f22280",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?expandOne@?$hkArray@UhkpMassElement@@UhkContainerHeapAllocator@@@@QAAAAUhkpMassElement@@XZ",
+      "symbol": "?expandOne@?$hkArray@UhkpMassElement@@UhkContainerHeapAllocator@@@@QAAAAUhkpMassElement@@XZ",
+      "rva": "0x83f222e0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@UhkpMassElement@@$00UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@UhkpMassElement@@$00UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f22330",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@MUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@MUhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x83f22358",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArrayAligned16@UhkpMassElement@@$01@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArrayAligned16@UhkpMassElement@@$01@@QAA@XZ",
+      "rva": "0x83f223b8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@PBVhkpConstraintInstance@@$0BA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@PBVhkpConstraintInstance@@$0BA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f223e0",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@PBVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAAXABQBVhkpConstraintInstance@@@Z",
+      "symbol": "?pushBack@?$hkArray@PBVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAAXABQBVhkpConstraintInstance@@@Z",
+      "rva": "0x83f22408",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkLocalArray@PBVhkpConstraintInstance@@@@QAA@H@Z",
+      "symbol": "??0?$hkLocalArray@PBVhkpConstraintInstance@@@@QAA@H@Z",
+      "rva": "0x83f22468",
+      "size_bytes": 100,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??1?$hkLocalArray@PBVhkpConstraintInstance@@@@QAA@XZ",
+      "symbol": "??1?$hkLocalArray@PBVhkpConstraintInstance@@@@QAA@XZ",
+      "rva": "0x83f224d0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PBVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@PBVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f22528",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?wasReallocated@?$hkLocalArray@PBVhkpConstraintInstance@@@@QBA?AVhkBool@@XZ",
+      "symbol": "?wasReallocated@?$hkLocalArray@PBVhkpConstraintInstance@@@@QBA?AVhkBool@@XZ",
+      "rva": "0x83f22558",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@VhkVector4@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@VhkVector4@@@@QAA@XZ",
+      "rva": "0x83f225a8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@VhkVector4@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@VhkVector4@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f225d8",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@VhkVector4@@@@QBAPBVhkVector4@@XZ",
+      "symbol": "?begin@?$hkArrayBase@VhkVector4@@@@QBAPBVhkVector4@@XZ",
+      "rva": "0x83f226a0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??4?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x83f226b0",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UTriangle@hkGeometry@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UTriangle@hkGeometry@@@@QAA@XZ",
+      "rva": "0x83f22738",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UTriangle@hkGeometry@@@@QBAABUTriangle@hkGeometry@@H@Z",
+      "symbol": "??A?$hkArrayBase@UTriangle@hkGeometry@@@@QBAABUTriangle@hkGeometry@@H@Z",
+      "rva": "0x83f22768",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??$set@VhkVector4@@@hkStridedVertices@@QAAXPBVhkVector4@@H@Z",
+      "symbol": "??$set@VhkVector4@@@hkStridedVertices@@QAAXPBVhkVector4@@H@Z",
+      "rva": "0x83f22810",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@VhkVector4@@$05UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@VhkVector4@@$05UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x83f22848",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffset@M@@YAPAMPAMJ@Z",
+      "symbol": "??$hkAddByteOffset@M@@YAPAMPAMJ@Z",
+      "rva": "0x83f228a8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UhkpMassElement@@@@QBAABUhkpMassElement@@H@Z",
+      "symbol": "??A?$hkArrayBase@UhkpMassElement@@@@QBAABUhkpMassElement@@H@Z",
+      "rva": "0x83f228c0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UhkpMassElement@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UhkpMassElement@@@@QBAHXZ",
+      "rva": "0x83f22968",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@UhkpMassElement@@@@QAAXAAVhkMemoryAllocator@@ABUhkpMassElement@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@UhkpMassElement@@@@QAAXAAVhkMemoryAllocator@@ABUhkpMassElement@@@Z",
+      "rva": "0x83f22978",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?_expandOne@?$hkArrayBase@UhkpMassElement@@@@QAAAAUhkpMassElement@@AAVhkMemoryAllocator@@@Z",
+      "symbol": "?_expandOne@?$hkArrayBase@UhkpMassElement@@@@QAAAAUhkpMassElement@@AAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f22ae8",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@UhkpMassElement@@$02UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@UhkpMassElement@@$02UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x83f22ba8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@UhkpMassElement@@$00UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@UhkpMassElement@@$00UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x83f22c08",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@M@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@M@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x83f22c68",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArrayAligned16@UhkpMassElement@@$01@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArrayAligned16@UhkpMassElement@@$01@@QAA@H@Z",
+      "rva": "0x83f22d30",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PBVhkpConstraintInstance@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@PBVhkpConstraintInstance@@@@QAA@XZ",
+      "rva": "0x83f22d70",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@PBVhkpConstraintInstance@@@@QAAAAPBVhkpConstraintInstance@@H@Z",
+      "symbol": "??A?$hkArrayBase@PBVhkpConstraintInstance@@@@QAAAAPBVhkpConstraintInstance@@H@Z",
+      "rva": "0x83f22da0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@PBVhkpConstraintInstance@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@PBVhkpConstraintInstance@@@@QBAHXZ",
+      "rva": "0x83f22e48",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@PBVhkpConstraintInstance@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@PBVhkpConstraintInstance@@@@QAAXXZ",
+      "rva": "0x83f22e58",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?removeAt@?$hkArrayBase@PBVhkpConstraintInstance@@@@QAAXH@Z",
+      "symbol": "?removeAt@?$hkArrayBase@PBVhkpConstraintInstance@@@@QAAXH@Z",
+      "rva": "0x83f22eb0",
+      "size_bytes": 284,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@PBVhkpConstraintInstance@@@@QAAXAAVhkMemoryAllocator@@ABQBVhkpConstraintInstance@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@PBVhkpConstraintInstance@@@@QAAXAAVhkMemoryAllocator@@ABQBVhkpConstraintInstance@@@Z",
+      "rva": "0x83f22fd0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?pushBackUnchecked@?$hkArrayBase@PBVhkpConstraintInstance@@@@QAAXABQBVhkpConstraintInstance@@@Z",
+      "symbol": "?pushBackUnchecked@?$hkArrayBase@PBVhkpConstraintInstance@@@@QAAXABQBVhkpConstraintInstance@@@Z",
+      "rva": "0x83f23140",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??1?$hkArray@PBVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@PBVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x83f23220",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@PBVhkpConstraintInstance@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@PBVhkpConstraintInstance@@@@QAA@XZ",
+      "rva": "0x83f23250",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@PBVhkpConstraintInstance@@$0BA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@PBVhkpConstraintInstance@@$0BA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x83f233c0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??$hkAllocateStack@PBVhkpConstraintInstance@@@@YAPAPBVhkpConstraintInstance@@HPBD@Z",
+      "symbol": "??$hkAllocateStack@PBVhkpConstraintInstance@@@@YAPAPBVhkpConstraintInstance@@HPBD@Z",
+      "rva": "0x83f23400",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??$hkDeallocateStack@PBVhkpConstraintInstance@@@@YAXPAPBVhkpConstraintInstance@@@Z",
+      "symbol": "??$hkDeallocateStack@PBVhkpConstraintInstance@@@@YAXPAPBVhkpConstraintInstance@@@Z",
+      "rva": "0x83f23458",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAA@PAVhkVector4@@HH@Z",
+      "symbol": "??0?$hkArray@VhkVector4@@UhkContainerHeapAllocator@@@@QAA@PAVhkVector4@@HH@Z",
+      "rva": "0x83f23498",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkArray@PBVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAA@PAPBVhkpConstraintInstance@@HH@Z",
+      "symbol": "??0?$hkArray@PBVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAA@PAPBVhkpConstraintInstance@@HH@Z",
+      "rva": "0x83f234e0",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@PBVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@PBVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x83f23528",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@VhkVector4@@@@QAA@PAVhkVector4@@HH@Z",
+      "symbol": "??0?$hkArrayBase@VhkVector4@@@@QAA@PAVhkVector4@@HH@Z",
+      "rva": "0x83f23578",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@VhkVector4@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@VhkVector4@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f23720",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@UhkpMassElement@@@hkArrayUtil@@SAXPAUhkpMassElement@@HABU1@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithCopy@UhkpMassElement@@@hkArrayUtil@@SAXPAUhkpMassElement@@HABU1@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f23828",
+      "size_bytes": 156,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??$construct@UhkpMassElement@@@hkArrayUtil@@SAXPAUhkpMassElement@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UhkpMassElement@@@hkArrayUtil@@SAXPAUhkpMassElement@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x83f238c8",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??$construct@M@hkArrayUtil@@SAXPAMHU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$construct@M@hkArrayUtil@@SAXPAMHU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f23960",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@PBVhkpConstraintInstance@@@@QAA@PAPBVhkpConstraintInstance@@HH@Z",
+      "symbol": "??0?$hkArrayBase@PBVhkpConstraintInstance@@@@QAA@PAPBVhkpConstraintInstance@@HH@Z",
+      "rva": "0x83f23970",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@PBVhkpConstraintInstance@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@PBVhkpConstraintInstance@@@@QBAHXZ",
+      "rva": "0x83f23b18",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@PBVhkpConstraintInstance@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@PBVhkpConstraintInstance@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x83f23b30",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??$destruct@PBVhkpConstraintInstance@@@hkArrayUtil@@SAXPAPBVhkpConstraintInstance@@HU?$hkTraitBool@$00@@@Z",
+      "symbol": "??$destruct@PBVhkpConstraintInstance@@@hkArrayUtil@@SAXPAPBVhkpConstraintInstance@@HU?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f23bb8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@PBVhkpConstraintInstance@@@hkArrayUtil@@SAXPAPBVhkpConstraintInstance@@HABQBV1@U?$hkTraitBool@$00@@@Z",
+      "symbol": "??$constructWithCopy@PBVhkpConstraintInstance@@@hkArrayUtil@@SAXPAPBVhkpConstraintInstance@@HABQBV1@U?$hkTraitBool@$00@@@Z",
+      "rva": "0x83f23bc8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0hkpMassElement@@QAA@ABU0@@Z",
+      "symbol": "??0hkpMassElement@@QAA@ABU0@@Z",
+      "rva": "0x83f23c20",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "??0hkpMassProperties@@QAA@ABU0@@Z",
+      "symbol": "??0hkpMassProperties@@QAA@ABU0@@Z",
+      "rva": "0x83f23c68",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@VhkVector4@@@@SAXPAVhkVector4@@PBV2@H@Z",
+      "symbol": "?copy@?$hkArrayBase@VhkVector4@@@@SAXPAVhkVector4@@PBV2@H@Z",
+      "rva": "0x83f23cd8",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkputilities/hkpInertiaTensorComputer.cpp"
+    }
+  ]
+}

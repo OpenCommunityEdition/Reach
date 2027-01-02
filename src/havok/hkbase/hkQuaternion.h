@@ -17,6 +17,7 @@ public:
     float const & operator()(int index) const;
     void normalize();
     void setIdentity();
+    void setAxisAngle(hkVector4 const & axis, float angle);
     void setMul(hkQuaternion const & a, hkQuaternion const & b);
     void setInverse(hkQuaternion const & rotation);
     hkVector4 const & getImag() const;

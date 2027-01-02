@@ -38,6 +38,7 @@ namespace hkVector4Util
     void calculatePerpendicularVector(hkVector4 const & direction, hkVector4 & perpendicular);
     void dot3_1vs4(hkVector4 const & v, hkVector4 const & a0, hkVector4 const & a1, hkVector4 const & a2, hkVector4 const & a3, hkVector4 & dotsOut);
     void dot3_2vs2(hkVector4 const & a0, hkVector4 const & a1, hkVector4 const & b0, hkVector4 const & b1, hkVector4 & dotsOut);
+    char const * toString3(hkVector4 const & v, class hkStringBuf & buf, char sep = ',');
     void dot3_3vs3(hkVector4 const & a0, hkVector4 const & a1, hkVector4 const & a2, hkVector4 const & b0, hkVector4 const & b1, hkVector4 const & b2, hkVector4 & dotsOut);
 }
 

@@ -41,7 +41,15 @@ public:
 
     hkgpConvexHull();
     virtual ~hkgpConvexHull();
+    int build(struct hkStridedVertices const & points, BuildConfig const & config);
     int buildFromPlanes(hkVector4 const * planes, int count, BuildConfig const & config);
+    int getDimensions() const;
+    hkResult buildMassProperties();
+    float getSurfaceArea() const;
+    float getVolume() const;
+    bool expandByPlanarMargin(float margin);
+    hkVector4 const & getCenterOfMass() const;
+    class hkMatrix3 const & getWorldInertia() const;
     void fetchPositions(Inputs inputs, hkArray<hkVector4> & positions) const;
 
 private:

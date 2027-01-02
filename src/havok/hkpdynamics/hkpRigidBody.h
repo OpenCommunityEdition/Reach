@@ -26,6 +26,7 @@ public:
     void setMotionType(hkpMotion::MotionType newState, hkpEntityActivation initialActivationState, hkpUpdateCollisionFilterOnEntityMode collisionFilterUpdateMode);
     static void updateBroadphaseAndResetCollisionInformationOfWarpedBody(hkpEntity * entity);
     hkVector4 const & getAngularVelocity() const;
+    void setInertiaLocal(hkMatrix3 const & inertia);
     void getInertiaLocal(class hkMatrix3 & inertia) const;
     void applyTorque(float deltaTime, hkVector4 const & torque);
     void getPointVelocity(hkVector4 const & point, hkVector4 & velocity) const;

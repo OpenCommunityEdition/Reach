@@ -16,12 +16,16 @@
 class hkMatrix3
 {
 public:
+    void mul(hkSimdReal const & scale);
     hkResult invert(float epsilon);
     void transpose();
     void add(hkMatrix3 const & other);
     void setMul(hkSimdReal const & scale, hkMatrix3 const & matrix);
+    hkBool isOk() const;
+    bool isSymmetric(float epsilon) const;
     hkBool isApproximatelyEqual(hkMatrix3 const & other, float epsilon) const;
     void setCols(hkVector4 const & a, hkVector4 const & b, hkVector4 const & c);
+    void setRows(hkVector4 const & a, hkVector4 const & b, hkVector4 const & c);
     hkMatrix3();
     void setMul(hkMatrix3 const & a, hkMatrix3 const & b);
     void setIdentity();

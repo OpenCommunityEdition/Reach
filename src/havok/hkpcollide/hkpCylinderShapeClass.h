@@ -24,6 +24,7 @@ class hkpCylinderShape : public hkpConvexShape
 {
 public:
     float getCylinderRadius() const;
+    hkVector4 const * getVertices() const;
     hkVector4 const & getVertex(int index) const;
     enum VertexIdEncoding
     {

@@ -1,0 +1,725 @@
+{
+  "cluster": "hkpPoweredChainData",
+  "description": "havok/hkpdynamics/hkpPoweredChainData.cpp (101 functions, 13772 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpConstraintChainDataClass.h",
+    "src/havok/hkpdynamics/hkpPoweredChainData.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpdynamics/hkpPoweredChainData.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkpPoweredChainData@@QAA@XZ",
+      "symbol": "??0hkpPoweredChainData@@QAA@XZ",
+      "rva": "0x84653c30",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0hkpPoweredChainData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpPoweredChainData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84653d08",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??1hkpPoweredChainData@@UAA@XZ",
+      "symbol": "??1hkpPoweredChainData@@UAA@XZ",
+      "rva": "0x84653d88",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getType@hkpPoweredChainData@@UBAHXZ",
+      "symbol": "?getType@hkpPoweredChainData@@UBAHXZ",
+      "rva": "0x84653e78",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?addConstraintInfoInBodySpace@hkpPoweredChainData@@QAAXABVhkVector4@@0ABVhkQuaternion@@PAVhkpConstraintMotor@@22@Z",
+      "symbol": "?addConstraintInfoInBodySpace@hkpPoweredChainData@@QAAXABVhkVector4@@0ABVhkQuaternion@@PAVhkpConstraintMotor@@22@Z",
+      "rva": "0x84653e88",
+      "size_bytes": 212,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getConstraintInfo@hkpPoweredChainData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "symbol": "?getConstraintInfo@hkpPoweredChainData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z",
+      "rva": "0x84653f60",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getRuntimeInfo@hkpPoweredChainData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "symbol": "?getRuntimeInfo@hkpPoweredChainData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z",
+      "rva": "0x84654068",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?enableMotor@hkpPoweredChainData@@SAXPAVhkpConstraintChainInstance@@HH@Z",
+      "symbol": "?enableMotor@hkpPoweredChainData@@SAXPAVhkpConstraintChainInstance@@HH@Z",
+      "rva": "0x846540e8",
+      "size_bytes": 596,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?disableMotor@hkpPoweredChainData@@SAXPAVhkpConstraintChainInstance@@HH@Z",
+      "symbol": "?disableMotor@hkpPoweredChainData@@SAXPAVhkpConstraintChainInstance@@HH@Z",
+      "rva": "0x84654340",
+      "size_bytes": 596,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?buildJacobian@hkpPoweredChainData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "symbol": "?buildJacobian@hkpPoweredChainData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z",
+      "rva": "0x84654598",
+      "size_bytes": 3300,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?estimateAngleToLs@@YAXABVhkQuaternion@@0AAVhkVector4@@@Z",
+      "symbol": "?estimateAngleToLs@@YAXABVhkQuaternion@@0AAVhkVector4@@@Z",
+      "rva": "0x84655280",
+      "size_bytes": 260,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?hk1dAngularVelocityMotorCommitJacobianInMotorInfo@@YAXAAVhkp1dConstraintMotorInfo@@ABVhkpConstraintQueryIn@@AAVhkp2AngJacobian@@PAUhkp1dMotorSolverInfo@@@Z",
+      "symbol": "?hk1dAngularVelocityMotorCommitJacobianInMotorInfo@@YAXAAVhkp1dConstraintMotorInfo@@ABVhkpConstraintQueryIn@@AAVhkp2AngJacobian@@PAUhkp1dMotorSolverInfo@@@Z",
+      "rva": "0x84655388",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0hkpBridgeAtoms@@QAA@XZ",
+      "symbol": "??0hkpBridgeAtoms@@QAA@XZ",
+      "rva": "0x84655480",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0hkpBridgeConstraintAtom@@QAA@XZ",
+      "symbol": "??0hkpBridgeConstraintAtom@@QAA@XZ",
+      "rva": "0x846554b0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0hkpConstraintChainData@@QAA@XZ",
+      "symbol": "??0hkpConstraintChainData@@QAA@XZ",
+      "rva": "0x846554e0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "merged_84655520",
+      "symbol": "merged_84655520",
+      "rva": "0x84655520",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??1hkpConstraintChainData@@UAA@XZ",
+      "symbol": "??1hkpConstraintChainData@@UAA@XZ",
+      "rva": "0x84655568",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?isValid@hkpPoweredChainData@@UBA?AVhkBool@@XZ",
+      "symbol": "?isValid@hkpPoweredChainData@@UBA?AVhkBool@@XZ",
+      "rva": "0x84655590",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getNumConstraintInfos@hkpPoweredChainData@@UAAHXZ",
+      "symbol": "?getNumConstraintInfos@hkpPoweredChainData@@UAAHXZ",
+      "rva": "0x846555c8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getSolverResults@hkpPoweredChainData@@UAAPAVhkpSolverResults@@PAX@Z",
+      "symbol": "?getSolverResults@hkpPoweredChainData@@UAAPAVhkpSolverResults@@PAX@Z",
+      "rva": "0x846555f8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "merged_84655608",
+      "symbol": "merged_84655608",
+      "rva": "0x84655608",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??3hkpPoweredChainData@@SAXPAX@Z",
+      "symbol": "??3hkpPoweredChainData@@SAXPAX@Z",
+      "rva": "0x84655650",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0hkpConstraintChainData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0hkpConstraintChainData@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x846556a8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getIdentity@hkQuaternion@@SAABV1@XZ",
+      "symbol": "?getIdentity@hkQuaternion@@SAABV1@XZ",
+      "rva": "0x846556f0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getAtoms@hkpBridgeAtoms@@QBAPBUhkpConstraintAtom@@XZ",
+      "symbol": "?getAtoms@hkpBridgeAtoms@@QBAPBUhkpConstraintAtom@@XZ",
+      "rva": "0x84655700",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getSizeOfAllAtoms@hkpBridgeAtoms@@QBAHXZ",
+      "symbol": "?getSizeOfAllAtoms@hkpBridgeAtoms@@QBAHXZ",
+      "rva": "0x84655710",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getConstraintFlags@hkpPoweredChainData@@QAAPAEPAX@Z",
+      "symbol": "?getConstraintFlags@hkpPoweredChainData@@QAAPAEPAX@Z",
+      "rva": "0x84655740",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getMotorRuntimeQuaternions@hkpPoweredChainData@@QAAPAMPAX@Z",
+      "symbol": "?getMotorRuntimeQuaternions@hkpPoweredChainData@@QAAPAMPAX@Z",
+      "rva": "0x84655780",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?hkEndConstraints@@YAXXZ",
+      "symbol": "?hkEndConstraints@@YAXXZ",
+      "rva": "0x846557d8",
+      "size_bytes": 4,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0hkpVelocityAccumulatorOffset@@QAA@PBVhkpVelocityAccumulator@@0@Z",
+      "symbol": "??0hkpVelocityAccumulatorOffset@@QAA@PBVhkpVelocityAccumulator@@0@Z",
+      "rva": "0x846557e0",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?setAngularRhs@hkp2AngJacobian@@QAAXM@Z",
+      "symbol": "?setAngularRhs@hkp2AngJacobian@@QAAXM@Z",
+      "rva": "0x84655820",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0hkpConstraintMotorInput@@QAA@XZ",
+      "symbol": "??0hkpConstraintMotorInput@@QAA@XZ",
+      "rva": "0x84655860",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0hkpConstraintMotorOutput@@QAA@XZ",
+      "symbol": "??0hkpConstraintMotorOutput@@QAA@XZ",
+      "rva": "0x846558c0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0hkp1dBilateralConstraintStatus@@QAA@XZ",
+      "symbol": "??0hkp1dBilateralConstraintStatus@@QAA@XZ",
+      "rva": "0x846558f0",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0hkp1dConstraintMotorInfo@@QAA@XZ",
+      "symbol": "??0hkp1dConstraintMotorInfo@@QAA@XZ",
+      "rva": "0x84655920",
+      "size_bytes": 104,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84655988",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x846559b8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?expandOne@?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAAAAUConstraintInfo@hkpPoweredChainData@@XZ",
+      "symbol": "?expandOne@?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAAAAUConstraintInfo@hkpPoweredChainData@@XZ",
+      "rva": "0x846559f0",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0?$hkPadSpu@PBVhkpConstraintQueryStepInfo@@@@QAA@XZ",
+      "symbol": "??0?$hkPadSpu@PBVhkpConstraintQueryStepInfo@@@@QAA@XZ",
+      "rva": "0x84655a40",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PBVhkpConstraintQueryStepInfo@@@@QAAXPBVhkpConstraintQueryStepInfo@@@Z",
+      "symbol": "??4?$hkPadSpu@PBVhkpConstraintQueryStepInfo@@@@QAAXPBVhkpConstraintQueryStepInfo@@@Z",
+      "rva": "0x84655a50",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PBVhkpVelocityAccumulator@@@@QAAXPBVhkpVelocityAccumulator@@@Z",
+      "symbol": "??4?$hkPadSpu@PBVhkpVelocityAccumulator@@@@QAAXPBVhkpVelocityAccumulator@@@Z",
+      "rva": "0x84655a68",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PBVhkpVelocityAccumulator@@@@QBAPBVhkpVelocityAccumulator@@XZ",
+      "symbol": "?val@?$hkPadSpu@PBVhkpVelocityAccumulator@@@@QBAPBVhkpVelocityAccumulator@@XZ",
+      "rva": "0x84655a80",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PBVhkpVelocityAccumulator@@@@QBAPBVhkpVelocityAccumulator@@XZ",
+      "symbol": "??B?$hkPadSpu@PBVhkpVelocityAccumulator@@@@QBAPBVhkpVelocityAccumulator@@XZ",
+      "rva": "0x84655a90",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??C?$hkPadSpu@PBVhkTransform@@@@QBAPBVhkTransform@@XZ",
+      "symbol": "??C?$hkPadSpu@PBVhkTransform@@@@QBAPBVhkTransform@@XZ",
+      "rva": "0x84655ab8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PBVhkTransform@@@@QBAPBVhkTransform@@XZ",
+      "symbol": "??B?$hkPadSpu@PBVhkTransform@@@@QBAPBVhkTransform@@XZ",
+      "rva": "0x84655ac8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??4?$hkPadSpu@PAVhkpConstraintInstance@@@@QAAXPAVhkpConstraintInstance@@@Z",
+      "symbol": "??4?$hkPadSpu@PAVhkpConstraintInstance@@@@QAAXPAVhkpConstraintInstance@@@Z",
+      "rva": "0x84655af0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAVhkpConstraintInstance@@@@QBAPAVhkpConstraintInstance@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAVhkpConstraintInstance@@@@QBAPAVhkpConstraintInstance@@XZ",
+      "rva": "0x84655b08",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??B?$hkPadSpu@PAVhkpConstraintInstance@@@@QBAPAVhkpConstraintInstance@@XZ",
+      "symbol": "??B?$hkPadSpu@PAVhkpConstraintInstance@@@@QBAPAVhkpConstraintInstance@@XZ",
+      "rva": "0x84655b18",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PAVhkpJacobianSchema@@@@QBAPAVhkpJacobianSchema@@XZ",
+      "symbol": "?val@?$hkPadSpu@PAVhkpJacobianSchema@@@@QBAPAVhkpJacobianSchema@@XZ",
+      "rva": "0x84655b40",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@VhkpVelocityAccumulatorOffset@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@VhkpVelocityAccumulatorOffset@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84655b50",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@VhkpVelocityAccumulatorOffset@@UhkContainerHeapAllocator@@@@QAAXABVhkpVelocityAccumulatorOffset@@@Z",
+      "symbol": "?pushBack@?$hkArray@VhkpVelocityAccumulatorOffset@@UhkContainerHeapAllocator@@@@QAAXABVhkpVelocityAccumulatorOffset@@@Z",
+      "rva": "0x84655b78",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??1?$hkInplaceArray@Uhkp3dAngularMotorSolverInfo@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkInplaceArray@Uhkp3dAngularMotorSolverInfo@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84655bd8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?setSize@?$hkArray@Uhkp3dAngularMotorSolverInfo@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "symbol": "?setSize@?$hkArray@Uhkp3dAngularMotorSolverInfo@@UhkContainerHeapAllocator@@@@QAAXH@Z",
+      "rva": "0x84655c00",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "symbol": "??0?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAA@VhkFinishLoadedObjectFlag@@@Z",
+      "rva": "0x84655c60",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?val@?$hkPadSpu@PBVhkTransform@@@@QBAPBVhkTransform@@XZ",
+      "symbol": "?val@?$hkPadSpu@PBVhkTransform@@@@QBAPBVhkTransform@@XZ",
+      "rva": "0x84655c70",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAA@XZ",
+      "rva": "0x84655c80",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QBAHXZ",
+      "rva": "0x84655cb0",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?_expandOne@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAAAAUConstraintInfo@hkpPoweredChainData@@AAVhkMemoryAllocator@@@Z",
+      "symbol": "?_expandOne@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAAAAUConstraintInfo@hkpPoweredChainData@@AAVhkMemoryAllocator@@@Z",
+      "rva": "0x84655cc0",
+      "size_bytes": 192,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84655d80",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAA@XZ",
+      "rva": "0x84655db0",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??$hkAddByteOffsetConst@VhkpVelocityAccumulator@@@@YAPBVhkpVelocityAccumulator@@PBV0@J@Z",
+      "symbol": "??$hkAddByteOffsetConst@VhkpVelocityAccumulator@@@@YAPBVhkpVelocityAccumulator@@PBV0@J@Z",
+      "rva": "0x84655f20",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QBAHXZ",
+      "rva": "0x84655f38",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAXAAVhkMemoryAllocator@@ABVhkpVelocityAccumulatorOffset@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAXAAVhkMemoryAllocator@@ABVhkpVelocityAccumulatorOffset@@@Z",
+      "rva": "0x84655f48",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?pushBackUnchecked@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAXABVhkpVelocityAccumulatorOffset@@@Z",
+      "symbol": "?pushBackUnchecked@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAXABVhkpVelocityAccumulatorOffset@@@Z",
+      "rva": "0x846560b8",
+      "size_bytes": 224,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAPAVhkpVelocityAccumulatorOffset@@XZ",
+      "symbol": "?begin@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAPAVhkpVelocityAccumulatorOffset@@XZ",
+      "rva": "0x84656198",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??1?$hkArray@VhkpVelocityAccumulatorOffset@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@VhkpVelocityAccumulatorOffset@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x846561a8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@VhkpVelocityAccumulatorOffset@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@VhkpVelocityAccumulatorOffset@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x846561d8",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0hkpVelocityAccumulatorOffset@@QAA@XZ",
+      "symbol": "??0hkpVelocityAccumulatorOffset@@QAA@XZ",
+      "rva": "0x84656238",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAAAUhkp3dAngularMotorSolverInfo@@H@Z",
+      "symbol": "??A?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAAAUhkp3dAngularMotorSolverInfo@@H@Z",
+      "rva": "0x84656248",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?_setSize@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_setSize@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x846562f0",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?begin@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAPAUhkp3dAngularMotorSolverInfo@@XZ",
+      "symbol": "?begin@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAPAUhkp3dAngularMotorSolverInfo@@XZ",
+      "rva": "0x846563b8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??1?$hkArray@Uhkp3dAngularMotorSolverInfo@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@Uhkp3dAngularMotorSolverInfo@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x846563c8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0?$hkInplaceArray@Uhkp3dAngularMotorSolverInfo@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "symbol": "??0?$hkInplaceArray@Uhkp3dAngularMotorSolverInfo@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z",
+      "rva": "0x846563f8",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??$swap@VhkQuaternion@@@hkAlgorithm@@YAXAAVhkQuaternion@@0@Z",
+      "symbol": "??$swap@VhkQuaternion@@@hkAlgorithm@@YAXAAVhkQuaternion@@0@Z",
+      "rva": "0x84656438",
+      "size_bytes": 108,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x846564a8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0?$hkArray@VhkpVelocityAccumulatorOffset@@UhkContainerHeapAllocator@@@@QAA@PAVhkpVelocityAccumulatorOffset@@HH@Z",
+      "symbol": "??0?$hkArray@VhkpVelocityAccumulatorOffset@@UhkContainerHeapAllocator@@@@QAA@PAVhkpVelocityAccumulatorOffset@@HH@Z",
+      "rva": "0x846564f8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@VhkpVelocityAccumulatorOffset@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@VhkpVelocityAccumulatorOffset@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84656540",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0?$hkArray@Uhkp3dAngularMotorSolverInfo@@UhkContainerHeapAllocator@@@@QAA@PAUhkp3dAngularMotorSolverInfo@@HH@Z",
+      "symbol": "??0?$hkArray@Uhkp3dAngularMotorSolverInfo@@UhkContainerHeapAllocator@@@@QAA@PAUhkp3dAngularMotorSolverInfo@@HH@Z",
+      "rva": "0x84656590",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@Uhkp3dAngularMotorSolverInfo@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@Uhkp3dAngularMotorSolverInfo@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x846565d8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QBAHXZ",
+      "rva": "0x84656628",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84656640",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??$construct@UConstraintInfo@hkpPoweredChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpPoweredChainData@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@UConstraintInfo@hkpPoweredChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpPoweredChainData@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x846566c8",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAA@PAVhkpVelocityAccumulatorOffset@@HH@Z",
+      "symbol": "??0?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAA@PAVhkpVelocityAccumulatorOffset@@HH@Z",
+      "rva": "0x84656760",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAA@XZ",
+      "rva": "0x84656908",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QBAHXZ",
+      "rva": "0x84656a78",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84656a90",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@VhkpVelocityAccumulatorOffset@@@hkArrayUtil@@SAXPAVhkpVelocityAccumulatorOffset@@HABV1@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithCopy@VhkpVelocityAccumulatorOffset@@@hkArrayUtil@@SAXPAVhkpVelocityAccumulatorOffset@@HABV1@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84656b18",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAA@PAUhkp3dAngularMotorSolverInfo@@HH@Z",
+      "symbol": "??0?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAA@PAUhkp3dAngularMotorSolverInfo@@HH@Z",
+      "rva": "0x84656bc0",
+      "size_bytes": 424,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAA@XZ",
+      "rva": "0x84656d68",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x84656ed8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84656f60",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??$destruct@Uhkp3dAngularMotorSolverInfo@@@hkArrayUtil@@SAXPAUhkp3dAngularMotorSolverInfo@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@Uhkp3dAngularMotorSolverInfo@@@hkArrayUtil@@SAXPAUhkp3dAngularMotorSolverInfo@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84656ff0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??$construct@Uhkp3dAngularMotorSolverInfo@@@hkArrayUtil@@SAXPAUhkp3dAngularMotorSolverInfo@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$construct@Uhkp3dAngularMotorSolverInfo@@@hkArrayUtil@@SAXPAUhkp3dAngularMotorSolverInfo@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84657030",
+      "size_bytes": 112,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAAXXZ",
+      "rva": "0x846570a0",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAXXZ",
+      "rva": "0x846570f8",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QBAHXZ",
+      "rva": "0x84657150",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAXXZ",
+      "rva": "0x84657168",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??$destruct@UConstraintInfo@hkpPoweredChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpPoweredChainData@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UConstraintInfo@hkpPoweredChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpPoweredChainData@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x846571c0",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "??$destruct@VhkpVelocityAccumulatorOffset@@@hkArrayUtil@@SAXPAVhkpVelocityAccumulatorOffset@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@VhkpVelocityAccumulatorOffset@@@hkArrayUtil@@SAXPAVhkpVelocityAccumulatorOffset@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84657200",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?addHeader@hkpConstraintInfo@@QAAXXZ",
+      "symbol": "?addHeader@hkpConstraintInfo@@QAAXXZ",
+      "rva": "0x84657240",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    },
+    {
+      "name": "?add@hkpConstraintInfo@@QAAXHHH@Z",
+      "symbol": "?add@hkpConstraintInfo@@QAAXHHH@Z",
+      "rva": "0x84657260",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpPoweredChainData.cpp"
+    }
+  ]
+}

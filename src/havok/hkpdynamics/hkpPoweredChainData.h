@@ -44,6 +44,12 @@ public:
         return storage;
     }
 
+    static void operator delete(void * object)
+    {
+        hkReferencedObject * referenced = static_cast<hkReferencedObject *>(object);
+        hkMemoryRouter::getInstance().heap().blockFree(object, referenced->m_memSizeAndFlags);
+    }
+
     hkpPoweredChainData();
     void addConstraintInfoInBodySpace(
         hkVector4 const & pivotInA,
@@ -52,6 +58,10 @@ public:
         class hkpConstraintMotor * xMotor,
         class hkpConstraintMotor * yMotor,
         class hkpConstraintMotor * zMotor);
+    static void enableMotor(class hkpConstraintChainInstance * instance, int constraintIndex, int motorIndex);
+    static void disableMotor(class hkpConstraintChainInstance * instance, int constraintIndex, int motorIndex);
+    hkUint8 * getConstraintFlags(void * runtime);
+    float * getMotorRuntimeQuaternions(void * runtime);
 
     explicit hkpPoweredChainData(hkFinishLoadedObjectFlag flag);
     virtual ~hkpPoweredChainData();

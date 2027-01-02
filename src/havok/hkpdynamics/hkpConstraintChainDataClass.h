@@ -15,7 +15,6 @@ class hkpConstraintChainData : public hkpConstraintData
 public:
     hkpConstraintChainData();
     explicit hkpConstraintChainData(hkFinishLoadedObjectFlag flag);
-    virtual ~hkpConstraintChainData();
     virtual int getNumConstraintInfos() = 0;
 };
 

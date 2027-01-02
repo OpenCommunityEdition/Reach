@@ -1,636 +1,432 @@
 /* ---------- headers */
 
-#include "havok\hkpdynamics\hkpPoweredChainData.h"
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+
+#include "havok/hkpdynamics/hkpConstraintChainInstanceAction.h"
+#include "havok/hkpdynamics/hkpEntity.h"
+#include "havok/hkpdynamics/hkpConstraintChainInstance.h"
+#include "havok/hkpdynamics/hkpSimulationIsland.h"
+#include "havok/hkpconstraintsolver/hkp1dBilateralConstraintBuildJacobian.h"
+#include "havok/hkpconstraintsolver/hkpPoweredChainSolverUtil.h"
+#include "havok/hkpconstraintsolver/hkpMotorBuildJacobian.h"
+#include "havok/hkbase/hkAlgorithm.h"
+#include "havok/hkbase/hkRadixSort.h"
+#include "havok/hkpdynamics/hkpConstraintMotor.h"
+#include "havok/hkpdynamics/hkpPoweredChainData.h"
+
+
 
 /* ---------- constants */
 
-/* ---------- definitions */
-
-/* ---------- prototypes */
-
-/* ---------- globals */
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Constraint\\Chain\\Powered\\hkpPoweredChainData.cpp"
 
 /* ---------- public code */
 
-/* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkpPoweredChainData::`RTTI Complete Object Locator'; // "??_R4hkpPoweredChainData@@6B@"
-// hkpPoweredChainData::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpPoweredChainData@@8"
-// hkpPoweredChainData::`RTTI Base Class Array'; // "??_R2hkpPoweredChainData@@8"
-// hkpPoweredChainData::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpPoweredChainData@@8"
-// hkpConstraintChainData::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkpConstraintChainData@@8"
-// hkpConstraintChainData::`RTTI Class Hierarchy Descriptor'; // "??_R3hkpConstraintChainData@@8"
-// hkpConstraintChainData::`RTTI Base Class Array'; // "??_R2hkpConstraintChainData@@8"
-// const hkpConstraintChainData::`RTTI Complete Object Locator'; // "??_R4hkpConstraintChainData@@6B@"
-// class hkpPoweredChainData::`RTTI Type Descriptor'; // "??_R0?AVhkpPoweredChainData@@@8"
-// class hkpConstraintChainData::`RTTI Type Descriptor'; // "??_R0?AVhkpConstraintChainData@@@8"
-
-// public: hkpPoweredChainData::hkpPoweredChainData(void);
-// public: hkpPoweredChainData::hkpPoweredChainData(class hkFinishLoadedObjectFlag);
-// public: virtual hkpPoweredChainData::~hkpPoweredChainData(void);
-// public: virtual int hkpPoweredChainData::getType(void) const;
-// public: void hkpPoweredChainData::addConstraintInfoInBodySpace(class hkVector4const &, class hkVector4const &, class hkQuaternion const &, class hkpConstraintMotor *, class hkpConstraintMotor *, class hkpConstraintMotor *);
-// public: virtual void hkpPoweredChainData::getConstraintInfo(struct hkpConstraintData::ConstraintInfo &) const;
-// public: virtual void hkpPoweredChainData::getRuntimeInfo(class hkBool, struct hkpConstraintData::RuntimeInfo &) const;
-// public: static void hkpPoweredChainData::enableMotor(class hkpConstraintChainInstance *, int, int);
-// public: static void hkpPoweredChainData::disableMotor(class hkpConstraintChainInstance *, int, int);
-// public: virtual void hkpPoweredChainData::buildJacobian(class hkpConstraintQueryIn const &, class hkpConstraintQueryOut &);
-// void estimateAngleToLs(class hkQuaternion const &, class hkQuaternion const &, class hkVector4&);
-// void hk1dAngularVelocityMotorCommitJacobianInMotorInfo(class hkp1dConstraintMotorInfo &, class hkpConstraintQueryIn const &, class hkp2AngJacobian &, struct hkp1dMotorSolverInfo *);
-// public: hkpBridgeAtoms::hkpBridgeAtoms(void);
-// public: hkpBridgeConstraintAtom::hkpBridgeConstraintAtom(void);
-// public: hkpConstraintChainData::hkpConstraintChainData(void);
-// merged_84655520;
-// public: virtual hkpConstraintChainData::~hkpConstraintChainData(void);
-// public: virtual class hkBool hkpPoweredChainData::isValid(void) const;
-// public: virtual int hkpPoweredChainData::getNumConstraintInfos(void);
-// public: virtual class hkpSolverResults * hkpPoweredChainData::getSolverResults(void *);
-// merged_84655608;
-// public: static void hkpPoweredChainData::operator delete(void *);
-// public: hkpConstraintChainData::hkpConstraintChainData(class hkFinishLoadedObjectFlag);
-// public: static class hkQuaternion const & hkQuaternion::getIdentity(void);
-// public: struct hkpConstraintAtom const * hkpBridgeAtoms::getAtoms(void) const;
-// public: int hkpBridgeAtoms::getSizeOfAllAtoms(void) const;
-// public: unsigned char * hkpPoweredChainData::getConstraintFlags(void *);
-// public: float * hkpPoweredChainData::getMotorRuntimeQuaternions(void *);
-// void hkEndConstraints(void);
-// public: hkpVelocityAccumulatorOffset::hkpVelocityAccumulatorOffset(class hkpVelocityAccumulator const *, class hkpVelocityAccumulator const *);
-// public: void hkp2AngJacobian::setAngularRhs(float);
-// public: hkpConstraintMotorInput::hkpConstraintMotorInput(void);
-// public: hkpConstraintMotorOutput::hkpConstraintMotorOutput(void);
-// public: hkp1dBilateralConstraintStatus::hkp1dBilateralConstraintStatus(void);
-// public: hkp1dConstraintMotorInfo::hkp1dConstraintMotorInfo(void);
-// public: hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>(void);
-// public: hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag);
-// public: struct hkpPoweredChainData::ConstraintInfo & hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>::expandOne(void);
-// public: hkPadSpu<class hkpConstraintQueryStepInfo const *>::hkPadSpu<class hkpConstraintQueryStepInfo const *>(void);
-// public: void hkPadSpu<class hkpConstraintQueryStepInfo const *>::operator=(class hkpConstraintQueryStepInfo const *);
-// public: void hkPadSpu<class hkpVelocityAccumulator const *>::operator=(class hkpVelocityAccumulator const *);
-// public: class hkpVelocityAccumulator const * hkPadSpu<class hkpVelocityAccumulator const *>::val(void) const;
-// public: class hkpVelocityAccumulator const * hkPadSpu<class hkpVelocityAccumulator const *>::operator class hkpVelocityAccumulator const *(void) const;
-// public: class hkTransform const * hkPadSpu<class hkTransform const *>::operator->(void) const;
-// public: class hkTransform const * hkPadSpu<class hkTransform const *>::operator class hkTransform const *(void) const;
-// public: void hkPadSpu<class hkpConstraintInstance *>::operator=(class hkpConstraintInstance *);
-// public: class hkpConstraintInstance * hkPadSpu<class hkpConstraintInstance *>::val(void) const;
-// public: class hkpConstraintInstance * hkPadSpu<class hkpConstraintInstance *>::operator class hkpConstraintInstance *(void) const;
-// public: class hkpJacobianSchema * hkPadSpu<class hkpJacobianSchema *>::val(void) const;
-// public: hkInplaceArray<class hkpVelocityAccumulatorOffset, 32, struct hkContainerHeapAllocator>::~hkInplaceArray<class hkpVelocityAccumulatorOffset, 32, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<class hkpVelocityAccumulatorOffset, struct hkContainerHeapAllocator>::pushBack(class hkpVelocityAccumulatorOffset const &);
-// public: hkInplaceArray<struct hkp3dAngularMotorSolverInfo, 32, struct hkContainerHeapAllocator>::~hkInplaceArray<struct hkp3dAngularMotorSolverInfo, 32, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<struct hkp3dAngularMotorSolverInfo, struct hkContainerHeapAllocator>::setSize(int);
-// public: hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>(class hkFinishLoadedObjectFlag);
-// public: class hkTransform const * hkPadSpu<class hkTransform const *>::val(void) const;
-// public: hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>(void);
-// public: int hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::getSize(void) const;
-// public: struct hkpPoweredChainData::ConstraintInfo & hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::_expandOne(class hkMemoryAllocator &);
-// public: hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>::~hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::~hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>(void);
-// class hkpVelocityAccumulator const * hkAddByteOffsetConst<class hkpVelocityAccumulator>(class hkpVelocityAccumulator const *, long);
-// public: int hkArrayBase<class hkpVelocityAccumulatorOffset>::getSize(void) const;
-// public: void hkArrayBase<class hkpVelocityAccumulatorOffset>::_pushBack(class hkMemoryAllocator &, class hkpVelocityAccumulatorOffset const &);
-// public: void hkArrayBase<class hkpVelocityAccumulatorOffset>::pushBackUnchecked(class hkpVelocityAccumulatorOffset const &);
-// public: class hkpVelocityAccumulatorOffset * hkArrayBase<class hkpVelocityAccumulatorOffset>::begin(void);
-// public: hkArray<class hkpVelocityAccumulatorOffset, struct hkContainerHeapAllocator>::~hkArray<class hkpVelocityAccumulatorOffset, struct hkContainerHeapAllocator>(void);
-// public: hkInplaceArray<class hkpVelocityAccumulatorOffset, 32, struct hkContainerHeapAllocator>::hkInplaceArray<class hkpVelocityAccumulatorOffset, 32, struct hkContainerHeapAllocator>(int);
-// public: hkpVelocityAccumulatorOffset::hkpVelocityAccumulatorOffset(void);
-// public: struct hkp3dAngularMotorSolverInfo & hkArrayBase<struct hkp3dAngularMotorSolverInfo>::operator[](int);
-// public: void hkArrayBase<struct hkp3dAngularMotorSolverInfo>::_setSize(class hkMemoryAllocator &, int);
-// public: struct hkp3dAngularMotorSolverInfo * hkArrayBase<struct hkp3dAngularMotorSolverInfo>::begin(void);
-// public: hkArray<struct hkp3dAngularMotorSolverInfo, struct hkContainerHeapAllocator>::~hkArray<struct hkp3dAngularMotorSolverInfo, struct hkContainerHeapAllocator>(void);
-// public: hkInplaceArray<struct hkp3dAngularMotorSolverInfo, 32, struct hkContainerHeapAllocator>::hkInplaceArray<struct hkp3dAngularMotorSolverInfo, 32, struct hkContainerHeapAllocator>(int);
-// void hkAlgorithm::swap<class hkQuaternion>(class hkQuaternion &, class hkQuaternion &);
-// public: void hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: hkArray<class hkpVelocityAccumulatorOffset, struct hkContainerHeapAllocator>::hkArray<class hkpVelocityAccumulatorOffset, struct hkContainerHeapAllocator>(class hkpVelocityAccumulatorOffset *, int, int);
-// public: void hkArray<class hkpVelocityAccumulatorOffset, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: hkArray<struct hkp3dAngularMotorSolverInfo, struct hkContainerHeapAllocator>::hkArray<struct hkp3dAngularMotorSolverInfo, struct hkContainerHeapAllocator>(struct hkp3dAngularMotorSolverInfo *, int, int);
-// public: void hkArray<struct hkp3dAngularMotorSolverInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: int hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::construct<struct hkpPoweredChainData::ConstraintInfo>(struct hkpPoweredChainData::ConstraintInfo *, int, struct hkTraitBool<0>);
-// public: hkArrayBase<class hkpVelocityAccumulatorOffset>::hkArrayBase<class hkpVelocityAccumulatorOffset>(class hkpVelocityAccumulatorOffset *, int, int);
-// public: hkArrayBase<class hkpVelocityAccumulatorOffset>::~hkArrayBase<class hkpVelocityAccumulatorOffset>(void);
-// public: int hkArrayBase<class hkpVelocityAccumulatorOffset>::getCapacity(void) const;
-// public: void hkArrayBase<class hkpVelocityAccumulatorOffset>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::constructWithCopy<class hkpVelocityAccumulatorOffset>(class hkpVelocityAccumulatorOffset *, int, class hkpVelocityAccumulatorOffset const &, struct hkTraitBool<0>);
-// public: hkArrayBase<struct hkp3dAngularMotorSolverInfo>::hkArrayBase<struct hkp3dAngularMotorSolverInfo>(struct hkp3dAngularMotorSolverInfo *, int, int);
-// public: hkArrayBase<struct hkp3dAngularMotorSolverInfo>::~hkArrayBase<struct hkp3dAngularMotorSolverInfo>(void);
-// public: void hkArrayBase<struct hkp3dAngularMotorSolverInfo>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: void hkArrayBase<struct hkp3dAngularMotorSolverInfo>::_reserve(class hkMemoryAllocator &, int);
-// public: static void hkArrayUtil::destruct<struct hkp3dAngularMotorSolverInfo>(struct hkp3dAngularMotorSolverInfo *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::construct<struct hkp3dAngularMotorSolverInfo>(struct hkp3dAngularMotorSolverInfo *, int, struct hkTraitBool<0>);
-// public: void hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::clear(void);
-// public: void hkArrayBase<class hkpVelocityAccumulatorOffset>::clear(void);
-// public: int hkArrayBase<struct hkp3dAngularMotorSolverInfo>::getCapacity(void) const;
-// public: void hkArrayBase<struct hkp3dAngularMotorSolverInfo>::clear(void);
-// public: static void hkArrayUtil::destruct<struct hkpPoweredChainData::ConstraintInfo>(struct hkpPoweredChainData::ConstraintInfo *, int, struct hkTraitBool<0>);
-// public: static void hkArrayUtil::destruct<class hkpVelocityAccumulatorOffset>(class hkpVelocityAccumulatorOffset *, int, struct hkTraitBool<0>);
-// public: void hkpConstraintInfo::addHeader(void);
-// public: void hkpConstraintInfo::add(int, int, int);
-
-//public: hkpPoweredChainData::hkpPoweredChainData(void)
-//{
-//    mangled_ppc("??0hkpPoweredChainData@@QAA@XZ");
-//};
-
-//public: hkpPoweredChainData::hkpPoweredChainData(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpPoweredChainData@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: virtual hkpPoweredChainData::~hkpPoweredChainData(void)
-//{
-//    mangled_ppc("??1hkpPoweredChainData@@UAA@XZ");
-//};
-
-//public: virtual int hkpPoweredChainData::getType(void) const
-//{
-//    mangled_ppc("?getType@hkpPoweredChainData@@UBAHXZ");
-//};
-
-//public: void hkpPoweredChainData::addConstraintInfoInBodySpace(class hkVector4const &, class hkVector4const &, class hkQuaternion const &, class hkpConstraintMotor *, class hkpConstraintMotor *, class hkpConstraintMotor *)
-//{
-//    mangled_ppc("?addConstraintInfoInBodySpace@hkpPoweredChainData@@QAAXABVhkVector4@@0ABVhkQuaternion@@PAVhkpConstraintMotor@@22@Z");
-//};
-
-//public: virtual void hkpPoweredChainData::getConstraintInfo(struct hkpConstraintData::ConstraintInfo &) const
-//{
-//    mangled_ppc("?getConstraintInfo@hkpPoweredChainData@@UBAXAAUConstraintInfo@hkpConstraintData@@@Z");
-//};
-
-//public: virtual void hkpPoweredChainData::getRuntimeInfo(class hkBool, struct hkpConstraintData::RuntimeInfo &) const
-//{
-//    mangled_ppc("?getRuntimeInfo@hkpPoweredChainData@@UBAXVhkBool@@AAURuntimeInfo@hkpConstraintData@@@Z");
-//};
-
-//public: static void hkpPoweredChainData::enableMotor(class hkpConstraintChainInstance *, int, int)
-//{
-//    mangled_ppc("?enableMotor@hkpPoweredChainData@@SAXPAVhkpConstraintChainInstance@@HH@Z");
-//};
-
-//public: static void hkpPoweredChainData::disableMotor(class hkpConstraintChainInstance *, int, int)
-//{
-//    mangled_ppc("?disableMotor@hkpPoweredChainData@@SAXPAVhkpConstraintChainInstance@@HH@Z");
-//};
-
-//public: virtual void hkpPoweredChainData::buildJacobian(class hkpConstraintQueryIn const &, class hkpConstraintQueryOut &)
-//{
-//    mangled_ppc("?buildJacobian@hkpPoweredChainData@@UAAXABVhkpConstraintQueryIn@@AAVhkpConstraintQueryOut@@@Z");
-//};
-
-//void estimateAngleToLs(class hkQuaternion const &, class hkQuaternion const &, class hkVector4&)
-//{
-//    mangled_ppc("?estimateAngleToLs@@YAXABVhkQuaternion@@0AAVhkVector4@@@Z");
-//};
-
-//void hk1dAngularVelocityMotorCommitJacobianInMotorInfo(class hkp1dConstraintMotorInfo &, class hkpConstraintQueryIn const &, class hkp2AngJacobian &, struct hkp1dMotorSolverInfo *)
-//{
-//    mangled_ppc("?hk1dAngularVelocityMotorCommitJacobianInMotorInfo@@YAXAAVhkp1dConstraintMotorInfo@@ABVhkpConstraintQueryIn@@AAVhkp2AngJacobian@@PAUhkp1dMotorSolverInfo@@@Z");
-//};
-
-//public: hkpBridgeAtoms::hkpBridgeAtoms(void)
-//{
-//    mangled_ppc("??0hkpBridgeAtoms@@QAA@XZ");
-//};
-
-//public: hkpBridgeConstraintAtom::hkpBridgeConstraintAtom(void)
-//{
-//    mangled_ppc("??0hkpBridgeConstraintAtom@@QAA@XZ");
-//};
-
-//public: hkpConstraintChainData::hkpConstraintChainData(void)
-//{
-//    mangled_ppc("??0hkpConstraintChainData@@QAA@XZ");
-//};
-
-//merged_84655520
-//{
-//    mangled_ppc("merged_84655520");
-//};
-
-//public: virtual hkpConstraintChainData::~hkpConstraintChainData(void)
-//{
-//    mangled_ppc("??1hkpConstraintChainData@@UAA@XZ");
-//};
-
-//public: virtual class hkBool hkpPoweredChainData::isValid(void) const
-//{
-//    mangled_ppc("?isValid@hkpPoweredChainData@@UBA?AVhkBool@@XZ");
-//};
-
-//public: virtual int hkpPoweredChainData::getNumConstraintInfos(void)
-//{
-//    mangled_ppc("?getNumConstraintInfos@hkpPoweredChainData@@UAAHXZ");
-//};
-
-//public: virtual class hkpSolverResults * hkpPoweredChainData::getSolverResults(void *)
-//{
-//    mangled_ppc("?getSolverResults@hkpPoweredChainData@@UAAPAVhkpSolverResults@@PAX@Z");
-//};
-
-//merged_84655608
-//{
-//    mangled_ppc("merged_84655608");
-//};
-
-//public: static void hkpPoweredChainData::operator delete(void *)
-//{
-//    mangled_ppc("??3hkpPoweredChainData@@SAXPAX@Z");
-//};
-
-//public: hkpConstraintChainData::hkpConstraintChainData(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0hkpConstraintChainData@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: static class hkQuaternion const & hkQuaternion::getIdentity(void)
-//{
-//    mangled_ppc("?getIdentity@hkQuaternion@@SAABV1@XZ");
-//};
-
-//public: struct hkpConstraintAtom const * hkpBridgeAtoms::getAtoms(void) const
-//{
-//    mangled_ppc("?getAtoms@hkpBridgeAtoms@@QBAPBUhkpConstraintAtom@@XZ");
-//};
-
-//public: int hkpBridgeAtoms::getSizeOfAllAtoms(void) const
-//{
-//    mangled_ppc("?getSizeOfAllAtoms@hkpBridgeAtoms@@QBAHXZ");
-//};
-
-//public: unsigned char * hkpPoweredChainData::getConstraintFlags(void *)
-//{
-//    mangled_ppc("?getConstraintFlags@hkpPoweredChainData@@QAAPAEPAX@Z");
-//};
-
-//public: float * hkpPoweredChainData::getMotorRuntimeQuaternions(void *)
-//{
-//    mangled_ppc("?getMotorRuntimeQuaternions@hkpPoweredChainData@@QAAPAMPAX@Z");
-//};
-
-//void hkEndConstraints(void)
-//{
-//    mangled_ppc("?hkEndConstraints@@YAXXZ");
-//};
-
-//public: hkpVelocityAccumulatorOffset::hkpVelocityAccumulatorOffset(class hkpVelocityAccumulator const *, class hkpVelocityAccumulator const *)
-//{
-//    mangled_ppc("??0hkpVelocityAccumulatorOffset@@QAA@PBVhkpVelocityAccumulator@@0@Z");
-//};
-
-//public: void hkp2AngJacobian::setAngularRhs(float)
-//{
-//    mangled_ppc("?setAngularRhs@hkp2AngJacobian@@QAAXM@Z");
-//};
-
-//public: hkpConstraintMotorInput::hkpConstraintMotorInput(void)
-//{
-//    mangled_ppc("??0hkpConstraintMotorInput@@QAA@XZ");
-//};
-
-//public: hkpConstraintMotorOutput::hkpConstraintMotorOutput(void)
-//{
-//    mangled_ppc("??0hkpConstraintMotorOutput@@QAA@XZ");
-//};
-
-//public: hkp1dBilateralConstraintStatus::hkp1dBilateralConstraintStatus(void)
-//{
-//    mangled_ppc("??0hkp1dBilateralConstraintStatus@@QAA@XZ");
-//};
-
-//public: hkp1dConstraintMotorInfo::hkp1dConstraintMotorInfo(void)
-//{
-//    mangled_ppc("??0hkp1dConstraintMotorInfo@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>::hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: struct hkpPoweredChainData::ConstraintInfo & hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAAAAUConstraintInfo@hkpPoweredChainData@@XZ");
-//};
-
-//public: hkPadSpu<class hkpConstraintQueryStepInfo const *>::hkPadSpu<class hkpConstraintQueryStepInfo const *>(void)
-//{
-//    mangled_ppc("??0?$hkPadSpu@PBVhkpConstraintQueryStepInfo@@@@QAA@XZ");
-//};
-
-//public: void hkPadSpu<class hkpConstraintQueryStepInfo const *>::operator=(class hkpConstraintQueryStepInfo const *)
-//{
-//    mangled_ppc("??4?$hkPadSpu@PBVhkpConstraintQueryStepInfo@@@@QAAXPBVhkpConstraintQueryStepInfo@@@Z");
-//};
-
-//public: void hkPadSpu<class hkpVelocityAccumulator const *>::operator=(class hkpVelocityAccumulator const *)
-//{
-//    mangled_ppc("??4?$hkPadSpu@PBVhkpVelocityAccumulator@@@@QAAXPBVhkpVelocityAccumulator@@@Z");
-//};
-
-//public: class hkpVelocityAccumulator const * hkPadSpu<class hkpVelocityAccumulator const *>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkPadSpu@PBVhkpVelocityAccumulator@@@@QBAPBVhkpVelocityAccumulator@@XZ");
-//};
-
-//public: class hkpVelocityAccumulator const * hkPadSpu<class hkpVelocityAccumulator const *>::operator class hkpVelocityAccumulator const *(void) const
-//{
-//    mangled_ppc("??B?$hkPadSpu@PBVhkpVelocityAccumulator@@@@QBAPBVhkpVelocityAccumulator@@XZ");
-//};
-
-//public: class hkTransform const * hkPadSpu<class hkTransform const *>::operator->(void) const
-//{
-//    mangled_ppc("??C?$hkPadSpu@PBVhkTransform@@@@QBAPBVhkTransform@@XZ");
-//};
-
-//public: class hkTransform const * hkPadSpu<class hkTransform const *>::operator class hkTransform const *(void) const
-//{
-//    mangled_ppc("??B?$hkPadSpu@PBVhkTransform@@@@QBAPBVhkTransform@@XZ");
-//};
-
-//public: void hkPadSpu<class hkpConstraintInstance *>::operator=(class hkpConstraintInstance *)
-//{
-//    mangled_ppc("??4?$hkPadSpu@PAVhkpConstraintInstance@@@@QAAXPAVhkpConstraintInstance@@@Z");
-//};
-
-//public: class hkpConstraintInstance * hkPadSpu<class hkpConstraintInstance *>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkPadSpu@PAVhkpConstraintInstance@@@@QBAPAVhkpConstraintInstance@@XZ");
-//};
-
-//public: class hkpConstraintInstance * hkPadSpu<class hkpConstraintInstance *>::operator class hkpConstraintInstance *(void) const
-//{
-//    mangled_ppc("??B?$hkPadSpu@PAVhkpConstraintInstance@@@@QBAPAVhkpConstraintInstance@@XZ");
-//};
-
-//public: class hkpJacobianSchema * hkPadSpu<class hkpJacobianSchema *>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkPadSpu@PAVhkpJacobianSchema@@@@QBAPAVhkpJacobianSchema@@XZ");
-//};
-
-//public: hkInplaceArray<class hkpVelocityAccumulatorOffset, 32, struct hkContainerHeapAllocator>::~hkInplaceArray<class hkpVelocityAccumulatorOffset, 32, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkInplaceArray@VhkpVelocityAccumulatorOffset@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<class hkpVelocityAccumulatorOffset, struct hkContainerHeapAllocator>::pushBack(class hkpVelocityAccumulatorOffset const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@VhkpVelocityAccumulatorOffset@@UhkContainerHeapAllocator@@@@QAAXABVhkpVelocityAccumulatorOffset@@@Z");
-//};
-
-//public: hkInplaceArray<struct hkp3dAngularMotorSolverInfo, 32, struct hkContainerHeapAllocator>::~hkInplaceArray<struct hkp3dAngularMotorSolverInfo, 32, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkInplaceArray@Uhkp3dAngularMotorSolverInfo@@$0CA@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct hkp3dAngularMotorSolverInfo, struct hkContainerHeapAllocator>::setSize(int)
-//{
-//    mangled_ppc("?setSize@?$hkArray@Uhkp3dAngularMotorSolverInfo@@UhkContainerHeapAllocator@@@@QAAXH@Z");
-//};
-
-//public: hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>(class hkFinishLoadedObjectFlag)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAA@VhkFinishLoadedObjectFlag@@@Z");
-//};
-
-//public: class hkTransform const * hkPadSpu<class hkTransform const *>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkPadSpu@PBVhkTransform@@@@QBAPBVhkTransform@@XZ");
-//};
-
-//public: hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAA@XZ");
-//};
-
-//public: int hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QBAHXZ");
-//};
-
-//public: struct hkpPoweredChainData::ConstraintInfo & hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAAAAUConstraintInfo@hkpPoweredChainData@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>::~hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::~hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAA@XZ");
-//};
-
-//class hkpVelocityAccumulator const * hkAddByteOffsetConst<class hkpVelocityAccumulator>(class hkpVelocityAccumulator const *, long)
-//{
-//    mangled_ppc("??$hkAddByteOffsetConst@VhkpVelocityAccumulator@@@@YAPBVhkpVelocityAccumulator@@PBV0@J@Z");
-//};
-
-//public: int hkArrayBase<class hkpVelocityAccumulatorOffset>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkpVelocityAccumulatorOffset>::_pushBack(class hkMemoryAllocator &, class hkpVelocityAccumulatorOffset const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAXAAVhkMemoryAllocator@@ABVhkpVelocityAccumulatorOffset@@@Z");
-//};
-
-//public: void hkArrayBase<class hkpVelocityAccumulatorOffset>::pushBackUnchecked(class hkpVelocityAccumulatorOffset const &)
-//{
-//    mangled_ppc("?pushBackUnchecked@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAXABVhkpVelocityAccumulatorOffset@@@Z");
-//};
-
-//public: class hkpVelocityAccumulatorOffset * hkArrayBase<class hkpVelocityAccumulatorOffset>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAPAVhkpVelocityAccumulatorOffset@@XZ");
-//};
-
-//public: hkArray<class hkpVelocityAccumulatorOffset, struct hkContainerHeapAllocator>::~hkArray<class hkpVelocityAccumulatorOffset, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@VhkpVelocityAccumulatorOffset@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkInplaceArray<class hkpVelocityAccumulatorOffset, 32, struct hkContainerHeapAllocator>::hkInplaceArray<class hkpVelocityAccumulatorOffset, 32, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkInplaceArray@VhkpVelocityAccumulatorOffset@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//public: hkpVelocityAccumulatorOffset::hkpVelocityAccumulatorOffset(void)
-//{
-//    mangled_ppc("??0hkpVelocityAccumulatorOffset@@QAA@XZ");
-//};
-
-//public: struct hkp3dAngularMotorSolverInfo & hkArrayBase<struct hkp3dAngularMotorSolverInfo>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAAAUhkp3dAngularMotorSolverInfo@@H@Z");
-//};
-
-//public: void hkArrayBase<struct hkp3dAngularMotorSolverInfo>::_setSize(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_setSize@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: struct hkp3dAngularMotorSolverInfo * hkArrayBase<struct hkp3dAngularMotorSolverInfo>::begin(void)
-//{
-//    mangled_ppc("?begin@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAPAUhkp3dAngularMotorSolverInfo@@XZ");
-//};
-
-//public: hkArray<struct hkp3dAngularMotorSolverInfo, struct hkContainerHeapAllocator>::~hkArray<struct hkp3dAngularMotorSolverInfo, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@Uhkp3dAngularMotorSolverInfo@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkInplaceArray<struct hkp3dAngularMotorSolverInfo, 32, struct hkContainerHeapAllocator>::hkInplaceArray<struct hkp3dAngularMotorSolverInfo, 32, struct hkContainerHeapAllocator>(int)
-//{
-//    mangled_ppc("??0?$hkInplaceArray@Uhkp3dAngularMotorSolverInfo@@$0CA@UhkContainerHeapAllocator@@@@QAA@H@Z");
-//};
-
-//void hkAlgorithm::swap<class hkQuaternion>(class hkQuaternion &, class hkQuaternion &)
-//{
-//    mangled_ppc("??$swap@VhkQuaternion@@@hkAlgorithm@@YAXAAVhkQuaternion@@0@Z");
-//};
-
-//public: void hkArray<struct hkpPoweredChainData::ConstraintInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UConstraintInfo@hkpPoweredChainData@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: hkArray<class hkpVelocityAccumulatorOffset, struct hkContainerHeapAllocator>::hkArray<class hkpVelocityAccumulatorOffset, struct hkContainerHeapAllocator>(class hkpVelocityAccumulatorOffset *, int, int)
-//{
-//    mangled_ppc("??0?$hkArray@VhkpVelocityAccumulatorOffset@@UhkContainerHeapAllocator@@@@QAA@PAVhkpVelocityAccumulatorOffset@@HH@Z");
-//};
-
-//public: void hkArray<class hkpVelocityAccumulatorOffset, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@VhkpVelocityAccumulatorOffset@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: hkArray<struct hkp3dAngularMotorSolverInfo, struct hkContainerHeapAllocator>::hkArray<struct hkp3dAngularMotorSolverInfo, struct hkContainerHeapAllocator>(struct hkp3dAngularMotorSolverInfo *, int, int)
-//{
-//    mangled_ppc("??0?$hkArray@Uhkp3dAngularMotorSolverInfo@@UhkContainerHeapAllocator@@@@QAA@PAUhkp3dAngularMotorSolverInfo@@HH@Z");
-//};
-
-//public: void hkArray<struct hkp3dAngularMotorSolverInfo, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@Uhkp3dAngularMotorSolverInfo@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: int hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkpPoweredChainData::ConstraintInfo>(struct hkpPoweredChainData::ConstraintInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@UConstraintInfo@hkpPoweredChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpPoweredChainData@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: hkArrayBase<class hkpVelocityAccumulatorOffset>::hkArrayBase<class hkpVelocityAccumulatorOffset>(class hkpVelocityAccumulatorOffset *, int, int)
-//{
-//    mangled_ppc("??0?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAA@PAVhkpVelocityAccumulatorOffset@@HH@Z");
-//};
-
-//public: hkArrayBase<class hkpVelocityAccumulatorOffset>::~hkArrayBase<class hkpVelocityAccumulatorOffset>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAA@XZ");
-//};
-
-//public: int hkArrayBase<class hkpVelocityAccumulatorOffset>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<class hkpVelocityAccumulatorOffset>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<class hkpVelocityAccumulatorOffset>(class hkpVelocityAccumulatorOffset *, int, class hkpVelocityAccumulatorOffset const &, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$constructWithCopy@VhkpVelocityAccumulatorOffset@@@hkArrayUtil@@SAXPAVhkpVelocityAccumulatorOffset@@HABV1@U?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: hkArrayBase<struct hkp3dAngularMotorSolverInfo>::hkArrayBase<struct hkp3dAngularMotorSolverInfo>(struct hkp3dAngularMotorSolverInfo *, int, int)
-//{
-//    mangled_ppc("??0?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAA@PAUhkp3dAngularMotorSolverInfo@@HH@Z");
-//};
-
-//public: hkArrayBase<struct hkp3dAngularMotorSolverInfo>::~hkArrayBase<struct hkp3dAngularMotorSolverInfo>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAA@XZ");
-//};
-
-//public: void hkArrayBase<struct hkp3dAngularMotorSolverInfo>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkp3dAngularMotorSolverInfo>::_reserve(class hkMemoryAllocator &, int)
-//{
-//    mangled_ppc("?_reserve@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAXAAVhkMemoryAllocator@@H@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkp3dAngularMotorSolverInfo>(struct hkp3dAngularMotorSolverInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@Uhkp3dAngularMotorSolverInfo@@@hkArrayUtil@@SAXPAUhkp3dAngularMotorSolverInfo@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkp3dAngularMotorSolverInfo>(struct hkp3dAngularMotorSolverInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$construct@Uhkp3dAngularMotorSolverInfo@@@hkArrayUtil@@SAXPAUhkp3dAngularMotorSolverInfo@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkArrayBase<struct hkpPoweredChainData::ConstraintInfo>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UConstraintInfo@hkpPoweredChainData@@@@QAAXXZ");
-//};
-
-//public: void hkArrayBase<class hkpVelocityAccumulatorOffset>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@VhkpVelocityAccumulatorOffset@@@@QAAXXZ");
-//};
-
-//public: int hkArrayBase<struct hkp3dAngularMotorSolverInfo>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct hkp3dAngularMotorSolverInfo>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@Uhkp3dAngularMotorSolverInfo@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<struct hkpPoweredChainData::ConstraintInfo>(struct hkpPoweredChainData::ConstraintInfo *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UConstraintInfo@hkpPoweredChainData@@@hkArrayUtil@@SAXPAUConstraintInfo@hkpPoweredChainData@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: static void hkArrayUtil::destruct<class hkpVelocityAccumulatorOffset>(class hkpVelocityAccumulatorOffset *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@VhkpVelocityAccumulatorOffset@@@hkArrayUtil@@SAXPAVhkpVelocityAccumulatorOffset@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkpConstraintInfo::addHeader(void)
-//{
-//    mangled_ppc("?addHeader@hkpConstraintInfo@@QAAXXZ");
-//};
-
-//public: void hkpConstraintInfo::add(int, int, int)
-//{
-//    mangled_ppc("?add@hkpConstraintInfo@@QAAXHHH@Z");
-//};
-
+template<typename T>
+inline void hkPadSpu<T>::operator=(T value)
+{
+    m_value = value;
+}
+
+inline void hkp2AngJacobian::setAngularRhs(float value)
+{
+    m_angular1(3) = value;
+}
+
+namespace hkAlgorithm
+{
+    template<typename T>
+    void swap(T & a, T & b)
+    {
+        T temp = a;
+        a = b;
+        b = temp;
+    }
+}
+
+hkpPoweredChainData::hkpPoweredChainData()
+{
+    m_tau = 0.6f;
+    m_damping = 1.0f;
+    m_cfmLinAdd = 0.1f * 1.192092896e-7f;
+    m_cfmLinMul = 1.0f;
+    m_cfmAngAdd = 0.1f * 1.192092896e-7f;
+    m_cfmAngMul = 1.0f;
+    m_maxErrorDistance = 0.1f;
+    m_atoms.m_bridgeAtom.init(this);
+}
+
+hkpPoweredChainData::hkpPoweredChainData(hkFinishLoadedObjectFlag flag)
+    : hkpConstraintChainData(flag), m_atoms(flag), m_infos(flag)
+{
+    if (flag.m_finishing)
+    {
+        m_atoms.m_bridgeAtom.init(this);
+    }
+}
+
+hkpPoweredChainData::~hkpPoweredChainData()
+{
+    for (int i = 0; i < m_infos.getSize(); ++i)
+    {
+        for (int j = 0; j < 3; ++j)
+        {
+            if (m_infos[i].m_motors[j])
+            {
+                m_infos[i].m_motors[j]->removeReference();
+            }
+        }
+    }
+}
+
+int hkpPoweredChainData::getType() const
+{
+    return CONSTRAINT_TYPE_POWERED_CHAIN;
+}
+
+void hkpPoweredChainData::addConstraintInfoInBodySpace(hkVector4 const & pivotInA, hkVector4 const & pivotInB,
+    hkQuaternion const & aTc, hkpConstraintMotor * motorA, hkpConstraintMotor * motorB, hkpConstraintMotor * motorC)
+{
+    ConstraintInfo & info = m_infos.expandOne();
+    info.m_pivotInA = pivotInA;
+    info.m_pivotInB = pivotInB;
+    info.m_aTc = aTc;
+    info.m_motors[0] = motorA;
+    motorA->addReference();
+    info.m_motors[1] = motorB;
+    motorB->addReference();
+    info.m_motors[2] = motorC;
+    motorC->addReference();
+    info.m_switchBodies = false;
+    info.m_bTc = hkQuaternion::getIdentity();
+}
+
+void hkpPoweredChainData::getConstraintInfo(hkpConstraintData::ConstraintInfo & info) const
+{
+    info.m_atoms = m_atoms.getAtoms();
+    info.m_sizeOfAllAtoms = m_atoms.getSizeOfAllAtoms();
+    info.clear();
+    info.addHeader();
+
+    int numConstraints = m_infos.getSize();
+    int sizeOfSchemas = sizeof(hkpJacobianPoweredChainSchema)
+        + numConstraints * 3 * sizeof(hkp1Lin2AngJacobian)
+        + numConstraints * 3 * sizeof(hkp2AngJacobian)
+        + numConstraints * sizeof(hkpConstraintChainMatrix6Triple)
+        + (numConstraints + 1) * sizeof(hkVector8)
+        + numConstraints * sizeof(hkVector8)
+        + (numConstraints + 1) * sizeof(hkpVelocityAccumulatorOffset)
+        + numConstraints * sizeof(hkp3dAngularMotorSolverInfo);
+    sizeOfSchemas = (sizeOfSchemas + 15) & ~15;
+    int numSolverResults = numConstraints * 6;
+    info.add(sizeOfSchemas, numSolverResults, numSolverResults);
+}
+
+void hkpPoweredChainData::getRuntimeInfo(hkBool wantRuntime, RuntimeInfo & info) const
+{
+    int numConstraints = m_infos.getSize();
+    {
+        int const resultsPerConstraint = 6;
+        info.m_numSolverResults = numConstraints * resultsPerConstraint;
+        info.m_sizeOfExternalRuntime = info.m_numSolverResults * sizeof(hkpSolverResults)
+            + ((numConstraints + 3) & ~3) + numConstraints * sizeof(hkQuaternion);
+    }
+}
+
+void hkpPoweredChainData::enableMotor(hkpConstraintChainInstance * instance, int constraintIndex, int motorIndex)
+{
+#line 140
+    HK_ASSERT2(0xad7899dd, motorIndex >=0 && motorIndex < 3, "motorIndex must be in [1,3] range");
+    hkpPoweredChainData * data = static_cast<hkpPoweredChainData *>(instance->getData());
+    hkUint8 * statuses = data->getConstraintFlags(instance->getRuntime());
+#line 144
+    HK_ASSERT2(0xad8bdd9d, instance->getData()->getType() == hkpConstraintData::CONSTRAINT_TYPE_POWERED_CHAIN && statuses && constraintIndex < instance->getNumConstraints(), "Wrong constraint type or no runtime or constraintIndex out of range.");
+    hkUint8 mask = hkUint8(~(3 << (motorIndex * 2)));
+    hkUint8 state = hkUint8(0 << (motorIndex * 2));
+    statuses[constraintIndex] = statuses[constraintIndex] & mask;
+    statuses[constraintIndex] = statuses[constraintIndex] | state;
+}
+
+void hkpPoweredChainData::disableMotor(hkpConstraintChainInstance * instance, int constraintIndex, int motorIndex)
+{
+#line 155
+    HK_ASSERT2(0xad7899dd, motorIndex >=0 && motorIndex < 3, "motorIndex must be in [1,3] range");
+    hkpPoweredChainData * data = static_cast<hkpPoweredChainData *>(instance->getData());
+    hkUint8 * statuses = data->getConstraintFlags(instance->getRuntime());
+#line 160
+    HK_ASSERT2(0xad8bdd9d, instance->getData()->getType() == hkpConstraintData::CONSTRAINT_TYPE_POWERED_CHAIN && statuses && constraintIndex < instance->getNumConstraints(), "Wrong constraint type or no runtime or constraintIndex out of range.");
+    hkUint8 mask = hkUint8(~(3 << (motorIndex * 2)));
+    hkUint8 state = hkUint8(2 << (motorIndex * 2));
+    statuses[constraintIndex] = statuses[constraintIndex] & mask;
+    statuses[constraintIndex] = statuses[constraintIndex] | state;
+}
+
+void estimateAngleToLs(hkQuaternion const & a, hkQuaternion const & b, hkVector4 & angle);
+void hk1dAngularVelocityMotorCommitJacobianInMotorInfo(hkp1dConstraintMotorInfo & motorInfo, hkpConstraintQueryIn const & in, hkp2AngJacobian & jac, hkp1dMotorSolverInfo * solverInfo);
+
+void hkpPoweredChainData::buildJacobian(hkpConstraintQueryIn const & inNotValid, hkpConstraintQueryOut & out)
+{
+    {
+        hkpSolverResults * solverResults = static_cast<hkpSolverResults *>(inNotValid.m_constraintRuntime.val());
+        hkBeginConstraints(inNotValid, out, solverResults, sizeof(hkpSolverResults));
+    }
+    hkpConstraintQueryIn newIn = inNotValid;
+    newIn.m_constraintInstance = HK_NULL;
+    newIn.m_constraintRuntime = HK_NULL;
+    hkInplaceArray<hkpVelocityAccumulatorOffset, 32> accumulators;
+
+    {
+        hkpVelocityAccumulator const * base;
+        hkpConstraintChainInstance * chainInstance;
+        {
+#line 223
+            HK_ASSERT2(0xad677d6d, inNotValid.m_constraintInstance, "internal error");
+            chainInstance = static_cast<hkpConstraintChainInstance *>(inNotValid.m_constraintInstance.val());
+            hkpEntity * accumulatorBase = chainInstance->getEntityA();
+            base = hkAddByteOffsetConst(inNotValid.m_bodyA.val(), -accumulatorBase->m_solverData);
+#line 231
+            HK_ASSERT2(0xad5677dd, chainInstance->m_action->getWorld() == static_cast<hkpSimulationIsland*>(reinterpret_cast<hkpConstraintChainInstance*>(inNotValid.m_constraintInstance.val())->getOwner())->getWorld(), "The action and the chain instance must be both added to the world before running simulation.");
+            hkArray<hkpEntity *> const & entities = chainInstance->m_chainedEntities;
+            int numConstraints = entities.getSize() - 1;
+#line 236
+            HK_ASSERT2(0xad567755, numConstraints <= m_infos.getSize(), "Not enough pivot sets are specified in the hkChainConstraintData to handle all entities referenced by the hkpConstraintChainInstance.");
+
+            hkInplaceArray<hkp3dAngularMotorSolverInfo, 32> motorInfos;
+            motorInfos.setSize(numConstraints);
+
+            hkpEntity * rB = entities[0];
+            hkpMotion * mB = rB->getMotion();
+            newIn.m_bodyB = hkAddByteOffsetConst(base, rB->m_solverData);
+            accumulators.pushBackUnchecked(hkpVelocityAccumulatorOffset(base, newIn.m_bodyB));
+            newIn.m_transformB = &mB->getTransform();
+#line 248
+            HK_ASSERT(0xf0140201, &rB->getCollidable()->getTransform() == newIn.m_transformB);
+            newIn.m_rhsFactor = newIn.m_invMicroStepDeltaTime;
+            newIn.m_virtualMassFactor = 1.0f;
+
+            hkp1Lin2AngJacobian * linearJacobiansBase = hkJacobianPoweredChainSchema_getLinearJacobians(out.m_jacobianSchemas.val());
+            hkp2AngJacobian * angularJacobiansBase = hkJacobianPoweredChainSchema_getAngularJacobians(out.m_jacobianSchemas.val(), numConstraints);
+            hkp1Lin2AngJacobian * linearJacobians = linearJacobiansBase;
+            hkp2AngJacobian * angularJacobians = angularJacobiansBase;
+
+            for (int i = 0; i < numConstraints; ++i)
+            {
+                newIn.m_bodyA = newIn.m_bodyB;
+                newIn.m_transformA = newIn.m_transformB;
+                rB = entities[i + 1];
+                mB = rB->getMotion();
+                newIn.m_bodyB = hkAddByteOffsetConst(base, rB->m_solverData);
+                accumulators.pushBack(hkpVelocityAccumulatorOffset(base, newIn.m_bodyB));
+                newIn.m_transformB = &mB->getTransform();
+#line 273
+                HK_ASSERT(0xf0140201, &rB->getCollidable()->getTransform() == newIn.m_transformB);
+
+                hkVector4 pivotA, posB;
+                pivotA._setTransformedPos(*newIn.m_transformA, m_infos[i].m_pivotInA);
+                posB._setTransformedPos(*newIn.m_transformB, m_infos[i].m_pivotInB);
+                hkLoadVelocityAccumulators(newIn);
+                hkStabilizedBallSocketConstraintBuildJacobian_noSchema(pivotA, posB, m_maxErrorDistance, newIn, linearJacobians);
+                linearJacobians += 3;
+
+                hkQuaternion orientA;
+                orientA.set(newIn.m_transformA->getRotation());
+                hkQuaternion qBWorld;
+                qBWorld.set(newIn.m_transformB->getRotation());
+                if (m_infos[i].m_switchBodies)
+                {
+                    hkAlgorithm::swap(orientA, qBWorld);
+                }
+                hkQuaternion qMul;
+                qMul.setMul(qBWorld, m_infos[i].m_bTc);
+                qBWorld = qMul;
+
+                hkQuaternion const & qRef = m_infos[i].m_aTc;
+                float * storedQuat = getMotorRuntimeQuaternions(inNotValid.m_constraintRuntime) + i * 4;
+                hkQuaternion lastATcVal;
+                lastATcVal.m_vec.set(storedQuat[0], storedQuat[1], storedQuat[2], storedQuat[3]);
+                if (lastATcVal.m_vec.lengthSquared4() == 0.0f)
+                {
+                    lastATcVal = qRef;
+                }
+                hkQuaternion qNewTarget;
+                qNewTarget.setMul(orientA, qRef);
+                hkQuaternion qOldTarget;
+                qOldTarget.setMul(orientA, lastATcVal);
+
+                storedQuat[0] = qRef.m_vec(0);
+                storedQuat[1] = qRef.m_vec(1);
+                storedQuat[2] = qRef.m_vec(2);
+                storedQuat[3] = qRef.m_vec(3);
+
+                hkVector4 dErr, angleError;
+                estimateAngleToLs(qBWorld, qNewTarget, dErr);
+                estimateAngleToLs(qBWorld, qOldTarget, angleError);
+                dErr.sub4(angleError);
+                if (m_infos[i].m_switchBodies)
+                {
+                    dErr.setNeg3(dErr);
+                    angleError.setNeg3(angleError);
+                }
+
+                hkRotation rotMatB;
+                rotMatB.set(qBWorld);
+                for (int j = 0; j < 3; ++j)
+                {
+                    hkVector4 axis;
+                    reinterpret_cast<__vector4 &>(axis) = reinterpret_cast<__vector4 const &>(rotMatB.getColumn(j));
+                    hkpSolverResults * results = getSolverResults(chainInstance->getRuntime());
+#line 346
+                    HK_ASSERT2(0xf032ef45, m_infos[i].m_motors[j] != HK_NULL, "You must supply motors for this constraint to work");
+                    hkpConstraintMotorInput motorInput;
+                    hk1dAngularVelocityMotorBeginJacobian(axis, newIn, *angularJacobians, motorInput);
+                    motorInput.m_stepInfo = &newIn;
+                    motorInput.m_lastResults = results[i * 6 + 3 + j];
+                    motorInput.m_deltaTarget = dErr(j);
+                    motorInput.m_positionError = angleError(j);
+                    hkpConstraintMotorOutput output;
+                    hkCalcMotorData(m_infos[i].m_motors[j], motorInput, output);
+                    hk1dAngularVelocityMotorCommitJacobianInMotorInfo(output, newIn, *angularJacobians, reinterpret_cast<hkp1dMotorSolverInfo *>(&motorInfos[i].m_axes[j]));
+                    ++angularJacobians;
+                }
+            }
+
+#line 369
+            HK_ASSERT2(0xad6777dd, hkUlong(angularJacobiansBase) == hkUlong(linearJacobians), "Internal error: angular vs linear jacobians not properly placed.");
+            {
+#line 376
+                HK_ASSERT2(0xad674d4d, numConstraints == accumulators.getSize() - 1, "Number of chained constraints and number of velocity accumulators don't match.");
+                hkUint8 * statuses = getConstraintFlags(chainInstance->getRuntime());
+                for (int i = 0; i < numConstraints; ++i)
+                {
+                    motorInfos[i].m_states = statuses[i];
+                }
+
+                hkpPoweredChainBuildJacobianParams params;
+                params.m_numConstraints = numConstraints;
+                params.m_tau = m_tau;
+                params.m_damping = m_damping;
+                params.m_cfm.m_linCfm = m_cfmLinAdd;
+                params.m_cfm.m_linScale = m_cfmLinMul;
+                params.m_cfm.m_angCfm = m_cfmAngAdd;
+                params.m_cfm.m_angScale = m_cfmAngMul;
+                params.m_accumulatorOffsets = accumulators.begin();
+                params.m_accumulators = base;
+                params.m_motorInfos = motorInfos.begin();
+                params.m_cfmFactor = 0.0f;
+                params.m_solverInfo = statuses;
+                params.m_jacobiansEnd = angularJacobians;
+                hkPoweredChainBuildJacobian(params, inNotValid, out);
+            }
+        }
+    }
+    hkEndConstraints();
+}
+
+namespace hkMath
+{
+    int isNegative(float value);
+}
+
+void estimateAngleToLs(hkQuaternion const & a, hkQuaternion const & b, hkVector4 & angle)
+{
+    angle.setCross(a.getImag(), b.getImag());
+    angle.addMul4(b.m_vec.getSimdAt(3), a.getImag());
+    angle.subMul4(a.m_vec.getSimdAt(3), b.getImag());
+    angle.add4(angle);
+    if (hkMath::isNegative(b.getImag().dot4(a.getImag())))
+    {
+        angle.setNeg4(angle);
+    }
+}
+
+void hk1dAngularVelocityMotorCommitJacobianInMotorInfo(
+    hkp1dConstraintMotorInfo & motorInfo,
+    hkpConstraintQueryIn const & in,
+    hkp2AngJacobian & jac,
+    hkp1dMotorSolverInfo * solverInfo)
+{
+    float rhs;
+    hkp1dMotorSolverInfo * info = solverInfo;
+    info->m_maxImpulse = motorInfo.m_minForce * in.m_microStepDeltaTime;
+    info->m_minImpulse = motorInfo.m_tau * in.m_microStepDeltaTime;
+    info->m_targetVelocity = motorInfo.m_maxForce;
+    info->m_tau = motorInfo.m_damping;
+    info->m_damping = motorInfo.m_invVirtualMass;
+    rhs = motorInfo.m_targetVelocity * in.m_invMicroStepDeltaTime;
+    jac.setAngularRhs(rhs);
+}
+
+hkpConstraintChainData::hkpConstraintChainData()
+{
+}
+
+hkpConstraintChainData::hkpConstraintChainData(hkFinishLoadedObjectFlag flag)
+    : hkpConstraintData(flag)
+{
+}
+
+hkBool hkpPoweredChainData::isValid() const
+{
+    return true;
+}
+
+int hkpPoweredChainData::getNumConstraintInfos()
+{
+    return m_infos.getSize();
+}
+
+hkpSolverResults * hkpPoweredChainData::getSolverResults(void * runtime)
+{
+    return static_cast<hkpSolverResults *>(runtime);
+}
+
+extern hkQuaternion const hkQuaternionIdentity;
+
+hkQuaternion const & hkQuaternion::getIdentity()
+{
+    return hkQuaternionIdentity;
+}
+
+hkUint8 * hkpPoweredChainData::getConstraintFlags(void * runtime)
+{
+    return static_cast<hkUint8 *>(hkAddByteOffset(runtime, m_infos.getSize() * 6 * sizeof(hkpSolverResults)));
+}
+
+float * hkpPoweredChainData::getMotorRuntimeQuaternions(void * runtime)
+{
+    return reinterpret_cast<float *>(hkAddByteOffset(getConstraintFlags(runtime), (m_infos.getSize() + 3) & ~3));
+}
+
+void hkEndConstraints()
+{
+}
+
+hkp1dBilateralConstraintStatus::hkp1dBilateralConstraintStatus()
+{
+}
+
+hkp1dConstraintMotorInfo::hkp1dConstraintMotorInfo()
+{
+}
+
+hkpConstraintMotorInput::hkpConstraintMotorInput()
+{
+}
+
+hkpConstraintMotorOutput::hkpConstraintMotorOutput()
+{
+}
+
+void hkpConstraintInfo::addHeader()
+{
+    m_sizeOfSchemas += 16;
+}
+
+void hkpConstraintInfo::add(int schemaSize, int numSolverResults, int numSolverElemTemps)
+{
+    m_sizeOfSchemas += schemaSize;
+    m_numSolverResults += numSolverResults;
+    m_numSolverElemTemps += numSolverElemTemps;
+}

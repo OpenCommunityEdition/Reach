@@ -21,6 +21,7 @@ public:
     void setInBodySpace(hkVector4 const & planeAxisA, hkVector4 const & planeAxisB, hkVector4 const & twistAxisA, hkVector4 const & twistAxisB);
     void getConstraintFrameA(hkMatrix3 & frame) const;
     void getConstraintFrameB(hkMatrix3 & frame) const;
+    float getConeAngularLimit() const;
 
     struct Runtime
     {

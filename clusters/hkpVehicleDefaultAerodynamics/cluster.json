@@ -1,0 +1,45 @@
+{
+  "cluster": "hkpVehicleDefaultAerodynamics",
+  "description": "havok/hkpVehicle/hkpVehicleDefaultAerodynamics.cpp (5 functions, 784 bytes of .text)",
+  "tus": [
+    "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamics.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "??0hkpVehicleDefaultAerodynamics@@QAA@XZ",
+      "symbol": "??0hkpVehicleDefaultAerodynamics@@QAA@XZ",
+      "rva": "0x84843938",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamics.cpp"
+    },
+    {
+      "name": "?calcAerodynamicDrag@hkpVehicleDefaultAerodynamics@@UBAMM@Z",
+      "symbol": "?calcAerodynamicDrag@hkpVehicleDefaultAerodynamics@@UBAMM@Z",
+      "rva": "0x848439c0",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamics.cpp"
+    },
+    {
+      "name": "?calcAerodynamicLift@hkpVehicleDefaultAerodynamics@@UBAMM@Z",
+      "symbol": "?calcAerodynamicLift@hkpVehicleDefaultAerodynamics@@UBAMM@Z",
+      "rva": "0x84843a38",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamics.cpp"
+    },
+    {
+      "name": "?calcAerodynamics@hkpVehicleDefaultAerodynamics@@UAAXMPBVhkpVehicleInstance@@AAUAerodynamicsDragOutput@hkpVehicleAerodynamics@@@Z",
+      "symbol": "?calcAerodynamics@hkpVehicleDefaultAerodynamics@@UAAXMPBVhkpVehicleInstance@@AAUAerodynamicsDragOutput@hkpVehicleAerodynamics@@@Z",
+      "rva": "0x84843a88",
+      "size_bytes": 392,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamics.cpp"
+    },
+    {
+      "name": "??0hkpVehicleAerodynamics@@IAA@XZ",
+      "symbol": "??0hkpVehicleAerodynamics@@IAA@XZ",
+      "rva": "0x84843c10",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpVehicle/hkpVehicleDefaultAerodynamics.cpp"
+    }
+  ]
+}

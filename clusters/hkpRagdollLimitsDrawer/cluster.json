@@ -1,0 +1,54 @@
+{
+  "cluster": "hkpRagdollLimitsDrawer",
+  "description": "havok/hkputilities/hkpRagdollLimitsDrawer.cpp (6 functions, 1344 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpRagdollLimitsDrawer.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpdynamics/hkpRagdollLimitsData.h"
+  ],
+  "functions": [
+    {
+      "name": "?drawConstraint@hkpRagdollLimitsDrawer@@QAAXPAVhkpConstraintInstance@@PAVhkDebugDisplayHandler@@HH@Z",
+      "symbol": "?drawConstraint@hkpRagdollLimitsDrawer@@QAAXPAVhkpConstraintInstance@@PAVhkDebugDisplayHandler@@HH@Z",
+      "rva": "0x83f62e40",
+      "size_bytes": 1228,
+      "tu_file": "src/havok/hkputilities/hkpRagdollLimitsDrawer.cpp"
+    },
+    {
+      "name": "?getArrowSizeForDraw@hkpConstraintDrawer@@IAAMXZ",
+      "symbol": "?getArrowSizeForDraw@hkpConstraintDrawer@@IAAMXZ",
+      "rva": "0x83f63310",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpRagdollLimitsDrawer.cpp"
+    },
+    {
+      "name": "?getConeSizeForDraw@hkpConstraintDrawer@@IAAMXZ",
+      "symbol": "?getConeSizeForDraw@hkpConstraintDrawer@@IAAMXZ",
+      "rva": "0x83f63330",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpRagdollLimitsDrawer.cpp"
+    },
+    {
+      "name": "?getPlaneSizeForDraw@hkpConstraintDrawer@@IAAMXZ",
+      "symbol": "?getPlaneSizeForDraw@hkpConstraintDrawer@@IAAMXZ",
+      "rva": "0x83f63350",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpRagdollLimitsDrawer.cpp"
+    },
+    {
+      "name": "?getNumArcSegmentsForDraw@hkpConstraintDrawer@@IAAHXZ",
+      "symbol": "?getNumArcSegmentsForDraw@hkpConstraintDrawer@@IAAHXZ",
+      "rva": "0x83f63370",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpRagdollLimitsDrawer.cpp"
+    },
+    {
+      "name": "?getConeAngularLimit@hkpRagdollLimitsData@@QBAMXZ",
+      "symbol": "?getConeAngularLimit@hkpRagdollLimitsData@@QBAMXZ",
+      "rva": "0x83f63380",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkputilities/hkpRagdollLimitsDrawer.cpp"
+    }
+  ]
+}

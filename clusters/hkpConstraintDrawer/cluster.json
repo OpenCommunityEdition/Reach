@@ -1,0 +1,87 @@
+{
+  "cluster": "hkpConstraintDrawer",
+  "description": "havok/hkputilities/hkpConstraintDrawer.cpp (11 functions, 1528 bytes of .text)",
+  "tus": [
+    "src/havok/hkputilities/hkpConstraintDrawer.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "??0hkpConstraintDrawer@@QAA@XZ",
+      "symbol": "??0hkpConstraintDrawer@@QAA@XZ",
+      "rva": "0x83f66350",
+      "size_bytes": 244,
+      "tu_file": "src/havok/hkputilities/hkpConstraintDrawer.cpp"
+    },
+    {
+      "name": "?drawPivots@hkpConstraintDrawer@@IAAXHH@Z",
+      "symbol": "?drawPivots@hkpConstraintDrawer@@IAAXHH@Z",
+      "rva": "0x83f66448",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkputilities/hkpConstraintDrawer.cpp"
+    },
+    {
+      "name": "?drawBodyFrames@hkpConstraintDrawer@@IAAXHH@Z",
+      "symbol": "?drawBodyFrames@hkpConstraintDrawer@@IAAXHH@Z",
+      "rva": "0x83f664e0",
+      "size_bytes": 760,
+      "tu_file": "src/havok/hkputilities/hkpConstraintDrawer.cpp"
+    },
+    {
+      "name": "?setLineLength@hkpConstraintDrawer@@QAAXM@Z",
+      "symbol": "?setLineLength@hkpConstraintDrawer@@QAAXM@Z",
+      "rva": "0x83f667d8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpConstraintDrawer.cpp"
+    },
+    {
+      "name": "?setArcRadius@hkpConstraintDrawer@@QAAXM@Z",
+      "symbol": "?setArcRadius@hkpConstraintDrawer@@QAAXM@Z",
+      "rva": "0x83f667f0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpConstraintDrawer.cpp"
+    },
+    {
+      "name": "?setNumArcSegments@hkpConstraintDrawer@@QAAXH@Z",
+      "symbol": "?setNumArcSegments@hkpConstraintDrawer@@QAAXH@Z",
+      "rva": "0x83f66808",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpConstraintDrawer.cpp"
+    },
+    {
+      "name": "?setPivotSize@hkpConstraintDrawer@@QAAXM@Z",
+      "symbol": "?setPivotSize@hkpConstraintDrawer@@QAAXM@Z",
+      "rva": "0x83f66820",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpConstraintDrawer.cpp"
+    },
+    {
+      "name": "?setArrowSize@hkpConstraintDrawer@@QAAXM@Z",
+      "symbol": "?setArrowSize@hkpConstraintDrawer@@QAAXM@Z",
+      "rva": "0x83f66838",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpConstraintDrawer.cpp"
+    },
+    {
+      "name": "?setScale@hkpConstraintDrawer@@QAAXM@Z",
+      "symbol": "?setScale@hkpConstraintDrawer@@QAAXM@Z",
+      "rva": "0x83f66850",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkputilities/hkpConstraintDrawer.cpp"
+    },
+    {
+      "name": "?updateCommonParameters@hkpConstraintDrawer@@IAAXPBVhkpConstraintInstance@@AAVhkTransform@@1@Z",
+      "symbol": "?updateCommonParameters@hkpConstraintDrawer@@IAAXPBVhkpConstraintInstance@@AAVhkTransform@@1@Z",
+      "rva": "0x83f66868",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkputilities/hkpConstraintDrawer.cpp"
+    },
+    {
+      "name": "?getPivotSizeForDraw@hkpConstraintDrawer@@IAAMXZ",
+      "symbol": "?getPivotSizeForDraw@hkpConstraintDrawer@@IAAMXZ",
+      "rva": "0x83f66938",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkputilities/hkpConstraintDrawer.cpp"
+    }
+  ]
+}

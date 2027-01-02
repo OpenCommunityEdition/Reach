@@ -23,6 +23,8 @@ class hkPackfileData : public hkResource
 public:
     struct Chunk
     {
+        Chunk() {}
+        Chunk(void * p, int n, HK_MEMORY_CLASS c) : m_data(p), m_size(n), m_class(c) {}
         void * m_data;
         int m_size;
         HK_MEMORY_CLASS m_class;
@@ -39,11 +41,12 @@ public:
     int finishedObjects() const;
     void setContentsWithName(void * topLevelObject, char const * typeName);
     void setPackfileClassNameRegistry(hkClassNameRegistry const * registry);
-    void addAllocation(void * p);
-    void addChunk(void * p, int bytes, HK_MEMORY_CLASS memoryClass);
-    void trackObject(void * obj, char const * typeName);
+    void addAllocation(void * p) { m_memory.pushBack(p); }
+    bool isDirty() const { return m_topLevelObject || m_memory.getSize() > 0 || m_chunks.getSize() > 0 || m_exports.getSize() > 0 || m_imports.getSize() > 0; }
+    void addChunk(void * p, int bytes, HK_MEMORY_CLASS memoryClass) { m_chunks.pushBack(Chunk(p, bytes, memoryClass)); }
+    void trackObject(void * obj, char const * typeName) { m_trackedObjects.insert(obj, typeName); }
     void disableDestructors() { m_destructorsEnabled = 0; }
-    virtual char const * getName() const;
+    virtual char const * getName() const { return m_topLevelClassName; }
     virtual void getImportsExports(hkArray<Import> & imports, hkArray<Export> & exports) const;
     virtual void * getContentsPointer(char const * typeName, hkTypeInfoRegistry const * registry) const;
     virtual char const * getContentsTypeName() const;
@@ -52,6 +55,7 @@ public:
 private:
     friend class hkPackfileObjectUpdateTracker;
     friend class Copier;
+    friend class hkBinaryPackfileReader;
     typedef hkPointerMap<void *, char const *> ObjectMap;
 
     void * m_topLevelObject;

@@ -27,7 +27,15 @@ public:
     virtual hkResult copyObject(void const * object, hkClass const & klass, hkStreamWriter * writer, hkClass const & klassOut, hkRelocationInfo & relocations);
     hkStructureLayout const & getLayoutOut() const { return m_layoutOut; }
 
+protected:
+    virtual int areMembersCompatible(hkClassMember const & src, hkClassMember const & dst);
+
 private:
+    virtual hkClass const * lookupClass(hkClass const & klass)
+    {
+        return &klass;
+    }
+
     hkStructureLayout m_layoutIn;
     hkStructureLayout m_layoutOut;
     Flags m_flags;

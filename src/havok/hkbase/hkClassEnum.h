@@ -50,6 +50,10 @@ public:
     unsigned int getSignature() const;
     void writeSignature(hkStreamWriter * stream) const;
     hkVariant const * getAttribute(char const * name) const;
+    hkFlags<FlagValues, unsigned int> const & getFlags() const
+    {
+        return *reinterpret_cast<hkFlags<FlagValues, unsigned int> const *>(&m_flags);
+    }
 
     Item const * m_items;
     int m_numItems;

@@ -177,6 +177,24 @@ public:
         return p;
     }
 
+    static void * operator new(unsigned int nbytes)
+    {
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/Array/hkArray.h"
+#line 58
+        HK_ASSERT(0x6c787b7f, nbytes == sizeof(ThisType));
+#pragma pop_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#if defined(HK_SOURCE_ROOT)
+#define __FILE_HAVOK__ HK_SOURCE_ROOT "Common/Base/Container/Array/hkArray.inl"
+#else
+#define __FILE_HAVOK__ "C:\\SD\\Reach\\Publishing\\Main\\shared\\libraries\\havok\\source\\Common/Base/Container/Array/hkArray.inl"
+#endif
+        void * p = hkMemoryRouter::getInstance().heap().blockAlloc(nbytes);
+        return p;
+    }
+
     enum
     {
         CAPACITY_MASK = 0x3FFFFFFF,
@@ -518,6 +536,12 @@ public:
     }
 
     hkArray & operator=(hkArray const & other)
+    {
+        this->copyFromArray(Allocator().get(this), other, typename hkIsPodType<T>::type());
+        return *this;
+    }
+
+    hkArray & operator=(hkArrayBase<T> const & other)
     {
         this->copyFromArray(Allocator().get(this), other, typename hkIsPodType<T>::type());
         return *this;

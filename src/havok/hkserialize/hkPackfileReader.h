@@ -30,6 +30,13 @@ public:
 
     hkPackfileReader();
     virtual ~hkPackfileReader();
+    static void * operator new(unsigned int nbytes)
+    {
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(nbytes);
+        hkReferencedObject * b = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes)));
+        b->m_memSizeAndFlags = static_cast<unsigned short>(nbytes);
+        return b;
+    }
     static void operator delete(void * p);
 
     virtual hkResult loadEntireFile(hkStreamReader * stream) = 0;
@@ -62,4 +69,3 @@ protected:
 /* ---------- public code */
 
 #endif // __HKPACKFILEREADER_H__
-

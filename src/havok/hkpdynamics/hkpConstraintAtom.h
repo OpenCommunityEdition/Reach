@@ -16,6 +16,9 @@
 #include "havok/hkbase/hkMatrix3.h"
 #include "havok/hkbase/hkRotation.h"
 #include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkError.h"
+
+class hkClass;
 
 struct hkpConstraintInfo;
 
@@ -58,6 +61,21 @@ protected:
     explicit hkpConstraintAtom(AtomType type);
 
 public:
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 42))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpConstraintAtom(hkFinishLoadedObjectFlag flag) {}
 
     AtomType getType() const { return m_type; }
     int isModifierType() const;
@@ -71,7 +89,21 @@ struct hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom
 
     hkpSetLocalTranslationsConstraintAtom();
 
-    explicit hkpSetLocalTranslationsConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpSetLocalTranslationsConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpSetLocalTranslationsConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 370))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpSetLocalTranslationsConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     hkVector4 m_translationA;
     hkVector4 m_translationB;
@@ -84,7 +116,21 @@ struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
 
     hkpBallSocketConstraintAtom();
 
-    explicit hkpBallSocketConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpBallSocketConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpBallSocketConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 299))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpBallSocketConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     unsigned char m_bodiesToNotify;
     hkUFloat8 m_stabilizationFactor;
@@ -97,7 +143,21 @@ struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
 
     hkpSetLocalTransformsConstraintAtom();
 
-    explicit hkpSetLocalTransformsConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpSetLocalTransformsConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpSetLocalTransformsConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 349))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpSetLocalTransformsConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     hkTransform m_transformA;
     hkTransform m_transformB;
@@ -110,7 +170,21 @@ struct hkpLinConstraintAtom : public hkpConstraintAtom
 
     hkpLinConstraintAtom();
 
-    explicit hkpLinConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpLinConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpLinConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 424))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpLinConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     unsigned char m_axisIndex;
 };
@@ -124,7 +198,28 @@ struct hkpBridgeConstraintAtom : public hkpConstraintAtom
 {
     typedef void (*BuildJacobianFunc)(hkpConstraintData *, hkpConstraintQueryIn const &, hkpConstraintQueryOut &);
 
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpBridgeConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpBridgeConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 130))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
     hkpBridgeConstraintAtom() : hkpConstraintAtom(TYPE_BRIDGE) {}
+    explicit hkpBridgeConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag)
+    {
+        if (flag.m_finishing)
+        {
+            init(m_constraintData);
+        }
+    }
     void init(hkpConstraintData * data);
 
     BuildJacobianFunc m_buildJacobianFunc;
@@ -137,7 +232,21 @@ struct hkpBridgeAtoms
     hkpConstraintAtom const * getAtoms() const { return &m_bridgeAtom; }
     int getSizeOfAllAtoms() const { return hkGetByteOffsetInt(this, &m_bridgeAtom + 1); }
 
-    explicit hkpBridgeAtoms(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpBridgeAtoms))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpBridgeAtoms)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 162))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpBridgeAtoms(hkFinishLoadedObjectFlag flag) : m_bridgeAtom(flag) {}
 
     hkpBridgeConstraintAtom m_bridgeAtom;
 };
@@ -148,7 +257,21 @@ struct hkpLinMotorConstraintAtom : public hkpConstraintAtom
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
     hkpLinMotorConstraintAtom();
-    explicit hkpLinMotorConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpLinMotorConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpLinMotorConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 780))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpLinMotorConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     hkBool m_isEnabled;
     unsigned char m_motorAxis;
@@ -164,7 +287,21 @@ struct hkpLinFrictionConstraintAtom : public hkpConstraintAtom
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
     hkpLinFrictionConstraintAtom();
-    explicit hkpLinFrictionConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpLinFrictionConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpLinFrictionConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 753))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpLinFrictionConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     unsigned char m_isEnabled;
     unsigned char m_frictionAxis;
@@ -177,7 +314,21 @@ struct hkpAngConstraintAtom : public hkpConstraintAtom
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
     hkpAngConstraintAtom();
-    explicit hkpAngConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpAngConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpAngConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 506))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpAngConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     unsigned char m_firstConstrainedAxis;
     unsigned char m_numConstrainedAxes;
@@ -189,7 +340,21 @@ struct hkpLinLimitConstraintAtom : public hkpConstraintAtom
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
     hkpLinLimitConstraintAtom();
-    explicit hkpLinLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpLinLimitConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpLinLimitConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 464))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpLinLimitConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     unsigned char m_axisIndex;
     float m_min;
@@ -201,9 +366,23 @@ struct hkpAngMotorConstraintAtom : public hkpConstraintAtom
     hkpConstraintAtom * next() const { return const_cast<hkpAngMotorConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
-    explicit hkpAngMotorConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpAngMotorConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpAngMotorConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 680))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpAngMotorConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
-    bool m_isEnabled;
+    hkBool m_isEnabled;
     unsigned char m_motorAxis;
     short m_initializedOffset;
     short m_previousTargetAngleOffset;
@@ -218,7 +397,21 @@ struct hkpAngFrictionConstraintAtom : public hkpConstraintAtom
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
     hkpAngFrictionConstraintAtom();
-    explicit hkpAngFrictionConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpAngFrictionConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpAngFrictionConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 648))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpAngFrictionConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     unsigned char m_isEnabled;
     unsigned char m_firstFrictionAxis;
@@ -232,7 +425,21 @@ struct hkpAngLimitConstraintAtom : public hkpConstraintAtom
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
     hkpAngLimitConstraintAtom();
-    explicit hkpAngLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpAngLimitConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpAngLimitConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 528))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpAngLimitConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     unsigned char m_isEnabled;
     unsigned char m_limitAxis;
@@ -248,7 +455,21 @@ struct hkp2dAngConstraintAtom : public hkpConstraintAtom
 
     hkp2dAngConstraintAtom();
 
-    explicit hkp2dAngConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkp2dAngConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkp2dAngConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 487))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkp2dAngConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     unsigned char m_freeRotationAxis;
 };
@@ -258,7 +479,21 @@ struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom
     hkpConstraintAtom * next() const { return const_cast<hkpSetLocalRotationsConstraintAtom *>(this + 1); }
 
     hkpSetLocalRotationsConstraintAtom();
-    explicit hkpSetLocalRotationsConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpSetLocalRotationsConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpSetLocalRotationsConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 391))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpSetLocalRotationsConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     hkRotation m_rotationA;
     hkRotation m_rotationB;
@@ -271,7 +506,21 @@ struct hkpPulleyConstraintAtom : public hkpConstraintAtom
 
     hkpPulleyConstraintAtom();
 
-    explicit hkpPulleyConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpPulleyConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpPulleyConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 811))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpPulleyConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     hkVector4 m_fixedPivotAinWorld;
     hkVector4 m_fixedPivotBinWorld;
@@ -286,7 +535,21 @@ struct hkpStiffSpringConstraintAtom : public hkpConstraintAtom
 
     hkpStiffSpringConstraintAtom();
 
-    explicit hkpStiffSpringConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpStiffSpringConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpStiffSpringConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 329))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpStiffSpringConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     float m_length;
 };
@@ -297,7 +560,21 @@ struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
     hkpTwistLimitConstraintAtom();
-    explicit hkpTwistLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpTwistLimitConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpTwistLimitConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 561))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpTwistLimitConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     unsigned char m_isEnabled;
     unsigned char m_twistAxis;
@@ -313,7 +590,21 @@ struct hkpConeLimitConstraintAtom : public hkpConstraintAtom
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
     hkpConeLimitConstraintAtom();
-    explicit hkpConeLimitConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpConeLimitConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpConeLimitConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 596))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpConeLimitConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     unsigned char m_isEnabled;
     unsigned char m_twistAxisInA;
@@ -337,7 +628,21 @@ struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
     hkpRagdollMotorConstraintAtom();
-    explicit hkpRagdollMotorConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpRagdollMotorConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpRagdollMotorConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 722))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpRagdollMotorConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     hkBool m_isEnabled;
     short m_initializedOffset;
@@ -351,7 +656,21 @@ struct hkpLinSoftConstraintAtom : public hkpConstraintAtom
     hkpConstraintAtom * next() const { return const_cast<hkpLinSoftConstraintAtom *>(this + 1); }
     void addToConstraintInfo(hkpConstraintInfo & info) const;
 
-    explicit hkpLinSoftConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpLinSoftConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpLinSoftConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 442))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpLinSoftConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
 
     unsigned char m_axisIndex;
     float m_tau;
@@ -364,14 +683,28 @@ protected:
     hkpModifierConstraintAtom(AtomType type, int size);
 
 public:
-    explicit hkpModifierConstraintAtom(hkFinishLoadedObjectFlag flag);
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpModifierConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpModifierConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 841))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
     int addModifierDataToConstraintInfo(hkpConstraintInfo & info, hkUint8 & usedFlags) const;
     static int addAllModifierDataToConstraintInfo(hkpModifierConstraintAtom * modifier, hkpConstraintInfo & info, unsigned char & usedFlags);
 
     __declspec(align(16)) hkUint16 m_modifierAtomSize;
     hkUint16 m_childSize;
     hkpConstraintAtom * m_child;
-    hkPadSpu<int> m_pad[2];
+    hkUint32 m_pad[2];
 };
 
 class hkContactPoint;
@@ -380,6 +713,22 @@ struct hkpBodyVelocity;
 
 struct hkpSoftContactModifierConstraintAtom : public hkpModifierConstraintAtom
 {
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpSoftContactModifierConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpSoftContactModifierConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 874))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpSoftContactModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
+
     void collisionResponseBeginCallback(hkContactPoint const & cp, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
     void collisionResponseEndCallback(hkContactPoint const & cp, float impulseApplied, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
 
@@ -389,6 +738,22 @@ struct hkpSoftContactModifierConstraintAtom : public hkpModifierConstraintAtom
 
 struct hkpMassChangerModifierConstraintAtom : public hkpModifierConstraintAtom
 {
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpMassChangerModifierConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpMassChangerModifierConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 906))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpMassChangerModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
+
     void collisionResponseBeginCallback(hkContactPoint const & cp, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
     void collisionResponseEndCallback(hkContactPoint const & cp, float impulseApplied, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
 
@@ -398,6 +763,22 @@ struct hkpMassChangerModifierConstraintAtom : public hkpModifierConstraintAtom
 
 struct hkpCenterOfMassChangerModifierConstraintAtom : public hkpModifierConstraintAtom
 {
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpCenterOfMassChangerModifierConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpMassChangerModifierConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 940))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpCenterOfMassChangerModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
+
     void collisionResponseBeginCallback(hkContactPoint const & cp, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
     void collisionResponseEndCallback(hkContactPoint const & cp, float impulseApplied, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
 
@@ -407,10 +788,86 @@ struct hkpCenterOfMassChangerModifierConstraintAtom : public hkpModifierConstrai
 
 struct hkpMovingSurfaceModifierConstraintAtom : public hkpModifierConstraintAtom
 {
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpMovingSurfaceModifierConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpMovingSurfaceModifierConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 1001))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpMovingSurfaceModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
+
     void collisionResponseBeginCallback(hkContactPoint const & cp, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
     void collisionResponseEndCallback(hkContactPoint const & cp, float impulseApplied, hkpSimpleConstraintInfoInitInput & inA, hkpBodyVelocity & velA, hkpSimpleConstraintInfoInitInput & inB, hkpBodyVelocity & velB);
 
     hkVector4 m_velocity;
+};
+
+
+struct hkpOverwritePivotConstraintAtom : public hkpConstraintAtom
+{
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpOverwritePivotConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpOverwritePivotConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 408))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpOverwritePivotConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
+
+    unsigned char m_copyToPivotBFromPivotA;
+};
+
+struct hkpViscousSurfaceModifierConstraintAtom : public hkpModifierConstraintAtom
+{
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpViscousSurfaceModifierConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpViscousSurfaceModifierConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 976))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpViscousSurfaceModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
+};
+
+struct hkpIgnoreModifierConstraintAtom : public hkpModifierConstraintAtom
+{
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpIgnoreModifierConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpIgnoreModifierConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 1037))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
+    explicit hkpIgnoreModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
 };
 
 /* ---------- prototypes */

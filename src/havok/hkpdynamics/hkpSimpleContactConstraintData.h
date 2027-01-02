@@ -75,13 +75,27 @@ public:
 #include "havok/hkpdynamics/hkpCollisionListener.h"
 #endif
 
+class hkClass;
 class hkpContactPointPropertiesStream;
-
-class hkFinishLoadedObjectFlag;
 
 struct hkpSimpleContactConstraintAtom : public hkpConstraintAtom
 {
+    static hkClass const & staticClass();
+    static void * operator new(unsigned int n, void * storage)
+    {
+        if (n != sizeof(hkpSimpleContactConstraintAtom))
+        {
+            if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT,
+                0x77bb90a1, "n == sizeof(hkpSimpleContactConstraintAtom)",
+                "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Physics/ConstraintSolver/Constraint/Atom/hkpConstraintAtom.h", 188))
+            {
+                __debugbreak();
+            }
+        }
+        return storage;
+    }
     explicit hkpSimpleContactConstraintAtom(hkFinishLoadedObjectFlag flag);
+
     hkContactPoint * getContactPoints() const;
     hkpContactPointPropertiesStream * getContactPointPropertiesStream() const;
     hkpContactPointPropertiesStream * getContactPointPropertiesStream(int index) const;

@@ -14,7 +14,11 @@ class hkUFloat8
 {
 public:
     hkUFloat8();
-    hkUFloat8(float value);
+    hkUFloat8 & operator=(float const & fv);
+    inline hkUFloat8(float value)
+    {
+        *this = value;
+    }
     operator float() const;
 
 private:

@@ -19,6 +19,9 @@ public:
     static hkClass const & staticClass();
 
     int getDataSize() const { return m_localFixupsOffset; }
+    int getLocalSize() const { return m_globalFixupsOffset - m_localFixupsOffset; }
+    int getGlobalSize() const { return m_virtualFixupsOffset - m_globalFixupsOffset; }
+    int getFinishSize() const { return m_exportsOffset - m_virtualFixupsOffset; }
     int getExportsSize() const { return m_importsOffset - m_exportsOffset; }
     int getImportsSize() const { return m_endOffset - m_importsOffset; }
 

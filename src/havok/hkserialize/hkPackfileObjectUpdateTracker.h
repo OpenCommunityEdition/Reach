@@ -13,6 +13,7 @@
 
 extern hkOstream * hkSerializeLog;
 
+#ifndef __HKSERIALIZEMULTIMAP_H__
 #define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Serialize/Util/hkSerializeMultiMap.inl"
 
 template<typename Key, typename T>
@@ -71,13 +72,11 @@ private:
 };
 
 #undef __FILE_HAVOK__
+#endif // __HKSERIALIZEMULTIMAP_H__
 
 class hkObjectUpdateTracker : public hkReferencedObject
 {
 public:
-    hkObjectUpdateTracker();
-    virtual ~hkObjectUpdateTracker();
-
     virtual void addAllocation(void * p) = 0;
     virtual void addChunk(void * p, int bytes, HK_MEMORY_CLASS memoryClass) = 0;
     virtual void objectPointedBy(void * obj, void * loc) = 0;
@@ -103,6 +102,7 @@ public:
 private:
     hkPackfileData * m_data;
     hkSerializeMultiMap<void *, void *> m_pointers;
+public:
     hkPointerMap<void *, char const *> m_finish;
     void * m_topLevelObject;
 };

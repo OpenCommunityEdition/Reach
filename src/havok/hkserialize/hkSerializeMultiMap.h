@@ -1,4 +1,6 @@
 #pragma once
+#ifndef __HKSERIALIZEMULTIMAP_H__
+#define __HKSERIALIZEMULTIMAP_H__
 
 #include "havok/hkbase/hkArrayInline.h"
 #include "havok/hkbase/hkPointerMap.h"
@@ -125,3 +127,10 @@ protected:
 };
 
 #pragma pop_macro("__FILE_HAVOK__")
+
+template<>
+struct hkIsPodType<hkSerializeMultiMap<void *, void *>::Value> : public hkTraitBool<true>
+{
+};
+
+#endif // __HKSERIALIZEMULTIMAP_H__

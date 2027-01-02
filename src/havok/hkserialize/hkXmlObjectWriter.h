@@ -16,7 +16,6 @@ class hkObjectWriter : public hkReferencedObject
 {
 public:
     hkObjectWriter();
-    virtual ~hkObjectWriter();
     static void operator delete(void * ptr);
 
     virtual hkResult writeObject(hkStreamWriter * writer, void const * object, hkClass const & klass, hkRelocationInfo & relocations) = 0;
@@ -33,7 +32,7 @@ class hkXmlObjectWriter : public hkObjectWriter
 public:
     struct NameFromAddress
     {
-        virtual ~NameFromAddress();
+        virtual ~NameFromAddress() {}
         virtual int nameFromAddress(void const * address, char * buffer, int size) = 0;
     };
 
@@ -45,7 +44,6 @@ public:
     };
 
     explicit hkXmlObjectWriter(NameFromAddress & names);
-    virtual ~hkXmlObjectWriter();
     void beginElement(hkStreamWriter * writer, char const * name, char const * const * attributes, hkBool indent);
     void endElement(hkStreamWriter * writer, char const * name, hkBool indent);
     static hkResult base64write(hkStreamWriter * writer, void const * data, int size);

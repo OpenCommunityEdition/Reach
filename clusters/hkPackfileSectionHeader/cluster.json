@@ -1,0 +1,54 @@
+{
+  "cluster": "hkPackfileSectionHeader",
+  "description": "havok/hkserialize/hkPackfileSectionHeader.cpp (6 functions, 1136 bytes of .text)",
+  "tus": [
+    "src/havok/hkserialize/hkPackfileSectionHeader.cpp"
+  ],
+  "headers": [
+    "src/havok/hkserialize/hkPackfileSectionHeader.h"
+  ],
+  "functions": [
+    {
+      "name": "?extractAndAdvanceString@?A0x1c5a349e@@YAPADPAXAAH@Z",
+      "symbol": "?extractAndAdvanceString@?A0x1c5a349e@@YAPADPAXAAH@Z",
+      "rva": "0x84765298",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkserialize/hkPackfileSectionHeader.cpp"
+    },
+    {
+      "name": "?getExports@hkPackfileSectionHeader@@QAAXPAXAAV?$hkArray@UExport@hkResource@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getExports@hkPackfileSectionHeader@@QAAXPAXAAV?$hkArray@UExport@hkResource@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84765408",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkserialize/hkPackfileSectionHeader.cpp"
+    },
+    {
+      "name": "?getImports@hkPackfileSectionHeader@@QAAXPAXAAV?$hkArray@UImport@hkResource@@UhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?getImports@hkPackfileSectionHeader@@QAAXPAXAAV?$hkArray@UImport@hkResource@@UhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84765520",
+      "size_bytes": 372,
+      "tu_file": "src/havok/hkserialize/hkPackfileSectionHeader.cpp"
+    },
+    {
+      "name": "?getExportsSize@hkPackfileSectionHeader@@QBAHXZ",
+      "symbol": "?getExportsSize@hkPackfileSectionHeader@@QBAHXZ",
+      "rva": "0x84765698",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkserialize/hkPackfileSectionHeader.cpp"
+    },
+    {
+      "name": "?getImportsSize@hkPackfileSectionHeader@@QBAHXZ",
+      "symbol": "?getImportsSize@hkPackfileSectionHeader@@QBAHXZ",
+      "rva": "0x847656b8",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkserialize/hkPackfileSectionHeader.cpp"
+    },
+    {
+      "name": "??$extractAndAdvance@H@?A0x1c5a349e@@YAHPAXAAH@Z",
+      "symbol": "??$extractAndAdvance@H@?A0x1c5a349e@@YAHPAXAAH@Z",
+      "rva": "0x847656d8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkserialize/hkPackfileSectionHeader.cpp"
+    }
+  ]
+}

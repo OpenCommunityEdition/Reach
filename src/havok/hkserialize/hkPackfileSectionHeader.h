@@ -9,6 +9,7 @@
 /* ---------- definitions */
 
 #include "havok/hkbase/hkClass.h"
+#include "havok/hkserialize/hkResource.h"
 
 
 
@@ -16,6 +17,13 @@ class hkPackfileSectionHeader
 {
 public:
     static hkClass const & staticClass();
+
+    int getDataSize() const { return m_localFixupsOffset; }
+    int getExportsSize() const { return m_importsOffset - m_exportsOffset; }
+    int getImportsSize() const { return m_endOffset - m_importsOffset; }
+
+    void getExports(void * sectionBegin, hkArray<hkResource::Export> & exports);
+    void getImports(void * sectionBegin, hkArray<hkResource::Import> & imports);
 
     char m_sectionTag[19];
     char m_nullByte;

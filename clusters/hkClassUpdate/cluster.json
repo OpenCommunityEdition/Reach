@@ -1,0 +1,111 @@
+{
+  "cluster": "hkClassUpdate",
+  "description": "havok/hkbase/hkClassUpdate.cpp (14 functions, 2028 bytes of .text)",
+  "tus": [
+    "src/havok/hkbase/hkClassUpdate.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkClass.h",
+    "src/havok/hkbase/hkClassMember.h"
+  ],
+  "functions": [
+    {
+      "name": "?updateMetadataInplace@hkClass@@SAXPAV1@AAV?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@H@Z",
+      "symbol": "?updateMetadataInplace@hkClass@@SAXPAV1@AAV?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@H@Z",
+      "rva": "0x84c97b68",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "?walkMembers@?A0xa3dace2b@@YAXPAVhkClass@@AAV?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@HP6AXAAVhkClassMember@@@Z@Z",
+      "symbol": "?walkMembers@?A0xa3dace2b@@YAXPAVhkClass@@AAV?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@HP6AXAAVhkClassMember@@@Z@Z",
+      "rva": "0x84c97c00",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "?updatePointerCharToCString@?A0xa3dace2b@@YAXAAVhkClassMember@@@Z",
+      "symbol": "?updatePointerCharToCString@?A0xa3dace2b@@YAXAAVhkClassMember@@@Z",
+      "rva": "0x84c97d18",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "?updateClassVersion1Inplace@?A0xa3dace2b@@YAXPAVhkClass@@AAV?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?updateClassVersion1Inplace@?A0xa3dace2b@@YAXPAVhkClass@@AAV?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84c97d70",
+      "size_bytes": 460,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "?updateConstraintInstance300@?A0xa3dace2b@@YAXPBVhkClass@@AAV?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@@Z",
+      "symbol": "?updateConstraintInstance300@?A0xa3dace2b@@YAXPBVhkClass@@AAV?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@@Z",
+      "rva": "0x84c97f40",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "?updateEnumSizeAndTypeZero@?A0xa3dace2b@@YAXAAVhkClassMember@@@Z",
+      "symbol": "?updateEnumSizeAndTypeZero@?A0xa3dace2b@@YAXAAVhkClassMember@@@Z",
+      "rva": "0x84c98068",
+      "size_bytes": 344,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "?updateMetadataInplace@hkClass@@SAXPAPAV1@H@Z",
+      "symbol": "?updateMetadataInplace@hkClass@@SAXPAPAV1@H@Z",
+      "rva": "0x84c981c0",
+      "size_bytes": 132,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "?setType@hkClassMember@@QAAXW4Type@1@@Z",
+      "symbol": "?setType@hkClassMember@@QAAXW4Type@1@@Z",
+      "rva": "0x84c98248",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "?setSubType@hkClassMember@@QAAXW4Type@1@@Z",
+      "symbol": "?setSubType@hkClassMember@@QAAXW4Type@1@@Z",
+      "rva": "0x84c98280",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "?getFlags@hkClassMember@@QAAAAV?$hkFlags@W4FlagValues@hkClassMember@@G@@XZ",
+      "symbol": "?getFlags@hkClassMember@@QAAAAV?$hkFlags@W4FlagValues@hkClassMember@@G@@XZ",
+      "rva": "0x84c982b8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4Type@hkClassMember@@E@@QAAXW4Type@hkClassMember@@@Z",
+      "symbol": "??4?$hkEnum@W4Type@hkClassMember@@E@@QAAXW4Type@hkClassMember@@@Z",
+      "rva": "0x84c982c8",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "?orWith@?$hkFlags@W4FlagValues@hkClassMember@@G@@QAAXG@Z",
+      "symbol": "?orWith@?$hkFlags@W4FlagValues@hkClassMember@@G@@QAAXG@Z",
+      "rva": "0x84c982e8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "?andWith@?$hkFlags@W4FlagValues@hkClassMember@@G@@QAAXG@Z",
+      "symbol": "?andWith@?$hkFlags@W4FlagValues@hkClassMember@@G@@QAAXG@Z",
+      "rva": "0x84c98310",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    },
+    {
+      "name": "?getWithDefault@?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@QBAHPBVhkClass@@H@Z",
+      "symbol": "?getWithDefault@?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@QBAHPBVhkClass@@H@Z",
+      "rva": "0x84c98338",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkbase/hkClassUpdate.cpp"
+    }
+  ]
+}

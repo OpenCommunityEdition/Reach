@@ -1,10 +1,40 @@
 /* ---------- headers */
 
-#include "havok\hkserialize\hkDeepCopier.h"
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkserialize/hkDeepCopier.h"
+#include "havok/hkbase/hkClass.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkOStream.h"
+#include "havok/hkbase/hkPointerMap.h"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkbase/hkTypeInfoRegistry.h"
+#include "havok/hkbase/hkVtableClassRegistry.h"
+#include "havok/hkserialize/hkObjectCopier.h"
+#include "havok/hkserialize/hkRelocationInfo.h"
+#include "havok/hkserialize/hkStructureLayout.h"
 
 /* ---------- constants */
 
 /* ---------- definitions */
+
+namespace
+{
+    struct Copy
+    {
+        Copy(int o, void * p, char const * c)
+            : offset(o)
+            , ptr(p)
+            , className(c)
+        {
+        }
+
+        int offset;
+        void * ptr;
+        char const * className;
+    };
+}
 
 /* ---------- prototypes */
 
@@ -12,122 +42,125 @@
 
 /* ---------- public code */
 
+void * hkDeepCopier::deepCopy(
+    void const * dataIn,
+    hkClass const & klassIn,
+    hkPointerMap<void const *, void *> * previousCopies,
+    hkVtableClassRegistry * vtableClassRegistry,
+    hkTypeInfoRegistry * loadedObjectRegistry,
+    hkObjectCopier::Flags flags)
+{
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Copier\\hkDeepCopier.cpp"
+#line 37
+    HK_ASSERT(0x67a10c3b, previousCopies == HK_NULL || previousCopies->hasKey(dataIn) == false);
+#pragma pop_macro("__FILE_HAVOK__")
+
+    hkArray<char> buffer;
+    hkOstream os(buffer);
+    hkRelocationInfo reloc;
+    hkArray<hkVariant> todo;
+    {
+        hkVariant root = { const_cast<void *>(dataIn), &klassIn };
+        todo.pushBack(root);
+    }
+    hkPointerMap<void *, int> done;
+    hkArray<Copy> copies;
+    hkObjectCopier copier(
+        hkStructureLayout::HostLayoutRules,
+        hkStructureLayout::HostLayoutRules,
+        flags);
+
+    for (int i = 0; i < todo.getSize(); ++i)
+    {
+        void * ptr = todo[i].m_object;
+        hkClass const * klass = todo[i].m_class;
+        done.insert(ptr, buffer.getSize());
+        int startGlobal = reloc.m_global.getSize();
+
+        if (klass->hasVtable())
+        {
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Copier\\hkDeepCopier.cpp"
+#line 68
+            HK_ASSERT(0x9a2b381c, vtableClassRegistry != HK_NULL);
+#pragma pop_macro("__FILE_HAVOK__")
+            hkClass const * actualKlass = vtableClassRegistry->getClassFromVirtualInstance(ptr);
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Copier\\hkDeepCopier.cpp"
+#line 70
+            HK_ASSERT(0x40a12b56, actualKlass != HK_NULL);
+#pragma pop_macro("__FILE_HAVOK__")
+            klass = actualKlass;
+        }
+
+        copies.pushBack(Copy(buffer.getSize(), ptr, klass->getName()));
+        copier.copyObject(ptr, *klass, os.getStreamWriter(), *klass, reloc);
+
+        for (int j = startGlobal; j < reloc.m_global.getSize(); ++j)
+        {
+            void * toAddr = reloc.m_global[j].m_toAddress;
+            if (toAddr != HK_NULL && reloc.m_global[j].m_toClass != HK_NULL)
+            {
+                hkVariant var = { toAddr, reloc.m_global[j].m_toClass };
+                void * prev = previousCopies ? previousCopies->getWithDefault(var.m_object, HK_NULL) : HK_NULL;
+                if (prev != HK_NULL)
+                {
+                    reloc.m_global[j].m_toAddress = prev;
+                }
+                else if (done.hasKey(var.m_object) == false)
+                {
+                    todo.pushBack(var);
+                }
+            }
+        }
+    }
+
+    if (buffer.getSize() != 0)
+    {
+        char * dest = hkAllocate<char>(buffer.getSize(), 5);
+        hkString::memCpy(dest, buffer.begin(), buffer.getSize());
+        hkArray<hkRelocationInfo::Local> & local = reloc.m_local;
+        for (int i = 0; i < local.getSize(); ++i)
+        {
+            *reinterpret_cast<void **>(dest + local[i].m_fromOffset) = dest + local[i].m_toOffset;
+        }
+        hkArray<hkRelocationInfo::Global> & global = reloc.m_global;
+        for (int i = 0; i < global.getSize(); ++i)
+        {
+            void * oldPtr = global[i].m_toAddress;
+            void * newPtr = oldPtr;
+            int offset = done.getWithDefault(oldPtr, -1);
+            if (offset != -1)
+            {
+                newPtr = dest + offset;
+            }
+            void ** slot = reinterpret_cast<void **>(dest + global[i].m_fromOffset);
+            *slot = newPtr;
+        }
+        if (previousCopies)
+        {
+            for (int i = 0; i < copies.getSize(); ++i)
+            {
+                Copy & c = copies[i];
+                previousCopies->insert(c.ptr, dest + c.offset);
+            }
+        }
+        if (loadedObjectRegistry)
+        {
+            for (int i = 0; i < copies.getSize(); ++i)
+            {
+                Copy & c = copies[i];
+                loadedObjectRegistry->finishLoadedObject(dest + c.offset, c.className);
+            }
+        }
+        return dest;
+    }
+
+    return HK_NULL;
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// void * hkDeepCopier::deepCopy(void const *, class hkClass const &, class hkPointerMap<void const *, void *, struct hkContainerHeapAllocator> *, class hkVtableClassRegistry *, class hkTypeInfoRegistry *, class hkFlags<enum hkObjectCopier::ObjectCopierFlagBits, unsigned int>);
-// public: `anonymous namespace'::Copy::Copy(int, void *, char const *);
-// public: int hkPointerMap<void const *, void *, struct hkContainerHeapAllocator>::insert(void const *, void *);
-// public: class hkBool hkPointerMap<void const *, void *, struct hkContainerHeapAllocator>::hasKey(void const *) const;
-// public: void * hkPointerMap<void const *, void *, struct hkContainerHeapAllocator>::getWithDefault(void const *, void *) const;
-// public: hkArray<struct `anonymous namespace'::Copy, struct hkContainerHeapAllocator>::hkArray<struct `anonymous namespace'::Copy, struct hkContainerHeapAllocator>(void);
-// public: void hkArray<struct `anonymous namespace'::Copy, struct hkContainerHeapAllocator>::pushBack(struct `anonymous namespace'::Copy const &);
-// public: hkArrayBase<struct `anonymous namespace'::Copy>::hkArrayBase<struct `anonymous namespace'::Copy>(void);
-// public: struct `anonymous namespace'::Copy & hkArrayBase<struct `anonymous namespace'::Copy>::operator[](int);
-// public: int hkArrayBase<struct `anonymous namespace'::Copy>::getSize(void) const;
-// public: void hkArrayBase<struct `anonymous namespace'::Copy>::_pushBack(class hkMemoryAllocator &, struct `anonymous namespace'::Copy const &);
-// public: hkArray<struct `anonymous namespace'::Copy, struct hkContainerHeapAllocator>::~hkArray<struct `anonymous namespace'::Copy, struct hkContainerHeapAllocator>(void);
-// public: hkArrayBase<struct `anonymous namespace'::Copy>::~hkArrayBase<struct `anonymous namespace'::Copy>(void);
-// public: void hkArray<struct `anonymous namespace'::Copy, struct hkContainerHeapAllocator>::clearAndDeallocate(void);
-// public: int hkArrayBase<struct `anonymous namespace'::Copy>::getCapacity(void) const;
-// public: void hkArrayBase<struct `anonymous namespace'::Copy>::_clearAndDeallocate(class hkMemoryAllocator &);
-// public: static void hkArrayUtil::constructWithCopy<struct `anonymous namespace'::Copy>(struct `anonymous namespace'::Copy *, int, struct `anonymous namespace'::Copy const &, struct hkTraitBool<0>);
-// public: void hkArrayBase<struct `anonymous namespace'::Copy>::clear(void);
-// public: static void hkArrayUtil::destruct<struct `anonymous namespace'::Copy>(struct `anonymous namespace'::Copy *, int, struct hkTraitBool<0>);
-
-//void * hkDeepCopier::deepCopy(void const *, class hkClass const &, class hkPointerMap<void const *, void *, struct hkContainerHeapAllocator> *, class hkVtableClassRegistry *, class hkTypeInfoRegistry *, class hkFlags<enum hkObjectCopier::ObjectCopierFlagBits, unsigned int>)
-//{
-//    mangled_ppc("?deepCopy@hkDeepCopier@@YAPAXPBXABVhkClass@@PAV?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@PAVhkVtableClassRegistry@@PAVhkTypeInfoRegistry@@V?$hkFlags@W4ObjectCopierFlagBits@hkObjectCopier@@I@@@Z");
-//};
-
-//public: `anonymous namespace'::Copy::Copy(int, void *, char const *)
-//{
-//    mangled_ppc("??0Copy@?A0x7dac1e4b@@QAA@HPAXPBD@Z");
-//};
-
-//public: int hkPointerMap<void const *, void *, struct hkContainerHeapAllocator>::insert(void const *, void *)
-//{
-//    mangled_ppc("?insert@?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QAAHPBXPAX@Z");
-//};
-
-//public: class hkBool hkPointerMap<void const *, void *, struct hkContainerHeapAllocator>::hasKey(void const *) const
-//{
-//    mangled_ppc("?hasKey@?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PBX@Z");
-//};
-
-//public: void * hkPointerMap<void const *, void *, struct hkContainerHeapAllocator>::getWithDefault(void const *, void *) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QBAPAXPBXPAX@Z");
-//};
-
-//public: hkArray<struct `anonymous namespace'::Copy, struct hkContainerHeapAllocator>::hkArray<struct `anonymous namespace'::Copy, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??0?$hkArray@UCopy@?A0x7dac1e4b@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct `anonymous namespace'::Copy, struct hkContainerHeapAllocator>::pushBack(struct `anonymous namespace'::Copy const &)
-//{
-//    mangled_ppc("?pushBack@?$hkArray@UCopy@?A0x7dac1e4b@@UhkContainerHeapAllocator@@@@QAAXABUCopy@?A0x7dac1e4b@@@Z");
-//};
-
-//public: hkArrayBase<struct `anonymous namespace'::Copy>::hkArrayBase<struct `anonymous namespace'::Copy>(void)
-//{
-//    mangled_ppc("??0?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAA@XZ");
-//};
-
-//public: struct `anonymous namespace'::Copy & hkArrayBase<struct `anonymous namespace'::Copy>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAAAAUCopy@?A0x7dac1e4b@@H@Z");
-//};
-
-//public: int hkArrayBase<struct `anonymous namespace'::Copy>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct `anonymous namespace'::Copy>::_pushBack(class hkMemoryAllocator &, struct `anonymous namespace'::Copy const &)
-//{
-//    mangled_ppc("?_pushBack@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAAXAAVhkMemoryAllocator@@ABUCopy@?A0x7dac1e4b@@@Z");
-//};
-
-//public: hkArray<struct `anonymous namespace'::Copy, struct hkContainerHeapAllocator>::~hkArray<struct `anonymous namespace'::Copy, struct hkContainerHeapAllocator>(void)
-//{
-//    mangled_ppc("??1?$hkArray@UCopy@?A0x7dac1e4b@@UhkContainerHeapAllocator@@@@QAA@XZ");
-//};
-
-//public: hkArrayBase<struct `anonymous namespace'::Copy>::~hkArrayBase<struct `anonymous namespace'::Copy>(void)
-//{
-//    mangled_ppc("??1?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAA@XZ");
-//};
-
-//public: void hkArray<struct `anonymous namespace'::Copy, struct hkContainerHeapAllocator>::clearAndDeallocate(void)
-//{
-//    mangled_ppc("?clearAndDeallocate@?$hkArray@UCopy@?A0x7dac1e4b@@UhkContainerHeapAllocator@@@@QAAXXZ");
-//};
-
-//public: int hkArrayBase<struct `anonymous namespace'::Copy>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QBAHXZ");
-//};
-
-//public: void hkArrayBase<struct `anonymous namespace'::Copy>::_clearAndDeallocate(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_clearAndDeallocate@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAAXAAVhkMemoryAllocator@@@Z");
-//};
-
-//public: static void hkArrayUtil::constructWithCopy<struct `anonymous namespace'::Copy>(struct `anonymous namespace'::Copy *, int, struct `anonymous namespace'::Copy const &, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$constructWithCopy@UCopy@?A0x7dac1e4b@@@hkArrayUtil@@SAXPAUCopy@?A0x7dac1e4b@@HABU12@U?$hkTraitBool@$0A@@@@Z");
-//};
-
-//public: void hkArrayBase<struct `anonymous namespace'::Copy>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAAXXZ");
-//};
-
-//public: static void hkArrayUtil::destruct<struct `anonymous namespace'::Copy>(struct `anonymous namespace'::Copy *, int, struct hkTraitBool<0>)
-//{
-//    mangled_ppc("??$destruct@UCopy@?A0x7dac1e4b@@@hkArrayUtil@@SAXPAUCopy@?A0x7dac1e4b@@HU?$hkTraitBool@$0A@@@@Z");
-//};
-

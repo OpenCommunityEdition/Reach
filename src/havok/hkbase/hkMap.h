@@ -124,7 +124,7 @@ public:
 
     hkBool hasKey(Key key) const
     {
-        return m_map.hasKey(reinterpret_cast<unsigned long>(key));
+        return m_map.hasKey((unsigned long)key);
     }
 
     hkResult remove(Key key)

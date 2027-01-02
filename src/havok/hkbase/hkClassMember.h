@@ -106,6 +106,9 @@ public:
     int getAlignment() const;
     int getSizeInBytes() const;
     hkFlags<FlagValues, unsigned short> const & getFlags() const;
+    void setType(Type type) { m_type = type; }
+    void setSubType(Type subtype) { m_subtype = subtype; }
+    hkFlags<FlagValues, unsigned short> & getFlags() { return m_flags; }
     hkClass const & getStructClass() const;
     hkBool hasClass() const
     {

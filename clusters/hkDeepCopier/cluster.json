@@ -1,0 +1,145 @@
+{
+  "cluster": "hkDeepCopier",
+  "description": "havok/hkserialize/hkDeepCopier.cpp (19 functions, 3752 bytes of .text)",
+  "tus": [
+    "src/havok/hkserialize/hkDeepCopier.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkOStream.h"
+  ],
+  "functions": [
+    {
+      "name": "?deepCopy@hkDeepCopier@@YAPAXPBXABVhkClass@@PAV?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@PAVhkVtableClassRegistry@@PAVhkTypeInfoRegistry@@V?$hkFlags@W4ObjectCopierFlagBits@hkObjectCopier@@I@@@Z",
+      "symbol": "?deepCopy@hkDeepCopier@@YAPAXPBXABVhkClass@@PAV?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@PAVhkVtableClassRegistry@@PAVhkTypeInfoRegistry@@V?$hkFlags@W4ObjectCopierFlagBits@hkObjectCopier@@I@@@Z",
+      "rva": "0x847546e0",
+      "size_bytes": 1812,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "??0Copy@?A0x7dac1e4b@@QAA@HPAXPBD@Z",
+      "symbol": "??0Copy@?A0x7dac1e4b@@QAA@HPAXPBD@Z",
+      "rva": "0x84754df8",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "?insert@?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QAAHPBXPAX@Z",
+      "symbol": "?insert@?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QAAHPBXPAX@Z",
+      "rva": "0x84754e38",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "?hasKey@?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PBX@Z",
+      "symbol": "?hasKey@?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PBX@Z",
+      "rva": "0x84754e70",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "?getWithDefault@?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QBAPAXPBXPAX@Z",
+      "symbol": "?getWithDefault@?$hkPointerMap@PBXPAXUhkContainerHeapAllocator@@@@QBAPAXPBXPAX@Z",
+      "rva": "0x84754eb0",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "??0?$hkArray@UCopy@?A0x7dac1e4b@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??0?$hkArray@UCopy@?A0x7dac1e4b@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x84754ee8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "?pushBack@?$hkArray@UCopy@?A0x7dac1e4b@@UhkContainerHeapAllocator@@@@QAAXABUCopy@?A0x7dac1e4b@@@Z",
+      "symbol": "?pushBack@?$hkArray@UCopy@?A0x7dac1e4b@@UhkContainerHeapAllocator@@@@QAAXABUCopy@?A0x7dac1e4b@@@Z",
+      "rva": "0x84754f18",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "??0?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAA@XZ",
+      "symbol": "??0?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAA@XZ",
+      "rva": "0x84754f78",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "??A?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAAAAUCopy@?A0x7dac1e4b@@H@Z",
+      "symbol": "??A?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAAAAUCopy@?A0x7dac1e4b@@H@Z",
+      "rva": "0x84754fa8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "?getSize@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QBAHXZ",
+      "symbol": "?getSize@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QBAHXZ",
+      "rva": "0x84755050",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "?_pushBack@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAAXAAVhkMemoryAllocator@@ABUCopy@?A0x7dac1e4b@@@Z",
+      "symbol": "?_pushBack@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAAXAAVhkMemoryAllocator@@ABUCopy@?A0x7dac1e4b@@@Z",
+      "rva": "0x84755060",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "??1?$hkArray@UCopy@?A0x7dac1e4b@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "symbol": "??1?$hkArray@UCopy@?A0x7dac1e4b@@UhkContainerHeapAllocator@@@@QAA@XZ",
+      "rva": "0x847551d0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "??1?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAA@XZ",
+      "symbol": "??1?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAA@XZ",
+      "rva": "0x84755200",
+      "size_bytes": 364,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "?clearAndDeallocate@?$hkArray@UCopy@?A0x7dac1e4b@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "symbol": "?clearAndDeallocate@?$hkArray@UCopy@?A0x7dac1e4b@@UhkContainerHeapAllocator@@@@QAAXXZ",
+      "rva": "0x84755370",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "?getCapacity@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QBAHXZ",
+      "symbol": "?getCapacity@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QBAHXZ",
+      "rva": "0x847553c0",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "?_clearAndDeallocate@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "symbol": "?_clearAndDeallocate@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAAXAAVhkMemoryAllocator@@@Z",
+      "rva": "0x847553d8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "??$constructWithCopy@UCopy@?A0x7dac1e4b@@@hkArrayUtil@@SAXPAUCopy@?A0x7dac1e4b@@HABU12@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithCopy@UCopy@?A0x7dac1e4b@@@hkArrayUtil@@SAXPAUCopy@?A0x7dac1e4b@@HABU12@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84755460",
+      "size_bytes": 180,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "?clear@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAAXXZ",
+      "symbol": "?clear@?$hkArrayBase@UCopy@?A0x7dac1e4b@@@@QAAXXZ",
+      "rva": "0x84755518",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    },
+    {
+      "name": "??$destruct@UCopy@?A0x7dac1e4b@@@hkArrayUtil@@SAXPAUCopy@?A0x7dac1e4b@@HU?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$destruct@UCopy@?A0x7dac1e4b@@@hkArrayUtil@@SAXPAUCopy@?A0x7dac1e4b@@HU?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84755570",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkserialize/hkDeepCopier.cpp"
+    }
+  ]
+}

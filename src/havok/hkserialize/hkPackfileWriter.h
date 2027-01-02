@@ -38,7 +38,11 @@ public:
         b->m_memSizeAndFlags = static_cast<unsigned short>(nbytes);
         return b;
     }
-    static void operator delete(void * p);
+    static void operator delete(void * p)
+    {
+        hkReferencedObject * b = static_cast<hkReferencedObject *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, b->m_memSizeAndFlags);
+    }
     virtual void setContentsWithRegistry(void const * object, hkClass const & klass,
         hkVtableClassRegistry const * registry, AddObjectListener * listener);
     virtual void setContents(void const * object, hkClass const & klass, AddObjectListener * listener);
@@ -55,16 +59,18 @@ protected:
     typedef unsigned int hkUint32;
     enum { INDEX_IGNORE = -1, INDEX_IMPORT = -2, INDEX_ERROR = -3 };
 
+public:
     struct PendingWrite
     {
         void const * m_object;
         hkClass const * m_class;
         void const * m_originalObject;
         hkClass const * m_originalClass;
-        unsigned int m_sectionIndex;
+        int m_sectionIndex;
         int m_offset;
     };
 
+protected:
     unsigned int sectionTagToIndex(char const * tag);
     unsigned int findSectionFor(void const * object, hkClass const & klass, char const * defaultSection);
     void addPendingWrite(void const * object, hkClass const & klass, void const * originalObject,

@@ -31,6 +31,7 @@ public:
     hkBool isOk() const;
     void flush();
     void setStreamWriter(hkStreamWriter * stream);
+    hkStreamWriter * getStreamWriter() { return m_writer; }
     hkOstream & operator<<(hkBool value);
     hkOstream & operator<<(short value);
     hkOstream & operator<<(unsigned short value);

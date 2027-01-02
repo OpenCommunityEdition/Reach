@@ -65,6 +65,7 @@ public:
 
     static hkClass const & staticClass();
     static void updateMetadataInplace(hkClass * klass, hkPointerMap<hkClass const *, int, hkContainerHeapAllocator> & classesDone, int classVersion);
+    static void updateMetadataInplace(hkClass ** classes, int classVersion);
     static hkInternalClassMember const Members[];
     char const * getName() const;
     hkBool isSuperClass(hkClass const & cls) const;

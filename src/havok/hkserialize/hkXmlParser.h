@@ -28,11 +28,15 @@ public:
     };
 
     struct StartElement;
+    struct EndElement;
+    struct Characters;
 
     struct Node : public hkReferencedObject
     {
         explicit Node(NodeType type) : m_type(type) {}
         StartElement * asStart();
+        EndElement * asEnd();
+        Characters * asCharacters();
 
         static void * operator new(unsigned int size)
         {
@@ -90,7 +94,30 @@ public:
         hkStringPtr m_text;
     };
 
-    static void operator delete(void * p);
+    static void * operator new(unsigned int size)
+    {
+        HK_ASSERT_OBJECT_SIZE_OK_FUNC(size);
+        hkReferencedObject * object = static_cast<hkReferencedObject *>(hkMemoryRouter::getInstance().heap().blockAlloc(size));
+        object->m_memSizeAndFlags = static_cast<hkUint16>(size);
+        return object;
+    }
+
+    struct Tree : public hkTree<Node *>
+    {
+        Tree() : hkTree<Node *>(destroyXmlNode) {}
+        static void destroyXmlNode(void * p)
+        {
+            Node * n = *static_cast<Node **>(p);
+            delete n;
+        }
+    };
+
+    static void operator delete(void * p)
+    {
+        hkReferencedObject * object = static_cast<hkReferencedObject *>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags);
+    }
+
     hkXmlParser();
     virtual ~hkXmlParser();
     virtual hkResult nextNode(Node ** result, hkStreamReader * reader);
@@ -106,6 +133,21 @@ private:
     hkStringPtr m_lastError;
 };
 
+inline hkXmlParser::StartElement * hkXmlParser::Node::asStart()
+{
+    return (m_type == START_ELEMENT) ? static_cast<StartElement *>(this) : HK_NULL;
+}
+
+inline hkXmlParser::EndElement * hkXmlParser::Node::asEnd()
+{
+    return (m_type == END_ELEMENT) ? static_cast<EndElement *>(this) : HK_NULL;
+}
+
+inline hkXmlParser::Characters * hkXmlParser::Node::asCharacters()
+{
+    return (m_type == CHARACTERS) ? static_cast<Characters *>(this) : HK_NULL;
+}
+
 /* ---------- prototypes */
 
 /* ---------- globals */
@@ -113,4 +155,3 @@ private:
 /* ---------- public code */
 
 #endif // __HKXMLPARSER_H__
-

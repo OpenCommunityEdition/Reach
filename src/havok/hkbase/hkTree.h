@@ -49,15 +49,25 @@ class hkTree
 {
 public:
     typedef hkTreeBase::Node * Iterator;
+    typedef void (*destructFunc)(void *);
 
-    virtual ~hkTree();
-    void clear();
+    inline hkTree(destructFunc destruct) : m_destruct(destruct), m_tree(sizeof(T)) {}
+    inline ~hkTree() { clear(); }
+    inline void clear()
+    {
+        Iterator i = m_tree.iterGetRoot();
+        while (i != HK_NULL)
+        {
+            i = m_tree.remove(i, m_destruct);
+        }
+    }
     Iterator append(Iterator parent, T const & value) { return m_tree.append(parent, &value, sizeof(T)); }
     T const & getValue(Iterator i) const { return *static_cast<T const *>(m_tree.getValue(i)); }
     Iterator iterGetRoot() const { return m_tree.iterGetRoot(); }
     Iterator iterParent(Iterator i) const { return m_tree.iterParent(i); }
 
 private:
+    destructFunc m_destruct;
     hkTreeBase m_tree;
 };
 
@@ -68,4 +78,3 @@ private:
 /* ---------- public code */
 
 #endif // __HKTREE_H__
-

@@ -100,6 +100,8 @@ public:
     virtual void removeFinish(void * object);
 
 private:
+    friend class hkXmlPackfileReader;
+    friend class hkXmlPackfileUpdateTracker;
     hkPackfileData * m_data;
     hkSerializeMultiMap<void *, void *> m_pointers;
 public:
@@ -114,4 +116,3 @@ public:
 /* ---------- public code */
 
 #endif // __HKPACKFILEOBJECTUPDATETRACKER_H__
-

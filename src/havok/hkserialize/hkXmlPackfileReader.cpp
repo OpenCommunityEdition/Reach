@@ -1,701 +1,970 @@
 /* ---------- headers */
 
-#include "havok\hkserialize\hkXmlPackfileReader.h"
+#define HK_LIBRARY_BUILD
+#define HK_SOURCE_ROOT "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\"
+#include "havok/hkbase/hkString.h"
+#include "havok/hkserialize/hkSerializeMultiMap.h"
+#include "havok/hkserialize/hkXmlPackfileReader.h"
+
+#include "havok/hkbase/hkClassEnum.h"
+#include "havok/hkbase/hkClassEnumClass.h"
+#include "havok/hkbase/hkClassMemberAccessor.h"
+#include "havok/hkbase/hkClassVersion1PaddedClass.h"
+#include "havok/hkbase/hkDefaultClassNameRegistry.h"
+#include "havok/hkbase/hkError.h"
+#include "havok/hkbase/hkLineNumberStreamReader.h"
+#include "havok/hkbase/hkMemoryRouter.h"
+#include "havok/hkbase/hkRadixSort.h"
+#include "havok/hkserialize/hkBuiltinTypeRegistry.h"
+#include "havok/hkserialize/hkChainedClassNameRegistry.h"
+#include "havok/hkserialize/hkPackfileData.h"
+#include "havok/hkserialize/hkPackfileObjectUpdateTracker.h"
+#include "havok/hkserialize/hkRelocationInfo.h"
+#include "havok/hkserialize/hkStructureLayout.h"
+#include "havok/hkserialize/hkVersionRegistry.h"
+#include "havok/hkserialize/hkVersionUtil.h"
+#include "havok/hkserialize/hkXmlObjectReader.h"
+#include "havok/hkserialize/hkXmlParser.h"
 
 /* ---------- constants */
 
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ ".\\Packfile\\Xml\\hkXmlPackfileReader.cpp"
+
 /* ---------- definitions */
 
-/* ---------- prototypes */
+template<> struct hkIsPodType<hkVariant> : hkTraitBool<true> {};
 
-/* ---------- globals */
+#define HK_XMLPACKFILEREADER_INTERNAL
+#include "havok/hkserialize/hkXmlPackfileReaderInternal.h"
+
+namespace
+{
+    char const * const wrongSignatureVersions[] =
+    {
+        "Havok-3",
+        "Havok-4.0",
+        "Havok-4.1",
+        "Havok-4.5.0-b1",
+        "Havok-4.6.0-r1",
+        HK_NULL
+    };
+
+    char const * const wrongMetadataVersions[] =
+    {
+        "Havok-5.0.0-b1",
+        "Havok-5.0.0-r1",
+        "Havok-5.1.0-r1",
+        HK_NULL
+    };
+
+    bool xmlPackFileReader_containsCorrectSignatures(char const * version)
+    {
+        for (int i = 0; wrongSignatureVersions[i] != HK_NULL; ++i)
+        {
+            char const * s = wrongSignatureVersions[i];
+            if (hkString::strNcmp(version, s, hkString::strLen(s)) == 0)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    bool mayContainWrongMetadata(char const * version)
+    {
+        for (int i = 0; wrongMetadataVersions[i] != HK_NULL; ++i)
+        {
+            char const * s = wrongMetadataVersions[i];
+            if (hkString::strNcmp(version, s, hkString::strLen(s)) == 0)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    bool xmlPackFileReader_IsPublicClassObject(char const * className)
+    {
+        return (className != HK_NULL
+            && hkString::strCmp(className, "hkClass") != 0
+            && hkString::strCmp(className, "hkClassMember") != 0
+            && hkString::strCmp(className, "hkClassEnum") != 0
+            && hkString::strCmp(className, "hkClassEnumItem") != 0);
+    }
+
+}
+#define HK_XMLPACKFILEREADER_PARSER_INTERNAL
+#include "havok/hkserialize/hkXmlPackfileReaderParserInternal.h"
+namespace
+{
+
+    hkClassNameRegistry const * getGlobalRegistryForPackfileVersion(char const * version)
+    {
+        if (version == HK_NULL)
+        {
+            return HK_NULL;
+        }
+        if (hkString::strCmp(hkVersionUtil::getCurrentVersion(), version) == 0)
+        {
+            return hkSingleton<hkBuiltinTypeRegistry>::getInstance().getClassNameRegistry();
+        }
+        return hkSingleton<hkVersionRegistry>::getInstance().getClassNameRegistry(version);
+    }
+
+    void fixClassEnumClassPointers(hkClass & klass)
+    {
+        if (hkString::strCmp(klass.getName(), "hkxSparselyAnimatedEnum") == 0
+            || hkString::strCmp(klass.getName(), "hctAttributeDescription") == 0)
+        {
+            char const * memberName = (hkString::strCmp(klass.getName(), "hkxSparselyAnimatedEnum") == 0) ? "type" : "enum";
+            hkClassMember * m = const_cast<hkClassMember *>(klass.getMemberByName(memberName));
+#line 218
+            HK_ASSERT(0x45ae0d4d, m);
+            if (m->m_class == HK_NULL)
+            {
+#line 223
+                if (!(reinterpret_cast<hkInternalClassMember const *>(m)->type == hkClassMember::TYPE_POINTER && reinterpret_cast<hkInternalClassMember const *>(m)->subtype == hkClassMember::TYPE_STRUCT) && hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x45ae0d4e, "m->m_type == hkClassMember::TYPE_POINTER && m->m_subtype == hkClassMember::TYPE_STRUCT", __FILE_HAVOK__, __LINE__))
+                {
+                    __debugbreak();
+                }
+                m->m_class = &hkClassEnumClass;
+            }
+        }
+    }
+
+    void validateAndRegisterClasses(hkDynamicClassNameRegistry & reg, hkClass const * klass)
+    {
+        if (klass == HK_NULL || reg.getClassByName(klass->getName()) != HK_NULL)
+        {
+            return;
+        }
+        reg.registerClass(klass);
+        validateAndRegisterClasses(reg, klass->getParent());
+        for (int i = 0; i < klass->getNumDeclaredMembers(); ++i)
+        {
+            hkClassMember const & m = klass->getDeclaredMember(i);
+            validateAndRegisterClasses(reg, m.getClass());
+        }
+    }
+
+    void findAndRegisterHomogeneousClassesIn(hkDynamicClassNameRegistry & reg, void const * data, hkClass const & klass, int numElements)
+    {
+        for (int i = 0; i < klass.getNumDeclaredMembers(); ++i)
+        {
+            hkClassMember const & m = klass.getDeclaredMember(i);
+            if (m.getFlags().allAreSet(hkClassMember::SERIALIZE_IGNORED))
+            {
+                continue;
+            }
+            switch (m.getType())
+            {
+            case hkClassMember::TYPE_STRUCT:
+                {
+#line 273
+                    HK_ASSERT(0x13271ead, m.hasClass());
+                    int count = m.getCstyleArraySize() ? m.getCstyleArraySize() : 1;
+                    void const * obj = data;
+                    int k = numElements;
+                    while (--k >= 0)
+                    {
+                        hkClassMemberAccessor accessor(const_cast<void *>(obj), &m);
+                        findAndRegisterHomogeneousClassesIn(reg, accessor.asRaw(), m.getStructClass(), count);
+                        obj = hkAddByteOffsetConst(obj, klass.getObjectSize());
+                    }
+                }
+                break;
+            case hkClassMember::TYPE_ARRAY:
+            case hkClassMember::TYPE_SIMPLEARRAY:
+                if (m.getSubType() == hkClassMember::TYPE_STRUCT)
+                {
+#line 290
+                    HK_ASSERT(0x735ff719, m.hasClass());
+                    void const * obj = data;
+                    int k = numElements;
+                    while (--k >= 0)
+                    {
+                        hkClassMemberAccessor memberAcc(const_cast<void *>(obj), &m);
+                        hkClassMemberAccessor::SimpleArray & arr = memberAcc.asSimpleArray();
+                        if (arr.m_data && arr.m_size)
+                        {
+                            findAndRegisterHomogeneousClassesIn(reg, arr.m_data, m.getStructClass(), arr.m_size);
+                        }
+                        obj = hkAddByteOffsetConst(obj, klass.getObjectSize());
+                    }
+                }
+                break;
+            case hkClassMember::TYPE_HOMOGENEOUSARRAY:
+                {
+                    void const * obj = data;
+                    int k = numElements;
+                    while (--k >= 0)
+                    {
+                        hkClassMemberAccessor memberAcc(const_cast<void *>(obj), &m);
+                        hkClassMemberAccessor::HomogeneousArray & arr = memberAcc.asHomogeneousArray();
+                        validateAndRegisterClasses(reg, arr.m_class);
+                        if (arr.m_class && arr.m_data && arr.m_size)
+                        {
+                            findAndRegisterHomogeneousClassesIn(reg, arr.m_data, *arr.m_class, arr.m_size);
+                        }
+                        obj = hkAddByteOffsetConst(obj, klass.getObjectSize());
+                    }
+                }
+                break;
+            default:
+                break;
+            }
+        }
+    }
+}
 
 /* ---------- public code */
 
+hkXmlPackfileUpdateTracker::hkXmlPackfileUpdateTracker(hkPackfileData * data, hkRefPtr<hkChainedClassNameRegistry> & packfileClassRegistry)
+    : hkPackfileObjectUpdateTracker(data)
+    , m_dirty(0)
+    , m_packfileClassRegistry(packfileClassRegistry)
+{
+}
+
+void hkXmlPackfileUpdateTracker::replaceObject(void * oldObject, void * newObject, hkClass const * newClass)
+{
+    setDirty();
+    hkPackfileObjectUpdateTracker::replaceObject(oldObject, newObject, newClass);
+}
+
+void hkXmlPackfileUpdateTracker::removeFinish(void * object)
+{
+    setDirty();
+    hkPackfileObjectUpdateTracker::removeFinish(object);
+}
+
+void hkXmlPackfileUpdateTracker::setDirty()
+{
+    m_dirty = 1;
+    m_packfileClassRegistry = HK_NULL;
+}
+
+int hkXmlPackfileUpdateTracker::isDirty()
+{
+    return m_dirty;
+}
+
+int hkXmlPackfileUpdateTracker::addPendingValue(void * loc, int nextIndex)
+{
+    return m_pointers.addPendingValue(loc, nextIndex);
+}
+
+void hkXmlPackfileUpdateTracker::realizePendingPointer(void * obj, int index)
+{
+    int i = index;
+    while (i != -1)
+    {
+        void ** loc = static_cast<void **>(m_pointers.getValue(i));
+        *loc = obj;
+        i = m_pointers.getNextIndex(i);
+    }
+    m_pointers.realizePendingKey(obj, index);
+}
+
+void hkXmlPackfileUpdateTracker::setVariantClassPointers(
+    hkVariant * variants,
+    int numVariants,
+    hkPointerMap<void const *, hkClass const *> const & objectToClassMap)
+{
+    for (int i = 0; i < numVariants; ++i)
+    {
+        if (variants[i].m_object && !variants[i].m_class)
+        {
+            variants[i].m_class = objectToClassMap.getWithDefault(variants[i].m_object, HK_NULL);
+            if (!variants[i].m_class)
+            {
+#line 349
+                HK_WARN(0x067fde46, "Can not find class pointer for an object at 0x" << variants[i].m_object << ".\n" << "You will have to set manually corresponding class pointer in the variant. Otherwise you have to store metadata in the packfile.");
+            }
+            else
+            {
+                objectPointedBy(const_cast<hkClass *>(variants[i].m_class), &variants[i].m_class);
+            }
+        }
+    }
+}
+
+void hkXmlPackfileUpdateTracker::retrackVariantAndHomogeneousClasses(
+    void * object,
+    hkClass const & klass,
+    hkPointerMap<void const *, hkClass const *> const & objectToClassMap,
+    int count)
+{
+    for (int i = 0; i < klass.getNumMembers(); ++i)
+    {
+        hkClassMember const & member = klass.getMember(i);
+        if (member.getFlags().allAreSet(hkClassMember::SERIALIZE_IGNORED))
+        {
+            continue;
+        }
+        switch (member.getType())
+        {
+        case hkClassMember::TYPE_VARIANT:
+            {
+                int numElem = member.getCstyleArraySize() ? member.getCstyleArraySize() : 1;
+                void * obj = object;
+                int k = count;
+                while (--k >= 0)
+                {
+                    hkClassMemberAccessor acc(obj, &member);
+                    setVariantClassPointers(static_cast<hkVariant *>(acc.asRaw()), numElem, objectToClassMap);
+                    obj = hkAddByteOffset(obj, klass.getObjectSize());
+                }
+            }
+            break;
+        case hkClassMember::TYPE_ARRAY:
+        case hkClassMember::TYPE_SIMPLEARRAY:
+            if (member.getSubType() == hkClassMember::TYPE_VARIANT)
+            {
+                void * obj = object;
+                int k = count;
+                while (--k >= 0)
+                {
+                    hkClassMemberAccessor memberAcc(obj, &member);
+                    hkClassMemberAccessor::SimpleArray & arr = memberAcc.asSimpleArray();
+                    setVariantClassPointers(static_cast<hkVariant *>(arr.m_data), arr.m_size, objectToClassMap);
+                    obj = hkAddByteOffset(obj, klass.getObjectSize());
+                }
+            }
+            else if (member.getSubType() == hkClassMember::TYPE_STRUCT)
+            {
+#line 401
+                HK_ASSERT(0x556380a8, member.hasClass());
+                void * obj = object;
+                int k = count;
+                while (--k >= 0)
+                {
+                    hkClassMemberAccessor memberAcc(obj, &member);
+                    hkClassMemberAccessor::SimpleArray & arr = memberAcc.asSimpleArray();
+                    retrackVariantAndHomogeneousClasses(arr.m_data, member.getStructClass(), objectToClassMap, arr.m_size);
+                    obj = hkAddByteOffset(obj, klass.getObjectSize());
+                }
+            }
+            break;
+        case hkClassMember::TYPE_HOMOGENEOUSARRAY:
+            {
+                void * obj = object;
+                int k = count;
+                while (--k >= 0)
+                {
+                    hkClassMemberAccessor acc(obj, &member);
+                    hkClassMemberAccessor::HomogeneousArray & arr = acc.asHomogeneousArray();
+                    if (arr.m_class)
+                    {
+                        objectPointedBy(const_cast<hkClass *>(arr.m_class), &arr.m_class);
+                        retrackVariantAndHomogeneousClasses(arr.m_data, *arr.m_class, objectToClassMap, arr.m_size);
+                    }
+                    obj = hkAddByteOffset(obj, klass.getObjectSize());
+                }
+            }
+            break;
+        case hkClassMember::TYPE_STRUCT:
+            {
+#line 433
+                HK_ASSERT(0x230b134a, member.hasClass());
+                int numElem = member.getCstyleArraySize() ? member.getCstyleArraySize() : 1;
+                void * obj = object;
+                int k = count;
+                while (--k >= 0)
+                {
+                    hkClassMemberAccessor acc(obj, &member);
+                    retrackVariantAndHomogeneousClasses(acc.asRaw(), member.getStructClass(), objectToClassMap, numElem);
+                    obj = hkAddByteOffset(obj, klass.getObjectSize());
+                }
+            }
+            break;
+        default:
+            break;
+        }
+    }
+}
+
+void hkXmlPackfileUpdateTracker::fixAndTrackVariantAndHomogeneousClasses(
+    hkArray<hkVariant> & objects,
+    hkPointerMap<void const *, hkClass const *> const & objectToClassMap)
+{
+    for (int i = 0; i < objects.getSize(); ++i)
+    {
+#line 504
+        HK_ASSERT(0x2c5efa3a, objects[i].m_class);
+        retrackVariantAndHomogeneousClasses(objects[i].m_object, *objects[i].m_class, objectToClassMap, 1);
+    }
+}
+
+hkPackfileData * hkXmlPackfileReader::getPackfileData() const
+{
+#line 516
+    HK_ASSERT2(0x24e3df46, isVersionUpToDate(), "Make sure the versioning is completed before accessing the packfile data.");
+    if (hkClassNameRegistry const * classRegistry = getGlobalRegistryForPackfileVersion(getContentsVersion()))
+    {
+        useClassesFromRegistry(*classRegistry);
+    }
+    m_data->setPackfileClassNameRegistry(getClassNameRegistry());
+    if (!m_data->finishedObjects())
+    {
+        for (int i = 0; i < m_loadedObjects.getSize(); ++i)
+        {
+            hkVariant & loadedObj = m_loadedObjects[i];
+            char const * finishName = m_tracker->m_finish.getWithDefault(loadedObj.m_object, HK_NULL);
+            if (finishName)
+            {
+#line 531
+                HK_ASSERT(0x4c45f944, hkString::strCmp(finishName, loadedObj.m_class->getName()) == 0);
+                m_data->trackObject(loadedObj.m_object, loadedObj.m_class->getName());
+            }
+        }
+        m_data->setContentsWithName(m_tracker->m_topLevelObject, getContentsClassName());
+    }
+    return m_data;
+}
+
+hkArray<hkVariant> & hkXmlPackfileReader::getLoadedObjects() const
+{
+    return m_loadedObjects;
+}
+
+hkVariant hkXmlPackfileReader::getTopLevelObject() const
+{
+#line 547
+    HK_ASSERT(0x7df3a55e, m_tracker);
+    hkVariant v;
+    v.m_object = m_tracker->m_topLevelObject;
+    v.m_class = HK_NULL;
+    hkClassNameRegistry const * reg = getGlobalRegistryForPackfileVersion(getContentsVersion());
+    if (reg)
+    {
+        useClassesFromRegistry(*reg);
+    }
+    v.m_class = getClassNameRegistry()->getClassByName(getContentsClassName());
+    return v;
+}
+
+hkObjectUpdateTracker & hkXmlPackfileReader::getUpdateTracker() const
+{
+    return *m_tracker;
+}
+
+hkXmlPackfileReader::hkXmlPackfileReader()
+{
+    char * dataSection = "__data__";
+    m_knownSections.pushBack(dataSection);
+    m_sectionTagToIndex.insert(m_knownSections.back(), 0);
+    m_data = new hkPackfileData();
+    m_tracker = new hkXmlPackfileUpdateTracker(m_data, m_packfileClassRegistry);
+}
+
+hkXmlPackfileReader::~hkXmlPackfileReader()
+{
+    delete m_tracker;
+    m_data->removeReference();
+}
+
+hkClass const * hkXmlPackfileReader::getClassByName(
+    char const * name,
+    hkStringMap<hkClass *> & localClasses,
+    hkPointerMap<hkClass const *, int, hkContainerHeapAllocator> & classesDone,
+    int classVersion,
+    char const * contentsVersion) const
+{
+    hkClass const * ret = m_packfileClassRegistry->getClassByName(name);
+    if (ret == HK_NULL)
+    {
+        hkStringMap<hkClass *>::Iterator it = localClasses.findKey(name);
+        if (localClasses.isValid(it))
+        {
+            hkClass * localClass = localClasses.getValue(it);
+            localClasses.remove(it);
+            updateMetaDataInplace(localClass, classVersion, contentsVersion, const_cast<hkPointerMap<hkClass const *, int, hkContainerHeapAllocator> &>(m_classesDone));
+            hkStructureLayout layout;
+            layout.computeMemberOffsetsInplace(*localClass, classesDone, 1);
+            fixClassEnumClassPointers(*localClass);
+            m_packfileClassRegistry->registerClass(localClass);
+            return localClass;
+        }
+    }
+    return ret;
+}
+
+void hkXmlPackfileReader::handleInterObjectReferences(
+    char const * objectName,
+    void * object,
+    hkRelocationInfo const & reloc,
+    hkStringMap<void *> const & nameToObject,
+    hkStringMap<int> & unresolvedPtrs)
+{
+    hkStringMap<int>::Iterator it = unresolvedPtrs.findKey(objectName);
+    if (unresolvedPtrs.isValid(it))
+    {
+        int pendingIndex = unresolvedPtrs.getValue(it);
+        m_tracker->realizePendingPointer(object, pendingIndex);
+        unresolvedPtrs.remove(it);
+    }
+
+    if (reloc.m_finish.getSize() != 0)
+    {
+        hkRelocationInfo::Finish const & f = reloc.m_finish[0];
+        void * finObj = static_cast<char *>(object) + f.m_fromOffset;
+        m_tracker->addFinish(finObj, f.m_className);
+    }
+
+    for (int i = 0; i < reloc.m_imports.getSize(); ++i)
+    {
+        hkRelocationInfo::Import const & imp = reloc.m_imports[i];
+        void * toObj = HK_NULL;
+        if (nameToObject.get(imp.m_identifier, &toObj) == HK_SUCCESS)
+        {
+            void * loc = static_cast<char *>(object) + imp.m_fromOffset;
+            m_tracker->objectPointedBy(toObj, loc);
+        }
+        else
+        {
+            int curIdx = unresolvedPtrs.getWithDefault(imp.m_identifier, -1);
+            int pendingIndex = m_tracker->addPendingValue(static_cast<char *>(object) + imp.m_fromOffset, curIdx);
+            unresolvedPtrs.insert(imp.m_identifier, pendingIndex);
+        }
+    }
+}
+
+hkResult readPackfileAttributes(hkXmlParser::StartElement * start, int & version, char ** contentsVersion, char ** topLevelObjectName)
+{
+    *topLevelObjectName = HK_NULL;
+    char const * tlo = start->getAttribute("toplevelobject", HK_NULL);
+    if (tlo)
+    {
+        *topLevelObjectName = hkString::strDup(tlo);
+    }
+
+    char const * cvAttr = start->getAttribute("classversion", HK_NULL);
+    if (cvAttr)
+    {
+        version = hkString::atoi(cvAttr, 0);
+        switch (version)
+        {
+        case 1:
+            *contentsVersion = hkString::strDup("Havok-3.0.0");
+            break;
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            {
+                char const * contentsVerAttr = start->getAttribute("contentsversion", HK_NULL);
+                *contentsVersion = contentsVerAttr ? hkString::strDup(contentsVerAttr) : hkString::strDup("Havok-3.1.0");
+            }
+            break;
+        default:
+#line 695
+            HK_ASSERT2(0x256758e6, 0, "Unsupported metadata version " << version);
+            return HK_FAILURE;
+        }
+    }
+    else
+    {
+        *contentsVersion = hkString::strDup("Havok-3.0.0");
+    }
+    return HK_SUCCESS;
+}
+
+hkResult hkXmlPackfileReader::loadEntireFile(hkStreamReader * stream)
+{
+    return loadEntireFileWithRegistry(stream, HK_NULL);
+}
+
+hkResult hkXmlPackfileReader::loadEntireFileWithRegistry(hkStreamReader * stream, hkClassNameRegistry const * classNameRegistry)
+{
+#line 714
+    HK_ASSERT2(0x6088f580, m_data->isDirty() == false, "You must use new reader for each time you load a packfile.");
+
+    hkLocalArray<char> objData(16384);
+    bool classRegistryAutoDetected = false;
+    int sectionId = 0;
+    hkLineNumberStreamReader lineStream(stream);
+    hkPatchClassInstanceXmlParser patchParser;
+    hkRelocationInfo reloc;
+    hkStorageStringMap<int> stringPool;
+    hkPointerMap<hkClass const *, int> visitedClasses;
+    hkStringMap<hkClass *> newClasses;
+    hkStringMap<int> unresolvedReferences;
+    hkStringMap<void *> nameToObject;
+    hkXmlObjectReader itemReader(&patchParser, &nameToObject);
+    hkPointerMap<void const *, hkClass const *> objToClassMap;
+    char * topLevelObjectName = HK_NULL;
+
+    getClassNameRegistry();
+    m_packfileClassRegistry->registerClass(&hkClassVersion1PaddedClass);
+    m_packfileClassRegistry->registerClass(&hkClassEnumVersion1PaddedClass);
+
+    if (classNameRegistry)
+    {
+        hkArray<hkClass const *> classes;
+        classNameRegistry->getClasses(classes);
+        for (int i = 0; i < classes.getSize(); ++i)
+        {
+#line 747
+            HK_ASSERT(0x1044b08d, classes[i]);
+            m_packfileClassRegistry->registerClass(classes[i]);
+        }
+    }
+
+    nameToObject.insert("null", HK_NULL);
+
+    int fileVersion = 1;
+    bool sigCheck = false;
+    hkXmlParser::Node * node;
+
+    while (patchParser.nextNode(&node, &lineStream) == HK_SUCCESS)
+    {
+        hkXmlParser::StartElement * start = node->asStart();
+        if (start)
+        {
+            if (start->m_name == "hkobject")
+            {
+                hkClass const * klass = HK_NULL;
+                char const * objectName = HK_NULL;
+                char const * exportName = HK_NULL;
+
+                {
+                    char const * className = start->getAttribute("class", HK_NULL);
+#line 771
+                    HK_ASSERT2(0x6087f47f, className != HK_NULL, "Found XML element without a 'class' attribute.");
+                    klass = getClassByName(className, newClasses, visitedClasses, fileVersion, getContentsVersion());
+
+                    objectName = start->getAttribute("name", HK_NULL);
+#line 775
+                    HK_ASSERT2(0x6088e48e, objectName!= HK_NULL, "Found XML element with no 'name' attribute.");
+#line 776
+                    HK_ASSERT2(0x6088f48f, klass!= HK_NULL, "Found '" << objectName << "' with an unregistered type '" << className << "'");
+
+                    objectName = stringPool.insert(objectName, 0);
+
+                    exportName = start->getAttribute("export", HK_NULL);
+                    if (exportName)
+                    {
+                        char * expDup = hkString::strDup(exportName);
+                        exportName = expDup;
+                        m_data->addAllocation(expDup);
+                    }
+
+                    if (sigCheck && xmlPackFileReader_IsPublicClassObject(className))
+                    {
+                        char const * sigStr = start->getAttribute("signature", HK_NULL);
+                        if (sigStr)
+                        {
+                            unsigned int lsig = hkString::atoi(sigStr, 0);
+                            unsigned int msig = klass->getSignature(0);
+#line 796
+                            HK_ASSERT2(0x26fd9749, msig == lsig, "metadata signature mismatch");
+                        }
+                    }
+                }
+
+                patchParser.putBack(node);
+                node = HK_NULL;
+
+                objData.clear();
+                if (itemReader.readObject(&lineStream, objData, *klass, reloc) != HK_SUCCESS)
+                {
+                    return HK_FAILURE;
+                }
+
+#line 811
+                HK_ASSERT2(0x2dbfd9dd, reloc.m_global.getSize() == 0, "Object has read global relocations during XML read.");
+
+                void * object = HK_NULL;
+                if (hkString::strCmp(klass->getName(), "hkClass") == 0)
+                {
+                    reloc.applyLocalAndGlobal(objData.begin());
+                    hkClass const * regClass = getClassByName(
+                        reinterpret_cast<hkClass *>(objData.begin())->getName(),
+                        newClasses,
+                        visitedClasses,
+                        fileVersion,
+                        getContentsVersion());
+                    if (regClass)
+                    {
+                        object = const_cast<hkClass *>(regClass);
+                        reloc.clear();
+                    }
+                }
+
+                if (object == HK_NULL)
+                {
+                    object = hkAllocate<char>(objData.getSize(), 5);
+                    hkString::memCpy(object, objData.begin(), objData.getSize());
+                    reloc.applyLocalAndGlobal(object);
+                    m_data->addAllocation(object);
+                }
+
+                if (exportName)
+                {
+                    m_data->addExport(exportName, object);
+                }
+
+                nameToObject.insert(objectName, object);
+                handleInterObjectReferences(objectName, object, reloc, nameToObject, unresolvedReferences);
+
+                if (hkString::strCmp(klass->getName(), "hkClass") == 0)
+                {
+                    hkClass * newClass = static_cast<hkClass *>(object);
+                    newClasses.insert(newClass->getName(), newClass);
+                }
+                else if (xmlPackFileReader_IsPublicClassObject(klass->getName()))
+                {
+                    hkVariant & v = m_loadedObjects.expandOne();
+                    v.m_class = klass;
+                    v.m_object = object;
+                    objToClassMap.insert(object, klass);
+
+                    if (sectionId == 0 && m_tracker->m_topLevelObject == HK_NULL)
+                    {
+                        if ((topLevelObjectName == HK_NULL && fileVersion < 6)
+                            || hkString::strCmp(topLevelObjectName, objectName) == 0)
+                        {
+                            m_tracker->setTopLevelObject(v.m_object, v.m_class->getName());
+                        }
+                    }
+                }
+
+                reloc.clear();
+            }
+            else if (start->m_name == "hksection")
+            {
+                char const * sectionName = start->getAttribute("name", "__data__");
+#line 869
+                HK_ASSERT(0x470b6e11, getContentsVersion() != HK_NULL);
+                if (mayContainWrongMetadata(getContentsVersion()))
+                {
+                    patchParser.allowClassInstancesOnly(hkString::strCmp(sectionName, "__types__") == 0);
+                }
+                if (m_sectionTagToIndex.get(sectionName, &sectionId) != HK_SUCCESS)
+                {
+                    sectionId = m_knownSections.getSize();
+                    char * sectionDup = hkString::strDup(sectionName);
+                    m_data->addAllocation(sectionDup);
+                    m_knownSections.pushBack(sectionDup);
+                    m_sectionTagToIndex.insert(m_knownSections.back(), sectionId);
+                }
+            }
+            else if (start->m_name == "hkpackfile")
+            {
+                char * contentsVersion = HK_NULL;
+                readPackfileAttributes(start, fileVersion, &contentsVersion, &topLevelObjectName);
+                setContentsVersion(contentsVersion);
+                hkDeallocate<char>(contentsVersion);
+                contentsVersion = HK_NULL;
+
+                if (fileVersion >= 6)
+                {
+#line 891
+                    HK_ASSERT2(0x5c4378fa, topLevelObjectName, "XML file version " << fileVersion << " must have 'toplevelobject' attribute.");
+                }
+
+                if (fileVersion >= 5)
+                {
+                    m_packfileClassRegistry->registerClass(&hkClassClass);
+                    m_packfileClassRegistry->registerClass(&hkClassEnumClass);
+                }
+                else if (fileVersion >= 2)
+                {
+                    m_packfileClassRegistry->registerClass(&hkClassVersion2PaddedClass);
+                }
+
+                if (getContentsVersion() != HK_NULL)
+                {
+                    hkClassNameRegistry const * reg = getGlobalRegistryForPackfileVersion(getContentsVersion());
+                    if (reg)
+                    {
+#line 907
+                        HK_ASSERT2(0x470b6e07, classRegistryAutoDetected == false, "Duplicate <packfile> element found");
+                        m_packfileClassRegistry->setNextRegistry(reg);
+                        classRegistryAutoDetected = true;
+                    }
+                }
+
+                sigCheck = xmlPackFileReader_containsCorrectSignatures(getContentsVersion());
+            }
+            else
+            {
+#line 919
+                HK_WARN(0x5c4378f9, "Unhandled xml tag " << start->m_name);
+                return HK_FAILURE;
+            }
+        }
+        else if (hkXmlParser::EndElement * end = node->asEnd())
+        {
+            if (!(end->m_name == "hksection" || end->m_name == "hkpackfile"))
+            {
+                char buf[512];
+                hkErrStream ostr(buf, sizeof(buf));
+                ostr << "end->name == \"hksection\" || end->name == \"hkpackfile\"" << "\n";
+                ostr << "Mismatched xml end tag " << end->m_name;
+#line 926
+                if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x68293525, buf, __FILE_HAVOK__, __LINE__))
+                {
+                    __debugbreak();
+                }
+            }
+        }
+        else if (hkXmlParser::Characters * chars = node->asCharacters())
+        {
+            chars->canonicalize(HK_NULL);
+            if (chars->m_text.getLength() > 0)
+            {
+                return HK_FAILURE;
+            }
+        }
+        else
+        {
+#line 939
+            HK_ERROR(0x5ef4e5a3, "Unhandled tag in XML");
+        }
+        delete node;
+    }
+
+    hkDeallocate<char>(topLevelObjectName);
+
+    hkBool unresolvedLocals = false;
+    for (hkStringMap<int>::Iterator it = unresolvedReferences.getIterator();
+         unresolvedReferences.isValid(it);
+         it = unresolvedReferences.getNext(it))
+    {
+        char const * key = unresolvedReferences.getKey(it);
+        if (key[0] == '#')
+        {
+#line 953
+            HK_WARN(0x52a902e9, "undefined reference to '" << key << "'");
+            unresolvedLocals = true;
+        }
+        else if (key[0] == '@')
+        {
+            char * importName = hkString::strDup(key + 1);
+            key = importName;
+            m_data->addAllocation(importName);
+            int head = unresolvedReferences.getValue(it);
+            while (head != -1)
+            {
+                void ** loc = static_cast<void **>(m_tracker->m_pointers.getValue(head));
+                m_data->addImport(key, loc);
+                head = m_tracker->m_pointers.getNextIndex(head);
+            }
+        }
+        else
+        {
+#line 972
+            HK_ASSERT2(0xafdee3b9, 0, "Unrecognised symbol name '" << key << "'");
+        }
+    }
+
+#line 975
+    HK_ASSERT2(0x371105b7, unresolvedLocals == false, "File has unresolved references");
+
+    m_tracker->fixAndTrackVariantAndHomogeneousClasses(m_loadedObjects, objToClassMap);
+
+    for (hkStringMap<hkClass *>::Iterator it = newClasses.getIterator();
+         newClasses.isValid(it);
+         it = newClasses.getNext(it))
+    {
+        hkClass * klass = newClasses.getValue(it);
+#line 985
+        HK_ASSERT(0x675b72fe, klass);
+        if (m_packfileClassRegistry->getClassByName(klass->getName()) == HK_NULL)
+        {
+            m_packfileClassRegistry->registerClass(klass);
+        }
+    }
+
+    return HK_SUCCESS;
+}
+
+void * hkXmlPackfileReader::getContentsWithRegistry(char const * className, hkTypeInfoRegistry const * registry)
+{
+    if (registry)
+    {
+        warnIfNotUpToDate();
+        getPackfileData();
+    }
+    else
+    {
+        if (getContentsVersion() == HK_NULL)
+        {
+            return HK_NULL;
+        }
+        hkClassNameRegistry const * reg = getGlobalRegistryForPackfileVersion(getContentsVersion());
+        if (reg)
+        {
+            useClassesFromRegistry(*reg);
+        }
+        m_data->setPackfileClassNameRegistry(m_packfileClassRegistry);
+    }
+    return m_data->getContentsPointer(className, registry);
+}
+
+char const * hkXmlPackfileReader::getContentsClassName() const
+{
+    return m_tracker->getTopLevelClassName();
+}
+
+hkClassNameRegistry const * hkXmlPackfileReader::getClassNameRegistry() const
+{
+    if (m_packfileClassRegistry != HK_NULL)
+    {
+        return m_packfileClassRegistry;
+    }
+
+    hkClassNameRegistry const * registry = getGlobalRegistryForPackfileVersion(getContentsVersion());
+    m_packfileClassRegistry = new hkChainedClassNameRegistry(HK_NULL);
+    m_packfileClassRegistry->removeReference();
+
+    hkXmlPackfileUpdateTracker * tracker = static_cast<hkXmlPackfileUpdateTracker *>(&getUpdateTracker());
+    if (tracker->isDirty())
+    {
+        hkArray<hkVariant> & objects = m_loadedObjects;
+        for (int i = 0; i < objects.getSize(); ++i)
+        {
+            hkClass const * klass = objects[i].m_class;
+#line 1043
+            HK_ASSERT(0x1775fdc0, klass);
+            validateAndRegisterClasses(*m_packfileClassRegistry, klass);
+            findAndRegisterHomogeneousClassesIn(*m_packfileClassRegistry, objects[i].m_object, *klass, 1);
+        }
+    }
+
+    m_packfileClassRegistry->setNextRegistry(registry);
+    return m_packfileClassRegistry;
+}
+
+void hkXmlPackfileReader::useClassesFromRegistry(hkClassNameRegistry const & registry) const
+{
+    hkRefPtr<hkChainedClassNameRegistry> packfileRegistry(static_cast<hkChainedClassNameRegistry *>(const_cast<hkClassNameRegistry *>(getClassNameRegistry())));
+    hkArray<hkClass const *> classes;
+    packfileRegistry->getClasses(classes);
+    for (int i = 0; i < classes.getSize(); ++i)
+    {
+        hkClass const * klass = classes[i];
+        hkClass const * registryClass = registry.getClassByName(klass->getName());
+        if (registryClass)
+        {
+            if (registryClass != klass)
+            {
+#line 1069
+                HK_ASSERT2(0x741cc3a5, klass->getSignature() == registryClass->getSignature(), "Signature mismatch " << klass->getName() << " (0x" << (void *)klass << ") - 0x" << (void *)klass->getSignature() << ", 0x" << (void *)registryClass->getSignature());
+                packfileRegistry->registerClass(registryClass);
+            }
+        }
+        else
+        {
+#line 1077
+            HK_WARN(0x7bfbc4c0, "Class " << klass->getName() << " is not found in the provided registry.");
+        }
+    }
+}
+
 /* ---------- private code */
-
-/* ---------- reverse engineering */
-
-// const hkXmlPackfileReader::`RTTI Complete Object Locator'; // "??_R4hkXmlPackfileReader@@6B@"
-// hkXmlPackfileReader::`RTTI Class Hierarchy Descriptor'; // "??_R3hkXmlPackfileReader@@8"
-// hkXmlPackfileReader::`RTTI Base Class Array'; // "??_R2hkXmlPackfileReader@@8"
-// hkXmlPackfileReader::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkXmlPackfileReader@@8"
-// const hkXmlPackfileUpdateTracker::`RTTI Complete Object Locator'; // "??_R4hkXmlPackfileUpdateTracker@@6B@"
-// hkXmlPackfileUpdateTracker::`RTTI Class Hierarchy Descriptor'; // "??_R3hkXmlPackfileUpdateTracker@@8"
-// hkXmlPackfileUpdateTracker::`RTTI Base Class Array'; // "??_R2hkXmlPackfileUpdateTracker@@8"
-// hkXmlPackfileUpdateTracker::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkXmlPackfileUpdateTracker@@8"
-// hkPackfileObjectUpdateTracker::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkPackfileObjectUpdateTracker@@8"
-// hkPackfileObjectUpdateTracker::`RTTI Class Hierarchy Descriptor'; // "??_R3hkPackfileObjectUpdateTracker@@8"
-// hkPackfileObjectUpdateTracker::`RTTI Base Class Array'; // "??_R2hkPackfileObjectUpdateTracker@@8"
-// hkObjectUpdateTracker::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkObjectUpdateTracker@@8"
-// hkObjectUpdateTracker::`RTTI Class Hierarchy Descriptor'; // "??_R3hkObjectUpdateTracker@@8"
-// hkObjectUpdateTracker::`RTTI Base Class Array'; // "??_R2hkObjectUpdateTracker@@8"
-// const `anonymous namespace'::hkPatchClassInstanceXmlParser::`RTTI Complete Object Locator'; // "??_R4hkPatchClassInstanceXmlParser@?A0x7469f1a2@@6B@"
-// `anonymous namespace'::hkPatchClassInstanceXmlParser::`RTTI Class Hierarchy Descriptor'; // "??_R3hkPatchClassInstanceXmlParser@?A0x7469f1a2@@8"
-// `anonymous namespace'::hkPatchClassInstanceXmlParser::`RTTI Base Class Array'; // "??_R2hkPatchClassInstanceXmlParser@?A0x7469f1a2@@8"
-// `anonymous namespace'::hkPatchClassInstanceXmlParser::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkPatchClassInstanceXmlParser@?A0x7469f1a2@@8"
-// hkXmlParser::`RTTI Base Class Descriptor at (0, -1, 0, 64)'; // "??_R1A@?0A@EA@hkXmlParser@@8"
-// hkXmlParser::`RTTI Class Hierarchy Descriptor'; // "??_R3hkXmlParser@@8"
-// hkXmlParser::`RTTI Base Class Array'; // "??_R2hkXmlParser@@8"
-// class hkXmlPackfileReader::`RTTI Type Descriptor'; // "??_R0?AVhkXmlPackfileReader@@@8"
-// class hkXmlPackfileUpdateTracker::`RTTI Type Descriptor'; // "??_R0?AVhkXmlPackfileUpdateTracker@@@8"
-// class hkPackfileObjectUpdateTracker::`RTTI Type Descriptor'; // "??_R0?AVhkPackfileObjectUpdateTracker@@@8"
-// class hkObjectUpdateTracker::`RTTI Type Descriptor'; // "??_R0?AVhkObjectUpdateTracker@@@8"
-// class `anonymous namespace'::hkPatchClassInstanceXmlParser::`RTTI Type Descriptor'; // "??_R0?AVhkPatchClassInstanceXmlParser@?A0x7469f1a2@@@8"
-// class hkXmlParser::`RTTI Type Descriptor'; // "??_R0?AVhkXmlParser@@@8"
-
-// public: virtual class hkPackfileData * hkXmlPackfileReader::getPackfileData(void) const;
-// class hkClassNameRegistry const * `anonymous namespace'::getGlobalRegistryForPackfileVersion(char const *);
-// public: virtual class hkArray<struct hkVariant, struct hkContainerHeapAllocator> & hkXmlPackfileReader::getLoadedObjects(void) const;
-// public: virtual struct hkVariant hkXmlPackfileReader::getTopLevelObject(void) const;
-// public: virtual class hkObjectUpdateTracker & hkXmlPackfileReader::getUpdateTracker(void) const;
-// public: hkXmlPackfileReader::hkXmlPackfileReader(void);
-// public: virtual hkXmlPackfileReader::~hkXmlPackfileReader(void);
-// protected: class hkClass const * hkXmlPackfileReader::getClassByName(char const *, class hkStringMap<class hkClass *> &, class hkPointerMap<class hkClass const *, int, struct hkContainerHeapAllocator> &, int, char const *) const;
-// void `anonymous namespace'::fixClassEnumClassPointers(class hkClass &);
-// protected: void hkXmlPackfileReader::handleInterObjectReferences(char const *, void *, class hkRelocationInfo const &, class hkStringMap<void *> const &, class hkStringMap<int> &);
-// public: virtual enum hkResult hkXmlPackfileReader::loadEntireFile(class hkStreamReader *);
-// public: virtual enum hkResult hkXmlPackfileReader::loadEntireFileWithRegistry(class hkStreamReader *, class hkClassNameRegistry const *);
-// bool `anonymous namespace'::xmlPackFileReader_containsCorrectSignatures(char const *);
-// bool `anonymous namespace'::mayContainWrongMetadata(char const *);
-// bool `anonymous namespace'::xmlPackFileReader_IsPublicClassObject(char const *);
-// enum hkResult readPackfileAttributes(struct hkXmlParser::StartElement *, int &, char **, char **);
-// public: virtual void * hkXmlPackfileReader::getContentsWithRegistry(char const *, class hkTypeInfoRegistry const *);
-// public: virtual char const * hkXmlPackfileReader::getContentsClassName(void) const;
-// protected: class hkClassNameRegistry const * hkXmlPackfileReader::getClassNameRegistry(void) const;
-// void `anonymous namespace'::validateAndRegisterClasses(class hkDynamicClassNameRegistry &, class hkClass const *);
-// void `anonymous namespace'::findAndRegisterHomogeneousClassesIn(class hkDynamicClassNameRegistry &, void const *, class hkClass const &, int);
-// protected: void hkXmlPackfileReader::useClassesFromRegistry(class hkClassNameRegistry const &) const;
-// public: void hkPackfileData::trackObject(void *, char const *);
-// public: hkXmlPackfileUpdateTracker::hkXmlPackfileUpdateTracker(class hkPackfileData *, class hkRefPtr<class hkChainedClassNameRegistry> &);
-// public: virtual void hkXmlPackfileUpdateTracker::replaceObject(void *, void *, class hkClass const *);
-// public: void hkXmlPackfileUpdateTracker::setDirty(void);
-// public: virtual void hkXmlPackfileUpdateTracker::removeFinish(void *);
-// merged_84710878;
-// public: virtual hkXmlPackfileUpdateTracker::~hkXmlPackfileUpdateTracker(void);
-// merged_847108E8;
-// public: int hkXmlPackfileUpdateTracker::addPendingValue(void *, int);
-// public: void hkXmlPackfileUpdateTracker::realizePendingPointer(void *, int);
-// public: void hkPackfileData::addAllocation(void *);
-// public: bool hkPackfileData::isDirty(void) const;
-// public: void hkRelocationInfo::clear(void);
-// public: struct hkXmlParser::StartElement * hkXmlParser::Node::asStart(void);
-// public: struct hkXmlParser::EndElement * hkXmlParser::Node::asEnd(void);
-// public: struct hkXmlParser::Characters * hkXmlParser::Node::asCharacters(void);
-// public: `anonymous namespace'::hkPatchClassInstanceXmlParser::hkPatchClassInstanceXmlParser(void);
-// public: virtual enum hkResult `anonymous namespace'::hkPatchClassInstanceXmlParser::nextNode(struct hkXmlParser::Node **, class hkStreamReader *);
-// public: virtual void `anonymous namespace'::hkPatchClassInstanceXmlParser::putBack(struct hkXmlParser::Node *);
-// public: virtual enum hkResult `anonymous namespace'::hkPatchClassInstanceXmlParser::expandNode(struct hkXmlParser::StartElement *, class hkTree<struct hkXmlParser::Node *> &, class hkStreamReader *);
-// public: void `anonymous namespace'::hkPatchClassInstanceXmlParser::allowClassInstancesOnly(int);
-// private: enum hkResult `anonymous namespace'::hkPatchClassInstanceXmlParser::getNextCorrectNode(struct hkXmlParser::StartElement *, struct hkXmlParser::Node **, class hkStreamReader *);
-// public: hkXmlParser::Tree::Tree(void);
-// public: static void hkXmlParser::Tree::destroyXmlNode(void *);
-// merged_847111C8;
-// public: static void hkXmlParser::operator delete(void *);
-// public: hkXmlParser::Tree::~Tree(void);
-// public: virtual `anonymous namespace'::hkPatchClassInstanceXmlParser::~hkPatchClassInstanceXmlParser(void);
-// public: void hkXmlPackfileUpdateTracker::fixAndTrackVariantAndHomogeneousClasses(class hkArray<struct hkVariant, struct hkContainerHeapAllocator> &, class hkPointerMap<void const *, class hkClass const *, struct hkContainerHeapAllocator> const &);
-// private: void hkXmlPackfileUpdateTracker::retrackVariantAndHomogeneousClasses(void *, class hkClass const &, class hkPointerMap<void const *, class hkClass const *, struct hkContainerHeapAllocator> const &, int);
-// private: void hkXmlPackfileUpdateTracker::setVariantClassPointers(struct hkVariant *, int, class hkPointerMap<void const *, class hkClass const *, struct hkContainerHeapAllocator> const &);
-// public: hkStringMap<class hkClass *>::~hkStringMap<class hkClass *>(void);
-// public: hkStringMap<void *>::~hkStringMap<void *>(void);
-// public: int hkXmlPackfileUpdateTracker::isDirty(void);
-// public: int hkPointerMap<void *, char const *, struct hkContainerHeapAllocator>::insert(void *, char const *);
-// public: char const * hkPointerMap<void *, char const *, struct hkContainerHeapAllocator>::getWithDefault(void *, char const *) const;
-// public: void hkStringMap<int>::remove(class Dummy *);
-// public: int hkStringMap<int>::getValue(class Dummy *) const;
-// public: struct hkVariant & hkArray<struct hkVariant, struct hkContainerHeapAllocator>::expandOne(void);
-// public: void *const & hkSerializeMultiMap<void *, void *>::getValue(int) const;
-// public: int hkSerializeMultiMap<void *, void *>::getNextIndex(int) const;
-// public: hkStringMap<class hkClass *>::hkStringMap<class hkClass *>(void);
-// public: void hkStringMap<class hkClass *>::insert(char const *, class hkClass *);
-// public: class Dummy * hkStringMap<class hkClass *>::findKey(char const *) const;
-// public: void hkStringMap<class hkClass *>::remove(class Dummy *);
-// public: class Dummy * hkStringMap<class hkClass *>::getIterator(void) const;
-// public: class hkClass * hkStringMap<class hkClass *>::getValue(class Dummy *) const;
-// public: class Dummy * hkStringMap<class hkClass *>::getNext(class Dummy *) const;
-// public: class hkBool hkStringMap<class hkClass *>::isValid(class Dummy *) const;
-// public: hkStringMap<void *>::hkStringMap<void *>(void);
-// public: void hkStringMap<void *>::insert(char const *, void *);
-// public: enum hkResult hkStringMap<void *>::get(char const *, void **) const;
-// public: hkLocalArray<char>::hkLocalArray<char>(int);
-// public: hkLocalArray<char>::~hkLocalArray<char>(void);
-// public: class hkBool hkLocalArray<char>::wasReallocated(void) const;
-// public: int hkArrayBase<struct hkPackfileData::Chunk>::getSize(void) const;
-// public: int hkArrayBase<struct hkResource::Export>::getSize(void) const;
-// public: int hkArrayBase<struct hkResource::Import>::getSize(void) const;
-// public: char *& hkArrayBase<char *>::back(void);
-// public: struct hkVariant & hkArrayBase<struct hkVariant>::_expandOne(class hkMemoryAllocator &);
-// public: hkRefPtr<class hkChainedClassNameRegistry>::hkRefPtr<class hkChainedClassNameRegistry>(class hkChainedClassNameRegistry *);
-// public: hkRefPtr<class hkChainedClassNameRegistry>::hkRefPtr<class hkChainedClassNameRegistry>(void);
-// public: hkRefPtr<class hkChainedClassNameRegistry>::~hkRefPtr<class hkChainedClassNameRegistry>(void);
-// public: void hkRefPtr<class hkChainedClassNameRegistry>::operator=(class hkChainedClassNameRegistry *);
-// public: class hkChainedClassNameRegistry * hkRefPtr<class hkChainedClassNameRegistry>::operator->(void) const;
-// public: class hkChainedClassNameRegistry * hkRefPtr<class hkChainedClassNameRegistry>::operator class hkChainedClassNameRegistry *(void) const;
-// public: struct hkRelocationInfo::Import const & hkArrayBase<struct hkRelocationInfo::Import>::operator[](int) const;
-// public: hkTree<struct hkXmlParser::Node *>::hkTree<struct hkXmlParser::Node *>(void (*)(void *));
-// public: hkTree<struct hkXmlParser::Node *>::~hkTree<struct hkXmlParser::Node *>(void);
-// public: struct hkSerializeMultiMap<void *, void *>::Value const & hkArrayBase<struct hkSerializeMultiMap<void *, void *>::Value>::operator[](int) const;
-// public: int hkSerializeMultiMap<void *, void *>::addPendingValue(void *const &, int);
-// public: void hkSerializeMultiMap<void *, void *>::realizePendingKey(void *, int);
-// void hkDeallocateStack<char>(char *);
-// public: int hkPointerMap<void *, int, struct hkContainerHeapAllocator>::insert(void *, int);
-// public: class hkBool hkPointerMap<void *, int, struct hkContainerHeapAllocator>::hasKey(void *) const;
-// public: static void hkArrayUtil::construct<struct hkVariant>(struct hkVariant *, int, struct hkTraitBool<1>);
-// public: class hkChainedClassNameRegistry * hkRefPtr<class hkChainedClassNameRegistry>::val(void) const;
-// public: void hkTree<struct hkXmlParser::Node *>::clear(void);
-// public: struct hkSerializeMultiMap<void *, void *>::Value & hkArrayBase<struct hkSerializeMultiMap<void *, void *>::Value>::operator[](int);
-// protected: int hkSerializeMultiMap<void *, void *>::getFreeIndex(void);
-// public: struct hkSerializeMultiMap<void *, void *>::Value & hkArray<struct hkSerializeMultiMap<void *, void *>::Value, struct hkContainerHeapAllocator>::expandOne(void);
-// public: int hkArrayBase<struct hkSerializeMultiMap<void *, void *>::Value>::getSize(void) const;
-// public: struct hkSerializeMultiMap<void *, void *>::Value & hkArrayBase<struct hkSerializeMultiMap<void *, void *>::Value>::_expandOne(class hkMemoryAllocator &);
-// public: int hkArrayBase<struct hkSerializeMultiMap<void *, void *>::Value>::getCapacity(void) const;
-// public: static void hkArrayUtil::construct<struct hkSerializeMultiMap<void *, void *>::Value>(struct hkSerializeMultiMap<void *, void *>::Value *, int, struct hkTraitBool<1>);
-// public: int hkStringPtr::operator==(char const *) const;
-// public: int hkStringPtr::compareTo(char const *) const;
-
-//public: virtual class hkPackfileData * hkXmlPackfileReader::getPackfileData(void) const
-//{
-//    mangled_ppc("?getPackfileData@hkXmlPackfileReader@@UBAPAVhkPackfileData@@XZ");
-//};
-
-//class hkClassNameRegistry const * `anonymous namespace'::getGlobalRegistryForPackfileVersion(char const *)
-//{
-//    mangled_ppc("?getGlobalRegistryForPackfileVersion@?A0x7469f1a2@@YAPBVhkClassNameRegistry@@PBD@Z");
-//};
-
-//public: virtual class hkArray<struct hkVariant, struct hkContainerHeapAllocator> & hkXmlPackfileReader::getLoadedObjects(void) const
-//{
-//    mangled_ppc("?getLoadedObjects@hkXmlPackfileReader@@UBAAAV?$hkArray@UhkVariant@@UhkContainerHeapAllocator@@@@XZ");
-//};
-
-//public: virtual struct hkVariant hkXmlPackfileReader::getTopLevelObject(void) const
-//{
-//    mangled_ppc("?getTopLevelObject@hkXmlPackfileReader@@UBA?AUhkVariant@@XZ");
-//};
-
-//public: virtual class hkObjectUpdateTracker & hkXmlPackfileReader::getUpdateTracker(void) const
-//{
-//    mangled_ppc("?getUpdateTracker@hkXmlPackfileReader@@UBAAAVhkObjectUpdateTracker@@XZ");
-//};
-
-//public: hkXmlPackfileReader::hkXmlPackfileReader(void)
-//{
-//    mangled_ppc("??0hkXmlPackfileReader@@QAA@XZ");
-//};
-
-//public: virtual hkXmlPackfileReader::~hkXmlPackfileReader(void)
-//{
-//    mangled_ppc("??1hkXmlPackfileReader@@UAA@XZ");
-//};
-
-//protected: class hkClass const * hkXmlPackfileReader::getClassByName(char const *, class hkStringMap<class hkClass *> &, class hkPointerMap<class hkClass const *, int, struct hkContainerHeapAllocator> &, int, char const *) const
-//{
-//    mangled_ppc("?getClassByName@hkXmlPackfileReader@@IBAPBVhkClass@@PBDAAV?$hkStringMap@PAVhkClass@@@@AAV?$hkPointerMap@PBVhkClass@@HUhkContainerHeapAllocator@@@@H0@Z");
-//};
-
-//void `anonymous namespace'::fixClassEnumClassPointers(class hkClass &)
-//{
-//    mangled_ppc("?fixClassEnumClassPointers@?A0x7469f1a2@@YAXAAVhkClass@@@Z");
-//};
-
-//protected: void hkXmlPackfileReader::handleInterObjectReferences(char const *, void *, class hkRelocationInfo const &, class hkStringMap<void *> const &, class hkStringMap<int> &)
-//{
-//    mangled_ppc("?handleInterObjectReferences@hkXmlPackfileReader@@IAAXPBDPAXABVhkRelocationInfo@@ABV?$hkStringMap@PAX@@AAV?$hkStringMap@H@@@Z");
-//};
-
-//public: virtual enum hkResult hkXmlPackfileReader::loadEntireFile(class hkStreamReader *)
-//{
-//    mangled_ppc("?loadEntireFile@hkXmlPackfileReader@@UAA?AW4hkResult@@PAVhkStreamReader@@@Z");
-//};
-
-//public: virtual enum hkResult hkXmlPackfileReader::loadEntireFileWithRegistry(class hkStreamReader *, class hkClassNameRegistry const *)
-//{
-//    mangled_ppc("?loadEntireFileWithRegistry@hkXmlPackfileReader@@UAA?AW4hkResult@@PAVhkStreamReader@@PBVhkClassNameRegistry@@@Z");
-//};
-
-//bool `anonymous namespace'::xmlPackFileReader_containsCorrectSignatures(char const *)
-//{
-//    mangled_ppc("?xmlPackFileReader_containsCorrectSignatures@?A0x7469f1a2@@YA_NPBD@Z");
-//};
-
-//bool `anonymous namespace'::mayContainWrongMetadata(char const *)
-//{
-//    mangled_ppc("?mayContainWrongMetadata@?A0x7469f1a2@@YA_NPBD@Z");
-//};
-
-//bool `anonymous namespace'::xmlPackFileReader_IsPublicClassObject(char const *)
-//{
-//    mangled_ppc("?xmlPackFileReader_IsPublicClassObject@?A0x7469f1a2@@YA_NPBD@Z");
-//};
-
-//enum hkResult readPackfileAttributes(struct hkXmlParser::StartElement *, int &, char **, char **)
-//{
-//    mangled_ppc("?readPackfileAttributes@@YA?AW4hkResult@@PAUStartElement@hkXmlParser@@AAHPAPAD2@Z");
-//};
-
-//public: virtual void * hkXmlPackfileReader::getContentsWithRegistry(char const *, class hkTypeInfoRegistry const *)
-//{
-//    mangled_ppc("?getContentsWithRegistry@hkXmlPackfileReader@@UAAPAXPBDPBVhkTypeInfoRegistry@@@Z");
-//};
-
-//public: virtual char const * hkXmlPackfileReader::getContentsClassName(void) const
-//{
-//    mangled_ppc("?getContentsClassName@hkXmlPackfileReader@@UBAPBDXZ");
-//};
-
-//protected: class hkClassNameRegistry const * hkXmlPackfileReader::getClassNameRegistry(void) const
-//{
-//    mangled_ppc("?getClassNameRegistry@hkXmlPackfileReader@@IBAPBVhkClassNameRegistry@@XZ");
-//};
-
-//void `anonymous namespace'::validateAndRegisterClasses(class hkDynamicClassNameRegistry &, class hkClass const *)
-//{
-//    mangled_ppc("?validateAndRegisterClasses@?A0x7469f1a2@@YAXAAVhkDynamicClassNameRegistry@@PBVhkClass@@@Z");
-//};
-
-//void `anonymous namespace'::findAndRegisterHomogeneousClassesIn(class hkDynamicClassNameRegistry &, void const *, class hkClass const &, int)
-//{
-//    mangled_ppc("?findAndRegisterHomogeneousClassesIn@?A0x7469f1a2@@YAXAAVhkDynamicClassNameRegistry@@PBXABVhkClass@@H@Z");
-//};
-
-//protected: void hkXmlPackfileReader::useClassesFromRegistry(class hkClassNameRegistry const &) const
-//{
-//    mangled_ppc("?useClassesFromRegistry@hkXmlPackfileReader@@IBAXABVhkClassNameRegistry@@@Z");
-//};
-
-//public: void hkPackfileData::trackObject(void *, char const *)
-//{
-//    mangled_ppc("?trackObject@hkPackfileData@@QAAXPAXPBD@Z");
-//};
-
-//public: hkXmlPackfileUpdateTracker::hkXmlPackfileUpdateTracker(class hkPackfileData *, class hkRefPtr<class hkChainedClassNameRegistry> &)
-//{
-//    mangled_ppc("??0hkXmlPackfileUpdateTracker@@QAA@PAVhkPackfileData@@AAV?$hkRefPtr@VhkChainedClassNameRegistry@@@@@Z");
-//};
-
-//public: virtual void hkXmlPackfileUpdateTracker::replaceObject(void *, void *, class hkClass const *)
-//{
-//    mangled_ppc("?replaceObject@hkXmlPackfileUpdateTracker@@UAAXPAX0PBVhkClass@@@Z");
-//};
-
-//public: void hkXmlPackfileUpdateTracker::setDirty(void)
-//{
-//    mangled_ppc("?setDirty@hkXmlPackfileUpdateTracker@@QAAXXZ");
-//};
-
-//public: virtual void hkXmlPackfileUpdateTracker::removeFinish(void *)
-//{
-//    mangled_ppc("?removeFinish@hkXmlPackfileUpdateTracker@@UAAXPAX@Z");
-//};
-
-//merged_84710878
-//{
-//    mangled_ppc("merged_84710878");
-//};
-
-//public: virtual hkXmlPackfileUpdateTracker::~hkXmlPackfileUpdateTracker(void)
-//{
-//    mangled_ppc("??1hkXmlPackfileUpdateTracker@@UAA@XZ");
-//};
-
-//merged_847108E8
-//{
-//    mangled_ppc("merged_847108E8");
-//};
-
-//public: int hkXmlPackfileUpdateTracker::addPendingValue(void *, int)
-//{
-//    mangled_ppc("?addPendingValue@hkXmlPackfileUpdateTracker@@QAAHPAXH@Z");
-//};
-
-//public: void hkXmlPackfileUpdateTracker::realizePendingPointer(void *, int)
-//{
-//    mangled_ppc("?realizePendingPointer@hkXmlPackfileUpdateTracker@@QAAXPAXH@Z");
-//};
-
-//public: void hkPackfileData::addAllocation(void *)
-//{
-//    mangled_ppc("?addAllocation@hkPackfileData@@QAAXPAX@Z");
-//};
-
-//public: bool hkPackfileData::isDirty(void) const
-//{
-//    mangled_ppc("?isDirty@hkPackfileData@@QBA_NXZ");
-//};
-
-//public: void hkRelocationInfo::clear(void)
-//{
-//    mangled_ppc("?clear@hkRelocationInfo@@QAAXXZ");
-//};
-
-//public: struct hkXmlParser::StartElement * hkXmlParser::Node::asStart(void)
-//{
-//    mangled_ppc("?asStart@Node@hkXmlParser@@QAAPAUStartElement@2@XZ");
-//};
-
-//public: struct hkXmlParser::EndElement * hkXmlParser::Node::asEnd(void)
-//{
-//    mangled_ppc("?asEnd@Node@hkXmlParser@@QAAPAUEndElement@2@XZ");
-//};
-
-//public: struct hkXmlParser::Characters * hkXmlParser::Node::asCharacters(void)
-//{
-//    mangled_ppc("?asCharacters@Node@hkXmlParser@@QAAPAUCharacters@2@XZ");
-//};
-
-//public: `anonymous namespace'::hkPatchClassInstanceXmlParser::hkPatchClassInstanceXmlParser(void)
-//{
-//    mangled_ppc("??0hkPatchClassInstanceXmlParser@?A0x7469f1a2@@QAA@XZ");
-//};
-
-//public: virtual enum hkResult `anonymous namespace'::hkPatchClassInstanceXmlParser::nextNode(struct hkXmlParser::Node **, class hkStreamReader *)
-//{
-//    mangled_ppc("?nextNode@hkPatchClassInstanceXmlParser@?A0x7469f1a2@@UAA?AW4hkResult@@PAPAUNode@hkXmlParser@@PAVhkStreamReader@@@Z");
-//};
-
-//public: virtual void `anonymous namespace'::hkPatchClassInstanceXmlParser::putBack(struct hkXmlParser::Node *)
-//{
-//    mangled_ppc("?putBack@hkPatchClassInstanceXmlParser@?A0x7469f1a2@@UAAXPAUNode@hkXmlParser@@@Z");
-//};
-
-//public: virtual enum hkResult `anonymous namespace'::hkPatchClassInstanceXmlParser::expandNode(struct hkXmlParser::StartElement *, class hkTree<struct hkXmlParser::Node *> &, class hkStreamReader *)
-//{
-//    mangled_ppc("?expandNode@hkPatchClassInstanceXmlParser@?A0x7469f1a2@@UAA?AW4hkResult@@PAUStartElement@hkXmlParser@@AAV?$hkTree@PAUNode@hkXmlParser@@@@PAVhkStreamReader@@@Z");
-//};
-
-//public: void `anonymous namespace'::hkPatchClassInstanceXmlParser::allowClassInstancesOnly(int)
-//{
-//    mangled_ppc("?allowClassInstancesOnly@hkPatchClassInstanceXmlParser@?A0x7469f1a2@@QAAXH@Z");
-//};
-
-//private: enum hkResult `anonymous namespace'::hkPatchClassInstanceXmlParser::getNextCorrectNode(struct hkXmlParser::StartElement *, struct hkXmlParser::Node **, class hkStreamReader *)
-//{
-//    mangled_ppc("?getNextCorrectNode@hkPatchClassInstanceXmlParser@?A0x7469f1a2@@AAA?AW4hkResult@@PAUStartElement@hkXmlParser@@PAPAUNode@5@PAVhkStreamReader@@@Z");
-//};
-
-//public: hkXmlParser::Tree::Tree(void)
-//{
-//    mangled_ppc("??0Tree@hkXmlParser@@QAA@XZ");
-//};
-
-//public: static void hkXmlParser::Tree::destroyXmlNode(void *)
-//{
-//    mangled_ppc("?destroyXmlNode@Tree@hkXmlParser@@SAXPAX@Z");
-//};
-
-//merged_847111C8
-//{
-//    mangled_ppc("merged_847111C8");
-//};
-
-//public: static void hkXmlParser::operator delete(void *)
-//{
-//    mangled_ppc("??3hkXmlParser@@SAXPAX@Z");
-//};
-
-//public: hkXmlParser::Tree::~Tree(void)
-//{
-//    mangled_ppc("??1Tree@hkXmlParser@@QAA@XZ");
-//};
-
-//public: virtual `anonymous namespace'::hkPatchClassInstanceXmlParser::~hkPatchClassInstanceXmlParser(void)
-//{
-//    mangled_ppc("??1hkPatchClassInstanceXmlParser@?A0x7469f1a2@@UAA@XZ");
-//};
-
-//public: void hkXmlPackfileUpdateTracker::fixAndTrackVariantAndHomogeneousClasses(class hkArray<struct hkVariant, struct hkContainerHeapAllocator> &, class hkPointerMap<void const *, class hkClass const *, struct hkContainerHeapAllocator> const &)
-//{
-//    mangled_ppc("?fixAndTrackVariantAndHomogeneousClasses@hkXmlPackfileUpdateTracker@@QAAXAAV?$hkArray@UhkVariant@@UhkContainerHeapAllocator@@@@ABV?$hkPointerMap@PBXPBVhkClass@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//private: void hkXmlPackfileUpdateTracker::retrackVariantAndHomogeneousClasses(void *, class hkClass const &, class hkPointerMap<void const *, class hkClass const *, struct hkContainerHeapAllocator> const &, int)
-//{
-//    mangled_ppc("?retrackVariantAndHomogeneousClasses@hkXmlPackfileUpdateTracker@@AAAXPAXABVhkClass@@ABV?$hkPointerMap@PBXPBVhkClass@@UhkContainerHeapAllocator@@@@H@Z");
-//};
-
-//private: void hkXmlPackfileUpdateTracker::setVariantClassPointers(struct hkVariant *, int, class hkPointerMap<void const *, class hkClass const *, struct hkContainerHeapAllocator> const &)
-//{
-//    mangled_ppc("?setVariantClassPointers@hkXmlPackfileUpdateTracker@@AAAXPAUhkVariant@@HABV?$hkPointerMap@PBXPBVhkClass@@UhkContainerHeapAllocator@@@@@Z");
-//};
-
-//public: hkStringMap<class hkClass *>::~hkStringMap<class hkClass *>(void)
-//{
-//    mangled_ppc("??1?$hkStringMap@PAVhkClass@@@@QAA@XZ");
-//};
-
-//public: hkStringMap<void *>::~hkStringMap<void *>(void)
-//{
-//    mangled_ppc("??1?$hkStringMap@PAX@@QAA@XZ");
-//};
-
-//public: int hkXmlPackfileUpdateTracker::isDirty(void)
-//{
-//    mangled_ppc("?isDirty@hkXmlPackfileUpdateTracker@@QAAHXZ");
-//};
-
-//public: int hkPointerMap<void *, char const *, struct hkContainerHeapAllocator>::insert(void *, char const *)
-//{
-//    mangled_ppc("?insert@?$hkPointerMap@PAXPBDUhkContainerHeapAllocator@@@@QAAHPAXPBD@Z");
-//};
-
-//public: char const * hkPointerMap<void *, char const *, struct hkContainerHeapAllocator>::getWithDefault(void *, char const *) const
-//{
-//    mangled_ppc("?getWithDefault@?$hkPointerMap@PAXPBDUhkContainerHeapAllocator@@@@QBAPBDPAXPBD@Z");
-//};
-
-//public: void hkStringMap<int>::remove(class Dummy *)
-//{
-//    mangled_ppc("?remove@?$hkStringMap@H@@QAAXPAVDummy@@@Z");
-//};
-
-//public: int hkStringMap<int>::getValue(class Dummy *) const
-//{
-//    mangled_ppc("?getValue@?$hkStringMap@H@@QBAHPAVDummy@@@Z");
-//};
-
-//public: struct hkVariant & hkArray<struct hkVariant, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@UhkVariant@@UhkContainerHeapAllocator@@@@QAAAAUhkVariant@@XZ");
-//};
-
-//public: void *const & hkSerializeMultiMap<void *, void *>::getValue(int) const
-//{
-//    mangled_ppc("?getValue@?$hkSerializeMultiMap@PAXPAX@@QBAABQAXH@Z");
-//};
-
-//public: int hkSerializeMultiMap<void *, void *>::getNextIndex(int) const
-//{
-//    mangled_ppc("?getNextIndex@?$hkSerializeMultiMap@PAXPAX@@QBAHH@Z");
-//};
-
-//public: hkStringMap<class hkClass *>::hkStringMap<class hkClass *>(void)
-//{
-//    mangled_ppc("??0?$hkStringMap@PAVhkClass@@@@QAA@XZ");
-//};
-
-//public: void hkStringMap<class hkClass *>::insert(char const *, class hkClass *)
-//{
-//    mangled_ppc("?insert@?$hkStringMap@PAVhkClass@@@@QAAXPBDPAVhkClass@@@Z");
-//};
-
-//public: class Dummy * hkStringMap<class hkClass *>::findKey(char const *) const
-//{
-//    mangled_ppc("?findKey@?$hkStringMap@PAVhkClass@@@@QBAPAVDummy@@PBD@Z");
-//};
-
-//public: void hkStringMap<class hkClass *>::remove(class Dummy *)
-//{
-//    mangled_ppc("?remove@?$hkStringMap@PAVhkClass@@@@QAAXPAVDummy@@@Z");
-//};
-
-//public: class Dummy * hkStringMap<class hkClass *>::getIterator(void) const
-//{
-//    mangled_ppc("?getIterator@?$hkStringMap@PAVhkClass@@@@QBAPAVDummy@@XZ");
-//};
-
-//public: class hkClass * hkStringMap<class hkClass *>::getValue(class Dummy *) const
-//{
-//    mangled_ppc("?getValue@?$hkStringMap@PAVhkClass@@@@QBAPAVhkClass@@PAVDummy@@@Z");
-//};
-
-//public: class Dummy * hkStringMap<class hkClass *>::getNext(class Dummy *) const
-//{
-//    mangled_ppc("?getNext@?$hkStringMap@PAVhkClass@@@@QBAPAVDummy@@PAV2@@Z");
-//};
-
-//public: class hkBool hkStringMap<class hkClass *>::isValid(class Dummy *) const
-//{
-//    mangled_ppc("?isValid@?$hkStringMap@PAVhkClass@@@@QBA?AVhkBool@@PAVDummy@@@Z");
-//};
-
-//public: hkStringMap<void *>::hkStringMap<void *>(void)
-//{
-//    mangled_ppc("??0?$hkStringMap@PAX@@QAA@XZ");
-//};
-
-//public: void hkStringMap<void *>::insert(char const *, void *)
-//{
-//    mangled_ppc("?insert@?$hkStringMap@PAX@@QAAXPBDPAX@Z");
-//};
-
-//public: enum hkResult hkStringMap<void *>::get(char const *, void **) const
-//{
-//    mangled_ppc("?get@?$hkStringMap@PAX@@QBA?AW4hkResult@@PBDPAPAX@Z");
-//};
-
-//public: hkLocalArray<char>::hkLocalArray<char>(int)
-//{
-//    mangled_ppc("??0?$hkLocalArray@D@@QAA@H@Z");
-//};
-
-//public: hkLocalArray<char>::~hkLocalArray<char>(void)
-//{
-//    mangled_ppc("??1?$hkLocalArray@D@@QAA@XZ");
-//};
-
-//public: class hkBool hkLocalArray<char>::wasReallocated(void) const
-//{
-//    mangled_ppc("?wasReallocated@?$hkLocalArray@D@@QBA?AVhkBool@@XZ");
-//};
-
-//public: int hkArrayBase<struct hkPackfileData::Chunk>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UChunk@hkPackfileData@@@@QBAHXZ");
-//};
-
-//public: int hkArrayBase<struct hkResource::Export>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UExport@hkResource@@@@QBAHXZ");
-//};
-
-//public: int hkArrayBase<struct hkResource::Import>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UImport@hkResource@@@@QBAHXZ");
-//};
-
-//public: char *& hkArrayBase<char *>::back(void)
-//{
-//    mangled_ppc("?back@?$hkArrayBase@PAD@@QAAAAPADXZ");
-//};
-
-//public: struct hkVariant & hkArrayBase<struct hkVariant>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UhkVariant@@@@QAAAAUhkVariant@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: hkRefPtr<class hkChainedClassNameRegistry>::hkRefPtr<class hkChainedClassNameRegistry>(class hkChainedClassNameRegistry *)
-//{
-//    mangled_ppc("??0?$hkRefPtr@VhkChainedClassNameRegistry@@@@QAA@PAVhkChainedClassNameRegistry@@@Z");
-//};
-
-//public: hkRefPtr<class hkChainedClassNameRegistry>::hkRefPtr<class hkChainedClassNameRegistry>(void)
-//{
-//    mangled_ppc("??0?$hkRefPtr@VhkChainedClassNameRegistry@@@@QAA@XZ");
-//};
-
-//public: hkRefPtr<class hkChainedClassNameRegistry>::~hkRefPtr<class hkChainedClassNameRegistry>(void)
-//{
-//    mangled_ppc("??1?$hkRefPtr@VhkChainedClassNameRegistry@@@@QAA@XZ");
-//};
-
-//public: void hkRefPtr<class hkChainedClassNameRegistry>::operator=(class hkChainedClassNameRegistry *)
-//{
-//    mangled_ppc("??4?$hkRefPtr@VhkChainedClassNameRegistry@@@@QAAXPAVhkChainedClassNameRegistry@@@Z");
-//};
-
-//public: class hkChainedClassNameRegistry * hkRefPtr<class hkChainedClassNameRegistry>::operator->(void) const
-//{
-//    mangled_ppc("??C?$hkRefPtr@VhkChainedClassNameRegistry@@@@QBAPAVhkChainedClassNameRegistry@@XZ");
-//};
-
-//public: class hkChainedClassNameRegistry * hkRefPtr<class hkChainedClassNameRegistry>::operator class hkChainedClassNameRegistry *(void) const
-//{
-//    mangled_ppc("??B?$hkRefPtr@VhkChainedClassNameRegistry@@@@QBAPAVhkChainedClassNameRegistry@@XZ");
-//};
-
-//public: struct hkRelocationInfo::Import const & hkArrayBase<struct hkRelocationInfo::Import>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@UImport@hkRelocationInfo@@@@QBAABUImport@hkRelocationInfo@@H@Z");
-//};
-
-//public: hkTree<struct hkXmlParser::Node *>::hkTree<struct hkXmlParser::Node *>(void (*)(void *))
-//{
-//    mangled_ppc("??0?$hkTree@PAUNode@hkXmlParser@@@@QAA@P6AXPAX@Z@Z");
-//};
-
-//public: hkTree<struct hkXmlParser::Node *>::~hkTree<struct hkXmlParser::Node *>(void)
-//{
-//    mangled_ppc("??1?$hkTree@PAUNode@hkXmlParser@@@@QAA@XZ");
-//};
-
-//public: struct hkSerializeMultiMap<void *, void *>::Value const & hkArrayBase<struct hkSerializeMultiMap<void *, void *>::Value>::operator[](int) const
-//{
-//    mangled_ppc("??A?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAX@@@@QBAABUValue@?$hkSerializeMultiMap@PAXPAX@@H@Z");
-//};
-
-//public: int hkSerializeMultiMap<void *, void *>::addPendingValue(void *const &, int)
-//{
-//    mangled_ppc("?addPendingValue@?$hkSerializeMultiMap@PAXPAX@@QAAHABQAXH@Z");
-//};
-
-//public: void hkSerializeMultiMap<void *, void *>::realizePendingKey(void *, int)
-//{
-//    mangled_ppc("?realizePendingKey@?$hkSerializeMultiMap@PAXPAX@@QAAXPAXH@Z");
-//};
-
-//void hkDeallocateStack<char>(char *)
-//{
-//    mangled_ppc("??$hkDeallocateStack@D@@YAXPAD@Z");
-//};
-
-//public: int hkPointerMap<void *, int, struct hkContainerHeapAllocator>::insert(void *, int)
-//{
-//    mangled_ppc("?insert@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QAAHPAXH@Z");
-//};
-
-//public: class hkBool hkPointerMap<void *, int, struct hkContainerHeapAllocator>::hasKey(void *) const
-//{
-//    mangled_ppc("?hasKey@?$hkPointerMap@PAXHUhkContainerHeapAllocator@@@@QBA?AVhkBool@@PAX@Z");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkVariant>(struct hkVariant *, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$construct@UhkVariant@@@hkArrayUtil@@SAXPAUhkVariant@@HU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: class hkChainedClassNameRegistry * hkRefPtr<class hkChainedClassNameRegistry>::val(void) const
-//{
-//    mangled_ppc("?val@?$hkRefPtr@VhkChainedClassNameRegistry@@@@QBAPAVhkChainedClassNameRegistry@@XZ");
-//};
-
-//public: void hkTree<struct hkXmlParser::Node *>::clear(void)
-//{
-//    mangled_ppc("?clear@?$hkTree@PAUNode@hkXmlParser@@@@QAAXXZ");
-//};
-
-//public: struct hkSerializeMultiMap<void *, void *>::Value & hkArrayBase<struct hkSerializeMultiMap<void *, void *>::Value>::operator[](int)
-//{
-//    mangled_ppc("??A?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAX@@@@QAAAAUValue@?$hkSerializeMultiMap@PAXPAX@@H@Z");
-//};
-
-//protected: int hkSerializeMultiMap<void *, void *>::getFreeIndex(void)
-//{
-//    mangled_ppc("?getFreeIndex@?$hkSerializeMultiMap@PAXPAX@@IAAHXZ");
-//};
-
-//public: struct hkSerializeMultiMap<void *, void *>::Value & hkArray<struct hkSerializeMultiMap<void *, void *>::Value, struct hkContainerHeapAllocator>::expandOne(void)
-//{
-//    mangled_ppc("?expandOne@?$hkArray@UValue@?$hkSerializeMultiMap@PAXPAX@@UhkContainerHeapAllocator@@@@QAAAAUValue@?$hkSerializeMultiMap@PAXPAX@@XZ");
-//};
-
-//public: int hkArrayBase<struct hkSerializeMultiMap<void *, void *>::Value>::getSize(void) const
-//{
-//    mangled_ppc("?getSize@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAX@@@@QBAHXZ");
-//};
-
-//public: struct hkSerializeMultiMap<void *, void *>::Value & hkArrayBase<struct hkSerializeMultiMap<void *, void *>::Value>::_expandOne(class hkMemoryAllocator &)
-//{
-//    mangled_ppc("?_expandOne@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAX@@@@QAAAAUValue@?$hkSerializeMultiMap@PAXPAX@@AAVhkMemoryAllocator@@@Z");
-//};
-
-//public: int hkArrayBase<struct hkSerializeMultiMap<void *, void *>::Value>::getCapacity(void) const
-//{
-//    mangled_ppc("?getCapacity@?$hkArrayBase@UValue@?$hkSerializeMultiMap@PAXPAX@@@@QBAHXZ");
-//};
-
-//public: static void hkArrayUtil::construct<struct hkSerializeMultiMap<void *, void *>::Value>(struct hkSerializeMultiMap<void *, void *>::Value *, int, struct hkTraitBool<1>)
-//{
-//    mangled_ppc("??$construct@UValue@?$hkSerializeMultiMap@PAXPAX@@@hkArrayUtil@@SAXPAUValue@?$hkSerializeMultiMap@PAXPAX@@HU?$hkTraitBool@$00@@@Z");
-//};
-
-//public: int hkStringPtr::operator==(char const *) const
-//{
-//    mangled_ppc("??8hkStringPtr@@QBAHPBD@Z");
-//};
-
-//public: int hkStringPtr::compareTo(char const *) const
-//{
-//    mangled_ppc("?compareTo@hkStringPtr@@QBAHPBD@Z");
-//};
-

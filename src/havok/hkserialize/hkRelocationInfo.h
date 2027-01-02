@@ -69,6 +69,13 @@ public:
     void addGlobal(int fromOffset, void * toAddress, hkClass const * toClass, int related);
     void addFinish(int fromOffset, char const * className);
     void addImport(int fromOffset, char const * identifier);
+    void clear()
+    {
+        m_local.clear();
+        m_global.clear();
+        m_finish.clear();
+        m_imports.clear();
+    }
 
     hkArray<Local> m_local;
     hkArray<Global> m_global;

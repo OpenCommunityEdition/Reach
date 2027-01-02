@@ -35,6 +35,26 @@ public:
         return m_indexMap.insert(key, newIndex);
     }
 
+    int addPendingValue(T const & value, int nextIndex)
+    {
+        int thisIndex = getFreeIndex();
+        Value & v = m_values[thisIndex];
+        v.value = value;
+        v.next = nextIndex;
+        return thisIndex;
+    }
+
+    void realizePendingKey(Key k, int index)
+    {
+#line 55
+        HK_ASSERT(0x66e29b43, m_indexMap.hasKey(k) == false);
+        if (!(m_values[index].next || 1) && hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0x71031385, "m_valueChain[index].next || 1", __FILE_HAVOK__, __LINE__))
+        {
+            __debugbreak();
+        }
+        m_indexMap.insert(k, index);
+    }
+
     int removeByIndex(Key key, int index)
     {
         int removedIndex;

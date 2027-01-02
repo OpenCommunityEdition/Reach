@@ -13,6 +13,9 @@
 /* ---------- definitions */
 
 class hkChainedClassNameRegistry;
+class hkClassNameRegistry;
+class hkPackfileData;
+class hkRelocationInfo;
 class hkXmlPackfileUpdateTracker;
 
 class hkXmlPackfileReader : public hkPackfileReader
@@ -33,7 +36,24 @@ public:
 protected:
     class AllocatedData;
 
-    AllocatedData * m_data;
+    hkClass const * getClassByName(
+        char const * name,
+        hkStringMap<hkClass *> & localClasses,
+        hkPointerMap<hkClass const *, int, hkContainerHeapAllocator> & classesDone,
+        int classVersion,
+        char const * contentsVersion) const;
+
+    void handleInterObjectReferences(
+        char const * objectName,
+        void * object,
+        hkRelocationInfo const & reloc,
+        hkStringMap<void *> const & nameToObject,
+        hkStringMap<int> & nameToPendingPointerMap);
+
+    hkClassNameRegistry const * getClassNameRegistry() const;
+    void useClassesFromRegistry(hkClassNameRegistry const & registry) const;
+
+    hkPackfileData * m_data;
     hkArray<char *> m_knownSections;
     hkStringMap<int> m_sectionTagToIndex;
     mutable hkArray<hkVariant> m_loadedObjects;

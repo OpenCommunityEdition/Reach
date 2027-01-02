@@ -45,6 +45,23 @@ private:
     char const * m_stringAndFlag;
 };
 
+#ifdef __HKSTRING_H__
+inline int hkStringPtr::compareTo(char const * s) const
+{
+    char const * t = cString();
+    if (t && s)
+    {
+        return hkString::strCmp(t, s);
+    }
+    return t ? 1 : (s ? -1 : 0);
+}
+
+inline int hkStringPtr::operator==(char const * str) const
+{
+    return compareTo(str) == 0;
+}
+#endif
+
 /* ---------- prototypes */
 
 /* ---------- globals */
@@ -52,4 +69,3 @@ private:
 /* ---------- public code */
 
 #endif // __HKSTRINGPTR_H__
-

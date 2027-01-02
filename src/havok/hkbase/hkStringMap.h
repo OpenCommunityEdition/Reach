@@ -100,6 +100,11 @@ public:
         m_map.insert(reinterpret_cast<unsigned long>(key), reinterpret_cast<unsigned long>(value));
     }
 
+    void remove(Iterator it)
+    {
+        m_map.remove(it);
+    }
+
     T getWithDefault(char const * key, T fallback) const
     {
         return reinterpret_cast<T>(m_map.getWithDefault(reinterpret_cast<unsigned long>(key),
@@ -220,6 +225,11 @@ inline int hkStringMap<int>::getWithDefault(char const * key, int fallback) cons
         static_cast<unsigned long>(fallback)));
 }
 
+template<>
+inline int hkStringMap<int>::getValue(Iterator it) const
+{
+    return static_cast<int>(m_map.getValue(it));
+}
+
 
 #endif // __HKSTRINGMAP_H__
-

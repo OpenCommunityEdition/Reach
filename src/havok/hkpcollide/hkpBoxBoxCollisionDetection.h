@@ -16,6 +16,7 @@ class hkContactPoint;
 class hkpContactMgr;
 struct hkpProcessCollisionInput;
 struct hkpProcessCollisionOutput;
+struct hkpProcessCdPoint;
 
 class hkpBoxBoxCollisionDetection
 {
@@ -28,7 +29,53 @@ public:
     hkBool getPenetrations();
 
 protected:
+    class hkpFeaturePointCache
+    {
+    public:
+        hkVector4 m_vertexA;
+        hkVector4 m_vertexB;
+        hkVector4 m_edgeNormal;
+        float m_sign;
+        float m_distance;
+        int m_featureA;
+        int m_featureB;
+    };
+
+    static float const m_manifoldConsistencyCheckAngularCosTolerance;
+    static float const m_coplanerAngularCosTolerance;
+    static float const m_contactNormalAngularCosTolerance;
+    static float const m_edgeEndpointTolerance;
+    static int const m_maxFeaturesToReject;
+
     void initWorkVariables() const;
+    void refreshManifold(hkpBoxBoxManifold &) const;
+    void removePoint(hkpBoxBoxManifold &, int) const;
+    void debugCheckManifold(hkpBoxBoxManifold &, hkpProcessCollisionOutput *) const;
+    hkBool queryManifoldNormalConsistency(hkpBoxBoxManifold &) const;
+    void checkManifoldNormalConsistency(hkpBoxBoxManifold &) const;
+    int findClosestPoint(hkpBoxBoxManifold &, hkpFeatureContactPoint &, hkpFeaturePointCache &) const;
+    void findAdditionalManifoldPoints(hkpBoxBoxManifold &, hkpFeatureContactPoint) const;
+    void tryToAddPointFaceA(hkpBoxBoxManifold &, hkpFeatureContactPoint, unsigned short, float) const;
+    void tryToAddPointFaceB(hkpBoxBoxManifold &, hkpFeatureContactPoint, unsigned short, float) const;
+    void tryToAddPointOnEdge(hkpBoxBoxManifold &, int, int, int, int, hkVector4 const &, hkVector4 const &, float) const;
+    void addAdditionalEdgeHelper(hkpBoxBoxManifold &, hkpFeatureContactPoint &, float) const;
+    void checkCompleteness(hkpBoxBoxManifold &, int, int) const;
+    hkResult addPoint(hkpBoxBoxManifold &, hkpFeaturePointCache const &, hkpFeatureContactPoint &) const;
+    void calcManifoldNormal(hkVector4 &, hkpFeatureContactPoint const &, hkpFeaturePointCache &, hkBool) const;
+    void contactPointFromFeaturePointCache(hkpProcessCdPoint &, hkpFeatureContactPoint const &, hkpFeaturePointCache const &) const;
+    void faceAVertexBContactPointFromFeaturePointCache(hkpProcessCdPoint &, hkpFeatureContactPoint const &, hkpFeaturePointCache const &) const;
+    void faceBVertexAContactPointFromFeaturePointCache(hkpProcessCdPoint &, hkpFeatureContactPoint const &, hkpFeaturePointCache const &) const;
+    void edgeEdgeContactPointFromFeaturePointCache(hkpProcessCdPoint &, hkpFeatureContactPoint const &, hkpFeaturePointCache const &) const;
+    void faceAVertexBValidationDataFromFeatureIndex(hkpFeaturePointCache &, int) const;
+    void faceBVertexAValidationDataFromFeatureIndex(hkpFeaturePointCache &, int) const;
+    void edgeEdgeValidationDataFromFeatureIndex(hkpFeaturePointCache &) const;
+    void faceAVertexBValidationDataFromFeatureId(hkpFeaturePointCache &, hkpFeatureContactPoint const &) const;
+    void faceBVertexAValidationDataFromFeatureId(hkpFeaturePointCache &, hkpFeatureContactPoint const &) const;
+    void edgeEdgeValidationDataFromFeatureId(hkpFeaturePointCache &, hkpFeatureContactPoint const &) const;
+    hkBool isValidFaceAVertexB(hkpFeaturePointCache &) const;
+    hkBool isValidFaceBVertexA(hkpFeaturePointCache &) const;
+    hkBool isValidEdgeEdge(hkpFeaturePointCache &) const;
+    void setvdProj(hkRotation const &, int, int, hkVector4 &) const;
 
     hkpCdBody const & m_bodyA;
     hkpCdBody const & m_bodyB;

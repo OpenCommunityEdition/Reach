@@ -47,10 +47,35 @@ public:
     void setMassInv(float massInv);
     hkVector4 const & getPosition() const;
     void applyLinearImpulse(hkVector4 const & imp);
+    void applyForce(float deltaTime, hkVector4 const & force);
     void setLinearVelocity(hkVector4 const & velocity);
     void setAngularVelocity(hkVector4 const & velocity);
     void setQualityType(enum hkpCollidableQualityType quality);
     float getMass() const;
+    float getLinearDamping() const;
+    float getAngularDamping() const;
+    float getMaxLinearVelocity() const;
+    float getMaxAngularVelocity() const;
+    void setLinearDamping(float damping);
+    void setAngularDamping(float damping);
+    void enableDeactivation(bool enable);
+    bool isDeactivationEnabled() const;
+    void updateCachedShapeInfo(hkpShape const * shape, hkVector4 & size);
+    void getCinfo(hkpRigidBodyCinfo & info) const;
+    void setCenterOfMassLocal(hkVector4 const & centerOfMass);
+    hkpMotion const * getStoredDynamicMotion() const;
+    void setRotation(hkQuaternion const & rotation);
+    void setMass(float mass);
+    void setFriction(float friction, float ignored = 0.0f);
+    void setRestitution(float restitution);
+    void setInertiaInvLocal(hkMatrix3 const & inertiaInv);
+    void setPositionAndRotationAsCriticalOperation(hkVector4 const & position, hkQuaternion const & rotation);
+    void setLinearVelocityAsCriticalOperation(hkVector4 const & newVel);
+    void setAngularVelocityAsCriticalOperation(hkVector4 const & newVel);
+    void applyLinearImpulseAsCriticalOperation(hkVector4 const & imp);
+    void applyPointImpulseAsCriticalOperation(hkVector4 const & imp, hkVector4 const & p);
+    void applyAngularImpulseAsCriticalOperation(hkVector4 const & imp);
+    hkBool checkPerformance() const;
     float getMassInv() const;
     class hkVector4 const & getCenterOfMassLocal() const;
     class hkVector4 const & getCenterOfMassInWorld() const;
@@ -84,6 +109,18 @@ inline void hkpRigidBody::applyPointImpulse(hkVector4 const & imp, hkVector4 con
 #pragma pop_macro("__FILE_HAVOK__")
     activate();
     getRigidMotion()->applyPointImpulse(imp, p);
+}
+
+
+inline void hkpRigidBody::applyForce(float deltaTime, hkVector4 const & force)
+{
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "d:\\build\\20090926_024535\\Source\\Physics/Dynamics/Entity/hkpRigidBody.inl"
+#line 189
+    HK_ASSERT2(0x5caf01a5, force.isOk3(), "Force passed to hkpRigidBody::applyForce is invalid.");
+#pragma pop_macro("__FILE_HAVOK__")
+    getRigidMotion()->applyForce(deltaTime, force);
 }
 
 #endif // __HKPRIGIDBODY_H__

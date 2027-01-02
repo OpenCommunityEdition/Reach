@@ -1,0 +1,643 @@
+{
+  "cluster": "hkpRigidBody",
+  "description": "havok/hkpdynamics/hkpRigidBody.cpp (88 functions, 18236 bytes of .text)",
+  "tus": [
+    "src/havok/hkpdynamics/hkpRigidBody.cpp"
+  ],
+  "headers": [
+    "src/havok/hkpcollide/hkpTypedBroadPhaseHandleClass.h",
+    "src/havok/hkpdynamics/hkpCharacterMotion.h",
+    "src/havok/hkpdynamics/hkpEntity.h",
+    "src/havok/hkpdynamics/hkpMaterial.h",
+    "src/havok/hkpdynamics/hkpMotion.h",
+    "src/havok/hkpdynamics/hkpRigidBody.h",
+    "src/havok/hkpdynamics/hkpRigidBodyCinfo.h",
+    "src/havok/hkpdynamics/hkpRigidBodyInternal.h",
+    "src/havok/hkpdynamics/hkpSphereMotion.h",
+    "src/havok/hkpdynamics/hkpWorldObject.h",
+    "src/havok/hkpdynamics/hkpWorldOperationQueue.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkpdynamics/hkpRigidBody.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "?updateCachedShapeInfo@hkpRigidBody@@QAAXPBVhkpShape@@AAVhkVector4@@@Z",
+      "symbol": "?updateCachedShapeInfo@hkpRigidBody@@QAAXPBVhkpShape@@AAVhkVector4@@@Z",
+      "rva": "0x84641e80",
+      "size_bytes": 420,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?createDynamicRigidMotion@hkpRigidBody@@SAXW4MotionType@hkpMotion@@ABVhkVector4@@ABVhkQuaternion@@MABVhkMatrix3@@1MMPAVhkpMaxSizeMotion@@@Z",
+      "symbol": "?createDynamicRigidMotion@hkpRigidBody@@SAXW4MotionType@hkpMotion@@ABVhkVector4@@ABVhkQuaternion@@MABVhkMatrix3@@1MMPAVhkpMaxSizeMotion@@@Z",
+      "rva": "0x84642028",
+      "size_bytes": 2020,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??0hkpRigidBody@@QAA@ABVhkpRigidBodyCinfo@@@Z",
+      "symbol": "??0hkpRigidBody@@QAA@ABVhkpRigidBodyCinfo@@@Z",
+      "rva": "0x84642810",
+      "size_bytes": 2148,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?estimateAllowedPenetrationDepth@@YAXPAVhkpCollidable@@MABVhkVector4@@@Z",
+      "symbol": "?estimateAllowedPenetrationDepth@@YAXPAVhkpCollidable@@MABVhkVector4@@@Z",
+      "rva": "0x84643078",
+      "size_bytes": 672,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??1hkpRigidBody@@UAA@XZ",
+      "symbol": "??1hkpRigidBody@@UAA@XZ",
+      "rva": "0x84643318",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?getCinfo@hkpRigidBody@@QBAXAAVhkpRigidBodyCinfo@@@Z",
+      "symbol": "?getCinfo@hkpRigidBody@@QBAXAAVhkpRigidBodyCinfo@@@Z",
+      "rva": "0x84643398",
+      "size_bytes": 680,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?getMotionState@hkpRigidBody@@MAAPAVhkMotionState@@XZ",
+      "symbol": "?getMotionState@hkpRigidBody@@MAAPAVhkMotionState@@XZ",
+      "rva": "0x84643640",
+      "size_bytes": 116,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?clone@hkpRigidBody@@UBAPAV1@XZ",
+      "symbol": "?clone@hkpRigidBody@@UBAPAV1@XZ",
+      "rva": "0x846436b8",
+      "size_bytes": 476,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setMotionType@hkpRigidBody@@QAAXW4MotionType@hkpMotion@@W4hkpEntityActivation@@W4hkpUpdateCollisionFilterOnEntityMode@@@Z",
+      "symbol": "?setMotionType@hkpRigidBody@@QAAXW4MotionType@hkpMotion@@W4hkpEntityActivation@@W4hkpUpdateCollisionFilterOnEntityMode@@@Z",
+      "rva": "0x84643898",
+      "size_bytes": 340,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setShape@hkpRigidBody@@UAA?AW4Result@hkWorldOperation@@PBVhkpShape@@@Z",
+      "symbol": "?setShape@hkpRigidBody@@UAA?AW4Result@hkWorldOperation@@PBVhkpShape@@@Z",
+      "rva": "0x846439f0",
+      "size_bytes": 748,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setCenterOfMassLocal@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "symbol": "?setCenterOfMassLocal@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "rva": "0x84643ce0",
+      "size_bytes": 204,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?enableDeactivation@hkpRigidBody@@QAAX_N@Z",
+      "symbol": "?enableDeactivation@hkpRigidBody@@QAAX_N@Z",
+      "rva": "0x84643db0",
+      "size_bytes": 296,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?isDeactivationEnabled@hkpRigidBody@@QBA_NXZ",
+      "symbol": "?isDeactivationEnabled@hkpRigidBody@@QBA_NXZ",
+      "rva": "0x84643ed8",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?getStoredDynamicMotion@hkpRigidBody@@QAAPAVhkpMotion@@XZ",
+      "symbol": "?getStoredDynamicMotion@hkpRigidBody@@QAAPAVhkpMotion@@XZ",
+      "rva": "0x84643f08",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?getStoredDynamicMotion@hkpRigidBody@@QBAPBVhkpMotion@@XZ",
+      "symbol": "?getStoredDynamicMotion@hkpRigidBody@@QBAPBVhkpMotion@@XZ",
+      "rva": "0x84643f68",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?updateBroadphaseAndResetCollisionInformationOfWarpedBody@hkpRigidBody@@SAXPAVhkpEntity@@@Z",
+      "symbol": "?updateBroadphaseAndResetCollisionInformationOfWarpedBody@hkpRigidBody@@SAXPAVhkpEntity@@@Z",
+      "rva": "0x84643fc8",
+      "size_bytes": 652,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setPosition@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "symbol": "?setPosition@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "rva": "0x84644258",
+      "size_bytes": 352,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setRotation@hkpRigidBody@@QAAXABVhkQuaternion@@@Z",
+      "symbol": "?setRotation@hkpRigidBody@@QAAXABVhkQuaternion@@@Z",
+      "rva": "0x846443b8",
+      "size_bytes": 352,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setPositionAndRotation@hkpRigidBody@@QAAXABVhkVector4@@ABVhkQuaternion@@@Z",
+      "symbol": "?setPositionAndRotation@hkpRigidBody@@QAAXABVhkVector4@@ABVhkQuaternion@@@Z",
+      "rva": "0x84644518",
+      "size_bytes": 548,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setTransform@hkpRigidBody@@QAAXABVhkTransform@@@Z",
+      "symbol": "?setTransform@hkpRigidBody@@QAAXABVhkTransform@@@Z",
+      "rva": "0x84644740",
+      "size_bytes": 352,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setMass@hkpRigidBody@@QAAXM@Z",
+      "symbol": "?setMass@hkpRigidBody@@QAAXM@Z",
+      "rva": "0x846448a0",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setMassInv@hkpRigidBody@@QAAXM@Z",
+      "symbol": "?setMassInv@hkpRigidBody@@QAAXM@Z",
+      "rva": "0x84644948",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setFriction@hkpRigidBody@@QAAXMM@Z",
+      "symbol": "?setFriction@hkpRigidBody@@QAAXMM@Z",
+      "rva": "0x846449f0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setRestitution@hkpRigidBody@@QAAXM@Z",
+      "symbol": "?setRestitution@hkpRigidBody@@QAAXM@Z",
+      "rva": "0x84644a80",
+      "size_bytes": 140,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setInertiaLocal@hkpRigidBody@@QAAXABVhkMatrix3@@@Z",
+      "symbol": "?setInertiaLocal@hkpRigidBody@@QAAXABVhkMatrix3@@@Z",
+      "rva": "0x84644b10",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setInertiaInvLocal@hkpRigidBody@@QAAXABVhkMatrix3@@@Z",
+      "symbol": "?setInertiaInvLocal@hkpRigidBody@@QAAXABVhkMatrix3@@@Z",
+      "rva": "0x84644bb8",
+      "size_bytes": 164,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setPositionAndRotationAsCriticalOperation@hkpRigidBody@@QAAXABVhkVector4@@ABVhkQuaternion@@@Z",
+      "symbol": "?setPositionAndRotationAsCriticalOperation@hkpRigidBody@@QAAXABVhkVector4@@ABVhkQuaternion@@@Z",
+      "rva": "0x84644c60",
+      "size_bytes": 288,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setLinearVelocityAsCriticalOperation@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "symbol": "?setLinearVelocityAsCriticalOperation@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "rva": "0x84644d80",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setAngularVelocityAsCriticalOperation@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "symbol": "?setAngularVelocityAsCriticalOperation@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "rva": "0x84644e98",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?applyLinearImpulseAsCriticalOperation@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "symbol": "?applyLinearImpulseAsCriticalOperation@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "rva": "0x84644fb0",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?applyPointImpulseAsCriticalOperation@hkpRigidBody@@QAAXABVhkVector4@@0@Z",
+      "symbol": "?applyPointImpulseAsCriticalOperation@hkpRigidBody@@QAAXABVhkVector4@@0@Z",
+      "rva": "0x846450c8",
+      "size_bytes": 288,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?applyAngularImpulseAsCriticalOperation@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "symbol": "?applyAngularImpulseAsCriticalOperation@hkpRigidBody@@QAAXABVhkVector4@@@Z",
+      "rva": "0x846451e8",
+      "size_bytes": 280,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?checkPerformance@hkpRigidBody@@QBA?AVhkBool@@XZ",
+      "symbol": "?checkPerformance@hkpRigidBody@@QBA?AVhkBool@@XZ",
+      "rva": "0x84645300",
+      "size_bytes": 1172,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??0hkpCharacterMotion@@QAA@ABVhkVector4@@ABVhkQuaternion@@@Z",
+      "symbol": "??0hkpCharacterMotion@@QAA@ABVhkVector4@@ABVhkQuaternion@@@Z",
+      "rva": "0x84645798",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??0hkpSphereMotion@@QAA@ABVhkVector4@@ABVhkQuaternion@@@Z",
+      "symbol": "??0hkpSphereMotion@@QAA@ABVhkVector4@@ABVhkQuaternion@@@Z",
+      "rva": "0x846457f8",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setLinearDamping@hkpRigidBody@@QAAXM@Z",
+      "symbol": "?setLinearDamping@hkpRigidBody@@QAAXM@Z",
+      "rva": "0x84645858",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setAngularDamping@hkpRigidBody@@QAAXM@Z",
+      "symbol": "?setAngularDamping@hkpRigidBody@@QAAXM@Z",
+      "rva": "0x84645898",
+      "size_bytes": 64,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setCollisionFilterInfo@hkpCollidable@@QAAXI@Z",
+      "symbol": "?setCollisionFilterInfo@hkpCollidable@@QAAXI@Z",
+      "rva": "0x846458d8",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setFriction@hkpMaterial@@QAAXM@Z",
+      "symbol": "?setFriction@hkpMaterial@@QAAXM@Z",
+      "rva": "0x84645910",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setRestitution@hkpMaterial@@QAAXM@Z",
+      "symbol": "?setRestitution@hkpMaterial@@QAAXM@Z",
+      "rva": "0x84645a00",
+      "size_bytes": 240,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setResponseType@hkpMaterial@@QAAXW4ResponseType@1@@Z",
+      "symbol": "?setResponseType@hkpMaterial@@QAAXW4ResponseType@1@@Z",
+      "rva": "0x84645af0",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?getMaterial@hkpEntity@@QAAAAVhkpMaterial@@XZ",
+      "symbol": "?getMaterial@hkpEntity@@QAAAAVhkpMaterial@@XZ",
+      "rva": "0x84645b20",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4ResponseType@hkpMaterial@@C@@QBA?AW4ResponseType@hkpMaterial@@XZ",
+      "symbol": "??B?$hkEnum@W4ResponseType@hkpMaterial@@C@@QBA?AW4ResponseType@hkpMaterial@@XZ",
+      "rva": "0x84645b30",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4ResponseType@hkpMaterial@@C@@QAAXW4ResponseType@hkpMaterial@@@Z",
+      "symbol": "??4?$hkEnum@W4ResponseType@hkpMaterial@@C@@QAAXW4ResponseType@hkpMaterial@@@Z",
+      "rva": "0x84645b48",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??BhkHalf@@QBAMXZ",
+      "symbol": "??BhkHalf@@QBAMXZ",
+      "rva": "0x84645b68",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?getMaxLinearVelocity@hkpRigidBody@@QBAMXZ",
+      "symbol": "?getMaxLinearVelocity@hkpRigidBody@@QBAMXZ",
+      "rva": "0x84645b88",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?getMaxAngularVelocity@hkpRigidBody@@QBAMXZ",
+      "symbol": "?getMaxAngularVelocity@hkpRigidBody@@QBAMXZ",
+      "rva": "0x84645bc0",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?getResponseType@hkpMaterial@@QBA?AW4ResponseType@1@XZ",
+      "symbol": "?getResponseType@hkpMaterial@@QBA?AW4ResponseType@1@XZ",
+      "rva": "0x84645bf8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?getDeactivationClass@hkpMotion@@QAAHXZ",
+      "symbol": "?getDeactivationClass@hkpMotion@@QAAHXZ",
+      "rva": "0x84645c20",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?getUserData@hkpWorldObject@@QBAKXZ",
+      "symbol": "?getUserData@hkpWorldObject@@QBAKXZ",
+      "rva": "0x84645c30",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setUserData@hkpWorldObject@@QAAXK@Z",
+      "symbol": "?setUserData@hkpWorldObject@@QAAXK@Z",
+      "rva": "0x84645c40",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setName@hkpWorldObject@@QAAXPBD@Z",
+      "symbol": "?setName@hkpWorldObject@@QAAXPBD@Z",
+      "rva": "0x84645c58",
+      "size_bytes": 52,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?copyProperties@hkpWorldObject@@QAAXPBV1@@Z",
+      "symbol": "?copyProperties@hkpWorldObject@@QAAXPBV1@@Z",
+      "rva": "0x84645c90",
+      "size_bytes": 56,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??4?$hkArray@VhkpProperty@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "symbol": "??4?$hkArray@VhkpProperty@@UhkContainerHeapAllocator@@@@QAAAAV0@ABV0@@Z",
+      "rva": "0x84645cc8",
+      "size_bytes": 136,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?copyFromArray@?$hkArrayBase@VhkpProperty@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "?copyFromArray@?$hkArrayBase@VhkpProperty@@@@IAAAAV1@AAVhkMemoryAllocator@@ABV1@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84645d50",
+      "size_bytes": 308,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?_reserve@?$hkArrayBase@VhkpProperty@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "symbol": "?_reserve@?$hkArrayBase@VhkpProperty@@@@QAAXAAVhkMemoryAllocator@@H@Z",
+      "rva": "0x84645e88",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?copy@?$hkArrayBase@VhkpProperty@@@@SAXPAVhkpProperty@@PBV2@H@Z",
+      "symbol": "?copy@?$hkArrayBase@VhkpProperty@@@@SAXPAVhkpProperty@@PBV2@H@Z",
+      "rva": "0x84645f18",
+      "size_bytes": 276,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??$constructWithArray@VhkpProperty@@@hkArrayUtil@@SAXPAVhkpProperty@@HPBV1@U?$hkTraitBool@$0A@@@@Z",
+      "symbol": "??$constructWithArray@VhkpProperty@@@hkArrayUtil@@SAXPAVhkpProperty@@HPBV1@U?$hkTraitBool@$0A@@@@Z",
+      "rva": "0x84646030",
+      "size_bytes": 208,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??0SetRigidBodyMotionType@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0SetRigidBodyMotionType@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84646100",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??0SetWorldObjectShape@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0SetWorldObjectShape@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84646160",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?setShape@hkpCollidable@@QAAXPBVhkpShape@@@Z",
+      "symbol": "?setShape@hkpCollidable@@QAAXPBVhkpShape@@@Z",
+      "rva": "0x84646190",
+      "size_bytes": 60,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?enableDeactivation@hkpMotion@@QAAX_NHHHH@Z",
+      "symbol": "?enableDeactivation@hkpMotion@@QAAX_NHHHH@Z",
+      "rva": "0x846461d0",
+      "size_bytes": 144,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?isDeactivationEnabled@hkpMotion@@QBA_NXZ",
+      "symbol": "?isDeactivationEnabled@hkpMotion@@QBA_NXZ",
+      "rva": "0x84646260",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??0UpdateMovedBodyInfo@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0UpdateMovedBodyInfo@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84646288",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??0SetRigidBodyPositionAndRotation@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0SetRigidBodyPositionAndRotation@hkWorldOperation@@QAA@XZ",
+      "rva": "0x846462b8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??0SetRigidBodyLinearVelocity@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0SetRigidBodyLinearVelocity@hkWorldOperation@@QAA@XZ",
+      "rva": "0x846462e8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??0SetRigidBodyAngularVelocity@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0SetRigidBodyAngularVelocity@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84646318",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??0ApplyRigidBodyLinearImpulse@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0ApplyRigidBodyLinearImpulse@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84646348",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??0ApplyRigidBodyPointImpulse@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0ApplyRigidBodyPointImpulse@hkWorldOperation@@QAA@XZ",
+      "rva": "0x84646378",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??0ApplyRigidBodyAngularImpulse@hkWorldOperation@@QAA@XZ",
+      "symbol": "??0ApplyRigidBodyAngularImpulse@hkWorldOperation@@QAA@XZ",
+      "rva": "0x846463a8",
+      "size_bytes": 48,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??4?$hkEnum@W4MotionType@hkpMotion@@E@@QAAXW4MotionType@hkpMotion@@@Z",
+      "symbol": "??4?$hkEnum@W4MotionType@hkpMotion@@E@@QAAXW4MotionType@hkpMotion@@@Z",
+      "rva": "0x846463d8",
+      "size_bytes": 28,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4MotionType@hkpMotion@@C@@QBA?AW4MotionType@hkpMotion@@XZ",
+      "symbol": "??B?$hkEnum@W4MotionType@hkpMotion@@C@@QBA?AW4MotionType@hkpMotion@@XZ",
+      "rva": "0x846463f8",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??8?$hkEnum@W4MotionType@hkpMotion@@C@@QBA?AVhkBool@@W4MotionType@hkpMotion@@@Z",
+      "symbol": "??8?$hkEnum@W4MotionType@hkpMotion@@C@@QBA?AVhkBool@@W4MotionType@hkpMotion@@@Z",
+      "rva": "0x84646410",
+      "size_bytes": 88,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4SolverDeactivation@hkpRigidBodyCinfo@@C@@QBA?AW4SolverDeactivation@hkpRigidBodyCinfo@@XZ",
+      "symbol": "??B?$hkEnum@W4SolverDeactivation@hkpRigidBodyCinfo@@C@@QBA?AW4SolverDeactivation@hkpRigidBodyCinfo@@XZ",
+      "rva": "0x84646468",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??B?$hkEnum@W4hkpCollidableQualityType@@C@@QBA?AW4hkpCollidableQualityType@@XZ",
+      "symbol": "??B?$hkEnum@W4hkpCollidableQualityType@@C@@QBA?AW4hkpCollidableQualityType@@XZ",
+      "rva": "0x84646480",
+      "size_bytes": 20,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??9?$hkEnum@W4hkpCollidableQualityType@@C@@QBA?AVhkBool@@W4hkpCollidableQualityType@@@Z",
+      "symbol": "??9?$hkEnum@W4hkpCollidableQualityType@@C@@QBA?AVhkBool@@W4hkpCollidableQualityType@@@Z",
+      "rva": "0x84646498",
+      "size_bytes": 92,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??$checkMt@VhkAabb@@@hkCheckDeterminismUtil@@SAXHABVhkAabb@@@Z",
+      "symbol": "??$checkMt@VhkAabb@@@hkCheckDeterminismUtil@@SAXHABVhkAabb@@@Z",
+      "rva": "0x846464f8",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??$checkMt@W4MotionType@hkpMotion@@@hkCheckDeterminismUtil@@SAXHABW4MotionType@hkpMotion@@@Z",
+      "symbol": "??$checkMt@W4MotionType@hkpMotion@@@hkCheckDeterminismUtil@@SAXHABW4MotionType@hkpMotion@@@Z",
+      "rva": "0x84646508",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??$checkMt@VhkVector4@@@hkCheckDeterminismUtil@@SAXHABVhkVector4@@@Z",
+      "symbol": "??$checkMt@VhkVector4@@@hkCheckDeterminismUtil@@SAXHABVhkVector4@@@Z",
+      "rva": "0x84646518",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??$checkMt@VhkQuaternion@@@hkCheckDeterminismUtil@@SAXHABVhkQuaternion@@@Z",
+      "symbol": "??$checkMt@VhkQuaternion@@@hkCheckDeterminismUtil@@SAXHABVhkQuaternion@@@Z",
+      "rva": "0x84646528",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??$checkMt@VhkMatrix3@@@hkCheckDeterminismUtil@@SAXHABVhkMatrix3@@@Z",
+      "symbol": "??$checkMt@VhkMatrix3@@@hkCheckDeterminismUtil@@SAXHABVhkMatrix3@@@Z",
+      "rva": "0x84646538",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??4?$hkRefPtr@VhkLocalFrame@@@@QAAXPAVhkLocalFrame@@@Z",
+      "symbol": "??4?$hkRefPtr@VhkLocalFrame@@@@QAAXPAVhkLocalFrame@@@Z",
+      "rva": "0x84646548",
+      "size_bytes": 96,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??C?$hkRefPtr@VhkLocalFrame@@@@QBAPAVhkLocalFrame@@XZ",
+      "symbol": "??C?$hkRefPtr@VhkLocalFrame@@@@QBAPAVhkLocalFrame@@XZ",
+      "rva": "0x846465a8",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??B?$hkRefPtr@VhkLocalFrame@@@@QBAPAVhkLocalFrame@@XZ",
+      "symbol": "??B?$hkRefPtr@VhkLocalFrame@@@@QBAPAVhkLocalFrame@@XZ",
+      "rva": "0x846465b8",
+      "size_bytes": 40,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??$checkMt@_N@hkCheckDeterminismUtil@@SAXHAB_N@Z",
+      "symbol": "??$checkMt@_N@hkCheckDeterminismUtil@@SAXHAB_N@Z",
+      "rva": "0x846465e0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??$checkMt@VhkTransform@@@hkCheckDeterminismUtil@@SAXHABVhkTransform@@@Z",
+      "symbol": "??$checkMt@VhkTransform@@@hkCheckDeterminismUtil@@SAXHABVhkTransform@@@Z",
+      "rva": "0x846465f0",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "??$hkAllocateChunk@VhkVector4@@@@YAPAVhkVector4@@HH@Z",
+      "symbol": "??$hkAllocateChunk@VhkVector4@@@@YAPAVhkVector4@@HH@Z",
+      "rva": "0x84646600",
+      "size_bytes": 80,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    },
+    {
+      "name": "?val@?$hkRefPtr@VhkLocalFrame@@@@QBAPAVhkLocalFrame@@XZ",
+      "symbol": "?val@?$hkRefPtr@VhkLocalFrame@@@@QBAPAVhkLocalFrame@@XZ",
+      "rva": "0x84646650",
+      "size_bytes": 16,
+      "tu_file": "src/havok/hkpdynamics/hkpRigidBody.cpp"
+    }
+  ]
+}

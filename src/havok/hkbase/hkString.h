@@ -18,6 +18,7 @@ class hkString
 {
 public:
     static void memCpy16NonEmpty(void * dst, void const * src, int numQuads);
+    template<int size> static void memCpy16(void * dst, void const * src);
     static void memCpy16(void * destination, void const * source, int numQuads);
     enum ReplaceType
     {
@@ -220,6 +221,69 @@ inline void hkString::memSet4(void * dst, int value, int numWords)
     }
 }
 
+
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "c:\\omaha\\main\\shared\\libraries\\havok\\Source\\Common/Base/Container/String/hkString.inl"
+
+inline void hkString::memCpy16NonEmpty(void * dst, void const * src, int numQuads)
+{
+#line 250
+    HK_ASSERT2(0xf022d444, numQuads > 0, "Size 0 not allowed");
+#line 251
+    HK_ASSERT2(0xf022d445, (hkUlong(dst) & 0xf) == 0, "Unaligned address");
+#line 252
+    HK_ASSERT2(0xf022d446, (hkUlong(src) & 0xf) == 0, "Unaligned address");
+    unsigned int const * src32 = static_cast<unsigned int const *>(src);
+    unsigned int * dst32 = static_cast<unsigned int *>(dst);
+    do
+    {
+        dst32[0] = src32[0];
+        dst32[1] = src32[1];
+        dst32[2] = src32[2];
+        dst32[3] = src32[3];
+        dst32 += 4;
+        src32 += 4;
+    } while (--numQuads > 0);
+}
+
+template<int size>
+inline void hkString::memCpy16(void * dst, void const * src)
+{
+#line 273
+    if (!(((size & 0xf) == 0) && (size <= 128) && (size > 0)))
+    {
+        if (hkSingleton<hkError>::getInstance().message(hkError::MESSAGE_ASSERT, 0xf0dedf34, "((size & 0xf) == 0) && (size <= 128) && (size > 0)", __FILE_HAVOK__, 273))
+        {
+            __debugbreak();
+        }
+    }
+    hkString::memCpy16NonEmpty(dst, src, size / 16);
+}
+
+#pragma pop_macro("__FILE_HAVOK__")
+
+#pragma push_macro("__FILE_HAVOK__")
+#undef __FILE_HAVOK__
+#define __FILE_HAVOK__ "d:\\build\\20090926_024535\\Source\\Common/Base/Container/String/hkString.inl"
+
+inline void hkString::memClear16(void * dst, int numQuads)
+{
+#line 352
+    HK_ASSERT2(0xf021d445, (hkUlong(dst) & 0xf) == 0, "Unaligned address");
+    unsigned int * ptr = static_cast<unsigned int *>(dst);
+    for (int i = 0; i < numQuads; ++i)
+    {
+        ptr[0] = 0;
+        ptr[1] = 0;
+        ptr[2] = 0;
+        ptr[3] = 0;
+        ptr += 4;
+    }
+}
+
+#undef __FILE_HAVOK__
+#pragma pop_macro("__FILE_HAVOK__")
 #endif
 #endif // __HKSTRING_H__
 

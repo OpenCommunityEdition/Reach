@@ -20,6 +20,7 @@ public:
     explicit hkpTypedBroadPhaseHandle(int type);
 
     void setOwner(void * owner);
+    void setCollisionFilterInfo(unsigned int filterInfo);
     friend class hkpBroadPhaseBorder;
 protected:
     void setType(int type) { m_type = static_cast<signed char>(type); }

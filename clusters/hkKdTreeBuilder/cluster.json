@@ -1,0 +1,335 @@
+{
+  "cluster": "hkKdTreeBuilder",
+  "description": "havok/hkinternal/hkKdTreeBuilder.cpp (45 functions, 23808 bytes of .text)",
+  "tus": [
+    "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+  ],
+  "headers": [
+    "src/havok/hkbase/hkIntVector.h",
+    "src/havok/hkbase/hkString.h",
+    "src/havok/hkinternal/hkKdTree.h",
+    "src/havok/hkinternal/hkKdTreeBuilder.h"
+  ],
+  "tu_compile_flags": {
+    "src/havok/hkinternal/hkKdTreeBuilder.cpp": [
+      "/QVMXReserve"
+    ]
+  },
+  "functions": [
+    {
+      "name": "??0hkKdTreeBuilderSparseWriter@@QAA@XZ",
+      "symbol": "??0hkKdTreeBuilderSparseWriter@@QAA@XZ",
+      "rva": "0x847b2df0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?putProjEntToMainMemory@hkKdTreeBuilderSparseWriter@@QAAXPAUhkKdTreeProjectedEntry@@HABU2@@Z",
+      "symbol": "?putProjEntToMainMemory@hkKdTreeBuilderSparseWriter@@QAAXPAUhkKdTreeProjectedEntry@@HABU2@@Z",
+      "rva": "0x847b2e08",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?putNodeToMainMemory@hkKdTreeBuilderSparseWriter@@QAAXPAVhkKdTreeNode@@HAAV2@@Z",
+      "symbol": "?putNodeToMainMemory@hkKdTreeBuilderSparseWriter@@QAAXPAVhkKdTreeNode@@HAAV2@@Z",
+      "rva": "0x847b2e50",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?flush@hkKdTreeBuilderSparseWriter@@IAAXXZ",
+      "symbol": "?flush@hkKdTreeBuilderSparseWriter@@IAAXXZ",
+      "rva": "0x847b2e80",
+      "size_bytes": 8,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?initializeIterator@@YAXAAPBUhkKdTreeProjectedEntry@@PBU1@@Z",
+      "symbol": "?initializeIterator@@YAXAAPBUhkKdTreeProjectedEntry@@PBU1@@Z",
+      "rva": "0x847b2e88",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?reinitializeIterator@@YAXAAPBUhkKdTreeProjectedEntry@@PBU1@@Z",
+      "symbol": "?reinitializeIterator@@YAXAAPBUhkKdTreeProjectedEntry@@PBU1@@Z",
+      "rva": "0x847b2ea0",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?initializeIterator@@YAXAAPIAUhkKdTreeProjectedEntry@@PAU1@@Z",
+      "symbol": "?initializeIterator@@YAXAAPIAUhkKdTreeProjectedEntry@@PAU1@@Z",
+      "rva": "0x847b2eb8",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?hkGetExtentFromBounds@@YAXABUhkKdTreeProjectedEntry@@AAVhkVector4@@@Z",
+      "symbol": "?hkGetExtentFromBounds@@YAXABUhkKdTreeProjectedEntry@@AAVhkVector4@@@Z",
+      "rva": "0x847b2ed0",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?hkString_memClear128Exactly@@YAXPAX@Z",
+      "symbol": "?hkString_memClear128Exactly@@YAXPAX@Z",
+      "rva": "0x847b3040",
+      "size_bytes": 472,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?WRITE_NODE_WITH_MANAGER@@YAXPAVhkKdTreeNode@@HAAV1@PAVhkKdTreeBuilderSparseWriter@@@Z",
+      "symbol": "?WRITE_NODE_WITH_MANAGER@@YAXPAVhkKdTreeNode@@HAAV1@PAVhkKdTreeBuilderSparseWriter@@@Z",
+      "rva": "0x847b3218",
+      "size_bytes": 44,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?WRITE_PROJ_ENT_WITH_MANAGER@@YAXPAUhkKdTreeProjectedEntry@@HABU1@PAVhkKdTreeBuilderSparseWriter@@@Z",
+      "symbol": "?WRITE_PROJ_ENT_WITH_MANAGER@@YAXPAUhkKdTreeProjectedEntry@@HABU1@PAVhkKdTreeBuilderSparseWriter@@@Z",
+      "rva": "0x847b3248",
+      "size_bytes": 368,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?splitPrimitives@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SA?AW4hkSplitPrimitivesStatus@@ABUWorkingSet@hkKdTreeBuildInput@@HHAAUSplitPrimitivesResults@1@AAHAAU34@ABUhkKdTreeProjectedEntry@@ABVhkVector4Comparison@@@Z",
+      "symbol": "?splitPrimitives@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SA?AW4hkSplitPrimitivesStatus@@ABUWorkingSet@hkKdTreeBuildInput@@HHAAUSplitPrimitivesResults@1@AAHAAU34@ABUhkKdTreeProjectedEntry@@ABVhkVector4Comparison@@@Z",
+      "rva": "0x847b33b8",
+      "size_bytes": 4860,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "??BhkIntVector@@QBA?AU__vector4@@XZ",
+      "symbol": "??BhkIntVector@@QBA?AU__vector4@@XZ",
+      "rva": "0x847b46b8",
+      "size_bytes": 32,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?setAddSaturateU32@hkIntVector@@QAAXV1@0@Z",
+      "symbol": "?setAddSaturateU32@hkIntVector@@QAAXV1@0@Z",
+      "rva": "0x847b46d8",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?setSubSaturateU32@hkIntVector@@QAAXV1@0@Z",
+      "symbol": "?setSubSaturateU32@hkIntVector@@QAAXV1@0@Z",
+      "rva": "0x847b4720",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?setShiftRight32@hkIntVector@@QAAXV1@0@Z",
+      "symbol": "?setShiftRight32@hkIntVector@@QAAXV1@0@Z",
+      "rva": "0x847b4768",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?convertFromF32toU32@hkIntVector@@QAAXABVhkVector4@@@Z",
+      "symbol": "?convertFromF32toU32@hkIntVector@@QAAXABVhkVector4@@@Z",
+      "rva": "0x847b47e8",
+      "size_bytes": 76,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?loadAligned@hkIntVector@@QAAXPBI@Z",
+      "symbol": "?loadAligned@hkIntVector@@QAAXPBI@Z",
+      "rva": "0x847b4838",
+      "size_bytes": 220,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?select32@hkIntVector@@QAAXV1@0ABVhkVector4Comparison@@@Z",
+      "symbol": "?select32@hkIntVector@@QAAXV1@0ABVhkVector4Comparison@@@Z",
+      "rva": "0x847b4918",
+      "size_bytes": 72,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?loadUnaligned4@hkIntVector@@QAAXPBI@Z",
+      "symbol": "?loadUnaligned4@hkIntVector@@QAAXPBI@Z",
+      "rva": "0x847b4960",
+      "size_bytes": 332,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?hkGetDeltaSurfaceArea@@YAXABVhkVector4@@AAV1@1@Z",
+      "symbol": "?hkGetDeltaSurfaceArea@@YAXABVhkVector4@@AAV1@1@Z",
+      "rva": "0x847b4ab0",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?getMinIndexAndDoShuffle@@YAIABVhkVector4@@AAV1@11@Z",
+      "symbol": "?getMinIndexAndDoShuffle@@YAIABVhkVector4@@AAV1@11@Z",
+      "rva": "0x847b4be0",
+      "size_bytes": 1364,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?setMergeHigh32@hkIntVector@@QAAXV1@0@Z",
+      "symbol": "?setMergeHigh32@hkIntVector@@QAAXV1@0@Z",
+      "rva": "0x847b5138",
+      "size_bytes": 68,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?hkGetNumLeadingZero@@YAXAAVhkIntVector@@V1@@Z",
+      "symbol": "?hkGetNumLeadingZero@@YAXAAVhkIntVector@@V1@@Z",
+      "rva": "0x847b5180",
+      "size_bytes": 128,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?getQuad@hkIntVector@@QAAAAU__vector4@@XZ",
+      "symbol": "?getQuad@hkIntVector@@QAAAAU__vector4@@XZ",
+      "rva": "0x847b5200",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?getQuad@hkIntVector@@QBAABU__vector4@@XZ",
+      "symbol": "?getQuad@hkIntVector@@QBAABU__vector4@@XZ",
+      "rva": "0x847b5210",
+      "size_bytes": 12,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?_nlz@@YAHG@Z",
+      "symbol": "?_nlz@@YAHG@Z",
+      "rva": "0x847b5220",
+      "size_bytes": 236,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "??$splatImmediate32@$0A@@hkIntVector@@QAAXXZ",
+      "symbol": "??$splatImmediate32@$0A@@hkIntVector@@QAAXXZ",
+      "rva": "0x847b5310",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "??$splatImmediate32@$00@hkIntVector@@QAAXXZ",
+      "symbol": "??$splatImmediate32@$00@hkIntVector@@QAAXXZ",
+      "rva": "0x847b5338",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "??$splatImmediate32@$01@hkIntVector@@QAAXXZ",
+      "symbol": "??$splatImmediate32@$01@hkIntVector@@QAAXXZ",
+      "rva": "0x847b5360",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "??$splatImmediate32@$02@hkIntVector@@QAAXXZ",
+      "symbol": "??$splatImmediate32@$02@hkIntVector@@QAAXXZ",
+      "rva": "0x847b5388",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?buildTreeRecursive@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SAHABUBuildRecursiveInput@hkKdTreeBuildInput@@PAUTreeStream@3@PAUhkKdTreeProjectedEntry@@AAH3@Z",
+      "symbol": "?buildTreeRecursive@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SAHABUBuildRecursiveInput@hkKdTreeBuildInput@@PAUTreeStream@3@PAUhkKdTreeProjectedEntry@@AAH3@Z",
+      "rva": "0x847b53b0",
+      "size_bytes": 2644,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?setSplit@hkKdTreeNode@@QAAXHGG@Z",
+      "symbol": "?setSplit@hkKdTreeNode@@QAAXHGG@Z",
+      "rva": "0x847b5e08",
+      "size_bytes": 200,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?checkBuildRecursiveInput@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SAXABUBuildRecursiveInput@hkKdTreeBuildInput@@@Z",
+      "symbol": "?checkBuildRecursiveInput@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SAXABUBuildRecursiveInput@hkKdTreeBuildInput@@@Z",
+      "rva": "0x847b5ed0",
+      "size_bytes": 536,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?splitPrimitivesExactly@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SA?AW4hkSplitPrimitivesStatus@@ABUWorkingSet@hkKdTreeBuildInput@@HHAAUSplitPrimitivesResults@1@AAU34@ABUhkKdTreeProjectedEntry@@@Z",
+      "symbol": "?splitPrimitivesExactly@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SA?AW4hkSplitPrimitivesStatus@@ABUWorkingSet@hkKdTreeBuildInput@@HHAAUSplitPrimitivesResults@1@AAU34@ABUhkKdTreeProjectedEntry@@@Z",
+      "rva": "0x847b60e8",
+      "size_bytes": 3184,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?splitTreeBuilding@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SAXABUWorkingSet@hkKdTreeBuildInput@@PAVhkKdTreeNode@@HHPAUBuildRecursiveInput@3@QAHABUhkKdTreeProjectedEntry@@@Z",
+      "symbol": "?splitTreeBuilding@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SAXABUWorkingSet@hkKdTreeBuildInput@@PAVhkKdTreeNode@@HHPAUBuildRecursiveInput@3@QAHABUhkKdTreeProjectedEntry@@@Z",
+      "rva": "0x847b6d58",
+      "size_bytes": 6204,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?writeEmptyLeaf@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SAXPAVhkKdTreeNode@@HPAVhkKdTreeBuilderSparseWriter@@@Z",
+      "symbol": "?writeEmptyLeaf@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SAXPAVhkKdTreeNode@@HPAVhkKdTreeBuilderSparseWriter@@@Z",
+      "rva": "0x847b8598",
+      "size_bytes": 84,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?writeSinglePrimitiveToLeaf@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SAXPAVhkKdTreeNode@@PAUhkKdTreeProjectedEntry@@1HHPAVhkKdTreeBuilderSparseWriter@@@Z",
+      "symbol": "?writeSinglePrimitiveToLeaf@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SAXPAVhkKdTreeNode@@PAUhkKdTreeProjectedEntry@@1HHPAVhkKdTreeBuilderSparseWriter@@@Z",
+      "rva": "0x847b85f0",
+      "size_bytes": 300,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?setNumPrimitivesInLeaf@hkKdTreeNode@@QAAXI@Z",
+      "symbol": "?setNumPrimitivesInLeaf@hkKdTreeNode@@QAAXI@Z",
+      "rva": "0x847b8720",
+      "size_bytes": 24,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?setPrimitiveId@hkKdTreeNode@@QAAXK@Z",
+      "symbol": "?setPrimitiveId@hkKdTreeNode@@QAAXK@Z",
+      "rva": "0x847b8738",
+      "size_bytes": 148,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?writeMultiplePrimitivesToLeaf@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SAHPIAVhkKdTreeNode@@PBUhkKdTreeProjectedEntry@@PIAU3@HHHPAVhkKdTreeBuilderSparseWriter@@@Z",
+      "symbol": "?writeMultiplePrimitivesToLeaf@?$hkKdTreeBuilder@PBUhkKdTreeProjectedEntry@@PIAU1@$0A@@@SAHPIAVhkKdTreeNode@@PBUhkKdTreeProjectedEntry@@PIAU3@HHHPAVhkKdTreeBuilderSparseWriter@@@Z",
+      "rva": "0x847b87d0",
+      "size_bytes": 388,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "??$splatImmediate32@$0N@@hkIntVector@@QAAXXZ",
+      "symbol": "??$splatImmediate32@$0N@@hkIntVector@@QAAXXZ",
+      "rva": "0x847b8958",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "??$setShiftRight32@$09@hkIntVector@@QAAXV0@@Z",
+      "symbol": "??$setShiftRight32@$09@hkIntVector@@QAAXV0@@Z",
+      "rva": "0x847b8980",
+      "size_bytes": 124,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "??$splatImmediate32@$09@hkIntVector@@QAAXXZ",
+      "symbol": "??$splatImmediate32@$09@hkIntVector@@QAAXXZ",
+      "rva": "0x847b8a00",
+      "size_bytes": 36,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    },
+    {
+      "name": "?memClear16@hkString@@SAXPAXH@Z",
+      "symbol": "?memClear16@hkString@@SAXPAXH@Z",
+      "rva": "0x847b8a28",
+      "size_bytes": 316,
+      "tu_file": "src/havok/hkinternal/hkKdTreeBuilder.cpp"
+    }
+  ]
+}

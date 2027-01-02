@@ -18,6 +18,9 @@ public:
     ResponseType getResponseType() const;
     float getFriction() const;
     float getRestitution() const;
+    void setFriction(float newFriction);
+    void setRestitution(float newRestitution);
+    void setResponseType(ResponseType t);
     static float getCombinedFriction(float frictionA, float frictionB);
     static float getCombinedRestitution(float restitutionA, float restitutionB);
     static hkClass const & staticClass();

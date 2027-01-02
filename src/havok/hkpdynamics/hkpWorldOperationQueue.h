@@ -141,6 +141,7 @@ namespace hkWorldOperation
         hkEnum<hkpMotion::MotionType, unsigned char> m_type;
         hkEnum<hkpEntityActivation, unsigned char> m_activationState;
         hkEnum<hkpUpdateCollisionFilterOnEntityMode, unsigned char> m_collisionFilterUpdateMode;
+        hkEnum<hkpUpdateCollectionFilterMode, unsigned char> m_updateShapeCollectionFilter;
     };
 
     struct SetWorldObjectShape : public BaseOperation

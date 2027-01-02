@@ -55,11 +55,29 @@ public:
 
     int getNumPoints();
     hkpFeatureContactPoint & operator[](int index);
+    hkBool isComplete();
+    void setComplete(hkBool complete);
+    hkBool hasNoPointsLeft();
 };
 
 inline int hkpBoxBoxManifold::getNumPoints()
 {
     return m_numPoints;
+}
+
+inline hkBool hkpBoxBoxManifold::isComplete()
+{
+    return m_isComplete;
+}
+
+inline void hkpBoxBoxManifold::setComplete(hkBool complete)
+{
+    m_isComplete = complete;
+}
+
+inline hkBool hkpBoxBoxManifold::hasNoPointsLeft()
+{
+    return (m_numPoints >= MAX_POINTS);
 }
 
 /* ---------- prototypes */

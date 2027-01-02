@@ -53,6 +53,9 @@ public:
     void unlockProperty(unsigned int key);
     virtual void calcContentStatistics(hkStatisticsCollector * collector, hkClass const * cls) const;
     void markForWriteImpl();
+    unsigned long getUserData() const;
+    void setUserData(unsigned long data);
+    void setName(char const * name);
     void checkReadWrite();
     hkaiObjectData * getAiObjectData() const;
     void setAiObjectData(hkaiObjectData * data);

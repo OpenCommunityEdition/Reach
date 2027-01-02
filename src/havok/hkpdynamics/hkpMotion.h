@@ -60,6 +60,8 @@ public:
     float getMass() const;
     void approxTransformAt(float time, hkTransform & result);
     void setDeactivationClass(int deactivationClass);
+    bool isDeactivationEnabled() const;
+    void enableDeactivation(bool enable, int random, int selectFlag0, int selectFlag1, int integrateCounter);
     virtual void setMass(float mass);
     virtual void setMassInv(float massInv);
     virtual void getInertiaLocal(class hkMatrix3 & inertia) const = 0;

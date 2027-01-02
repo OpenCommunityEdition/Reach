@@ -32,6 +32,7 @@ public:
     static void * operator new(unsigned int size);
     hkReferencedObject const * iMustBeDerivedFromReferencedObject() const { return this; }
     hkpMaterial & getMaterial();
+    hkpMaterial const & getMaterial() const;
     hkBool isFixedOrKeyframed() const;
     static hkClass const & staticClass();
     static hkInternalClassMember const Members[];

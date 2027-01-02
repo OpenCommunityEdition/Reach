@@ -1,0 +1,143 @@
+{
+  "cluster": "tif_xbox",
+  "description": "libtiff/tif_xbox.cpp (19 functions, 1892 bytes of .text)",
+  "tus": [
+    "src/libtiff/tif_xbox.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "TIFFFdOpen",
+      "symbol": "TIFFFdOpen",
+      "rva": "0x848c4ee8",
+      "size_bytes": 152,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_tiffReadProc",
+      "symbol": "_tiffReadProc",
+      "rva": "0x848c4f80",
+      "size_bytes": 84,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_tiffWriteProc",
+      "symbol": "_tiffWriteProc",
+      "rva": "0x848c4fd8",
+      "size_bytes": 84,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_tiffSeekProc",
+      "symbol": "_tiffSeekProc",
+      "rva": "0x848c5030",
+      "size_bytes": 188,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_tiffCloseProc",
+      "symbol": "_tiffCloseProc",
+      "rva": "0x848c50f0",
+      "size_bytes": 52,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_tiffSizeProc",
+      "symbol": "_tiffSizeProc",
+      "rva": "0x848c5128",
+      "size_bytes": 44,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_tiffMapProc",
+      "symbol": "_tiffMapProc",
+      "rva": "0x848c5158",
+      "size_bytes": 20,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_tiffUnmapProc",
+      "symbol": "_tiffUnmapProc",
+      "rva": "0x848c5170",
+      "size_bytes": 16,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "TIFFOpen",
+      "symbol": "TIFFOpen",
+      "rva": "0x848c5180",
+      "size_bytes": 388,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_TIFFmalloc",
+      "symbol": "_TIFFmalloc",
+      "rva": "0x848c5308",
+      "size_bytes": 44,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_TIFFfree",
+      "symbol": "_TIFFfree",
+      "rva": "0x848c5338",
+      "size_bytes": 40,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "GlobalFree",
+      "symbol": "GlobalFree",
+      "rva": "0x848c5360",
+      "size_bytes": 40,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_TIFFrealloc",
+      "symbol": "_TIFFrealloc",
+      "rva": "0x848c5388",
+      "size_bytes": 204,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "GlobalSize",
+      "symbol": "GlobalSize",
+      "rva": "0x848c5458",
+      "size_bytes": 40,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_TIFFmemset",
+      "symbol": "_TIFFmemset",
+      "rva": "0x848c5480",
+      "size_bytes": 56,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_TIFFmemcpy",
+      "symbol": "_TIFFmemcpy",
+      "rva": "0x848c54b8",
+      "size_bytes": 56,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "_TIFFmemcmp",
+      "symbol": "_TIFFmemcmp",
+      "rva": "0x848c54f0",
+      "size_bytes": 56,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "XboxWarningHandler",
+      "symbol": "XboxWarningHandler",
+      "rva": "0x848c5528",
+      "size_bytes": 176,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    },
+    {
+      "name": "XboxErrorHandler",
+      "symbol": "XboxErrorHandler",
+      "rva": "0x848c55d8",
+      "size_bytes": 152,
+      "tu_file": "src/libtiff/tif_xbox.cpp"
+    }
+  ]
+}

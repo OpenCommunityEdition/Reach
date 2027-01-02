@@ -1,0 +1,24 @@
+{
+  "cluster": "tif_flush",
+  "description": "libtiff/tif_flush.cpp (2 functions, 264 bytes of .text)",
+  "tus": [
+    "src/libtiff/tif_flush.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "TIFFFlush",
+      "symbol": "TIFFFlush",
+      "rva": "0x848d77d8",
+      "size_bytes": 120,
+      "tu_file": "src/libtiff/tif_flush.cpp"
+    },
+    {
+      "name": "TIFFFlushData",
+      "symbol": "TIFFFlushData",
+      "rva": "0x848d7850",
+      "size_bytes": 144,
+      "tu_file": "src/libtiff/tif_flush.cpp"
+    }
+  ]
+}

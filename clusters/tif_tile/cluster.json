@@ -1,0 +1,80 @@
+{
+  "cluster": "tif_tile",
+  "description": "libtiff/tif_tile.cpp (10 functions, 2772 bytes of .text)",
+  "tus": [
+    "src/libtiff/tif_tile.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "TIFFComputeTile",
+      "symbol": "TIFFComputeTile",
+      "rva": "0x848d6cf8",
+      "size_bytes": 544,
+      "tu_file": "src/libtiff/tif_tile.cpp"
+    },
+    {
+      "name": "TIFFCheckTile",
+      "symbol": "TIFFCheckTile",
+      "rva": "0x848d6f18",
+      "size_bytes": 368,
+      "tu_file": "src/libtiff/tif_tile.cpp"
+    },
+    {
+      "name": "TIFFNumberOfTiles",
+      "symbol": "TIFFNumberOfTiles",
+      "rva": "0x848d7088",
+      "size_bytes": 420,
+      "tu_file": "src/libtiff/tif_tile.cpp"
+    },
+    {
+      "name": "multiply",
+      "symbol": "multiply",
+      "rva": "0x848d7230",
+      "size_bytes": 144,
+      "tu_file": "src/libtiff/tif_tile.cpp"
+    },
+    {
+      "name": "TIFFTileRowSize",
+      "symbol": "TIFFTileRowSize",
+      "rva": "0x848d72c0",
+      "size_bytes": 220,
+      "tu_file": "src/libtiff/tif_tile.cpp"
+    },
+    {
+      "name": "TIFFVTileSize",
+      "symbol": "TIFFVTileSize",
+      "rva": "0x848d73a0",
+      "size_bytes": 656,
+      "tu_file": "src/libtiff/tif_tile.cpp"
+    },
+    {
+      "name": "summarize",
+      "symbol": "summarize",
+      "rva": "0x848d7630",
+      "size_bytes": 128,
+      "tu_file": "src/libtiff/tif_tile.cpp"
+    },
+    {
+      "name": "TIFFTileSize",
+      "symbol": "TIFFTileSize",
+      "rva": "0x848d76b0",
+      "size_bytes": 48,
+      "tu_file": "src/libtiff/tif_tile.cpp"
+    },
+    {
+      "name": "TIFFDefaultTileSize",
+      "symbol": "TIFFDefaultTileSize",
+      "rva": "0x848d76e0",
+      "size_bytes": 68,
+      "tu_file": "src/libtiff/tif_tile.cpp"
+    },
+    {
+      "name": "_TIFFDefaultTileSize",
+      "symbol": "_TIFFDefaultTileSize",
+      "rva": "0x848d7728",
+      "size_bytes": 176,
+      "tu_file": "src/libtiff/tif_tile.cpp"
+    }
+  ]
+}

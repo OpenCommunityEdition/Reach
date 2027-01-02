@@ -1,0 +1,31 @@
+{
+  "cluster": "tif_codec",
+  "description": "libtiff/tif_codec.cpp (3 functions, 284 bytes of .text)",
+  "tus": [
+    "src/libtiff/tif_codec.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "NotConfigured",
+      "symbol": "NotConfigured",
+      "rva": "0x848e1c50",
+      "size_bytes": 72,
+      "tu_file": "src/libtiff/tif_codec.cpp"
+    },
+    {
+      "name": "_notConfigured",
+      "symbol": "_notConfigured",
+      "rva": "0x848e1c98",
+      "size_bytes": 88,
+      "tu_file": "src/libtiff/tif_codec.cpp"
+    },
+    {
+      "name": "TIFFIsCODECConfigured",
+      "symbol": "TIFFIsCODECConfigured",
+      "rva": "0x848e1cf0",
+      "size_bytes": 124,
+      "tu_file": "src/libtiff/tif_codec.cpp"
+    }
+  ]
+}

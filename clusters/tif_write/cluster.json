@@ -1,0 +1,106 @@
+{
+  "cluster": "tif_write",
+  "description": "libtiff/tif_write.cpp (13 functions, 6936 bytes of .text)",
+  "tus": [
+    "src/libtiff/tif_write.cpp"
+  ],
+  "headers": [
+    "src/libtiff/tif_dir.h",
+    "src/libtiff/tiff.h",
+    "src/libtiff/tiffio.h",
+    "src/libtiff/tiffiop.h"
+  ],
+  "functions": [
+    {
+      "name": "TIFFWriteScanline",
+      "symbol": "TIFFWriteScanline",
+      "rva": "0x848c5670",
+      "size_bytes": 1168,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    },
+    {
+      "name": "TIFFWriteEncodedStrip",
+      "symbol": "TIFFWriteEncodedStrip",
+      "rva": "0x848c5b00",
+      "size_bytes": 924,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    },
+    {
+      "name": "TIFFWriteRawStrip",
+      "symbol": "TIFFWriteRawStrip",
+      "rva": "0x848c5ea0",
+      "size_bytes": 400,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    },
+    {
+      "name": "TIFFWriteTile",
+      "symbol": "TIFFWriteTile",
+      "rva": "0x848c6030",
+      "size_bytes": 148,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    },
+    {
+      "name": "TIFFWriteEncodedTile",
+      "symbol": "TIFFWriteEncodedTile",
+      "rva": "0x848c60c8",
+      "size_bytes": 1000,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    },
+    {
+      "name": "TIFFWriteRawTile",
+      "symbol": "TIFFWriteRawTile",
+      "rva": "0x848c64b0",
+      "size_bytes": 228,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    },
+    {
+      "name": "TIFFSetupStrips",
+      "symbol": "TIFFSetupStrips",
+      "rva": "0x848c6598",
+      "size_bytes": 472,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    },
+    {
+      "name": "TIFFWriteCheck",
+      "symbol": "TIFFWriteCheck",
+      "rva": "0x848c6770",
+      "size_bytes": 592,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    },
+    {
+      "name": "TIFFWriteBufferSetup",
+      "symbol": "TIFFWriteBufferSetup",
+      "rva": "0x848c69c0",
+      "size_bytes": 416,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    },
+    {
+      "name": "TIFFGrowStrips",
+      "symbol": "TIFFGrowStrips",
+      "rva": "0x848c6b60",
+      "size_bytes": 412,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    },
+    {
+      "name": "TIFFAppendToStrip",
+      "symbol": "TIFFAppendToStrip",
+      "rva": "0x848c6d00",
+      "size_bytes": 912,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    },
+    {
+      "name": "TIFFFlushData1",
+      "symbol": "TIFFFlushData1",
+      "rva": "0x848c7090",
+      "size_bytes": 240,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    },
+    {
+      "name": "TIFFSetWriteOffset",
+      "symbol": "TIFFSetWriteOffset",
+      "rva": "0x848c7180",
+      "size_bytes": 24,
+      "tu_file": "src/libtiff/tif_write.cpp"
+    }
+  ]
+}

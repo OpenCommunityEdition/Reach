@@ -1,0 +1,38 @@
+{
+  "cluster": "tif_error",
+  "description": "libtiff/tif_error.cpp (4 functions, 416 bytes of .text)",
+  "tus": [
+    "src/libtiff/tif_error.cpp"
+  ],
+  "headers": [],
+  "functions": [
+    {
+      "name": "TIFFSetErrorHandler",
+      "symbol": "TIFFSetErrorHandler",
+      "rva": "0x848d66c8",
+      "size_bytes": 36,
+      "tu_file": "src/libtiff/tif_error.cpp"
+    },
+    {
+      "name": "TIFFSetErrorHandlerExt",
+      "symbol": "TIFFSetErrorHandlerExt",
+      "rva": "0x848d66f0",
+      "size_bytes": 36,
+      "tu_file": "src/libtiff/tif_error.cpp"
+    },
+    {
+      "name": "TIFFError",
+      "symbol": "TIFFError",
+      "rva": "0x848d6718",
+      "size_bytes": 172,
+      "tu_file": "src/libtiff/tif_error.cpp"
+    },
+    {
+      "name": "TIFFErrorExt",
+      "symbol": "TIFFErrorExt",
+      "rva": "0x848d67c8",
+      "size_bytes": 172,
+      "tu_file": "src/libtiff/tif_error.cpp"
+    }
+  ]
+}

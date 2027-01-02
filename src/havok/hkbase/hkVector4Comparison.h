@@ -10,6 +10,9 @@ class hkVector4Comparison
 public:
     enum Mask
     {
+        MASK_NONE = 0,
+        MASK_XY = 12,
+        MASK_XYZW = 15,
         MASK_X = 8,
         MASK_Y = 4,
         MASK_Z = 2,

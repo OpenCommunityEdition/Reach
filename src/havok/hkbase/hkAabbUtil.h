@@ -23,6 +23,7 @@ public:
     static void calcAabb(hkTransform const & transform, hkVector4 const & halfExtents, float tolerance, hkAabb & bounds);
     static void calcAabb(hkTransform const & transform, hkVector4 const & halfExtents,
         hkVector4 const & center, float tolerance, hkAabb & bounds);
+    static float distanceSquared(hkAabb const & aabb, hkVector4 const & point);
 };
 
 /* ---------- prototypes */

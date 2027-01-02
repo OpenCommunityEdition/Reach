@@ -25,6 +25,7 @@
 namespace hkAabbTreeData
 {
     struct Ray;
+    struct RayBundle;
 
     struct hkAabbTreeAabb : public hkAabb
     {
@@ -76,6 +77,8 @@ namespace hkAabbTreeData
         }
 
         int overlaps(Ray const & r, hkVector4 const & earlyOutHitFraction) const;
+        int overlaps(RayBundle const & ray, hkVector4 const & earlyOutFractions, hkVector4Comparison & hitOut) const;
+        int overlaps(hkAabb const & aabb) const;
         static void restoreAabb(hkAabbTreeAabb const & in, hkVector4 const & bitScaleInv, hkVector4 const & bitOffsetLow, hkAabb & out);
     };
 
@@ -166,6 +169,7 @@ namespace hkAabbTreeData
             }
         }
 
+        int overlaps(hkAabbTreeAabb16 const & testAabb) const;
         static void restoreAabb(hkAabbTreeAabb16 const & in, hkVector4 const & bitScaleInv, hkVector4 const & bitOffsetLow, hkAabb & out);
     };
 
@@ -187,9 +191,13 @@ template<class Aabb, class hkIdxType>
 struct hkAabbTreeRayCastUtil;
 
 template<class Aabb, class hkIdxType>
+struct hkAabbTreeQueryUtils;
+
+template<class Aabb, class hkIdxType>
 class hkAabbTree
 {
     friend struct hkAabbTreeRayCastUtil<Aabb, hkIdxType>;
+    friend struct hkAabbTreeQueryUtils<Aabb, hkIdxType>;
 public:
 #line 19
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkAabbTree)

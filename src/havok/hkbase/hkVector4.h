@@ -39,6 +39,7 @@ public:
     hkSimdReal lengthSquared3() const;
     __vector4 & getQuad();
     __vector4 const & getQuad() const;
+
     operator __vector4() const;
     void operator=(__vector4 const & other);
     void setSqrtInverse4(hkVector4 const & v);
